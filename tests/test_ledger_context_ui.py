@@ -7,10 +7,11 @@ import pandas as pd
 import pytest
 from scipy.special import expit
 from streamlit.testing.v1 import AppTest
+from ledger_benchmark.artifacts import active_output
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs" / "ledger2026_advanced"
+OUT = active_output(ROOT)
 BASE = ROOT / "outputs" / "ledger2026"
 
 
@@ -105,9 +106,10 @@ def test_operating_mode_ui_metrics_and_alarm_queue_match_frozen_mode_artifact():
 def test_selected_catboost_shap_logit_reconstructs_saved_component_score():
     report, predictions, bundle = _artifacts()
     selected = report["selected_model"]
-    if "catboost" not in selected:
+    components=[key for key,model in bundle['model'].models.items() if type(model).__module__.startswith('catboost')]
+    if not components:
         pytest.skip("The frozen candidate does not use CatBoost")
-
+    selected=components[0]
     model = bundle["model"].models[selected]
     row = predictions.loc[predictions.detector.eq(selected)].iloc[0]
     features = row[bundle["model"].feature_columns[selected]].to_frame().T
@@ -127,6 +129,18 @@ def test_selected_catboost_shap_logit_reconstructs_saved_component_score():
     assert 0 < len(explanation) <= 10
     assert set(explanation.columns) == {"alan", "özellik", "değer", "model_katkısı"}
     assert set(explanation["özellik"]) <= set(features.columns)
+
+
+def test_explicit_control_explanation_contains_conditions_without_fake_shap():
+    _,predictions,bundle=_artifacts()
+    if 'reference_consistency' not in bundle['model'].models:
+        pytest.skip('Released model has no explicit reference control')
+    rows=predictions.loc[predictions.detector.eq('reference_consistency')]
+    assert len(rows)>0
+    from ledger_benchmark.ui import explain_component
+    explanation=explain_component(rows.iloc[0],bundle)
+    assert 'kontrol' in explanation
+    assert 'model_katkısı' not in explanation
 
 
 def test_h1_saved_entries_score_same_after_freeze_without_labels_and_after_row_shuffle():

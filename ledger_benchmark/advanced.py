@@ -24,6 +24,14 @@ CANDIDATES = ['previous_lightgbm', 'context_lightgbm', 'context_catboost_sqrt',
               'context_catboost_balanced', 'specialists_max', 'baseline_specialists_max']
 
 
+def save_bundle(bundle, path):
+    """Publish a complete bundle atomically so readers never see a partial file."""
+    path = Path(path)
+    temporary = path.with_name(path.name + '.partial')
+    joblib.dump(bundle,temporary)
+    temporary.replace(path)
+
+
 @dataclass
 class FrozenScoreModel:
     """Fixed score computation; type labels are never needed at inference."""
@@ -81,6 +89,12 @@ def transform(lines, bundle, *, as_of=None):
     cutoff = pd.Timestamp(as_of) if as_of is not None else _availability(lines).max()
     context = build_context_features(lines, bundle['context_reference'], as_of=cutoff)
     features = base.join(context, how='left', validate='one_to_one')
+    if 'peer_reference' in bundle:
+        from .peers import build_peer_features
+        features = features.join(build_peer_features(lines, bundle['peer_reference']), validate='one_to_one')
+    if 'relation_reference' in bundle:
+        from .relations import build_relation_features
+        features = features.join(build_relation_features(lines, bundle['relation_reference'], as_of=cutoff), validate='one_to_one')
     if features.isna().any().any() or not np.isfinite(features.to_numpy(float)).all():
         raise ValueError('Incomplete or non-finite ledger context features')
     return features.loc[:, bundle['feature_columns']]
@@ -203,7 +217,7 @@ def develop(root, output):
             'training_seconds': time.monotonic() - started}
     (output / 'development.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
     bundle.update(model=candidates[selected], model_name=selected, threshold=plan['threshold'])
-    joblib.dump(bundle, output / 'models.joblib')
+    save_bundle(bundle, output / 'models.joblib')
     joblib.dump(candidates, output / 'candidate_models.joblib')
     val_export = pd.DataFrame({'entry_id': val_x.index, 'label': y_val, 'marking': types_val, **scores})
     val_export.to_parquet(output / 'validation_scores.parquet', index=False)
@@ -225,6 +239,9 @@ def finalize(root, output):
     partitions = _partitions(lines)
     history = lines.loc[lines.posting_id.isin(partitions['validation'])].drop(columns=['label', 'marking'])
     bundle['context_reference'] = with_history(bundle['context_reference'], history)
+    if 'relation_reference' in bundle:
+        from .relations import with_history as add_relation_history
+        bundle['relation_reference'] = add_relation_history(bundle['relation_reference'], history)
     test = lines.loc[lines.posting_id.isin(partitions['test'])].copy()
     cutoff = _availability(test).max()
     # Retrospective audit sees only completed records available by this cutoff.
@@ -235,7 +252,7 @@ def finalize(root, output):
     predictions['label'], predictions['marking'] = y, markings
     predictions.to_parquet(output / 'predictions.parquet', index=False)
     predictions.to_csv(output / 'predictions.csv', index=False, encoding='utf-8-sig')
-    joblib.dump(bundle, output / 'models.joblib')
+    save_bundle(bundle, output / 'models.joblib')
     old = json.loads((root / 'outputs/ledger2026/benchmark.json').read_text(encoding='utf-8'))
     report = {'dataset': old['dataset'], 'protocol': old['protocol'],
               'selected_model': plan['selected_model'], 'thresholds': {plan['selected_model']: threshold},
@@ -252,6 +269,11 @@ def finalize(root, output):
                   'Specialists use publisher markings as training targets; no true markings are used to route inference.',
                   'H1 validation has few examples per rare type; selection can overfit this period.',
                   'The same previously evaluated H2 period is reused; no untouched external validation is claimed.']}
+    if 'reference_consistency' in bundle['model'].models:
+        report['limitations'].append('Explicit reference control had only two H1 positives and no H1 false positives; this small support is not proof of fraud precision in another setting.')
+        report['reference_control_h1_support'] = plan['control_support_h1']
+    from .review_metrics import review_profile
+    report['review_budgets'] = review_profile(predictions.entry_id, y, markings, predictions.score)
     (output / 'benchmark.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     text = '# System 1 — Bağlam ve referans ilişkileri\n\n'
     text += f"Seçilen model: **{plan['selected_model']}**; eşik {threshold:.6f}. Seçim yalnız 2023 eğitim / 2024 H1 doğrulama ile yapıldı. H2 daha önce kullanılmış geliştirme değerlendirmesidir.\n\n"
@@ -264,8 +286,8 @@ def finalize(root, output):
     return report
 
 
-def add_operating_modes(output):
-    """Freeze practical operating policies using H1 scores, then measure reused H2."""
+def freeze_operating_modes(output):
+    """Persist all operating thresholds from H1 before any evaluation outcomes."""
     plan = json.loads((output / 'development.json').read_text(encoding='utf-8'))
     val = pd.read_parquet(output / 'validation_scores.parquet')
     name = plan['selected_model']
@@ -273,11 +295,15 @@ def add_operating_modes(output):
     precision, recall, thresholds = precision_recall_curve(y, scores)
     modes = {'balanced': {'name': 'Dengeli', 'threshold': plan['threshold'],
                            'selection': 'Maximum H1 validation F1, selected with the model'}}
+    balanced = _metrics(y,scores,plan['threshold'])
+    already_feasible = balanced['meets_precision_recall_90']
+    coverage_target = min(.99,max(.95,balanced['recall']+.02)) if already_feasible else .90
+    precision_target = min(.999,max(.98,balanced['precision']+.01)) if already_feasible else .90
     # The policy targets are fixed, rather than selected from H2 performance.
     for key, label, pool, priority in [
-        ('coverage', 'Kapsamlı inceleme', np.flatnonzero(recall[:-1] >= .90),
+        ('coverage', 'Kapsamlı inceleme', np.flatnonzero((recall[:-1] >= coverage_target) & (thresholds <= plan['threshold'])),
          lambda i: (precision[i], recall[i], thresholds[i])),
-        ('precision', 'Az yanlış alarm', np.flatnonzero(precision[:-1] >= .90),
+        ('precision', 'Az yanlış alarm', np.flatnonzero((precision[:-1] >= precision_target) & (thresholds >= plan['threshold'])),
          lambda i: (recall[i], precision[i], thresholds[i])),
     ]:
         pool = [int(i) for i in pool if int(np.sum((scores >= thresholds[i]) & (y == 1))) >= 10]
@@ -285,16 +311,33 @@ def add_operating_modes(output):
             continue
         i = max(pool, key=priority)
         modes[key] = {'name': label, 'threshold': float(thresholds[i]),
-                      'selection': 'H1 validation: recall >=90%, maximize precision' if key == 'coverage'
-                      else 'H1 validation: precision >=90%, maximize recall; minimum10 true hits'}
+                      'target': coverage_target if key=='coverage' else precision_target,
+                      'selection': f'H1 validation: recall >={coverage_target:.4f}, maximize precision; threshold no higher than balanced' if key == 'coverage'
+                      else f'H1 validation: precision >={precision_target:.4f}, maximize recall; threshold no lower than balanced; minimum10 true hits'}
     for value in modes.values():
         value['validation'] = _metrics(y, scores, value['threshold'])
     frozen = {'selected_model': name, 'modes': modes, 'source': 'H1 validation scores only',
               'scope': 'Additional exploratory operating policies; H2 was previously inspected, not pristine blind testing',
+              'validation_scores_sha256': hashlib.sha256((output / 'validation_scores.parquet').read_bytes()).hexdigest(),
               'test_scores_used_for_threshold_selection': False}
     path = output / 'operating_points.json'
     path.write_text(json.dumps(frozen, ensure_ascii=False, indent=2), encoding='utf-8')
-    # Only after writing this freeze do the measured test scores enter this step.
+    bundle = joblib.load(output / 'models.joblib')
+    bundle['operating_thresholds'] = {k:value['threshold'] for k,value in modes.items()}
+    save_bundle(bundle,output / 'models.joblib')
+    return frozen
+
+
+def add_operating_modes(output):
+    """Measure pre-frozen H1 operating policies on reused H2."""
+    path = output / 'operating_points.json'
+    frozen = json.loads(path.read_text(encoding='utf-8')) if path.exists() else freeze_operating_modes(output)
+    plan = json.loads((output / 'development.json').read_text(encoding='utf-8'))
+    if frozen['selected_model'] != plan['selected_model'] or frozen['modes']['balanced']['threshold'] != plan['threshold']:
+        raise ValueError('Operating policy does not match the frozen development model')
+    if frozen.get('validation_scores_sha256') and frozen['validation_scores_sha256'] != hashlib.sha256((output / 'validation_scores.parquet').read_bytes()).hexdigest():
+        raise ValueError('Validation scores changed after operating policies were frozen')
+    modes = frozen['modes']
     predictions = pd.read_parquet(output / 'predictions.parquet')
     report = json.loads((output / 'benchmark.json').read_text(encoding='utf-8'))
     evaluated = {}
@@ -308,7 +351,7 @@ def add_operating_modes(output):
     (output / 'benchmark.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     bundle = joblib.load(output / 'models.joblib')
     bundle['operating_thresholds'] = {k: value['threshold'] for k, value in modes.items()}
-    joblib.dump(bundle, output / 'models.joblib')
+    save_bundle(bundle, output / 'models.joblib')
     with (output / 'report.md').open('a', encoding='utf-8') as handle:
         handle.write('\n\n## Doğrulamadan seçilen çalışma noktaları\n\n')
         handle.write('| Mod | VAL P / R | Test P / R | TP / FP / FN | Eşik |\n|---|---|---|---|---|\n')

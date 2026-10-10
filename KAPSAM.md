@@ -25,7 +25,7 @@ Ana kaynak [DIB General Ledger 2026](https://doi.org/10.5281/zenodo.22014653): t
 | M7 | Yayıncının gölge banka hesabı senaryosu |
 | M8 | Yanlış bağlantılı mahsuplaşma |
 
-Bunlar yayıncının senaryo etiketleridir. Hafta sonu, yüksek tutar veya geç giriş tek başına hile/ihlal kanıtı değildir. Bütün türlerde eşit başarı elde edilmedi; özellikle M8 için az örnek ve zayıf tespit vardır. Tür sonuçları ve kaçırılan fişler ayrıca gösterilir.
+Bunlar yayıncının senaryo etiketleridir. Hafta sonu, yüksek tutar veya geç giriş tek başına hile/ihlal kanıtı değildir. Bütün türlerde eşit başarı elde edilmedi; özellikle M8 için örnek sayısı çok azdır. Yeni sürümdeki tutarlılık kontrolünün doğrulama desteği yalnız iki alarmdır; nadir tür başarısı ayrıca sınanmalıdır. Tür sonuçları ve kaçırılan fişler ayrı gösterilir.
 
 ## İlk aşamanın teslimatı
 
@@ -36,6 +36,8 @@ Bunlar yayıncının senaryo etiketleridir. Hafta sonu, yüksek tutar veya geç 
 - Kaynak, tarih ayrımı, özellikler, model/eşik seçimi ve sınırlara ilişkin tekrar üretilebilir deney kaydı.
 
 2023 eğitim, 2024 ilk yarı doğrulama, ikinci yarı değerlendirmedir. İkinci yarı geliştirme sırasında görüldüğünden mevcut sonuçlar yeni kör test değildir. Yeni bağımsız değerlendirme ve uzman incelemesi, gerçek kullanım başarısı iddiasından önce tamamlanmalıdır. Yeni test hazırlanırken model/eşik ve kabul ölçütleri test sonuçları açılmadan sabitlenir.
+
+Yayıncının sabitlenmiş veri üreticisi farklı rastgele seed değerleriyle ayrıca çalıştırılır. Model ve eşikler değiştirilmez; tahminler ayrı etiket dosyası açılmadan kaydedilir. Bu, aynı şirket profili ve üretici içindeki dayanıklılık deneyidir; gerçek şirket veya şirketler arası aktarım testi değildir.
 
 ## Yardımcı deneyler ve sonraki aşama
 

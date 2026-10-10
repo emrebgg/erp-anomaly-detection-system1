@@ -9,10 +9,15 @@ import pandas as pd
 import streamlit as st
 
 from .advanced import TYPE_NAMES, score_batch
+from .artifacts import active_output
 
 FIELDS = ['posting_id', 'document_date', 'posting_date', 'entered_date', 'gl_account',
           'amount', 'cd_flag', 'user', 'tax_rate', 'ref_id']
 FIELD_LABELS = {'context_ref_unknown_count': 'Çözülemeyen referans sayısı',
+                'relation_inbound_degree': 'Bu fişe bağlı kaynak fiş sayısı',
+                'relation_outgoing_pair_unseen_count': 'Eğitimde görülmeyen bağlantı örüntüsü sayısı',
+                'peer_signature_lag_delta': 'Benzer hesap yönlerine göre gecikme sapması (gün)',
+                'peer_users_weekday_surprisal': 'Kullanıcının gün örüntüsünden sapma',
                 'context_ref_amount_changed_fraction': 'Bağlantılı tutar uyuşmazlığı oranı',
                 'context_ref_user_jaccard_mean': 'Bağlantılı kullanıcı benzerliği',
                 'context_ref_text_equal_fraction': 'Bağlantılı açıklama eşitliği',
@@ -39,6 +44,10 @@ def explain_component(row, bundle):
     model = bundle['model'].models[detector]
     keys = bundle['model'].feature_columns[detector]
     features = pd.DataFrame([{k: row[k] for k in keys}])
+    if detector == 'reference_consistency':
+        return pd.DataFrame({'alan':[FIELD_LABELS.get(k,k) for k in keys], 'özellik':keys,
+                             'değer':[float(row[k]) for k in keys],
+                             'kontrol':'Çözülen referanslarda ortak hesap yok ve tutar farkı var'})
     if type(model).__module__.startswith('catboost'):
         from catboost import Pool
         contributions = model.get_feature_importance(Pool(features), type='ShapValues')[0]
@@ -72,13 +81,13 @@ def show_entry(result, bundle, raw, key, *, audit_as_of=None):
     st.caption('Bilinmeyen referans, kayıt geçmişinin eksik olabileceğini gösterir. Tek başına hile kanıtı sayılmaz.')
     with st.expander('Modelin karar katkıları'):
         st.dataframe(explain_component(row, bundle), hide_index=True, width='stretch')
-        st.caption('Katkılar en yüksek skoru veren modelin log-odds değerine aittir; hukuki gerekçe değildir. Birleşim diğer kanalları da puanlar.')
+        st.caption('Öğrenilen modellerde katkılar log-odds değerine aittir. Açık tutarlılık kontrolünde tetikleyen koşullar gösterilir. Bu açıklamalar hukuki gerekçe değildir.')
     if audit_as_of:
         st.caption('Bu denetimde bilgi kesim zamanı: ' + str(audit_as_of))
 
 
 def render(root):
-    output = root / 'outputs/ledger2026_advanced'
+    output = active_output(root)
     st.set_page_config(page_title='System 1 · Muhasebe fişleri', page_icon='🔎', layout='wide')
     st.title('Muhasebe fişlerinde anomali incelemesi')
     st.caption('İlk aşamanın kapsamı: muhasebe fişleri, hesap/tutar/zaman/kullanıcı örüntüleri ve fişler arasındaki referans ilişkileri.')
@@ -168,6 +177,19 @@ def render(root):
         st.write('Doğrulama dönemiyle model seçimi')
         st.dataframe(pd.DataFrame({k: {f: v[f] for f in ['precision', 'recall', 'f1', 'threshold']} for k, v in report['validation_metrics'].items()}).T, width='stretch')
         st.json(active.get('confidence_95', report['confidence_95']))
+        if report.get('review_budgets'):
+            st.write('Sabit inceleme bütçesinde tespit ve tür kapsamı')
+            st.dataframe(pd.DataFrame([{k:v for k,v in item.items() if k!='per_type'}
+                                      for item in report['review_budgets']]),hide_index=True,width='stretch')
+        replica_path=output/'replication.json'
+        if replica_path.exists():
+            replica=json.loads(replica_path.read_text(encoding='utf-8'))
+            st.write('Yeni rastgele koşuda sabit model değerlendirmesi')
+            st.caption('Aynı yayıncı üreticisi, yeni rastgele tohum. Şirket değişimi veya gerçek veri doğrulaması değildir; bu sonuçla model/eşik yeniden seçilmedi.')
+            st.caption(f"Seed {replica['seed']} · {replica['documents']:,} tam fiş / {replica['positives']} anomali · iki yıllık ayrı üretim; H2 paydasıyla birleştirilmedi.")
+            st.dataframe(pd.DataFrame([{'yaklaşım':v['name'],**v['test']}
+                                      for v in replica['operating_modes'].values()]),hide_index=True,width='stretch')
+            st.dataframe(pd.DataFrame(replica['operating_modes'][mode]['per_type']),hide_index=True,width='stretch')
         for limitation in report['limitations']:
             st.caption(limitation)
         st.download_button('Deney raporu indir', (output / 'report.md').read_bytes(), 'CONTEXT_REPORT.md', 'text/markdown')
