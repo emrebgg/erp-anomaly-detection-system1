@@ -2,7 +2,7 @@
 
 Satın alma ve muhasebe kayıtlarında incelemeye değer işlemleri bulan, sonuçlarını kaynak kayıtlarla birlikte gösteren **çalışan araştırma prototipi**. Streamlit arayüzü, süreç kontrolleri, makine öğrenmesi modelleri, insan inceleme kuyruğu ve etiketsiz CSV analizi içerir. Bu sürümde System 2, LLM ve mevzuat gerekçelendirme uygulanmamıştır.
 
-Projenin amacı yüksek precision ve recall elde etmektir. **İkisini birden %90'a çıkarma hedefi mevcut deneylerde karşılanmadı.** Aşağıdaki sayılar ölçülen sonuçlardır; doğrulanmış gerçek şirket hilesi veya Türk mevzuatı ihlali oranları değildir.
+Projenin amacı yüksek precision ve recall elde etmektir. **İkisini birden %90'a çıkarma hedefi mevcut deneylerde karşılanmadı.** Yeni bağlamlı CatBoost'un dengeli çalışma noktası %96,6 precision / %85,6 recall; kapsamlı inceleme noktası %89,2 precision / %93,4 recall üretir. Aşağıdaki sayılar ölçülen sonuçlardır; doğrulanmış gerçek şirket hilesi veya Türk mevzuatı ihlali oranları değildir.
 
 ## Hızlı başlangıç
 
@@ -14,10 +14,11 @@ cd erp-anomaly-detection-system1
 uv venv --python 3.13 .venv
 uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 .\.venv\Scripts\python.exe ledger2026.py
+.\.venv\Scripts\python.exe ledger_advanced.py
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-`http://127.0.0.1:8501/?view=ledger2026` adresi muhasebe benchmark'ını açar. `ledger2026.py` [Zenodo'daki](https://doi.org/10.5281/zenodo.22014653) yaklaşık 31 MB veri dosyasını indirir, yayıncı MD5 değeri ve boyutuyla doğrular, modelleri eğitir ve yerel `outputs/ledger2026/` sonuçlarını üretir. İlk çalıştırma internet, disk alanı ve model eğitimi için birkaç dakika gerektirir. `outputs/` ve indirilen veriler GitHub'a yüklenmez; her makinede yeniden üretilir.
+`http://127.0.0.1:8501/?view=context` adresi yeni işlem denetimini açar. `ledger2026.py` [Zenodo'daki](https://doi.org/10.5281/zenodo.22014653) yaklaşık 31 MB veri dosyasını indirir, yayıncı MD5 değeri ve boyutuyla doğrular ve önceki benchmark'ı üretir. `ledger_advanced.py` bağlamlı modelleri, sabit çalışma noktalarını ve etiketsiz örnek dosyasını `outputs/ledger2026_advanced/` altında oluşturur. İlk çalıştırma internet, disk alanı ve model eğitimi için birkaç dakika gerektirir. `outputs/` ve indirilen veriler GitHub'a yüklenmez; her makinede yeniden üretilir.
 
 Linux/macOS üzerinde sanal ortamın Python yolu `.venv/bin/python` olur. `run_demo.ps1` yalnız Windows içindir.
 
@@ -34,19 +35,42 @@ BPI gerçek logundaki inceleme adayları için uzman doğrulaması bulunmadığ�
 
 ## Ölçülen sonuçlar
 
-9 Ekim 2026'da yerel artefaktlardan okunan sonuçlar:
+10 Ekim 2026'da yerel artefaktlardan okunan sonuçlar:
 
 | Veri / değerlendirme birimi | Model | Testte pozitif / toplam | Doğru tespit | Yanlış alarm | Kaçırılan | Precision | Recall |
 |---|---|---:|---:|---:|---:|---:|---:|
 | DIB muhasebe · belge | LightGBM | 229 / 27.939 | 173 | 39 | 56 | **%81,6** | **%75,5** |
+| DIB bağlam · dengeli | CatBoost | 229 / 27.939 | 196 | 7 | 33 | **%96,6** | **%85,6** |
+| DIB bağlam · kapsamlı inceleme | CatBoost | 229 / 27.939 | 214 | 26 | 15 | **%89,2** | **%93,4** |
+| DIB bağlam · az yanlış alarm | CatBoost | 229 / 27.939 | 175 | 1 | 54 | %99,4 | %76,4 |
 | ERPsim `fraud_3` · satır | CatBoost | 86 / 37.407 | 42 | 10 | 44 | %80,8 | %48,8 |
 | ERPsim `fraud_3` · belge | CatBoost | 14 / 10.207 | 8 | 3 | 6 | %72,7 | %57,1 |
 
-Precision, işaretlenen kayıtların ne kadarının etiketli anomali olduğunu; recall, etiketli anomalilerin ne kadarının yakalandığını gösterir. **Paydadan normal kayıt çıkarmadık.** Muhasebe modelinin belge bazında %95 bootstrap aralığı precision için %76,9–%86,6, recall için %70,3–%81,2'dir. Bu aralık farklı şirketlere aktarım belirsizliğini kapsamaz.
+Precision, işaretlenen kayıtların ne kadarının etiketli anomali olduğunu; recall, etiketli anomalilerin ne kadarının yakalandığını gösterir. **Paydadan normal kayıt çıkarmadık.** Önceki LightGBM modelinin belge bazında %95 bootstrap aralığı precision için %76,9–%86,6, recall için %70,3–%81,2'dir. Yeni modelin her çalışma noktasına ait aralıklar değerlendirme ekranında ve `benchmark.json` içinde gösterilir. Bu aralıklar farklı şirketlere aktarım belirsizliğini kapsamaz.
 
-Tür kırılımı toplam skordan daha açıklayıcıdır: muhasebe testindeki **M3 türünden 32 kaydın yalnız biri**, **M8 türünden beş kaydın hiçbiri** yakalandı. Normal eğitim kayıtlarının zaman sınırından türetilen ek kural, doğrulamada yanlış alarmları artırdığı için seçilmedi. Arayüz kaçırılan kayıtları ve yanlış alarmları ayrı gösterir.
+Tür kırılımı toplam skordan daha açıklayıcıdır: önceki LightGBM **M3 türünden 32 kaydın yalnız birini**, **M8 türünden beş kaydın hiçbirini** yakaladı. Yeni modelin kapsamlı modu sırasıyla 27 ve 1 kayıt yakalar. Normal eğitim kayıtlarının zaman sınırından türetilen ek kural, doğrulamada yanlış alarmları artırdığı için seçilmedi. Arayüz kaçırılan kayıtları ve yanlış alarmları ayrı gösterir.
 
 ## Deney düzeni ve sızıntı kontrolleri
+
+### Yeni: işlem bağlamı ve referans ilişkileri
+
+`http://127.0.0.1:8501/?view=context` yeni işlem inceleme ekranını açar. `ledger_advanced.py`, önceki muhasebe modellerini ve raporlarını koruyarak `outputs/ledger2026_advanced/` altında yeni bir deney üretir. Altı sabit aile karşılaştırılır: önceki LightGBM, bağlamlı LightGBM, iki sınıf ağırlığıyla CatBoost, sekiz tür sınıflandırıcısının maksimumu ve önceki model ile bu tür modellerinin birleşimi. Tür modelleri yüksek yanlış alarm nedeniyle seçilmedi; `context_catboost_balanced` H1 doğrulamada %88,8 precision / %84,7 recall ile seçildi.
+
+Yeni 21 özellik hesap tutarının yalnız eğitimde öğrenilen medyan/üst yüzdelik referansından sapmasını ve referans verilen kayıtla tutar, kullanıcı, hesap ve açıklama uyuşmasını kapsar. Ham kimlikler ve açıklama kelimeleri modele kodlanmaz; isteğe bağlı `text` yalnız iki bağlantılı kaydın açıklama benzerliğine dönüştürülür. Yayıncı etiketleri ve üretici bayrakları hâlâ özellik değildir.
+
+Bu sürüm **tamamlanmış logların geriye dönük denetimidir**. Eğitim ve doğrulama dönemleri kendi son giriş zamanlarında değerlendirilir. H2 denetiminde eğitim ve zaten gözlenmiş H1 kayıtları ilişki geçmişine eklenir; normlar veya model yeniden eğitilmez. Yalnız açık denetim zamanından önce girilmiş belgeler kullanılabilir. Bir kaynak işlemden sonra giren ama denetim tarihinde mevcut hedef belge kullanılabilir; bu, işlem anında çalışan akış modeli değildir. Geçmiş veya açıklama eksikse ilişkisel anomaliler kaçabilir; çözülemeyen referans tek başına hile kanıtı değildir.
+
+Model seçimi/eşiği `development.json` içinde, üç çalışma noktası ayrıca `operating_points.json` içinde sabitlenir. Dengeli mod H1 F1; kapsamlı mod H1 recall en az %90 iken en yüksek precision; az yanlış alarm modu H1 precision en az %90 iken en yüksek recall kullanır. Son iki mod H2'nin daha önce görüldüğü geliştirme aşamasında eklenmiştir; eşikleri H2'den seçilmediği hâlde yeni kör test sayılmaz. İsteklenen %90/%90 hedefi hiçbir noktada birlikte sağlanmadı.
+
+Kapsamlı mod M3 gecikmiş girişlerin 27/32'sini, M2 nakit çıkışlarının 14/14'ünü bulur; M8 bağlantılı mahsuplaşmada 1/5 ile kör nokta sürer. Tür adları [yayıncı benchmark çalışmasındaki](https://arxiv.org/abs/2610.06133) tanımlardır; modelin seçtiği kanal doğrulanmış tür/ihlal anlamına gelmez.
+
+```powershell
+.\.venv\Scripts\python.exe ledger_advanced.py --phase develop
+.\.venv\Scripts\python.exe ledger_advanced.py --phase finalize
+.\.venv\Scripts\python.exe ledger_advanced.py --phase operating
+.\.venv\Scripts\python.exe analyze_ledger.py yeni_islemler.csv --mode coverage --as-of "2024-06-30 23:59:59" --output outputs/yeni_muhasebe
+# İsteğe bağlı --history gecmis_kayitlar.csv, yalnız ilişki araması için geçmiş ekler.
+```
 
 ### Muhasebe 2026
 
@@ -74,7 +98,7 @@ Tam gerçek XES logu süreç türüne göre okunur: invoice-after-GR, invoice-be
 
 ## Arayüzde neler var?
 
-`app.py` içindeki yan menü altı çalışma alanı sunar:
+`app.py` içindeki yan menü yedi çalışma alanı sunar:
 
 1. **BPI 2019:** gerçek satın alma olay akışı, süreç kontrolleri, inceleme kuyruğu, insan inceleme kayıtları ve System 2 için dışa aktarılabilen kanıt paketi.
 2. **Muhasebe 2026:** kronolojik belge sonuçları, anomali türleri, yanlış alarm/kaçırılan kayıtlar, model katkıları ve etiketsiz CSV analizi.
@@ -82,6 +106,7 @@ Tam gerçek XES logu süreç türüne göre okunur: invoice-after-GR, invoice-be
 4. **ERPsim ilk benchmark:** önceki bağımsız yayıncı etiketi deneyi.
 5. **Veri setleri:** veri seçimi ve lisans notları.
 6. **Satış demosu:** [SALES_DEMO.md](SALES_DEMO.md) içindeki sentetik örnek.
+7. **İşlem denetimi · Bağlam ve referanslar:** üç sabit inceleme yaklaşımı, kayıt ve ilişki kanıtları, model katkıları ve etiketsiz CSV analizi.
 
 SHAP katkıları **model skorunu** açıklar; hukuki gerekçe veya nedensellik kanıtı değildir. Skorlar kalibre edilmiş hile olasılığı değildir. Arayüzdeki etiketler inceleme sırasında isteğe bağlı gösterilir; çıkarım girdisi değildir.
 
@@ -92,6 +117,9 @@ Tek tek çalıştırma, öğretim üyesine gösterilecek akışı hazırlamanın
 ```powershell
 # Önce büyük sentetik muhasebe benchmark'ı
 .\.venv\Scripts\python.exe ledger2026.py
+
+# Bağlamlı işlem denetimi, üç çalışma noktası ve etiketsiz örnek
+.\.venv\Scripts\python.exe ledger_advanced.py
 
 # Bağımsız ERPsim koşuları; yaklaşık 190 MiB arşiv indirilir
 .\.venv\Scripts\python.exe erpsim.py
@@ -109,7 +137,7 @@ Tek tek çalıştırma, öğretim üyesine gösterilecek akışı hazırlamanın
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-`run_demo.ps1` eksik artefaktları üretip arayüzü başlatır. `run_demo.ps1 -Rebuild` bütün deneyleri yeniden çalıştırır; uzun sürebilir. İndirilen ham dosyalar yerel önbellekte tutulur. BPI yayıncı MD5 değeriyle; muhasebe CSV'si yayıncı MD5 ve boyutuyla; ERPsim arşivi yerelde sabitlenen SHA256 ve iç CSV eşleşmesiyle doğrulanır. ERPsim arşiv hash'i yayıncı tarafından verilmiş hash olarak sunulmaz. ERPsim kaynak README'sinde açık yeniden dağıtım lisansı bulunmadığından ham dosyalar depoda yoktur.
+`run_demo.ps1` eksik artefaktları üretip arayüzü başlatır. `run_demo.ps1 -Rebuild` beş deneyin tamamını yeniden çalıştırır; uzun sürebilir. İndirilen ham dosyalar yerel önbellekte tutulur. BPI yayıncı MD5 değeriyle; muhasebe CSV'si yayıncı MD5 ve boyutuyla; ERPsim arşivi yerelde sabitlenen SHA256 ve iç CSV eşleşmesiyle doğrulanır. ERPsim arşiv hash'i yayıncı tarafından verilmiş hash olarak sunulmaz. ERPsim kaynak README'sinde açık yeniden dağıtım lisansı bulunmadığından ham dosyalar depoda yoktur.
 
 Geliştirilmiş ERPsim model seçimini `--phase develop` ile hazırlayıp `--phase finalize` ile dondurulmuş kararı değerlendirebilirsiniz. Son dönemin daha önce görüldüğü gerçeği bu ayrımdan sonra da geçerlidir.
 
@@ -145,6 +173,8 @@ Bu komut `rows.csv`, `documents.csv` ve `summary.json` üretir. ERPsim modeli ge
 |---|---|
 | `app.py`, `erp_benchmark/*_ui.py`, `procurement/ui.py` | Streamlit ekranları |
 | `ledger_benchmark/core.py`, `ledger2026.py` | Muhasebe verisi, özellikler, zaman ayrımı, modeller ve rapor |
+| `ledger_benchmark/context.py`, `ledger_benchmark/advanced.py`, `ledger_advanced.py` | Zamanı belirtilmiş ilişki denetimi, bağlamlı modeller ve çalışma noktaları |
+| `ledger_benchmark/ui.py`, `analyze_ledger.py` | İşlem inceleme ekranı ve etiketsiz muhasebe CSV çıkarımı |
 | `erp_benchmark/advanced.py`, `erp_benchmark/inference.py` | ERPsim gelişmiş model seçimi ve etiketsiz çıkarım |
 | `erp_benchmark/pipeline.py`, `erpsim.py` | İlk ERPsim karşılaştırması |
 | `procurement/`, `bpi2019.py` | BPI XES indirme, süreç analizi, deney ve insan incelemesi |
@@ -161,7 +191,7 @@ Bu komut `rows.csv`, `documents.csv` ve `summary.json` üretir. ERPsim modeli ge
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Son yerel çalıştırmada **61 test geçti**. Testler belge bütünlüğü, tarih ayrımı, etiket/metadata sızıntısı, geçersiz CSV alanlarının reddi, kayıtlı modelle ham satırların yeniden puanlanması, SHAP toplamsallığı ve arayüz kuyruklarını kapsar. İndirilen veri/model artefaktları yoksa bunlara dayanan testler atlanabilir; `61 passed` sonucu bu bilgisayardaki artefaktlarla alındı.
+Son yerel çalıştırmada **79 test geçti**. Testler belge bütünlüğü, tarih ayrımı, etiket/metadata sızıntısı, geçersiz CSV alanlarının reddi, denetim zamanından sonraki referansların dışlanması, kayıtlı modelle ham satırların yeniden puanlanması, SHAP toplamsallığı ve üç çalışma noktasındaki arayüz kuyruklarını kapsar. İndirilen veri/model artefaktları yoksa bunlara dayanan testler atlanabilir; `79 passed` sonucu bu bilgisayardaki artefaktlarla alındı.
 
 Bu prototipte gerçek şirket etiketleri yoktur. Yüksek sonuçlar sadece ilgili veri üreticisinin tanımladığı senaryolar için geçerlidir; mevzuata uygunluk kararı değildir. VUK, KDV, MASAK ve ileride TTK/KGK/TMS/TFRS için hukuki kural eşlemesi, belge kanıtı ve uzman onayı ayrıca geliştirilmelidir. System 2/LLM açıklaması ileriki aşamadır.
 

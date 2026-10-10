@@ -96,7 +96,7 @@ def render(root):
         if upload and st.button('Muhasebe belgelerini analiz et', type='primary'):
             try:
                 from ledger_benchmark.core import score_batch
-                lines = pd.read_csv(io.BytesIO(upload.getvalue()), sep=None, engine='python', dtype={'posting_id': str, 'ref_id': str})
+                lines = pd.read_csv(io.BytesIO(upload.getvalue()), sep=None, engine='python', encoding='utf-8-sig', dtype={'posting_id': str, 'ref_id': str})
                 if len(lines) > 300000:
                     raise ValueError('En fazla 300.000 posting satırı yüklenebilir.')
                 with st.spinner('Muhasebe belgeleri hesaplanıyor…'):

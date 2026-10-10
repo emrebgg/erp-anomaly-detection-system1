@@ -18,6 +18,10 @@ if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026\benchmark.json')
     & '.\.venv\Scripts\python.exe' ledger2026.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
+if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_advanced\benchmark.json')) {
+    & '.\.venv\Scripts\python.exe' ledger_advanced.py
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
 if (Get-NetTCPConnection -LocalPort 8501 -State Listen -ErrorAction SilentlyContinue) {
     Write-Host '8501 portunda sunucu zaten acik. Arayuz: http://127.0.0.1:8501/'
     return
