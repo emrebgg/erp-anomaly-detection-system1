@@ -29,8 +29,10 @@ def validate_policies(bundle, policies):
         raise ValueError('Replication model/thresholds do not match the frozen operating policies')
 
 
-def evaluate(root, output, replica_dir=None):
+def evaluate(root, output, replica_dir=None, tag=None):
+    """Score one replica once; ``tag`` keeps an additional seed beside the primary one."""
     data=replica_dir or root/'outputs/ledger_replica'
+    stem='replication' if tag is None else f'replication_{tag}'
     manifest=json.loads((data/'replica_manifest.json').read_text(encoding='utf-8'))
     model_path=output/'models.joblib'
     plan_path=output/'development.json'
@@ -52,7 +54,7 @@ def evaluate(root, output, replica_dir=None):
             'scope':'unseen random realization of same publisher generator; same company profile/roster; no company-transfer or real-fraud claim',
             'selection_using_replication_outcomes':False,'unit':'complete journal entry',
             'period':'full two-year replicated ledger; retrospective at latest entered_date'}
-    freeze_path=output/'replication_freeze.json'
+    freeze_path=output/f'{stem}_freeze.json'
     frozen_before = freeze_path.exists()
     if frozen_before:
         previous=json.loads(freeze_path.read_text(encoding='utf-8'))
@@ -60,8 +62,8 @@ def evaluate(root, output, replica_dir=None):
             raise ValueError('Replication was already frozen with different model/data; no silent retuning')
     else:
         freeze_path.write_text(json.dumps(frozen,indent=2),encoding='utf-8')
-    if (output/'replication.json').exists():
-        return json.loads((output/'replication.json').read_text(encoding='utf-8'))
+    if (output/f'{stem}.json').exists():
+        return json.loads((output/f'{stem}.json').read_text(encoding='utf-8'))
     features=pd.read_csv(feature_path,sep=';',dtype={'posting_id':str,'ref_id':str})
     if FORBIDDEN & set(features):
         raise ValueError('Outcome columns are present in the raw replication input')
@@ -70,7 +72,7 @@ def evaluate(root, output, replica_dir=None):
     print('Scoring label-free replica at '+str(cutoff),flush=True)
     scores=score_batch(features,bundle,as_of=cutoff)
     # Persist predictions before opening the outcome sidecar.
-    prediction_path=output/'replication_scores.parquet'
+    prediction_path=output/f'{stem}_scores.parquet'
     scores[['entry_id','score','flag']].to_parquet(prediction_path,index=False)
     labels=pd.read_csv(label_path,sep=';',dtype={'posting_id':str})
     if len(features)!=len(labels) or not features.posting_id.equals(labels.posting_id):
@@ -84,6 +86,6 @@ def evaluate(root, output, replica_dir=None):
         report['operating_modes'][key]={'name':value['name'],'threshold':threshold,
                                         'test':_metrics(y,scores.score.to_numpy(),threshold),
                                         'per_type':per_type(t,flags),'confidence_95':_confidence(y,flags)}
-    (output/'replication.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    (output/f'{stem}.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:v['test'] for k,v in report['operating_modes'].items()},indent=2),flush=True)
     return report

@@ -4,29 +4,12 @@ import json
 from pathlib import Path
 
 import joblib
-import numpy as np
 import pandas as pd
 import streamlit as st
 
 from .advanced import TYPE_NAMES, score_batch
 from .artifacts import active_output
-
-FIELDS = ['posting_id', 'document_date', 'posting_date', 'entered_date', 'gl_account',
-          'amount', 'cd_flag', 'user', 'tax_rate', 'ref_id']
-FIELD_LABELS = {'context_ref_unknown_count': 'Çözülemeyen referans sayısı',
-                'relation_inbound_degree': 'Bu fişe bağlı kaynak fiş sayısı',
-                'relation_outgoing_pair_unseen_count': 'Eğitimde görülmeyen bağlantı örüntüsü sayısı',
-                'peer_signature_lag_delta': 'Benzer hesap yönlerine göre gecikme sapması (gün)',
-                'peer_users_weekday_surprisal': 'Kullanıcının gün örüntüsünden sapma',
-                'context_ref_amount_changed_fraction': 'Bağlantılı tutar uyuşmazlığı oranı',
-                'context_ref_user_jaccard_mean': 'Bağlantılı kullanıcı benzerliği',
-                'context_ref_text_equal_fraction': 'Bağlantılı açıklama eşitliği',
-                'context_ref_account_jaccard_mean': 'Bağlantılı hesap benzerliği',
-                'context_account_amount_log_delta_max': 'Hesap tutarı referansından en büyük sapma',
-                'entered_document_lag_days': 'Belge–giriş gecikmesi (gün)',
-                'entered_is_weekend_from_date': 'Hafta sonu girişi',
-                'account_unseen_sum': 'Eğitimde görülmeyen hesap satırı',
-                'balance_abs': 'Borç/alacak dengesizliği', 'amount_abs_max': 'En büyük satır tutarı'}
+from .explain import FIELDS, FIELD_LABELS, explain_component  # noqa: F401
 
 
 @st.cache_data(show_spinner=False)
@@ -37,27 +20,6 @@ def read_table(path, modified, kind='parquet'):
 @st.cache_resource(show_spinner=False)
 def read_model(path, modified):
     return joblib.load(path)
-
-
-def explain_component(row, bundle):
-    detector = row['detector']
-    model = bundle['model'].models[detector]
-    keys = bundle['model'].feature_columns[detector]
-    features = pd.DataFrame([{k: row[k] for k in keys}])
-    if detector == 'reference_consistency':
-        return pd.DataFrame({'alan':[FIELD_LABELS.get(k,k) for k in keys], 'özellik':keys,
-                             'değer':[float(row[k]) for k in keys],
-                             'kontrol':'Çözülen referanslarda ortak hesap yok ve tutar farkı var'})
-    if type(model).__module__.startswith('catboost'):
-        from catboost import Pool
-        contributions = model.get_feature_importance(Pool(features), type='ShapValues')[0]
-    else:
-        contributions = np.asarray(model.predict(features, pred_contrib=True))[0]
-    indices = np.argsort(np.abs(contributions[:-1]))[::-1][:10]
-    return pd.DataFrame({'alan': [FIELD_LABELS.get(keys[i], keys[i]) for i in indices],
-                         'özellik': [keys[i] for i in indices],
-                         'değer': [float(row[keys[i]]) for i in indices],
-                         'model_katkısı': contributions[indices]})
 
 
 def show_entry(result, bundle, raw, key, *, audit_as_of=None):
@@ -81,7 +43,7 @@ def show_entry(result, bundle, raw, key, *, audit_as_of=None):
     st.caption('Bilinmeyen referans, kayıt geçmişinin eksik olabileceğini gösterir. Tek başına hile kanıtı sayılmaz.')
     with st.expander('Modelin karar katkıları'):
         st.dataframe(explain_component(row, bundle), hide_index=True, width='stretch')
-        st.caption('Öğrenilen modellerde katkılar log-odds değerine aittir. Açık tutarlılık kontrolünde tetikleyen koşullar gösterilir. Bu açıklamalar hukuki gerekçe değildir.')
+        st.caption('Öğrenilen modellerde katkılar log-odds değerine aittir. Açık kontrollerde tetikleyen koşullar gösterilir. Bu açıklamalar hukuki gerekçe değildir.')
     if audit_as_of:
         st.caption('Bu denetimde bilgi kesim zamanı: ' + str(audit_as_of))
 

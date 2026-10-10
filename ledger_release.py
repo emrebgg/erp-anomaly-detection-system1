@@ -1,4 +1,5 @@
 """Activate a ready ledger artifact using H1 validation alone."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -6,7 +7,7 @@ from pathlib import Path
 from ledger_benchmark.artifacts import ALLOWED
 
 
-def release(root):
+def release(root, prefer=None):
     candidates = []
     for folder in sorted(ALLOWED):
         output = root / 'outputs' / folder
@@ -23,6 +24,17 @@ def release(root):
     folder, plan, validation = max(candidates, key=lambda item: (
         item[2]['precision'] >= .9 and item[2]['recall'] >= .9,
         item[2]['f1'], item[2]['average_precision'], item[0]))
+    tie_break = None
+    if prefer and prefer != folder:
+        counts = lambda metrics: [metrics[key] for key in ('true_positive', 'false_positive', 'false_negative')]
+        tied = [item for item in candidates if item[0] == prefer and counts(item[2]) == counts(validation)]
+        if tied:
+            # H1 cannot separate identical confusion counts; the stated preference is recorded, never silent.
+            tie_break = {'rule_choice': folder, 'preferred': prefer,
+                         'reason': 'identical H1 TP/FP/FN at the frozen thresholds; preference stated by the operator'}
+            folder, plan, validation = tied[0]
+        else:
+            print(f'Preference {prefer} ignored: it is not tied with {folder} on H1')
     output = root / 'outputs' / folder
     manifest = {
         'output_folder': folder, 'selected_model': plan['selected_model'],
@@ -33,6 +45,8 @@ def release(root):
         'model_sha256': hashlib.sha256((output / 'models.joblib').read_bytes()).hexdigest(),
         'ready_candidates': {name: metrics for name, _, metrics in candidates},
     }
+    if tie_break:
+        manifest['tie_break'] = tie_break
     for name in ['ledger_release_plan.json', 'ledger_release.json']:
         target = root / 'outputs' / name
         temporary = target.with_suffix('.partial')
@@ -43,4 +57,6 @@ def release(root):
 
 
 if __name__ == '__main__':
-    release(Path(__file__).resolve().parent)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prefer', help='Artifact folder to activate only if it exactly ties the H1 rule choice on TP/FP/FN')
+    release(Path(__file__).resolve().parent, parser.parse_args().prefer)
