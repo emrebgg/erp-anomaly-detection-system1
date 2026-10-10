@@ -34,15 +34,41 @@ if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_controls\benchma
     & '.\.venv\Scripts\python.exe' ledger_controls.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
-& '.\.venv\Scripts\python.exe' ledger_release.py
+if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_counterparts\benchmark.json')) {
+    & '.\.venv\Scripts\python.exe' ledger_robust.py --counterparts
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_counterparts_controls\benchmark.json')) {
+    & '.\.venv\Scripts\python.exe' ledger_controls.py --counterparts
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_ensemble\benchmark.json')) {
+    & '.\.venv\Scripts\python.exe' ledger_robust.py --ensemble
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_ensemble_controls\benchmark.json')) {
+    & '.\.venv\Scripts\python.exe' ledger_controls.py --ensemble
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+# The preference is applied only if H1 cannot separate it from the rule choice; see README.
+& '.\.venv\Scripts\python.exe' ledger_release.py --prefer ledger2026_ensemble_controls
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($WithReplication) {
-    if (!(Test-Path -LiteralPath '.\outputs\ledger_replica_20261011\journal_entries_20261011_features.csv')) {
-        & '.\.venv\Scripts\python.exe' prepare_ledger_replica.py --seed 20261011
+    foreach ($seed in '20261011', '20261012', '20261013') {
+        if (!(Test-Path -LiteralPath ".\outputs\ledger_replica_$seed\journal_entries_${seed}_features.csv")) {
+            & '.\.venv\Scripts\python.exe' prepare_ledger_replica.py --seed $seed
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
+    }
+    # Each artifact keeps one primary seed; the other seed is stored beside it with a tag.
+    foreach ($run in @(@('ledger2026_controls', '20261011', $null), @('ledger2026_controls', '20261012', '20261012'), @('ledger2026_controls', '20261013', '20261013'),
+                       @('ledger2026_counterparts_controls', '20261012', $null), @('ledger2026_counterparts_controls', '20261011', '20261011'), @('ledger2026_counterparts_controls', '20261013', '20261013'),
+                       @('ledger2026_ensemble_controls', '20261013', $null), @('ledger2026_ensemble_controls', '20261011', '20261011'), @('ledger2026_ensemble_controls', '20261012', '20261012'))) {
+        $arguments = @('ledger_replication.py', '--artifact', $run[0], '--replica-dir', "outputs/ledger_replica_$($run[1])")
+        if ($run[2]) { $arguments += @('--tag', $run[2]) }
+        & '.\.venv\Scripts\python.exe' @arguments
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
-    & '.\.venv\Scripts\python.exe' ledger_replication.py --artifact ledger2026_controls --replica-dir outputs/ledger_replica_20261011
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 & '.\.venv\Scripts\python.exe' project_report.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -49,6 +49,28 @@ class FrozenScoreModel:
         return np.column_stack([1 - scores, scores])
 
 
+@dataclass
+class LogitMeanModel:
+    """Average of the members' log-odds, so their SHAP contributions average too."""
+    members: dict
+
+    def predict_proba(self, features):
+        odds = [np.clip(np.asarray(member.predict_proba(features))[:, 1], 1e-15, 1 - 1e-15)
+                for member in self.members.values()]
+        scores = 1 / (1 + np.exp(-np.mean([np.log(p / (1 - p)) for p in odds], axis=0)))
+        return np.column_stack([1 - scores, scores])
+
+
+def raw_contributions(model, features):
+    """Per-feature log-odds contributions with the bias as the last column."""
+    if isinstance(model, LogitMeanModel):
+        return np.mean([raw_contributions(member, features) for member in model.members.values()], axis=0)
+    if type(model).__module__.startswith('catboost'):
+        from catboost import Pool
+        return np.asarray(model.get_feature_importance(Pool(features), type='ShapValues'))
+    return np.asarray(model.predict(features, pred_contrib=True))
+
+
 def operating_point(y, scores):
     precision, recall, thresholds = precision_recall_curve(y, scores)
     if not len(thresholds):
@@ -85,6 +107,9 @@ def _partitions(lines):
 
 def transform(lines, bundle, *, as_of=None):
     from .context import build_context_features
+    from .core import canonical_lines
+    if not {'posting_id', 'cd_flag', 'amount', 'gl_account', 'user'} - set(lines.columns):
+        lines = canonical_lines(lines)
     base, _ = build_features(lines, bundle['train_reference'])
     cutoff = pd.Timestamp(as_of) if as_of is not None else _availability(lines).max()
     context = build_context_features(lines, bundle['context_reference'], as_of=cutoff)
@@ -95,6 +120,12 @@ def transform(lines, bundle, *, as_of=None):
     if 'relation_reference' in bundle:
         from .relations import build_relation_features
         features = features.join(build_relation_features(lines, bundle['relation_reference'], as_of=cutoff), validate='one_to_one')
+    if 'counterpart_reference' in bundle:
+        from .counterparts import build_counterpart_features
+        features = features.join(build_counterpart_features(lines, bundle['relation_reference'], bundle['counterpart_reference'], as_of=cutoff), validate='one_to_one')
+    if 'habit_reference' in bundle:
+        from .habits import build_habit_features
+        features = features.join(build_habit_features(lines, bundle['habit_reference']), validate='one_to_one')
     if features.isna().any().any() or not np.isfinite(features.to_numpy(float)).all():
         raise ValueError('Incomplete or non-finite ledger context features')
     return features.loc[:, bundle['feature_columns']]
@@ -272,6 +303,9 @@ def finalize(root, output):
     if 'reference_consistency' in bundle['model'].models:
         report['limitations'].append('Explicit reference control had only two H1 positives and no H1 false positives; this small support is not proof of fraud precision in another setting.')
         report['reference_control_h1_support'] = plan['control_support_h1']
+    if 'user_hours' in bundle['model'].models:
+        report['limitations'].append('Explicit working-hours control assumes the TRAIN user roster and habits stay valid; a new user or a changed shift pattern needs refitted habits before its flags mean anything.')
+        report['hours_control_support'] = plan['hours_control_support']
     from .review_metrics import review_profile
     report['review_budgets'] = review_profile(predictions.entry_id, y, markings, predictions.score)
     (output / 'benchmark.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

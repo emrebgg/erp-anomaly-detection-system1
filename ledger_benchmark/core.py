@@ -112,6 +112,24 @@ def _key(value: Any) -> str:
     return str(value).strip()
 
 
+def canonical_lines(lines: pd.DataFrame) -> pd.DataFrame:
+    """Give every entry one fixed line order before scoring.
+
+    Float sums depend on the order of their terms, so a balanced entry can sum
+    to 0 or to 1e-15 depending on how its lines arrive, and tree models can
+    split on that noise. Entries keep their first-appearance order; inside an
+    entry debits come first, then larger amounts. The source ledger already has
+    this order except for its credit-first reversal entries. Fitting still uses
+    the source order so published models stay reproducible; validation of the
+    fields is left to the feature builders.
+    """
+    amount = pd.to_numeric(lines["amount"], errors="coerce").to_numpy(dtype=float)
+    credit = lines["cd_flag"].astype(str).str.strip().str.upper().ne("D").to_numpy()
+    order = np.lexsort((lines["user"].map(_key).to_numpy(dtype=str), lines["gl_account"].map(_key).to_numpy(dtype=str),
+                        -amount, credit, pd.factorize(lines[DOC_ID_COL].astype(str))[0]))
+    return lines.iloc[order]
+
+
 def _build_reference(train_lines: pd.DataFrame) -> TrainReference:
     account_counts = train_lines["gl_account"].map(_key).value_counts().to_dict()
     user_counts = train_lines["user"].map(_key).value_counts().to_dict()

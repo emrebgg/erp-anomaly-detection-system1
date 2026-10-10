@@ -54,7 +54,8 @@ def development_cache(root, train, validation):
     return cached
 
 
-def develop(root: Path, output: Path, *, relations=False):
+def develop(root: Path, output: Path, *, relations=False, counterparts=False):
+    relations = relations or counterparts
     output.mkdir(parents=True, exist_ok=True)
     protocol = {'source_md5': CSV_MD5, 'dataset_doi': DATASET_ID,
                 'seed': RANDOM_SEED, 'configurations': CONFIGURATIONS,
@@ -63,6 +64,10 @@ def develop(root: Path, output: Path, *, relations=False):
                 'test_labels_used_for_selection': False, 'holdout_previously_inspected': True,
                 'peer_norms': 'all TRAIN entries only; 30 minimum support, global fallback; no labels/text/IDs encoded',
                 'relations': relations}
+    if counterparts:
+        protocol.update(counterparts=True,
+                        counterpart_norms='TRAIN user levels, account-signature counts and linked user pairs; no labels/text/IDs encoded',
+                        candidates='the five fixed configurations on this feature set only; earlier releases are compared once, at release, on the final H1 score')
     (output / 'protocol.json').write_text(json.dumps(protocol, indent=2), encoding='utf-8')
     source = root / 'outputs/ledger2026/journal_entries_4203.csv'
     if hashlib.md5(source.read_bytes()).hexdigest() != CSV_MD5:
@@ -86,23 +91,30 @@ def develop(root: Path, output: Path, *, relations=False):
         from .relations import build_relation_features
         train_x = train_x.join(build_relation_features(train, bundle['relation_reference'], as_of=_availability(train).max()), validate='one_to_one')
         val_x = val_x.join(build_relation_features(validation, bundle['relation_reference'], as_of=_availability(validation).max()), validate='one_to_one')
+    if counterparts:
+        from .counterparts import fit_counterparts, build_counterpart_features
+        bundle['counterpart_reference'] = fit_counterparts(train)
+        train_x = train_x.join(build_counterpart_features(train, bundle['relation_reference'], bundle['counterpart_reference'], as_of=_availability(train).max()), validate='one_to_one')
+        val_x = val_x.join(build_counterpart_features(validation, bundle['relation_reference'], bundle['counterpart_reference'], as_of=_availability(validation).max()), validate='one_to_one')
     bundle['feature_columns'] = list(train_x.columns)
     y, vy = cache['y_train'], cache['y_validation']
     tt, vt = cache['types_train'], cache['types_validation']
     train_x.to_parquet(output / 'train_features.parquet')
     val_x.to_parquet(output / 'validation_features.parquet')
     ratio = (len(y) - y.sum()) / y.sum()
-    previous = joblib.load(root / 'outputs/ledger2026_advanced/models.joblib')
-    candidates = {previous['model_name']: previous['model']}
-    scores = {previous['model_name']: previous['model'].predict_proba(val_x)[:, 1]}
-    if relations:
+    candidates, scores = {}, {}
+    if not counterparts:
+        previous = joblib.load(root / 'outputs/ledger2026_advanced/models.joblib')
+        candidates[previous['model_name']] = previous['model']
+        scores[previous['model_name']] = previous['model'].predict_proba(val_x)[:, 1]
+    if relations and not counterparts:
         peer_previous = joblib.load(root / 'outputs/ledger2026_robust/models.joblib')
         candidates[peer_previous['model_name']] = peer_previous['model']
         scores[peer_previous['model_name']] = peer_previous['model'].predict_proba(val_x)[:,1]
     decisions = {}
     print(f'Development matrices: {train_x.shape}/{val_x.shape}; H2 not scored', flush=True)
     for base_name, params in CONFIGURATIONS.items():
-        name = 'relation_' + base_name if relations else base_name
+        name = ('counterpart_' if counterparts else 'relation_' if relations else '') + base_name
         print('Training ' + name, flush=True)
         scale = np.sqrt(ratio) if name.endswith('sqrt') else ratio
         checkpoint = output / (name + '.joblib')

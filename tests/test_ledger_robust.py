@@ -14,7 +14,9 @@ from ledger_benchmark.relations import with_history as relation_history
 ROOT=Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize('folder',['ledger2026_robust','ledger2026_relations','ledger2026_controls'])
+@pytest.mark.parametrize('folder',['ledger2026_robust','ledger2026_relations','ledger2026_controls',
+                                  'ledger2026_counterparts','ledger2026_counterparts_controls',
+                                  'ledger2026_ensemble','ledger2026_ensemble_controls'])
 def test_raw_h1_replay_with_complete_context_matches_frozen_validation(folder):
     output=ROOT/'outputs'/folder
     if not (output/'development.json').exists():
