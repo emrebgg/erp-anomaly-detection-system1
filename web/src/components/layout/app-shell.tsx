@@ -1,0 +1,126 @@
+import { FileChartColumn, LayoutDashboard, ListOrdered, Moon, Scale, SearchCheck, ShieldCheck, Sun, UserRound, type LucideIcon } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
+
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useApp } from '@/context/app-state'
+import { cn } from '@/lib/utils'
+
+const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[] = [
+  { to: '/', name: 'Genel bakış', icon: LayoutDashboard, end: true },
+  { to: '/islemler', name: 'İşlemler', icon: ListOrdered },
+  { to: '/inceleme', name: 'İnceleme', icon: SearchCheck },
+  { to: '/mevzuat', name: 'Mevzuat', icon: Scale },
+  { to: '/raporlar', name: 'Raporlar', icon: FileChartColumn },
+]
+
+function ReviewerDialog() {
+  const { reviewer, setReviewer } = useApp()
+  const [draft, setDraft] = useState(reviewer)
+  return (
+    <Dialog onOpenChange={(open) => open && setDraft(reviewer)}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <UserRound />
+          {reviewer || 'Denetçi adı'}
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Denetçi</DialogTitle>
+          <DialogDescription>Bu ad, verdiğiniz inceleme kararlarıyla birlikte kaydedilir. Giriş ve yetkilendirme bu sürümde yoktur.</DialogDescription>
+        </DialogHeader>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="reviewer">Ad</Label>
+          <Input id="reviewer" value={draft} maxLength={120} onChange={(event) => setDraft(event.target.value)} placeholder="Örn. A. Yılmaz" />
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button onClick={() => setReviewer(draft.trim())}>Kaydet</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export function AppShell() {
+  const { meta, dataset, setDataset, theme, toggleTheme } = useApp()
+  return (
+    <div className="grid min-h-svh grid-cols-1 md:grid-cols-[14.5rem_1fr]">
+      <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:border-r md:border-b-0">
+        <div className="flex items-center gap-2.5 px-2 py-2">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <ShieldCheck className="size-4.5" aria-hidden />
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-semibold tracking-tight">ERP RegTech</span>
+            <span className="text-xs text-muted-foreground">System 1 · Muhasebe fişleri</span>
+          </span>
+        </div>
+        <nav className="mt-2 flex gap-1 overflow-x-auto md:flex-col" aria-label="Ana menü">
+          {NAVIGATION.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+                  isActive && 'bg-muted text-foreground',
+                )
+              }
+            >
+              <item.icon className="size-4" aria-hidden />
+              {item.name}
+            </NavLink>
+          ))}
+        </nav>
+        <p className="mt-auto hidden px-2 pb-1 text-xs leading-relaxed text-muted-foreground md:block">
+          Sentetik yayıncı verisi. Skor kalibre edilmiş hile olasılığı değildir; alarmlar inceleme önerisidir.
+        </p>
+      </aside>
+      <div className="flex min-w-0 flex-col">
+        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-end gap-2 border-b bg-background/85 px-4 py-2.5 backdrop-blur md:px-6">
+          {meta && (
+            <Select value={dataset} onValueChange={setDataset}>
+              <SelectTrigger size="sm" className="max-w-72" aria-label="Veri kümesi">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {meta.datasets.map((item) => (
+                  <SelectItem key={item.key} value={item.key}>
+                    {item.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          <ReviewerDialog />
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}>
+            {theme === 'dark' ? <Sun /> : <Moon />}
+          </Button>
+        </header>
+        <main className="mx-auto flex w-full max-w-[90rem] flex-col gap-5 p-4 md:p-6">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}
+
+export function PageHeader({ title, description, children }: { title: string; description?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex min-w-0 flex-col gap-1">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        {description && <p className="max-w-3xl text-sm text-muted-foreground">{description}</p>}
+      </div>
+      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+    </div>
+  )
+}
