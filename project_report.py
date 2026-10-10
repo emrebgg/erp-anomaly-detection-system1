@@ -17,13 +17,32 @@ def build():
     rows = [line('ERPsim · satır · CatBoost', erp['results']['row']),
             line('ERPsim · belge · CatBoost', erp['results']['document']),
             line('Genel muhasebe · belge · ' + model, m)]
+    context_path = ROOT / 'outputs/ledger2026_advanced/benchmark.json'
+    context = json.loads(context_path.read_text(encoding='utf-8')) if context_path.exists() else None
+    context_section = ''
+    if context:
+        for mode in context.get('operating_modes', {}).values():
+            rows.append(line('Bağlamlı CatBoost · ' + mode['name'], mode['test']))
+        context_section = '''## Yeni işlem denetimi sürümü
+
+Yeni ekran: http://127.0.0.1:8501/?view=context. Kayıtların tutar/kullanıcı/hesap bağlamı ve referans verdiği belgeyle uyuşması karşılaştırılır. Yalnız eğitimde öğrenilen ekonomik referanslar kullanılır. Ham kimlikler ve açıklama kelimeleri model girdisi değildir; açıklama yalnız bağlantılı belgeler arasındaki benzerlik göstergesine dönüşür.
+
+Model ve dengeli eşik 2024 H1 doğrulamada seçildi: precision %88,8 / recall %84,7. Sonra H2 yeniden değerlendirildi. Geniş inceleme ve az yanlış alarm noktaları da yalnız H1 skorlarıyla seçildi; eklenirken H2 daha önce görülmüştü. Bu nedenle bütün sonuçlar geliştirme sonuçlarıdır.
+
+Bu bir **geriye dönük, tamamlanmış log denetimidir**: ilişki hedefi denetim zamanında mevcut olmalıdır; işlemden sonra girilmiş olsa bile denetim tarihinde bilinen belge kullanılabilir. H2 için H1 geçmişi yalnız ilişki aramasına eklenir, model/normlar yeniden öğrenilmez. Geçmiş veya açıklama eksikse bağlantılı anomaliler kaçabilir.
+
+Kapsamlı mod önceki modelin 56 kaçırdığı anomaliden 15 kaçırılana iner; yanlış alarm 39'dan 26'ya iner. Dengeli mod 196 doğru tespit ve yalnız 7 yanlış alarm üretir. M3 türü kapsamlı modda 27/32, M2 14/14 yakalanır; M8 1/5 ile hâlâ önemli bir kör noktadır. %90 precision ve %90 recall birlikte henüz sağlanmadı.
+
+Çalışan yeni CSV aracı: `analyze_ledger.py kayıtlar.csv --mode coverage --as-of "2024-06-30 23:59:59"`. `text` isteğe bağlıdır; yalnız karşılaştırma için kullanılır. Hazır yükleme örneği `outputs/ledger2026_advanced/etiketsiz_ornek.csv`; önceden değerlendirilmiş sentetik veridendir, yeni doğruluk testi değildir. Arayüzde kayıtların ham satırları, ilişki göstergeleri ve SHAP katkıları birlikte açılır.
+
+'''
     tests = ROOT / 'outputs/test_results.txt'
     verification = tests.read_text(encoding='utf-8-sig') if tests.exists() else 'Test çıktısı henüz kaydedilmedi.'
     match = re.search(r'\d+ passed[^\r\n]*', verification)
     verification = match.group(0) if match else verification.strip()[-300:]
     text = f'''# Hocaya sunulacak System 1 prototipi
 
-Çalışan uygulama: http://127.0.0.1:8501/?view=ledger2026
+Çalışan uygulama: http://127.0.0.1:8501/?view=context
 
 Bu sürüm yalnız System 1 içerir: süreç kontrolleri, makine öğrenmesi, belge/satır inceleme kuyrukları ve etiketsiz CSV çıkarımı. System 2, LLM ve mevzuat gerekçelendirme henüz uygulanmadı.
 
@@ -35,10 +54,11 @@ Bu sürüm yalnız System 1 içerir: süreç kontrolleri, makine öğrenmesi, be
 
 Normal kayıtlar testten çıkarılıp sınıf oranı değiştirilmedi. Satır ve belge sonuçları ayrı değerlendirme birimleridir; aynı belgenin satırları bağımsız hile vakası sayılmaz. Eşikler yalnız doğrulama/OOF geliştirme verisinden seçildi. Son koşular geliştirme sırasında daha önce görüldü; bunlar yeni kör test sonuçları değildir.
 
-Genel muhasebe testinde **{ledger['protocol']['test']['entries']:,} belge ve {ledger['protocol']['test']['positives']} etiketli anomali** vardır. Seçilen modelin %95 belge bootstrap aralığı: precision %{ledger['confidence_95']['precision'][0]*100:.1f}–%{ledger['confidence_95']['precision'][1]*100:.1f}; recall %{ledger['confidence_95']['recall'][0]*100:.1f}–%{ledger['confidence_95']['recall'][1]*100:.1f}. Bu aralıklar geliştirme sırasında model seçiminin veya farklı şirketlerin belirsizliğini kapsamaz.
+Genel muhasebe testinde **{ledger['protocol']['test']['entries']:,} belge ve {ledger['protocol']['test']['positives']} etiketli anomali** vardır. Önceki LightGBM modelinin %95 belge bootstrap aralığı: precision %{ledger['confidence_95']['precision'][0]*100:.1f}–%{ledger['confidence_95']['precision'][1]*100:.1f}; recall %{ledger['confidence_95']['recall'][0]*100:.1f}–%{ledger['confidence_95']['recall'][1]*100:.1f}. Yeni modelin çalışma noktalarına ait aralıklar kendi değerlendirme ekranında ve JSON raporunda bulunur. Bu aralıklar geliştirme sırasında model seçiminin veya farklı şirketlerin belirsizliğini kapsamaz.
 
 %90 precision ve %90 recall birlikte {'bu muhasebe değerlendirmesinde gözlendi; kapsamı yalnız bu sentetik veridir' if m['precision'] >= .9 and m['recall'] >= .9 else 'henüz karşılanmadı; daha yüksek başarı iddia etmiyoruz'}.
 
+{context_section}
 ## Veri kökeni ve kapsam
 
 1. **BPI Challenge 2019:** gerçek, anonim satın alma logları. 251.734 kalem, 76.349 satın alma belgesi ve 1.595.923 olay. Gerçek anomali/hile etiketi olmadığı için gerçek log üzerinde precision/recall yoktur. Süreç türüne göre 79 kontrol sapması ve istatistiksel adaylar incelemeye alınır; adaylar doğrulanmış ihlal sayılmaz. Kontrollü enjeksiyon sonuçları ayrı gösterilir.
@@ -55,7 +75,7 @@ Bir belge ancak tüm posting satırları sisteme girildiğinde hazır kabul edil
 
 Kaynak etiketler, üretici işaretlemeleri, ham belge/referans kimlikleri, hesap adları ve serbest metin model girdisi değildir. Hesap/kullanıcı frekansları, görülmeyen hesap göstergeleri ve hesap çiftleri yalnız eğitim referansıyla hesaplanır. Model ve eşik seçimi kaydedilir; tarih özellikleri düzeltilirken aynı değerlendirme dönemi yeniden kullanıldığı için sonuçlar keşif/geliştirme sonucudur.
 
-### Tür bazında sonuçlar
+### Önceki LightGBM modelinin tür bazında sonuçları
 
 | Yayıncı işaretlemesi | Test örneği | Yakalanan | Recall |
 |---|---:|---:|---:|
@@ -67,9 +87,9 @@ M3 gecikme türünde kaçırma oranı yüksektir. Normal eğitim kayıtlarının
 
 ## Hocaya gösterilecek akış
 
-1. **Muhasebe 2026 · Kronolojik benchmark:** veri kökeni, gerçek test paydası, precision/recall, yanlış alarmlar ve tür kırılımı.
-2. **Kayıt ve model kanıtı:** bir alarmı açıp ekonomik/tarih özelliklerini inceleyin. İkili boosting modellerinde SHAP; diğer modellerde açıkça genel model önemi gösterilir. Bunlar hukuki gerekçe değildir.
-3. **Yeni CSV analiz et:** tam muhasebe belgelerinin satırlarını yükleyin. Etiket gerekmez. `outputs/ledger2026/etiketsiz_ornek.csv` sekiz satır / üç tam belge içeren hazır örnektir; etiket veya üretici bayrağı içermez. Kayıtlı benchmark'tan alınmıştır, yeni kör doğruluk testi değildir. Sabit model skorları ve inceleme adayları CSV olarak indirilir. Başka ERP şemaları alan eşleştirmesi ve ayrı doğrulama gerektirir.
+1. **İşlem denetimi · Bağlam ve referanslar:** değerlendirme sekmesinden veri kökeni, test paydası, üç inceleme yaklaşımı ve tür kırılımı.
+2. **Kayıt ve model kanıtı:** bir alarmı açıp ham satırlarını, referans ilişkisini ve SHAP katkılarını inceleyin. Bunlar model skorunu açıklar, hukuki gerekçe değildir.
+3. **CSV ile analiz:** tam muhasebe belgelerinin satırlarını yükleyin. Etiket gerekmez. `outputs/ledger2026_advanced/etiketsiz_ornek.csv` 13 satır / altı tam belge içeren hazır örnektir; etiket veya üretici bayrağı içermez. Kayıtlı benchmark'tan alınmıştır, yeni kör doğruluk testi değildir. Sabit model skorları ve inceleme adayları CSV olarak indirilir. Başka ERP şemaları alan eşleştirmesi ve ayrı doğrulama gerektirir.
 4. **ERPsim · Geliştirilmiş System 1:** yayıncı hile etiketlerinde daha zor ve küçük veriyle sonuçları gösterin. Bu bölümdeki metrikleri genel muhasebe sonucu ile birleştirmeyin.
 5. **BPI 2019 · Gerçek satın alma logları:** gerçek olay akışı, süreç türüne uygun kontroller, istisnalar ve insan incelemesi. Hile etiketi yokluğunu açıklayın.
 
@@ -80,11 +100,12 @@ Son test çıktısı: `{verification}`. Testler etiket/metadata sızıntısı, b
 ```powershell
 .\\.venv\\Scripts\\python.exe -m pytest -q
 .\\.venv\\Scripts\\python.exe ledger2026.py
+.\\.venv\\Scripts\\python.exe ledger_advanced.py
 .\\.venv\\Scripts\\python.exe -m erp_benchmark.advanced
 .\\.venv\\Scripts\\python.exe -m streamlit run app.py --server.port 8501
 ```
 
-Detaylar: `outputs/ledger2026/report.md`, `outputs/erpsim_advanced/GELISTIRILMIS_PROTOTIP_RAPORU.md`, `DATASET_RESEARCH.md`. Kaynak hash'leri, dondurulmuş seçimler, model dosyaları ve ham skorlar yerelde saklanır. Mevzuat uygunluğu, gerçek şirket başarısı ve bütün anomali ailelerinin yakalanması bu prototiple doğrulanmış değildir.
+Detaylar: `outputs/ledger2026_advanced/report.md`, `outputs/ledger2026/report.md`, `outputs/erpsim_advanced/GELISTIRILMIS_PROTOTIP_RAPORU.md`, `DATASET_RESEARCH.md`. Kaynak hash'leri, dondurulmuş seçimler, model dosyaları ve ham skorlar yerelde saklanır. Mevzuat uygunluğu, gerçek şirket başarısı ve bütün anomali ailelerinin yakalanması bu prototiple doğrulanmış değildir.
 '''
     target = ROOT / 'outputs/HOCA_PROTOTIP_RAPORU.md'
     target.write_text(text, encoding='utf-8')
