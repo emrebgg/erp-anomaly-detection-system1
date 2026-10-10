@@ -9,6 +9,9 @@ def test_bpi_screen_filters_search_and_legacy_mode():
         pytest.skip("BPI 2019 analizi hazır değil")
     app = AppTest.from_file(str(root / "app.py")).run(timeout=60)
     assert not app.exception
+    app.sidebar.checkbox[0].set_value(True).run(timeout=60)
+    app.sidebar.selectbox[0].set_value("BPI 2019 · Gerçek satın alma logları").run(timeout=60)
+    assert not app.exception
     assert app.metric[0].value == "79"
     query = next(x for x in app.text_input if x.label == "Belirli kalemi aç")
     query.set_value("2000000000_00001").run()

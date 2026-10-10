@@ -9,14 +9,21 @@ ROOT = Path(__file__).resolve().parent
 def build():
     def read(relative):
         return json.loads((ROOT / relative).read_text(encoding='utf-8'))
-    erp = read('outputs/erpsim_advanced/benchmark.json')
+    erp_path = ROOT / 'outputs/erpsim_advanced/benchmark.json'
+    erp = read('outputs/erpsim_advanced/benchmark.json') if erp_path.exists() else None
     ledger = read('outputs/ledger2026/benchmark.json')
     model = ledger['selected_model']
     m = ledger['metrics'][model]
     line = lambda label, x: f"| {label} | %{x['precision']*100:.1f} | %{x['recall']*100:.1f} | {x.get('tp', x.get('true_positive'))} | {x.get('fp', x.get('false_positive'))} | {x.get('fn', x.get('false_negative'))} |"
-    rows = [line('ERPsim · satır · CatBoost', erp['results']['row']),
-            line('ERPsim · belge · CatBoost', erp['results']['document']),
-            line('Genel muhasebe · belge · ' + model, m)]
+    rows = [line('Muhasebe fişi · önceki ' + model, m)]
+    auxiliary_section = ''
+    if erp:
+        auxiliary_section = ('## Ek: yardımcı ERPsim deneyi\n\n'
+                             'Ana muhasebe değerlendirmesine dahil değildir.\n\n'
+                             '| Birim | Precision | Recall | Doğru tespit | Yanlış alarm | Kaçırılan |\n'
+                             '|---|---:|---:|---:|---:|---:|\n'
+                             + line('ERPsim · satır · CatBoost', erp['results']['row']) + '\n'
+                             + line('ERPsim · belge · CatBoost', erp['results']['document']) + '\n\n')
     context_path = ROOT / 'outputs/ledger2026_advanced/benchmark.json'
     context = json.loads(context_path.read_text(encoding='utf-8')) if context_path.exists() else None
     context_section = ''
@@ -40,11 +47,13 @@ Kapsamlı mod önceki modelin 56 kaçırdığı anomaliden 15 kaçırılana iner
     verification = tests.read_text(encoding='utf-8-sig') if tests.exists() else 'Test çıktısı henüz kaydedilmedi.'
     match = re.search(r'\d+ passed[^\r\n]*', verification)
     verification = match.group(0) if match else verification.strip()[-300:]
-    text = f'''# Hocaya sunulacak System 1 prototipi
+    text = f'''# Hocaya sunulacak prototip: muhasebe fişlerinde anomali tespiti
 
 Çalışan uygulama: http://127.0.0.1:8501/?view=context
 
-Bu sürüm yalnız System 1 içerir: süreç kontrolleri, makine öğrenmesi, belge/satır inceleme kuyrukları ve etiketsiz CSV çıkarımı. System 2, LLM ve mevzuat gerekçelendirme henüz uygulanmadı.
+Hocanın kapsam önerisi doğrultusunda ilk aşama **işletmenin muhasebe bölümündeki fiş kayıtlarıyla** sınırlandırıldı. Ana kaynak DIB General Ledger 2026; analiz birimi tüm borç/alacak satırlarıyla birlikte tek fiştir. Tutar, hesap, zaman, kullanıcı ve fiş referansları incelenir. Tamamlanmış kayıtların geriye dönük denetimidir. Araştırma sorusu, teslimatlar ve kapsam sınırları `KAPSAM.md` içindedir.
+
+Bu sürüm System 1 içerir: makine öğrenmesi, muhasebe fişi inceleme kuyruğu ve etiketsiz CSV çıkarımı. System 2, LLM ve mevzuat gerekçelendirme henüz uygulanmadı. Satın alma, satış ve üretim sonraki kapsam genişlemeleridir; yardımcı deneylerin metrikleri ana başarıya eklenmez.
 
 ## Ölçülen sonuçlar
 
@@ -59,7 +68,7 @@ Genel muhasebe testinde **{ledger['protocol']['test']['entries']:,} belge ve {le
 %90 precision ve %90 recall birlikte {'bu muhasebe değerlendirmesinde gözlendi; kapsamı yalnız bu sentetik veridir' if m['precision'] >= .9 and m['recall'] >= .9 else 'henüz karşılanmadı; daha yüksek başarı iddia etmiyoruz'}.
 
 {context_section}
-## Veri kökeni ve kapsam
+## Ana veri ve yardımcı kaynakların kökeni
 
 1. **BPI Challenge 2019:** gerçek, anonim satın alma logları. 251.734 kalem, 76.349 satın alma belgesi ve 1.595.923 olay. Gerçek anomali/hile etiketi olmadığı için gerçek log üzerinde precision/recall yoktur. Süreç türüne göre 79 kontrol sapması ve istatistiksel adaylar incelemeye alınır; adaylar doğrulanmış ihlal sayılmaz. Kontrollü enjeksiyon sonuçları ayrı gösterilir.
 2. **ERPsim:** SAP ERP ortamındaki yayıncı etiketli hile simülasyonları. Geliştirme `normal_2 + fraud_1 + fraud_2`: 74 hileli satır, yalnız 18 hileli belge. Üç belge gruplu katla model/eşik seçildi. `fraud_3`: 37.407 satır, 86 hileli satır ve 14 pozitif belge. Aynı belgenin satırları katlar arasında bölünmez; etiketler ve kimlikler model girdisi değildir. Küçük örnek ve koşular arasındaki farklılık nedeniyle yüksek genel başarı kanıtlanmadı.
@@ -90,8 +99,9 @@ M3 gecikme türünde kaçırma oranı yüksektir. Normal eğitim kayıtlarının
 1. **İşlem denetimi · Bağlam ve referanslar:** değerlendirme sekmesinden veri kökeni, test paydası, üç inceleme yaklaşımı ve tür kırılımı.
 2. **Kayıt ve model kanıtı:** bir alarmı açıp ham satırlarını, referans ilişkisini ve SHAP katkılarını inceleyin. Bunlar model skorunu açıklar, hukuki gerekçe değildir.
 3. **CSV ile analiz:** tam muhasebe belgelerinin satırlarını yükleyin. Etiket gerekmez. `outputs/ledger2026_advanced/etiketsiz_ornek.csv` 13 satır / altı tam belge içeren hazır örnektir; etiket veya üretici bayrağı içermez. Kayıtlı benchmark'tan alınmıştır, yeni kör doğruluk testi değildir. Sabit model skorları ve inceleme adayları CSV olarak indirilir. Başka ERP şemaları alan eşleştirmesi ve ayrı doğrulama gerektirir.
-4. **ERPsim · Geliştirilmiş System 1:** yayıncı hile etiketlerinde daha zor ve küçük veriyle sonuçları gösterin. Bu bölümdeki metrikleri genel muhasebe sonucu ile birleştirmeyin.
-5. **BPI 2019 · Gerçek satın alma logları:** gerçek olay akışı, süreç türüne uygun kontroller, istisnalar ve insan incelemesi. Hile etiketi yokluğunu açıklayın.
+4. İsteğe bağlı **yardımcı araştırma deneyleri**: ERPsim ve BPI 2019 sonraki genişlemeler için saklanır. İlk aşamanın ana gösterimi muhasebe ekranlarıdır. BPI için gerçek hile etiketi yoktur.
+
+{auxiliary_section}
 
 ## Doğrulama ve tekrar üretim
 

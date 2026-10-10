@@ -1,5 +1,7 @@
 # Veri seti araştırması — 9 Ekim 2026
 
+**10 Ekim kapsam kararı:** İlk prototip muhasebe bölümündeki fiş kayıtlarıyla sınırlandırıldı. Ana veri DIB General Ledger 2026'dır. Aşağıdaki geniş kaynak taraması araştırma geçmişidir; BPI, ERPsim ve diğer süreç adayları ana muhasebe sonucu ile birleştirilmez. Güncel kapsam [KAPSAM.md](KAPSAM.md) içindedir.
+
 Amaç: System 1'i gerçek süreç logları ve bizim kontrol tanımlarımızdan bağımsız etiketli bir ERP verisiyle değerlendirmek. Modeller farklı şemalar arasında eğitimsiz aktarılmaz; sonuçlar ayrı raporlanır.
 
 | Kaynak | Veri / etiket kökeni | Prototipte karar |

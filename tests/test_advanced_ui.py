@@ -26,6 +26,7 @@ def test_advanced_ui_displays_unit_matched_metrics_and_document_filters():
     app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=90)
     assert not app.exception
 
+    app.sidebar.checkbox[0].set_value(True).run(timeout=90)
     app.sidebar.selectbox[0].set_value("ERPsim · Geliştirilmiş System 1").run(timeout=90)
     assert not app.exception
     row = report["results"]["row"]

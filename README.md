@@ -1,6 +1,8 @@
-# ERP işlem günlüklerinde anomali tespiti — System 1 prototipi
+# ERP muhasebe fişlerinde anomali tespiti — System 1 prototipi
 
-Satın alma ve muhasebe kayıtlarında incelemeye değer işlemleri bulan, sonuçlarını kaynak kayıtlarla birlikte gösteren **çalışan araştırma prototipi**. Streamlit arayüzü, süreç kontrolleri, makine öğrenmesi modelleri, insan inceleme kuyruğu ve etiketsiz CSV analizi içerir. Bu sürümde System 2, LLM ve mevzuat gerekçelendirme uygulanmamıştır.
+İşletmenin **muhasebe bölümündeki fiş kayıtlarında** incelemeye değer işlemleri bulan, sonuçlarını kaynak kayıtlarla birlikte gösteren **çalışan araştırma prototipi**. Hocanın kapsam önerisi doğrultusunda ilk aşama, mevcut veriyle uyumlu muhasebe fişlerine daraltıldı. Analiz birimi tek fiş ve ona ait bütün borç/alacak satırlarıdır. Tutar, hesap, tarih, kullanıcı ve fiş referansları incelenir. Streamlit arayüzü, makine öğrenmesi, inceleme kuyruğu ve etiketsiz CSV analizi içerir. System 2, LLM ve mevzuat gerekçelendirme sonraki aşamadır.
+
+Başlık, araştırma sorusu, teslimatlar ve kapsam sınırları [KAPSAM.md](KAPSAM.md) içinde tanımlıdır. BPI satın alma analizi, ERPsim ve satış demosu yardımcı araştırma deneyleridir; ana muhasebe başarısına dahil edilmez. Satış, satın alma, üretim ve bütün ERP'ye genişleme sonraki aşamalarda ele alınır.
 
 Projenin amacı yüksek precision ve recall elde etmektir. **İkisini birden %90'a çıkarma hedefi mevcut deneylerde karşılanmadı.** Yeni bağlamlı CatBoost'un dengeli çalışma noktası %96,6 precision / %85,6 recall; kapsamlı inceleme noktası %89,2 precision / %93,4 recall üretir. Aşağıdaki sayılar ölçülen sonuçlardır; doğrulanmış gerçek şirket hilesi veya Türk mevzuatı ihlali oranları değildir.
 
@@ -22,7 +24,9 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 
 Linux/macOS üzerinde sanal ortamın Python yolu `.venv/bin/python` olur. `run_demo.ps1` yalnız Windows içindir.
 
-## Veri kaynakları ve neyi ölçtükleri
+## Ana muhasebe verisi ve yardımcı araştırma kaynakları
+
+İlk aşamanın ana verisi **DIB General Ledger 2026**, birimi muhasebe fişidir. Diğer kaynaklar karşılaştırma ve gelecekteki genişleme için saklanır.
 
 | Çalışma alanı | Kaynak | Birim ve etiket | Prototipteki rol |
 |---|---|---|---|
@@ -36,6 +40,8 @@ BPI gerçek logundaki inceleme adayları için uzman doğrulaması bulunmadığ�
 ## Ölçülen sonuçlar
 
 10 Ekim 2026'da yerel artefaktlardan okunan sonuçlar:
+
+DIB satırları ana muhasebe değerlendirmesidir. ERPsim satırları ayrı yardımcı deneydir; iki kaynağın metrikleri birleştirilmez.
 
 | Veri / değerlendirme birimi | Model | Testte pozitif / toplam | Doğru tespit | Yanlış alarm | Kaçırılan | Precision | Recall |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -98,7 +104,7 @@ Tam gerçek XES logu süreç türüne göre okunur: invoice-after-GR, invoice-be
 
 ## Arayüzde neler var?
 
-`app.py` içindeki yan menü yedi çalışma alanı sunar:
+`app.py` varsayılan olarak **muhasebe fişlerinin bağlamlı incelemesini** açar. Yan menüde yalnız bu ekran ve önceki muhasebe benchmark'ı gösterilir. **Yardımcı araştırma deneylerini göster** seçilince satın alma, ERPsim, veri araştırması ve satış demosu da erişilebilir olur:
 
 1. **BPI 2019:** gerçek satın alma olay akışı, süreç kontrolleri, inceleme kuyruğu, insan inceleme kayıtları ve System 2 için dışa aktarılabilen kanıt paketi.
 2. **Muhasebe 2026:** kronolojik belge sonuçları, anomali türleri, yanlış alarm/kaçırılan kayıtlar, model katkıları ve etiketsiz CSV analizi.
@@ -112,7 +118,7 @@ SHAP katkıları **model skorunu** açıklar; hukuki gerekçe veya nedensellik k
 
 ## Veri ve sonuçları yeniden üretme
 
-Tek tek çalıştırma, öğretim üyesine gösterilecek akışı hazırlamanın en açık yoludur:
+Ana muhasebe prototipi için `ledger2026.py`, `ledger_advanced.py` ve `project_report.py` yeterlidir. `run_demo.ps1` de varsayılan olarak bu akışı hazırlar; `-WithResearch` yardımcı deneyleri ekler. Tek tek tekrar üretim:
 
 ```powershell
 # Önce büyük sentetik muhasebe benchmark'ı
@@ -121,13 +127,13 @@ Tek tek çalıştırma, öğretim üyesine gösterilecek akışı hazırlamanın
 # Bağlamlı işlem denetimi, üç çalışma noktası ve etiketsiz örnek
 .\.venv\Scripts\python.exe ledger_advanced.py
 
-# Bağımsız ERPsim koşuları; yaklaşık 190 MiB arşiv indirilir
+# İsteğe bağlı yardımcı araştırma: ERPsim; yaklaşık 190 MiB arşiv indirilir
 .\.venv\Scripts\python.exe erpsim.py
 
 # Geliştirilmiş ERPsim; belge gruplu model seçimi CPU'da uzun sürebilir
 .\.venv\Scripts\python.exe -m erp_benchmark.advanced
 
-# Gerçek BPI 2019 XES; yaklaşık 695 MiB dosya indirilir
+# İsteğe bağlı yardımcı araştırma: BPI 2019; yaklaşık 695 MiB dosya indirilir
 .\.venv\Scripts\python.exe bpi2019.py
 
 # Muhasebe ve ERPsim artefaktlarından, BPI kapsamını da anlatan Türkçe sunum özeti
