@@ -78,6 +78,7 @@ def test_external_benchmark_ui_and_catalog():
     if not (root / 'outputs/erpsim/benchmark.json').exists():
         pytest.skip('ERPsim eğitilmedi')
     app = AppTest.from_file(str(root / 'app.py')).run(timeout=60)
+    app.sidebar.checkbox[0].set_value(True).run(timeout=60)
     app.sidebar.selectbox[0].set_value('ERPsim · Yayıncı etiketli bağımsız test').run(timeout=60)
     assert not app.exception
     assert app.metric[0].value == '37.407'

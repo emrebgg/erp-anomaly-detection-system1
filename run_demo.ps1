@@ -1,16 +1,16 @@
-param([switch]$Rebuild, [switch]$WithLaya)
+param([switch]$Rebuild, [switch]$WithLaya, [switch]$WithResearch)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
-if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\bpi2019\summary.json')) {
+if (($WithResearch -or $WithLaya) -and ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\bpi2019\summary.json'))) {
     if ($WithLaya) { & '.\.venv\Scripts\python.exe' bpi2019.py --laya }
     else { & '.\.venv\Scripts\python.exe' bpi2019.py }
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
-if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\erpsim\benchmark.json')) {
+if ($WithResearch -and ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\erpsim\benchmark.json'))) {
     & '.\.venv\Scripts\python.exe' erpsim.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
-if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\erpsim_advanced\benchmark.json')) {
+if ($WithResearch -and ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\erpsim_advanced\benchmark.json'))) {
     & '.\.venv\Scripts\python.exe' -m erp_benchmark.advanced
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
@@ -22,6 +22,8 @@ if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_advanced\benchma
     & '.\.venv\Scripts\python.exe' ledger_advanced.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
+& '.\.venv\Scripts\python.exe' project_report.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if (Get-NetTCPConnection -LocalPort 8501 -State Listen -ErrorAction SilentlyContinue) {
     Write-Host '8501 portunda sunucu zaten acik. Arayuz: http://127.0.0.1:8501/'
     return

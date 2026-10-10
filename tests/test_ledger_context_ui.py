@@ -27,6 +27,10 @@ def _artifacts():
 def _open_context_area():
     app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=120)
     assert not app.exception
+    assert app.title[0].value == "Muhasebe fişlerinde anomali incelemesi"
+    assert app.sidebar.selectbox[0].value == "İşlem denetimi · Bağlam ve referanslar"
+    assert len(app.sidebar.selectbox[0].options) == 2
+    assert app.sidebar.checkbox[0].value is False
     app.sidebar.selectbox[0].set_value("İşlem denetimi · Bağlam ve referanslar").run(timeout=120)
     assert not app.exception
     return app

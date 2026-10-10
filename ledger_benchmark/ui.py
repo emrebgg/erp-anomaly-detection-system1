@@ -79,8 +79,9 @@ def show_entry(result, bundle, raw, key, *, audit_as_of=None):
 
 def render(root):
     output = root / 'outputs/ledger2026_advanced'
-    st.set_page_config(page_title='System 1 · İşlem denetimi', page_icon='🔎', layout='wide')
-    st.title('İşlem kayıtlarında anomali incelemesi')
+    st.set_page_config(page_title='System 1 · Muhasebe fişleri', page_icon='🔎', layout='wide')
+    st.title('Muhasebe fişlerinde anomali incelemesi')
+    st.caption('İlk aşamanın kapsamı: muhasebe fişleri, hesap/tutar/zaman/kullanıcı örüntüleri ve fişler arasındaki referans ilişkileri.')
     if not (output / 'benchmark.json').exists():
         st.info('Bağlam deneyi hazırlanıyor. Komut: .venv\\Scripts\\python.exe ledger_advanced.py')
         return

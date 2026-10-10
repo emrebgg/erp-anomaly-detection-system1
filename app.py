@@ -3,9 +3,19 @@ import runpy
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-areas = ["BPI 2019 · Gerçek satın alma logları", "Muhasebe 2026 · Kronolojik benchmark", "ERPsim · Geliştirilmiş System 1", "ERPsim · Yayıncı etiketli bağımsız test", "Veri setleri · Araştırma ve kapsam", "Satış · Önceki sentetik demo", "İşlem denetimi · Bağlam ve referanslar"]
-default_area = {'ledger2026': 1, 'advanced': 2, 'context': 6}.get(st.query_params.get('view'), 0)
+primary = ["İşlem denetimi · Bağlam ve referanslar", "Muhasebe 2026 · Kronolojik benchmark"]
+auxiliary = ["BPI 2019 · Gerçek satın alma logları", "ERPsim · Geliştirilmiş System 1", "ERPsim · Yayıncı etiketli bağımsız test", "Veri setleri · Araştırma ve kapsam", "Satış · Önceki sentetik demo"]
+requested = {'context': primary[0], 'ledger2026': primary[1], 'bpi2019': auxiliary[0],
+             'advanced': auxiliary[1], 'erpsim': auxiliary[2], 'datasets': auxiliary[3],
+             'sales': auxiliary[4]}.get(st.query_params.get('view'), primary[0])
+st.sidebar.markdown('**İlk aşama: muhasebe fişlerinde anomali tespiti**')
+st.sidebar.caption('Birim: muhasebe · Analiz: tamamlanmış kayıtların geriye dönük denetimi')
+show_auxiliary = st.sidebar.checkbox('Yardımcı araştırma deneylerini göster', value=requested in auxiliary)
+areas = primary + auxiliary if show_auxiliary else primary
+default_area = areas.index(requested) if requested in areas else 0
 mode = st.sidebar.selectbox("Çalışma alanı", areas, index=default_area)
+if mode in auxiliary:
+    st.sidebar.info('Yardımcı araştırma deneyi. İlk aşamadaki muhasebe prototipinin başarı ölçümüne dahil değildir.')
 if mode.startswith('İşlem denetimi'):
     from ledger_benchmark.ui import render
     render(ROOT)
