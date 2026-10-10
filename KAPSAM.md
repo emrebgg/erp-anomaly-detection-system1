@@ -39,6 +39,8 @@ Bunlar yayıncının senaryo etiketleridir. Hafta sonu, yüksek tutar veya geç 
 
 Yayıncının sabitlenmiş veri üreticisi farklı rastgele seed değerleriyle ayrıca çalıştırılır. Model ve eşikler değiştirilmez; tahminler ayrı etiket dosyası açılmadan kaydedilir. Bu, aynı şirket profili ve üretici içindeki dayanıklılık deneyidir; gerçek şirket veya şirketler arası aktarım testi değildir.
 
+Yayınlanan sürümün karşı fiş özellikleri ve mesai örüntüsü kontrolü, yayıncının üretici tanımları ve ayrı bir geliştirme tohumu (20261020) üzerindeki hata analiziyle tasarlandı; model, eşik ve kontrol kabulü yine yalnız eğitim/doğrulama dönemiyle yapıldı. Yayınlanan sürüm tek yapılandırma seçmek yerine beş yapılandırmanın ortalamasını kullanır; doğrulama dönemi bu sürümle bir öncekini ayıramadığı için yayınlama tercihi geliştirme tohumuna dayanır ve kayıt altındadır. Üretici, etiketli anomalilerin yaklaşık %3,5'ini hiçbir alanını değiştirmeden işaretler; bu kayıtlar normal kayıtlardan ayırt edilemez ve recall için üst sınır oluşturur. Ayrıntı [README.md](README.md) içindedir.
+
 ## Yardımcı deneyler ve sonraki aşama
 
 BPI 2019 satın alma analizi, ERPsim deneyleri ve önceki satış demosu yardımcı araştırma olarak saklanır. Sonuçları ana muhasebe ölçümüne eklenmez. BPI'de gerçek anomali etiketi yoktur; satış demosu bağımsız başarı kanıtı değildir.
