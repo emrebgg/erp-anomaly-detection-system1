@@ -3,7 +3,8 @@ import json
 
 ALLOWED = {'ledger2026_advanced','ledger2026_robust','ledger2026_relations','ledger2026_controls',
            'ledger2026_counterparts','ledger2026_counterparts_controls',
-           'ledger2026_ensemble','ledger2026_ensemble_controls'}
+           'ledger2026_ensemble','ledger2026_ensemble_controls',
+           'ledger2026_cents_v1_ensemble_controls'}
 
 
 def active_output(root):

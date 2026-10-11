@@ -5,18 +5,22 @@ import { getJson } from '@/lib/api'
 export interface ApiState<T> {
   data: T | undefined
   error: Error | undefined
-  /** True while a request is in flight; `data` keeps the previous result so the frame does not jump. */
+  /** True while this URL or its latest reload is in flight. */
   loading: boolean
   reload: () => void
 }
 
-/** GET a JSON resource; pass `null` to skip. A new URL keeps showing the old data until the new one arrives. */
+interface Settled<T> {
+  url: string
+  request: string
+  data?: T
+  error?: Error
+}
+
+/** GET a JSON resource; data and errors are scoped to the exact URL being requested. */
 export function useApi<T>(url: string | null): ApiState<T> {
-  const [data, setData] = useState<T>()
-  const [error, setError] = useState<Error>()
+  const [settled, setSettled] = useState<Settled<T>>()
   const [version, setVersion] = useState(0)
-  // The request that has finished; loading is simply "the current request is not that one".
-  const [settled, setSettled] = useState<string | null>(null)
   const request = url === null ? null : `${version}:${url}`
 
   useEffect(() => {
@@ -25,18 +29,26 @@ export function useApi<T>(url: string | null): ApiState<T> {
     getJson<T>(url, controller.signal)
       .then((result) => {
         if (controller.signal.aborted) return
-        setData(result)
-        setError(undefined)
-        setSettled(`${version}:${url}`)
+        setSettled({ url, request: `${version}:${url}`, data: result })
       })
       .catch((reason: Error) => {
         if (controller.signal.aborted) return
-        setError(reason)
-        setSettled(`${version}:${url}`)
+        setSettled((previous) => ({
+          url,
+          request: `${version}:${url}`,
+          data: previous?.url === url ? previous.data : undefined,
+          error: reason,
+        }))
       })
     return () => controller.abort()
   }, [url, version])
 
   const reload = useCallback(() => setVersion((value) => value + 1), [])
-  return { data, error, loading: request !== null && settled !== request, reload }
+  const sameResource = url !== null && settled?.url === url
+  return {
+    data: sameResource ? settled.data : undefined,
+    error: sameResource ? settled.error : undefined,
+    loading: request !== null && (!sameResource || settled.request !== request),
+    reload,
+  }
 }

@@ -43,8 +43,12 @@ def release(root, prefer=None):
         'selected_using_test_results': False, 'validation': validation,
         'development_sha256': hashlib.sha256((output / 'development.json').read_bytes()).hexdigest(),
         'model_sha256': hashlib.sha256((output / 'models.joblib').read_bytes()).hexdigest(),
+        'policies_sha256': hashlib.sha256((output / 'operating_points.json').read_bytes()).hexdigest(),
         'ready_candidates': {name: metrics for name, _, metrics in candidates},
     }
+    for key, filename in [('predictions_sha256', 'predictions.parquet'), ('benchmark_sha256', 'benchmark.json')]:
+        if (output / filename).is_file():
+            manifest[key] = hashlib.sha256((output / filename).read_bytes()).hexdigest()
     if tie_break:
         manifest['tie_break'] = tie_break
     for name in ['ledger_release_plan.json', 'ledger_release.json']:

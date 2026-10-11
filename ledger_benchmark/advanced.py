@@ -16,6 +16,8 @@ from sklearn.metrics import precision_recall_curve
 
 from .core import (CSV_MD5, DATASET_ID, EXCLUDED, RANDOM_SEED, _confidence,
                    _metrics, build_features, load_dataset)
+from .review_metrics import (cluster_confidence, profile_slice_metrics,
+                             reference_component_ids)
 
 TYPE_NAMES = {1: 'Yüksek tutar', 2: 'Yüksek nakit çıkışı', 3: 'Gecikmiş giriş',
               4: 'Çok gecikmiş giriş', 5: 'Çalışma saati dışında giriş',
@@ -107,10 +109,14 @@ def _partitions(lines):
 
 def transform(lines, bundle, *, as_of=None):
     from .context import build_context_features
-    from .core import canonical_lines
-    if not {'posting_id', 'cd_flag', 'amount', 'gl_account', 'user'} - set(lines.columns):
+    from .core import canonical_lines, prepare_cents_lines
+    numeric_policy = bundle.get('preprocessing_version',
+                                getattr(bundle['train_reference'], 'numeric_policy', 'legacy'))
+    if numeric_policy == 'cents_v1':
+        lines = prepare_cents_lines(lines)
+    elif numeric_policy == 'legacy' and not {'posting_id', 'cd_flag', 'amount', 'gl_account', 'user'} - set(lines.columns):
         lines = canonical_lines(lines)
-    base, _ = build_features(lines, bundle['train_reference'])
+    base, _ = build_features(lines, bundle['train_reference'], numeric_policy=numeric_policy)
     cutoff = pd.Timestamp(as_of) if as_of is not None else _availability(lines).max()
     context = build_context_features(lines, bundle['context_reference'], as_of=cutoff)
     features = base.join(context, how='left', validate='one_to_one')
@@ -159,7 +165,7 @@ def _targets(lines, index):
     return truth.loc[index, 'label'].to_numpy(int), truth.loc[index, 'marking'].to_numpy(int)
 
 
-def develop(root, output):
+def develop(root, output, *, numeric_policy='legacy'):
     from .context import fit_context, build_context_features
     output.mkdir(parents=True, exist_ok=True)
     source = root / 'outputs/ledger2026/journal_entries_4203.csv'
@@ -169,13 +175,14 @@ def develop(root, output):
     partitions = _partitions(lines)
     train = lines.loc[lines.posting_id.isin(partitions['train'])].copy()
     validation_lines = lines.loc[lines.posting_id.isin(partitions['validation'])].copy()
-    base_train, train_reference = build_features(train, fit=True)
+    base_train, train_reference = build_features(train, fit=True, numeric_policy=numeric_policy)
     context_reference = fit_context(train)
     train_cutoff = _availability(train).max()
     validation_cutoff = _availability(validation_lines).max()
     train_x = base_train.join(build_context_features(train, context_reference, as_of=train_cutoff), validate='one_to_one')
     bundle = {'train_reference': train_reference, 'context_reference': context_reference,
               'feature_columns': list(train_x.columns), 'dataset_doi': DATASET_ID,
+              'preprocessing_version': numeric_policy,
               'model_family': 'context_ledger', 'system2_used': False,
               'context_mode': 'retrospective completed snapshot with explicit audit cutoff'}
     val_x = transform(validation_lines, bundle, as_of=validation_cutoff)
@@ -248,6 +255,11 @@ def develop(root, output):
             'training_seconds': time.monotonic() - started}
     (output / 'development.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
     bundle.update(model=candidates[selected], model_name=selected, threshold=plan['threshold'])
+    if numeric_policy == 'cents_v1':
+        # The serving artifact is complete before its hash is frozen. H1 rows
+        # are retained as label-free historical lookups for the retrospective
+        # H2 audit; they never refit norms, features, or model parameters.
+        bundle = include_h1_history(bundle, validation_lines)
     save_bundle(bundle, output / 'models.joblib')
     joblib.dump(candidates, output / 'candidate_models.joblib')
     val_export = pd.DataFrame({'entry_id': val_x.index, 'label': y_val, 'marking': types_val, **scores})
@@ -256,8 +268,27 @@ def develop(root, output):
     return plan
 
 
-def finalize(root, output):
+def include_h1_history(bundle, validation_lines):
+    """Add label-free H1 lookup snapshots to a serving bundle exactly once."""
     from .context import with_history
+    history = validation_lines.drop(columns=['label', 'marking'], errors='ignore').copy()
+    digest = hashlib.sha256(pd.util.hash_pandas_object(
+        history.sort_values(['posting_id', 'entered_date'], kind='mergesort').reset_index(drop=True),
+        index=False).values.tobytes()).hexdigest()
+    if bundle.get('h1_history_sha256'):
+        if bundle['h1_history_sha256'] != digest:
+            raise ValueError('Serving bundle already contains a different H1 history snapshot')
+        return bundle
+    bundle['context_reference'] = with_history(bundle['context_reference'], history)
+    if 'relation_reference' in bundle:
+        from .relations import with_history as add_relation_history
+        bundle['relation_reference'] = add_relation_history(bundle['relation_reference'], history)
+    bundle['h1_history_sha256'] = digest
+    bundle['h1_history_policy'] = 'label-free H1 snapshots; lookup only; no refit'
+    return bundle
+
+
+def finalize(root, output):
     plan_path = output / 'development.json'
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
     bundle = joblib.load(output / 'models.joblib')
@@ -269,10 +300,16 @@ def finalize(root, output):
     lines = load_dataset(source)
     partitions = _partitions(lines)
     history = lines.loc[lines.posting_id.isin(partitions['validation'])].drop(columns=['label', 'marking'])
-    bundle['context_reference'] = with_history(bundle['context_reference'], history)
-    if 'relation_reference' in bundle:
-        from .relations import with_history as add_relation_history
-        bundle['relation_reference'] = add_relation_history(bundle['relation_reference'], history)
+    if bundle.get('preprocessing_version') == 'cents_v1':
+        if not bundle.get('h1_history_sha256'):
+            raise ValueError('Frozen cents_v1 serving bundle must include label-free H1 history')
+    else:
+        # Keep legacy bundles byte-for-byte compatible with their old finalize path.
+        from .context import with_history
+        bundle['context_reference'] = with_history(bundle['context_reference'], history)
+        if 'relation_reference' in bundle:
+            from .relations import with_history as add_relation_history
+            bundle['relation_reference'] = add_relation_history(bundle['relation_reference'], history)
     test = lines.loc[lines.posting_id.isin(partitions['test'])].copy()
     cutoff = _availability(test).max()
     # Retrospective audit sees only completed records available by this cutoff.
@@ -283,7 +320,8 @@ def finalize(root, output):
     predictions['label'], predictions['marking'] = y, markings
     predictions.to_parquet(output / 'predictions.parquet', index=False)
     predictions.to_csv(output / 'predictions.csv', index=False, encoding='utf-8-sig')
-    save_bundle(bundle, output / 'models.joblib')
+    if bundle.get('preprocessing_version') != 'cents_v1':
+        save_bundle(bundle, output / 'models.joblib')
     old = json.loads((root / 'outputs/ledger2026/benchmark.json').read_text(encoding='utf-8'))
     report = {'dataset': old['dataset'], 'protocol': old['protocol'],
               'selected_model': plan['selected_model'], 'thresholds': {plan['selected_model']: threshold},
@@ -292,6 +330,8 @@ def finalize(root, output):
               'audit_as_of': str(cutoff), 'context_mode': bundle['context_mode'],
               'per_type': per_type(markings, predictions.flag.to_numpy()),
               'confidence_95': _confidence(y, predictions.flag.to_numpy()),
+              'reference_cluster_confidence_95': cluster_confidence(
+                  y, predictions.flag.to_numpy(), reference_component_ids(test, predictions.index)),
               'baseline': old['metrics'][old['selected_model']],
               'holdout_previously_inspected': True, 'system2_used': False,
               'limitations': old['limitations'] + [
@@ -357,8 +397,10 @@ def freeze_operating_modes(output):
     path = output / 'operating_points.json'
     path.write_text(json.dumps(frozen, ensure_ascii=False, indent=2), encoding='utf-8')
     bundle = joblib.load(output / 'models.joblib')
-    bundle['operating_thresholds'] = {k:value['threshold'] for k,value in modes.items()}
-    save_bundle(bundle,output / 'models.joblib')
+    thresholds = {k:value['threshold'] for k,value in modes.items()}
+    if bundle.get('operating_thresholds') != thresholds:
+        bundle['operating_thresholds'] = thresholds
+        save_bundle(bundle,output / 'models.joblib')
     return frozen
 
 
@@ -379,13 +421,17 @@ def add_operating_modes(output):
         flags = predictions.score.ge(value['threshold']).to_numpy()
         evaluated[key] = {**value, 'test': _metrics(predictions.label.to_numpy(), predictions.score.to_numpy(), value['threshold']),
                           'per_type': per_type(predictions.marking.to_numpy(), flags),
-                          'confidence_95': _confidence(predictions.label.to_numpy(), flags)}
+                          'confidence_95': _confidence(predictions.label.to_numpy(), flags),
+                          'profile_slices': profile_slice_metrics(
+                              predictions, predictions.label.to_numpy(), predictions.score.to_numpy(), value['threshold'])}
     report['operating_modes'] = evaluated
     report['operating_points_sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
     (output / 'benchmark.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     bundle = joblib.load(output / 'models.joblib')
-    bundle['operating_thresholds'] = {k: value['threshold'] for k, value in modes.items()}
-    save_bundle(bundle, output / 'models.joblib')
+    thresholds = {k: value['threshold'] for k, value in modes.items()}
+    if bundle.get('operating_thresholds') != thresholds:
+        bundle['operating_thresholds'] = thresholds
+        save_bundle(bundle, output / 'models.joblib')
     with (output / 'report.md').open('a', encoding='utf-8') as handle:
         handle.write('\n\n## Doğrulamadan seçilen çalışma noktaları\n\n')
         handle.write('| Mod | VAL P / R | Test P / R | TP / FP / FN | Eşik |\n|---|---|---|---|---|\n')

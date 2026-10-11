@@ -11,7 +11,8 @@ from lightgbm import LGBMClassifier
 
 from .advanced import (FrozenScoreModel, _availability, _partitions, _targets, operating_point,
                        per_type, save_bundle)
-from .core import CSV_MD5, DATASET_ID, RANDOM_SEED, load_dataset, build_features
+from .core import (CENTS_NUMERIC_POLICY, CSV_MD5, DATASET_ID, RANDOM_SEED,
+                   build_features, load_dataset, prepare_cents_lines)
 from .context import fit_context, build_context_features
 from .peers import fit_peers
 
@@ -25,13 +26,14 @@ CONFIGURATIONS = {
 }
 
 
-def development_cache(root, train, validation):
+def development_cache(root, train, validation, *, output=None, numeric_policy='legacy'):
     """Cache only verified TRAIN/H1 transformations; fully rebuildable from source."""
-    out = root / 'outputs/ledger2026_robust'
+    out = Path(output) if output is not None else root / 'outputs/ledger2026_robust'
     out.mkdir(parents=True, exist_ok=True)
     code_hash = hashlib.sha256(b''.join((Path(__file__).parent / name).read_bytes()
                                        for name in ['core.py','context.py'])).hexdigest()
-    expected = {'source_md5': CSV_MD5, 'transform_code_sha256': code_hash, 'schema': 1}
+    expected = {'source_md5': CSV_MD5, 'transform_code_sha256': code_hash,
+                'numeric_policy': numeric_policy, 'schema': 2}
     manifest = out / 'development_cache.json'
     path = out / 'development_cache.joblib'
     if path.exists() and manifest.exists():
@@ -40,10 +42,10 @@ def development_cache(root, train, validation):
             cached = joblib.load(path)
             if set(cached['train'].index)==set(train.posting_id) and set(cached['validation'].index)==set(validation.posting_id):
                 return cached
-    base, norm = build_features(train,fit=True)
+    base, norm = build_features(train,fit=True,numeric_policy=numeric_policy)
     context = fit_context(train)
     tx = base.join(build_context_features(train,context,as_of=_availability(train).max()),validate='one_to_one')
-    vx = build_features(validation,norm)[0].join(build_context_features(validation,context,as_of=_availability(validation).max()),validate='one_to_one')
+    vx = build_features(validation,norm,numeric_policy=numeric_policy)[0].join(build_context_features(validation,context,as_of=_availability(validation).max()),validate='one_to_one')
     y,t = _targets(train,tx.index)
     vy,vt = _targets(validation,vx.index)
     cached = {'train':tx,'validation':vx,'y_train':y,'types_train':t,
@@ -54,16 +56,21 @@ def development_cache(root, train, validation):
     return cached
 
 
-def develop(root: Path, output: Path, *, relations=False, counterparts=False):
+def develop(root: Path, output: Path, *, relations=False, counterparts=False, numeric_policy='legacy'):
     relations = relations or counterparts
     output.mkdir(parents=True, exist_ok=True)
+    transform_files = ['core.py', 'context.py', 'peers.py', 'relations.py', 'counterparts.py']
+    transform_sha256 = hashlib.sha256(b''.join((Path(__file__).parent / name).read_bytes()
+                                                for name in transform_files)).hexdigest()
     protocol = {'source_md5': CSV_MD5, 'dataset_doi': DATASET_ID,
                 'seed': RANDOM_SEED, 'configurations': CONFIGURATIONS,
                 'selection': 'prefer H1 P/R both>=90%, then H1 F1, then H1 AP',
                 'split': 'maximum entered_date: TRAIN2023/H1 validation; H2 reused only after freeze',
                 'test_labels_used_for_selection': False, 'holdout_previously_inspected': True,
                 'peer_norms': 'all TRAIN entries only; 30 minimum support, global fallback; no labels/text/IDs encoded',
-                'relations': relations}
+                 'relations': relations, 'preprocessing_version': numeric_policy,
+                 'feature_transform_files': transform_files,
+                 'feature_transform_sha256': transform_sha256}
     if counterparts:
         protocol.update(counterparts=True,
                         counterpart_norms='TRAIN user levels, account-signature counts and linked user pairs; no labels/text/IDs encoded',
@@ -76,11 +83,17 @@ def develop(root: Path, output: Path, *, relations=False, counterparts=False):
     parts = _partitions(raw)
     train = raw.loc[raw.posting_id.isin(parts['train'])].copy()
     validation = raw.loc[raw.posting_id.isin(parts['validation'])].copy()
-    cache = development_cache(root, train, validation)
+    if numeric_policy == CENTS_NUMERIC_POLICY:
+        train = prepare_cents_lines(train)
+        validation = prepare_cents_lines(validation)
+    elif numeric_policy != 'legacy':
+        raise ValueError(f'Unknown numeric preprocessing policy: {numeric_policy}')
+    cache = development_cache(root, train, validation, output=output, numeric_policy=numeric_policy)
     bundle = {'train_reference': cache['train_reference'], 'context_reference': cache['context_reference'],
               'peer_reference': fit_peers(train), 'dataset_doi': DATASET_ID,
               'model_family': 'context_ledger', 'system2_used': False,
-              'context_mode': 'retrospective completed snapshot with explicit audit cutoff'}
+              'context_mode': 'retrospective completed snapshot with explicit audit cutoff',
+              'preprocessing_version': numeric_policy}
     if relations:
         from .relations import fit_relations
         bundle['relation_reference'] = fit_relations(train)
@@ -103,11 +116,11 @@ def develop(root: Path, output: Path, *, relations=False, counterparts=False):
     val_x.to_parquet(output / 'validation_features.parquet')
     ratio = (len(y) - y.sum()) / y.sum()
     candidates, scores = {}, {}
-    if not counterparts:
+    if not counterparts and numeric_policy == 'legacy':
         previous = joblib.load(root / 'outputs/ledger2026_advanced/models.joblib')
         candidates[previous['model_name']] = previous['model']
         scores[previous['model_name']] = previous['model'].predict_proba(val_x)[:, 1]
-    if relations and not counterparts:
+    if relations and not counterparts and numeric_policy == 'legacy':
         peer_previous = joblib.load(root / 'outputs/ledger2026_robust/models.joblib')
         candidates[peer_previous['model_name']] = peer_previous['model']
         scores[peer_previous['model_name']] = peer_previous['model'].predict_proba(val_x)[:,1]

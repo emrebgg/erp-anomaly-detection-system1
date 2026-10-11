@@ -144,7 +144,14 @@ export function ErrorBlock({ error, onRetry }: { error: Error; onRetry?: () => v
 export function Loadable<T>({ state, rows, children }: { state: { data: T | undefined; error: Error | undefined; loading: boolean; reload: () => void }; rows?: number; children: (data: T) => ReactNode }) {
   if (state.error && !state.data) return <ErrorBlock error={state.error} onRetry={state.reload} />
   if (!state.data) return <LoadingBlock rows={rows} />
-  return <div className={cn('transition-opacity', state.loading && 'opacity-60')}>{children(state.data)}</div>
+  return (
+    <div className="flex flex-col gap-3">
+      {state.error && <ErrorBlock error={state.error} onRetry={state.reload} />}
+      <div className={cn('transition-opacity', state.loading && 'opacity-60')} aria-busy={state.loading || undefined}>
+        {children(state.data)}
+      </div>
+    </div>
+  )
 }
 
 export function Pagination({ page, pageSize, total, onPage }: { page: number; pageSize: number; total: number; onPage: (page: number) => void }) {

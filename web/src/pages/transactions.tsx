@@ -1,5 +1,5 @@
 import { CircleAlert, CircleCheck, Download, Upload } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { EntryBrowser } from '@/components/entry-browser'
@@ -10,8 +10,9 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useApp } from '@/context/app-state'
-import { uploadLedger, type UploadResult } from '@/lib/api'
+import { ApiError, createUploadJob, getUploadJob, uploadLedger, type UploadJob, type UploadResult } from '@/lib/api'
 import { formatDateTime, formatInteger } from '@/lib/format'
 
 const TIERS = [
@@ -21,26 +22,107 @@ const TIERS = [
   { key: 'none', name: 'Eşik altı' },
 ]
 
+const UPLOAD_JOB_STORAGE_KEY = 'ledger.upload-job.v1'
+
+function savedUploadJob(): string {
+  try {
+    return localStorage.getItem(UPLOAD_JOB_STORAGE_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
 function UploadPanel() {
   const { meta, setDataset, reloadMeta } = useApp()
   const navigate = useNavigate()
   const input = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
+  const [historyFile, setHistoryFile] = useState<File | null>(null)
   const [asOf, setAsOf] = useState('')
+  const [companyId, setCompanyId] = useState('external')
+  const [historyScope, setHistoryScope] = useState<'isolated' | 'published'>('isolated')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string>()
   const [result, setResult] = useState<UploadResult>()
+  const [jobId, setJobId] = useState(savedUploadJob)
+  const [job, setJob] = useState<UploadJob>()
+
+  useEffect(() => {
+    if (!jobId) return
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const poll = async () => {
+      try {
+        const current = await getUploadJob(jobId)
+        if (cancelled) return
+        setJob(current)
+        if (current.status === 'queued' || current.status === 'running') timer = setTimeout(poll, 900)
+      } catch (reason) {
+        if (cancelled) return
+        setError(reason instanceof Error ? reason.message : 'Yükleme durumu alınamadı.')
+        if (reason instanceof ApiError && reason.status === 404) {
+          setJobId('')
+          try {
+            localStorage.removeItem(UPLOAD_JOB_STORAGE_KEY)
+          } catch {
+            // Keep the visible error even when storage cannot be cleared.
+          }
+          return
+        }
+        timer = setTimeout(poll, 2500)
+      }
+    }
+    void poll()
+    return () => {
+      cancelled = true
+      if (timer) clearTimeout(timer)
+    }
+  }, [jobId])
+
+  useEffect(() => {
+    if (job?.status !== 'completed' || !job.result) return
+    reloadMeta()
+    setDataset(job.result.key)
+  }, [job, reloadMeta, setDataset])
+
+  const displayedResult = result ?? (job?.status === 'completed' ? job.result ?? undefined : undefined)
 
   async function analyze() {
     if (!file) return
     setBusy(true)
     setError(undefined)
+    setResult(undefined)
+    setJob(undefined)
+    setJobId('')
+    try {
+      localStorage.removeItem(UPLOAD_JOB_STORAGE_KEY)
+    } catch {
+      // Storage can be unavailable; processing continues in this page.
+    }
     try {
       // The cut-off is the end of the chosen day; empty means the latest entry time in the file.
-      const uploaded = await uploadLedger(file, asOf ? `${asOf} 23:59:59` : '')
-      setResult(uploaded)
-      reloadMeta()
-      setDataset(uploaded.key)
+      const cutoff = asOf ? `${asOf} 23:59:59` : ''
+      try {
+        const queued = await createUploadJob(file, cutoff, companyId.trim() || 'external', historyScope, historyFile)
+        setJob(queued)
+        setJobId(queued.id)
+        try {
+          localStorage.setItem(UPLOAD_JOB_STORAGE_KEY, queued.id)
+        } catch {
+          // The job remains pollable until this page is closed.
+        }
+        if (queued.status === 'failed') setError(queued.error || 'Yükleme işlenemedi.')
+      } catch (reason) {
+        if (!(reason instanceof ApiError) || reason.status !== 404) throw reason
+        if ((companyId.trim() && companyId.trim() !== 'external') || historyScope !== 'isolated' || historyFile) {
+          throw new Error('Şirket ve geçmiş kapsamı seçenekleri için güncel sunucunun yükleme işi API’si gerekir.')
+        }
+        // Compatibility with servers that have not deployed the job endpoint yet.
+        const uploaded = await uploadLedger(file, cutoff)
+        setResult(uploaded)
+        reloadMeta()
+        setDataset(uploaded.key)
+      }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Dosya işlenemedi.')
     } finally {
@@ -56,7 +138,7 @@ function UploadPanel() {
             <Label htmlFor="ledger-file">Fiş satırları (CSV)</Label>
             <Input id="ledger-file" ref={input} type="file" accept=".csv,text/csv" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
             <p className="text-xs text-muted-foreground">
-              Virgül veya noktalı virgül ayraçlı, UTF-8. En fazla {formatInteger(meta?.max_upload_rows)} satır. Büyük dosyalarda analiz birkaç dakika sürebilir.
+              Virgül veya noktalı virgül ayraçlı, UTF-8. En fazla 40 MiB ve {formatInteger(meta?.max_upload_rows)} satır. Büyük dosyalarda analiz birkaç dakika sürebilir.
             </p>
           </div>
           <div className="flex flex-col gap-2 sm:max-w-xs">
@@ -64,9 +146,41 @@ function UploadPanel() {
             <Input id="as-of" type="date" value={asOf} onChange={(event) => setAsOf(event.target.value)} />
             <p className="text-xs text-muted-foreground">Boş bırakılırsa dosyadaki son giriş zamanı kullanılır. Bu tarihten sonra girilmiş fişler reddedilir.</p>
           </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="company-id">Şirket kapsamı</Label>
+              <Input id="company-id" value={companyId} maxLength={120} onChange={(event) => setCompanyId(event.target.value)} placeholder="external" />
+              <p className="text-xs text-muted-foreground">Yüklemeleri bu şirket kimliği altında ayırır.</p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="history-scope">Referans geçmişi</Label>
+              <Select value={historyScope} onValueChange={(value) => setHistoryScope(value as 'isolated' | 'published')}>
+                <SelectTrigger id="history-scope" aria-label="Referans geçmişi"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="isolated">Yalnız yüklenen dosya</SelectItem>
+                  <SelectItem value="published">Yayımlanmış şirket geçmişi</SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground">Yayımlanmış geçmişi yalnız dosya aynı şirkete aitse seçin.</p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="ledger-history-file">Ek geçmiş CSV’si (isteğe bağlı)</Label>
+            <Input
+              id="ledger-history-file"
+              type="file"
+              accept=".csv,text/csv"
+              onChange={(event) => {
+                const selected = event.target.files?.[0] ?? null
+                setHistoryFile(selected)
+                if (selected) setHistoryScope('isolated')
+              }}
+            />
+            <p className="text-xs text-muted-foreground">Aynı şirketin önceki fişlerini ekleyerek referans çözümlemeyi iyileştirir. Ek dosya ayrıca modele özellik veya etiket olarak verilmez. Bu dosya seçilince geçmiş kapsamı “sağlanan dosya” olur; yayımlanmış geçmişle birleştirilmez.</p>
+          </div>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={analyze} disabled={!file || busy}>
-              <Upload /> {busy ? 'Analiz ediliyor…' : 'Fişleri analiz et'}
+            <Button onClick={analyze} disabled={!file || busy || job?.status === 'queued' || job?.status === 'running'}>
+              <Upload /> {busy || job?.status === 'queued' || job?.status === 'running' ? 'Analiz ediliyor…' : 'Fişleri analiz et'}
             </Button>
             <Button variant="outline" asChild>
               <a href="/api/files/template.csv">
@@ -79,6 +193,14 @@ function UploadPanel() {
               </a>
             </Button>
           </div>
+          {(job?.status === 'queued' || job?.status === 'running') && (
+            <div className="rounded-lg border p-3" aria-live="polite" aria-busy="true">
+              <div className="flex justify-between gap-3 text-sm"><span>{job.phase || 'Yükleme sırada'}</span><span className="tabular">{Math.max(0, Math.min(100, job.progress))}%</span></div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary transition-[width]" style={{ width: `${Math.max(0, Math.min(100, job.progress))}%` }} /></div>
+              <p className="mt-2 text-xs text-muted-foreground">İşlem sunucuda sürüyor. Durum kimliği tarayıcıda saklanır ve sayfaya dönünce yeniden alınır.</p>
+            </div>
+          )}
+          {job?.status === 'failed' && <p className="text-sm text-destructive">{job.error || 'Yükleme işlenemedi.'}</p>}
           {error && (
             <Alert variant="destructive">
               <CircleAlert />
@@ -86,17 +208,17 @@ function UploadPanel() {
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
-          {result && (
+          {displayedResult && (
             <Alert>
               <CircleCheck />
               <AlertTitle>
-                {formatInteger(result.entries)} fiş incelendi, {formatInteger(result.alarms)} şüpheli
+                {formatInteger(displayedResult.entries)} fiş incelendi, {formatInteger(displayedResult.alarms)} şüpheli
               </AlertTitle>
               <AlertDescription>
                 <p>
-                  {result.name} · bilgi kesim zamanı {formatDateTime(result.audit_as_of)}. Üstteki veri kümesi seçici artık bu dosyayı gösteriyor.
+                  {displayedResult.name} · bilgi kesim zamanı {formatDateTime(displayedResult.audit_as_of)}. Üstteki veri kümesi seçici artık bu dosyayı gösteriyor.
                 </p>
-                {result.warnings.map((warning) => (
+                {displayedResult.warnings.map((warning) => (
                   <p key={warning}>{warning}</p>
                 ))}
                 <Button size="sm" className="mt-2" onClick={() => navigate('/inceleme')}>
@@ -119,8 +241,7 @@ function UploadPanel() {
           </li>
         </ul>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-          <code>cd_flag</code> borç için D, alacak için C olmalıdır. Örnek dosya daha önce değerlendirilmiş dönemden seçilmiştir; yeni bir doğruluk testi değildir. Yüklenen dosyalar sunucu
-          belleğinde tutulur ve sunucu yeniden başlayınca silinir.
+          <code>cd_flag</code> borç için D, alacak için C olmalıdır. Örnek dosya daha önce değerlendirilmiş dönemden seçilmiştir; yeni bir doğruluk testi değildir. Yüklenen dosya ve varsa ek geçmiş, analiz kimliği altında sunucunun yerel depolamasında kalıcı tutulur.
         </p>
       </Section>
     </div>

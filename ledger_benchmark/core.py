@@ -106,6 +106,7 @@ class TrainReference:
     account_levels: list[str]
     user_levels: list[str]
     tax_levels: list[str]
+    numeric_policy: str = "legacy"
 
 
 def _key(value: Any) -> str:
@@ -130,7 +131,38 @@ def canonical_lines(lines: pd.DataFrame) -> pd.DataFrame:
     return lines.iloc[order]
 
 
-def _build_reference(train_lines: pd.DataFrame) -> TrainReference:
+LEGACY_NUMERIC_POLICY = "legacy"
+CENTS_NUMERIC_POLICY = "cents_v1"
+
+
+def prepare_cents_lines(lines: pd.DataFrame) -> pd.DataFrame:
+    """Canonicalize a ledger and normalize currency to validated integer cents."""
+    if "amount" not in lines:
+        raise ValueError("Cents preprocessing requires an amount column")
+    amount = pd.to_numeric(lines["amount"], errors="raise").to_numpy(dtype=np.float64)
+    if not np.isfinite(amount).all():
+        raise ValueError("Non-finite amount")
+    with np.errstate(over='ignore', invalid='ignore'):
+        scaled = amount * 100.0
+    cents_float = np.rint(scaled)
+    if not np.isfinite(scaled).all() or not np.isfinite(cents_float).all():
+        raise ValueError("Amounts exceed the finite cents range")
+    if np.any(np.abs(scaled - cents_float) > 1e-7):
+        raise ValueError("cents_v1 requires amounts with at most cent precision")
+    limit = np.iinfo(np.int64).max // max(1, len(amount))
+    # int64.max itself rounds upward as float64; reject the boundary too so an
+    # astype(int64) can never wrap at the representational edge.
+    float_limit = float(limit)
+    exact_float_limit = float(2**53 - 1)
+    if (np.any(cents_float >= float_limit) or np.any(cents_float <= -float_limit)
+            or np.any(np.abs(cents_float) > exact_float_limit)):
+        raise ValueError("Amount totals exceed the safe int64 cents range")
+    result = lines.copy()
+    result["amount"] = cents_float.astype(np.int64) / 100.0
+    return canonical_lines(result)
+
+
+def _build_reference(train_lines: pd.DataFrame, numeric_policy: str = LEGACY_NUMERIC_POLICY) -> TrainReference:
     account_counts = train_lines["gl_account"].map(_key).value_counts().to_dict()
     user_counts = train_lines["user"].map(_key).value_counts().to_dict()
     pair_counts: dict[str, int] = {}
@@ -146,20 +178,22 @@ def _build_reference(train_lines: pd.DataFrame) -> TrainReference:
         account_levels=sorted(account_counts),
         user_levels=sorted(user_counts),
         tax_levels=sorted(train_lines["tax_rate"].map(_key).unique()),
+        numeric_policy=numeric_policy,
     )
 
 
 def build_features(lines: pd.DataFrame, train_reference: TrainReference | None = None,
-                   *, fit: bool = False) -> tuple[pd.DataFrame, TrainReference]:
+                   *, fit: bool = False, numeric_policy: str | None = None) -> tuple[pd.DataFrame, TrainReference]:
     """Make one label-free feature row per journal entry.
 
     IDs are only used for grouping and reference linking. The generator's marking,
     label, rule flags, names and free text are never read by this function.
     """
-    if fit:
-        train_reference = _build_reference(lines)
-    if train_reference is None:
-        raise ValueError("Pass a training-only reference or set fit=True on training rows")
+    if numeric_policy is None:
+        numeric_policy = (getattr(train_reference, "numeric_policy", LEGACY_NUMERIC_POLICY)
+                          if train_reference is not None else LEGACY_NUMERIC_POLICY)
+    if numeric_policy not in {LEGACY_NUMERIC_POLICY, CENTS_NUMERIC_POLICY}:
+        raise ValueError(f"Unknown numeric preprocessing policy: {numeric_policy}")
 
     required = [DOC_ID_COL, "document_date", "posting_date", "entered_date", "gl_account",
                 "amount", "cd_flag", "user", "tax_rate", "ref_id"]
@@ -184,11 +218,28 @@ def build_features(lines: pd.DataFrame, train_reference: TrainReference | None =
     x["tax_rate"] = pd.to_numeric(x["tax_rate"], errors="raise")
     if not np.isfinite(x[["amount", "tax_rate"]].to_numpy(dtype=float)).all():
         raise ValueError("Non-finite amount or tax rate")
+    if numeric_policy == CENTS_NUMERIC_POLICY:
+        x = prepare_cents_lines(x)
+        # Conversion occurs only after amount finiteness, cent precision, and
+        # integer-range validation in prepare_cents_lines.
+        x["amount_cents"] = np.rint(x["amount"].to_numpy(dtype=np.float64) * 100.0).astype(np.int64)
+    if fit:
+        train_reference = _build_reference(x, numeric_policy)
+    if train_reference is None:
+        raise ValueError("Pass a training-only reference or set fit=True on training rows")
+    reference_policy = getattr(train_reference, "numeric_policy", LEGACY_NUMERIC_POLICY)
+    if reference_policy != numeric_policy:
+        raise ValueError(f"Feature policy {numeric_policy!r} does not match fitted reference {reference_policy!r}")
     x["acct"] = x["gl_account"].map(_key)
     x["usr"] = x["user"].map(_key)
     x["tax"] = x["tax_rate"].map(_key)
     x["is_debit"] = x["cd_flag"].astype(str).str.upper().eq("D").astype("int8")
     x["is_credit"] = x["cd_flag"].astype(str).str.upper().eq("C").astype("int8")
+    if numeric_policy == CENTS_NUMERIC_POLICY:
+        x["debit_cents"] = x["amount_cents"] * x["is_debit"]
+        x["credit_cents"] = x["amount_cents"] * x["is_credit"]
+        x["signed_cents"] = x["amount_cents"] * (2 * x["is_debit"] - 1)
+        x["abs_cents"] = x["amount_cents"].abs()
     x["debit_amount"] = x["amount"] * x["is_debit"]
     x["credit_amount"] = x["amount"] * x["is_credit"]
     x["signed_amount"] = np.where(x["is_debit"].eq(1), x["amount"], -x["amount"])
@@ -210,6 +261,23 @@ def build_features(lines: pd.DataFrame, train_reference: TrainReference | None =
         unique_users=("usr", "nunique"), unique_tax_rates=("tax", "nunique"),
     )
     agg["amount_std"] = agg["amount_std"].fillna(0.0)
+    if numeric_policy == CENTS_NUMERIC_POLICY:
+        # Monetary sums reduce integer cents before returning to currency units.
+        cents = grouped["amount_cents"].sum()
+        debit_cents = grouped["debit_cents"].sum()
+        credit_cents = grouped["credit_cents"].sum()
+        signed_cents = grouped["signed_cents"].sum()
+        gross_cents = grouped["abs_cents"].sum()
+        agg["amount_sum"] = cents.astype(np.float64) / 100.0
+        agg["amount_mean"] = cents.astype(np.float64) / agg["line_count"] / 100.0
+        agg["amount_std"] = grouped["amount_cents"].std().fillna(0.0) / 100.0
+        agg["amount_min"] = grouped["amount_cents"].min() / 100.0
+        agg["amount_max"] = grouped["amount_cents"].max() / 100.0
+        agg["amount_abs_max"] = grouped["abs_cents"].max() / 100.0
+        agg["debit_sum"] = debit_cents.astype(np.float64) / 100.0
+        agg["credit_sum"] = credit_cents.astype(np.float64) / 100.0
+        agg["signed_net"] = signed_cents.astype(np.float64) / 100.0
+        agg["abs_gross"] = gross_cents.astype(np.float64) / 100.0
     agg["credit_debit_ratio"] = agg["credit_sum"] / agg["debit_sum"].clip(lower=1e-9)
     agg["balance_abs"] = agg["signed_net"].abs()
     agg["balance_ratio"] = agg["balance_abs"] / agg["abs_gross"].clip(lower=1e-9)

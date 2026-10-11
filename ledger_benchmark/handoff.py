@@ -50,6 +50,19 @@ def build(root):
         detail=replica['operating_modes']['balanced']
         interval=detail['confidence_95']
         replication_sections.append(f"%95 fiş bootstrap aralığı: precision %{interval['precision'][0]*100:.1f}–%{interval['precision'][1]*100:.1f}; recall %{interval['recall'][0]*100:.1f}–%{interval['recall'][1]*100:.1f}.\n\n| Tür | Yakalanan / destek | Recall |\n|---|---:|---:|\n"+'\n'.join(f"| M{item['marking']} · {item['name']} | {item['detected']} / {item['support']} | %{item['recall']*100:.1f} |" for item in detail['per_type'])+'\n')
+    stress_sections=[]
+    for path in sorted((output/'profile_stress').glob('*_report.json')):
+        stress=read(path)
+        result=stress['renamed_profile_metrics']['balanced']
+        shift=stress['work_time_shift']
+        stress_sections.append(
+            f"Seed {stress['seed']}: bütün hesap/kullanıcı kimlikleri bire bir yeniden adlandırıldığında "
+            f"precision %{result['precision']*100:.2f}, recall %{result['recall']*100:.2f} "
+            f"({result['true_positive']} TP / {result['false_positive']} FP / {result['false_negative']} FN). "
+            f"Yeni kimlikli kayıtların giriş zamanı ayrıca +8 saat kaydırılınca alarm sayısı "
+            f"{shift['flag_count']} → {shift['flag_count_after_shift']}; {shift['changed_flags']} fişin alarm kararı değişti. "
+            "Zaman müdahalesinde eski etiketlerle precision/recall hesaplanmadı. Model ve eşikler değiştirilmedi. "
+            f"Deney izi: `outputs/{output.name}/profile_stress/{path.name}`.")
     tests=root/'outputs/test_results.txt'
     verification=tests.read_text(encoding='utf-8-sig') if tests.exists() else 'Kayıtlı test çıktısı yok'
     found=re.search(r'\d+ passed[^\r\n]*',verification)
@@ -63,14 +76,20 @@ def build(root):
         control_note+=f"\n\nAçık mesai örüntüsü kontrolü, bağlantı-tutarlı eğitim fişlerinde neredeyse hiç mesai dışı girişi olmayan bir kullanıcının mesai dışı girişini işaretler. Eğitimde {hours['train']['flags']} alarm / {hours['train']['true']} doğru, H1'de {hours['h1']['flags']} alarm / {hours['h1']['true']} doğru tespit verdi. Kontrol eğitimdeki kullanıcı kadrosuna ve alışkanlıklarına bağlıdır; yeni kullanıcı veya değişen vardiya düzeninde yeniden öğrenilmelidir."
     design_note=('Karşı fiş özellikleri ve mesai örüntüsü kontrolünün tasarımında yayıncının üretici tanımları ve ayrı bir geliştirme tohumu (20261020) üzerindeki hata analizi kullanıldı. Model, eşik ve kontrol kabulü yine yalnız TRAIN/H1 ile yapıldı; 20261011, 20261012 ve 20261013 tohumları seçimde kullanılmadı. Ayrıntı: `README.md`.') if plan.get('counterparts') else ''
     if plan.get('ensemble'):
-        design_note+=' Öğrenilen skor, önceden belirlenmiş beş yapılandırmanın log-odds ortalamasıdır; tek yapılandırma seçilmez. H1 bu sürümle bir önceki sürümü ayıramadı (aynı TP/FP/FN); yayınlama tercihi geliştirme tohumundaki sonuca dayanır ve `ledger_release.json` içinde kayıtlıdır.'
+        design_note+=' Öğrenilen skor, önceden belirlenmiş beş yapılandırmanın log-odds ortalamasıdır; tek yapılandırma seçilmez. Yayınlanan aday TRAIN/H1 karar kuralıyla seçilir; seçimin gerekçesi `ledger_release.json` içinde kayıtlıdır.'
+    integrity_path=output/'evaluation_integrity.json'
+    integrity_note=''
+    if integrity_path.exists():
+        integrity=read(integrity_path)
+        if not integrity.get('bundle_bytes_identical', False):
+            integrity_note='\nİlk cents_v1 değerlendirmesinde eşikler değişmeden model dosyası gereksiz yere yeniden serileştirildi; dosya SHA değeri değişti. Bu çalışmada dosya baytlarının değişmezliği sağlanmadı. Öncesi/sonrası özetler ve doğrulanan kapsam `evaluation_integrity.json` içinde saklanır. Yeni sürüm aynı eşikler için dosyayı yeniden yazmaz.\n'
     columns=plan['feature_columns']
     counts={prefix:sum(c.startswith(prefix) for c in columns) for prefix in ['context_','peer_','relation_','counterpart_']}
     feature_note=f"{len(columns)} öğrenilen özellik: {len(columns)-sum(counts.values())} temel fiş, {counts['context_']} bağlam, {counts['peer_']} benzer işlem, {counts['relation_']} yönlü fiş ilişkisi"
     feature_note+=(f" ve {counts['counterpart_']} karşı fiş (bağlantılı fişin kullanıcısı, giriş zamanı, gecikmesi) özelliği." if counts['counterpart_'] else ' özelliği.')
     text=f'''# Hocaya sunulacak prototip: muhasebe fişlerinde anomali tespiti
 
-Çalışan uygulama: http://127.0.0.1:8501/
+Çalışan web uygulaması: http://127.0.0.1:8000/ · gerçek veri: http://127.0.0.1:8000/gercek-veri
 
 İlk aşama, işletmenin **muhasebe bölümündeki fiş kayıtlarıyla** sınırlıdır. Analiz birimi bütün borç/alacak satırlarıyla birlikte tek fiştir. Tutar, hesap, kullanıcı, tarih ve bağlantılı fiş örüntüleri incelenir. System 1 çalışır; System 2/LLM ve mevzuat gerekçelendirme sonraki aşamadır. Kapsam: `KAPSAM.md`.
 
@@ -90,6 +109,14 @@ Dengeli mod F1={measured['f1']:.3f}. %95 stratifiye fiş bootstrap aralığı: p
 
 Bu koşular aynı yayıncı veri üreticisinin farklı rastgele gerçekleşmeleridir. İşletme profili, hesap planı ve kullanıcı rolleri aynı kalır. Yeni kayıtlar olmaları **yeni şirket veya gerçek hile doğrulaması** anlamına gelmez. İki yıllık yeni koşu ile altı aylık H2 sonuçlarının paydaları ayrıdır; toplam bir metrik hesaplanmaz.
 
+Seed sonuçları önceki sürümlerde görüldüğünden bu sürüm için bütünüyle kör değildir. Eşikler bu sonuçlarla ayarlanmadı.
+
+## Şirket profiline duyarlılık
+
+{chr(10).join(stress_sections) if stress_sections else 'Profil müdahalesinin ölçümü henüz tamamlanmadı; yeni şirkete aktarım iddiası yoktur.'}
+
+Bu, aynı sentetik veri üzerindeki profil müdahalesidir; bağımsız şirket değerlendirmesi değildir. Yeni şirketin hesap planı, kullanıcı kadrosu ve vardiya düzeni için uygun geçmiş verisi ve ayrı uzman doğrulaması gerekir. CSV yüklemesinde eğitimde görülmemiş hesap/kullanıcı oranı yüksekse arayüz uyarı verir.
+
 ## Deney ve seçim
 
 - Kaynak: DIB General Ledger 2026, DOI `10.5281/zenodo.22014653`, CC BY 4.0; yayıncı CSV MD5'i doğrulandı.
@@ -103,6 +130,7 @@ Bu koşular aynı yayıncı veri üreticisinin farklı rastgele gerçekleşmeler
 {control_note}
 
 {design_note}
+{integrity_note}
 
 Bu, tamamlanmış logların **geriye dönük denetimidir**. Hedef fiş kaynak işlemden sonra girilmiş olabilir; ancak açık denetim zamanında mevcut olmalıdır. Eksik/belirsiz referans tek başına hile değildir. SHAP modelin skorunu açıklar; açık kontrollerde koşullar doğrudan gösterilir. Skorlar kalibre edilmiş hile olasılığı veya hukuki hüküm değildir.
 
@@ -119,7 +147,10 @@ Nadir türlerde paydalar küçüktür; birkaç doğru tespit genel başarı gara
 1. Muhasebe fişleri ekranındaki değerlendirme sekmesinde dönem, payda ve yeni rastgele koşu sonuçlarını gösterin.
 2. Bir alarmın ham satırlarını, fiş ilişkisini ve model katkılarını/açık kontrol koşullarını açın.
 3. Hazır etiketsiz örnek CSV'yi yükleyin; örneğin daha önce değerlendirilmiş H1'den geldiğini açıklayın. Yeni kör doğruluk testi değildir.
-4. Kaçırılan kayıtlar ve yanlış alarmları gösterin. Yardımcı BPI/ERPsim/satış deneyleri ana muhasebe başarısına dahil değildir.
+4. Kaçırılan kayıtlar ve yanlış alarmları gösterin.
+5. Gerçek Veri sayfasında BPI Challenge 2019 kaynağını, süreç türünü ve bir adayın olay dizisini açın. Bu gerçek şirket logudur, ancak hile etiketleri yoktur; ana muhasebe precision/recall ölçümüne dahil edilmez.
+6. Yüklenen analizin şirket, kesim zamanı ve model SHA bilgilerini, denetçi karar geçmişini ve sunucu yeniden başladıktan sonra korunduğunu gösterin.
+7. Gerçek Veri sayfasındaki ayrı uzman örnekleminden bir kanıt paketi açın. 240 kayıt, alarm ve alarm olmayan gruplardan dört süreç türü boyunca seçildi (120 + 120). Bu pakette model skoru/alarm gerekçesi saklıdır; protokol ve boş karar alanları olan CSV indirilebilir. Örneklem dosyası araştırmacı içindir; uzmanlara yalnız kör kanıt paketi verilir. Ekranlar rol/erişim yalıtımı sağlamaz.
 
 ## Testler ve tekrar üretim
 
