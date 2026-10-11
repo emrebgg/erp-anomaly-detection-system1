@@ -50,6 +50,20 @@ if ($Rebuild -or !(Test-Path -LiteralPath '.\outputs\ledger2026_ensemble_control
     & '.\.venv\Scripts\python.exe' ledger_controls.py --ensemble
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
+# A version with an evaluation is immutable; rebuilding legacy comparisons must
+# not silently replace its frozen model or change the recorded results.
+if (!(Test-Path -LiteralPath '.\outputs\ledger2026_cents_v1_ensemble_controls\benchmark.json')) {
+    if (!(Test-Path -LiteralPath '.\outputs\ledger2026_cents_v1_ensemble_controls\cents_v1_freeze.json')) {
+        & '.\.venv\Scripts\python.exe' ledger_cents_v1.py --phase develop
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+    & '.\.venv\Scripts\python.exe' ledger_cents_v1.py --phase evaluate
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+if ($WithResearch) {
+    & '.\.venv\Scripts\python.exe' real_data_review.py
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
 # The preference is applied only if H1 cannot separate it from the rule choice; see README.
 & '.\.venv\Scripts\python.exe' ledger_release.py --prefer ledger2026_ensemble_controls
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -63,7 +77,8 @@ if ($WithReplication) {
     # Each artifact keeps one primary seed; the other seed is stored beside it with a tag.
     foreach ($run in @(@('ledger2026_controls', '20261011', $null), @('ledger2026_controls', '20261012', '20261012'), @('ledger2026_controls', '20261013', '20261013'),
                        @('ledger2026_counterparts_controls', '20261012', $null), @('ledger2026_counterparts_controls', '20261011', '20261011'), @('ledger2026_counterparts_controls', '20261013', '20261013'),
-                       @('ledger2026_ensemble_controls', '20261013', $null), @('ledger2026_ensemble_controls', '20261011', '20261011'), @('ledger2026_ensemble_controls', '20261012', '20261012'))) {
+                       @('ledger2026_ensemble_controls', '20261013', $null), @('ledger2026_ensemble_controls', '20261011', '20261011'), @('ledger2026_ensemble_controls', '20261012', '20261012'),
+                       @('ledger2026_cents_v1_ensemble_controls', '20261011', '20261011'), @('ledger2026_cents_v1_ensemble_controls', '20261012', '20261012'), @('ledger2026_cents_v1_ensemble_controls', '20261013', '20261013'))) {
         $arguments = @('ledger_replication.py', '--artifact', $run[0], '--replica-dir', "outputs/ledger_replica_$($run[1])")
         if ($run[2]) { $arguments += @('--tag', $run[2]) }
         & '.\.venv\Scripts\python.exe' @arguments

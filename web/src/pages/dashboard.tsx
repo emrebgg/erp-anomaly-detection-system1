@@ -1,7 +1,7 @@
 import { ArrowRight, Info } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-import { ColumnChart } from '@/components/charts'
+import { ColumnChart } from '@/components/lazy-charts'
 import { PageHeader } from '@/components/layout/app-shell'
 import { BarList, ChartCard, Loadable, Meter, Section, StatTile } from '@/components/primitives'
 import { EntriesTable } from '@/components/tables'

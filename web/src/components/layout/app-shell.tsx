@@ -1,4 +1,4 @@
-import { FileChartColumn, LayoutDashboard, ListOrdered, Moon, Scale, SearchCheck, ShieldCheck, Sun, UserRound, type LucideIcon } from 'lucide-react'
+import { Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, Scale, SearchCheck, ShieldCheck, Sun, UserRound, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 
@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/', name: 'Genel bakış', icon: LayoutDashboard, end: true },
   { to: '/islemler', name: 'İşlemler', icon: ListOrdered },
+  { to: '/gercek-veri', name: 'Gerçek veri', icon: Database },
   { to: '/inceleme', name: 'İnceleme', icon: SearchCheck },
   { to: '/mevzuat', name: 'Mevzuat', icon: Scale },
   { to: '/raporlar', name: 'Raporlar', icon: FileChartColumn },

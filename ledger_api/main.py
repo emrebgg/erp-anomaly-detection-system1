@@ -6,18 +6,63 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import quote
 
 import pandas as pd
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from ledger_benchmark.explain import FIELDS
 
 from . import reviews
-from .store import ALARM_TIERS, TIER_LABELS, ArtifactsMissing, Workspace
+from .store import MAX_UPLOAD_BYTES, TIER_LABELS, ArtifactsMissing, Workspace
+from .jobs import JobsBusy, UploadJobs, upload_result
+
+
+class UploadByteLimit:
+    """Bound the entire multipart body, including requests without Content-Length."""
+    def __init__(self, app, jobs):
+        self.app = app
+        self.jobs = jobs
+
+    async def __call__(self, scope, receive, send):
+        if scope['type'] != 'http' or scope.get('method') != 'POST' or scope.get('path') not in ('/api/uploads', '/api/upload-jobs'):
+            return await self.app(scope, receive, send)
+        limit = 2 * MAX_UPLOAD_BYTES + 1024 * 1024  # current + optional history, each independently bounded
+        headers = dict(scope.get('headers', []))
+        try:
+            declared = int(headers.get(b'content-length', b'0'))
+        except ValueError:
+            return await JSONResponse(status_code=400, content={'detail': 'Geçersiz Content-Length.'})(scope, receive, send)
+        if declared > limit:
+            return await JSONResponse(status_code=413, content={'detail': 'Dosya en fazla 40 MiB olabilir.'})(scope, receive, send)
+        size = 0
+
+        async def bounded_receive():
+            nonlocal size
+            message = await receive()
+            size += len(message.get('body', b''))
+            if size > limit:
+                raise HTTPException(413, 'Dosya en fazla 40 MiB olabilir.')
+            return message
+
+        try:
+            reservation = self.jobs.reserve()
+        except JobsBusy as exc:
+            return await JSONResponse(status_code=429, content={'detail': str(exc)},
+                                      headers={'Retry-After': '2'})(scope, receive, send)
+        scope.setdefault('state', {})['upload_reservation'] = reservation
+        try:
+            await self.app(scope, bounded_receive, send)
+        finally:
+            if not reservation.transferred:
+                reservation.release()
 
 
 class ReviewIn(BaseModel):
@@ -28,23 +73,44 @@ class ReviewIn(BaseModel):
 
 def create_app(root: Path | None = None, reviews_path: Path | None = None) -> FastAPI:
     root = Path(root or os.environ.get('LEDGER_ROOT') or Path(__file__).resolve().parents[1])
-    workspace = Workspace(root, reviews_path)
-    app = FastAPI(title='ERP muhasebe fişleri · System 1', docs_url='/api/docs', openapi_url='/api/openapi.json')
+    workspace = Workspace(root, reviews_path or (Path(os.environ['LEDGER_REVIEWS_PATH']) if os.environ.get('LEDGER_REVIEWS_PATH') else None))
+    jobs = UploadJobs(workspace)
+
+    @asynccontextmanager
+    async def lifespan(_):
+        yield
+        await run_in_threadpool(jobs.close)
+
+    app = FastAPI(title='ERP muhasebe fişleri · System 1', docs_url='/api/docs', openapi_url='/api/openapi.json', lifespan=lifespan)
+    app.add_middleware(UploadByteLimit, jobs=jobs)
     app.state.workspace = workspace
+    app.state.upload_jobs = jobs
+    real_lock = threading.Lock()
+    real_service = None
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
         return JSONResponse(status_code=503, content={'detail': str(exc)})
 
+    @app.exception_handler(ValueError)
+    async def invalid_request(_, exc: ValueError):
+        return JSONResponse(status_code=400, content={'detail': str(exc)})
+
     def dataset_or_404(key: str):
         try:
             return workspace.dataset(key)
         except KeyError:
-            raise HTTPException(404, 'Veri kümesi bulunamadı; yüklenen dosyalar sunucu yeniden başlayınca silinir.') from None
+            raise HTTPException(404, 'Veri kümesi bulunamadı.') from None
 
     @app.get('/api/health')
     def health():
         return {'status': 'ok'}
+
+    @app.get('/api/readiness')
+    def readiness():
+        workspace.ensure()
+        return {'status': 'ready', 'model': workspace.model_info(), 'system2_used': False,
+                'persistent_analyses': True, 'external_history_isolated_by_default': True}
 
     @app.get('/api/meta')
     def meta():
@@ -62,12 +128,13 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         return workspace.entries(key, tier=tier, review=review, query=q, sort=sort, page=page, page_size=page_size)
 
     @app.get('/api/datasets/{key}/export.csv')
-    def export(key: str, tier: str = 'alarm'):
+    def export(key: str, tier: str = 'alarm', review: str = 'any', q: str = '', sort: str = '-score'):
         dataset_or_404(key)
-        rows = workspace.entries(key, tier=tier, page=1, page_size=200)
+        filters = {'tier': tier, 'review': review, 'query': q, 'sort': sort, 'page_size': 200}
+        rows = workspace.entries(key, page=1, **filters)
         items = list(rows['items'])
         for page in range(2, (rows['total'] - 1) // 200 + 2):
-            items.extend(workspace.entries(key, tier=tier, page=page, page_size=200)['items'])
+            items.extend(workspace.entries(key, page=page, **filters)['items'])
         frame = pd.DataFrame(items, columns=['entry_id', 'score', 'tier_label', 'detector_label', 'user', 'entered',
                                              'document_date', 'gross', 'line_count', 'ref', 'text', 'review'])
         return Response(frame.to_csv(index=False, sep=';').encode('utf-8-sig'), media_type='text/csv',
@@ -88,31 +155,134 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     def evidence(key: str, entry_id: str):
         packet = entry_or_404(key, entry_id, evidence=True)
         return Response(json.dumps(packet, ensure_ascii=False, indent=2).encode('utf-8'), media_type='application/json',
-                        headers={'Content-Disposition': f'attachment; filename="kanit_paketi_{entry_id}.json"'})
+                        headers={'Content-Disposition': f"attachment; filename*=UTF-8''{quote('kanit_paketi_' + entry_id + '.json', safe='')}"})
 
     @app.put('/api/datasets/{key}/entries/{entry_id}/review')
     def put_review(key: str, entry_id: str, body: ReviewIn):
         entry_or_404(key, entry_id)
-        return reviews.save(workspace.reviews_path, key, entry_id, body.verdict, body.note, body.reviewer)
+        return reviews.save(workspace.reviews_path, workspace.review_scope(key), entry_id, body.verdict, body.note, body.reviewer)
 
     @app.delete('/api/datasets/{key}/entries/{entry_id}/review', status_code=204)
-    def delete_review(key: str, entry_id: str):
+    def delete_review(key: str, entry_id: str, reviewer: str = Query('', max_length=120)):
         entry_or_404(key, entry_id)
-        reviews.delete(workspace.reviews_path, key, entry_id)
+        reviews.delete(workspace.reviews_path, workspace.review_scope(key), entry_id, reviewer)
+
+    @app.get('/api/datasets/{key}/entries/{entry_id}/review-history')
+    def review_history(key: str, entry_id: str):
+        entry_or_404(key, entry_id)
+        return {'items': reviews.history(workspace.reviews_path, workspace.review_scope(key), entry_id)}
+
+    async def upload_content(file):
+        pieces, size = [], 0
+        try:
+            while piece := await file.read(1024 * 1024):
+                size += len(piece)
+                if size > MAX_UPLOAD_BYTES:
+                    raise HTTPException(413, 'Dosya en fazla 40 MiB olabilir.')
+                pieces.append(piece)
+        finally:
+            await file.close()
+        if not size:
+            raise HTTPException(400, 'Dosya boş.')
+        return b''.join(pieces)
 
     @app.post('/api/uploads')
-    async def upload(file: UploadFile = File(...), as_of: str = Form('')):
-        content = await file.read()
-        if not content:
-            raise HTTPException(400, 'Dosya boş.')
+    async def upload(file: UploadFile = File(...), as_of: str = Form(''),
+                     company_id: str = Form('external', max_length=120), history_scope: str = Form('isolated'),
+                     history_file: UploadFile | None = File(None)):
+        content = await upload_content(file)
+        history_content = await upload_content(history_file) if history_file is not None else None
         try:
-            dataset = workspace.add_upload(file.filename or 'yuklenen.csv', content, as_of or None)
+            dataset = await run_in_threadpool(workspace.add_upload, file.filename or 'yuklenen.csv', content,
+                                              as_of or None, company_id, history_scope, history_content=history_content)
         except (ValueError, TypeError, KeyError) as exc:
             raise HTTPException(400, str(exc)) from exc
-        table = workspace.table(dataset)
-        return {'key': dataset.key, 'name': dataset.name, 'entries': int(len(table)),
-                'alarms': int(table.tier.isin(ALARM_TIERS).sum()), 'audit_as_of': dataset.audit_as_of,
-                'warnings': list(dataset.warnings)}
+        return upload_result(workspace, dataset)
+
+    @app.post('/api/upload-jobs', status_code=202)
+    async def upload_job(request: Request, file: UploadFile = File(...), as_of: str = Form(''),
+                         company_id: str = Form('external', max_length=120), history_scope: str = Form('isolated'),
+                         history_file: UploadFile | None = File(None)):
+        content = await upload_content(file)
+        history_content = await upload_content(history_file) if history_file is not None else None
+        try:
+            return jobs.submit(file.filename or 'yuklenen.csv', content, as_of or None, company_id, history_scope, history_content,
+                               reservation=request.state.upload_reservation)
+        except JobsBusy as exc:
+            raise HTTPException(429, str(exc), headers={'Retry-After': '2'}) from exc
+
+    @app.get('/api/upload-jobs/{job_id}')
+    def upload_job_status(job_id: str):
+        try:
+            return jobs.get(job_id)
+        except KeyError:
+            raise HTTPException(404, 'Yükleme işi bulunamadı.') from None
+
+    def real_data():
+        nonlocal real_service
+        with real_lock:
+            from procurement.real_data_service import RealDataReview
+            try:
+                if real_service is None:
+                    real_service = RealDataReview(root)
+                real_service.assert_unchanged()
+            except (OSError, ValueError, KeyError) as exc:
+                raise HTTPException(503, f'Gerçek veri deneyi hazır değil veya değişmiş: {exc}. python bpi2019.py ve python real_data_review.py çalıştırın.') from exc
+        return real_service
+
+    @app.get('/api/real-data')
+    def real_summary():
+        return real_data().summary()
+
+    @app.get('/api/real-data/candidates')
+    def real_candidates(q: str = '', channel: str = 'all', page: int = Query(1, ge=1), page_size: int = Query(25, ge=1, le=100)):
+        return real_data().candidates(q, channel, page, page_size)
+
+    @app.get('/api/real-data/candidates/{case_id}/evidence')
+    def real_evidence(case_id: str):
+        from procurement.real_data_service import ReviewCaseNotFound
+        try:
+            packet = real_data().evidence(case_id)
+        except ReviewCaseNotFound:
+            raise HTTPException(404, 'İnceleme adayı bulunamadı.') from None
+        scope = 'bpi2019-' + real_data().analysis_manifest['analysis_id']
+        packet['expert_review'] = reviews.for_dataset(workspace.reviews_path, scope).get(case_id)
+        return packet
+
+    @app.put('/api/real-data/candidates/{case_id}/review')
+    def put_real_review(case_id: str, body: ReviewIn):
+        real_evidence(case_id)
+        scope = 'bpi2019-' + real_data().analysis_manifest['analysis_id']
+        return reviews.save(workspace.reviews_path, scope, case_id, body.verdict, body.note, body.reviewer)
+
+    @app.get('/api/real-data/candidates/{case_id}/review-history')
+    def real_review_history(case_id: str):
+        real_evidence(case_id)
+        scope = 'bpi2019-' + real_data().analysis_manifest['analysis_id']
+        return {'items': reviews.history(workspace.reviews_path, scope, case_id)}
+
+    @app.delete('/api/real-data/candidates/{case_id}/review', status_code=204)
+    def delete_real_review(case_id: str, reviewer: str = Query('', max_length=120)):
+        real_evidence(case_id)
+        scope = 'bpi2019-' + real_data().analysis_manifest['analysis_id']
+        reviews.delete(workspace.reviews_path, scope, case_id, reviewer)
+
+    @app.get('/api/real-data/review-sample')
+    def real_review_sample():
+        service = real_data()
+        frame = pd.read_csv(service.output_dir / 'expert_review_sample.csv', dtype={'case_id': str, 'purchase_document': str})
+        frame = frame.sort_values('case_id', kind='stable')
+        return {'analysis_id': service.analysis_manifest['analysis_id'], 'total': len(frame),
+                'items': [{'case_id': str(row.case_id), 'purchase_document': str(row.purchase_document),
+                           'process_category': str(row.item_category)} for row in frame.itertuples()]}
+
+    @app.get('/api/real-data/review-sample/{case_id}/evidence')
+    def real_sample_evidence(case_id: str):
+        from procurement.real_data_service import ReviewCaseNotFound
+        try:
+            return real_data().sample_evidence(case_id)
+        except ReviewCaseNotFound:
+            raise HTTPException(404, 'Vaka bağımsız uzman örnekleminde bulunamadı.') from None
 
     @app.get('/api/evaluation')
     def evaluation(tier: str = 'medium'):
@@ -127,6 +297,17 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
 
     @app.get('/api/files/{name}')
     def artifact_file(name: str):
+        if name == 'real-data-report.md':
+            target = root / 'REAL_DATA_VALIDATION.md'
+            if not target.is_file():
+                raise HTTPException(404, 'Dosya bulunamadı.')
+            return FileResponse(target, media_type='text/markdown', filename='gercek_veri_raporu.md')
+        real_files = {'real-data-expert-sample.csv': ('expert_review_sample.csv', 'text/csv'),
+                      'real-data-expert-protocol.json': ('expert_review_protocol.json', 'application/json'),
+                      'real-data-manifest.json': ('analysis_manifest.json', 'application/json')}
+        if name in real_files:
+            filename, media_type = real_files[name]
+            return FileResponse(real_data().output_dir / filename, media_type=media_type, filename=filename)
         workspace.ensure()
         known = {'example.csv': (workspace.output / 'etiketsiz_ornek.csv', 'text/csv', 'ornek_fisler.csv'),
                  'report.md': (workspace.output / 'report.md', 'text/markdown', 'deney_raporu.md'),

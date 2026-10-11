@@ -17,6 +17,15 @@ interface TooltipLike {
   payload?: { dataKey?: string | number; value?: number | string; color?: string }[]
 }
 
+export interface ColumnChartProps {
+  data: Record<string, string | number>[]
+  category: string
+  series: Series[]
+  height?: number
+  labelFormat?: (value: string) => string
+  ariaLabel: string
+}
+
 function ChartTooltip({ active, label, payload, series, labelFormat }: TooltipLike & { series: Series[]; labelFormat: (value: string) => string }) {
   if (!active || !payload?.length) return null
   return (
@@ -37,7 +46,7 @@ function ChartTooltip({ active, label, payload, series, labelFormat }: TooltipLi
 }
 
 /** Columns from one zero baseline. One series needs no legend; several get one plus the tooltip. */
-export function ColumnChart({ data, category, series, height = 240, labelFormat = (value) => value, ariaLabel }: { data: Record<string, string | number>[]; category: string; series: Series[]; height?: number; labelFormat?: (value: string) => string; ariaLabel: string }) {
+export function ColumnChart({ data, category, series, height = 240, labelFormat = (value) => value, ariaLabel }: ColumnChartProps) {
   const single = series.length === 1
   return (
     <figure aria-label={ariaLabel} className="flex flex-col gap-3">

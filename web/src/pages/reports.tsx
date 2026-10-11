@@ -2,7 +2,8 @@ import { Download, Info } from 'lucide-react'
 import { useState } from 'react'
 
 import { RiskBadge } from '@/components/badges'
-import { ColumnChart, type Series } from '@/components/charts'
+import { ColumnChart } from '@/components/lazy-charts'
+import type { Series } from '@/components/charts'
 import { PageHeader } from '@/components/layout/app-shell'
 import { ChartCard, Loadable, Meter, Section, StatTile } from '@/components/primitives'
 import { EntriesTable } from '@/components/tables'
@@ -119,7 +120,7 @@ export function ReportsPage() {
       <Loadable state={state} rows={10}>
         {(report) => {
           const mode = report.modes.find((item) => item.tier === tier) ?? report.modes[0]
-          const unavoidable = report.missed.filter((row) => row.indistinguishable).length
+          const sameUserUnilateralMisses = report.missed.filter((row) => row.same_user_unilateral).length
           return (
             <div className="flex flex-col gap-5">
               <Alert>
@@ -143,32 +144,24 @@ export function ReportsPage() {
                 <StatTile label="Recall" value={formatPercent(mode.test.recall)} hint={`%95 aralık ${formatPercent(mode.confidence_95.recall[0])}–${formatPercent(mode.confidence_95.recall[1])}`} />
                 <StatTile label="Doğru tespit" value={formatInteger(mode.test.true_positive)} hint={`${formatInteger(report.positives)} anomaliden`} />
                 <StatTile label="Yanlış alarm" value={formatInteger(mode.test.false_positive)} />
-                <StatTile label="Kaçırılan" value={formatInteger(mode.test.false_negative)} hint={`${unavoidable} tanesi ayırt edilemeyen kayıt`} />
+                <StatTile label="Kaçırılan" value={formatInteger(mode.test.false_negative)} hint={`${sameUserUnilateralMisses} tanesi aynı kullanıcıya yeniden atama örüntüsünde`} />
               </div>
 
               <Section
-                title="Ulaşılabilir üst sınır"
-                description="Yayıncı bazı anomalileri, normal bir fişin kullanıcısını değiştirerek üretir. Fiş zaten o kullanıcıya aitse hiçbir alanı değişmez ve normal kayıttan ayırt edilemez."
+                title="Sentetik anomali yapı tanısı"
+                description={report.structure_diagnostic.note}
               >
                 <div className="grid gap-6 md:grid-cols-[1fr_1.4fr]">
                   <dl className="flex flex-col gap-3 text-sm">
                     <div className="flex items-baseline justify-between gap-3">
-                      <dt>Ayırt edilemeyen anomali</dt>
-                      <dd className="tabular font-semibold">{formatInteger(report.ceiling.indistinguishable)}</dd>
+                      <dt>Tanıya uyan anotasyon</dt>
+                      <dd className="tabular font-semibold">{formatInteger(report.structure_diagnostic.same_user_unilateral_count)}</dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-3">
-                      <dt>Yakalanabilecek en çok anomali</dt>
-                      <dd className="tabular font-semibold">
-                        {formatInteger(report.ceiling.best_possible_true_positive)} / {formatInteger(report.ceiling.positives)}
-                      </dd>
+                      <dt>Tanıdaki toplam pozitif</dt>
+                      <dd className="tabular font-semibold">{formatInteger(report.structure_diagnostic.positives)}</dd>
                     </div>
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <dt>Bu çalışma noktasında yakalanan</dt>
-                        <dd className="tabular font-semibold">{formatInteger(mode.test.true_positive)}</dd>
-                      </div>
-                      <Meter value={mode.test.true_positive} max={report.ceiling.best_possible_true_positive} label="Üst sınıra göre yakalanan anomali" />
-                    </div>
+                    <p className="text-xs leading-relaxed text-muted-foreground">Bu tanı, üretici örüntüsüne göre gruplandırmadır; kanıtlanmış recall sınırı veya gerçek şirketler için genelleme değildir.</p>
                   </dl>
                   <Table>
                     <TableHeader>
@@ -178,7 +171,7 @@ export function ReportsPage() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {Object.entries(report.ceiling.structure).map(([name, count]) => (
+                      {Object.entries(report.structure_diagnostic.structure).map(([name, count]) => (
                         <TableRow key={name}>
                           <TableCell>{name}</TableCell>
                           <TableCell className="tabular text-right">{formatInteger(count)}</TableCell>

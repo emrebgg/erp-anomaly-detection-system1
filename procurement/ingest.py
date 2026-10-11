@@ -10,6 +10,10 @@ import requests
 METADATA_URL = "https://api.figshare.com/v2/articles/12715853"
 SOURCE_PAGE = "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/"
 DOI = "https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1"
+PUBLISHER_FILE_NAME = "BPI_Challenge_2019.xes"
+PUBLISHER_FILE_SIZE = 728558522
+PUBLISHER_FILE_MD5 = "4eb909242351193a61e1c15b9c3cc814"
+PUBLISHER_FILE_DOWNLOAD_URL = "https://ndownloader.figshare.com/files/24072995"
 CASE_FIELDS = {"concept:name": "case_id", "Purchasing Document": "purchase_document",
                "Item": "item", "Item Type": "item_type", "Item Category": "item_category",
                "Company": "company", "Vendor": "vendor", "Name": "vendor_name", "Source": "source_system",
@@ -18,11 +22,16 @@ CASE_FIELDS = {"concept:name": "case_id", "Purchasing Document": "purchase_docum
 
 
 def digest(path: Path, kind="md5"):
-    h = hashlib.new(kind)
+    return digests(path, kind)[kind]
+
+
+def digests(path: Path, *kinds):
+    hashes = {kind: hashlib.new(kind) for kind in set(kinds)}
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(4 * 1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
+            for h in hashes.values():
+                h.update(chunk)
+    return {kind: h.hexdigest() for kind, h in hashes.items()}
 
 
 def obtain(directory: Path):
@@ -37,6 +46,9 @@ def obtain(directory: Path):
         metadata = response.json()
         metadata_file.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     spec = next(f for f in metadata["files"] if f["name"].endswith(".xes"))
+    if (spec["name"] != PUBLISHER_FILE_NAME or int(spec["size"]) != PUBLISHER_FILE_SIZE
+            or spec["computed_md5"].lower() != PUBLISHER_FILE_MD5):
+        raise ValueError("BPI 2019 publisher file metadata differs from the pinned DOI release.")
     target = raw / spec["name"]
     if not target.exists():
         print("Resmî BPI 2019 XES indiriliyor...", flush=True)

@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useApp } from '@/context/app-state'
 import { useApi } from '@/hooks/use-api'
-import { entriesUrl, type EntryPage } from '@/lib/api'
+import { entriesUrl, exportUrl, type EntryPage } from '@/lib/api'
 import { formatInteger } from '@/lib/format'
 
 export interface TierFilter {
@@ -65,7 +65,7 @@ function Browser({ dataset, title, description, tiers, initialTier }: { dataset:
       description={description}
       action={
         <Button variant="outline" size="sm" asChild>
-          <a href={`/api/datasets/${encodeURIComponent(dataset)}/export.csv?tier=${tier}`}>
+          <a href={exportUrl(dataset, { tier, review, q: query, sort })}>
             <Download /> CSV indir
           </a>
         </Button>

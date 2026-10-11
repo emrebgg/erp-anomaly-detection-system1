@@ -1,7 +1,6 @@
 # Web arayüzü
 
-Muhasebe fişi denetimi için React arayüzü. Veriyi depo kökündeki `ledger_api/` FastAPI katmanından alır.
-Mimari, tasarım kararları ve açık işler: [../GELISTIRICI_NOTLARI.md](../GELISTIRICI_NOTLARI.md).
+Muhasebe fişi denetimi için React arayüzü. Veriyi depo kökündeki `ledger_api/` FastAPI katmanından alır. Mimari, tasarım kararları ve açık işler: [../GELISTIRICI_NOTLARI.md](../GELISTIRICI_NOTLARI.md).
 
 ## Çalıştırma
 
@@ -12,15 +11,30 @@ Tek süreç (derlenmiş arayüz + API), depo kökünden:
 .\run_web.ps1 -Rebuild   # arayüzü yeniden derler
 ```
 
-Geliştirme (anında yenileme), iki terminal:
+Geliştirme için iki terminal kullanın:
 
 ```powershell
-# 1) depo kökünde API
+# 1) Depo kökünde API
 .\.venv\Scripts\python.exe -m uvicorn ledger_api.main:app --reload --port 8000
-# 2) web/ içinde arayüz; /api istekleri 8000'e yönlendirilir
+# 2) web/ içinde arayüz; /api istekleri varsayılan olarak 8000'e yönlendirilir
 npm install
 npm run dev              # http://127.0.0.1:5173/
 ```
+
+Canlı smoke gibi ayrı bir API'ye bağlanmak için Vite proxy hedefini ayarlayın:
+
+```powershell
+$env:VITE_API_PROXY_TARGET = 'http://127.0.0.1:8002'
+npm run dev -- --host 127.0.0.1 --port 5174
+```
+
+## Veri davranışı
+
+`useApi` önceki yanıtı yalnızca aynı URL kaynağı yenilenirken gösterir. URL değişince önceki kaynağın verisi ve hatası gizlenir; aynı kaynağın yenilemesi hata verirse mevcut veriyle birlikte hata da gösterilir.
+
+İşlemler sayfasındaki CSV analizleri arka plan işi olarak gönderilir. İş kimliği tarayıcıda saklanır; sayfaya dönünce durum yeniden alınır. Analiz, yüklenen CSV ve isteğe bağlı sağlanan geçmiş CSV'si analiz kimliğiyle sunucunun yerel depolamasında kalıcı tutulur. Şirket kapsamı ve denetim kesim zamanı kaynak izinde görünür. Sağlanan geçmiş yalnız referans çözümlemesi içindir; öğrenilmiş normları değiştirmez. CSV'de `company_id` alanı yoksa şirket eşleşmesi kullanıcı tarafından beyan edilir.
+
+Arayüz sayfaları: genel bakış, işlemler/CSV analizi, gerçek satın alma verisi adayları, inceleme kuyruğu ve fiş detayı, mevzuat, raporlar. Gerçek veri sayfası süreç adaylarını gösterir; hile etiketleri bulunmadığından gerçek hile precision/recall ölçümü sunmaz.
 
 ## Komutlar
 
@@ -29,17 +43,56 @@ npm run dev              # http://127.0.0.1:5173/
 | `npm run dev` | Geliştirme sunucusu |
 | `npm run build` | Tip denetimi (`tsc -b`) ve `dist/` derlemesi |
 | `npm run lint` | oxlint |
-| `npm run smoke` | Çalışan sunucuya karşı gerçek tarayıcıda (Microsoft Edge) tıklama denetimi |
+| `npm run smoke` | Varsayılan, salt okunur tarayıcı smoke'u; API yanıtlarını mock'lar |
+| `npm run smoke:safe` | `smoke` ile aynı salt okunur smoke |
+| `npm run smoke:live` | Gerçek API ile gerçek veri kanıtı ve CSV/sağlanan-geçmiş yükleme smoke'u |
+| `npm run smoke:legacy` | İnceleme kararı yazıp silen ve kalıcı analiz yükleyen eski uçtan uca smoke |
+
+Salt okunur smoke gerçek Microsoft Edge kullanır ancak API çağrılarını tarayıcı içinde mock'lar; sunucuya inceleme kararı veya yükleme göndermez:
+
+```powershell
+# run_web.ps1 ile uygulama zaten açıkken:
+npm run smoke -- http://127.0.0.1:8000
+```
+
+UI sunucusu açık olmalıdır. URL verilmezse smoke `http://127.0.0.1:5174` bekler; yalnız arayüz testi için başka terminalde `npm run dev -- --host 127.0.0.1 --port 5174` başlatabilirsiniz.
+
+`smoke:live` için API ve Vite'ı ayrı terminallerde başlatın. İnceleme veritabanını, analizleri ve iş kayıtlarını geçici klasörde tutmak için API'ye `LEDGER_REVIEWS_PATH` verin:
+
+```powershell
+# Depo kökü
+$env:LEDGER_REVIEWS_PATH = Join-Path $env:TEMP 'ledger-smoke\reviews.sqlite'
+.\.venv\Scripts\python.exe -m uvicorn ledger_api.main:app --port 8002
+
+# web/
+$env:VITE_API_PROXY_TARGET = 'http://127.0.0.1:8002'
+npm run dev -- --host 127.0.0.1 --port 5174
+
+# Başka bir web/ terminali
+npm run smoke:live -- http://127.0.0.1:5174
+```
+
+Canlı smoke geçici analiz deposuna bir örnek CSV yükler; inceleme kararı yazmaz. API'nin `LEDGER_REVIEWS_PATH` değerini smoke için ayrı tutun. Kullanılan CSV, API'nin `/api/files/example.csv` uç noktasından alınır; belirli bir model klasörüne bağlı değildir.
+
+`smoke:legacy` mevcut inceleme kuyruğunda karar oluşturup siler. Silme işlemi kararın denetim geçmişini bırakır; ayrıca kalıcı bir yükleme analizi oluşturur. Çalıştırmadan önce her iki yan etkiyi kabul ettiğinizden emin olun ve açıkça etkinleştirin:
+
+```powershell
+$env:LEDGER_SMOKE_ALLOW_MUTATIONS = '1'
+npm run smoke:legacy
+Remove-Item Env:LEDGER_SMOKE_ALLOW_MUTATIONS
+```
 
 ## Yapı
 
 | Yol | İçerik |
 |---|---|
 | `src/lib/api.ts` | API tipleri ve istek yardımcıları |
-| `src/hooks/use-api.ts` | JSON okuma kancası; yenilenirken önceki veriyi tutar |
+| `src/hooks/use-api.ts` | Kaynak URL'sine göre veriyi ve hata durumunu ayıran JSON okuma kancası |
 | `src/context/` | Seçili veri kümesi, denetçi adı, tema |
-| `src/components/ui/` | shadcn/ui bileşenleri (CLI ile üretildi; elle düzenlemeyin, `npx shadcn add` kullanın) |
+| `src/components/ui/` | shadcn/ui bileşenleri |
 | `src/components/` | Rozetler, tablolar, grafikler, sayfa iskeleti |
-| `src/pages/` | Beş sayfa ve fiş detayı |
+| `src/pages/` | Genel bakış, işlemler, gerçek veri, inceleme, mevzuat ve rapor sayfaları |
+| `e2e/smoke-safe.cjs` | Mock API kullanan salt okunur varsayılan smoke |
+| `e2e/smoke-live-api.cjs` | Geçici API deposuyla gerçek tarayıcı/API smoke'u |
+| `e2e/smoke.cjs` | Açık izin gerektiren legacy mutasyon smoke'u |
 | `src/index.css` | Tema ve grafik renk belirteçleri |
-| `e2e/smoke.cjs` | Tıklama denetimi |

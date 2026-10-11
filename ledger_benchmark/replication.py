@@ -8,7 +8,8 @@ import pandas as pd
 
 from .advanced import _availability, _targets, per_type, score_batch
 from .core import _confidence, _metrics
-from .review_metrics import review_profile
+from .review_metrics import (cluster_confidence, profile_slice_metrics,
+                             reference_component_ids, review_profile)
 from .context import _id, _ref
 
 FORBIDDEN = {'label','marking','promptly','weekend','nwh','top_n','high_cash'}
@@ -85,7 +86,11 @@ def evaluate(root, output, replica_dir=None, tag=None):
         threshold=value['threshold']; flags=scores.score.ge(threshold).to_numpy()
         report['operating_modes'][key]={'name':value['name'],'threshold':threshold,
                                         'test':_metrics(y,scores.score.to_numpy(),threshold),
-                                        'per_type':per_type(t,flags),'confidence_95':_confidence(y,flags)}
+                                        'per_type':per_type(t,flags),'confidence_95':_confidence(y,flags),
+                                        'reference_cluster_confidence_95':cluster_confidence(
+                                            y,flags,reference_component_ids(features,scores.index)),
+                                        'profile_slices':profile_slice_metrics(
+                                            scores, y, scores.score.to_numpy(), threshold)}
     (output/f'{stem}.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:v['test'] for k,v in report['operating_modes'].items()},indent=2),flush=True)
     return report

@@ -1,12 +1,28 @@
-// Click-through check of the built interface in the installed Microsoft Edge (no browser download).
-// Start the server first (run_web.ps1), then: npm run smoke   or   node e2e/smoke.cjs http://127.0.0.1:8000
-// It saves and removes one verdict and uploads the example file; restart the server to drop that upload.
+// Mutating end-to-end check of the installed Microsoft Edge (no browser download).
+// Start the server first (run_web.ps1), then explicitly opt in:
+//   $env:LEDGER_SMOKE_ALLOW_MUTATIONS = '1'; npm run smoke:legacy
+// It writes and removes a verdict (leaving audit events) and creates a persisted upload analysis.
 const { chromium } = require('playwright-core')
 
 const base = process.argv[2] ?? 'http://127.0.0.1:8000'
 
 async function main() {
-  const example = Buffer.from(await (await fetch(base + '/api/files/example.csv')).arrayBuffer())
+  if (process.env.LEDGER_SMOKE_ALLOW_MUTATIONS !== '1') {
+    throw new Error('This smoke mutates reviewer history and creates a persistent upload. Set LEDGER_SMOKE_ALLOW_MUTATIONS=1 to opt in.')
+  }
+  const exampleResponse = await fetch(base + '/api/files/example.csv')
+  if (!exampleResponse.ok) throw new Error(`Could not load the API example CSV: ${exampleResponse.status}`)
+  const example = Buffer.from(await exampleResponse.arrayBuffer())
+  const getEntries = async (tier, review) => {
+    const query = new URLSearchParams({ tier, review, sort: '-score', page: '1', page_size: '1' })
+    const response = await fetch(`${base}/api/datasets/evaluation/entries?${query}`)
+    if (!response.ok) throw new Error(`Could not select a smoke entry: ${response.status}`)
+    return response.json()
+  }
+  const mediumQueue = await getEntries('medium', 'any')
+  const openMedium = await getEntries('medium', 'open')
+  const selectedEntry = openMedium.items?.[0]
+  if (!selectedEntry) throw new Error('No unreviewed medium-risk evaluation entry is available for the legacy mutation smoke.')
   const browser = await chromium.launch({ channel: 'msedge', headless: true })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light', locale: 'tr-TR' })
   const page = await context.newPage()
@@ -38,19 +54,19 @@ async function main() {
     await page.getByRole('button', { name: 'Orta', exact: true }).click()
     await page.getByText(/^\d+ fiş$/).first().waitFor()
     const text = await page.getByText(/^\d+ fiş$/).first().textContent()
-    if (!/^4 fiş$/.test(text.trim())) problems.push(`expected 4 medium-risk entries in the evaluation period, saw "${text}"`)
+    const displayed = Number(text.trim().match(/^([\d.,]+) fiş$/)?.[1].replaceAll('.', '').replace(',', '.'))
+    if (displayed !== mediumQueue.total) problems.push(`expected ${mediumQueue.total} medium-risk entries from the API, saw "${text}"`)
     await page.getByRole('button', { name: 'Şüpheli', exact: true }).click()
   })
 
   let entryId
   await step('opening an entry shows lines, linked entries and the explanation', async () => {
-    await page.getByPlaceholder('Fiş, kullanıcı, açıklama ara').fill('ad_6000')
-    await page.getByRole('link', { name: 'ad_6000' }).first().click()
+    entryId = String(selectedEntry.entry_id)
+    await page.getByPlaceholder('Fiş, kullanıcı, açıklama ara').fill(entryId)
+    await page.getByRole('link', { name: entryId }).first().click()
     await page.getByRole('heading', { level: 1 }).waitFor()
-    entryId = (await page.getByRole('heading', { level: 1 }).textContent()).replace('Fiş ', '')
     await page.getByText('Fiş satırları').waitFor()
     await page.getByText('Alarmın nedeni').waitFor()
-    await page.getByText('Kullanıcı farklı').waitFor()
   })
 
   await step('a verdict can be saved, shown in the queue filter, and removed', async () => {
