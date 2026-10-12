@@ -1,6 +1,6 @@
 # Web arayüzü
 
-Muhasebe fişi denetimi için React arayüzü. Veriyi depo kökündeki `ledger_api/` FastAPI katmanından alır. Mimari, tasarım kararları ve açık işler: [../GELISTIRICI_NOTLARI.md](../GELISTIRICI_NOTLARI.md).
+Muhasebe fişleri, gerçek satın alma logu ve ayrı gerçek satış siparişi analizi için React arayüzü. Veriyi depo kökündeki `ledger_api/` FastAPI katmanından alır. Mimari, tasarım kararları ve açık işler: [../GELISTIRICI_NOTLARI.md](../GELISTIRICI_NOTLARI.md).
 
 ## Çalıştırma
 
@@ -96,3 +96,7 @@ Remove-Item Env:LEDGER_SMOKE_ALLOW_MUTATIONS
 | `e2e/smoke-live-api.cjs` | Geçici API deposuyla gerçek tarayıcı/API smoke'u |
 | `e2e/smoke.cjs` | Açık izin gerektiren legacy mutasyon smoke'u |
 | `src/index.css` | Tema ve grafik renk belirteçleri |
+
+`/gercek-satis` SAP SALT'ın sabit modeli/kuvvetli kaynak bağlarıyla çalışır; muhasebe modelinin hazırlanması şart değildir. Önce kökte `python salt_real.py` çalıştırın. `/gercek-veri` sayfasındaki ek süreç paneli için `python -m procurement.sequence --root . --output outputs/bpi2019_sequence_v2` gerekir. Eksik modeller kendi panelinde hata/yeniden deneme gösterir.
+
+Yeni salt okunur kontrol: `npm run smoke:real -- http://127.0.0.1:8000`. Gerçek satış başlık/kalemleri, 180 siparişlik kör örneklem ve yeni BPI adayının olay kanıtını kontrol eder; karar veya yükleme yazmaz. Bütünlük için servis kaynak/meta hash'lerini doğrular. Uzman arayüzü erişim rolleri sağlamaz; aday kuyruğu ile kör örnekleme aynı kullanıcı erişebilir.

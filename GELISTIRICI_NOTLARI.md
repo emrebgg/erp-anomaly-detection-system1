@@ -54,3 +54,17 @@ Python: `python -m pytest -q -rs`; web: `npm run lint`, `npm run build`, `npm ru
 Muhasebe kaynağı sentetik tek şirkettir. BPI gerçek satın alma logudur; bağımsız hile etiketi yoktur. Vardiya, hesap planı ve rol değişimi için ayrı aktarım doğrulaması gerekir. Profil stresi yeni gerçek şirket etiketi değildir. Önceki sayısal recall tavanı kaldırıldı; aynı kullanıcı ilişkisi yalnız tanıdır.
 
 Kimlik doğrulama, rol, dağıtılmış iş kuyruğu ve veri saklama politikası üretim geliştirmeleridir. Bu sürüm yerelde hocaya gösterilecek araştırma prototipidir. System 2 mevcut kanıtı kullanır; mevzuat uygulanabilirliği ve istisnalar uzman testleriyle hazırlanmalıdır.
+
+## Büyük gerçek veri modülleri (12 Ekim)
+
+`salt_real.py` → `salt_audit/ingest.py` (pinned SHA, güvenli ZIP, PK/FK, kaynak şeması) → `features.py` (tam sipariş) → `model.py` (TRAIN profilleri, IF ve ilişki skorları) → `pipeline.py` (doğrulama bütçesi, freeze, tam puanlama) → `integrity.py` (servisi freeze'e tekrar bağlama) → `service.py` (SQLite kuyruk, kaynak kanıtı). Dizin `outputs/salt_audit/v2`; büyük veri Git dışıdır.
+
+SALT kalem zamanı başlıktan türetilmiştir. V2 altı yapı/çeşitlilik özelliği ve iki öğrenilmiş profil skoru kullanır; ölü iki süre özelliği dışarıdadır. Model sayısal kategori kodlarını/kimlikleri tutar gibi ele almaz. Oluşturulma yılı grupları gerçek point-in-time/snapshot geçmişi sağlamaz. V1 model/rapor/kod kayıtları arşivde kalır; başka sürümün pickle'ını güncel sınıfla sessizce puanlamayın.
+
+Satış uçları: `/api/sales-real/meta`, `candidates`, `documents/{id}/evidence`, `export.csv`, `report.md`, `review-sample`, `review-sample/{id}/evidence`, `files/{sample.csv|protocol.json|manifest.json}`. Muhasebe modelini açmaz. Kaynak kanıtı Arrow filtreleriyle okunur, maksimum 200 kalem + gerçek toplam; ham veriyi otomatik değiştirmez. Araştırmacı CSV'si adaylığı gösterir, kör kaynak paketi göstermez.
+
+`procurement/sequence.py` ayrı zaman-gruplu süreç dedektörü ve robust grup normu deneyidir. `sequence_service.py` bütün 2.300 adayı açar; sadece top250 CSV ile sınırlı değildir. API uçları `/api/real-data/sequence-report`, `sequence-candidates`, `sequence-candidates/{case_id}/evidence`. Önce yayıncı BPI bütünlüğü, sonra ek model/source freeze doğrulanır. Mevcut 2.803 aday ve 240 uzman örneklemiyle aynı kuyruk değildir.
+
+Re-entry modeli fit/dump etmeden önce mevcut freeze'i doğrular; yarım freeze sessizce yeniden eğitilmez. Değişen kod/model, yeni deney sürümü gerektirir. Post-start dosya değişiminde kanıt sunumu durur. SHA kontrolleri veri bütünlüğüdür; üretim kullanıcı yetkilendirmesi değildir.
+
+`web` altında `npm run smoke:real -- http://127.0.0.1:8000` yalnız GET/HEAD kullanır: gerçek satış kanıtı, kör örneklem ve yeni BPI süreç kanıtını gerçek tarayıcıda kontrol eder. CI büyük kaynak/ağırlıklar olmadan çalışır; conditional testlerin atlanması tam yerel doğrulamaya eşit değildir.

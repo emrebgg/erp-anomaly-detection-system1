@@ -38,6 +38,10 @@ class RealDataReview:
         if self.analysis.get("analysis_id") != self.analysis_manifest.get("analysis_id"):
             raise ValueError("summary.json analysis_id does not match the frozen analysis manifest")
         self.audit = pd.read_parquet(self.output_dir / "audit.parquet")
+        self.audit["case_id"] = self.audit.case_id.astype(str)
+        if self.audit.case_id.duplicated().any():
+            raise ValueError("Frozen audit table contains duplicate case IDs")
+        self._audit_by_case = self.audit.set_index("case_id", drop=False)
         self.models = joblib.load(self.output_dir / "models.joblib")
         self.thresholds = self.models["thresholds"]
         if {key: float(value) for key, value in self.thresholds.items()} != self.analysis_manifest["model_thresholds"]:
@@ -47,6 +51,18 @@ class RealDataReview:
         self.review_sample = pd.read_csv(self.output_dir / "expert_review_sample.csv", keep_default_na=False)
         self._sample_case_ids = set(self.review_sample.case_id.astype(str))
         self._candidate_mask = self.audit.review_flag.astype(bool)
+        candidates = self.audit.loc[self._candidate_mask].sort_values(
+            ["priority", "case_id"], ascending=[False, True], kind="stable"
+        ).reset_index(drop=True)
+        search_fields = ["case_id", "purchase_document", "vendor", "spend_area", "item_category", "control_codes"]
+        search_columns = [candidates[field].fillna("").astype(str).str.casefold().to_numpy() for field in search_fields]
+        candidates["_search_blob"] = ["\0".join(values) for values in zip(*search_columns)]
+        self._candidate_rows = candidates
+        self._candidate_positions = {
+            "all": pd.RangeIndex(len(candidates)).to_numpy(),
+            "process": pd.RangeIndex(len(candidates))[candidates.control_flag.to_numpy(dtype=bool)].to_numpy(),
+            "statistical": pd.RangeIndex(len(candidates))[candidates.isolation_forest_flag.to_numpy(dtype=bool)].to_numpy(),
+        }
 
     @staticmethod
     def _stat_fingerprint(path: Path) -> dict:
@@ -178,7 +194,6 @@ class RealDataReview:
     def summary(self) -> dict:
         """Return provenance and real-log candidate counts without inferred truth metrics."""
         self.assert_unchanged()
-        candidates = self.audit[self._candidate_mask]
         return {
             "schema_version": "1.0",
             "analysis_id": self.analysis_manifest["analysis_id"],
@@ -187,7 +202,7 @@ class RealDataReview:
                 "cases", "events", "purchase_documents", "activities", "labels_available"
             )},
             "source_integrity": self.integrity,
-            "candidate_count": int(len(candidates)),
+            "candidate_count": int(len(self._candidate_rows)),
             "process_deviation_candidate_count": int(self.analysis["control_flagged_cases"]),
             "statistical_outlier_candidate_count": int(self.analysis["statistical_flagged_cases"]),
             "real_precision": None,
@@ -205,22 +220,18 @@ class RealDataReview:
             raise ValueError("page must be at least 1")
         if page_size < 1 or page_size > 100:
             raise ValueError("page_size must be between 1 and 100")
-        frame = self.audit[self._candidate_mask]
-        if channel == "process":
-            frame = frame[frame.control_flag]
-        elif channel == "statistical":
-            frame = frame[frame.isolation_forest_flag]
+        positions = self._candidate_positions[channel]
         search = q.strip().casefold()
         if search:
-            fields = ["case_id", "purchase_document", "vendor", "spend_area", "item_category", "control_codes"]
-            mask = pd.Series(False, index=frame.index)
-            for field in fields:
-                mask |= frame[field].fillna("").astype(str).str.casefold().str.contains(search, regex=False)
-            frame = frame[mask]
-        frame = frame.sort_values(["priority", "case_id"], ascending=[False, True], kind="stable")
-        total = len(frame)
+            if "\0" in search:
+                positions = positions[:0]
+            else:
+                matched = self._candidate_rows._search_blob.str.contains(search, regex=False, na=False).to_numpy()
+                positions = positions[matched[positions]]
+        total = len(positions)
         start = (page - 1) * page_size
-        cards = [self._as_card(row) for _, row in frame.iloc[start:start + page_size].iterrows()]
+        selected = self._candidate_rows.iloc[positions[start:start + page_size]]
+        cards = [self._as_card(row) for _, row in selected.iterrows()]
         return {
             "schema_version": "1.0",
             "analysis_id": self.analysis_manifest["analysis_id"],
@@ -248,10 +259,9 @@ class RealDataReview:
     def evidence(self, case_id: str) -> dict:
         """Return one candidate's event-level evidence packet; unflagged cases return 404 upstream."""
         self.assert_unchanged()
-        match = self.audit[self.audit.case_id.astype(str).eq(str(case_id))]
-        if match.empty or not bool(match.iloc[0].review_flag):
+        row = self._audit_by_case.loc[str(case_id)] if str(case_id) in self._audit_by_case.index else None
+        if row is None or not bool(row.review_flag):
             raise ReviewCaseNotFound(f"No review candidate: {case_id}")
-        row = match.iloc[0]
         events = pd.read_parquet(
             self.normalized_dir / "events.parquet", filters=[("case_id", "=", str(case_id))]
         )
@@ -318,10 +328,9 @@ class RealDataReview:
         case_id = str(case_id)
         if case_id not in self._sample_case_ids:
             raise ReviewCaseNotFound(f"No expert review sample case: {case_id}")
-        match = self.audit[self.audit.case_id.astype(str).eq(case_id)]
-        if match.empty:
+        row = self._audit_by_case.loc[case_id] if case_id in self._audit_by_case.index else None
+        if row is None:
             raise ValueError(f"Sample case is missing from the frozen audit data: {case_id}")
-        row = match.iloc[0]
         events = pd.read_parquet(
             self.normalized_dir / "events.parquet", filters=[("case_id", "=", case_id)]
         )

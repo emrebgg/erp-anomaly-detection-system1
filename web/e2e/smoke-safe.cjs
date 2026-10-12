@@ -66,6 +66,17 @@ async function main() {
       } })
       return
     }
+    if (path === '/api/real-data/sequence-report') {
+      await route.fulfill({ json: {
+        total_cases: 1, real_precision: null, real_recall: null, workload_by_split: {},
+        queue_comparison: { baseline: 1, new_union: 0, overlap: 0, new_only: 0, baseline_only: 1 }, limitations: [],
+      } })
+      return
+    }
+    if (path === '/api/real-data/sequence-candidates') {
+      await route.fulfill({ json: { items: [], total: 0, page: 1, page_size: 20 } })
+      return
+    }
     if (path === '/api/real-data/review-sample') {
       await route.fulfill({ json: {
         analysis_id: 'bpi-analysis-smoke', total: 1,

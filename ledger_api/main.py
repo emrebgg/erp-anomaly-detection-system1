@@ -87,6 +87,10 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     app.state.upload_jobs = jobs
     real_lock = threading.Lock()
     real_service = None
+    sales_lock = threading.Lock()
+    sales_service = None
+    sequence_lock = threading.Lock()
+    sequence_service = None
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -105,6 +109,105 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     @app.get('/api/health')
     def health():
         return {'status': 'ok'}
+
+    def sales_data():
+        nonlocal sales_service
+        try:
+            with sales_lock:
+                if sales_service is None:
+                    from salt_audit.service import SalesAuditService
+                    sales_service = SalesAuditService(root)
+            sales_service.assert_unchanged()
+            return sales_service
+        except (FileNotFoundError, ValueError, KeyError, OSError) as exc:
+            raise HTTPException(503, 'Gerçek SAP satış analizi hazır değil veya bütünlük doğrulanamadı. '
+                                'python -m salt_audit.pipeline komutunu çalıştırın. ' + str(exc)) from exc
+
+    def sequence_data():
+        nonlocal sequence_service
+        real_data()  # verify the original BPI publisher release and baseline provenance
+        try:
+            with sequence_lock:
+                if sequence_service is None:
+                    from procurement.sequence_service import SequenceReviewService
+                    sequence_service = SequenceReviewService(root)
+            sequence_service.assert_unchanged()
+            return sequence_service
+        except (FileNotFoundError, ValueError, KeyError, OSError, RuntimeError) as exc:
+            raise HTTPException(503, 'Ek süreç analizi hazır değil veya bütünlüğü doğrulanamadı. '
+                                'python -m procurement.sequence --output outputs/bpi2019_sequence_v2 komutunu çalıştırın. ' + str(exc)) from exc
+
+    @app.get('/api/real-data/sequence-report')
+    def sequence_report():
+        report = sequence_data().report()
+        comparison = report['baseline_queue_comparison']
+        return {**report, 'queue_comparison': {
+            'baseline': comparison['baseline_review_queue_cases'],
+            'new_union': comparison['new_sequence_cohort_union_cases'],
+            'overlap': comparison['overlap_cases'],
+            'new_only': comparison['new_candidates_not_in_baseline_queue'],
+            'baseline_only': comparison['baseline_candidates_not_in_new_union']}}
+
+    @app.get('/api/real-data/sequence-candidates')
+    def sequence_candidates(q: str = Query('', max_length=200), page: int = Query(1, ge=1),
+                            page_size: int = Query(20, ge=1, le=100)):
+        return sequence_data().candidates(q, page, page_size)
+
+    @app.get('/api/real-data/sequence-candidates/{case_id}/evidence')
+    def sequence_evidence(case_id: str):
+        from procurement.sequence_service import SequenceCandidateNotFound
+        try:
+            return sequence_data().evidence(case_id)
+        except SequenceCandidateNotFound:
+            raise HTTPException(404, 'Vaka ek süreç kuyruğunda bulunamadı.') from None
+
+    @app.get('/api/sales-real/meta')
+    def sales_meta():
+        return sales_data().meta()
+
+    @app.get('/api/sales-real/candidates')
+    def sales_candidates(channel: str = 'all', q: str = Query('', max_length=200),
+                         page: int = Query(1, ge=1), page_size: int = Query(25, ge=1, le=100)):
+        return sales_data().candidates(channel, q, page, page_size)
+
+    @app.get('/api/sales-real/documents/{document_id}/evidence')
+    def sales_evidence(document_id: str):
+        from salt_audit.service import SalesDocumentNotFound
+        try:
+            return sales_data().evidence(document_id)
+        except SalesDocumentNotFound:
+            raise HTTPException(404, 'Sipariş bu analizde bulunamadı.') from None
+
+    @app.get('/api/sales-real/review-sample')
+    def sales_sample():
+        return sales_data().review_sample()
+
+    @app.get('/api/sales-real/review-sample/{document_id}/evidence')
+    def sales_sample_evidence(document_id: str):
+        from salt_audit.service import SalesDocumentNotFound
+        try:
+            return sales_data().sample_evidence(document_id)
+        except SalesDocumentNotFound:
+            raise HTTPException(404, 'Sipariş bağımsız uzman örnekleminde bulunamadı.') from None
+
+    @app.get('/api/sales-real/export.csv')
+    def sales_export(channel: str = 'all', q: str = Query('', max_length=200)):
+        return Response(sales_data().export_csv(channel, q), media_type='text/csv',
+                        headers={'Content-Disposition': 'attachment; filename="gercek_satis_adaylari.csv"'})
+
+    @app.get('/api/sales-real/report.md')
+    def sales_report():
+        return FileResponse(sales_data().output_dir / 'report.md', media_type='text/markdown', filename='gercek_satis_raporu.md')
+
+    @app.get('/api/sales-real/files/{name}')
+    def sales_research_file(name: str):
+        known = {'sample.csv': ('expert_review_sample.csv', 'text/csv'),
+                 'protocol.json': ('expert_review_protocol.json', 'application/json'),
+                 'manifest.json': ('run_manifest.json', 'application/json')}
+        if name not in known:
+            raise HTTPException(404, 'Bilinmeyen araştırma dosyası.')
+        filename, media_type = known[name]
+        return FileResponse(sales_data().output_dir / filename, media_type=media_type, filename=filename)
 
     @app.get('/api/readiness')
     def readiness():

@@ -1,6 +1,6 @@
-import { Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, Scale, SearchCheck, ShieldCheck, Sun, UserRound, type LucideIcon } from 'lucide-react'
+import { Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -14,6 +14,7 @@ const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[
   { to: '/', name: 'Genel bakış', icon: LayoutDashboard, end: true },
   { to: '/islemler', name: 'İşlemler', icon: ListOrdered },
   { to: '/gercek-veri', name: 'Gerçek veri', icon: Database },
+  { to: '/gercek-satis', name: 'Gerçek satış', icon: ShoppingCart },
   { to: '/inceleme', name: 'İnceleme', icon: SearchCheck },
   { to: '/mevzuat', name: 'Mevzuat', icon: Scale },
   { to: '/raporlar', name: 'Raporlar', icon: FileChartColumn },
@@ -51,6 +52,8 @@ function ReviewerDialog() {
 
 export function AppShell() {
   const { meta, dataset, setDataset, theme, toggleTheme } = useApp()
+  const location = useLocation()
+  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis')
   return (
     <div className="grid min-h-svh grid-cols-1 md:grid-cols-[14.5rem_1fr]">
       <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:border-r md:border-b-0">
@@ -60,7 +63,7 @@ export function AppShell() {
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-semibold tracking-tight">ERP RegTech</span>
-            <span className="text-xs text-muted-foreground">System 1 · Muhasebe fişleri</span>
+            <span className="text-xs text-muted-foreground">System 1 · İşlem inceleme</span>
           </span>
         </div>
         <nav className="mt-2 flex gap-1 overflow-x-auto md:flex-col" aria-label="Ana menü">
@@ -82,12 +85,12 @@ export function AppShell() {
           ))}
         </nav>
         <p className="mt-auto hidden px-2 pb-1 text-xs leading-relaxed text-muted-foreground md:block">
-          Sentetik yayıncı verisi. Skor kalibre edilmiş hile olasılığı değildir; alarmlar inceleme önerisidir.
+          Gerçek ve sentetik veri analizleri ayrıdır. Skorlar doğrulanmış hile veya hukuki ihlal kanıtı değildir.
         </p>
       </aside>
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-10 flex flex-wrap items-center justify-end gap-2 border-b bg-background/85 px-4 py-2.5 backdrop-blur md:px-6">
-          {meta && (
+          {meta && !isRealDataPage && (
             <Select value={dataset} onValueChange={setDataset}>
               <SelectTrigger size="sm" className="max-w-72" aria-label="Veri kümesi">
                 <SelectValue />
