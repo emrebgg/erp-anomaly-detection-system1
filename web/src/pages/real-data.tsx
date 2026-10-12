@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/app-shell'
+import { RecognitionReview } from '@/components/recognition-review'
 import { SequenceReview } from '@/components/sequence-review'
 import { Loadable, Pagination, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -284,6 +285,7 @@ export function RealDataPage() {
         </Section>
       </div>
       <SequenceReview />
+      <RecognitionReview domain="procurement" entityLabel="BPI vaka kimliği" />
       <Section
         title="Bağımsız uzman örneklemi"
         description="Kör vaka listesi; örnekleme CSV'si ve protokol indirme bağlantıları kaynak bölümünde yer alır. Bu örneklem ayrı tutulur ve aday puanları gösterilmez."

@@ -54,3 +54,7 @@ System 2/LLM ve mevzuat gerekçelendirme sonraki aşamadır. VUK/KDV/MASAK ve di
 ## Hocaya sunulacak kapsam cümlesi
 
 “Kapsam öneriniz doğrultusunda ilk prototipi, mevcut veri setiyle uyumlu olarak muhasebe bölümündeki fiş kayıtlarıyla sınırlandırıyoruz. Tutar, hesap, zaman, kullanıcı ve fişler arasındaki referans ilişkilerinden anomalileri tespit edip kaynak kayıtlarla incelemeye sunacağız. İlk aşamada System 1'in tespit başarısını ve yanlış alarm yükünü değerlendireceğiz; sonraki aşamada mevzuat gerekçelendirme ve diğer süreçlere genişlemeyi ele alacağız.”
+
+## Gerçek kayıtlarda türlendirilmiş anomali demosu
+
+12 Ekim türlendirme geliştirmesinde gerçek olay üzerinden gösterilecek ana örnek **BPI 2019 satın alma kalemi**dir: süreç kategorisinin izin verdiği fatura/mal kabul sırası ve fatura kapatma kontrolleri. 251.734 kalemde 16 gözlenen sıra sapması, 663 belirsizlik/inceleme sinyali vardır; gerçek doğrulanmış hile etiketi değildir. SAP satış görüntüsü ayrıca PK/FK/kalem anahtarı kısıtlarını sınar; tutar, fatura veya ödeme süreci iddiası taşımaz. Bu iki deney muhasebe sınıflandırıcısının başarı metriğine eklenmez. Hocaya demo sırasında tek bir satın alma kaleminin kaynak olayları, beklenen kategori koşulu ve bulgu türü gösterilir; bütün ERP taraması veya mevzuat hükmü söylenmez. Kontrollü hatalar ile gerçek kaynak bulguları açıkça ayrılır. Ayrıntı: [ANOMALY_RECOGNITION.md](ANOMALY_RECOGNITION.md).

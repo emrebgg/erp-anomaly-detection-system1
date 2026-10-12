@@ -75,11 +75,43 @@ def build(root):
         _,sequence=verify_experiment(root,sequence_path.parent)
         comparison=sequence['baseline_queue_comparison']
         real_sections.append(f"### BPI satın alma logunda ek süreç dedektörleri\n\n{sequence['total_cases']:,} kalemin tamamı ayrıca olay geçişi/benzer grup normlarıyla puanlandı. Ek kuyruk {comparison['new_sequence_cohort_union_cases']:,} aday; önceki {comparison['baseline_review_queue_cases']:,} adayla {comparison['overlap_cases']:,} ortak, {comparison['new_candidates_not_in_baseline_queue']:,} yeni-only aday. Bunlar kapsam/iş yükü sayılarıdır; doğrulanmış hile veya recall artışı değildir. Kaynak olay izi webde ayrı panelden açılır.\n")
+    recognition_sections=[]
+    if (root/'outputs/salt_recognition_v1/manifest.json').exists():
+        from salt_audit.recognition_benchmark import verify_benchmark as verify_recognition
+        sales_recognition=verify_recognition(root)
+        metric=sales_recognition['controlled_metrics']
+        recognition_sections.append(
+            f"### Satışta kayıt tutarlılığı türleri\n\nTam gerçek kaynak 500.908 sipariş / 2.319.540 kalemde anahtar ve FK kısıtları tarandı; bu kısıtlarda 0 kaynak bulgusu. "
+            f"Ayrı kontrollü deneyde {metric['records']:,} tam paket, {metric['tp']:,} eklenmiş kısıt hatası ve {metric['tn']:,} kontrol: "
+            f"FP={metric['fp']}, FN={metric['fn']}; tür eşleşmesi {metric['exact_type_matches']}/{metric['records']}. "
+            "Bu doğrudan kısıt kontrollerinin spesifikasyon testidir; gerçek hile precision/recall sonucu değildir. "
+            "Kontrollü örnek ve herhangi bir kaynak siparişin türlendirilmiş sorgusu /gercek-satis ekranında açılır.\n")
+    if (root/'outputs/bpi_recognition_v3/manifest.json').exists():
+        from procurement.recognition_benchmark_v3 import verify_benchmark as verify_process_recognition
+        process_recognition=verify_process_recognition(root)
+        audit=process_recognition['source_audit']
+        metric=process_recognition['controlled_metrics']
+        recognition_sections.append(
+            f"### Satın almada türlendirilmiş süreç sapmaları\n\nGerçek logdaki {audit['records']:,} kalem incelendi: "
+            f"{audit['records_with_observed_deviation']:,} kalemde gözlenen süreç sırası sapması, "
+            f"{audit['records_with_review_signal']:,} kalemde belirsizlik/inceleme sinyali. Kümeler örtüşebilir. "
+            "Eksik fatura/mal kabul, gerçek ERP geçmişinin tamlığı bilinmediğinde yalnız inceleme sinyalidir; "
+            "tekrarlar, iptaller ve aynı zaman damgaları kesin sıra ihlali sayılmaz. "
+            f"Ayrı {metric['records']} kayıtlık kontrollü değerlendirmede TP={metric['tp']}, FP={metric['fp']}, FN={metric['fn']}, TN={metric['tn']}. "
+            "Gerçek doğruluk ölçülmedi; örnek türü ve kanıt kimlikleri /gercek-veri sayfasında gösterilir.\n")
     test_paths=list((root/'outputs').glob('test_results*.txt'))
     tests=max(test_paths,key=lambda path:path.stat().st_mtime) if test_paths else root/'outputs/test_results.txt'
     verification=tests.read_text(encoding='utf-8-sig') if tests.exists() else 'Kayıtlı test çıktısı yok'
     found=re.search(r'\d+ passed[^\r\n]*',verification)
     verification=found.group(0) if found else verification.strip()[-200:]
+    recognition_test_paths=list((root/'outputs').glob('recognition_test_results*.txt'))
+    recognition_test_note=''
+    if recognition_test_paths:
+        recognition_tests=max(recognition_test_paths,key=lambda path:path.stat().st_mtime)
+        recognition_test_text=recognition_tests.read_text(encoding='utf-8-sig')
+        recognition_result=re.search(r'\d+ passed[^\r\n]*',recognition_test_text)
+        if recognition_result:
+            recognition_test_note=f"\n\nTürlendirilmiş kontroller ve ilgili API/kaynak regresyonları: `{recognition_result.group(0)}`. Bu hedef paket, önceki tam paket sayısına eklenmez; son arayüz/API düzeltmeleri ayrıca kontrol edilir."
     val=plan['validation_metrics'][plan['selected_model']]
     measured=report['metrics'][report['selected_model']]
     support=plan.get('control_support_h1')
@@ -111,6 +143,10 @@ Gerçek satın alma logu ve gerçek satış siparişi tabloları, kendi modeller
 ## Daha büyük gerçek veri üzerinde çalışan analizler
 
 {chr(10).join(real_sections) if real_sections else 'Gerçek veri koşuları bu klasörde henüz hazırlanmadı.'}
+
+## Türlendirilmiş bulgular ve kontrollü doğrulama
+
+{chr(10).join(recognition_sections) if recognition_sections else 'Türlendirilmiş deney çıktıları bu klasörde henüz hazırlanmadı.'}
 
 ## Aynı muhasebe dönemindeki karşılaştırma
 
@@ -174,7 +210,7 @@ Nadir türlerde paydalar küçüktür; birkaç doğru tespit genel başarı gara
 
 ## Testler ve tekrar üretim
 
-Son tam test çıktısı: `{verification}`. Etiket/metadata sızıntısı, fiş bütünlüğü, gelecekteki referansların dışlanması, ham H1 kayıtlarının yeniden puanlanması, üç inceleme noktası, model/kontrol açıklaması ve kesintide model dosyasının korunması kontrol edilir.
+Önceki tam paketin kayıtlı sonucu: `{verification}`. Etiket/metadata sızıntısı, fiş bütünlüğü, gelecekteki referansların dışlanması, ham H1 kayıtlarının yeniden puanlanması, üç inceleme noktası, model/kontrol açıklaması ve kesintide model dosyasının korunması kontrol edilir.{recognition_test_note}
 
 Komutlar ve ayrıntılı deney düzeni `README.md` içindedir. Aktif artefakt: `outputs/{output.name}/`; yayınlama seçimi `outputs/ledger_release.json`, yeni koşu kayıtları `replication_freeze.json` ve `replication.json` içindedir.
 
