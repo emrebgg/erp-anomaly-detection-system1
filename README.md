@@ -19,6 +19,8 @@ Muhasebe fişlerini, satın alma olay günlüklerini ve satış siparişlerini k
 - Gerçek BPI satın alma adayları, kaynak doğrulama, süreç türü ve olay dizisi.
 - Gerçek SAP satış siparişleri; bağımsız eğitim, benzer sipariş sapması ve seyrek alan birliktelikleri.
 - BPI için eşzamanlı olayları sıraya zorlamayan ayrı süreç-sırası ve benzer grup dedektörleri.
+- İstatistiksel skordan bağımsız türlendirilmiş kayıt/süreç kontrolleri; bulgu türü, gözlenen/beklenen koşul ve kaynak kimlikleri.
+- Tam kaynak sipariş/vaka sorgusu; kontrollü hata örnekleri ile geçerli veya belirsiz akışların ayrı gösterimi.
 - Alarm ve alarm olmayan 240 gerçek kayıt için ayrı uzman örneklemi ve skor/gerekçe içermeyen kanıt paketleri.
 - Operasyonel ekrandan ayrı etiketli değerlendirme ve System 2 için JSON kanıt paketi.
 
@@ -51,6 +53,7 @@ Linux/macOS için `.venv/bin/python` ile aşağıdaki Python komutlarını, web 
 6. Kanıt JSON'u ve filtreli CSV'yi indirin; sunucu yeniden açılınca analizin kaldığını gösterin.
 7. Gerçek Veri sayfasındaki uzman örnekleminden bir kör kanıt paketi açın; bağımsız değerlendirme protokolünü gösterin.
 8. **Gerçek satış:** SAP kaynağı, sipariş/kalem sayısı, 2018/2019/2020 grupları, adayın orijinal başlık/kalem/müşteri satırları ve 180 siparişlik kör uzman örneklemi.
+9. **Türlendirilmiş bulgular:** gerçek kaynak kaydını sorgulayın; sonra kontrollü örneklerden tekrarlanan kalem/çözülemeyen referans veya yanlış olay sırasını seçin. Aynı üründen farklı kalemler ve izin verilen fatura sırası gibi zor kontrollerin kesin hata üretmediğini gösterin. Kontrollü demo gerçek hile doğrulaması değildir.
 
 Hazır muhasebe örneği daha önce değerlendirilmiş H1'den gelir; yeni kör test değildir. Otomatik rapor: `python project_report.py` → `outputs/HOCA_PROTOTIP_RAPORU.md`.
 
@@ -105,6 +108,12 @@ Eşzamanlı aktiviteler atomik gruplar olarak ele alınır; kaynak satır sıras
 251.734 kalemdeki ek süreç kuyruğu **2.300** aday içerir; eski **2.803** kuyruğuyla **622** aday ortaktır. Yeni-only **1.678**, eski-only **2.181**; birleşik kapsam **4.481** kalemdir, doğrulanmış anomali sayısı değildir. Ayrı zaman penceresindeki 34.360 kalemde süreç 143, benzer grup 96, birleşim 239 aday üretir. Eğitim/zaman penceresi dışındaki kayıtlar ayrıca gösterilir. Eski 240 kayıtlık uzman örneklemi yeni kuyruğun precision/recall ölçümü olarak kullanılamaz.
 
 İlk ek süreç koşusunun v1 dosyaları ve kod özeti korunur; v2 yeniden girişte dosyaları doğrulamadan fit/yazım yapmaz. Deney kayıtları `outputs/bpi2019_sequence_v2/`; web Gerçek Veri sayfasında ayrı panel ve kaynak olay kanıtı bulunur.
+
+## Türlendirilmiş anomali kontrolleri
+
+Türlendirilmiş satış kontrolleri ayrıca `python -m salt_audit.recognition_benchmark` ile hazırlanır. Bu deneyde 500.908 sipariş / 2.319.540 kalem anahtar/FK bakımından tarandı: bu kısıtlarda 0 gerçek kaynak bulgusu. Ayrı 3.520 kontrollü pakette 1.120 eklenmiş kısıt hatası tanındı ve 2.400 kontrol yanlış alarm üretmedi; bütün türler doğru eşleşti. **Bu sonuç doğrudan kısıt kontrolünün spesifikasyon testidir; gerçek hilede %100 precision/recall değildir.** Etiketler, müdahaleler ve tahminler ayrı dosyalardadır; kaynak/kod/plan hash'i sonuçtan önce sabitlenir. Ayrıntı ve kaynak alanlarının izin verdiği kapsam: [ANOMALY_RECOGNITION.md](ANOMALY_RECOGNITION.md).
+
+Aktif BPI türlendirme sürümü v3, 251.734 gerçek kalemin bütün kayıtlı olaylarını taradı: **16 gözlenen sıra sapması / 663 inceleme sinyali**, toplam 679 kalem. Kaynakta eksik fatura/mal kabul yalnız inceleme sinyalidir; dış ERP geçmişinin tamlığı bilinmez. Ayrı 530 kayıtlık kontrollü testte 60 müdahale tanındı, 470 kontrol kesin bulgu üretmedi; türler doğru eşleşti. Bu sonuç da gerçek precision/recall değildir; bazı türlerin paydaları çok küçüktür. Kaynak kuyruğu, tür/durum filtreleri ve olay kanıtı Gerçek Veri sayfasındadır. İlk hazırlama `python -m procurement.recognition_benchmark_v3 --root .`, planı değerlendirme `... --evaluate`; tamamlanmış koşu tekrar çağrıldığında hash'leri doğrulanır. V1 araştırma geçmişidir, v2 değerlendirilmemiş protokol taslağıdır; aktif web v3 kullanır.
 
 ## Muhasebe modeli ve deney düzeni
 

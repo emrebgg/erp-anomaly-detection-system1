@@ -91,6 +91,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     sales_service = None
     sequence_lock = threading.Lock()
     sequence_service = None
+    recognition_lock = threading.Lock()
+    recognition_services = {}
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -137,6 +139,25 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             raise HTTPException(503, 'Ek süreç analizi hazır değil veya bütünlüğü doğrulanamadı. '
                                 'python -m procurement.sequence --output outputs/bpi2019_sequence_v2 komutunu çalıştırın. ' + str(exc)) from exc
 
+    def recognition_data(domain: str):
+        try:
+            with recognition_lock:
+                service = recognition_services.get(domain)
+                if service is None:
+                    from .recognition import TypedRecognition
+                    # Typed source checks operate directly on the verified
+                    # normalized publisher snapshot; they do not depend on the
+                    # separate sequence-ranking model being installed.
+                    source_provider = sales_data if domain == 'sales' else real_data
+                    service = TypedRecognition(root, domain, source_provider)
+                    recognition_services[domain] = service
+            service.assert_unchanged()
+            return service
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(503, f'Türlendirilmiş {domain} analizi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
+
     @app.get('/api/real-data/sequence-report')
     def sequence_report():
         report = sequence_data().report()
@@ -160,6 +181,40 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             return sequence_data().evidence(case_id)
         except SequenceCandidateNotFound:
             raise HTTPException(404, 'Vaka ek süreç kuyruğunda bulunamadı.') from None
+
+    @app.get('/api/real-data/recognition-report')
+    def procurement_recognition_report():
+        return recognition_data('procurement').report_payload()
+
+    @app.get('/api/real-data/recognition-examples')
+    def procurement_recognition_examples():
+        return recognition_data('procurement').examples()
+
+    @app.get('/api/real-data/recognition-source-findings')
+    def procurement_recognition_source_findings(q: str = Query('', max_length=200),
+                                                page: int = Query(1, ge=1),
+                                                page_size: int = Query(25, ge=1, le=100),
+                                                status: str = Query('observed_deviation', pattern='^(all|observed_deviation|review_signal)$')):
+        try:
+            return recognition_data('procurement').source_findings(q, page, page_size, status)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get('/api/real-data/recognition-examples/{example_id}')
+    def procurement_recognition_example(example_id: str):
+        from .recognition import RecognitionEntityNotFound
+        try:
+            return recognition_data('procurement').example(example_id)
+        except RecognitionEntityNotFound:
+            raise HTTPException(404, 'Kontrollü örnek bulunamadı.') from None
+
+    @app.get('/api/real-data/cases/{case_id}/recognition')
+    def procurement_recognition(case_id: str):
+        from .recognition import RecognitionEntityNotFound
+        try:
+            return recognition_data('procurement').evaluate_procurement_case(case_id)
+        except RecognitionEntityNotFound:
+            raise HTTPException(404, 'Vaka kaynak görüntüsünde bulunamadı.') from None
 
     @app.get('/api/sales-real/meta')
     def sales_meta():
@@ -189,6 +244,30 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             return sales_data().sample_evidence(document_id)
         except SalesDocumentNotFound:
             raise HTTPException(404, 'Sipariş bağımsız uzman örnekleminde bulunamadı.') from None
+
+    @app.get('/api/sales-real/recognition-report')
+    def sales_recognition_report():
+        return recognition_data('sales').report_payload()
+
+    @app.get('/api/sales-real/recognition-examples')
+    def sales_recognition_examples():
+        return recognition_data('sales').examples()
+
+    @app.get('/api/sales-real/recognition-examples/{example_id}')
+    def sales_recognition_example(example_id: str):
+        from .recognition import RecognitionEntityNotFound
+        try:
+            return recognition_data('sales').example(example_id)
+        except RecognitionEntityNotFound:
+            raise HTTPException(404, 'Kontrollü örnek bulunamadı.') from None
+
+    @app.get('/api/sales-real/documents/{document_id}/recognition')
+    def sales_recognition(document_id: str):
+        from .recognition import RecognitionEntityNotFound
+        try:
+            return recognition_data('sales').evaluate_sales_order(document_id)
+        except RecognitionEntityNotFound:
+            raise HTTPException(404, 'Sipariş SALT kaynak görüntüsünde bulunamadı.') from None
 
     @app.get('/api/sales-real/export.csv')
     def sales_export(channel: str = 'all', q: str = Query('', max_length=200)):

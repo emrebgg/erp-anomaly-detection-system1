@@ -2,6 +2,7 @@ import { Download, ExternalLink } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { PageHeader } from '@/components/layout/app-shell'
+import { RecognitionReview } from '@/components/recognition-review'
 import { Loadable, Pagination, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
@@ -307,6 +308,7 @@ export function SalesRealPage() {
           <SalesEvidencePanel documentId={selected} detectors={meta.data?.detectors ?? []} />
         </Section>
       </div>
+      <RecognitionReview domain="sales" entityLabel="SALT sipariş numarası" />
       <BlindedSampleSection />
     </div>
   )

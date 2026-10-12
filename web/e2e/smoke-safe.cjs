@@ -77,6 +77,23 @@ async function main() {
       await route.fulfill({ json: { items: [], total: 0, page: 1, page_size: 20 } })
       return
     }
+    if (path === '/api/real-data/recognition-report') {
+      await route.fulfill({ json: {
+        version: 'typed-mock', analysis_id: 'typed-mock', evaluation_kind: 'controlled_record_interventions',
+        real_precision: null, real_recall: null, rule_catalog: [],
+        source_audit: { population: 'Mock source', records: 1, records_with_observed_deviation: 0, records_with_review_signal: 0 },
+        controlled_metrics: { records: 1, tp: 0, fp: 0, fn: 0, tn: 1, precision: null, recall: null }, limitations: [],
+      } })
+      return
+    }
+    if (path === '/api/real-data/recognition-examples') {
+      await route.fulfill({ json: { analysis_id: 'typed-mock', total: 0, items: [] } })
+      return
+    }
+    if (path === '/api/real-data/recognition-source-findings') {
+      await route.fulfill({ json: { analysis_id: 'typed-mock', total: 0, items: [], page: 1, page_size: 20 } })
+      return
+    }
     if (path === '/api/real-data/review-sample') {
       await route.fulfill({ json: {
         analysis_id: 'bpi-analysis-smoke', total: 1,
