@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/app-shell'
+import { SequenceReview } from '@/components/sequence-review'
 import { Loadable, Pagination, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
@@ -282,6 +283,7 @@ export function RealDataPage() {
           <EvidencePanel caseId={selected} />
         </Section>
       </div>
+      <SequenceReview />
       <Section
         title="Bağımsız uzman örneklemi"
         description="Kör vaka listesi; örnekleme CSV'si ve protokol indirme bağlantıları kaynak bölümünde yer alır. Bu örneklem ayrı tutulur ve aday puanları gösterilmez."

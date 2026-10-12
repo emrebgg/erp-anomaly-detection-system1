@@ -4,6 +4,8 @@
 
 Hocanın kapsam önerisine göre ilk prototip işletmenin **muhasebe bölümündeki fiş kayıtlarına** odaklanır. Bu seçim, elimizdeki alanlar ve etiketlerle sınanabilecek sorulara dayanır. Bütün ERP modülleri veya uçtan uca satın alma/satış zinciri için başarı iddiası taşımaz.
 
+12 Ekim güncellemesinde gerçek SAP satış siparişleri, veri şemasına uygun ayrı bir System 1 modülüyle incelenir; gerçek satın alma logunda da ek süreç dedektörleri vardır. Bu not ana etiketli muhasebe deneyinin kapsamını tanımlar. Satış siparişi, satın alma kalemi ve muhasebe fişinin paydaları/metrikleri birleştirilmez; üç örnek üzerinden bütün ERP doğruluğu iddia edilmez. Gerçek satış kaynağı: [REAL_SALES_VALIDATION.md](REAL_SALES_VALIDATION.md).
+
 ## Araştırma sorusu ve kullanım
 
 Tamamlanmış muhasebe fişleri; hesap, tutar, tarih, kullanıcı ve bağlantılı fiş bağlamıyla incelendiğinde, yayıncının tanımladığı anomaliler kabul edilebilir yanlış alarm yüküyle bulunabiliyor mu?

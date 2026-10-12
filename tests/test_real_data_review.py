@@ -20,6 +20,8 @@ def test_real_api_integrity_blinded_sample_downloads_and_versioned_reviews(real_
     from procurement import real_data_service
     root, _ = real_review_root
     service = RealDataReview(root, code_root=PROJECT_ROOT)
+    expected_process = int(service.audit.loc[service.audit.review_flag, "control_flag"].sum())
+    expected_statistical = int(service.audit.loc[service.audit.review_flag, "isolation_forest_flag"].sum())
     monkeypatch.setattr(real_data_service, 'RealDataReview', lambda *_: service)
     database = root / 'isolated-reviews.sqlite'
     with TestClient(create_app(root, database)) as client:
@@ -171,6 +173,26 @@ def test_summary_and_candidates_keep_unlabelled_truth_claims_explicit(real_revie
     assert candidate["fraud_confirmed"] is False
     assert candidate["legal_violation_confirmed"] is False
     assert candidate["review_status"] == "unreviewed_candidate"
+
+
+def test_candidate_queries_reuse_precomputed_sorted_channel_and_search_views(real_review_root, monkeypatch):
+    root, _ = real_review_root
+    service = RealDataReview(root, code_root=PROJECT_ROOT)
+    expected_process = int(service.audit.loc[service.audit.review_flag, "control_flag"].sum())
+    expected_statistical = int(service.audit.loc[service.audit.review_flag, "isolation_forest_flag"].sum())
+
+    def unexpected_resort(*args, **kwargs):
+        raise AssertionError("candidate queries must not sort the full candidate table")
+
+    monkeypatch.setattr(pd.DataFrame, "sort_values", unexpected_resort)
+    assert service.summary()["candidate_count"] == 1
+    assert service.candidates(channel="all")["candidates"][0]["case_id"] == "candidate"
+    assert service.candidates(channel="process")["total"] == expected_process
+    assert service.candidates(channel="all", q="vendor-a")["total"] == 1
+    assert service.candidates(channel="statistical", q="doc-candidate")["total"] == expected_statistical
+    assert service.candidates(channel="all", q="no-such-case")["total"] == 0
+    assert service.candidates(channel="all", q="candidate\0vendor-a")["total"] == 0
+    assert service._audit_by_case.index.is_unique
 
 
 def test_evidence_returns_one_trace_and_marks_tied_timestamps_uncertain(real_review_root):

@@ -63,7 +63,20 @@ def build(root):
             f"{shift['flag_count']} → {shift['flag_count_after_shift']}; {shift['changed_flags']} fişin alarm kararı değişti. "
             "Zaman müdahalesinde eski etiketlerle precision/recall hesaplanmadı. Model ve eşikler değiştirilmedi. "
             f"Deney izi: `outputs/{output.name}/profile_stress/{path.name}`.")
-    tests=root/'outputs/test_results.txt'
+    real_sections=[]
+    sales_path=root/'outputs/salt_audit/v2/report.json'
+    if sales_path.exists():
+        from salt_audit.integrity import verify_run as verify_sales
+        _,sales=verify_sales(root)
+        real_sections.append(f"### Gerçek SAP satış siparişleri\n\n{sales['population']['orders']:,} sipariş / {sales['population']['items']:,} kalem, {sales['candidate_count']:,} inceleme adayı. Gerçek anomali etiketi yok; precision/recall bilinmiyor. Muhasebe modeli bu veriye taşınmadı.\n\n2018 oluşturulma grubu eğitim, 2019 eşik bütçesi, 2020 ayrı iş yükü değerlendirmesidir. Kalem tarihleri başlıktan kopyalanır; v2 modelinde süre değişkenleri kullanılmaz. Veri olay logu değildir; fatura/vergi/onay/ödeme kontrolü yapılmadı. Kaynak ve kapsam `REAL_SALES_VALIDATION.md` içindedir.\n\nWeb: http://127.0.0.1:8000/gercek-satis. 180 siparişlik ağırlıklı örneklem ve yalnız kaynak satırlarını gösteren kör paketler hazırdır; uzman değerlendirmesi tamamlanmadı.\n")
+    sequence_path=root/'outputs/bpi2019_sequence_v2/report.json'
+    if sequence_path.exists():
+        from procurement.sequence import verify_experiment
+        _,sequence=verify_experiment(root,sequence_path.parent)
+        comparison=sequence['baseline_queue_comparison']
+        real_sections.append(f"### BPI satın alma logunda ek süreç dedektörleri\n\n{sequence['total_cases']:,} kalemin tamamı ayrıca olay geçişi/benzer grup normlarıyla puanlandı. Ek kuyruk {comparison['new_sequence_cohort_union_cases']:,} aday; önceki {comparison['baseline_review_queue_cases']:,} adayla {comparison['overlap_cases']:,} ortak, {comparison['new_candidates_not_in_baseline_queue']:,} yeni-only aday. Bunlar kapsam/iş yükü sayılarıdır; doğrulanmış hile veya recall artışı değildir. Kaynak olay izi webde ayrı panelden açılır.\n")
+    test_paths=list((root/'outputs').glob('test_results*.txt'))
+    tests=max(test_paths,key=lambda path:path.stat().st_mtime) if test_paths else root/'outputs/test_results.txt'
     verification=tests.read_text(encoding='utf-8-sig') if tests.exists() else 'Kayıtlı test çıktısı yok'
     found=re.search(r'\d+ passed[^\r\n]*',verification)
     verification=found.group(0) if found else verification.strip()[-200:]
@@ -92,6 +105,12 @@ def build(root):
 Çalışan web uygulaması: http://127.0.0.1:8000/ · gerçek veri: http://127.0.0.1:8000/gercek-veri
 
 İlk aşama, işletmenin **muhasebe bölümündeki fiş kayıtlarıyla** sınırlıdır. Analiz birimi bütün borç/alacak satırlarıyla birlikte tek fiştir. Tutar, hesap, kullanıcı, tarih ve bağlantılı fiş örüntüleri incelenir. System 1 çalışır; System 2/LLM ve mevzuat gerekçelendirme sonraki aşamadır. Kapsam: `KAPSAM.md`.
+
+Gerçek satın alma logu ve gerçek satış siparişi tabloları, kendi modelleriyle ayrı deneylerdir. Başarı paydaları birleştirilmez; bütün ERP için doğrulanmış başarı iddiası yoktur.
+
+## Daha büyük gerçek veri üzerinde çalışan analizler
+
+{chr(10).join(real_sections) if real_sections else 'Gerçek veri koşuları bu klasörde henüz hazırlanmadı.'}
 
 ## Aynı muhasebe dönemindeki karşılaştırma
 
@@ -151,6 +170,7 @@ Nadir türlerde paydalar küçüktür; birkaç doğru tespit genel başarı gara
 5. Gerçek Veri sayfasında BPI Challenge 2019 kaynağını, süreç türünü ve bir adayın olay dizisini açın. Bu gerçek şirket logudur, ancak hile etiketleri yoktur; ana muhasebe precision/recall ölçümüne dahil edilmez.
 6. Yüklenen analizin şirket, kesim zamanı ve model SHA bilgilerini, denetçi karar geçmişini ve sunucu yeniden başladıktan sonra korunduğunu gösterin.
 7. Gerçek Veri sayfasındaki ayrı uzman örnekleminden bir kanıt paketi açın. 240 kayıt, alarm ve alarm olmayan gruplardan dört süreç türü boyunca seçildi (120 + 120). Bu pakette model skoru/alarm gerekçesi saklıdır; protokol ve boş karar alanları olan CSV indirilebilir. Örneklem dosyası araştırmacı içindir; uzmanlara yalnız kör kanıt paketi verilir. Ekranlar rol/erişim yalıtımı sağlamaz.
+8. Gerçek satış sayfasını açın; SAP kaynağı, kalem/sipariş sayısı, adayın kaynak başlık/kalem satırları ve kör uzman paketi üzerinden daha büyük gerçek veri demosunu gösterin.
 
 ## Testler ve tekrar üretim
 

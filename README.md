@@ -1,6 +1,8 @@
 # ERP işlem günlüklerinde anomali tespiti — System 1
 
-Muhasebe fişlerini bütün satırları ve bağlantılı kayıtlarıyla inceleyip denetçiye alarm ve kaynak kanıt sunan araştırma prototipi. İlk kapsam **muhasebe fişleri**; gerçek şirket verisiyle ayrıca **satın alma süreç günlükleri** gösterilir. System 2/LLM ve Türk mevzuatı gerekçelendirmesi sonraki aşamadır. Ayrıntı: [KAPSAM.md](KAPSAM.md).
+Muhasebe fişlerini, satın alma olay günlüklerini ve satış siparişlerini kendi veri şemalarıyla inceleyen araştırma prototipi. Etiketli muhasebe deneyi, gerçek BPI satın alma logu ve gerçek SAP satış analizi ayrı modeller/sonuçlardır. System 2/LLM ve Türk mevzuatı gerekçelendirmesi sonraki aşamadır. Ayrıntı: [KAPSAM.md](KAPSAM.md).
+
+**12 Ekim 2026:** gerçek SAP SALT verisinde **500.908 sipariş / 2.319.540 kalem** işlendi. Üç satış dedektörü **9.555 inceleme adayı** üretti. BPI 2019'a eklenen iki süreç dedektörü önceki kuyruk dışında **1.678 ek aday** buldu. Gerçek anomali etiketleri yoktur; bu sayılar doğrulanmış hata veya yüksek precision/recall anlamına gelmez. Ayrıntı: [gerçek satış doğrulaması](REAL_SALES_VALIDATION.md), [12 Ekim test kaydı](VALIDATION_2026-10-12.md).
 
 11 Ekim 2026 sürümünde `cents_v1`, daha önce incelenmiş H2 muhasebe döneminde **%99,10 precision / %96,07 recall** elde etti: **220 doğru tespit, 2 yanlış alarm, 9 kaçırılan kayıt**. Bu sonuç **etiketli sentetik veri** içindir. Gerçek BPI Challenge 2019 ayrı ekrandadır; bağımsız anomali etiketleri olmadığı için gerçek precision/recall hesaplanmaz. Ölçümler, yapılan düzeltmeler ve test kapsamı: [11 Ekim doğrulama kaydı](VALIDATION_2026-10-11.md).
 
@@ -15,6 +17,8 @@ Muhasebe fişlerini bütün satırları ve bağlantılı kayıtlarıyla inceleyi
 - Diskte kalıcı analizler; yeniden başlatmada korunur. RAM önbelleği üç analizle sınırlıdır.
 - Analiz sürümüne bağlı denetçi kararı; silmeler dahil eklemeli karar geçmişi.
 - Gerçek BPI satın alma adayları, kaynak doğrulama, süreç türü ve olay dizisi.
+- Gerçek SAP satış siparişleri; bağımsız eğitim, benzer sipariş sapması ve seyrek alan birliktelikleri.
+- BPI için eşzamanlı olayları sıraya zorlamayan ayrı süreç-sırası ve benzer grup dedektörleri.
 - Alarm ve alarm olmayan 240 gerçek kayıt için ayrı uzman örneklemi ve skor/gerekçe içermeyen kanıt paketleri.
 - Operasyonel ekrandan ayrı etiketli değerlendirme ve System 2 için JSON kanıt paketi.
 
@@ -46,6 +50,7 @@ Linux/macOS için `.venv/bin/python` ile aşağıdaki Python komutlarını, web 
 5. **Gerçek Veri:** BPI kaynağı, süreç türüne uygun kontrol ve adayın olay dizisi.
 6. Kanıt JSON'u ve filtreli CSV'yi indirin; sunucu yeniden açılınca analizin kaldığını gösterin.
 7. Gerçek Veri sayfasındaki uzman örnekleminden bir kör kanıt paketi açın; bağımsız değerlendirme protokolünü gösterin.
+8. **Gerçek satış:** SAP kaynağı, sipariş/kalem sayısı, 2018/2019/2020 grupları, adayın orijinal başlık/kalem/müşteri satırları ve 180 siparişlik kör uzman örneklemi.
 
 Hazır muhasebe örneği daha önce değerlendirilmiş H1'den gelir; yeni kör test değildir. Otomatik rapor: `python project_report.py` → `outputs/HOCA_PROTOTIP_RAPORU.md`.
 
@@ -56,6 +61,7 @@ Hazır muhasebe örneği daha önce değerlendirilmiş H1'den gelir; yeni kör t
 | [DIB General Ledger 2026](https://doi.org/10.5281/zenodo.22014653), CC BY 4.0 | Tek kurgusal şirket; 256.232 satır, 102.429 fiş, 850 üretilmiş anomali | Muhasebe geliştirme ve etiketli precision/recall |
 | [BPI Challenge 2019](https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/), [4TU veri kaydı](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1), CC BY 4.0 | Gerçek anonimleştirilmiş şirket logu; 251.734 satın alma kalemi, 1.595.923 olay, 76.349 satın alma belgesi; bağımsız hile etiketi yok | Süreç sapması ve istatistiksel adayların olaylarla incelenmesi |
 | ERPsim | Simülasyon ve senaryo etiketleri | Yardımcı kontrollü deney |
+| [SAP SALT](https://github.com/SAP-samples/salt), yayıncının duyurduğu RelBench dağıtımı | Gerçek, anonim, tamamlanmış satış siparişi tabloları; 500.908 başlık, 2.319.540 kalem, 139.607 müşteri, 1.788.887 adres; anomali etiketi yok | Satışta istatistiksel/ilişkisel inceleme; ayrı model, gerçek precision/recall hesaplanmaz |
 
 Muhasebe CSV'si 31.127.872 byte; yayıncı MD5 `d7659d06a9bde1c4133ba7caeffe2a4c` indirmede ve API açılışında doğrulanır. Etiket/üretici bayrakları model girdisi değildir.
 
@@ -67,6 +73,38 @@ Muhasebe CSV'si 31.127.872 byte; yayıncı MD5 `d7659d06a9bde1c4133ba7caeffe2a4c
 Ham BPI XES yaklaşık 728 MB; normalize edilmiş veri/model çıktıları da alan gerektirir. Web `/gercek-veri` bütün **2.803** birleşik adayı listeler: 79 süreç kontrolü adayı, 2.725 istatistiksel aday; kümeler örtüşür. Bütün adayların ayrıntısı istek üzerine üretilir; detail-limit yalnız hazır dışa aktarılan örnek sayısıdır. Bunlar inceleme yüküdür, doğrulanmış hile sayısı değildir. Üçlü eşleştirme türlerinde izin verilen fatura/mal kabul sırası, iki yönlü ve konsinye akışları ayrı ele alınır. Aynı zaman damgası olay sırasını kanıtlamaz. Anonim tutarlar gerçek parasal risk değildir. Protokol: [REAL_DATA_VALIDATION.md](REAL_DATA_VALIDATION.md).
 
 Uzman örneklemi, alarm durumu × dört süreç kategorisi boyunca sekiz tabakadan 30'ar kayıt içerir: **240 kayıt, 120 alarm + 120 alarm olmayan**. Araştırmacı CSV'sinde seçim olasılığı ve ağırlık vardır; karar alanları boştur. Uzmanlara ayrı paketten yalnız olay/akış kanıtı verilir; model skoru, aday gerekçesi ve örnekleme tabakası gösterilmez. Aynı uygulamada aday kuyruğuna da erişilebildiği için bu rol/erişim düzeyinde körlük değildir. Bağımsız inceleme ve uzlaşma tamamlanmadan gerçek precision/recall yayımlanmaz.
+
+## Daha büyük gerçek satış verisi
+
+```powershell
+.\.venv\Scripts\python.exe salt_real.py
+.\run_web.ps1 -Rebuild
+# http://127.0.0.1:8000/gercek-satis
+```
+
+Bu yol muhasebe modelini eğitmeyi gerektirmez. SAP'ın resmi deposunda duyurduğu RelBench dağıtımı indirilir; 35.303.376 byte ZIP, sabit SHA-256 `fca91ab7d9e37646dcf1cb0007cc4229e9b23ef3c85f3c9e578d0f3fcb167001` ile doğrulanır. Dört ayrı tabloda **4.748.942 satır** vardır; bunların tamamı işlem veya olay değildir. Adres/müşteri satırlarını satış işlemi sayısına eklemeyin. Veri ve ağırlıklar Git'e alınmaz. Kullanım bu projede akademik/ticari olmayan araştırmadır; veri kartının **CC BY-NC-SA 4.0** koşulları esas alınır. Kaynak lisans metinleri arasındaki farklılık manifestte kayıtlıdır.
+
+Aktif `salt_sales_profiles_v2` için 2018 oluşturulma yılına ait 162.157 siparişle normlar öğrenilir; Isolation Forest en fazla 100.000 eğitim siparişinde fit edilir. 2019'daki 163.309 sipariş yalnız her dedektörün en fazla %0,5 inceleme bütçesine göre eşik seçimi içindir. 2020'deki 175.442 sipariş model/eşik seçimine girmez. Bunlar tamamlanmış sipariş görüntüsünün **oluşturulma yılı gruplarıdır**; gerçek tarihsel canlılık veya yeni kör doğruluk testi değildir. Eşikler 2020 sonucu ile ayarlanmaz.
+
+Üç sinyal: çok değişkenli **Isolation Forest**, eğitimdeki benzer siparişlerin büyüklük/çeşitlilik normlarından sapma ve ödeme/teslimat koşulu gibi kategorik alanların eğitimde seyrek birlikteliği. Müşteri anahtarları bağlam aramasıdır; anonim kimlik/sayısal kategori kodları tutar gibi modele verilmez. Seyrek/yeni grupta küresel normlara dönülür. İlişki/anahtar tutarlılığı ayrıca kontrol edilir; bu yayımlanmış dağıtımda kopuk FK bulunmadı.
+
+Siparişler 25.000'lik bloklarla puanlanır; kuyruk SQLite indeksleriyle sayfalanır. Kaynak kalem ayrıntısı istek üzerine okunur; JSON/ekran ilk 200 kalemi ve gerçek toplamı gösterir. **180 siparişlik**, aday ve aday olmayan gruplardan ağırlıklı uzman örneklemi vardır. Araştırmacı CSV'si adaylık bilgisi içerir; uzmanlara verilen ayrı kaynak paketi içermez. Erişim rolleri/körlük yönetimi araştırma protokolünün sorumluluğundadır.
+
+**SALT olay logu değildir.** Kalem tarihleri başlıktan kopyalanır; bağımsız kalem süresi yoktur. İki süre özelliği v2 modelinden çıkarıldı; v1 raporu/modeli ve kodu arşivde korunur. Fatura tutarı/vergi, iskonto, onay veya ödeme olayları mevcut değildir; bu ihlaller SALT üzerinde doğrulanamaz. İlk v1 iş yükü görülmüş olduğundan v2 için yeni kör deney iddiası yoktur.
+
+Tekrar çalıştırma mevcut sürümün kaynak, kod, model, eşik ve çıktı bütünlüğünü doğrular; sessizce yeniden eğitmez. Kaynak: `outputs/salt_audit/source_manifest.json`; aktif koşu `outputs/salt_audit/v2/`. [REAL_SALES_VALIDATION.md](REAL_SALES_VALIDATION.md) kapsamı ve ölçülen iş yükünü açıklar.
+
+## BPI'de ek süreç kapsamı
+
+```powershell
+python -m procurement.sequence --root . --output outputs/bpi2019_sequence_v2
+```
+
+Eşzamanlı aktiviteler atomik gruplar olarak ele alınır; kaynak satır sırası nedensellik olarak kullanılmaz. TRAIN'den olay geçiş olasılıkları ve benzer grup medyan/MAD normları öğrenilir. Doğrulamada %0,5 inceleme bütçesi sabitlenir; ayrı 2020 satış gruplarıyla karıştırılmaz.
+
+251.734 kalemdeki ek süreç kuyruğu **2.300** aday içerir; eski **2.803** kuyruğuyla **622** aday ortaktır. Yeni-only **1.678**, eski-only **2.181**; birleşik kapsam **4.481** kalemdir, doğrulanmış anomali sayısı değildir. Ayrı zaman penceresindeki 34.360 kalemde süreç 143, benzer grup 96, birleşim 239 aday üretir. Eğitim/zaman penceresi dışındaki kayıtlar ayrıca gösterilir. Eski 240 kayıtlık uzman örneklemi yeni kuyruğun precision/recall ölçümü olarak kullanılamaz.
+
+İlk ek süreç koşusunun v1 dosyaları ve kod özeti korunur; v2 yeniden girişte dosyaları doğrulamadan fit/yazım yapmaz. Deney kayıtları `outputs/bpi2019_sequence_v2/`; web Gerçek Veri sayfasında ayrı panel ve kaynak olay kanıtı bulunur.
 
 ## Muhasebe modeli ve deney düzeni
 
