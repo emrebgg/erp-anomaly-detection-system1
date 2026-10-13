@@ -1,6 +1,7 @@
 """Read-only labelled evaluation views; truth is never an inference feature."""
 from __future__ import annotations
 from copy import deepcopy
+import json
 from pathlib import Path
 import joblib
 import numpy as np
@@ -31,21 +32,31 @@ def clean(value):
 
 
 class LabeledReview:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, version="v1"):
+        if version not in {"v1", "v2"}:
+            raise ValueError("Unknown labelled SAP model version")
         self.root = Path(root)
-        self.output = self.root / "outputs/sap_ides_labeled_v1"
+        self.version = version
+        self.output = self.root / "outputs" / ("sap_ides_labeled_v1" if version == "v1" else "sap_ides_context_v2")
         self.report = verify(self.root, self.output)
         self.frames, self.features, self.models, self.evaluations = {}, {}, {}, {}
         for table in ("accounting", "changes"):
             frame = load_table(self.root, table)
             frame = frame[frame._template_id.le(22)].copy()
             self.frames[table] = frame.set_index("_row_id", drop=False)
-            features = feature_frame(frame, table)
+            prefix = table if version == "v1" else table + "_primary"
+            self.models[table] = joblib.load(self.output / (prefix + "_models.joblib"))
+            if version == "v2":
+                from .features_v2 import feature_frame as context_frame
+                bundle = self.models[table]
+                feature_version = bundle["model_feature_versions"][bundle["selected_model"]]
+                features = context_frame(frame, table, feature_version)
+            else:
+                features = feature_frame(frame, table)
             features.index = frame._row_id.to_numpy()
             self.features[table] = features
-            self.models[table] = joblib.load(self.output / (table + "_models.joblib"))
-            predictions = pd.read_parquet(self.output / (table + "_predictions.parquet"))
-            truth = pd.read_parquet(self.output / (table + "_truth.parquet"))
+            predictions = pd.read_parquet(self.output / (prefix + "_predictions.parquet"))
+            truth = pd.read_parquet(self.output / (prefix + "_truth.parquet"))
             if predictions.row_id.duplicated().any() or truth.row_id.duplicated().any():
                 raise ValueError("Labelled study duplicate evaluation row")
             selected = self.models[table]["selected_model"]
@@ -59,13 +70,15 @@ class LabeledReview:
                                          np.where(joined.predicted, "fp", "tn"))
             self.evaluations[table] = joined.set_index("row_id", drop=False)
     def assert_unchanged(self):
+        if hasattr(self, "active_selector") and active_selector(self.root) != self.active_selector:
+            raise ValueError("Active labelled model changed; restart the server")
         current = verify(self.root, self.output)
         if current["analysis_id"] != self.report["analysis_id"]:
             raise ValueError("Labelled study differs from the cached analysis")
 
     def report_payload(self):
         self.assert_unchanged()
-        return deepcopy(self.report)
+        return {**deepcopy(self.report), "active_version": getattr(self, "version", "v1")}
 
     def examples(self, table="changes", outcome="all", page=1, page_size=20):
         if table not in self.evaluations or outcome not in {"all", "tp", "fp", "fn", "tn"}:
@@ -96,3 +109,26 @@ class LabeledReview:
                                      "threshold": bundle["thresholds"][bundle["selected_model"]], "predicted": row.predicted},
                       "truth": {"label": row.label, "label_name": "Fraud (2. Label)", "process_label": bool(raw["_process_label"])},
                       "scope": "Publisher-labelled simulated tuple; separate evaluation view, not real-company fraud verification"})
+
+
+def active_selector(root):
+    path = Path(root) / "outputs/sap_ides_active.json"
+    if not path.exists():
+        return {"version": "v1", "analysis_id": None}
+    selector = json.loads(path.read_text(encoding="utf-8"))
+    if (not isinstance(selector, dict) or set(selector) != {"version", "analysis_id"}
+            or selector["version"] not in {"v1", "v2"}
+            or not isinstance(selector["analysis_id"], str) or len(selector["analysis_id"]) != 64
+            or any(char not in "0123456789abcdef" for char in selector["analysis_id"])):
+        raise ValueError("Invalid active labelled SAP selector")
+    return selector
+
+
+def active_review(root):
+    selector = active_selector(root)
+    service = (LabeledReview(root) if selector["version"] == "v1"
+               else LabeledReview(root, version="v2"))
+    if selector["analysis_id"] is not None and service.report["analysis_id"] != selector["analysis_id"]:
+        raise ValueError("Active SAP version does not match its frozen analysis identity")
+    service.active_selector = selector
+    return service
