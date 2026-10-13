@@ -1,0 +1,402 @@
+{
+  "analysis_id": "fa638add38a0ff1f6c826856cbf03fbc2ae72dae087ba7a003c8696d6f8acd11",
+  "diagnostics_code_sha256": "03b3493358c20d9c0ba6d8ca1413c783f65c444b594ec358729bb3361bc8b502",
+  "input_sha256": {
+    "feature_builder_sha256": "c0cdb4cc7f4a582744b1ba9ecf092602b379fd33506899d9484c9539407aff29",
+    "ingest_sha256": "5d694ded96c829be3745d519c3d863406aea16bf4533c4de7577a06b0c52706b",
+    "model_sha256": {
+      "accounting_models.joblib": "b9a31080f3a5da92e55853229a9ba5a23221f1cbe09edbfc67a6b9dbd37edf19",
+      "changes_models.joblib": "02f60a683a7facb8cd8aab29f3a6134ac96eb0c4805f1dbb3c3b23d6991dca68"
+    },
+    "parent_freeze_sha256": "99c62ab837904c712df70e51a08baafbffbd2b41f1ff31e99505514058a63870",
+    "parent_manifest_sha256": "3417ccf92b49cba1f97658789076555439e65b5cec07417fe22aa3ad9bb8b724",
+    "parent_report_sha256": "6582e8309a3e9bbbfd55d783c4e334e7cc47a4b9731a76c0ce66f0a5c6953cca",
+    "source_sha256": {
+      "data/sap_ides/raw/01_BKPF_BSEG_Data_Set.zip": "2e1791f7d1802fe764522a805249245099f22fae8e8945e475d2a5d262d3b5e8",
+      "data/sap_ides/raw/02_CDHDR-CDPOS_Data_Set.zip": "eea2d331385f609332b50b74ddad3fa2d13b543d3e674e942d00d64d72bc7e14",
+      "data/sap_ides/raw/LICENSE.txt": "c1985faf54d47ea6c747487356692aa93b1ef1822529cfc443cf56f86efd3eed",
+      "data/sap_ides/raw/README.md": "52799c3271f89abbbb88652be0f4bbdc4066090f8df336e71a3b4e168d339cc0"
+    },
+    "test_sha256": {
+      "accounting": {
+        "predictions": "5309851ed0e97cac33b895e5a37991a426c2f4128d01e1d68cb97a2ef8b8a455",
+        "truth": "cd34cf565553403aaa76357f0e58de2df6eded046a28c9032e1493ed6d52579d"
+      },
+      "changes": {
+        "predictions": "671c36be096245838aadec59b45d4aeef3d5fabdae2beb33106676d390a25d70",
+        "truth": "7f87ec00f50684a1ed5add66fc800dc6b6bfd7a7b511f11ff9e904f2a52bf217"
+      }
+    }
+  },
+  "interpretation_limit": "Conflicting exact feature vectors demonstrate identical model inputs with opposite publisher labels in TEST. Counts do not define an achievable recall bound.",
+  "parent_analysis_id": "99c62ab837904c712df70e51a08baafbffbd2b41f1ff31e99505514058a63870",
+  "schema_version": 1,
+  "scope_note": "Post-test diagnostics only: labels are joined after the parent study's frozen TEST predictions. No model or threshold selection is performed here.",
+  "tables": [
+    {
+      "errors_by_fname": {
+        "available": false,
+        "groups": []
+      },
+      "errors_by_tcode": {
+        "available": true,
+        "groups": [
+          {
+            "error_rows": 657,
+            "false_negatives": 161,
+            "false_positives": 496,
+            "value": "MIRO"
+          },
+          {
+            "error_rows": 591,
+            "false_negatives": 95,
+            "false_positives": 496,
+            "value": "FBZ2"
+          },
+          {
+            "error_rows": 283,
+            "false_negatives": 283,
+            "false_positives": 0,
+            "value": "MIGO_GR"
+          }
+        ]
+      },
+      "errors_by_template": [
+        {
+          "false_negatives": 0,
+          "false_positives": 935,
+          "positives": 0,
+          "template_id": 5,
+          "test_rows": 4600
+        },
+        {
+          "false_negatives": 200,
+          "false_positives": 40,
+          "positives": 400,
+          "template_id": 9,
+          "test_rows": 600
+        },
+        {
+          "false_negatives": 19,
+          "false_positives": 17,
+          "positives": 40,
+          "template_id": 14,
+          "test_rows": 200
+        },
+        {
+          "false_negatives": 320,
+          "false_positives": 0,
+          "positives": 320,
+          "template_id": 18,
+          "test_rows": 320
+        },
+        {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "positives": 160,
+          "template_id": 22,
+          "test_rows": 160
+        }
+      ],
+      "false_negative_rows": 539,
+      "false_positive_rows": 992,
+      "feature_equivalence": {
+        "classes_with_both_labels": 0,
+        "definition": "Exact equality over the label-free feature_frame columns before estimator transforms; confined to TEST rows.",
+        "feature_count": 38,
+        "negative_rows_in_conflicts": 0,
+        "positive_rows_in_conflicts": 0,
+        "rows_in_conflicting_classes": 0,
+        "top_conflicting_groups": []
+      },
+      "selected_model": "catboost_d4",
+      "table": "accounting",
+      "test_positives": 920,
+      "test_rows": 5880
+    },
+    {
+      "errors_by_fname": {
+        "available": true,
+        "groups": [
+          {
+            "error_rows": 740,
+            "false_negatives": 240,
+            "false_positives": 500,
+            "value": "KEY"
+          },
+          {
+            "error_rows": 40,
+            "false_negatives": 40,
+            "false_positives": 0,
+            "value": "ATCOD"
+          },
+          {
+            "error_rows": 40,
+            "false_negatives": 40,
+            "false_positives": 0,
+            "value": "ATFLV"
+          },
+          {
+            "error_rows": 5,
+            "false_negatives": 5,
+            "false_positives": 0,
+            "value": "BRTWR"
+          },
+          {
+            "error_rows": 5,
+            "false_negatives": 5,
+            "false_positives": 0,
+            "value": "NETWR"
+          }
+        ]
+      },
+      "errors_by_tcode": {
+        "available": true,
+        "groups": [
+          {
+            "error_rows": 560,
+            "false_negatives": 80,
+            "false_positives": 480,
+            "value": "ME21N"
+          },
+          {
+            "error_rows": 240,
+            "false_negatives": 240,
+            "false_positives": 0,
+            "value": "MIGO"
+          },
+          {
+            "error_rows": 20,
+            "false_negatives": 0,
+            "false_positives": 20,
+            "value": "SADR"
+          },
+          {
+            "error_rows": 10,
+            "false_negatives": 10,
+            "false_positives": 0,
+            "value": "ME22N"
+          }
+        ]
+      },
+      "errors_by_template": [
+        {
+          "false_negatives": 0,
+          "false_positives": 460,
+          "positives": 0,
+          "template_id": 5,
+          "test_rows": 3220
+        },
+        {
+          "false_negatives": 320,
+          "false_positives": 20,
+          "positives": 360,
+          "template_id": 9,
+          "test_rows": 540
+        },
+        {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "positives": 220,
+          "template_id": 14,
+          "test_rows": 420
+        },
+        {
+          "false_negatives": 10,
+          "false_positives": 0,
+          "positives": 160,
+          "template_id": 18,
+          "test_rows": 440
+        },
+        {
+          "false_negatives": 0,
+          "false_positives": 20,
+          "positives": 20,
+          "template_id": 22,
+          "test_rows": 200
+        }
+      ],
+      "false_negative_rows": 330,
+      "false_positive_rows": 500,
+      "feature_equivalence": {
+        "classes_with_both_labels": 11,
+        "definition": "Exact equality over the label-free feature_frame columns before estimator transforms; confined to TEST rows.",
+        "feature_count": 27,
+        "negative_rows_in_conflicts": 3880,
+        "positive_rows_in_conflicts": 360,
+        "rows_in_conflicting_classes": 4240,
+        "top_conflicting_groups": [
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "I",
+              "FNAME": "KEY",
+              "OBJECTCLAS": "CHARGE",
+              "TABNAME": "MCHB",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "24d6eb11862ec4720da16aa313b03d9596510da28fc06b6e6ca5b6dbe3b0db68",
+            "negative_rows": 560,
+            "positive_rows": 40,
+            "rows": 600
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "I",
+              "FNAME": "KEY",
+              "OBJECTCLAS": "CHARGE",
+              "TABNAME": "MCHX",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "46601ecda30d32ba699407bcb361f4f296348a4b95f28801ba246fc030c665a2",
+            "negative_rows": 560,
+            "positive_rows": 40,
+            "rows": 600
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "I",
+              "FNAME": "KEY",
+              "OBJECTCLAS": "CLASSIFY",
+              "TABNAME": "ABKSSK",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "6bda28663e0635010b53d56a20c815c9716cde7a49a51e94e8c8939e1f08d5d7",
+            "negative_rows": 560,
+            "positive_rows": 40,
+            "rows": 600
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "I",
+              "FNAME": "KEY",
+              "OBJECTCLAS": "CHARGE",
+              "TABNAME": "MCHA",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "8b2d6aa697a797edb7f6fecd62cceaef7bab123379a3541f512e6642af80aad4",
+            "negative_rows": 560,
+            "positive_rows": 40,
+            "rows": 600
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "I",
+              "CHNGIND": "I",
+              "FNAME": "KEY",
+              "OBJECTCLAS": "EINKBELEG",
+              "TABNAME": "EKPA",
+              "TCODE": "ME21N",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "01abf988e32813889f5a8d740bcdb9262df15876a4ae420512cace26b9dd641e",
+            "negative_rows": 540,
+            "positive_rows": 40,
+            "rows": 580
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "I",
+              "CHNGIND": "I",
+              "FNAME": "KEY",
+              "OBJECTCLAS": "EINKBELEG",
+              "TABNAME": "EKKO",
+              "TCODE": "ME21N",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "d497b727c004781a2eebf5484e5280d7d730f77786336cf832c1d6d624caa988",
+            "negative_rows": 540,
+            "positive_rows": 40,
+            "rows": 580
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "I",
+              "FNAME": "KEY",
+              "OBJECTCLAS": "ADRESSE",
+              "TABNAME": "ADRC",
+              "TCODE": "ME21N",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "0536f01acd00b8e73955c4179cb5f5707f362b9fcaef74a013a79fee427fe0ff",
+            "negative_rows": 480,
+            "positive_rows": 40,
+            "rows": 520
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "U",
+              "FNAME": "ATCOD",
+              "OBJECTCLAS": "CLASSIFY",
+              "TABNAME": "ABAUSP",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "56981a6b8144d0253cde177e86ba9b6a6ed976363389f846a310021725a02926",
+            "negative_rows": 40,
+            "positive_rows": 40,
+            "rows": 80
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "U",
+              "FNAME": "ATFLV",
+              "OBJECTCLAS": "CLASSIFY",
+              "TABNAME": "ABAUSP",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "cd23d9d6b0347f97464bf861730ce1e66c98fde8780760599526a81a63a4910a",
+            "negative_rows": 27,
+            "positive_rows": 18,
+            "rows": 45
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "U",
+              "FNAME": "ATFLV",
+              "OBJECTCLAS": "CLASSIFY",
+              "TABNAME": "ABAUSP",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "ff44d3e997e076eb92a9283113b38622d110818dbda7586a72ceb390bb638cc6",
+            "negative_rows": 10,
+            "positive_rows": 20,
+            "rows": 30
+          },
+          {
+            "category_summary": {
+              "CHANGE_IND": "U",
+              "CHNGIND": "U",
+              "FNAME": "ATFLV",
+              "OBJECTCLAS": "CLASSIFY",
+              "TABNAME": "ABAUSP",
+              "TCODE": "MIGO",
+              "TEXT_CASE": "1"
+            },
+            "feature_group_id": "189340efa2af7d70762cc3f37a5a9c23959388004b576e364f668b65b7eb765b",
+            "negative_rows": 3,
+            "positive_rows": 2,
+            "rows": 5
+          }
+        ]
+      },
+      "selected_model": "catboost_d6",
+      "table": "changes",
+      "test_positives": 760,
+      "test_rows": 4820
+    }
+  ]
+}

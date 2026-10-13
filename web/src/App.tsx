@@ -18,12 +18,13 @@ const RealDataPage = lazy(() => import('@/pages/real-data').then((module) => ({ 
 const SalesRealPage = lazy(() => import('@/pages/sales-real').then((module) => ({ default: module.SalesRealPage })))
 const ExpertReviewPage = lazy(() => import('@/pages/expert-review').then((module) => ({ default: module.ExpertReviewPage })))
 const AnomalyCoveragePage = lazy(() => import('@/pages/anomaly-coverage').then((module) => ({ default: module.AnomalyCoveragePage })))
+const LabeledErpPage = lazy(() => import('@/pages/labeled-erp').then((module) => ({ default: module.LabeledErpPage })))
 
 function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
   const location = useLocation()
   const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
-  const independentRealData = ['/gercek-veri', '/gercek-satis', '/uzman-incelemesi', '/kapsam'].includes(location.pathname)
+  const independentRealData = ['/gercek-veri', '/gercek-satis', '/uzman-incelemesi', '/kapsam', '/etiketli-erp'].includes(location.pathname)
   if (deploymentMode?.review_only && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
@@ -45,6 +46,7 @@ function Pages() {
           <Route path="gercek-satis" element={<SalesRealPage />} />
           <Route path="uzman-incelemesi" element={<ExpertReviewPage />} />
           <Route path="kapsam" element={<AnomalyCoveragePage />} />
+          <Route path="etiketli-erp" element={<LabeledErpPage />} />
           <Route path="inceleme" element={<ReviewQueuePage />} />
           <Route path="inceleme/:entryId" element={<EntryDetailPage />} />
           <Route path="mevzuat" element={<LegislationPage />} />
