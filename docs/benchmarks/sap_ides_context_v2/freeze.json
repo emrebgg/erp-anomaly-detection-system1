@@ -1,0 +1,429 @@
+{
+  "code_sha256": {
+    "anomaly_recognition/integrity.py": "30abd1d547602ddcb5153d9e98a16a72b1d683a9a66bc60f42bdadd525b82d33",
+    "labeled_erp/account_features_v2.py": "8b60eaa8a0732585f1ab59ac48c6a1c743cb0fb57e391a1d7d64853ff98c9ee7",
+    "labeled_erp/change_features_v2.py": "93a81df338bb0bc9f0d0cf1d08253067f19d5cc57960f78c837efaa9f4d9ec1f",
+    "labeled_erp/diagnostics.py": "03b3493358c20d9c0ba6d8ca1413c783f65c444b594ec358729bb3361bc8b502",
+    "labeled_erp/features.py": "c0cdb4cc7f4a582744b1ba9ecf092602b379fd33506899d9484c9539407aff29",
+    "labeled_erp/features_v2.py": "358b7ade30fcdef25b9610bd863c32e328215f89717add0d3872d6ac748cf543",
+    "labeled_erp/ingest.py": "5d694ded96c829be3745d519c3d863406aea16bf4533c4de7577a06b0c52706b",
+    "labeled_erp/integrity.py": "df278f2f4324239ca7519d06b60ccf58a52ab339fd6578afe67b4eef16237cbe",
+    "labeled_erp/pipeline.py": "17dedb0814225798d06e28090d1790d4677016e2cf0c033e4c3edfe81687acf0",
+    "labeled_erp/pipeline_v2.py": "cb9c86348a2387b121a9e0f389f701f5911cf4926e1e7431861ec4ea026c3838"
+  },
+  "dataset": {
+    "commit": "918444c65eeb220ccb512b0cf80615b6cb9e81b1",
+    "dataset": "JSch25/SAP-ERP-Fraud-Data (accounting and change tables)",
+    "files": {
+      "01_BKPF_BSEG_Data_Set.zip": {
+        "bytes": 2529206,
+        "path": "data\\sap_ides\\raw\\01_BKPF_BSEG_Data_Set.zip",
+        "sha256": "2e1791f7d1802fe764522a805249245099f22fae8e8945e475d2a5d262d3b5e8",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/01_BKPF_BSEG_Data_Set.zip"
+      },
+      "02_CDHDR-CDPOS_Data_Set.zip": {
+        "bytes": 735264,
+        "path": "data\\sap_ides\\raw\\02_CDHDR-CDPOS_Data_Set.zip",
+        "sha256": "eea2d331385f609332b50b74ddad3fa2d13b543d3e674e942d00d64d72bc7e14",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/02_CDHDR-CDPOS_Data_Set.zip"
+      },
+      "LICENSE.txt": {
+        "bytes": 19353,
+        "path": "data\\sap_ides\\raw\\LICENSE.txt",
+        "sha256": "c1985faf54d47ea6c747487356692aa93b1ef1822529cfc443cf56f86efd3eed",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/LICENSE.txt"
+      },
+      "README.md": {
+        "bytes": 1445,
+        "path": "data\\sap_ides\\raw\\README.md",
+        "sha256": "52799c3271f89abbbb88652be0f4bbdc4066090f8df336e71a3b4e168d339cc0",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/README.md"
+      },
+      "repository_metadata.json": {
+        "bytes": 5965,
+        "path": "data\\sap_ides\\raw\\repository_metadata.json",
+        "sha256": "dfb36a8d537dbad66288e9799357d7e2ff11a2aa0555f9091f2f1769ac6683fc"
+      }
+    },
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "origin": "Synthetic SAP IDES business processes and fraud scenarios executed on SAP ECC 6.0 EHP7, then synthetically multiplied; not observed real-company fraud.",
+    "published_split": null,
+    "published_split_note": "The pinned repository provides source ZIPs, not train/test split artifacts.",
+    "repository": "https://github.com/JSch25/SAP-ERP-Fraud-Data"
+  },
+  "ensemble": {
+    "members": [
+      "context_catboost_d4",
+      "context_catboost_d6",
+      "context_lightgbm",
+      "context_extra_trees"
+    ],
+    "name": "context_mean_score",
+    "weights": "equal mean of uncalibrated scores"
+  },
+  "evaluation_kind": "external_publisher_labels_synthetic_sap",
+  "evaluation_unit": "source tuple row",
+  "label": "Fraud (2. Label)",
+  "model_sha256": {
+    "accounting_fold_0_models.joblib": "1991eb446e55815549cfa9bdd6ab0df7f8a3cb14a81faa22c5d6e9433983d46e",
+    "accounting_fold_1_models.joblib": "7354be5b212ba6a9613573f059411eb45fbb3d7556c1f8aac353d30093a83067",
+    "accounting_fold_2_models.joblib": "38e944718b4f0c52ba12b747c70ed944262b82bb2fe75d319bd372e6029db0f2",
+    "accounting_fold_3_models.joblib": "74d0e5d10d0ce4fb94dc145b9e3007e035ce2ea5ce82289471bf089c7fd19da7",
+    "accounting_fold_4_models.joblib": "e78f7c9f94cdadd9c103f88de54d79a9c637501a6f79d9059c335e8860193f7c",
+    "accounting_primary_models.joblib": "fddc590aa7dc91abda054f4292c03478cc0b3f8d63cefdeccf92eff42305bd69",
+    "changes_fold_0_models.joblib": "d962015cac1630039772f45a1bc50d96d9a70c6e32eaeee076fe313b3d0b6e98",
+    "changes_fold_1_models.joblib": "51e7387ae3494baa08eb234ea20ffb75922f3a2730cc8f1c3d32f7b1531a1b54",
+    "changes_fold_2_models.joblib": "e1eeab678ee7ed0945b3cd08464200d0390719591d3f56546a07527f8ce12572",
+    "changes_fold_3_models.joblib": "555c6aed40bd7ed608f751eca6591c9f63a6c453353cb928947aca783125ed2b",
+    "changes_fold_4_models.joblib": "73fa03167bf24ef740b2356a24b9825f0182211209966a7b4b257d3dbeb02451",
+    "changes_primary_models.joblib": "4c531fcd53bfad186f77c1e2653e70429aad8d5e6f28cf34989b0c1f55fc3897"
+  },
+  "models": {
+    "base_catboost": {
+      "depth": 4,
+      "features": "base",
+      "iterations": 350,
+      "kind": "catboost"
+    },
+    "context_catboost_d4": {
+      "depth": 4,
+      "features": "context",
+      "iterations": 350,
+      "kind": "catboost"
+    },
+    "context_catboost_d6": {
+      "depth": 6,
+      "features": "context",
+      "iterations": 350,
+      "kind": "catboost"
+    },
+    "context_extra_trees": {
+      "features": "context",
+      "kind": "extra_trees",
+      "max_depth": 10,
+      "n_estimators": 200
+    },
+    "context_lightgbm": {
+      "features": "context",
+      "kind": "lightgbm",
+      "n_estimators": 350,
+      "num_leaves": 15
+    }
+  },
+  "parent_analysis_id": "99c62ab837904c712df70e51a08baafbffbd2b41f1ff31e99505514058a63870",
+  "parent_files": {
+    "outputs/sap_ides_labeled_v1/manifest.json": "3417ccf92b49cba1f97658789076555439e65b5cec07417fe22aa3ad9bb8b724",
+    "outputs/sap_ides_labeled_v1/report.json": "6582e8309a3e9bbbfd55d783c4e334e7cc47a4b9731a76c0ce66f0a5c6953cca"
+  },
+  "real_company_precision": null,
+  "real_company_recall": null,
+  "seed": 20261013,
+  "selected_models": {
+    "accounting_fold_0": "context_lightgbm",
+    "accounting_fold_1": "context_lightgbm",
+    "accounting_fold_2": "context_lightgbm",
+    "accounting_fold_3": "context_extra_trees",
+    "accounting_fold_4": "context_lightgbm",
+    "accounting_primary": "base_catboost",
+    "changes_fold_0": "base_catboost",
+    "changes_fold_1": "base_catboost",
+    "changes_fold_2": "base_catboost",
+    "changes_fold_3": "context_catboost_d6",
+    "changes_fold_4": "context_extra_trees",
+    "changes_primary": "base_catboost"
+  },
+  "selection": "Validation target support, then validation F1, AP, precision and lexical model name",
+  "source_sha256": {
+    "data/sap_ides/raw/01_BKPF_BSEG_Data_Set.zip": "2e1791f7d1802fe764522a805249245099f22fae8e8945e475d2a5d262d3b5e8",
+    "data/sap_ides/raw/02_CDHDR-CDPOS_Data_Set.zip": "eea2d331385f609332b50b74ddad3fa2d13b543d3e674e942d00d64d72bc7e14",
+    "data/sap_ides/raw/LICENSE.txt": "c1985faf54d47ea6c747487356692aa93b1ef1822529cfc443cf56f86efd3eed",
+    "data/sap_ides/raw/README.md": "52799c3271f89abbbb88652be0f4bbdc4066090f8df336e71a3b4e168d339cc0",
+    "outputs/sap_ides_labeled_v1/freeze.json": "99c62ab837904c712df70e51a08baafbffbd2b41f1ff31e99505514058a63870",
+    "outputs/sap_ides_labeled_v1/manifest.json": "3417ccf92b49cba1f97658789076555439e65b5cec07417fe22aa3ad9bb8b724",
+    "outputs/sap_ides_labeled_v1/manifest.sha256": "38c650d5d93c636e6b3777481b818569bc9967f0cdb2c9ec4242c5936b2a0eea",
+    "outputs/sap_ides_labeled_v1/report.json": "6582e8309a3e9bbbfd55d783c4e334e7cc47a4b9731a76c0ce66f0a5c6953cca"
+  },
+  "splits": {
+    "fold_0": {
+      "test_templates": [
+        1,
+        6,
+        10,
+        15,
+        19
+      ],
+      "train_templates": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        17,
+        18,
+        21,
+        22
+      ],
+      "validation_templates": [
+        2,
+        7,
+        11,
+        16,
+        20
+      ]
+    },
+    "fold_1": {
+      "test_templates": [
+        2,
+        7,
+        11,
+        16,
+        20
+      ],
+      "train_templates": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        14,
+        15,
+        18,
+        19,
+        21,
+        22
+      ],
+      "validation_templates": [
+        3,
+        8,
+        13,
+        17
+      ]
+    },
+    "fold_2": {
+      "test_templates": [
+        3,
+        8,
+        13,
+        17
+      ],
+      "train_templates": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        19,
+        20,
+        22
+      ],
+      "validation_templates": [
+        4,
+        9,
+        18,
+        21
+      ]
+    },
+    "fold_3": {
+      "test_templates": [
+        4,
+        9,
+        18,
+        21
+      ],
+      "train_templates": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "validation_templates": [
+        5,
+        12,
+        14,
+        22
+      ]
+    },
+    "fold_4": {
+      "test_templates": [
+        5,
+        12,
+        14,
+        22
+      ],
+      "train_templates": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        11,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21
+      ],
+      "validation_templates": [
+        1,
+        6,
+        10,
+        15,
+        19
+      ]
+    },
+    "primary": {
+      "test_templates": [
+        5,
+        9,
+        14,
+        18,
+        22
+      ],
+      "train_templates": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10,
+        12,
+        13,
+        15,
+        17,
+        19,
+        20
+      ],
+      "validation_templates": [
+        4,
+        8,
+        11,
+        16,
+        21
+      ]
+    }
+  },
+  "study_status": "development_after_previous_test_seen",
+  "thresholds": {
+    "accounting_fold_0": {
+      "base_catboost": 0.046324889445500624,
+      "context_catboost_d4": 0.9936422961041388,
+      "context_catboost_d6": 0.9980052102731916,
+      "context_extra_trees": 0.9772516545991806,
+      "context_lightgbm": 0.9995523027624303,
+      "context_mean_score": 0.9931732730417291
+    },
+    "accounting_fold_1": {
+      "base_catboost": 0.015015455220904084,
+      "context_catboost_d4": 0.9954637227594563,
+      "context_catboost_d6": 0.9940664020259937,
+      "context_extra_trees": 0.7464674337035793,
+      "context_lightgbm": 0.0025534562548662604,
+      "context_mean_score": 0.9348228702528696
+    },
+    "accounting_fold_2": {
+      "base_catboost": 0.8856100436498486,
+      "context_catboost_d4": 0.9557599860517532,
+      "context_catboost_d6": 0.9781963098577168,
+      "context_extra_trees": 0.7867647717390586,
+      "context_lightgbm": 0.9981555288903441,
+      "context_mean_score": 0.9461304679392288
+    },
+    "accounting_fold_3": {
+      "base_catboost": 0.7080521396155223,
+      "context_catboost_d4": 0.033473265145448926,
+      "context_catboost_d6": 0.23798315474528814,
+      "context_extra_trees": 0.6388272034164273,
+      "context_lightgbm": 0.12908892830792454,
+      "context_mean_score": 0.2604401078920435
+    },
+    "accounting_fold_4": {
+      "base_catboost": 0.006923159200309988,
+      "context_catboost_d4": 0.9713278945249754,
+      "context_catboost_d6": 0.9906175329439906,
+      "context_extra_trees": 0.02125023756969175,
+      "context_lightgbm": 0.6532682680247411,
+      "context_mean_score": 0.9345448239134666
+    },
+    "accounting_primary": {
+      "base_catboost": 0.8514769515696711,
+      "context_catboost_d4": 0.9986252956148381,
+      "context_catboost_d6": 0.9996029010687303,
+      "context_extra_trees": 0.978876362211879,
+      "context_lightgbm": 0.9998371067240783,
+      "context_mean_score": 0.994639952974705
+    },
+    "changes_fold_0": {
+      "base_catboost": 0.005315156632908092,
+      "context_catboost_d4": 0.017934677258005953,
+      "context_catboost_d6": 0.0015325561212231927,
+      "context_extra_trees": 0.01465541159673402,
+      "context_lightgbm": 0.0015786708425731303,
+      "context_mean_score": 0.005367434256616022
+    },
+    "changes_fold_1": {
+      "base_catboost": 0.9990561326002166,
+      "context_catboost_d4": 0.9997778126267781,
+      "context_catboost_d6": 0.9987582303607887,
+      "context_extra_trees": 0.9577889871252914,
+      "context_lightgbm": 0.9685072992018958,
+      "context_mean_score": 0.9891647871135967
+    },
+    "changes_fold_2": {
+      "base_catboost": 0.494131914086759,
+      "context_catboost_d4": 0.3274828160328643,
+      "context_catboost_d6": 0.3278856457009865,
+      "context_extra_trees": 0.508428849121056,
+      "context_lightgbm": 0.500509216476809,
+      "context_mean_score": 0.32471794448980296
+    },
+    "changes_fold_3": {
+      "base_catboost": 0.9993279123177189,
+      "context_catboost_d4": 0.9764646701224194,
+      "context_catboost_d6": 0.9965539103429205,
+      "context_extra_trees": 0.965,
+      "context_lightgbm": 0.9995290533192448,
+      "context_mean_score": 0.9886053748851271
+    },
+    "changes_fold_4": {
+      "base_catboost": 0.998388940180685,
+      "context_catboost_d4": 0.9991851954889275,
+      "context_catboost_d6": 0.9994907479961305,
+      "context_extra_trees": 0.9317839244112871,
+      "context_lightgbm": 0.9995323491959595,
+      "context_mean_score": 0.9328074698811715
+    },
+    "changes_primary": {
+      "base_catboost": 0.9993797928149898,
+      "context_catboost_d4": 0.9995106299090302,
+      "context_catboost_d6": 0.9975163603218393,
+      "context_extra_trees": 1.0,
+      "context_lightgbm": 0.4220893543554249,
+      "context_mean_score": 0.9988580412818739
+    }
+  },
+  "version": "sap_ides_context_v2"
+}

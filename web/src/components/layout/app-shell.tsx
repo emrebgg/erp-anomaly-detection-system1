@@ -1,4 +1,4 @@
-import { BadgeCheck, Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, FlaskConical, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, FlaskConical, FileSearch, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
 
@@ -22,6 +22,7 @@ const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[
   { to: '/raporlar', name: 'Raporlar', icon: FileChartColumn },
   { to: '/kapsam', name: 'Anomali kapsamı', icon: ScanSearch },
   { to: '/etiketli-erp', name: 'Etiketli SAP deneyi', icon: FlaskConical },
+  { to: '/etiketli-erpsim', name: 'Etiketli ERPsim', icon: FileSearch },
 ]
 
 function ReviewerDialog() {

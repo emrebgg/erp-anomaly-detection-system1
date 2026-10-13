@@ -265,6 +265,22 @@ export interface RealDataSummary {
 
 export type LabeledErpTable = 'accounting' | 'changes'
 export type LabeledErpOutcome = 'tp' | 'fp' | 'fn' | 'tn'
+export type LabeledErpVersion = 'v1' | 'v2'
+
+export function labeledErpUrl(
+  path: string,
+  version: LabeledErpVersion,
+  params: Record<string, string | number> = {},
+): string {
+  const query = new URLSearchParams(
+    Object.entries({ ...params, version }).map(([key, value]) => [key, String(value)]),
+  )
+  return `/api/labeled-erp/${path}?${query}`
+}
+
+export function labeledErpEvidenceUrl(table: LabeledErpTable, rowId: string, version: LabeledErpVersion): string {
+  return labeledErpUrl(`evidence/${table}/${encodeURIComponent(rowId)}`, version)
+}
 
 export interface LabeledErpMetric {
   precision: number | null
@@ -275,8 +291,32 @@ export interface LabeledErpMetric {
   fp: number
   fn: number
   tn: number
-  threshold: number
+  threshold?: number
   records?: number
+}
+
+export interface LabeledErpPartitionSummary {
+  rows: number
+  positives: number
+  templates: number[]
+}
+
+export interface LabeledErpDevelopmentFold {
+  fold: string
+  selected_model: string
+  model_metrics: Record<string, LabeledErpMetric>
+  partitions: {
+    train: LabeledErpPartitionSummary
+    validation: LabeledErpPartitionSummary
+    test: LabeledErpPartitionSummary
+  }
+  per_template?: { template_id: number; rows: number; positives: number; detected: number; missed: number }[]
+}
+
+export interface LabeledErpGroupedDevelopment {
+  pooled_metrics: LabeledErpMetric & { note: string }
+  mean_fold_f1: number
+  folds: LabeledErpDevelopmentFold[]
 }
 
 export interface LabeledErpTableReport {
@@ -293,10 +333,19 @@ export interface LabeledErpTableReport {
     novel_metrics: LabeledErpMetric
   }
   per_template: { template_id: number; rows: number; positives: number; detected: number; missed: number }[]
+  baseline_primary?: {
+    analysis_id: string
+    selected_model: string
+    metrics: LabeledErpMetric
+  }
+  grouped_development?: LabeledErpGroupedDevelopment
 }
 
 export interface LabeledErpReport {
   analysis_id: string
+  version?: string
+  active_version?: 'v1' | 'v2'
+  study_status?: string
   dataset: {
     dataset: string
     repository: string
@@ -310,6 +359,11 @@ export interface LabeledErpReport {
   }
   label_scope: string
   split: { train_templates: number[]; validation_templates: number[]; test_templates: number[] }
+  splits?: Record<string, {
+    train_templates: number[]
+    validation_templates: number[]
+    test_templates: number[]
+  }>
   tables: LabeledErpTableReport[]
   real_company_precision: null
   real_company_recall: null
@@ -382,6 +436,7 @@ export interface LabeledErpDiagnosticsTable {
 
 export interface LabeledErpDiagnostics {
   parent_analysis_id: string
+  scope_note?: string
   tables: LabeledErpDiagnosticsTable[]
 }
 

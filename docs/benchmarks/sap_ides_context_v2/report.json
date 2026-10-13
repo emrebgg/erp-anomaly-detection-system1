@@ -1,0 +1,4460 @@
+{
+  "analysis_id": "c62ce904fd30ffb8dcf0f59922797c79020fee3171b5dc8db1aa8ba97b142971",
+  "dataset": {
+    "commit": "918444c65eeb220ccb512b0cf80615b6cb9e81b1",
+    "dataset": "JSch25/SAP-ERP-Fraud-Data (accounting and change tables)",
+    "files": {
+      "01_BKPF_BSEG_Data_Set.zip": {
+        "bytes": 2529206,
+        "path": "data\\sap_ides\\raw\\01_BKPF_BSEG_Data_Set.zip",
+        "sha256": "2e1791f7d1802fe764522a805249245099f22fae8e8945e475d2a5d262d3b5e8",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/01_BKPF_BSEG_Data_Set.zip"
+      },
+      "02_CDHDR-CDPOS_Data_Set.zip": {
+        "bytes": 735264,
+        "path": "data\\sap_ides\\raw\\02_CDHDR-CDPOS_Data_Set.zip",
+        "sha256": "eea2d331385f609332b50b74ddad3fa2d13b543d3e674e942d00d64d72bc7e14",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/02_CDHDR-CDPOS_Data_Set.zip"
+      },
+      "LICENSE.txt": {
+        "bytes": 19353,
+        "path": "data\\sap_ides\\raw\\LICENSE.txt",
+        "sha256": "c1985faf54d47ea6c747487356692aa93b1ef1822529cfc443cf56f86efd3eed",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/LICENSE.txt"
+      },
+      "README.md": {
+        "bytes": 1445,
+        "path": "data\\sap_ides\\raw\\README.md",
+        "sha256": "52799c3271f89abbbb88652be0f4bbdc4066090f8df336e71a3b4e168d339cc0",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/README.md"
+      },
+      "repository_metadata.json": {
+        "bytes": 5965,
+        "path": "data\\sap_ides\\raw\\repository_metadata.json",
+        "sha256": "dfb36a8d537dbad66288e9799357d7e2ff11a2aa0555f9091f2f1769ac6683fc"
+      }
+    },
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "origin": "Synthetic SAP IDES business processes and fraud scenarios executed on SAP ECC 6.0 EHP7, then synthetically multiplied; not observed real-company fraud.",
+    "published_split": null,
+    "published_split_note": "The pinned repository provides source ZIPs, not train/test split artifacts.",
+    "repository": "https://github.com/JSch25/SAP-ERP-Fraud-Data"
+  },
+  "evaluation_kind": "external_publisher_labels_synthetic_sap",
+  "evaluation_unit": "source tuple row",
+  "label_scope": "Publisher simulated tuple labels; development after previous TEST seen; not real-company verified fraud",
+  "limitations": [
+    "Previously examined source/test; development comparison, not fresh blind evaluation.",
+    "Only22 P2P source templates and correlated clones; grouped CV does not create new independent scenarios.",
+    "Each fold selects its model/threshold only on a separate validation template group.",
+    "Source simulation labels do not establish real-company or Turkish legal performance.",
+    "Complete-case/change-document context is retrospective; raw IDs/time/counters/labels are not model features.",
+    "Cross-change-document object counts are excluded to avoid encoding clone multiplication frequencies.",
+    "No unsupported join between accounting and change tables is used."
+  ],
+  "parent_analysis_id": "99c62ab837904c712df70e51a08baafbffbd2b41f1ff31e99505514058a63870",
+  "real_company_precision": null,
+  "real_company_recall": null,
+  "split": {
+    "test_templates": [
+      5,
+      9,
+      14,
+      18,
+      22
+    ],
+    "train_templates": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      15,
+      17,
+      19,
+      20
+    ],
+    "validation_templates": [
+      4,
+      8,
+      11,
+      16,
+      21
+    ]
+  },
+  "splits": {
+    "fold_0": {
+      "test_templates": [
+        1,
+        6,
+        10,
+        15,
+        19
+      ],
+      "train_templates": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        17,
+        18,
+        21,
+        22
+      ],
+      "validation_templates": [
+        2,
+        7,
+        11,
+        16,
+        20
+      ]
+    },
+    "fold_1": {
+      "test_templates": [
+        2,
+        7,
+        11,
+        16,
+        20
+      ],
+      "train_templates": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        14,
+        15,
+        18,
+        19,
+        21,
+        22
+      ],
+      "validation_templates": [
+        3,
+        8,
+        13,
+        17
+      ]
+    },
+    "fold_2": {
+      "test_templates": [
+        3,
+        8,
+        13,
+        17
+      ],
+      "train_templates": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        19,
+        20,
+        22
+      ],
+      "validation_templates": [
+        4,
+        9,
+        18,
+        21
+      ]
+    },
+    "fold_3": {
+      "test_templates": [
+        4,
+        9,
+        18,
+        21
+      ],
+      "train_templates": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "validation_templates": [
+        5,
+        12,
+        14,
+        22
+      ]
+    },
+    "fold_4": {
+      "test_templates": [
+        5,
+        12,
+        14,
+        22
+      ],
+      "train_templates": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        11,
+        13,
+        16,
+        17,
+        18,
+        20,
+        21
+      ],
+      "validation_templates": [
+        1,
+        6,
+        10,
+        15,
+        19
+      ]
+    },
+    "primary": {
+      "test_templates": [
+        5,
+        9,
+        14,
+        18,
+        22
+      ],
+      "train_templates": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10,
+        12,
+        13,
+        15,
+        17,
+        19,
+        20
+      ],
+      "validation_templates": [
+        4,
+        8,
+        11,
+        16,
+        21
+      ]
+    }
+  },
+  "study_status": "development_after_previous_test_seen",
+  "tables": [
+    {
+      "baseline_primary": {
+        "analysis_id": "99c62ab837904c712df70e51a08baafbffbd2b41f1ff31e99505514058a63870",
+        "metrics": {
+          "average_precision": 0.1842025391555972,
+          "f1": 0.332315743567379,
+          "fn": 539,
+          "fp": 992,
+          "precision": 0.27749453750910413,
+          "recall": 0.4141304347826087,
+          "records": 5880,
+          "threshold": 0.8185599911267502,
+          "tn": 3968,
+          "tp": 381
+        },
+        "selected_model": "catboost_d4"
+      },
+      "feature_overlap": {
+        "novel_metrics": {
+          "average_precision": 0.25876253592731707,
+          "f1": 0.3301141352063213,
+          "fn": 544,
+          "fp": 982,
+          "precision": 0.2768777614138439,
+          "recall": 0.40869565217391307,
+          "records": 5880,
+          "threshold": 0.8514769515696711,
+          "tn": 3978,
+          "tp": 376
+        },
+        "seen_test_positive_rows": 0,
+        "seen_test_rows": 0
+      },
+      "features": {
+        "categorical": [
+          "TCODE",
+          "BLART",
+          "KOART",
+          "BSCHL",
+          "SHKZG",
+          "SAKNR",
+          "KTOSL",
+          "WAERS",
+          "PSWSL",
+          "XCPDD",
+          "XOPVW",
+          "XZAHL",
+          "XAUTO",
+          "XKRES",
+          "XHRES",
+          "MWSKZ",
+          "VORGN"
+        ],
+        "excluded": [
+          "BELNR",
+          "BLDAT",
+          "BUDAT",
+          "BUKRS",
+          "BUZEI",
+          "CPUDT",
+          "CPUTM",
+          "GJAHR",
+          "IS_FRAUD",
+          "LABEL",
+          "Label",
+          "MANDT",
+          "Prozess",
+          "USNAM",
+          "XBLNR",
+          "_instance_id",
+          "_label",
+          "_process_label",
+          "_row_id",
+          "_template_id",
+          "is_fraud",
+          "label"
+        ],
+        "numeric": [
+          "DMBTR",
+          "DMBTR_logabs",
+          "DMBTR_sign",
+          "DMBTR_missing",
+          "DMBTR_parse_error",
+          "WRBTR",
+          "WRBTR_logabs",
+          "WRBTR_sign",
+          "WRBTR_missing",
+          "WRBTR_parse_error",
+          "PSWBT",
+          "PSWBT_logabs",
+          "PSWBT_sign",
+          "PSWBT_missing",
+          "PSWBT_parse_error",
+          "instance_record_count",
+          "instance_document_count",
+          "instance_user_count",
+          "document_line_count",
+          "document_positive_balance",
+          "document_negative_balance"
+        ]
+      },
+      "grouped_development": {
+        "folds": [
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.49118334005567715,
+                "f1": 0.0,
+                "fn": 580,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 9880,
+                "threshold": 0.9995523027624303,
+                "tn": 9300,
+                "tp": 0
+              },
+              "seen_test_positive_rows": 0,
+              "seen_test_rows": 0
+            },
+            "features": {
+              "categorical": [
+                "TCODE",
+                "BLART",
+                "KOART",
+                "BSCHL",
+                "SHKZG",
+                "SAKNR",
+                "KTOSL",
+                "WAERS",
+                "PSWSL",
+                "XCPDD",
+                "XOPVW",
+                "XZAHL",
+                "XAUTO",
+                "XKRES",
+                "XHRES",
+                "MWSKZ",
+                "VORGN",
+                "UMSKZ",
+                "BSTAT",
+                "XREVERSAL"
+              ],
+              "excluded": [
+                "BELNR",
+                "BLDAT",
+                "BUDAT",
+                "BUKRS",
+                "BUZEI",
+                "CPUDT",
+                "CPUTM",
+                "Fraud",
+                "Fraud (2. Label)",
+                "GJAHR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "MANDT",
+                "PARGB",
+                "Prozess",
+                "Prozess_händisch",
+                "USNAM",
+                "Unnamed: 0",
+                "VBUND",
+                "XBLNR",
+                "ZZBUSPARTN",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "DMBTR",
+                "DMBTR_logabs",
+                "DMBTR_sign",
+                "DMBTR_missing",
+                "DMBTR_parse_error",
+                "WRBTR",
+                "WRBTR_logabs",
+                "WRBTR_sign",
+                "WRBTR_missing",
+                "WRBTR_parse_error",
+                "PSWBT",
+                "PSWBT_logabs",
+                "PSWBT_sign",
+                "PSWBT_missing",
+                "PSWBT_parse_error",
+                "instance_record_count",
+                "instance_document_count",
+                "instance_user_count",
+                "document_line_count",
+                "document_positive_balance",
+                "document_negative_balance",
+                "case_distinct_tcode_count",
+                "case_tcode_row_count",
+                "document_distinct_tcode_count",
+                "document_tcode_row_count",
+                "case_debit_line_count",
+                "case_credit_line_count",
+                "case_debit_amount",
+                "case_credit_amount",
+                "case_debit_credit_ratio",
+                "document_debit_line_count",
+                "document_credit_line_count",
+                "document_debit_amount",
+                "document_credit_amount",
+                "document_debit_credit_ratio",
+                "case_tcode_debit_line_count",
+                "case_tcode_credit_line_count",
+                "case_tcode_debit_amount",
+                "case_tcode_credit_amount",
+                "document_tcode_debit_line_count",
+                "document_tcode_credit_line_count",
+                "case_asset_debit_line_count",
+                "case_asset_credit_line_count",
+                "case_customer_debit_line_count",
+                "case_customer_credit_line_count",
+                "case_vendor_debit_line_count",
+                "case_vendor_credit_line_count",
+                "case_material_debit_line_count",
+                "case_material_credit_line_count",
+                "case_gl_debit_line_count",
+                "case_gl_credit_line_count",
+                "document_asset_debit_line_count",
+                "document_asset_credit_line_count",
+                "document_customer_debit_line_count",
+                "document_customer_credit_line_count",
+                "document_vendor_debit_line_count",
+                "document_vendor_credit_line_count",
+                "document_material_debit_line_count",
+                "document_material_credit_line_count",
+                "document_gl_debit_line_count",
+                "document_gl_credit_line_count",
+                "document_tcode_debit_amount",
+                "document_tcode_credit_amount",
+                "case_asset_line_count",
+                "case_customer_line_count",
+                "case_vendor_line_count",
+                "case_material_line_count",
+                "case_gl_line_count",
+                "document_asset_line_count",
+                "document_customer_line_count",
+                "document_vendor_line_count",
+                "document_material_line_count",
+                "document_gl_line_count",
+                "case_distinct_user_count",
+                "document_distinct_user_count",
+                "case_user_row_count",
+                "document_user_row_count",
+                "case_distinct_counterparty_count",
+                "document_distinct_counterparty_count",
+                "document_counterparty_coverage",
+                "document_counterparty_consistency",
+                "case_payment_amount",
+                "case_invoice_amount",
+                "case_payment_invoice_ratio",
+                "document_payment_amount",
+                "document_invoice_amount",
+                "document_payment_invoice_ratio"
+              ]
+            },
+            "fold": "fold_0",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.0321627924179449,
+                "f1": 0.09632003107097777,
+                "fn": 84,
+                "fp": 9223,
+                "precision": 0.05103405700174915,
+                "recall": 0.8551724137931035,
+                "records": 9880,
+                "threshold": 0.046324889445500624,
+                "tn": 77,
+                "tp": 496
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.664115129613757,
+                "f1": 0.027210884353741496,
+                "fn": 572,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.013793103448275862,
+                "records": 9880,
+                "threshold": 0.9936422961041388,
+                "tn": 9300,
+                "tp": 8
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.5766550437785921,
+                "f1": 0.0,
+                "fn": 580,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 9880,
+                "threshold": 0.9980052102731916,
+                "tn": 9300,
+                "tp": 0
+              },
+              "context_extra_trees": {
+                "average_precision": 0.53930682594673,
+                "f1": 0.0,
+                "fn": 580,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 9880,
+                "threshold": 0.9772516545991806,
+                "tn": 9300,
+                "tp": 0
+              },
+              "context_lightgbm": {
+                "average_precision": 0.49118334005567715,
+                "f1": 0.0,
+                "fn": 580,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 9880,
+                "threshold": 0.9995523027624303,
+                "tn": 9300,
+                "tp": 0
+              },
+              "context_mean_score": {
+                "average_precision": 0.49853421027862543,
+                "f1": 0.0,
+                "fn": 580,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 9880,
+                "threshold": 0.9931732730417291,
+                "tn": 9300,
+                "tp": 0
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 580,
+                "rows": 9880,
+                "templates": [
+                  1,
+                  6,
+                  10,
+                  15,
+                  19
+                ]
+              },
+              "train": {
+                "positives": 1580,
+                "rows": 23040,
+                "templates": [
+                  3,
+                  4,
+                  5,
+                  8,
+                  9,
+                  12,
+                  13,
+                  14,
+                  17,
+                  18,
+                  21,
+                  22
+                ]
+              },
+              "validation": {
+                "positives": 740,
+                "rows": 6160,
+                "templates": [
+                  2,
+                  7,
+                  11,
+                  16,
+                  20
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 8740,
+                "template_id": 1
+              },
+              {
+                "detected": 0,
+                "missed": 160,
+                "positives": 160,
+                "rows": 160,
+                "template_id": 6
+              },
+              {
+                "detected": 0,
+                "missed": 40,
+                "positives": 40,
+                "rows": 200,
+                "template_id": 10
+              },
+              {
+                "detected": 0,
+                "missed": 180,
+                "positives": 180,
+                "rows": 580,
+                "template_id": 15
+              },
+              {
+                "detected": 0,
+                "missed": 200,
+                "positives": 200,
+                "rows": 200,
+                "template_id": 19
+              }
+            ],
+            "selected_model": "context_lightgbm",
+            "test_positives": 580,
+            "test_rows": 9880,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.21704275534441805,
+                "precision": 0.12191460973982655,
+                "recall": 0.9878378378378379,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.4791571232249198,
+                "precision": 0.3624393624393624,
+                "recall": 0.7067567567567568,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.6038394415357766,
+                "precision": 0.5301327885597549,
+                "recall": 0.7013513513513514,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.7241379310344828,
+                "precision": 1.0,
+                "recall": 0.5675675675675675,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.9722222222222222,
+                "precision": 1.0,
+                "recall": 0.9459459459459459,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_mean_score": {
+                "f1": 0.7241379310344828,
+                "precision": 1.0,
+                "recall": 0.5675675675675675,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.10465462572425671,
+              "context_catboost_d4": 0.42566081201050077,
+              "context_catboost_d6": 0.4947093622856705,
+              "context_extra_trees": 0.6994668283153574,
+              "context_lightgbm": 0.9526473878114912,
+              "context_mean_score": 0.6821507157570763
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.9835119217895422,
+                "f1": 0.2162478082992402,
+                "fn": 0,
+                "fp": 5364,
+                "precision": 0.12123197903014417,
+                "recall": 1.0,
+                "records": 6160,
+                "threshold": 0.0025534562548662604,
+                "tn": 56,
+                "tp": 740
+              },
+              "seen_test_positive_rows": 0,
+              "seen_test_rows": 0
+            },
+            "features": {
+              "categorical": [
+                "TCODE",
+                "BLART",
+                "KOART",
+                "BSCHL",
+                "SHKZG",
+                "SAKNR",
+                "KTOSL",
+                "WAERS",
+                "PSWSL",
+                "XCPDD",
+                "XOPVW",
+                "XZAHL",
+                "XAUTO",
+                "XKRES",
+                "XHRES",
+                "MWSKZ",
+                "VORGN",
+                "UMSKZ",
+                "BSTAT",
+                "XREVERSAL"
+              ],
+              "excluded": [
+                "BELNR",
+                "BLDAT",
+                "BUDAT",
+                "BUKRS",
+                "BUZEI",
+                "CPUDT",
+                "CPUTM",
+                "Fraud",
+                "Fraud (2. Label)",
+                "GJAHR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "MANDT",
+                "PARGB",
+                "Prozess",
+                "Prozess_händisch",
+                "USNAM",
+                "Unnamed: 0",
+                "VBUND",
+                "XBLNR",
+                "ZZBUSPARTN",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "DMBTR",
+                "DMBTR_logabs",
+                "DMBTR_sign",
+                "DMBTR_missing",
+                "DMBTR_parse_error",
+                "WRBTR",
+                "WRBTR_logabs",
+                "WRBTR_sign",
+                "WRBTR_missing",
+                "WRBTR_parse_error",
+                "PSWBT",
+                "PSWBT_logabs",
+                "PSWBT_sign",
+                "PSWBT_missing",
+                "PSWBT_parse_error",
+                "instance_record_count",
+                "instance_document_count",
+                "instance_user_count",
+                "document_line_count",
+                "document_positive_balance",
+                "document_negative_balance",
+                "case_distinct_tcode_count",
+                "case_tcode_row_count",
+                "document_distinct_tcode_count",
+                "document_tcode_row_count",
+                "case_debit_line_count",
+                "case_credit_line_count",
+                "case_debit_amount",
+                "case_credit_amount",
+                "case_debit_credit_ratio",
+                "document_debit_line_count",
+                "document_credit_line_count",
+                "document_debit_amount",
+                "document_credit_amount",
+                "document_debit_credit_ratio",
+                "case_tcode_debit_line_count",
+                "case_tcode_credit_line_count",
+                "case_tcode_debit_amount",
+                "case_tcode_credit_amount",
+                "document_tcode_debit_line_count",
+                "document_tcode_credit_line_count",
+                "case_asset_debit_line_count",
+                "case_asset_credit_line_count",
+                "case_customer_debit_line_count",
+                "case_customer_credit_line_count",
+                "case_vendor_debit_line_count",
+                "case_vendor_credit_line_count",
+                "case_material_debit_line_count",
+                "case_material_credit_line_count",
+                "case_gl_debit_line_count",
+                "case_gl_credit_line_count",
+                "document_asset_debit_line_count",
+                "document_asset_credit_line_count",
+                "document_customer_debit_line_count",
+                "document_customer_credit_line_count",
+                "document_vendor_debit_line_count",
+                "document_vendor_credit_line_count",
+                "document_material_debit_line_count",
+                "document_material_credit_line_count",
+                "document_gl_debit_line_count",
+                "document_gl_credit_line_count",
+                "document_tcode_debit_amount",
+                "document_tcode_credit_amount",
+                "case_asset_line_count",
+                "case_customer_line_count",
+                "case_vendor_line_count",
+                "case_material_line_count",
+                "case_gl_line_count",
+                "document_asset_line_count",
+                "document_customer_line_count",
+                "document_vendor_line_count",
+                "document_material_line_count",
+                "document_gl_line_count",
+                "case_distinct_user_count",
+                "document_distinct_user_count",
+                "case_user_row_count",
+                "document_user_row_count",
+                "case_distinct_counterparty_count",
+                "document_distinct_counterparty_count",
+                "document_counterparty_coverage",
+                "document_counterparty_consistency",
+                "case_payment_amount",
+                "case_invoice_amount",
+                "case_payment_invoice_ratio",
+                "document_payment_amount",
+                "document_invoice_amount",
+                "document_payment_invoice_ratio"
+              ]
+            },
+            "fold": "fold_1",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.902679536684728,
+                "f1": 0.2144927536231884,
+                "fn": 0,
+                "fp": 5420,
+                "precision": 0.12012987012987013,
+                "recall": 1.0,
+                "records": 6160,
+                "threshold": 0.015015455220904084,
+                "tn": 0,
+                "tp": 740
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.9964417078529852,
+                "f1": 0.8597842835130971,
+                "fn": 182,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.754054054054054,
+                "records": 6160,
+                "threshold": 0.9954637227594563,
+                "tn": 5420,
+                "tp": 558
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.9934059329480275,
+                "f1": 0.7768595041322314,
+                "fn": 270,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.6351351351351351,
+                "records": 6160,
+                "threshold": 0.9940664020259937,
+                "tn": 5420,
+                "tp": 470
+              },
+              "context_extra_trees": {
+                "average_precision": 0.9961422713440635,
+                "f1": 0.9722222222222222,
+                "fn": 40,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.9459459459459459,
+                "records": 6160,
+                "threshold": 0.7464674337035793,
+                "tn": 5420,
+                "tp": 700
+              },
+              "context_lightgbm": {
+                "average_precision": 0.9835119217895422,
+                "f1": 0.2162478082992402,
+                "fn": 0,
+                "fp": 5364,
+                "precision": 0.12123197903014417,
+                "recall": 1.0,
+                "records": 6160,
+                "threshold": 0.0025534562548662604,
+                "tn": 56,
+                "tp": 740
+              },
+              "context_mean_score": {
+                "average_precision": 0.9953102483859514,
+                "f1": 0.9722222222222222,
+                "fn": 40,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.9459459459459459,
+                "records": 6160,
+                "threshold": 0.9348228702528696,
+                "tn": 5420,
+                "tp": 700
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 740,
+                "rows": 6160,
+                "templates": [
+                  2,
+                  7,
+                  11,
+                  16,
+                  20
+                ]
+              },
+              "train": {
+                "positives": 1660,
+                "rows": 27420,
+                "templates": [
+                  1,
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  12,
+                  14,
+                  15,
+                  18,
+                  19,
+                  21,
+                  22
+                ]
+              },
+              "validation": {
+                "positives": 500,
+                "rows": 5500,
+                "templates": [
+                  3,
+                  8,
+                  13,
+                  17
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 5060,
+                "template_id": 2
+              },
+              {
+                "detected": 200,
+                "missed": 0,
+                "positives": 200,
+                "rows": 200,
+                "template_id": 7
+              },
+              {
+                "detected": 40,
+                "missed": 0,
+                "positives": 40,
+                "rows": 200,
+                "template_id": 11
+              },
+              {
+                "detected": 320,
+                "missed": 0,
+                "positives": 320,
+                "rows": 520,
+                "template_id": 16
+              },
+              {
+                "detected": 180,
+                "missed": 0,
+                "positives": 180,
+                "rows": 180,
+                "template_id": 20
+              }
+            ],
+            "selected_model": "context_lightgbm",
+            "test_positives": 740,
+            "test_rows": 6160,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.16980486134885317,
+                "precision": 0.09284912017970798,
+                "recall": 0.992,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.5300668151447661,
+                "precision": 0.5979899497487438,
+                "recall": 0.476,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.4994324631101021,
+                "precision": 0.5774278215223098,
+                "recall": 0.44,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.5,
+                "precision": 0.5789473684210527,
+                "recall": 0.44,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.7011494252873564,
+                "precision": 0.547085201793722,
+                "recall": 0.976,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_mean_score": {
+                "f1": 0.5,
+                "precision": 0.5789473684210527,
+                "recall": 0.44,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.0970395916035858,
+              "context_catboost_d4": 0.32076793952475324,
+              "context_catboost_d6": 0.29336366012162685,
+              "context_extra_trees": 0.24404659199639087,
+              "context_lightgbm": 0.5446794027760634,
+              "context_mean_score": 0.28112883561189855
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.34521481536311044,
+                "f1": 0.47497879558948264,
+                "fn": 220,
+                "fp": 399,
+                "precision": 0.41237113402061853,
+                "recall": 0.56,
+                "records": 5500,
+                "threshold": 0.9981555288903441,
+                "tn": 4601,
+                "tp": 280
+              },
+              "seen_test_positive_rows": 0,
+              "seen_test_rows": 0
+            },
+            "features": {
+              "categorical": [
+                "TCODE",
+                "BLART",
+                "KOART",
+                "BSCHL",
+                "SHKZG",
+                "SAKNR",
+                "KTOSL",
+                "WAERS",
+                "PSWSL",
+                "XCPDD",
+                "XOPVW",
+                "XZAHL",
+                "XAUTO",
+                "XKRES",
+                "XHRES",
+                "MWSKZ",
+                "VORGN",
+                "UMSKZ",
+                "BSTAT",
+                "XREVERSAL"
+              ],
+              "excluded": [
+                "BELNR",
+                "BLDAT",
+                "BUDAT",
+                "BUKRS",
+                "BUZEI",
+                "CPUDT",
+                "CPUTM",
+                "Fraud",
+                "Fraud (2. Label)",
+                "GJAHR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "MANDT",
+                "PARGB",
+                "Prozess",
+                "Prozess_händisch",
+                "USNAM",
+                "Unnamed: 0",
+                "VBUND",
+                "XBLNR",
+                "ZZBUSPARTN",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "DMBTR",
+                "DMBTR_logabs",
+                "DMBTR_sign",
+                "DMBTR_missing",
+                "DMBTR_parse_error",
+                "WRBTR",
+                "WRBTR_logabs",
+                "WRBTR_sign",
+                "WRBTR_missing",
+                "WRBTR_parse_error",
+                "PSWBT",
+                "PSWBT_logabs",
+                "PSWBT_sign",
+                "PSWBT_missing",
+                "PSWBT_parse_error",
+                "instance_record_count",
+                "instance_document_count",
+                "instance_user_count",
+                "document_line_count",
+                "document_positive_balance",
+                "document_negative_balance",
+                "case_distinct_tcode_count",
+                "case_tcode_row_count",
+                "document_distinct_tcode_count",
+                "document_tcode_row_count",
+                "case_debit_line_count",
+                "case_credit_line_count",
+                "case_debit_amount",
+                "case_credit_amount",
+                "case_debit_credit_ratio",
+                "document_debit_line_count",
+                "document_credit_line_count",
+                "document_debit_amount",
+                "document_credit_amount",
+                "document_debit_credit_ratio",
+                "case_tcode_debit_line_count",
+                "case_tcode_credit_line_count",
+                "case_tcode_debit_amount",
+                "case_tcode_credit_amount",
+                "document_tcode_debit_line_count",
+                "document_tcode_credit_line_count",
+                "case_asset_debit_line_count",
+                "case_asset_credit_line_count",
+                "case_customer_debit_line_count",
+                "case_customer_credit_line_count",
+                "case_vendor_debit_line_count",
+                "case_vendor_credit_line_count",
+                "case_material_debit_line_count",
+                "case_material_credit_line_count",
+                "case_gl_debit_line_count",
+                "case_gl_credit_line_count",
+                "document_asset_debit_line_count",
+                "document_asset_credit_line_count",
+                "document_customer_debit_line_count",
+                "document_customer_credit_line_count",
+                "document_vendor_debit_line_count",
+                "document_vendor_credit_line_count",
+                "document_material_debit_line_count",
+                "document_material_credit_line_count",
+                "document_gl_debit_line_count",
+                "document_gl_credit_line_count",
+                "document_tcode_debit_amount",
+                "document_tcode_credit_amount",
+                "case_asset_line_count",
+                "case_customer_line_count",
+                "case_vendor_line_count",
+                "case_material_line_count",
+                "case_gl_line_count",
+                "document_asset_line_count",
+                "document_customer_line_count",
+                "document_vendor_line_count",
+                "document_material_line_count",
+                "document_gl_line_count",
+                "case_distinct_user_count",
+                "document_distinct_user_count",
+                "case_user_row_count",
+                "document_user_row_count",
+                "case_distinct_counterparty_count",
+                "document_distinct_counterparty_count",
+                "document_counterparty_coverage",
+                "document_counterparty_consistency",
+                "case_payment_amount",
+                "case_invoice_amount",
+                "case_payment_invoice_ratio",
+                "document_payment_amount",
+                "document_invoice_amount",
+                "document_payment_invoice_ratio"
+              ]
+            },
+            "fold": "fold_2",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.04779229548183983,
+                "f1": 0.0,
+                "fn": 500,
+                "fp": 574,
+                "precision": 0.0,
+                "recall": 0.0,
+                "records": 5500,
+                "threshold": 0.8856100436498486,
+                "tn": 4426,
+                "tp": 0
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.2302984026907464,
+                "f1": 0.4314477468839885,
+                "fn": 275,
+                "fp": 318,
+                "precision": 0.4143646408839779,
+                "recall": 0.45,
+                "records": 5500,
+                "threshold": 0.9557599860517532,
+                "tn": 4682,
+                "tp": 225
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.2090377013101905,
+                "f1": 0.42224744608399545,
+                "fn": 314,
+                "fp": 195,
+                "precision": 0.4881889763779528,
+                "recall": 0.372,
+                "records": 5500,
+                "threshold": 0.9781963098577168,
+                "tn": 4805,
+                "tp": 186
+              },
+              "context_extra_trees": {
+                "average_precision": 0.08561127304143772,
+                "f1": 0.0,
+                "fn": 500,
+                "fp": 597,
+                "precision": 0.0,
+                "recall": 0.0,
+                "records": 5500,
+                "threshold": 0.7867647717390586,
+                "tn": 4403,
+                "tp": 0
+              },
+              "context_lightgbm": {
+                "average_precision": 0.34521481536311044,
+                "f1": 0.47497879558948264,
+                "fn": 220,
+                "fp": 399,
+                "precision": 0.41237113402061853,
+                "recall": 0.56,
+                "records": 5500,
+                "threshold": 0.9981555288903441,
+                "tn": 4601,
+                "tp": 280
+              },
+              "context_mean_score": {
+                "average_precision": 0.16989371054768343,
+                "f1": 0.0,
+                "fn": 500,
+                "fp": 185,
+                "precision": 0.0,
+                "recall": 0.0,
+                "records": 5500,
+                "threshold": 0.9461304679392288,
+                "tn": 4815,
+                "tp": 0
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 500,
+                "rows": 5500,
+                "templates": [
+                  3,
+                  8,
+                  13,
+                  17
+                ]
+              },
+              "train": {
+                "positives": 1520,
+                "rows": 27900,
+                "templates": [
+                  1,
+                  2,
+                  5,
+                  6,
+                  7,
+                  10,
+                  11,
+                  12,
+                  14,
+                  15,
+                  16,
+                  19,
+                  20,
+                  22
+                ]
+              },
+              "validation": {
+                "positives": 880,
+                "rows": 5680,
+                "templates": [
+                  4,
+                  9,
+                  18,
+                  21
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 4600,
+                "template_id": 3
+              },
+              {
+                "detected": 0,
+                "missed": 220,
+                "positives": 220,
+                "rows": 380,
+                "template_id": 8
+              },
+              {
+                "detected": 60,
+                "missed": 0,
+                "positives": 60,
+                "rows": 300,
+                "template_id": 13
+              },
+              {
+                "detected": 220,
+                "missed": 0,
+                "positives": 220,
+                "rows": 220,
+                "template_id": 17
+              }
+            ],
+            "selected_model": "context_lightgbm",
+            "test_positives": 500,
+            "test_rows": 5500,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.6005449591280654,
+                "precision": 0.5769633507853403,
+                "recall": 0.6261363636363636,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.9551900170164492,
+                "precision": 0.9535673839184597,
+                "recall": 0.9568181818181818,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_catboost_d6": {
+                "f1": 0.9579067121729238,
+                "precision": 0.958997722095672,
+                "recall": 0.9568181818181818,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_extra_trees": {
+                "f1": 0.778548312528895,
+                "precision": 0.6562743569758379,
+                "recall": 0.9568181818181818,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_mean_score": {
+                "f1": 0.8835534213685473,
+                "precision": 0.9363867684478372,
+                "recall": 0.8363636363636363,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.6639916613552862,
+              "context_catboost_d4": 0.9823865697239373,
+              "context_catboost_d6": 0.9828591798619837,
+              "context_extra_trees": 0.8416774934669071,
+              "context_lightgbm": 1.0,
+              "context_mean_score": 0.9623628124023982
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.9895708410077819,
+                "f1": 0.7204257060990585,
+                "fn": 0,
+                "fp": 683,
+                "precision": 0.5630198336532309,
+                "recall": 1.0,
+                "records": 5680,
+                "threshold": 0.6388272034164273,
+                "tn": 4117,
+                "tp": 880
+              },
+              "seen_test_positive_rows": 0,
+              "seen_test_rows": 0
+            },
+            "features": {
+              "categorical": [
+                "TCODE",
+                "BLART",
+                "KOART",
+                "BSCHL",
+                "SHKZG",
+                "SAKNR",
+                "KTOSL",
+                "WAERS",
+                "PSWSL",
+                "XCPDD",
+                "XOPVW",
+                "XZAHL",
+                "XAUTO",
+                "XKRES",
+                "XHRES",
+                "MWSKZ",
+                "VORGN",
+                "UMSKZ",
+                "BSTAT",
+                "XREVERSAL"
+              ],
+              "excluded": [
+                "BELNR",
+                "BLDAT",
+                "BUDAT",
+                "BUKRS",
+                "BUZEI",
+                "CPUDT",
+                "CPUTM",
+                "Fraud",
+                "Fraud (2. Label)",
+                "GJAHR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "MANDT",
+                "PARGB",
+                "Prozess",
+                "Prozess_händisch",
+                "USNAM",
+                "Unnamed: 0",
+                "VBUND",
+                "XBLNR",
+                "ZZBUSPARTN",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "DMBTR",
+                "DMBTR_logabs",
+                "DMBTR_sign",
+                "DMBTR_missing",
+                "DMBTR_parse_error",
+                "WRBTR",
+                "WRBTR_logabs",
+                "WRBTR_sign",
+                "WRBTR_missing",
+                "WRBTR_parse_error",
+                "PSWBT",
+                "PSWBT_logabs",
+                "PSWBT_sign",
+                "PSWBT_missing",
+                "PSWBT_parse_error",
+                "instance_record_count",
+                "instance_document_count",
+                "instance_user_count",
+                "document_line_count",
+                "document_positive_balance",
+                "document_negative_balance",
+                "case_distinct_tcode_count",
+                "case_tcode_row_count",
+                "document_distinct_tcode_count",
+                "document_tcode_row_count",
+                "case_debit_line_count",
+                "case_credit_line_count",
+                "case_debit_amount",
+                "case_credit_amount",
+                "case_debit_credit_ratio",
+                "document_debit_line_count",
+                "document_credit_line_count",
+                "document_debit_amount",
+                "document_credit_amount",
+                "document_debit_credit_ratio",
+                "case_tcode_debit_line_count",
+                "case_tcode_credit_line_count",
+                "case_tcode_debit_amount",
+                "case_tcode_credit_amount",
+                "document_tcode_debit_line_count",
+                "document_tcode_credit_line_count",
+                "case_asset_debit_line_count",
+                "case_asset_credit_line_count",
+                "case_customer_debit_line_count",
+                "case_customer_credit_line_count",
+                "case_vendor_debit_line_count",
+                "case_vendor_credit_line_count",
+                "case_material_debit_line_count",
+                "case_material_credit_line_count",
+                "case_gl_debit_line_count",
+                "case_gl_credit_line_count",
+                "document_asset_debit_line_count",
+                "document_asset_credit_line_count",
+                "document_customer_debit_line_count",
+                "document_customer_credit_line_count",
+                "document_vendor_debit_line_count",
+                "document_vendor_credit_line_count",
+                "document_material_debit_line_count",
+                "document_material_credit_line_count",
+                "document_gl_debit_line_count",
+                "document_gl_credit_line_count",
+                "document_tcode_debit_amount",
+                "document_tcode_credit_amount",
+                "case_asset_line_count",
+                "case_customer_line_count",
+                "case_vendor_line_count",
+                "case_material_line_count",
+                "case_gl_line_count",
+                "document_asset_line_count",
+                "document_customer_line_count",
+                "document_vendor_line_count",
+                "document_material_line_count",
+                "document_gl_line_count",
+                "case_distinct_user_count",
+                "document_distinct_user_count",
+                "case_user_row_count",
+                "document_user_row_count",
+                "case_distinct_counterparty_count",
+                "document_distinct_counterparty_count",
+                "document_counterparty_coverage",
+                "document_counterparty_consistency",
+                "case_payment_amount",
+                "case_invoice_amount",
+                "case_payment_invoice_ratio",
+                "document_payment_amount",
+                "document_invoice_amount",
+                "document_payment_invoice_ratio"
+              ]
+            },
+            "fold": "fold_3",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.8126149242293988,
+                "f1": 0.793289394847214,
+                "fn": 218,
+                "fp": 127,
+                "precision": 0.8390367553865653,
+                "recall": 0.7522727272727273,
+                "records": 5680,
+                "threshold": 0.7080521396155223,
+                "tn": 4673,
+                "tp": 662
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.7980503100086793,
+                "f1": 0.27181467181467184,
+                "fn": 0,
+                "fp": 4715,
+                "precision": 0.1572832886505809,
+                "recall": 1.0,
+                "records": 5680,
+                "threshold": 0.033473265145448926,
+                "tn": 85,
+                "tp": 880
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.7517598389157811,
+                "f1": 0.30920590302178497,
+                "fn": 0,
+                "fp": 3932,
+                "precision": 0.1828761429758936,
+                "recall": 1.0,
+                "records": 5680,
+                "threshold": 0.23798315474528814,
+                "tn": 868,
+                "tp": 880
+              },
+              "context_extra_trees": {
+                "average_precision": 0.9895708410077819,
+                "f1": 0.7204257060990585,
+                "fn": 0,
+                "fp": 683,
+                "precision": 0.5630198336532309,
+                "recall": 1.0,
+                "records": 5680,
+                "threshold": 0.6388272034164273,
+                "tn": 4117,
+                "tp": 880
+              },
+              "context_lightgbm": {
+                "average_precision": 0.8285330954044876,
+                "f1": 0.3419382141345747,
+                "fn": 72,
+                "fp": 3038,
+                "precision": 0.21008840353614144,
+                "recall": 0.9181818181818182,
+                "records": 5680,
+                "threshold": 0.12908892830792454,
+                "tn": 1762,
+                "tp": 808
+              },
+              "context_mean_score": {
+                "average_precision": 0.8969140332473945,
+                "f1": 0.29669588671611596,
+                "fn": 0,
+                "fp": 4172,
+                "precision": 0.17418844022169439,
+                "recall": 1.0,
+                "records": 5680,
+                "threshold": 0.2604401078920435,
+                "tn": 628,
+                "tp": 880
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 880,
+                "rows": 5680,
+                "templates": [
+                  4,
+                  9,
+                  18,
+                  21
+                ]
+              },
+              "train": {
+                "positives": 1820,
+                "rows": 21540,
+                "templates": [
+                  1,
+                  2,
+                  3,
+                  6,
+                  7,
+                  8,
+                  10,
+                  11,
+                  13,
+                  15,
+                  16,
+                  17,
+                  19,
+                  20
+                ]
+              },
+              "validation": {
+                "positives": 200,
+                "rows": 11860,
+                "templates": [
+                  5,
+                  12,
+                  14,
+                  22
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 4600,
+                "template_id": 4
+              },
+              {
+                "detected": 400,
+                "missed": 0,
+                "positives": 400,
+                "rows": 600,
+                "template_id": 9
+              },
+              {
+                "detected": 320,
+                "missed": 0,
+                "positives": 320,
+                "rows": 320,
+                "template_id": 18
+              },
+              {
+                "detected": 160,
+                "missed": 0,
+                "positives": 160,
+                "rows": 160,
+                "template_id": 21
+              }
+            ],
+            "selected_model": "context_extra_trees",
+            "test_positives": 880,
+            "test_rows": 5680,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.11029948867786706,
+                "precision": 0.059495665878644605,
+                "recall": 0.755,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.07130264446620961,
+                "precision": 0.03710499490316004,
+                "recall": 0.91,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.0744054626795385,
+                "precision": 0.03904126513466766,
+                "recall": 0.79,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.14397224631396358,
+                "precision": 0.0788224121557455,
+                "recall": 0.83,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.11996364737958196,
+                "precision": 0.06385037084811351,
+                "recall": 0.99,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_mean_score": {
+                "f1": 0.0867630700778643,
+                "precision": 0.04540162980209546,
+                "recall": 0.975,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.0368426043170833,
+              "context_catboost_d4": 0.027949604727248764,
+              "context_catboost_d6": 0.03255020489593684,
+              "context_extra_trees": 0.05204122096365805,
+              "context_lightgbm": 0.04803059904557936,
+              "context_mean_score": 0.032895523883676184
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.013815596475817213,
+                "f1": 0.001838235294117647,
+                "fn": 199,
+                "fp": 887,
+                "precision": 0.0011261261261261261,
+                "recall": 0.005,
+                "records": 11852,
+                "threshold": 0.6532682680247411,
+                "tn": 10765,
+                "tp": 1
+              },
+              "seen_test_positive_rows": 0,
+              "seen_test_rows": 8
+            },
+            "features": {
+              "categorical": [
+                "TCODE",
+                "BLART",
+                "KOART",
+                "BSCHL",
+                "SHKZG",
+                "SAKNR",
+                "KTOSL",
+                "WAERS",
+                "PSWSL",
+                "XCPDD",
+                "XOPVW",
+                "XZAHL",
+                "XAUTO",
+                "XKRES",
+                "XHRES",
+                "MWSKZ",
+                "VORGN",
+                "UMSKZ",
+                "BSTAT",
+                "XREVERSAL"
+              ],
+              "excluded": [
+                "BELNR",
+                "BLDAT",
+                "BUDAT",
+                "BUKRS",
+                "BUZEI",
+                "CPUDT",
+                "CPUTM",
+                "Fraud",
+                "Fraud (2. Label)",
+                "GJAHR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "MANDT",
+                "PARGB",
+                "Prozess",
+                "Prozess_händisch",
+                "USNAM",
+                "Unnamed: 0",
+                "VBUND",
+                "XBLNR",
+                "ZZBUSPARTN",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "DMBTR",
+                "DMBTR_logabs",
+                "DMBTR_sign",
+                "DMBTR_missing",
+                "DMBTR_parse_error",
+                "WRBTR",
+                "WRBTR_logabs",
+                "WRBTR_sign",
+                "WRBTR_missing",
+                "WRBTR_parse_error",
+                "PSWBT",
+                "PSWBT_logabs",
+                "PSWBT_sign",
+                "PSWBT_missing",
+                "PSWBT_parse_error",
+                "instance_record_count",
+                "instance_document_count",
+                "instance_user_count",
+                "document_line_count",
+                "document_positive_balance",
+                "document_negative_balance",
+                "case_distinct_tcode_count",
+                "case_tcode_row_count",
+                "document_distinct_tcode_count",
+                "document_tcode_row_count",
+                "case_debit_line_count",
+                "case_credit_line_count",
+                "case_debit_amount",
+                "case_credit_amount",
+                "case_debit_credit_ratio",
+                "document_debit_line_count",
+                "document_credit_line_count",
+                "document_debit_amount",
+                "document_credit_amount",
+                "document_debit_credit_ratio",
+                "case_tcode_debit_line_count",
+                "case_tcode_credit_line_count",
+                "case_tcode_debit_amount",
+                "case_tcode_credit_amount",
+                "document_tcode_debit_line_count",
+                "document_tcode_credit_line_count",
+                "case_asset_debit_line_count",
+                "case_asset_credit_line_count",
+                "case_customer_debit_line_count",
+                "case_customer_credit_line_count",
+                "case_vendor_debit_line_count",
+                "case_vendor_credit_line_count",
+                "case_material_debit_line_count",
+                "case_material_credit_line_count",
+                "case_gl_debit_line_count",
+                "case_gl_credit_line_count",
+                "document_asset_debit_line_count",
+                "document_asset_credit_line_count",
+                "document_customer_debit_line_count",
+                "document_customer_credit_line_count",
+                "document_vendor_debit_line_count",
+                "document_vendor_credit_line_count",
+                "document_material_debit_line_count",
+                "document_material_credit_line_count",
+                "document_gl_debit_line_count",
+                "document_gl_credit_line_count",
+                "document_tcode_debit_amount",
+                "document_tcode_credit_amount",
+                "case_asset_line_count",
+                "case_customer_line_count",
+                "case_vendor_line_count",
+                "case_material_line_count",
+                "case_gl_line_count",
+                "document_asset_line_count",
+                "document_customer_line_count",
+                "document_vendor_line_count",
+                "document_material_line_count",
+                "document_gl_line_count",
+                "case_distinct_user_count",
+                "document_distinct_user_count",
+                "case_user_row_count",
+                "document_user_row_count",
+                "case_distinct_counterparty_count",
+                "document_distinct_counterparty_count",
+                "document_counterparty_coverage",
+                "document_counterparty_consistency",
+                "case_payment_amount",
+                "case_invoice_amount",
+                "case_payment_invoice_ratio",
+                "document_payment_amount",
+                "document_invoice_amount",
+                "document_payment_invoice_ratio"
+              ]
+            },
+            "fold": "fold_4",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.029754880140546155,
+                "f1": 0.03388681802778719,
+                "fn": 0,
+                "fp": 11404,
+                "precision": 0.01723543605653223,
+                "recall": 1.0,
+                "records": 11860,
+                "threshold": 0.006923159200309988,
+                "tn": 256,
+                "tp": 200
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.009254671166289497,
+                "f1": 0.0,
+                "fn": 200,
+                "fp": 765,
+                "precision": 0.0,
+                "recall": 0.0,
+                "records": 11860,
+                "threshold": 0.9713278945249754,
+                "tn": 10895,
+                "tp": 0
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.010439737770417668,
+                "f1": 0.0,
+                "fn": 200,
+                "fp": 597,
+                "precision": 0.0,
+                "recall": 0.0,
+                "records": 11860,
+                "threshold": 0.9906175329439906,
+                "tn": 11063,
+                "tp": 0
+              },
+              "context_extra_trees": {
+                "average_precision": 0.049148963613024746,
+                "f1": 0.034223134839151265,
+                "fn": 0,
+                "fp": 11288,
+                "precision": 0.017409470752089137,
+                "recall": 1.0,
+                "records": 11860,
+                "threshold": 0.02125023756969175,
+                "tn": 372,
+                "tp": 200
+              },
+              "context_lightgbm": {
+                "average_precision": 0.013812559165992666,
+                "f1": 0.001838235294117647,
+                "fn": 199,
+                "fp": 887,
+                "precision": 0.0011261261261261261,
+                "recall": 0.005,
+                "records": 11860,
+                "threshold": 0.6532682680247411,
+                "tn": 10773,
+                "tp": 1
+              },
+              "context_mean_score": {
+                "average_precision": 0.016297296687103734,
+                "f1": 0.0,
+                "fn": 200,
+                "fp": 124,
+                "precision": 0.0,
+                "recall": 0.0,
+                "records": 11860,
+                "threshold": 0.9345448239134666,
+                "tn": 11536,
+                "tp": 0
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 200,
+                "rows": 11860,
+                "templates": [
+                  5,
+                  12,
+                  14,
+                  22
+                ]
+              },
+              "train": {
+                "positives": 2120,
+                "rows": 17340,
+                "templates": [
+                  2,
+                  3,
+                  4,
+                  7,
+                  8,
+                  9,
+                  11,
+                  13,
+                  16,
+                  17,
+                  18,
+                  20,
+                  21
+                ]
+              },
+              "validation": {
+                "positives": 580,
+                "rows": 9880,
+                "templates": [
+                  1,
+                  6,
+                  10,
+                  15,
+                  19
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 4600,
+                "template_id": 5
+              },
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 6900,
+                "template_id": 12
+              },
+              {
+                "detected": 1,
+                "missed": 39,
+                "positives": 40,
+                "rows": 200,
+                "template_id": 14
+              },
+              {
+                "detected": 0,
+                "missed": 160,
+                "positives": 160,
+                "rows": 160,
+                "template_id": 22
+              }
+            ],
+            "selected_model": "context_lightgbm",
+            "test_positives": 200,
+            "test_rows": 11860,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.11093047719231137,
+                "precision": 0.05872228409436064,
+                "recall": 1.0,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.2185430463576159,
+                "precision": 0.21019108280254778,
+                "recall": 0.22758620689655173,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.22543950361944157,
+                "precision": 0.28165374677002586,
+                "recall": 0.1879310344827586,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.11089866156787763,
+                "precision": 0.058704453441295545,
+                "recall": 1.0,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.310077519379845,
+                "precision": 0.2622169249106079,
+                "recall": 0.3793103448275862,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_mean_score": {
+                "f1": 0.22823984526112187,
+                "precision": 0.2599118942731278,
+                "recall": 0.20344827586206896,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.030703833964115405,
+              "context_catboost_d4": 0.0724575118657656,
+              "context_catboost_d6": 0.09736176011352188,
+              "context_extra_trees": 0.03127084077906262,
+              "context_lightgbm": 0.11303846041222124,
+              "context_mean_score": 0.09338159001130046
+            }
+          }
+        ],
+        "mean_fold_f1": 0.2826981090563798,
+        "pooled_metrics": {
+          "average_precision": null,
+          "f1": 0.3133344321740564,
+          "fn": 999,
+          "fp": 7333,
+          "note": "Pooled decisions use fold-specific models/thresholds; no pooled AP or common threshold is claimed.",
+          "precision": 0.20586961230236084,
+          "recall": 0.6555172413793103,
+          "records": 39080,
+          "tn": 28847,
+          "tp": 1901
+        }
+      },
+      "model_metrics": {
+        "base_catboost": {
+          "average_precision": 0.25876253592731707,
+          "f1": 0.3301141352063213,
+          "fn": 544,
+          "fp": 982,
+          "precision": 0.2768777614138439,
+          "recall": 0.40869565217391307,
+          "records": 5880,
+          "threshold": 0.8514769515696711,
+          "tn": 3978,
+          "tp": 376
+        },
+        "context_catboost_d4": {
+          "average_precision": 0.5441314876387493,
+          "f1": 0.5964912280701754,
+          "fn": 529,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.425,
+          "records": 5880,
+          "threshold": 0.9986252956148381,
+          "tn": 4960,
+          "tp": 391
+        },
+        "context_catboost_d6": {
+          "average_precision": 0.5020954017187897,
+          "f1": 0.315018315018315,
+          "fn": 748,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.18695652173913044,
+          "records": 5880,
+          "threshold": 0.9996029010687303,
+          "tn": 4960,
+          "tp": 172
+        },
+        "context_extra_trees": {
+          "average_precision": 0.5984326478306053,
+          "f1": 0.26251180358829085,
+          "fn": 781,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.15108695652173912,
+          "records": 5880,
+          "threshold": 0.978876362211879,
+          "tn": 4960,
+          "tp": 139
+        },
+        "context_lightgbm": {
+          "average_precision": 0.5808371127860166,
+          "f1": 0.61698956780924,
+          "fn": 506,
+          "fp": 8,
+          "precision": 0.981042654028436,
+          "recall": 0.45,
+          "records": 5880,
+          "threshold": 0.9998371067240783,
+          "tn": 4952,
+          "tp": 414
+        },
+        "context_mean_score": {
+          "average_precision": 0.5623671478588064,
+          "f1": 0.25757575757575757,
+          "fn": 784,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.14782608695652175,
+          "records": 5880,
+          "threshold": 0.994639952974705,
+          "tn": 4960,
+          "tp": 136
+        }
+      },
+      "partitions": {
+        "test": {
+          "positives": 920,
+          "rows": 5880,
+          "templates": [
+            5,
+            9,
+            14,
+            18,
+            22
+          ]
+        },
+        "train": {
+          "positives": 1240,
+          "rows": 27340,
+          "templates": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            10,
+            12,
+            13,
+            15,
+            17,
+            19,
+            20
+          ]
+        },
+        "validation": {
+          "positives": 740,
+          "rows": 5860,
+          "templates": [
+            4,
+            8,
+            11,
+            16,
+            21
+          ]
+        }
+      },
+      "per_template": [
+        {
+          "detected": 0,
+          "missed": 0,
+          "positives": 0,
+          "rows": 4600,
+          "template_id": 5
+        },
+        {
+          "detected": 198,
+          "missed": 202,
+          "positives": 400,
+          "rows": 600,
+          "template_id": 9
+        },
+        {
+          "detected": 18,
+          "missed": 22,
+          "positives": 40,
+          "rows": 200,
+          "template_id": 14
+        },
+        {
+          "detected": 0,
+          "missed": 320,
+          "positives": 320,
+          "rows": 320,
+          "template_id": 18
+        },
+        {
+          "detected": 160,
+          "missed": 0,
+          "positives": 160,
+          "rows": 160,
+          "template_id": 22
+        }
+      ],
+      "post_test_diagnostics": {
+        "errors_by_fname": {
+          "available": false,
+          "groups": []
+        },
+        "errors_by_tcode": {
+          "available": true,
+          "groups": [
+            {
+              "error_rows": 655,
+              "false_negatives": 161,
+              "false_positives": 494,
+              "value": "MIRO"
+            },
+            {
+              "error_rows": 585,
+              "false_negatives": 101,
+              "false_positives": 484,
+              "value": "FBZ2"
+            },
+            {
+              "error_rows": 286,
+              "false_negatives": 282,
+              "false_positives": 4,
+              "value": "MIGO_GR"
+            }
+          ]
+        },
+        "errors_by_template": [
+          {
+            "false_negatives": 0,
+            "false_positives": 925,
+            "positives": 0,
+            "template_id": 5,
+            "test_rows": 4600
+          },
+          {
+            "false_negatives": 202,
+            "false_positives": 41,
+            "positives": 400,
+            "template_id": 9,
+            "test_rows": 600
+          },
+          {
+            "false_negatives": 22,
+            "false_positives": 16,
+            "positives": 40,
+            "template_id": 14,
+            "test_rows": 200
+          },
+          {
+            "false_negatives": 320,
+            "false_positives": 0,
+            "positives": 320,
+            "template_id": 18,
+            "test_rows": 320
+          },
+          {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "positives": 160,
+            "template_id": 22,
+            "test_rows": 160
+          }
+        ],
+        "false_negative_rows": 544,
+        "false_positive_rows": 982,
+        "feature_equivalence": {
+          "classes_with_both_labels": 0,
+          "definition": "Exact equality over the label-free feature_frame columns before estimator transforms; confined to TEST rows.",
+          "feature_count": 38,
+          "negative_rows_in_conflicts": 0,
+          "positive_rows_in_conflicts": 0,
+          "rows_in_conflicting_classes": 0,
+          "top_conflicting_groups": []
+        },
+        "selected_model": "base_catboost",
+        "table": "accounting",
+        "test_positives": 920,
+        "test_rows": 5880
+      },
+      "scope_rows": 39080,
+      "selected_model": "base_catboost",
+      "source_rows": 48160,
+      "table": "accounting",
+      "test_positives": 920,
+      "test_rows": 5880,
+      "threshold_selection": {
+        "base_catboost": {
+          "f1": 0.5136436597110755,
+          "precision": 0.6324110671936759,
+          "recall": 0.43243243243243246,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_catboost_d4": {
+          "f1": 0.29867674858223064,
+          "precision": 0.4968553459119497,
+          "recall": 0.21351351351351353,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_catboost_d6": {
+          "f1": 0.29706717123935666,
+          "precision": 0.4952681388012618,
+          "recall": 0.21216216216216216,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_extra_trees": {
+          "f1": 0.30245746691871456,
+          "precision": 0.5031446540880503,
+          "recall": 0.21621621621621623,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_lightgbm": {
+          "f1": 0.30337078651685395,
+          "precision": 0.49390243902439024,
+          "recall": 0.21891891891891893,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_mean_score": {
+          "f1": 0.3021718602455146,
+          "precision": 0.5015673981191222,
+          "recall": 0.21621621621621623,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        }
+      },
+      "validation_ap": {
+        "base_catboost": 0.29550523291477304,
+        "context_catboost_d4": 0.16876936255836966,
+        "context_catboost_d6": 0.15934509689163742,
+        "context_extra_trees": 0.18208643260113788,
+        "context_lightgbm": 0.16130991339532258,
+        "context_mean_score": 0.17269043801819067
+      }
+    },
+    {
+      "baseline_primary": {
+        "analysis_id": "99c62ab837904c712df70e51a08baafbffbd2b41f1ff31e99505514058a63870",
+        "metrics": {
+          "average_precision": 0.6535745208230683,
+          "f1": 0.5088757396449705,
+          "fn": 330,
+          "fp": 500,
+          "precision": 0.46236559139784944,
+          "recall": 0.5657894736842105,
+          "records": 4820,
+          "threshold": 0.9997324268354522,
+          "tn": 3560,
+          "tp": 430
+        },
+        "selected_model": "catboost_d6"
+      },
+      "feature_overlap": {
+        "novel_metrics": {
+          "average_precision": 0.9925292350838733,
+          "f1": 0.9333333333333333,
+          "fn": 15,
+          "fp": 20,
+          "precision": 0.9245283018867925,
+          "recall": 0.9423076923076923,
+          "records": 320,
+          "threshold": 0.9993797928149898,
+          "tn": 40,
+          "tp": 245
+        },
+        "seen_test_positive_rows": 500,
+        "seen_test_rows": 4500
+      },
+      "features": {
+        "categorical": [
+          "OBJECTCLAS",
+          "TCODE",
+          "CHANGE_IND",
+          "TABNAME",
+          "FNAME",
+          "CHNGIND",
+          "TEXT_CASE",
+          "UNIT_OLD",
+          "UNIT_NEW",
+          "CUKY_OLD",
+          "CUKY_NEW"
+        ],
+        "excluded": [
+          "CHANGENR",
+          "IS_FRAUD",
+          "LABEL",
+          "Label",
+          "OBJECTID",
+          "Prozess",
+          "TABKEY",
+          "UDATE",
+          "USERNAME",
+          "USER_NAME",
+          "UTIME",
+          "VALUE_NEW",
+          "VALUE_OLD",
+          "_instance_id",
+          "_label",
+          "_process_label",
+          "_row_id",
+          "_template_id",
+          "is_fraud",
+          "label"
+        ],
+        "numeric": [
+          "value_changed",
+          "old_empty",
+          "new_empty",
+          "old_length",
+          "new_length",
+          "old_numeric",
+          "new_numeric",
+          "old_numeric_missing",
+          "new_numeric_missing",
+          "old_numeric_parse_error",
+          "new_numeric_parse_error",
+          "old_logabs",
+          "new_logabs",
+          "numeric_delta",
+          "delta_logabs",
+          "numeric_ratio"
+        ]
+      },
+      "grouped_development": {
+        "folds": [
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.9788664891065668,
+                "f1": 0.7746090156393745,
+                "fn": 19,
+                "fp": 226,
+                "precision": 0.6506955177743431,
+                "recall": 0.9568181818181818,
+                "records": 920,
+                "threshold": 0.005315156632908092,
+                "tn": 254,
+                "tp": 421
+              },
+              "seen_test_positive_rows": 320,
+              "seen_test_rows": 8720
+            },
+            "features": {
+              "categorical": [
+                "OBJECTCLAS",
+                "TCODE",
+                "CHANGE_IND",
+                "TABNAME",
+                "FNAME",
+                "CHNGIND",
+                "TEXT_CASE",
+                "UNIT_OLD",
+                "UNIT_NEW",
+                "CUKY_OLD",
+                "CUKY_NEW"
+              ],
+              "excluded": [
+                "CHANGENR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "OBJECTID",
+                "Prozess",
+                "TABKEY",
+                "UDATE",
+                "USERNAME",
+                "USER_NAME",
+                "UTIME",
+                "VALUE_NEW",
+                "VALUE_OLD",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "value_changed",
+                "old_empty",
+                "new_empty",
+                "old_length",
+                "new_length",
+                "old_numeric",
+                "new_numeric",
+                "old_numeric_missing",
+                "new_numeric_missing",
+                "old_numeric_parse_error",
+                "new_numeric_parse_error",
+                "old_logabs",
+                "new_logabs",
+                "numeric_delta",
+                "delta_logabs",
+                "numeric_ratio"
+              ]
+            },
+            "fold": "fold_0",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.12070561271372186,
+                "f1": 0.15787643444998262,
+                "fn": 79,
+                "fp": 7186,
+                "precision": 0.08656412863861701,
+                "recall": 0.8960526315789473,
+                "records": 9640,
+                "threshold": 0.005315156632908092,
+                "tn": 1694,
+                "tp": 681
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.11980124204541377,
+                "f1": 0.1619047619047619,
+                "fn": 80,
+                "fp": 6960,
+                "precision": 0.08900523560209424,
+                "recall": 0.8947368421052632,
+                "records": 9640,
+                "threshold": 0.017934677258005953,
+                "tn": 1920,
+                "tp": 680
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.119042118665315,
+                "f1": 0.1579679888656924,
+                "fn": 79,
+                "fp": 7181,
+                "precision": 0.08661918087000763,
+                "recall": 0.8960526315789473,
+                "records": 9640,
+                "threshold": 0.0015325561212231927,
+                "tn": 1699,
+                "tp": 681
+              },
+              "context_extra_trees": {
+                "average_precision": 0.13094271011273792,
+                "f1": 0.16162335350658597,
+                "fn": 79,
+                "fp": 6986,
+                "precision": 0.08882222512064693,
+                "recall": 0.8960526315789473,
+                "records": 9640,
+                "threshold": 0.01465541159673402,
+                "tn": 1894,
+                "tp": 681
+              },
+              "context_lightgbm": {
+                "average_precision": 0.11870017469061299,
+                "f1": 0.14615384615384616,
+                "fn": 0,
+                "fp": 8880,
+                "precision": 0.07883817427385892,
+                "recall": 1.0,
+                "records": 9640,
+                "threshold": 0.0015786708425731303,
+                "tn": 0,
+                "tp": 760
+              },
+              "context_mean_score": {
+                "average_precision": 0.12035963074714162,
+                "f1": 0.16175071360608945,
+                "fn": 80,
+                "fp": 6968,
+                "precision": 0.08891213389121339,
+                "recall": 0.8947368421052632,
+                "records": 9640,
+                "threshold": 0.005367434256616022,
+                "tn": 1912,
+                "tp": 680
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 760,
+                "rows": 9640,
+                "templates": [
+                  1,
+                  6,
+                  10,
+                  15,
+                  19
+                ]
+              },
+              "train": {
+                "positives": 1220,
+                "rows": 17540,
+                "templates": [
+                  3,
+                  4,
+                  5,
+                  8,
+                  9,
+                  12,
+                  13,
+                  14,
+                  17,
+                  18,
+                  21,
+                  22
+                ]
+              },
+              "validation": {
+                "positives": 940,
+                "rows": 6940,
+                "templates": [
+                  2,
+                  7,
+                  11,
+                  16,
+                  20
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 8280,
+                "template_id": 1
+              },
+              {
+                "detected": 160,
+                "missed": 0,
+                "positives": 160,
+                "rows": 160,
+                "template_id": 6
+              },
+              {
+                "detected": 400,
+                "missed": 0,
+                "positives": 400,
+                "rows": 600,
+                "template_id": 10
+              },
+              {
+                "detected": 120,
+                "missed": 0,
+                "positives": 120,
+                "rows": 400,
+                "template_id": 15
+              },
+              {
+                "detected": 1,
+                "missed": 79,
+                "positives": 80,
+                "rows": 200,
+                "template_id": 19
+              }
+            ],
+            "selected_model": "base_catboost",
+            "test_positives": 760,
+            "test_rows": 9640,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.27105217840537277,
+                "precision": 0.1617012533388124,
+                "recall": 0.8372340425531914,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.2689655172413793,
+                "precision": 0.16049382716049382,
+                "recall": 0.8297872340425532,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.2710055096418733,
+                "precision": 0.16166803615447822,
+                "recall": 0.8372340425531914,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.2704099207716156,
+                "precision": 0.16132346896835184,
+                "recall": 0.8351063829787234,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.23857868020304568,
+                "precision": 0.13544668587896252,
+                "recall": 1.0,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_mean_score": {
+                "f1": 0.2695157677063588,
+                "precision": 0.16080608677770925,
+                "recall": 0.8319148936170213,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.16587156588375712,
+              "context_catboost_d4": 0.12955432967416455,
+              "context_catboost_d6": 0.1289074725311136,
+              "context_extra_trees": 0.13176232838017976,
+              "context_lightgbm": 0.11764168925914846,
+              "context_mean_score": 0.12839284864389194
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.5298932520027698,
+                "f1": 0.6666666666666666,
+                "fn": 40,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.5,
+                "records": 1040,
+                "threshold": 0.9990561326002166,
+                "tn": 960,
+                "tp": 40
+              },
+              "seen_test_positive_rows": 860,
+              "seen_test_rows": 5900
+            },
+            "features": {
+              "categorical": [
+                "OBJECTCLAS",
+                "TCODE",
+                "CHANGE_IND",
+                "TABNAME",
+                "FNAME",
+                "CHNGIND",
+                "TEXT_CASE",
+                "UNIT_OLD",
+                "UNIT_NEW",
+                "CUKY_OLD",
+                "CUKY_NEW"
+              ],
+              "excluded": [
+                "CHANGENR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "OBJECTID",
+                "Prozess",
+                "TABKEY",
+                "UDATE",
+                "USERNAME",
+                "USER_NAME",
+                "UTIME",
+                "VALUE_NEW",
+                "VALUE_OLD",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "value_changed",
+                "old_empty",
+                "new_empty",
+                "old_length",
+                "new_length",
+                "old_numeric",
+                "new_numeric",
+                "old_numeric_missing",
+                "new_numeric_missing",
+                "old_numeric_parse_error",
+                "new_numeric_parse_error",
+                "old_logabs",
+                "new_logabs",
+                "numeric_delta",
+                "delta_logabs",
+                "numeric_ratio"
+              ]
+            },
+            "fold": "fold_1",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.5337185379657494,
+                "f1": 0.5970149253731343,
+                "fn": 540,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.425531914893617,
+                "records": 6940,
+                "threshold": 0.9990561326002166,
+                "tn": 6000,
+                "tp": 400
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.5262416017884193,
+                "f1": 0.5538461538461539,
+                "fn": 580,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.3829787234042553,
+                "records": 6940,
+                "threshold": 0.9997778126267781,
+                "tn": 6000,
+                "tp": 360
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.5252548960554385,
+                "f1": 0.5970149253731343,
+                "fn": 540,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.425531914893617,
+                "records": 6940,
+                "threshold": 0.9987582303607887,
+                "tn": 6000,
+                "tp": 400
+              },
+              "context_extra_trees": {
+                "average_precision": 0.5306532970427295,
+                "f1": 0.5970149253731343,
+                "fn": 540,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.425531914893617,
+                "records": 6940,
+                "threshold": 0.9577889871252914,
+                "tn": 6000,
+                "tp": 400
+              },
+              "context_lightgbm": {
+                "average_precision": 0.5239445600187533,
+                "f1": 0.5970149253731343,
+                "fn": 540,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.425531914893617,
+                "records": 6940,
+                "threshold": 0.9685072992018958,
+                "tn": 6000,
+                "tp": 400
+              },
+              "context_mean_score": {
+                "average_precision": 0.530061952313954,
+                "f1": 0.5970149253731343,
+                "fn": 540,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.425531914893617,
+                "records": 6940,
+                "threshold": 0.9891647871135967,
+                "tn": 6000,
+                "tp": 400
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 940,
+                "rows": 6940,
+                "templates": [
+                  2,
+                  7,
+                  11,
+                  16,
+                  20
+                ]
+              },
+              "train": {
+                "positives": 1540,
+                "rows": 21980,
+                "templates": [
+                  1,
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  12,
+                  14,
+                  15,
+                  18,
+                  19,
+                  21,
+                  22
+                ]
+              },
+              "validation": {
+                "positives": 440,
+                "rows": 5200,
+                "templates": [
+                  3,
+                  8,
+                  13,
+                  17
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 5520,
+                "template_id": 2
+              },
+              {
+                "detected": 0,
+                "missed": 180,
+                "positives": 180,
+                "rows": 180,
+                "template_id": 7
+              },
+              {
+                "detected": 400,
+                "missed": 0,
+                "positives": 400,
+                "rows": 560,
+                "template_id": 11
+              },
+              {
+                "detected": 0,
+                "missed": 280,
+                "positives": 280,
+                "rows": 480,
+                "template_id": 16
+              },
+              {
+                "detected": 0,
+                "missed": 80,
+                "positives": 80,
+                "rows": 200,
+                "template_id": 20
+              }
+            ],
+            "selected_model": "base_catboost",
+            "test_positives": 940,
+            "test_rows": 6940,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.8108108108108109,
+                "precision": 1.0,
+                "recall": 0.6818181818181818,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.6390532544378699,
+                "precision": 0.9152542372881356,
+                "recall": 0.4909090909090909,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.8108108108108109,
+                "precision": 1.0,
+                "recall": 0.6818181818181818,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.6686838124054463,
+                "precision": 1.0,
+                "recall": 0.5022727272727273,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.5304659498207884,
+                "precision": 0.4378698224852071,
+                "recall": 0.6727272727272727,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_mean_score": {
+                "f1": 0.6335403726708074,
+                "precision": 1.0,
+                "recall": 0.4636363636363636,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.7190387666087492,
+              "context_catboost_d4": 0.5997460847204883,
+              "context_catboost_d6": 0.7138317406443531,
+              "context_extra_trees": 0.6220948827048577,
+              "context_lightgbm": 0.2548121768831351,
+              "context_mean_score": 0.5883658260493642
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.4138899679213835,
+                "f1": 0.413265306122449,
+                "fn": 0,
+                "fp": 460,
+                "precision": 0.2604501607717042,
+                "recall": 1.0,
+                "records": 622,
+                "threshold": 0.494131914086759,
+                "tn": 0,
+                "tp": 162
+              },
+              "seen_test_positive_rows": 278,
+              "seen_test_rows": 4578
+            },
+            "features": {
+              "categorical": [
+                "OBJECTCLAS",
+                "TCODE",
+                "CHANGE_IND",
+                "TABNAME",
+                "FNAME",
+                "CHNGIND",
+                "TEXT_CASE",
+                "UNIT_OLD",
+                "UNIT_NEW",
+                "CUKY_OLD",
+                "CUKY_NEW"
+              ],
+              "excluded": [
+                "CHANGENR",
+                "IS_FRAUD",
+                "LABEL",
+                "Label",
+                "OBJECTID",
+                "Prozess",
+                "TABKEY",
+                "UDATE",
+                "USERNAME",
+                "USER_NAME",
+                "UTIME",
+                "VALUE_NEW",
+                "VALUE_OLD",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "is_fraud",
+                "label"
+              ],
+              "numeric": [
+                "value_changed",
+                "old_empty",
+                "new_empty",
+                "old_length",
+                "new_length",
+                "old_numeric",
+                "new_numeric",
+                "old_numeric_missing",
+                "new_numeric_missing",
+                "old_numeric_parse_error",
+                "new_numeric_parse_error",
+                "old_logabs",
+                "new_logabs",
+                "numeric_delta",
+                "delta_logabs",
+                "numeric_ratio"
+              ]
+            },
+            "fold": "fold_2",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.5466284709720303,
+                "f1": 0.2962962962962963,
+                "fn": 120,
+                "fp": 1400,
+                "precision": 0.18604651162790697,
+                "recall": 0.7272727272727273,
+                "records": 5200,
+                "threshold": 0.494131914086759,
+                "tn": 3360,
+                "tp": 320
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.55807605386651,
+                "f1": 0.27586206896551724,
+                "fn": 120,
+                "fp": 1560,
+                "precision": 0.1702127659574468,
+                "recall": 0.7272727272727273,
+                "records": 5200,
+                "threshold": 0.3274828160328643,
+                "tn": 3200,
+                "tp": 320
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.558144147322955,
+                "f1": 0.27586206896551724,
+                "fn": 120,
+                "fp": 1560,
+                "precision": 0.1702127659574468,
+                "recall": 0.7272727272727273,
+                "records": 5200,
+                "threshold": 0.3278856457009865,
+                "tn": 3200,
+                "tp": 320
+              },
+              "context_extra_trees": {
+                "average_precision": 0.259862066391466,
+                "f1": 0.5245901639344263,
+                "fn": 120,
+                "fp": 460,
+                "precision": 0.41025641025641024,
+                "recall": 0.7272727272727273,
+                "records": 5200,
+                "threshold": 0.508428849121056,
+                "tn": 4300,
+                "tp": 320
+              },
+              "context_lightgbm": {
+                "average_precision": 0.29054909057607203,
+                "f1": 0.5333333333333333,
+                "fn": 120,
+                "fp": 440,
+                "precision": 0.42105263157894735,
+                "recall": 0.7272727272727273,
+                "records": 5200,
+                "threshold": 0.500509216476809,
+                "tn": 4320,
+                "tp": 320
+              },
+              "context_mean_score": {
+                "average_precision": 0.2545043007721724,
+                "f1": 0.27586206896551724,
+                "fn": 120,
+                "fp": 1560,
+                "precision": 0.1702127659574468,
+                "recall": 0.7272727272727273,
+                "records": 5200,
+                "threshold": 0.32471794448980296,
+                "tn": 3200,
+                "tp": 320
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 440,
+                "rows": 5200,
+                "templates": [
+                  3,
+                  8,
+                  13,
+                  17
+                ]
+              },
+              "train": {
+                "positives": 1940,
+                "rows": 25020,
+                "templates": [
+                  1,
+                  2,
+                  5,
+                  6,
+                  7,
+                  10,
+                  11,
+                  12,
+                  14,
+                  15,
+                  16,
+                  19,
+                  20,
+                  22
+                ]
+              },
+              "validation": {
+                "positives": 540,
+                "rows": 3900,
+                "templates": [
+                  4,
+                  9,
+                  18,
+                  21
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 3680,
+                "template_id": 3
+              },
+              {
+                "detected": 20,
+                "missed": 120,
+                "positives": 140,
+                "rows": 780,
+                "template_id": 8
+              },
+              {
+                "detected": 180,
+                "missed": 0,
+                "positives": 180,
+                "rows": 380,
+                "template_id": 13
+              },
+              {
+                "detected": 120,
+                "missed": 0,
+                "positives": 120,
+                "rows": 360,
+                "template_id": 17
+              }
+            ],
+            "selected_model": "base_catboost",
+            "test_positives": 440,
+            "test_rows": 5200,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.6521739130434783,
+                "precision": 0.7894736842105263,
+                "recall": 0.5555555555555556,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.6,
+                "precision": 0.6521739130434783,
+                "recall": 0.5555555555555556,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.6122448979591836,
+                "precision": 0.6818181818181818,
+                "recall": 0.5555555555555556,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.5499999999999999,
+                "precision": 0.8461538461538461,
+                "recall": 0.4074074074074074,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.5590851334180431,
+                "precision": 0.8906882591093117,
+                "recall": 0.4074074074074074,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_mean_score": {
+                "f1": 0.6122448979591836,
+                "precision": 0.6818181818181818,
+                "recall": 0.5555555555555556,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.6130327677616332,
+              "context_catboost_d4": 0.5890193476649124,
+              "context_catboost_d6": 0.5959006927431771,
+              "context_extra_trees": 0.529336428243969,
+              "context_lightgbm": 0.5212374995385448,
+              "context_mean_score": 0.6011497538072945
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 0.9999999999999999,
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "records": 220,
+                "threshold": 0.9965539103429205,
+                "tn": 40,
+                "tp": 180
+              },
+              "seen_test_positive_rows": 360,
+              "seen_test_rows": 3680
+            },
+            "features": {
+              "categorical": [
+                "OBJECTCLAS",
+                "TCODE",
+                "TABNAME",
+                "FNAME",
+                "CHNGIND"
+              ],
+              "excluded": [
+                "ACT_CHNGNO",
+                "CHANGENR",
+                "Fraud",
+                "Fraud (2. Label)",
+                "LABEL",
+                "MANDANT",
+                "OBJECTID",
+                "PLANCHNGNR",
+                "Prozess",
+                "TABKEY",
+                "UDATE",
+                "USERNAME",
+                "UTIME",
+                "VALUE_NEW",
+                "VALUE_OLD",
+                "WAS_PLANND",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "label"
+              ],
+              "numeric": [
+                "is_insert",
+                "is_update",
+                "is_delete",
+                "is_other_change",
+                "field_family_bank_payee_address_payment",
+                "field_family_price_order",
+                "field_family_status_approval",
+                "field_family_identifier",
+                "old_empty_semantic",
+                "new_empty_semantic",
+                "value_changed_semantic",
+                "status_transition_known",
+                "status_transition_changed",
+                "status_transition_to_active",
+                "status_transition_to_inactive",
+                "amount_old",
+                "amount_new",
+                "amount_delta",
+                "amount_delta_logabs",
+                "amount_increased",
+                "amount_decreased",
+                "amount_old_missing",
+                "amount_new_missing",
+                "amount_parse_error",
+                "document_change_row_count",
+                "document_distinct_field_count",
+                "document_distinct_table_count",
+                "document_distinct_user_count",
+                "document_insert_count",
+                "document_update_count",
+                "document_delete_count",
+                "document_bank_payee_address_payment_field_count",
+                "document_price_order_field_count",
+                "document_status_approval_field_count",
+                "document_has_bank_payee_address_payment",
+                "document_has_price_order",
+                "document_has_status_approval"
+              ]
+            },
+            "fold": "fold_3",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 0.4927380979828851,
+                "f1": 0.4958217270194986,
+                "fn": 362,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.3296296296296296,
+                "records": 3900,
+                "threshold": 0.9993279123177189,
+                "tn": 3360,
+                "tp": 178
+              },
+              "context_catboost_d4": {
+                "average_precision": 0.4857251293332535,
+                "f1": 0.4864864864864865,
+                "fn": 360,
+                "fp": 20,
+                "precision": 0.9,
+                "recall": 0.3333333333333333,
+                "records": 3900,
+                "threshold": 0.9764646701224194,
+                "tn": 3340,
+                "tp": 180
+              },
+              "context_catboost_d6": {
+                "average_precision": 0.49465200492679584,
+                "f1": 0.5,
+                "fn": 360,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "records": 3900,
+                "threshold": 0.9965539103429205,
+                "tn": 3360,
+                "tp": 180
+              },
+              "context_extra_trees": {
+                "average_precision": 0.42644151950989695,
+                "f1": 0.0,
+                "fn": 540,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 3900,
+                "threshold": 0.965,
+                "tn": 3360,
+                "tp": 0
+              },
+              "context_lightgbm": {
+                "average_precision": 0.4741646373273137,
+                "f1": 0.22950819672131148,
+                "fn": 470,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.12962962962962962,
+                "records": 3900,
+                "threshold": 0.9995290533192448,
+                "tn": 3360,
+                "tp": 70
+              },
+              "context_mean_score": {
+                "average_precision": 0.48989609437778814,
+                "f1": 0.0,
+                "fn": 540,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 3900,
+                "threshold": 0.9886053748851271,
+                "tn": 3360,
+                "tp": 0
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 540,
+                "rows": 3900,
+                "templates": [
+                  4,
+                  9,
+                  18,
+                  21
+                ]
+              },
+              "train": {
+                "positives": 2140,
+                "rows": 21780,
+                "templates": [
+                  1,
+                  2,
+                  3,
+                  6,
+                  7,
+                  8,
+                  10,
+                  11,
+                  13,
+                  15,
+                  16,
+                  17,
+                  19,
+                  20
+                ]
+              },
+              "validation": {
+                "positives": 240,
+                "rows": 8440,
+                "templates": [
+                  5,
+                  12,
+                  14,
+                  22
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 2760,
+                "template_id": 4
+              },
+              {
+                "detected": 0,
+                "missed": 360,
+                "positives": 360,
+                "rows": 540,
+                "template_id": 9
+              },
+              {
+                "detected": 160,
+                "missed": 0,
+                "positives": 160,
+                "rows": 440,
+                "template_id": 18
+              },
+              {
+                "detected": 20,
+                "missed": 0,
+                "positives": 20,
+                "rows": 160,
+                "template_id": 21
+              }
+            ],
+            "selected_model": "context_catboost_d6",
+            "test_positives": 540,
+            "test_rows": 3900,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_catboost_d4": {
+                "f1": 0.9600000000000001,
+                "precision": 0.9230769230769231,
+                "recall": 1.0,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_catboost_d6": {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_extra_trees": {
+                "f1": 0.8571428571428571,
+                "precision": 1.0,
+                "recall": 0.75,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.9565217391304348,
+                "precision": 1.0,
+                "recall": 0.9166666666666666,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              },
+              "context_mean_score": {
+                "f1": 0.9565217391304348,
+                "precision": 1.0,
+                "recall": 0.9166666666666666,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": true
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 1.0,
+              "context_catboost_d4": 0.9935897435897436,
+              "context_catboost_d6": 1.0,
+              "context_extra_trees": 0.8316993464052288,
+              "context_lightgbm": 0.9441015089163237,
+              "context_mean_score": 0.9444444444444444
+            }
+          },
+          {
+            "feature_overlap": {
+              "novel_metrics": {
+                "average_precision": 1.0,
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "records": 240,
+                "threshold": 0.9317839244112871,
+                "tn": 20,
+                "tp": 220
+              },
+              "seen_test_positive_rows": 20,
+              "seen_test_rows": 8200
+            },
+            "features": {
+              "categorical": [
+                "OBJECTCLAS",
+                "TCODE",
+                "TABNAME",
+                "FNAME",
+                "CHNGIND"
+              ],
+              "excluded": [
+                "ACT_CHNGNO",
+                "CHANGENR",
+                "Fraud",
+                "Fraud (2. Label)",
+                "LABEL",
+                "MANDANT",
+                "OBJECTID",
+                "PLANCHNGNR",
+                "Prozess",
+                "TABKEY",
+                "UDATE",
+                "USERNAME",
+                "UTIME",
+                "VALUE_NEW",
+                "VALUE_OLD",
+                "WAS_PLANND",
+                "_instance_id",
+                "_label",
+                "_process_label",
+                "_row_id",
+                "_template_id",
+                "label"
+              ],
+              "numeric": [
+                "is_insert",
+                "is_update",
+                "is_delete",
+                "is_other_change",
+                "field_family_bank_payee_address_payment",
+                "field_family_price_order",
+                "field_family_status_approval",
+                "field_family_identifier",
+                "old_empty_semantic",
+                "new_empty_semantic",
+                "value_changed_semantic",
+                "status_transition_known",
+                "status_transition_changed",
+                "status_transition_to_active",
+                "status_transition_to_inactive",
+                "amount_old",
+                "amount_new",
+                "amount_delta",
+                "amount_delta_logabs",
+                "amount_increased",
+                "amount_decreased",
+                "amount_old_missing",
+                "amount_new_missing",
+                "amount_parse_error",
+                "document_change_row_count",
+                "document_distinct_field_count",
+                "document_distinct_table_count",
+                "document_distinct_user_count",
+                "document_insert_count",
+                "document_update_count",
+                "document_delete_count",
+                "document_bank_payee_address_payment_field_count",
+                "document_price_order_field_count",
+                "document_status_approval_field_count",
+                "document_has_bank_payee_address_payment",
+                "document_has_price_order",
+                "document_has_status_approval"
+              ]
+            },
+            "fold": "fold_4",
+            "model_metrics": {
+              "base_catboost": {
+                "average_precision": 1.0,
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "records": 8440,
+                "threshold": 0.998388940180685,
+                "tn": 8200,
+                "tp": 240
+              },
+              "context_catboost_d4": {
+                "average_precision": 1.0,
+                "f1": 0.9565217391304348,
+                "fn": 20,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.9166666666666666,
+                "records": 8440,
+                "threshold": 0.9991851954889275,
+                "tn": 8200,
+                "tp": 220
+              },
+              "context_catboost_d6": {
+                "average_precision": 1.0,
+                "f1": 0.9565217391304348,
+                "fn": 20,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.9166666666666666,
+                "records": 8440,
+                "threshold": 0.9994907479961305,
+                "tn": 8200,
+                "tp": 220
+              },
+              "context_extra_trees": {
+                "average_precision": 1.0,
+                "f1": 0.5106382978723404,
+                "fn": 0,
+                "fp": 460,
+                "precision": 0.34285714285714286,
+                "recall": 1.0,
+                "records": 8440,
+                "threshold": 0.9317839244112871,
+                "tn": 7740,
+                "tp": 240
+              },
+              "context_lightgbm": {
+                "average_precision": 1.0,
+                "f1": 0.0,
+                "fn": 240,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "records": 8440,
+                "threshold": 0.9995323491959595,
+                "tn": 8200,
+                "tp": 0
+              },
+              "context_mean_score": {
+                "average_precision": 1.0,
+                "f1": 0.5106382978723404,
+                "fn": 0,
+                "fp": 460,
+                "precision": 0.34285714285714286,
+                "recall": 1.0,
+                "records": 8440,
+                "threshold": 0.9328074698811715,
+                "tn": 7740,
+                "tp": 240
+              }
+            },
+            "partitions": {
+              "test": {
+                "positives": 240,
+                "rows": 8440,
+                "templates": [
+                  5,
+                  12,
+                  14,
+                  22
+                ]
+              },
+              "train": {
+                "positives": 1920,
+                "rows": 16040,
+                "templates": [
+                  2,
+                  3,
+                  4,
+                  7,
+                  8,
+                  9,
+                  11,
+                  13,
+                  16,
+                  17,
+                  18,
+                  20,
+                  21
+                ]
+              },
+              "validation": {
+                "positives": 760,
+                "rows": 9640,
+                "templates": [
+                  1,
+                  6,
+                  10,
+                  15,
+                  19
+                ]
+              }
+            },
+            "per_template": [
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 3220,
+                "template_id": 5
+              },
+              {
+                "detected": 0,
+                "missed": 0,
+                "positives": 0,
+                "rows": 4600,
+                "template_id": 12
+              },
+              {
+                "detected": 220,
+                "missed": 0,
+                "positives": 220,
+                "rows": 420,
+                "template_id": 14
+              },
+              {
+                "detected": 20,
+                "missed": 0,
+                "positives": 20,
+                "rows": 200,
+                "template_id": 22
+              }
+            ],
+            "selected_model": "context_extra_trees",
+            "test_positives": 240,
+            "test_rows": 8440,
+            "threshold_selection": {
+              "base_catboost": {
+                "f1": 0.6896551724137931,
+                "precision": 1.0,
+                "recall": 0.5263157894736842,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d4": {
+                "f1": 0.6896551724137931,
+                "precision": 1.0,
+                "recall": 0.5263157894736842,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_catboost_d6": {
+                "f1": 0.6896551724137931,
+                "precision": 1.0,
+                "recall": 0.5263157894736842,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_extra_trees": {
+                "f1": 0.711864406779661,
+                "precision": 1.0,
+                "recall": 0.5526315789473685,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_lightgbm": {
+                "f1": 0.6896551724137931,
+                "precision": 1.0,
+                "recall": 0.5263157894736842,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              },
+              "context_mean_score": {
+                "f1": 0.711864406779661,
+                "precision": 1.0,
+                "recall": 0.5526315789473685,
+                "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+                "target_met": false
+              }
+            },
+            "validation_ap": {
+              "base_catboost": 0.6169998228914263,
+              "context_catboost_d4": 0.616169747607709,
+              "context_catboost_d6": 0.6086064145045214,
+              "context_extra_trees": 0.6280222597215812,
+              "context_lightgbm": 0.6025896007500716,
+              "context_mean_score": 0.6225437763309177
+            }
+          }
+        ],
+        "mean_fold_f1": 0.41236519079835066,
+        "pooled_metrics": {
+          "average_precision": null,
+          "f1": 0.2641618916370494,
+          "fn": 1099,
+          "fp": 9046,
+          "note": "Pooled decisions use fold-specific models/thresholds; no pooled AP or common threshold is claimed.",
+          "precision": 0.16757154688506487,
+          "recall": 0.6236301369863013,
+          "records": 34120,
+          "tn": 22154,
+          "tp": 1821
+        }
+      },
+      "model_metrics": {
+        "base_catboost": {
+          "average_precision": 0.6496732349020344,
+          "f1": 0.5044510385756676,
+          "fn": 335,
+          "fp": 500,
+          "precision": 0.4594594594594595,
+          "recall": 0.5592105263157895,
+          "records": 4820,
+          "threshold": 0.9993797928149898,
+          "tn": 3560,
+          "tp": 425
+        },
+        "context_catboost_d4": {
+          "average_precision": 0.6129035463056479,
+          "f1": 0.4831804281345566,
+          "fn": 365,
+          "fp": 480,
+          "precision": 0.4514285714285714,
+          "recall": 0.5197368421052632,
+          "records": 4820,
+          "threshold": 0.9995106299090302,
+          "tn": 3580,
+          "tp": 395
+        },
+        "context_catboost_d6": {
+          "average_precision": 0.5604932590942733,
+          "f1": 0.5141509433962265,
+          "fn": 324,
+          "fp": 500,
+          "precision": 0.4658119658119658,
+          "recall": 0.5736842105263158,
+          "records": 4820,
+          "threshold": 0.9975163603218393,
+          "tn": 3560,
+          "tp": 436
+        },
+        "context_extra_trees": {
+          "average_precision": 0.31762497599699474,
+          "f1": 0.3466666666666667,
+          "fn": 500,
+          "fp": 480,
+          "precision": 0.35135135135135137,
+          "recall": 0.34210526315789475,
+          "records": 4820,
+          "threshold": 1.0,
+          "tn": 3580,
+          "tp": 260
+        },
+        "context_lightgbm": {
+          "average_precision": 0.622327159539534,
+          "f1": 0.46383213694091663,
+          "fn": 340,
+          "fp": 631,
+          "precision": 0.39961941008563273,
+          "recall": 0.5526315789473685,
+          "records": 4820,
+          "threshold": 0.4220893543554249,
+          "tn": 3429,
+          "tp": 420
+        },
+        "context_mean_score": {
+          "average_precision": 0.5053430054505117,
+          "f1": 0.3466666666666667,
+          "fn": 500,
+          "fp": 480,
+          "precision": 0.35135135135135137,
+          "recall": 0.34210526315789475,
+          "records": 4820,
+          "threshold": 0.9988580412818739,
+          "tn": 3580,
+          "tp": 260
+        }
+      },
+      "partitions": {
+        "test": {
+          "positives": 760,
+          "rows": 4820,
+          "templates": [
+            5,
+            9,
+            14,
+            18,
+            22
+          ]
+        },
+        "train": {
+          "positives": 1320,
+          "rows": 24560,
+          "templates": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            10,
+            12,
+            13,
+            15,
+            17,
+            19,
+            20
+          ]
+        },
+        "validation": {
+          "positives": 840,
+          "rows": 4740,
+          "templates": [
+            4,
+            8,
+            11,
+            16,
+            21
+          ]
+        }
+      },
+      "per_template": [
+        {
+          "detected": 0,
+          "missed": 0,
+          "positives": 0,
+          "rows": 3220,
+          "template_id": 5
+        },
+        {
+          "detected": 40,
+          "missed": 320,
+          "positives": 360,
+          "rows": 540,
+          "template_id": 9
+        },
+        {
+          "detected": 220,
+          "missed": 0,
+          "positives": 220,
+          "rows": 420,
+          "template_id": 14
+        },
+        {
+          "detected": 145,
+          "missed": 15,
+          "positives": 160,
+          "rows": 440,
+          "template_id": 18
+        },
+        {
+          "detected": 20,
+          "missed": 0,
+          "positives": 20,
+          "rows": 200,
+          "template_id": 22
+        }
+      ],
+      "post_test_diagnostics": {
+        "errors_by_fname": {
+          "available": true,
+          "groups": [
+            {
+              "error_rows": 740,
+              "false_negatives": 240,
+              "false_positives": 500,
+              "value": "KEY"
+            },
+            {
+              "error_rows": 40,
+              "false_negatives": 40,
+              "false_positives": 0,
+              "value": "ATCOD"
+            },
+            {
+              "error_rows": 40,
+              "false_negatives": 40,
+              "false_positives": 0,
+              "value": "ATFLV"
+            },
+            {
+              "error_rows": 7,
+              "false_negatives": 7,
+              "false_positives": 0,
+              "value": "BRTWR"
+            },
+            {
+              "error_rows": 7,
+              "false_negatives": 7,
+              "false_positives": 0,
+              "value": "NETWR"
+            },
+            {
+              "error_rows": 1,
+              "false_negatives": 1,
+              "false_positives": 0,
+              "value": "EFFWR"
+            }
+          ]
+        },
+        "errors_by_tcode": {
+          "available": true,
+          "groups": [
+            {
+              "error_rows": 560,
+              "false_negatives": 80,
+              "false_positives": 480,
+              "value": "ME21N"
+            },
+            {
+              "error_rows": 240,
+              "false_negatives": 240,
+              "false_positives": 0,
+              "value": "MIGO"
+            },
+            {
+              "error_rows": 20,
+              "false_negatives": 0,
+              "false_positives": 20,
+              "value": "SADR"
+            },
+            {
+              "error_rows": 15,
+              "false_negatives": 15,
+              "false_positives": 0,
+              "value": "ME22N"
+            }
+          ]
+        },
+        "errors_by_template": [
+          {
+            "false_negatives": 0,
+            "false_positives": 460,
+            "positives": 0,
+            "template_id": 5,
+            "test_rows": 3220
+          },
+          {
+            "false_negatives": 320,
+            "false_positives": 20,
+            "positives": 360,
+            "template_id": 9,
+            "test_rows": 540
+          },
+          {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "positives": 220,
+            "template_id": 14,
+            "test_rows": 420
+          },
+          {
+            "false_negatives": 15,
+            "false_positives": 0,
+            "positives": 160,
+            "template_id": 18,
+            "test_rows": 440
+          },
+          {
+            "false_negatives": 0,
+            "false_positives": 20,
+            "positives": 20,
+            "template_id": 22,
+            "test_rows": 200
+          }
+        ],
+        "false_negative_rows": 335,
+        "false_positive_rows": 500,
+        "feature_equivalence": {
+          "classes_with_both_labels": 11,
+          "definition": "Exact equality over the label-free feature_frame columns before estimator transforms; confined to TEST rows.",
+          "feature_count": 27,
+          "negative_rows_in_conflicts": 3880,
+          "positive_rows_in_conflicts": 360,
+          "rows_in_conflicting_classes": 4240,
+          "top_conflicting_groups": [
+            {
+              "category_summary": {
+                "CHANGE_IND": "U",
+                "CHNGIND": "I",
+                "FNAME": "KEY",
+                "OBJECTCLAS": "CHARGE",
+                "TABNAME": "MCHB",
+                "TCODE": "MIGO",
+                "TEXT_CASE": "1"
+              },
+              "feature_group_id": "24d6eb11862ec4720da16aa313b03d9596510da28fc06b6e6ca5b6dbe3b0db68",
+              "negative_rows": 560,
+              "positive_rows": 40,
+              "rows": 600
+            },
+            {
+              "category_summary": {
+                "CHANGE_IND": "U",
+                "CHNGIND": "I",
+                "FNAME": "KEY",
+                "OBJECTCLAS": "CHARGE",
+                "TABNAME": "MCHX",
+                "TCODE": "MIGO",
+                "TEXT_CASE": "1"
+              },
+              "feature_group_id": "46601ecda30d32ba699407bcb361f4f296348a4b95f28801ba246fc030c665a2",
+              "negative_rows": 560,
+              "positive_rows": 40,
+              "rows": 600
+            },
+            {
+              "category_summary": {
+                "CHANGE_IND": "U",
+                "CHNGIND": "I",
+                "FNAME": "KEY",
+                "OBJECTCLAS": "CLASSIFY",
+                "TABNAME": "ABKSSK",
+                "TCODE": "MIGO",
+                "TEXT_CASE": "1"
+              },
+              "feature_group_id": "6bda28663e0635010b53d56a20c815c9716cde7a49a51e94e8c8939e1f08d5d7",
+              "negative_rows": 560,
+              "positive_rows": 40,
+              "rows": 600
+            },
+            {
+              "category_summary": {
+                "CHANGE_IND": "U",
+                "CHNGIND": "I",
+                "FNAME": "KEY",
+                "OBJECTCLAS": "CHARGE",
+                "TABNAME": "MCHA",
+                "TCODE": "MIGO",
+                "TEXT_CASE": "1"
+              },
+              "feature_group_id": "8b2d6aa697a797edb7f6fecd62cceaef7bab123379a3541f512e6642af80aad4",
+              "negative_rows": 560,
+              "positive_rows": 40,
+              "rows": 600
+            },
+            {
+              "category_summary": {
+                "CHANGE_IND": "I",
+                "CHNGIND": "I",
+                "FNAME": "KEY",
+                "OBJECTCLAS": "EINKBELEG",
+                "TABNAME": "EKPA",
+                "TCODE": "ME21N",
+                "TEXT_CASE": "1"
+              },
+              "feature_group_id": "01abf988e32813889f5a8d740bcdb9262df15876a4ae420512cace26b9dd641e",
+              "negative_rows": 540,
+              "positive_rows": 40,
+              "rows": 580
+            }
+          ]
+        },
+        "selected_model": "base_catboost",
+        "table": "changes",
+        "test_positives": 760,
+        "test_rows": 4820
+      },
+      "scope_rows": 34120,
+      "selected_model": "base_catboost",
+      "source_rows": 50320,
+      "table": "changes",
+      "test_positives": 760,
+      "test_rows": 4820,
+      "threshold_selection": {
+        "base_catboost": {
+          "f1": 0.6666666666666667,
+          "precision": 0.9166666666666666,
+          "recall": 0.5238095238095238,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_catboost_d4": {
+          "f1": 0.65625,
+          "precision": 0.9545454545454546,
+          "recall": 0.5,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_catboost_d6": {
+          "f1": 0.6567164179104478,
+          "precision": 0.88,
+          "recall": 0.5238095238095238,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_extra_trees": {
+          "f1": 0.65625,
+          "precision": 0.9545454545454546,
+          "recall": 0.5,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_lightgbm": {
+          "f1": 0.5139841688654354,
+          "precision": 0.46161137440758293,
+          "recall": 0.5797619047619048,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        },
+        "context_mean_score": {
+          "f1": 0.65625,
+          "precision": 0.9545454545454546,
+          "recall": 0.5,
+          "strategy": "P/R >= .9 and >=10 validation TP if achievable, otherwise validation max F1",
+          "target_met": false
+        }
+      },
+      "validation_ap": {
+        "base_catboost": 0.6438317828774233,
+        "context_catboost_d4": 0.6324808396385215,
+        "context_catboost_d6": 0.6392022764702303,
+        "context_extra_trees": 0.6158411164158306,
+        "context_lightgbm": 0.37884437037455787,
+        "context_mean_score": 0.6351066391453335
+      }
+    }
+  ],
+  "version": "sap_ides_context_v2"
+}
