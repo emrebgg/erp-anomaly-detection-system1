@@ -1,0 +1,110 @@
+{
+  "code_sha256": {
+    "anomaly_recognition/integrity.py": "30abd1d547602ddcb5153d9e98a16a72b1d683a9a66bc60f42bdadd525b82d33",
+    "labeled_erp/features.py": "c0cdb4cc7f4a582744b1ba9ecf092602b379fd33506899d9484c9539407aff29",
+    "labeled_erp/ingest.py": "5d694ded96c829be3745d519c3d863406aea16bf4533c4de7577a06b0c52706b",
+    "labeled_erp/integrity.py": "df278f2f4324239ca7519d06b60ccf58a52ab339fd6578afe67b4eef16237cbe",
+    "labeled_erp/pipeline.py": "17dedb0814225798d06e28090d1790d4677016e2cf0c033e4c3edfe81687acf0"
+  },
+  "dataset": {
+    "commit": "918444c65eeb220ccb512b0cf80615b6cb9e81b1",
+    "dataset": "JSch25/SAP-ERP-Fraud-Data (accounting and change tables)",
+    "files": {
+      "01_BKPF_BSEG_Data_Set.zip": {
+        "bytes": 2529206,
+        "path": "data\\sap_ides\\raw\\01_BKPF_BSEG_Data_Set.zip",
+        "sha256": "2e1791f7d1802fe764522a805249245099f22fae8e8945e475d2a5d262d3b5e8",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/01_BKPF_BSEG_Data_Set.zip"
+      },
+      "02_CDHDR-CDPOS_Data_Set.zip": {
+        "bytes": 735264,
+        "path": "data\\sap_ides\\raw\\02_CDHDR-CDPOS_Data_Set.zip",
+        "sha256": "eea2d331385f609332b50b74ddad3fa2d13b543d3e674e942d00d64d72bc7e14",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/02_CDHDR-CDPOS_Data_Set.zip"
+      },
+      "LICENSE.txt": {
+        "bytes": 19353,
+        "path": "data\\sap_ides\\raw\\LICENSE.txt",
+        "sha256": "c1985faf54d47ea6c747487356692aa93b1ef1822529cfc443cf56f86efd3eed",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/LICENSE.txt"
+      },
+      "README.md": {
+        "bytes": 1445,
+        "path": "data\\sap_ides\\raw\\README.md",
+        "sha256": "52799c3271f89abbbb88652be0f4bbdc4066090f8df336e71a3b4e168d339cc0",
+        "url": "https://raw.githubusercontent.com/JSch25/SAP-ERP-Fraud-Data/918444c65eeb220ccb512b0cf80615b6cb9e81b1/README.md"
+      },
+      "repository_metadata.json": {
+        "bytes": 5965,
+        "path": "data\\sap_ides\\raw\\repository_metadata.json",
+        "sha256": "dfb36a8d537dbad66288e9799357d7e2ff11a2aa0555f9091f2f1769ac6683fc"
+      }
+    },
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "origin": "Synthetic SAP IDES business processes and fraud scenarios executed on SAP ECC 6.0 EHP7, then synthetically multiplied; not observed real-company fraud.",
+    "published_split": null,
+    "published_split_note": "The pinned repository provides source ZIPs, not train/test split artifacts.",
+    "repository": "https://github.com/JSch25/SAP-ERP-Fraud-Data"
+  },
+  "evaluation_kind": "external_publisher_labels_synthetic_sap",
+  "label": "Fraud (2. Label)",
+  "models": {
+    "catboost_d4": {
+      "depth": 4,
+      "iterations": 250
+    },
+    "catboost_d6": {
+      "depth": 6,
+      "iterations": 250
+    },
+    "isolation_forest": {
+      "fit": "labelled normal TRAIN tuples only",
+      "max_samples": 512,
+      "n_estimators": 200
+    }
+  },
+  "real_company_precision": null,
+  "real_company_recall": null,
+  "scope_definition": "Original template IDs 1..22 inferred as P2P from accounting TCODE FBZ2/MIGO_GR/MIRO",
+  "seed": 20261013,
+  "selection": "Validation average precision selects model; equal AP selects lexicographically greatest name; validation-only threshold selection",
+  "source_sha256": {
+    "data/sap_ides/raw/01_BKPF_BSEG_Data_Set.zip": "2e1791f7d1802fe764522a805249245099f22fae8e8945e475d2a5d262d3b5e8",
+    "data/sap_ides/raw/02_CDHDR-CDPOS_Data_Set.zip": "eea2d331385f609332b50b74ddad3fa2d13b543d3e674e942d00d64d72bc7e14",
+    "data/sap_ides/raw/LICENSE.txt": "c1985faf54d47ea6c747487356692aa93b1ef1822529cfc443cf56f86efd3eed",
+    "data/sap_ides/raw/README.md": "52799c3271f89abbbb88652be0f4bbdc4066090f8df336e71a3b4e168d339cc0"
+  },
+  "split": {
+    "test_templates": [
+      5,
+      9,
+      14,
+      18,
+      22
+    ],
+    "train_templates": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      15,
+      17,
+      19,
+      20
+    ],
+    "validation_templates": [
+      4,
+      8,
+      11,
+      16,
+      21
+    ]
+  },
+  "unit": "source tuple row",
+  "version": "sap_ides_labeled_p2p_v1"
+}

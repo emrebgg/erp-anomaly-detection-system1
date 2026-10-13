@@ -114,6 +114,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     recognition_services = {}
     expert_sample_lock = threading.Lock()
     expert_samples_service = None
+    labeled_erp_lock = threading.Lock()
+    labeled_erp_service = None
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -483,6 +485,54 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             except (OSError, ValueError, KeyError) as exc:
                 raise HTTPException(503, f'Gerçek veri deneyi hazır değil veya değişmiş: {exc}. python bpi2019.py ve python real_data_review.py çalıştırın.') from exc
         return real_service
+
+    def labeled_erp_data():
+        nonlocal labeled_erp_service
+        try:
+            with labeled_erp_lock:
+                if labeled_erp_service is None:
+                    from labeled_erp.service import LabeledReview
+                    labeled_erp_service = LabeledReview(root)
+            labeled_erp_service.assert_unchanged()
+            return labeled_erp_service
+        except HTTPException:
+            raise
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, f'Etiketli SAP deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
+
+    @app.get('/api/labeled-erp/report')
+    def labeled_erp_report():
+        return labeled_erp_data().report_payload()
+
+    @app.get('/api/labeled-erp/diagnostics')
+    def labeled_erp_diagnostics():
+        try:
+            from labeled_erp.diagnostic_service import read_diagnostics
+            service = labeled_erp_data()
+            return read_diagnostics(root, service.output, service.report_payload())
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, StopIteration) as exc:
+            raise HTTPException(503, f'Etiketli SAP hata incelemesi hazır değil veya değişmiş: {exc}') from exc
+
+    @app.get('/api/labeled-erp/examples')
+    def labeled_erp_examples(table: str = Query('accounting', pattern='^(accounting|changes)$'),
+                              outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
+                              page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
+        return labeled_erp_data().examples(table, outcome, page, page_size)
+
+    @app.get('/api/labeled-erp/evidence/{table}/{row_id}')
+    def labeled_erp_evidence(table: str, row_id: str):
+        if table not in ('accounting', 'changes'):
+            raise HTTPException(404, 'Etiketli SAP tablosu bulunamadı.')
+        try:
+            from labeled_erp.service import LabeledRowNotFound
+        except ImportError as exc:
+            raise HTTPException(503, f'Etiketli SAP deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
+        try:
+            return labeled_erp_data().evidence(table, row_id)
+        except LabeledRowNotFound:
+            raise HTTPException(404, 'Kayıt etiketli SAP kaynağında bulunamadı.') from None
+        except KeyError:
+            raise HTTPException(404, 'Kayıt etiketli SAP kaynağında bulunamadı.') from None
 
     def expert_procurement_source():
         # A new sample is bound to the new detector. Earlier samples/labels stay

@@ -1,5 +1,7 @@
 # Veri seti araştırması — 9 Ekim 2026
 
+**13 Ekim yeni etiketli kaynak:** [SAP-ERP-Fraud-Data](https://github.com/JSch25/SAP-ERP-Fraud-Data), Schnepf ve arkadaşları, [DOI](https://doi.org/10.1109/BigData59044.2023.10386379), CC BY-NC 4.0. SAP IDES ortamında yürütülüp çoğaltılmış senaryolar; gerçek şirketin teyit edilmiş hile kayıtları değil. `Fraud (2. Label)` yayıncının satır etiketi olarak kullanıldı. Sabit commit `918444c65eeb220ccb512b0cf80615b6cb9e81b1`, 48.160 muhasebe ve 50.320 değişiklik satırı; 1–22 satın alma şablonları ayrı eğitim/doğrulama/test gruplarında. Üç model çalıştırıldı; yüksek precision/recall sağlanmadı. Ayrıntılı sonuç ve kaynak sayaçlarıyla yayıncı açıklaması arasındaki fark: [LABELED_SAP_VALIDATION.md](LABELED_SAP_VALIDATION.md). Bu kaynağın etiketleri BPI/SALT gerçek kayıtlarına aktarılmaz. Bu taramada indirilebilir, kamuya açık ve bağımsız uzmanlarca doğrulanmış gerçek şirket ERP hile etiketi kaynağı teyit edilemedi; bu ifade böyle bir kaynağın dünyada hiç olmadığı iddiası değildir.
+
 **10 Ekim kapsam kararı:** İlk prototip muhasebe bölümündeki fiş kayıtlarıyla sınırlandırıldı. Ana veri DIB General Ledger 2026'dır. Aşağıdaki geniş kaynak taraması araştırma geçmişidir; BPI, ERPsim ve diğer süreç adayları ana muhasebe sonucu ile birleştirilmez. Güncel kapsam [KAPSAM.md](KAPSAM.md) içindedir.
 
 Amaç: System 1'i gerçek süreç logları ve bizim kontrol tanımlarımızdan bağımsız etiketli bir ERP verisiyle değerlendirmek. Modeller farklı şemalar arasında eğitimsiz aktarılmaz; sonuçlar ayrı raporlanır.

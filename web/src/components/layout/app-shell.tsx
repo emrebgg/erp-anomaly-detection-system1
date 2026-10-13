@@ -1,4 +1,4 @@
-import { BadgeCheck, Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, FlaskConical, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
 
@@ -21,6 +21,7 @@ const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[
   { to: '/mevzuat', name: 'Mevzuat', icon: Scale },
   { to: '/raporlar', name: 'Raporlar', icon: FileChartColumn },
   { to: '/kapsam', name: 'Anomali kapsamı', icon: ScanSearch },
+  { to: '/etiketli-erp', name: 'Etiketli SAP deneyi', icon: FlaskConical },
 ]
 
 function ReviewerDialog() {
@@ -61,7 +62,7 @@ export function AppShell() {
   if (reviewOnly && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
-  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/uzman-incelemesi')
+  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/uzman-incelemesi') || location.pathname.startsWith('/etiketli-erp')
   return (
     <div className="grid min-h-svh grid-cols-1 md:grid-cols-[14.5rem_1fr]">
       <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:border-r md:border-b-0">

@@ -2,6 +2,8 @@
 
 Önerilen çalışma başlığı: **ERP muhasebe fişlerinde bağlam ve kayıt ilişkileriyle anomali tespiti**.
 
+13 Ekim etiketli kaynak ekinde SAP IDES'in satın alma muhasebe/değişiklik satırları ayrıca değerlendirildi. Bu ayrı deneyin birimi kaynak satırı, etiketi yayıncı `Fraud (2. Label)` değeridir; aşağıdaki ana fiş değerlendirmesiyle veya gerçek BPI/SALT başarısıyla birleştirilmez. Kaynak simülasyondur ve yeni şablon testinde yüksek başarı hedefi sağlanmadı. Yeni sonuçlar: [LABELED_SAP_VALIDATION.md](LABELED_SAP_VALIDATION.md).
+
 Hocanın kapsam önerisine göre ilk prototip işletmenin **muhasebe bölümündeki fiş kayıtlarına** odaklanır. Bu seçim, elimizdeki alanlar ve etiketlerle sınanabilecek sorulara dayanır. Bütün ERP modülleri veya uçtan uca satın alma/satış zinciri için başarı iddiası taşımaz.
 
 12 Ekim güncellemesinde gerçek SAP satış siparişleri, veri şemasına uygun ayrı bir System 1 modülüyle incelenir; gerçek satın alma logunda da ek süreç dedektörleri vardır. Bu not ana etiketli muhasebe deneyinin kapsamını tanımlar. Satış siparişi, satın alma kalemi ve muhasebe fişinin paydaları/metrikleri birleştirilmez; üç örnek üzerinden bütün ERP doğruluğu iddia edilmez. Gerçek satış kaynağı: [REAL_SALES_VALIDATION.md](REAL_SALES_VALIDATION.md).

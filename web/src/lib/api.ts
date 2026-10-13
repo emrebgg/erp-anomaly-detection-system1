@@ -263,6 +263,128 @@ export interface RealDataSummary {
   interpretation: string
 }
 
+export type LabeledErpTable = 'accounting' | 'changes'
+export type LabeledErpOutcome = 'tp' | 'fp' | 'fn' | 'tn'
+
+export interface LabeledErpMetric {
+  precision: number | null
+  recall: number | null
+  f1: number | null
+  average_precision: number | null
+  tp: number
+  fp: number
+  fn: number
+  tn: number
+  threshold: number
+  records?: number
+}
+
+export interface LabeledErpTableReport {
+  table: LabeledErpTable
+  source_rows: number
+  scope_rows: number
+  selected_model: string
+  model_metrics: Record<string, LabeledErpMetric>
+  test_rows: number
+  test_positives: number
+  feature_overlap: {
+    seen_test_rows: number
+    seen_test_positive_rows: number
+    novel_metrics: LabeledErpMetric
+  }
+  per_template: { template_id: number; rows: number; positives: number; detected: number; missed: number }[]
+}
+
+export interface LabeledErpReport {
+  analysis_id: string
+  dataset: {
+    dataset: string
+    repository: string
+    commit: string
+    origin: string
+    license: string
+    license_url: string
+    files: Record<string, { path: string; url?: string; bytes: number; sha256: string }>
+    published_split: string[] | null
+    published_split_note: string
+  }
+  label_scope: string
+  split: { train_templates: number[]; validation_templates: number[]; test_templates: number[] }
+  tables: LabeledErpTableReport[]
+  real_company_precision: null
+  real_company_recall: null
+}
+
+export interface LabeledErpExample {
+  row_id: string
+  template_id: number
+  label: boolean
+  predicted: boolean
+  score: number
+  outcome: LabeledErpOutcome
+}
+
+export interface LabeledErpExamples {
+  items: LabeledErpExample[]
+  total: number
+  page: number
+  page_size: number
+}
+
+export interface LabeledErpEvidence {
+  analysis_id: string
+  table: LabeledErpTable
+  row_id: string
+  raw_record: Record<string, unknown>
+  features: Record<string, unknown>
+  prediction: { model: string; score: number; threshold: number; predicted: boolean }
+  truth: { label: boolean; label_name: string; process_label: boolean }
+  scope: string
+}
+
+export interface LabeledErpDiagnosticErrorGroup {
+  value: string
+  error_rows: number
+  false_positives: number
+  false_negatives: number
+}
+
+export interface LabeledErpDiagnosticCategoryGroup {
+  feature_group_id: string
+  rows: number
+  positive_rows: number
+  negative_rows: number
+  category_summary: Record<string, string | null>
+}
+
+export interface LabeledErpDiagnosticsTable {
+  table: LabeledErpTable
+  test_rows: number
+  false_positive_rows: number
+  false_negative_rows: number
+  feature_equivalence: {
+    classes_with_both_labels: number
+    rows_in_conflicting_classes: number
+    positive_rows_in_conflicts: number
+    negative_rows_in_conflicts: number
+    top_conflicting_groups: LabeledErpDiagnosticCategoryGroup[]
+  }
+  errors_by_template: {
+    template_id: number
+    test_rows: number
+    positives: number
+    false_positives: number
+    false_negatives: number
+  }[]
+  errors_by_tcode: { available: boolean; groups: LabeledErpDiagnosticErrorGroup[] }
+  errors_by_fname: { available: boolean; groups: LabeledErpDiagnosticErrorGroup[] }
+}
+
+export interface LabeledErpDiagnostics {
+  parent_analysis_id: string
+  tables: LabeledErpDiagnosticsTable[]
+}
+
 export interface RealReviewSample {
   analysis_id: string
   total: number
