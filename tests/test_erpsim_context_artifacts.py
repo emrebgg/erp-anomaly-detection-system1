@@ -24,6 +24,8 @@ RUNS = ("normal_2", "fraud_1", "fraud_2")
 
 @pytest.fixture(scope="module")
 def bundle():
+    if not OUTPUT.exists():
+        pytest.skip("Local ERPsim source/model bundle is not distributed with Git")
     report = verify(ROOT, OUTPUT)
     assert report["analysis_id"] == ANALYSIS_ID
     return report
