@@ -71,6 +71,20 @@ class ReviewIn(BaseModel):
     reviewer: str = Field(default='', max_length=120)
 
 
+class ExpertAnnotationIn(BaseModel):
+    expectedbinding: dict
+    reviewer_id: str = Field(min_length=1, max_length=240)
+    label: str = Field(pattern='^(anomaly|normal|uncertain|unassessable)$')
+    note: str = Field(default='', max_length=4000)
+
+
+class ExpertAdjudicationIn(BaseModel):
+    expectedbinding: dict
+    adjudicator_id: str = Field(min_length=1, max_length=240)
+    label: str = Field(pattern='^(anomaly|normal|uncertain|unassessable)$')
+    protocol_note: str = Field(min_length=1, max_length=4000)
+
+
 def create_app(root: Path | None = None, reviews_path: Path | None = None) -> FastAPI:
     root = Path(root or os.environ.get('LEDGER_ROOT') or Path(__file__).resolve().parents[1])
     workspace = Workspace(root, reviews_path or (Path(os.environ['LEDGER_REVIEWS_PATH']) if os.environ.get('LEDGER_REVIEWS_PATH') else None))
@@ -82,6 +96,9 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         await run_in_threadpool(jobs.close)
 
     app = FastAPI(title='ERP muhasebe fişleri · System 1', docs_url='/api/docs', openapi_url='/api/openapi.json', lifespan=lifespan)
+    from .review_mode import ReviewOnlyGuard, review_only_enabled
+    review_only = review_only_enabled()
+    app.add_middleware(ReviewOnlyGuard, enabled=review_only)
     app.add_middleware(UploadByteLimit, jobs=jobs)
     app.state.workspace = workspace
     app.state.upload_jobs = jobs
@@ -91,8 +108,12 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     sales_service = None
     sequence_lock = threading.Lock()
     sequence_service = None
+    broad_lock = threading.Lock()
+    broad_service = None
     recognition_lock = threading.Lock()
     recognition_services = {}
+    expert_sample_lock = threading.Lock()
+    expert_samples_service = None
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -111,6 +132,15 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     @app.get('/api/health')
     def health():
         return {'status': 'ok'}
+
+    @app.get('/api/expert-review/mode')
+    def expert_review_mode():
+        return {'review_only': review_only}
+
+    @app.get('/api/anomaly-coverage')
+    def anomaly_coverage():
+        from anomaly_recognition.coverage import capability_scope
+        return capability_scope()
 
     def sales_data():
         nonlocal sales_service
@@ -138,6 +168,48 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         except (FileNotFoundError, ValueError, KeyError, OSError, RuntimeError) as exc:
             raise HTTPException(503, 'Ek süreç analizi hazır değil veya bütünlüğü doğrulanamadı. '
                                 'python -m procurement.sequence --output outputs/bpi2019_sequence_v2 komutunu çalıştırın. ' + str(exc)) from exc
+
+    def broad_data():
+        nonlocal broad_service
+        real_data()
+        try:
+            with broad_lock:
+                if broad_service is None:
+                    from procurement.broad_service import BroadReview
+                    broad_service = BroadReview(root, real_data)
+            broad_service.assert_unchanged()
+            return broad_service
+        except (FileNotFoundError, ValueError, KeyError, OSError, RuntimeError) as exc:
+            raise HTTPException(503, 'Yerel süreç analizi hazır değil veya bütünlüğü doğrulanamadı. '
+                                'python -m procurement.broad_pipeline_v3 komutunu çalıştırın. ' + str(exc)) from exc
+
+    @app.get('/api/real-data/broad-report')
+    def broad_report():
+        return broad_data().report
+
+    @app.get('/api/real-data/broad-candidates')
+    def broad_candidates(q: str = Query('', max_length=200), page: int = Query(1, ge=1),
+                         page_size: int = Query(20, ge=1, le=100),
+                         signal: str = Query('all', pattern='^(all|sequence|timing|ood|multiple)$')):
+        return broad_data().candidates(q, page, page_size, signal)
+
+    @app.get('/api/real-data/broad-cases/{case_id}')
+    def broad_case(case_id: str):
+        from procurement.broad_service import BroadCaseNotFound
+        try:
+            return broad_data().case(case_id)
+        except BroadCaseNotFound:
+            raise HTTPException(404, 'Vaka kaynak görüntüsünde bulunamadı.') from None
+
+    @app.get('/api/real-data/broad-cases/{case_id}/events.csv')
+    def broad_events_csv(case_id: str):
+        from procurement.broad_service import BroadCaseNotFound
+        try:
+            payload = broad_data().events_csv(case_id)
+        except BroadCaseNotFound:
+            raise HTTPException(404, 'Vaka kaynak görüntüsünde bulunamadı.') from None
+        return Response(payload, media_type='text/csv; charset=utf-8',
+                        headers={'Content-Disposition': f'attachment; filename="bpi-{quote(case_id)}-events.csv"'})
 
     def recognition_data(domain: str):
         try:
@@ -411,6 +483,81 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             except (OSError, ValueError, KeyError) as exc:
                 raise HTTPException(503, f'Gerçek veri deneyi hazır değil veya değişmiş: {exc}. python bpi2019.py ve python real_data_review.py çalıştırın.') from exc
         return real_service
+
+    def expert_procurement_source():
+        # A new sample is bound to the new detector. Earlier samples/labels stay
+        # in their original immutable registries; corruption never falls back.
+        present = any((root / 'outputs' / name).exists() for name in ('bpi_broad_v3', 'bpi_broad_v2'))
+        return broad_data() if present else real_data()
+
+    def expert_samples():
+        nonlocal expert_samples_service
+        with expert_sample_lock:
+            if expert_samples_service is None:
+                from .expert_review import ExpertReviewStore
+                from .expert_source import FrozenExpertSamples
+                expert_samples_service = FrozenExpertSamples(
+                    root, sales_data, expert_procurement_source,
+                    ExpertReviewStore(root / 'outputs' / 'expert_annotations.sqlite'))
+        return expert_samples_service
+
+    def expert_call(function, *args, **kwargs):
+        from .expert_source import ExpertSampleUnavailable
+        try:
+            return function(*args, **kwargs)
+        except ExpertSampleUnavailable as exc:
+            raise HTTPException(503, str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(404, str(exc).strip("'")) from exc
+        except ValueError as exc:
+            if 'stale or mismatched' in str(exc):
+                raise HTTPException(409, str(exc)) from exc
+            raise
+
+    @app.get('/api/expert-review/{domain}/sample')
+    def expert_sample(domain: str):
+        return expert_call(expert_samples().sample, domain)
+
+    @app.get('/api/expert-review/{domain}/sample/{entity_id}/evidence')
+    def expert_sample_evidence(domain: str, entity_id: str,
+                               sample_id: str = Query(..., min_length=64, max_length=64),
+                               source_analysis_id: str = Query(..., max_length=240),
+                               detector_analysis_id: str = Query(..., max_length=240),
+                               protocol_version: str = Query(..., max_length=240),
+                               sample_sha256: str = Query(..., min_length=64, max_length=64)):
+        binding = {'sample_id': sample_id, 'source_analysis_id': source_analysis_id, 'detector_analysis_id': detector_analysis_id,
+                   'protocol_version': protocol_version, 'sample_sha256': sample_sha256}
+        return expert_call(expert_samples().evidence, domain, entity_id, binding)
+
+    @app.put('/api/expert-review/{domain}/sample/{entity_id}/annotations')
+    def expert_annotation(domain: str, entity_id: str, body: ExpertAnnotationIn):
+        return expert_call(expert_samples().annotate, domain, entity_id, body.model_dump())
+
+    @app.post('/api/expert-review/{domain}/sample/{entity_id}/adjudication')
+    def expert_adjudication(domain: str, entity_id: str, body: ExpertAdjudicationIn):
+        return expert_call(expert_samples().adjudicate, domain, entity_id, body.model_dump())
+
+    @app.get('/api/expert-review/{domain}/sample/{entity_id}/history')
+    def expert_history(domain: str, entity_id: str,
+                       sample_id: str = Query(..., min_length=64, max_length=64),
+                       source_analysis_id: str = Query(..., max_length=240),
+                       detector_analysis_id: str = Query(..., max_length=240),
+                       protocol_version: str = Query(..., max_length=240),
+                       sample_sha256: str = Query(..., min_length=64, max_length=64)):
+        binding = {'sample_id': sample_id, 'source_analysis_id': source_analysis_id, 'detector_analysis_id': detector_analysis_id,
+                   'protocol_version': protocol_version, 'sample_sha256': sample_sha256}
+        return expert_call(expert_samples().history, domain, entity_id, binding)
+
+    @app.get('/api/expert-review/{domain}/sample/metrics')
+    def expert_metrics(domain: str,
+                       sample_id: str = Query(..., min_length=64, max_length=64),
+                       source_analysis_id: str = Query(..., max_length=240),
+                       detector_analysis_id: str = Query(..., max_length=240),
+                       protocol_version: str = Query(..., max_length=240),
+                       sample_sha256: str = Query(..., min_length=64, max_length=64)):
+        binding = {'sample_id': sample_id, 'source_analysis_id': source_analysis_id, 'detector_analysis_id': detector_analysis_id,
+                   'protocol_version': protocol_version, 'sample_sha256': sample_sha256}
+        return expert_call(expert_samples().metrics, domain, binding)
 
     @app.get('/api/real-data')
     def real_summary():

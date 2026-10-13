@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/app-shell'
+import { BroadReview } from '@/components/broad-review'
 import { RecognitionReview } from '@/components/recognition-review'
 import { SequenceReview } from '@/components/sequence-review'
 import { Loadable, Pagination, Section, StatTile } from '@/components/primitives'
@@ -285,6 +286,7 @@ export function RealDataPage() {
         </Section>
       </div>
       <SequenceReview />
+      <BroadReview />
       <RecognitionReview domain="procurement" entityLabel="BPI vaka kimliği" />
       <Section
         title="Bağımsız uzman örneklemi"

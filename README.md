@@ -2,6 +2,10 @@
 
 Muhasebe fişlerini, satın alma olay günlüklerini ve satış siparişlerini kendi veri şemalarıyla inceleyen araştırma prototipi. Etiketli muhasebe deneyi, gerçek BPI satın alma logu ve gerçek SAP satış analizi ayrı modeller/sonuçlardır. System 2/LLM ve Türk mevzuatı gerekçelendirmesi sonraki aşamadır. Ayrıntı: [KAPSAM.md](KAPSAM.md).
 
+**13 Ekim 2026:** BPI 2019'un tamamında girdi yeterliliği, yerel olay geçişleri ve koşullu süre dağılımları eklendi. Yeni katman **10.939**, önceki modellerle birleşim **14.975 inceleme adayı** üretti; gerçek anomali doğrulaması değildir. 520 kontrollü pakette 80 sıra hatası ve 80 eksik geçmiş bulgusu doğru ayrıldı; 160 kapsam sorunu tanındı. Uzun aralık ailesinde 26/40 aday vardır; kısa aralık ailesi **0/40** ile açık kalır. Bağımsız kaynak etiketleri olmadığı için **gerçek precision/recall hâlâ hesaplanmaz**. Yeni analize bağlı 240 kalemlik uzman örneklemi, uzlaşma ve ağırlıklı değerlendirme ekranı hazırdır. Ayrıntı ve başarısız senaryolar: [13 Ekim doğrulaması](VALIDATION_2026-10-13.md).
+
+Yeni ekranlar: **Anomali kapsamı** (`/kapsam`), **Gerçek Veri → Geniş kapsamlı inceleme** (`/gercek-veri`), **Uzman doğrulaması** (`/uzman-incelemesi`). Kaynak alanları eksik olan mükerrer fatura, onay limiti bölme, satıcı yaptırımı ve Türk mevzuatı kontrolleri uygulanmış gibi gösterilmez.
+
 **12 Ekim 2026:** gerçek SAP SALT verisinde **500.908 sipariş / 2.319.540 kalem** işlendi. Üç satış dedektörü **9.555 inceleme adayı** üretti. BPI 2019'a eklenen iki süreç dedektörü önceki kuyruk dışında **1.678 ek aday** buldu. Gerçek anomali etiketleri yoktur; bu sayılar doğrulanmış hata veya yüksek precision/recall anlamına gelmez. Ayrıntı: [gerçek satış doğrulaması](REAL_SALES_VALIDATION.md), [12 Ekim test kaydı](VALIDATION_2026-10-12.md).
 
 11 Ekim 2026 sürümünde `cents_v1`, daha önce incelenmiş H2 muhasebe döneminde **%99,10 precision / %96,07 recall** elde etti: **220 doğru tespit, 2 yanlış alarm, 9 kaçırılan kayıt**. Bu sonuç **etiketli sentetik veri** içindir. Gerçek BPI Challenge 2019 ayrı ekrandadır; bağımsız anomali etiketleri olmadığı için gerçek precision/recall hesaplanmaz. Ölçümler, yapılan düzeltmeler ve test kapsamı: [11 Ekim doğrulama kaydı](VALIDATION_2026-10-11.md).
@@ -114,6 +118,36 @@ Eşzamanlı aktiviteler atomik gruplar olarak ele alınır; kaynak satır sıras
 Türlendirilmiş satış kontrolleri ayrıca `python -m salt_audit.recognition_benchmark` ile hazırlanır. Bu deneyde 500.908 sipariş / 2.319.540 kalem anahtar/FK bakımından tarandı: bu kısıtlarda 0 gerçek kaynak bulgusu. Ayrı 3.520 kontrollü pakette 1.120 eklenmiş kısıt hatası tanındı ve 2.400 kontrol yanlış alarm üretmedi; bütün türler doğru eşleşti. **Bu sonuç doğrudan kısıt kontrolünün spesifikasyon testidir; gerçek hilede %100 precision/recall değildir.** Etiketler, müdahaleler ve tahminler ayrı dosyalardadır; kaynak/kod/plan hash'i sonuçtan önce sabitlenir. Ayrıntı ve kaynak alanlarının izin verdiği kapsam: [ANOMALY_RECOGNITION.md](ANOMALY_RECOGNITION.md).
 
 Aktif BPI türlendirme sürümü v3, 251.734 gerçek kalemin bütün kayıtlı olaylarını taradı: **16 gözlenen sıra sapması / 663 inceleme sinyali**, toplam 679 kalem. Kaynakta eksik fatura/mal kabul yalnız inceleme sinyalidir; dış ERP geçmişinin tamlığı bilinmez. Ayrı 530 kayıtlık kontrollü testte 60 müdahale tanındı, 470 kontrol kesin bulgu üretmedi; türler doğru eşleşti. Bu sonuç da gerçek precision/recall değildir; bazı türlerin paydaları çok küçüktür. Kaynak kuyruğu, tür/durum filtreleri ve olay kanıtı Gerçek Veri sayfasındadır. İlk hazırlama `python -m procurement.recognition_benchmark_v3 --root .`, planı değerlendirme `... --evaluate`; tamamlanmış koşu tekrar çağrıldığında hash'leri doğrulanır. V1 araştırma geçmişidir, v2 değerlendirilmemiş protokol taslağıdır; aktif web v3 kullanır.
+
+## Yerel süreç ve uzman doğrulaması — 13 Ekim
+
+Önce BPI kaynağı/temel analiz, sıra-grup sürümü ve türlendirilmiş v3 hazırlanmalıdır. Ardından:
+
+```powershell
+.\.venv\Scripts\python.exe -m procurement.broad_runner
+.\.venv\Scripts\python.exe -m procurement.broad_pipeline_v3
+.\run_web.ps1 -Rebuild
+# Bağımsız inceleyiciler için ayrı, araştırmacı API'leri kapalı süreç:
+.\run_web.ps1 -ExpertOnly -Port 8001
+```
+
+İlk komut önceki süre yönteminin tamamlanmış `bpi_broad_v2` deneyini, ikincisi koşullu süre dağılımlarını kullanan `bpi_broad_v3` geliştirme deneyini üretir. V3 önceki kontrollü örneklerin bütün satın alma belgelerini yeni kontrollü değerlendirmeden çıkarır. Öğrenme/eşik seçimi değiştirilmemiş TRAIN/VALIDATION'dadır; önceki sonuçlar görüldüğü için yeni sürüm kör doğruluk testi değildir. Tamamlanmış çıktı yeniden çağrılırsa yalnız doğrulanır. Kısmi/bozuk yeni sürüm varsa sessizce önceki modele dönülmez. Aktif çıktı dizini v3, mevcut değilse v2'dir; modeller ve örneklemler Git dışındadır.
+
+`/kapsam` alan yeterliliğini; `/gercek-veri` yerel geçiş, süre ve kaynak kanıtını; `/uzman-incelemesi` aktif dedektöre bağlı örneklem ve insan kararlarını gösterir. Olaylar ekranda sayfalanır; tam kaynak izinin CSV'si ayrı indirilir. İnceleme sinyali, gözlenen sıra sapması ve yetersiz veri farklı sonuçlardır. En yüksek geçiş ve kuyruk ortalaması aynı sinyal ailesinde sayılır; yüzdelik, olasılık değildir.
+
+Uzman kayıtları `outputs/expert_annotations.sqlite` içindedir. Kaynak/dedektör/protokol/örneklem özetine bağlı, eklemeli görüş ve uzlaşma geçmişi tutulur. İki farklı beyan edilen değerlendirici adı gerekir; uygulama kimlik veya bağımsızlığı doğrulamaz. Belirsiz/etiketsiz kayıtlar normal sayılmaz. Ağırlıklı tanımlanmış-etiket ölçümleri ile eksik etiket sınırları ayrılır; tam kapsam olmadan bootstrap aralığı yayımlanmaz. Kör inceleme modunda model kuyrukları ve adaylık içeren araştırmacı CSV'leri API'de kapalıdır; bu kimlik/rol doğrulaması değildir. Araştırmacı sunucusuna ve diğer görüşlere erişim protokolle yönetilmelidir.
+
+Yeni uç noktalar: `/api/anomaly-coverage`, `/api/real-data/broad-report`, `broad-candidates`, `broad-cases/{id}`, `broad-cases/{id}/events.csv`; uzman uç noktaları `/api/expert-review/{domain}/sample` altında kaynak kanıtı, görüş, uzlaşma, geçmiş ve ölçümler sunar. Kararlar gerçek hile veya hukuki etiket değildir. [Bütün aile sonuçları, süre duyarlılığındaki açık ve araştırma kaynakları](VALIDATION_2026-10-13.md).
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q -rs
+cd web
+npm run lint
+npm run build
+npm run smoke:broad
+```
+
+Tarayıcı kontrolü gerçek kaynakları yalnız okur; insan kararı oluşturmaz. Yeni testler eksik/bozuk giriş, bilinmeyen gruplar, eşik eşitliği, eğitimden ayrı süre normları, tüm izin değerlendirilmesi, eski serileştirme uyumu, eski kontrollü belgelerden ayrım, sabit model özeti, örneklem ağırlıkları ve eskiyen uzlaşma kararını kapsar.
 
 ## Muhasebe modeli ve deney düzeni
 
