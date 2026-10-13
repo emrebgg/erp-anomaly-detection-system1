@@ -115,7 +115,9 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     expert_sample_lock = threading.Lock()
     expert_samples_service = None
     labeled_erp_lock = threading.Lock()
-    labeled_erp_service = None
+    labeled_erp_services = {}
+    erpsim_context_lock = threading.Lock()
+    erpsim_context_service = None
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -486,41 +488,47 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
                 raise HTTPException(503, f'Gerçek veri deneyi hazır değil veya değişmiş: {exc}. python bpi2019.py ve python real_data_review.py çalıştırın.') from exc
         return real_service
 
-    def labeled_erp_data():
-        nonlocal labeled_erp_service
+    def labeled_erp_data(version=None):
         try:
+            key = version or 'active'
             with labeled_erp_lock:
-                if labeled_erp_service is None:
-                    from labeled_erp.service import LabeledReview
-                    labeled_erp_service = LabeledReview(root)
-            labeled_erp_service.assert_unchanged()
-            return labeled_erp_service
+                if key not in labeled_erp_services:
+                    from labeled_erp.service import active_review, LabeledReview
+                    labeled_erp_services[key] = active_review(root) if version is None else LabeledReview(root, version=version)
+            service = labeled_erp_services[key]
+            service.assert_unchanged()
+            return service
         except HTTPException:
             raise
         except (ImportError, OSError, ValueError, KeyError, RuntimeError) as exc:
             raise HTTPException(503, f'Etiketli SAP deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
 
     @app.get('/api/labeled-erp/report')
-    def labeled_erp_report():
-        return labeled_erp_data().report_payload()
+    def labeled_erp_report(version: str | None = Query(None, pattern='^(v1|v2)$')):
+        return labeled_erp_data(version).report_payload()
 
     @app.get('/api/labeled-erp/diagnostics')
-    def labeled_erp_diagnostics():
+    def labeled_erp_diagnostics(version: str | None = Query(None, pattern='^(v1|v2)$')):
         try:
             from labeled_erp.diagnostic_service import read_diagnostics
-            service = labeled_erp_data()
-            return read_diagnostics(root, service.output, service.report_payload())
+            service = labeled_erp_data(version)
+            report = service.report_payload()
+            if report.get('version') == 'sap_ides_context_v2':
+                return {'parent_analysis_id': report['analysis_id'], 'scope_note': 'Post-test diagnostics of development results.',
+                        'tables': [table['post_test_diagnostics'] for table in report['tables']]}
+            return read_diagnostics(root, service.output, report)
         except (ImportError, OSError, ValueError, KeyError, RuntimeError, StopIteration) as exc:
             raise HTTPException(503, f'Etiketli SAP hata incelemesi hazır değil veya değişmiş: {exc}') from exc
 
     @app.get('/api/labeled-erp/examples')
     def labeled_erp_examples(table: str = Query('accounting', pattern='^(accounting|changes)$'),
                               outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
-                              page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
-        return labeled_erp_data().examples(table, outcome, page, page_size)
+                              page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100),
+                              version: str | None = Query(None, pattern='^(v1|v2)$')):
+        return labeled_erp_data(version).examples(table, outcome, page, page_size)
 
     @app.get('/api/labeled-erp/evidence/{table}/{row_id}')
-    def labeled_erp_evidence(table: str, row_id: str):
+    def labeled_erp_evidence(table: str, row_id: str, version: str | None = Query(None, pattern='^(v1|v2)$')):
         if table not in ('accounting', 'changes'):
             raise HTTPException(404, 'Etiketli SAP tablosu bulunamadı.')
         try:
@@ -528,11 +536,42 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         except ImportError as exc:
             raise HTTPException(503, f'Etiketli SAP deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
         try:
-            return labeled_erp_data().evidence(table, row_id)
+            return labeled_erp_data(version).evidence(table, row_id)
         except LabeledRowNotFound:
             raise HTTPException(404, 'Kayıt etiketli SAP kaynağında bulunamadı.') from None
         except KeyError:
             raise HTTPException(404, 'Kayıt etiketli SAP kaynağında bulunamadı.') from None
+
+    def erpsim_context_data():
+        nonlocal erpsim_context_service
+        try:
+            with erpsim_context_lock:
+                if erpsim_context_service is None:
+                    from erpsim_context.service import ErpsimReview
+                    erpsim_context_service = ErpsimReview(root)
+            erpsim_context_service.assert_unchanged()
+            return erpsim_context_service
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, f'ERPsim deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
+
+    @app.get('/api/erpsim-context/report')
+    def erpsim_context_report():
+        return erpsim_context_data().report_payload()
+
+    @app.get('/api/erpsim-context/examples')
+    def erpsim_context_examples(outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
+                               page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100),
+                               model: str = Query('selected', pattern='^(selected|catboost_sqrt|lightgbm_sqrt|extra_trees|tabicl_2)$')):
+        return erpsim_context_data().examples(outcome, page, page_size, model)
+
+    @app.get('/api/erpsim-context/evidence/{document_id}')
+    def erpsim_context_evidence(document_id: str,
+                               model: str = Query('selected', pattern='^(selected|catboost_sqrt|lightgbm_sqrt|extra_trees|tabicl_2)$')):
+        from erpsim_context.service import DocumentNotFound
+        try:
+            return erpsim_context_data().evidence(document_id, model)
+        except DocumentNotFound:
+            raise HTTPException(404, 'Belge etiketli ERPsim değerlendirmesinde bulunamadı.') from None
 
     def expert_procurement_source():
         # A new sample is bound to the new detector. Earlier samples/labels stay
