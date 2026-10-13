@@ -1,6 +1,6 @@
-import { Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useApp } from '@/context/app-state'
+import { useApi } from '@/hooks/use-api'
 import { cn } from '@/lib/utils'
 
 const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[] = [
@@ -15,9 +16,11 @@ const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[
   { to: '/islemler', name: 'İşlemler', icon: ListOrdered },
   { to: '/gercek-veri', name: 'Gerçek veri', icon: Database },
   { to: '/gercek-satis', name: 'Gerçek satış', icon: ShoppingCart },
+  { to: '/uzman-incelemesi', name: 'Uzman doğrulaması', icon: BadgeCheck },
   { to: '/inceleme', name: 'İnceleme', icon: SearchCheck },
   { to: '/mevzuat', name: 'Mevzuat', icon: Scale },
   { to: '/raporlar', name: 'Raporlar', icon: FileChartColumn },
+  { to: '/kapsam', name: 'Anomali kapsamı', icon: ScanSearch },
 ]
 
 function ReviewerDialog() {
@@ -53,7 +56,12 @@ function ReviewerDialog() {
 export function AppShell() {
   const { meta, dataset, setDataset, theme, toggleTheme } = useApp()
   const location = useLocation()
-  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis')
+  const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
+  const reviewOnly = deploymentMode?.review_only === true
+  if (reviewOnly && location.pathname !== '/uzman-incelemesi') {
+    return <Navigate to="/uzman-incelemesi" replace />
+  }
+  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/uzman-incelemesi')
   return (
     <div className="grid min-h-svh grid-cols-1 md:grid-cols-[14.5rem_1fr]">
       <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:border-r md:border-b-0">
@@ -67,7 +75,7 @@ export function AppShell() {
           </span>
         </div>
         <nav className="mt-2 flex gap-1 overflow-x-auto md:flex-col" aria-label="Ana menü">
-          {NAVIGATION.map((item) => (
+          {NAVIGATION.filter((item) => !reviewOnly || item.to === '/uzman-incelemesi').map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

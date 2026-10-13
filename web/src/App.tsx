@@ -6,6 +6,7 @@ import { ErrorBlock, LoadingBlock } from '@/components/primitives'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AppProvider } from '@/context/app-context'
 import { useApp } from '@/context/app-state'
+import { useApi } from '@/hooks/use-api'
 
 const DashboardPage = lazy(() => import('@/pages/dashboard').then((module) => ({ default: module.DashboardPage })))
 const EntryDetailPage = lazy(() => import('@/pages/entry-detail').then((module) => ({ default: module.EntryDetailPage })))
@@ -15,11 +16,17 @@ const ReviewQueuePage = lazy(() => import('@/pages/review-queue').then((module) 
 const TransactionsPage = lazy(() => import('@/pages/transactions').then((module) => ({ default: module.TransactionsPage })))
 const RealDataPage = lazy(() => import('@/pages/real-data').then((module) => ({ default: module.RealDataPage })))
 const SalesRealPage = lazy(() => import('@/pages/sales-real').then((module) => ({ default: module.SalesRealPage })))
+const ExpertReviewPage = lazy(() => import('@/pages/expert-review').then((module) => ({ default: module.ExpertReviewPage })))
+const AnomalyCoveragePage = lazy(() => import('@/pages/anomaly-coverage').then((module) => ({ default: module.AnomalyCoveragePage })))
 
 function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
   const location = useLocation()
-  const independentRealData = ['/gercek-veri', '/gercek-satis'].includes(location.pathname)
+  const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
+  const independentRealData = ['/gercek-veri', '/gercek-satis', '/uzman-incelemesi', '/kapsam'].includes(location.pathname)
+  if (deploymentMode?.review_only && location.pathname !== '/uzman-incelemesi') {
+    return <Navigate to="/uzman-incelemesi" replace />
+  }
   // Real process/sales analyses have their own source and model artifacts.
   if (metaError && !meta && !independentRealData) {
     return (
@@ -36,6 +43,8 @@ function Pages() {
           <Route path="islemler" element={<TransactionsPage />} />
           <Route path="gercek-veri" element={<RealDataPage />} />
           <Route path="gercek-satis" element={<SalesRealPage />} />
+          <Route path="uzman-incelemesi" element={<ExpertReviewPage />} />
+          <Route path="kapsam" element={<AnomalyCoveragePage />} />
           <Route path="inceleme" element={<ReviewQueuePage />} />
           <Route path="inceleme/:entryId" element={<EntryDetailPage />} />
           <Route path="mevzuat" element={<LegislationPage />} />
