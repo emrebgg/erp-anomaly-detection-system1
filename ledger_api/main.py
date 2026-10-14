@@ -117,7 +117,7 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     labeled_erp_lock = threading.Lock()
     labeled_erp_services = {}
     erpsim_context_lock = threading.Lock()
-    erpsim_context_service = None
+    erpsim_context_services = {}
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -542,36 +542,47 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         except KeyError:
             raise HTTPException(404, 'Kayıt etiketli SAP kaynağında bulunamadı.') from None
 
-    def erpsim_context_data():
-        nonlocal erpsim_context_service
+    def erpsim_context_data(version=None):
+        version_key = version or 'v1'
         try:
             with erpsim_context_lock:
-                if erpsim_context_service is None:
+                service = erpsim_context_services.get(version_key)
+                if service is None:
                     from erpsim_context.service import ErpsimReview
-                    erpsim_context_service = ErpsimReview(root)
-            erpsim_context_service.assert_unchanged()
-            return erpsim_context_service
+                    # Keep the historical one-argument construction for v1
+                    # callers and test doubles; newer studies are explicit opt-ins.
+                    service = ErpsimReview(root) if version_key == 'v1' else ErpsimReview(root, version_key)
+                    erpsim_context_services[version_key] = service
+            service.assert_unchanged()
+            return service
         except (ImportError, OSError, ValueError, KeyError, RuntimeError) as exc:
             raise HTTPException(503, f'ERPsim deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
 
     @app.get('/api/erpsim-context/report')
-    def erpsim_context_report():
-        return erpsim_context_data().report_payload()
+    def erpsim_context_report(version: str | None = Query(None, pattern='^(v1|v2|v3)$')):
+        return erpsim_context_data(version).report_payload()
 
     @app.get('/api/erpsim-context/examples')
     def erpsim_context_examples(outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
                                page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100),
-                               model: str = Query('selected', pattern='^(selected|catboost_sqrt|lightgbm_sqrt|extra_trees|tabicl_2)$')):
-        return erpsim_context_data().examples(outcome, page, page_size, model)
+                               model: str = Query('selected', pattern='^(selected|[A-Za-z0-9_]{1,80})$'),
+                               version: str | None = Query(None, pattern='^(v1|v2|v3)$')):
+        try:
+            return erpsim_context_data(version).examples(outcome, page, page_size, model)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
 
     @app.get('/api/erpsim-context/evidence/{document_id}')
     def erpsim_context_evidence(document_id: str,
-                               model: str = Query('selected', pattern='^(selected|catboost_sqrt|lightgbm_sqrt|extra_trees|tabicl_2)$')):
+                               model: str = Query('selected', pattern='^(selected|[A-Za-z0-9_]{1,80})$'),
+                               version: str | None = Query(None, pattern='^(v1|v2|v3)$')):
         from erpsim_context.service import DocumentNotFound
         try:
-            return erpsim_context_data().evidence(document_id, model)
+            return erpsim_context_data(version).evidence(document_id, model)
         except DocumentNotFound:
             raise HTTPException(404, 'Belge etiketli ERPsim değerlendirmesinde bulunamadı.') from None
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
 
     def expert_procurement_source():
         # A new sample is bound to the new detector. Earlier samples/labels stay
