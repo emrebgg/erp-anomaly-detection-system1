@@ -10,6 +10,10 @@ Muhasebe fişlerini, satın alma olay günlüklerini ve satış siparişlerini k
 
 Yeni **Etiketli ERPsim** (`/etiketli-erpsim`) ekranında bütün adaylar, senaryo bazlı kaçırmalar, güven aralıkları, 17.087 negatif belgedeki yanlış alarmlar ve kaynak belge satırları incelenir. Model seçimi yalnız araştırma filtresidir; deneyde doğrulamayla seçilen model ve eşikler değişmez. Windows metin kodlaması hatası için ayrı UTF-8 paketi oluşturuldu; model/tahmin/etiket dosyaları aynı byte'larla korunur. Ayrıntı ve tekrar üretim: [ERP_SIM_CONTEXT_VALIDATION.md](ERP_SIM_CONTEXT_VALIDATION.md).
 
+**14 Ekim ERPsim geliştirmesi:** muhasebe belgesi pilotunda hesap bağlamı ve satır öğrenicileri eklendi. v2'de altı öğrenici/dokuz aday karşılaştırıldı; OOF seçiminin F1'i **0,5143**, önceki güçlü modelin **0,5405** değerini geçmedi. [Hesap ve satır modeli raporu](ERP_SIM_ACCOUNT_V2.md) tüm adayları ve kaçırılan senaryoları içerir. Geniş kaynak/hesap alanlı v3'ün OOF seçimi **12 TP / 9 FP / 6 FN**, F1 **0,6154** verdi; AP düştüğü için önceden belirlenen kabul kapısı yine geçilmedi. Önceden görülmüş stres koşusunda seçilen model **7 TP / 2 FP / 7 FN**, **%77,78 precision / %50 recall** verdi. Bunlar simülasyon sonuçlarıdır; başarılı üretim yükseltmesi veya yeni kör test olarak sunulmaz. Tam sonuçlar ve tekrar üretim [v3 raporunda](ERP_SIM_SOURCE_V3.md); varsayılan v1 ve önceki bütün deneyler korunur.
+
+Sürüm seçimiyle belge/satır modelleri ayrı incelenir. Satır adayında belge skoruna katkı veren bir veya iki kaynak kayıt ve odak satırın gerçek model girdileri gösterilir. Rapor sayıları kaynak etiketleri ve tahminlerden tekrar hesaplanır; dosya özetleriyle birlikte dondurulmuş protokol de doğrulanır. Bu alanlar nedensel/LLM açıklaması değildir. Yüksek precision ve recall hedefi, bağımsız şirket verisinde doğrulanmış bir iddia değildir.
+
 **13 Ekim 2026:** BPI 2019'un tamamında girdi yeterliliği, yerel olay geçişleri ve koşullu süre dağılımları eklendi. Yeni katman **10.939**, önceki modellerle birleşim **14.975 inceleme adayı** üretti; gerçek anomali doğrulaması değildir. 520 kontrollü pakette 80 sıra hatası ve 80 eksik geçmiş bulgusu doğru ayrıldı; 160 kapsam sorunu tanındı. Uzun aralık ailesinde 26/40 aday vardır; kısa aralık ailesi **0/40** ile açık kalır. Bağımsız kaynak etiketleri olmadığı için **gerçek precision/recall hâlâ hesaplanmaz**. Yeni analize bağlı 240 kalemlik uzman örneklemi, uzlaşma ve ağırlıklı değerlendirme ekranı hazırdır. Ayrıntı ve başarısız senaryolar: [13 Ekim doğrulaması](VALIDATION_2026-10-13.md).
 
 Yeni ekranlar: **Anomali kapsamı** (`/kapsam`), **Gerçek Veri → Geniş kapsamlı inceleme** (`/gercek-veri`), **Uzman doğrulaması** (`/uzman-incelemesi`). Kaynak alanları eksik olan mükerrer fatura, onay limiti bölme, satıcı yaptırımı ve Türk mevzuatı kontrolleri uygulanmış gibi gösterilmez.
@@ -68,6 +72,34 @@ Linux/macOS için `.venv/bin/python` ile aşağıdaki Python komutlarını, web 
 9. **Türlendirilmiş bulgular:** gerçek kaynak kaydını sorgulayın; sonra kontrollü örneklerden tekrarlanan kalem/çözülemeyen referans veya yanlış olay sırasını seçin. Aynı üründen farklı kalemler ve izin verilen fatura sırası gibi zor kontrollerin kesin hata üretmediğini gösterin. Kontrollü demo gerçek hile doğrulaması değildir.
 
 Hazır muhasebe örneği daha önce değerlendirilmiş H1'den gelir; yeni kör test değildir. Otomatik rapor: `python project_report.py` → `outputs/HOCA_PROTOTIP_RAPORU.md`.
+
+## Etiketli ERPsim muhasebe pilotunu ayrı kurma
+
+Bu yol CPU'da çalışır; LLM, Laya, Torch ve TabICL kurulumu gerektirmez. Temiz klonda Python bağımlılıklarını kurduktan sonra:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 prepare_erpsim_account.py
+.\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_v2
+.\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_v3 --output outputs/erpsim_source_v3_complete
+.\run_web.ps1 -Rebuild
+# v2: http://127.0.0.1:8000/etiketli-erpsim?version=v2
+# v3: http://127.0.0.1:8000/etiketli-erpsim?version=v3
+```
+
+Hazırlama yalnız yayıncı verisini ve önceki kıyasın üç metadata dosyasını getirir; eski v1 ağırlıklarını kurmaz. v3, yeni v2'nin geliştirme çıktısını da bağladığı için komut sırası önemlidir. Git'teki rapor özetleri çalıştırılabilir model paketi değildir. Ham veri, kaynak etiket satırları, tahminler ve ağırlıklar yerelde tutulur. Tamamlanan çıktılar değişmez; tekrar çağrı bütünlüğü doğrular. Eğitim uzun sürebilir; yarım deneyi yeni bir çıktı sürümüyle tamamlayın. Bu çalışma alanındaki kesilmiş v3 devamı ve bağımsız yeniden fit denetimi [v3 raporunda](ERP_SIM_SOURCE_V3.md) açıklanır.
+
+Hocaya `Etiketli ERPsim` ekranında OOF geliştirme kıyasını, TP/FP/FN belgelerini ve kaynak satırlarını gösterin. Model filtresi yalnız inceleme içindir; önceden seçilmiş model/eşik değişmez. Gerçek şirketlerde aynı başarının elde edildiği veya tüm anomali türlerinin tanındığı sonucu çıkarılamaz. Daha ileri aşamanın ölçülebilir şartı yeni bağımsız etiketli veri veya kör uzman değerlendirmesidir.
+
+Tamamlanmış yerel paketlerde ek doğrulama:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m erpsim_context.audit_v3
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_erpsim_source_artifacts_v3.py tests/test_erpsim_account_artifacts.py
+cd web
+npm run smoke:erpsim-account -- http://127.0.0.1:8000
+```
+
+Bağımsız denetim üç katın normal referanslarını ve bütün sınıflandırıcılarını yeniden fit eder; OOF olasılıklarını kayıtlı sonuçlarla karşılaştırır ve ayrı rapor yazar. Tarayıcı kontrolü bütün v2/v3 adaylarının rapor, örnek, satır birleştirme ve belge kanıtını; sürüm değiştirmeyi ve mobil yerleşimi yalnız GET istekleriyle sınar.
 
 ## Kaynaklar ve doğru yorum
 
