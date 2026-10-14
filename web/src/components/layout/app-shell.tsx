@@ -23,6 +23,7 @@ const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[
   { to: '/kapsam', name: 'Anomali kapsamı', icon: ScanSearch },
   { to: '/etiketli-erp', name: 'Etiketli SAP deneyi', icon: FlaskConical },
   { to: '/etiketli-erpsim', name: 'Etiketli ERPsim', icon: FileSearch },
+  { to: '/hoca-demo', name: 'Toplantı demosu', icon: FileChartColumn },
 ]
 
 function ReviewerDialog() {
@@ -63,7 +64,7 @@ export function AppShell() {
   if (reviewOnly && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
-  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/uzman-incelemesi') || location.pathname.startsWith('/etiketli-erp')
+  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/uzman-incelemesi') || location.pathname.startsWith('/etiketli-erp') || location.pathname.startsWith('/hoca-demo')
   return (
     <div className="grid min-h-svh grid-cols-1 md:grid-cols-[14.5rem_1fr]">
       <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:border-r md:border-b-0">

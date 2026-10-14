@@ -47,6 +47,7 @@ Arayüz sayfaları: genel bakış, işlemler/CSV analizi, gerçek satın alma ve
 | `npm run smoke:safe` | `smoke` ile aynı salt okunur smoke |
 | `npm run smoke:live` | Gerçek API ile gerçek veri kanıtı ve CSV/sağlanan-geçmiş yükleme smoke'u |
 | `npm run smoke:legacy` | İnceleme kararı yazıp silen ve kalıcı analiz yükleyen eski uçtan uca smoke |
+| `npm run smoke:teacher-demo` | Gerçek ERPsim v4 sonuçları, birleşim kanıtı, toplantı akışı ve mobil görünüm; yalnız GET |
 
 Salt okunur smoke gerçek Microsoft Edge kullanır ancak API çağrılarını tarayıcı içinde mock'lar; sunucuya inceleme kararı veya yükleme göndermez:
 
@@ -98,6 +99,18 @@ Remove-Item Env:LEDGER_SMOKE_ALLOW_MUTATIONS
 | `src/index.css` | Tema ve grafik renk belirteçleri |
 
 `/gercek-satis` SAP SALT'ın sabit modeli/kuvvetli kaynak bağlarıyla çalışır; muhasebe modelinin hazırlanması şart değildir. Önce kökte `python salt_real.py` çalıştırın. `/gercek-veri` sayfasındaki ek süreç paneli için `python -m procurement.sequence --root . --output outputs/bpi2019_sequence_v2` gerekir. Eksik modeller kendi panelinde hata/yeniden deneme gösterir.
+
+## Toplantı ekranı
+
+`/hoca-demo?version=v4` üç adımda muhasebe belgesi pilotunu sunar: deney kapsamı, OOF/stres ölçümleri ve TP/FP/FN/TN kaynak kanıtı. Sürüm düğmeleri v2/v3/v4 arasında geçer; `/etiketli-erpsim?version=v4` bütün adayların ayrıntılı raporudur. v4 bileşenlerinin kendi alarm kararları birleşik kararın yanında ayrı gösterilir. Yayıncı etiketi model kararı değildir; skor kalibre edilmiş hile olasılığı veya nedensel açıklama değildir. Veri SAP ERPsim oyun simülasyonudur, `fraud_3` daha önce görülmüştür.
+
+Önce kökteki README'de verilen hazırlama → v2 → v3 → v4 sırasını tamamlayıp `run_web.ps1 -Rebuild` çalıştırın. Salt okunur gerçek Edge kontrolü:
+
+```powershell
+npm run smoke:teacher-demo -- http://127.0.0.1:8000 --screenshots
+```
+
+Kontrol bütün v4 adaylarının örnek/kanıt yanıtlarını, gerçek skor birleşimini, sürüm geçişini ve 390 px görünümü sınar. Tarayıcıda dar kapsamlı sahte 503 yanıtları, eski önbellek verisinin doğrulama hatasında gizlendiğini sınar; sunucu dosyalarını değiştirmez. Ekran görüntüleri kökteki `outputs/` dizinine yazılır. [Toplantı rehberi](../HOCA_TOPLANTI_REHBERI.md) ve [v4 yöntem raporu](../ERP_SIM_FUSION_V4.md).
 
 Yeni salt okunur kontrol: `npm run smoke:real -- http://127.0.0.1:8000`. Gerçek satış başlık/kalemleri, 180 siparişlik kör örneklem ve yeni BPI adayının olay kanıtını kontrol eder; karar veya yükleme yazmaz. Bütünlük için servis kaynak/meta hash'lerini doğrular. Uzman arayüzü erişim rolleri sağlamaz; aday kuyruğu ile kör örnekleme aynı kullanıcı erişebilir.
 

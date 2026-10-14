@@ -553,36 +553,48 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
                     # callers and test doubles; newer studies are explicit opt-ins.
                     service = ErpsimReview(root) if version_key == 'v1' else ErpsimReview(root, version_key)
                     erpsim_context_services[version_key] = service
-            service.assert_unchanged()
             return service
         except (ImportError, OSError, ValueError, KeyError, RuntimeError) as exc:
             raise HTTPException(503, f'ERPsim deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
 
+    def erpsim_context_result(service, method, *args):
+        # Public review methods verify all hashes immediately before serving.
+        # Avoid a second full lineage hash in the cache lookup above.
+        try:
+            return getattr(service, method)(*args)
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, f'ERPsim deneyi hazır değil veya bütünlüğü doğrulanamadı: {exc}') from exc
+
+    def erpsim_context_model(service, model):
+        try:
+            return service.inspect_model(model)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
     @app.get('/api/erpsim-context/report')
-    def erpsim_context_report(version: str | None = Query(None, pattern='^(v1|v2|v3)$')):
-        return erpsim_context_data(version).report_payload()
+    def erpsim_context_report(version: str | None = Query(None, pattern='^(v1|v2|v3|v4)$')):
+        return erpsim_context_result(erpsim_context_data(version), 'report_payload')
 
     @app.get('/api/erpsim-context/examples')
     def erpsim_context_examples(outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
                                page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100),
                                model: str = Query('selected', pattern='^(selected|[A-Za-z0-9_]{1,80})$'),
-                               version: str | None = Query(None, pattern='^(v1|v2|v3)$')):
-        try:
-            return erpsim_context_data(version).examples(outcome, page, page_size, model)
-        except ValueError as exc:
-            raise HTTPException(422, str(exc)) from exc
+                               version: str | None = Query(None, pattern='^(v1|v2|v3|v4)$')):
+        service = erpsim_context_data(version)
+        name = erpsim_context_model(service, model)
+        return erpsim_context_result(service, 'examples', outcome, page, page_size, name)
 
     @app.get('/api/erpsim-context/evidence/{document_id}')
     def erpsim_context_evidence(document_id: str,
                                model: str = Query('selected', pattern='^(selected|[A-Za-z0-9_]{1,80})$'),
-                               version: str | None = Query(None, pattern='^(v1|v2|v3)$')):
+                               version: str | None = Query(None, pattern='^(v1|v2|v3|v4)$')):
         from erpsim_context.service import DocumentNotFound
+        service = erpsim_context_data(version)
+        name = erpsim_context_model(service, model)
         try:
-            return erpsim_context_data(version).evidence(document_id, model)
+            return erpsim_context_result(service, 'evidence', document_id, name)
         except DocumentNotFound:
             raise HTTPException(404, 'Belge etiketli ERPsim değerlendirmesinde bulunamadı.') from None
-        except ValueError as exc:
-            raise HTTPException(422, str(exc)) from exc
 
     def expert_procurement_source():
         # A new sample is bound to the new detector. Earlier samples/labels stay

@@ -203,7 +203,7 @@ def test_v1_default_and_version_caches_are_isolated_and_selection_is_immutable(t
         v2_report = client.get("/api/erpsim-context/report?version=v2")
         explicit_v1 = client.get("/api/erpsim-context/report?version=v1")
         inspected = client.get("/api/erpsim-context/evidence/fraud_3%3Adoc%3A1?version=v2&model=row_account_xgb_max")
-        bad_version = client.get("/api/erpsim-context/report?version=v4")
+        bad_version = client.get("/api/erpsim-context/report?version=v5")
         unknown_model = client.get("/api/erpsim-context/examples?version=v2&model=not_a_candidate")
 
     assert default.status_code == explicit_v1.status_code == v2_report.status_code == inspected.status_code == 200
