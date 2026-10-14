@@ -125,3 +125,29 @@ Seçilen model üç satın alma/komisyon senaryosunda hiç belge yakalamadı. Bu
 | `row_source_account_cb_top2` | 6 |
 
 Rapor, plan, dondurma ve geliştirme seçimi özetleri `docs/benchmarks/erpsim_source_v3_complete/` altında tutulur. Bu klasör yerel veri/model paketinin yerine geçmez; ham kaynak, tahmin/etiket Parquet ve ağırlıklar Git dışındadır.
+
+### Geliştirmedeki senaryo desteği
+
+Kaçırmalar incelenirken geliştirme kaynağı da tekrar sayıldı. Aşağıdaki adlar yayıncıdaki ham etiketlerdir; `fraud_1` ve `fraud_2` farklı yazım kullanır. Bunlar model girdisi değildir ve burada yeni bir eşik/model ayarı yapılmaz.
+
+| Koşu | Ham pozitif etiket | Pozitif belge | Pozitif kaynak satırı |
+|---|---|---:|---:|
+| fraud_1 | Corporate Injury | 2 | 14 |
+| fraud_1 | Invoice Kickback 1 | 2 | 4 |
+| fraud_1 | Larceny 1 | 1 | 2 |
+| fraud_1 | Larceny 2 | 1 | 4 |
+| fraud_2 | Corporate_Injury_I | 1 | 4 |
+| fraud_2 | Invoice_Kickback_I | 2 | 6 |
+| fraud_2 | Invoice_Kickback_II | 2 | 18 |
+| fraud_2 | Larceny_I | 1 | 2 |
+| fraud_2 | Larceny_II | 2 | 4 |
+| fraud_2 | Larceny_III | 2 | 10 |
+| fraud_2 | Larceny_IV | 2 | 6 |
+
+Stres koşusundaki yedi ham senaryo etiketi geliştirmedeki `fraud_2` içinde de vardır. Kaçırılan üç tür için “eğitimde hiç yoktu” açıklaması doğru değildir. Bununla birlikte her ham türün yalnız bir veya iki belgelik desteği vardır; üç kat yalnız pozitif/negatif belgeye göre ayrılmıştır ve her türün her eğitim katında bulunması garanti değildir. Bu gözlem sınırlı desteği gösterir; kaçırmanın tek nedenini kanıtlamaz.
+
+## Bağımsız yeniden eğitim denetimi
+
+Üç katın normal referansları geliştirme kaynağından yeniden öğrenildi ve **12 sınıflandırıcı bağımsız yeniden fit edildi**. Bütün katların doğrulama olasılıkları, altı belgesel OOF aday skoru ve iki ham satır OOF sütunu kayıtlı sonuçlarla eşleşti. En büyük mutlak fark **0**; kontrol toleransı `1e-12`. Kod/kaynak/ağırlık özetleri başlangıç ve bitişte aynı kaldı. Denetim stres verisini yüklemedi; model/eşik seçmedi ve deney dosyalarını değiştirmedi. Bu kontrol ölçümlerin tekrar üretimini doğrular, gerçek şirket başarısı veya kabul kapısının geçilmesi anlamına gelmez.
+
+Bağımsız denetim kaydı: `docs/benchmarks/erpsim_source_v3_refit_audit/report.json`; bu dosyanın SHA-256 değeri `report.sha256` içinde tutulur.

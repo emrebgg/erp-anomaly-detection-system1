@@ -36,6 +36,14 @@ Tamamlanan v3 paketi için **7 kontrol geçti**: geliştirmeden yeniden model/e�
 
 Arayüz build ve lint komutları geçti. Lint, mevcut üç UI bileşeninde Fast Refresh uyarısı veriyor; yeni hata yok. Yerel API v1 ve v2 raporları yeni kaynak/ölçüm kontrollerinden geçti. Gerçek Edge tarayıcı kontrolü de geçti: üç sürüm, dokuz v2 ve altı v3 adayının sonuç sayıları/örnekleri/kaynak kanıtı, maksimum/iki satır birleştirmesi, sürüm değişiminde temizlenen seçim, mobil taşma ve doğrudan sürüm bağlantısı. Kontrol yalnız GET/HEAD istekleri kullandı; karar veya yükleme yazmadı. Bağımsız yeniden fit denetimi simülasyonun geliştirme kayıtlarında yapılır; gerçek şirket doğruluk ölçümü değildir.
 
+GitHub Linux CI'de **517 test geçti / 118 atlandı / 1 uyarı**. Web build/lint ve güvenlik kontrolü de geçti. Veri/ağırlık paketleri depoda bulunmadığı için kaynak/paket gerektiren kontroller CI'de atlanır; bu sonuç yerelde yapılan v2/v3 model tekrar üretiminin yerine geçmez.
+
 ## Aşama 2'ye geçiş sınırı
 
 System 2 için kaynak kanıtı hazırlanmıştır; tespit hedefi henüz sağlanmadı. Sıradaki bilimsel adım, modeli ve kabul ölçütlerini sabitleyip bağımsız etiketli zaman/şirket grubunda veya kör uzman değerlendirmesinde sınamaktır. Yalnız 18 geliştirme pozitifiyle daha çok model denemek yeni başarı kanıtı sağlamaz. Mevzuat gerekçelendirmesi için ayrı alanlar ve uzman tarafından doğrulanmış kurallar gerekir.
+
+## Bağımsız yeniden eğitim denetimi
+
+Üç katın normal referansları geliştirme kaynağından yeniden öğrenildi ve **12 sınıflandırıcı bağımsız yeniden fit edildi**. Bütün katların doğrulama olasılıkları, altı belgesel OOF aday skoru ve iki ham satır OOF sütunu kayıtlı sonuçlarla eşleşti. En büyük mutlak fark **0**; kontrol toleransı `1e-12`. Kod/kaynak/ağırlık özetleri başlangıç ve bitişte aynı kaldı. Denetim stres verisini yüklemedi; model/eşik seçmedi ve deney dosyalarını değiştirmedi. Bu kontrol ölçümlerin tekrar üretimini doğrular, gerçek şirket başarısı veya kabul kapısının geçilmesi anlamına gelmez.
+
+Bağımsız denetim kaydı: `docs/benchmarks/erpsim_source_v3_refit_audit/report.json`; bu dosyanın SHA-256 değeri `report.sha256` içinde tutulur.
