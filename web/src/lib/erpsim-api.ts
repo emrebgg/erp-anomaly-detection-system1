@@ -1,5 +1,5 @@
 export type ErpsimOutcome = 'tp' | 'fp' | 'fn' | 'tn'
-export type ErpsimVersion = 'v1' | 'v2' | 'v3'
+export type ErpsimVersion = 'v1' | 'v2' | 'v3' | 'v4'
 
 export interface ErpsimMetric {
   precision: number | null
@@ -12,6 +12,7 @@ export interface ErpsimMetric {
   tn: number
   alarms: number
   records: number
+  both_90_targets_met?: boolean
   precision_interval95: [number, number] | null
   recall_interval95: [number, number] | null
 }
@@ -66,6 +67,8 @@ export interface ErpsimReport {
     strategy?: string
   }
   learner_specs?: Record<string, ['document' | 'row', boolean, string]>
+  fusion_specs?: Record<string, { operation: 'mean' | 'max'; members: string[] }>
+  parent_analyses?: Record<string, { analysis_id: string; output: string }>
   candidates: string[]
 }
 
@@ -106,10 +109,18 @@ export interface ErpsimEvidence {
   positive_scenarios: string[]
   model_scores: Record<string, ErpsimModelScore>
   feature_values: Record<string, unknown>
-  model_input_unit?: 'source_row' | 'document'
+  model_input_unit?: 'source_row' | 'document' | 'ensemble'
   focus_record_id?: string | null
   contributing_record_ids?: string[]
-  pooling_rule?: 'max' | 'top_two_mean' | 'document'
+  pooling_rule?: 'max' | 'top_two_mean' | 'document' | 'mean'
+  component_evidence?: {
+    key: string; version: ErpsimVersion; model: string; score: number;
+    active_in_fusion: boolean;
+    parent_analysis_id: string; parent_threshold: number; parent_flag: boolean;
+    model_input_unit: 'source_row' | 'document'; pooling_rule: 'max' | 'top_two_mean' | 'document';
+    focus_record_id?: string | null; contributing_record_ids: string[];
+    feature_values: Record<string, unknown>;
+  }[]
   source_rows_total: number
   source_rows: (Record<string, unknown> & { inspection_score?: number | null })[]
   scope_note: string

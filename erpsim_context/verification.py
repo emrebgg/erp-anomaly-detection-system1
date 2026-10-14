@@ -9,6 +9,7 @@ from .integrity_v2 import read, verify as verify_immutable
 _PROTOCOL_KEYS = (
     "evaluation_status", "primary_unit", "folds", "model_selection", "threshold_selection",
     "feature_fit", "row_training", "pooling", "promotion_gate", "tabicl_context_limit",
+    "fusion_calibration", "parent_replay",
 )
 _REPORT_FREEZE_FIELDS = {
     "candidates": "candidates",
@@ -20,6 +21,11 @@ _REPORT_FREEZE_FIELDS = {
     "account_schema": "account_schema",
     "environment": "environment",
     "resume_metadata": "resume_metadata",
+    "fusion_specs": "fusion_specs",
+    "parent_analyses": "parent_analyses",
+    "development_replay": "development_replay",
+    "development_preflight": "development_preflight",
+    "new_classifier_fits": "new_classifier_fits",
 }
 
 
