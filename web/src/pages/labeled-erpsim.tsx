@@ -183,7 +183,7 @@ function EvidencePanel({ documentId, model, version }: { documentId: string | nu
   const state = useApi<ErpsimEvidence>(documentId ? erpsimEvidenceUrl(documentId, model, version) : null)
   if (!documentId) return <p className="text-sm text-muted-foreground">Belge kanıtını görmek için sonuç listesinden belge seçin.</p>
   return (
-    <Loadable state={state} rows={5}>
+    <Loadable state={{ ...state, data: state.error ? undefined : state.data }} rows={5}>
       {(evidence) => <EvidenceView evidence={evidence} />}
     </Loadable>
   )
@@ -211,6 +211,14 @@ function EvidenceView({ evidence }: { evidence: ErpsimEvidence }) {
       </div>
       <div>
         <h3 className="mb-2 text-sm font-semibold">{inputHeading}</h3>
+        {evidence.component_evidence && <div className="mb-3 space-y-2">
+          <p className="text-xs text-muted-foreground">Belge skoru, bileşen skorlarının {evidence.pooling_rule === 'mean' ? 'ortalaması' : 'en yüksek değeri'} ile oluşur. Bileşenlerin kendi eşikleri birleşim eşiğinden ayrıdır.</p>
+          {evidence.component_evidence.map((item) => <details key={item.key} className="rounded-lg border p-3">
+            <summary className="cursor-pointer break-all text-sm font-medium">{item.version.toUpperCase()} · {item.model} · skor {decimal(item.score, 5)}{item.active_in_fusion ? ' · birleşime katkı veren' : ''}</summary>
+            <p className="mt-2 text-xs text-muted-foreground">Bileşenin kendi eşiği {decimal(item.parent_threshold, 5)} · {item.parent_flag ? 'alarm' : 'alarm yok'}. Satır kayıtları: {item.contributing_record_ids.join(', ') || 'Belge özeti kullanılır'}. Girdiler nedensel açıklama değildir.</p>
+            <div className="mt-2"><DataGrid values={item.feature_values} /></div>
+          </details>)}
+        </div>}
         {evidence.model_input_unit === 'document' && <p className="mb-2 text-xs text-muted-foreground">Gösterilen girdiler belgenin tamamını özetler.</p>}
         {evidence.model_input_unit === 'source_row' && <p className="mb-2 text-xs text-muted-foreground">Belge skoru {evidence.pooling_rule === 'top_two_mean' ? 'en yüksek iki satır skorunun ortalaması' : 'en yüksek satır skoru'} ile oluşturulur. Gösterilen girdiler en yüksek skorlu kayda aittir; nedensel açıklama değildir. Katkı veren kayıtlar: {evidence.contributing_record_ids?.join(', ')}.</p>}
         <details className="rounded-lg border p-3">
@@ -238,7 +246,7 @@ function EvidenceView({ evidence }: { evidence: ErpsimEvidence }) {
 export function LabeledErpsimPage() {
   const [version, setVersion] = useState<ErpsimVersion>(() => {
     const requested = new URLSearchParams(window.location.search).get('version')
-    return requested === 'v2' || requested === 'v3' ? requested : 'v1'
+    return requested === 'v2' || requested === 'v3' || requested === 'v4' ? requested : 'v1'
   })
   const [outcome, setOutcome] = useState<ErpsimOutcome>('fn')
   const [model, setModel] = useState('selected')
@@ -270,10 +278,11 @@ export function LabeledErpsimPage() {
             <SelectItem value="v1">Belge bağlamı v1</SelectItem>
             <SelectItem value="v2">Hesap ve satır modeli v2</SelectItem>
             <SelectItem value="v3">Geniş kaynak ve hesap modeli v3</SelectItem>
+            <SelectItem value="v4">Sabit model birleşimi v4</SelectItem>
           </SelectContent>
         </Select>
       </Section>
-      <Loadable state={reportState} rows={6}>
+      <Loadable state={{ ...reportState, data: reportState.error ? undefined : reportState.data }} rows={6}>
         {(report) => (
           <>
             <Section title="Deney protokolü" description={report.scope_note}>
@@ -335,7 +344,7 @@ export function LabeledErpsimPage() {
                 <span className="text-xs text-muted-foreground">Bu seçim inceleme filtresidir; doğrulamada seçilen deney modelini değiştirmez.</span>
                 <span className="text-xs text-muted-foreground">Yayıncı etiketi, gerçek şirket doğrulaması değildir.</span>
               </div>
-              <Loadable state={examplesState} rows={4}>
+              <Loadable state={{ ...examplesState, data: examplesState.error ? undefined : examplesState.data }} rows={4}>
                 {(result) => (
                   <>
                     <p className="mb-3 text-xs text-muted-foreground">İncelenen model: <strong>{result.model}</strong> · deneyin OOF seçimi ve eşikleri değişmez.</p>
@@ -349,7 +358,7 @@ export function LabeledErpsimPage() {
               </Loadable>
               <div className="mt-5 border-t pt-5">
                 <div className="mb-3 flex items-center gap-2"><FileSearch className="size-4 text-muted-foreground" aria-hidden /><h3 className="text-sm font-semibold">Kaynak kanıtı</h3></div>
-                <EvidencePanel documentId={selected} model={model} version={version} />
+                {!examplesState.error && <EvidencePanel documentId={selected} model={model} version={version} />}
               </div>
             </Section>
             <p className="flex items-center gap-2 text-xs text-muted-foreground"><FlaskConical className="size-3.5" aria-hidden />Simülasyon etiketleri yöntem geliştirme ve stres değerlendirmesi içindir; gerçek şirket hilesi veya hukuki ihlal kanıtı değildir.</p>

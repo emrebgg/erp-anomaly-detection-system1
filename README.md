@@ -2,6 +2,10 @@
 
 Muhasebe fişlerini, satın alma olay günlüklerini ve satış siparişlerini kendi veri şemalarıyla inceleyen araştırma prototipi. Etiketli muhasebe deneyi, gerçek BPI satın alma logu ve gerçek SAP satış analizi ayrı modeller/sonuçlardır. System 2/LLM ve Türk mevzuatı gerekçelendirmesi sonraki aşamadır. Ayrıntı: [KAPSAM.md](KAPSAM.md).
 
+**Toplantı için yeni gösterim:** [Toplantı demosu](http://127.0.0.1:8000/hoca-demo?version=v4), kapsam → model ölçümü → kaynak belge akışını tek ekranda sunar. SAP ERPsim muhasebe pilotundaki v4, hesap ve kaynak modellerinin önceden belirlenmiş 12 skor birleşimini karşılaştırır. OOF geliştirmede seçilen `four_max`, **13 TP / 12 FP / 5 FN**; **%52 precision / %72,22 recall** verdi. Önceden görülmüş `fraud_3` koşusunda **7 TP / 2 FP / 7 FN**, **%77,78 precision / %50 recall** elde edildi. Seçilen v3 ile stres tespit sayıları aynı; sıralama AP'si **0,5532 → 0,7124** oldu. Bu, eşikte daha fazla anomali bulunduğu veya %90 hedefinin sağlandığı anlamına gelmez. Veri yayıncı etiketli oyun simülasyonudur. [5–8 dakikalık toplantı rehberi](HOCA_TOPLANTI_REHBERI.md), [v4 yöntem ve tüm sonuçlar](ERP_SIM_FUSION_V4.md), [doğrulama kaydı](VALIDATION_2026-10-14_FUSION.md).
+
+Bileşen skorları, kendi eşikleri, birleşime katkı veren satırlar ve ham kaynak alanları belgede birlikte gösterilir. API her yanıttan önce dosya bütünlüğünü doğrular; doğrulama hatasında toplantı ekranı eski sonuçları göstermez. v4 ayrı bir araştırma sürümüdür; varsayılan `/etiketli-erpsim` v1 olarak kalır. Geliştirme kapısının geçmesi üretim uygunluğu değildir; gerçek şirket başarısı için bağımsız etiket veya kör uzman incelemesi gerekir.
+
 **Yeni etiketli SAP deneyi:** yayıncının SAP IDES muhasebe ve değişiklik tabloları indirildi (48.160 + 50.320 satır). Satın alma şablonları birlikte ayrılarak üç model karşılaştırıldı. Ayrılmış testte seçili modeller muhasebe için **%27,75 precision / %41,41 recall**, değişiklik için **%46,24 / %56,58** verdi; yüksek başarı hedefi sağlanmadı. Kaynak **etiketli simülasyondur**; gerçek şirket precision/recall ölçümü değildir. Bütün yanlış alarm ve kaçırılan satırlar yeni **Etiketli SAP deneyi** (`/etiketli-erp`) ekranında incelenir. Protokol, tüm model sonuçları ve sınırlamalar: [LABELED_SAP_VALIDATION.md](LABELED_SAP_VALIDATION.md). Hazırlama: `python -m labeled_erp.pipeline`.
 
 **SAP bağlam karşılaştırması:** muhasebe belgesi ve değişiklik belgesi özellikleriyle CatBoost, LightGBM, ExtraTrees ve eşit ağırlıklı topluluk karşılaştırıldı. Önceki test sonuçlarının görüldüğü bu geliştirme deneyinde doğrulamada seçilen modelin başarısı artmadı; **v1 varsayılan olarak korunuyor**. `/etiketli-erp` ekranındaki sürüm seçimi, v2'nin bütün FP/FN kayıtlarını ve beş katlı şablon değerlendirmesini açar. Testte daha iyi görünen bir aday sonuçtan sonra seçilmiş değildir. Yöntem, kötü genelleşen katlar ve tam sonuçlar: [LABELED_SAP_CONTEXT_V2.md](LABELED_SAP_CONTEXT_V2.md).
@@ -63,6 +67,8 @@ Linux/macOS için `.venv/bin/python` ile aşağıdaki Python komutlarını, web 
 
 ## Hocaya gösterilecek demo
 
+Yaklaşan toplantı için önce `/hoca-demo?version=v4` açın ve [toplantı rehberini](HOCA_TOPLANTI_REHBERI.md) kullanın. Bir TP, FP ve FN belgesini ham satırlarıyla karşılaştırın. Ayrıntılı aday incelemesi `/etiketli-erpsim?version=v4` içindedir. Aşağıdaki mevcut ekranlar ek örneklerdir; farklı veri kümelerinin başarılarını tek bir modelin başarısı gibi birleştirmeyin.
+
 1. **Raporlar:** dönem, sentetik kaynak, bütün normal kayıtları içeren payda, TP/FP/FN ve çalışma noktaları.
 2. **İnceleme:** bir alarmın ham satırları, bütün referansları, model katkıları ve kesim zamanı.
 3. **İşlemler → CSV analizi:** şirket kimliği ve kesim tarihiyle etiketsiz dosya; gerekiyorsa aynı şirketin ayrı geçmiş CSV'si. İlerleme ve analiz kimliği.
@@ -83,12 +89,17 @@ Bu yol CPU'da çalışır; LLM, Laya, Torch ve TabICL kurulumu gerektirmez. Temi
 .\.venv\Scripts\python.exe -X utf8 prepare_erpsim_account.py
 .\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_v2
 .\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_v3 --output outputs/erpsim_source_v3_complete
+.\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_fusion_v4
 .\run_web.ps1 -Rebuild
 # v2: http://127.0.0.1:8000/etiketli-erpsim?version=v2
 # v3: http://127.0.0.1:8000/etiketli-erpsim?version=v3
+# v4: http://127.0.0.1:8000/etiketli-erpsim?version=v4
+# toplantı: http://127.0.0.1:8000/hoca-demo?version=v4
 ```
 
 Hazırlama yalnız yayıncı verisini ve önceki kıyasın üç metadata dosyasını getirir; eski v1 ağırlıklarını kurmaz. v3, yeni v2'nin geliştirme çıktısını da bağladığı için komut sırası önemlidir. Git'teki rapor özetleri çalıştırılabilir model paketi değildir. Ham veri, kaynak etiket satırları, tahminler ve ağırlıklar yerelde tutulur. Tamamlanan çıktılar değişmez; tekrar çağrı bütünlüğü doğrular. Eğitim uzun sürebilir; yarım deneyi yeni bir çıktı sürümüyle tamamlayın. Bu çalışma alanındaki kesilmiş v3 devamı ve bağımsız yeniden fit denetimi [v3 raporunda](ERP_SIM_SOURCE_V3.md) açıklanır.
+
+v4 yeni sınıflandırıcı eğitmez; v2/v3'ün sabit modellerini yeniden çalıştırıp skorlarını birleştirir. Beş ebeveyn sınıflandırıcının üç kattaki 15 uygulaması OOF kayıtlarıyla sıfır fark verdi. Yeni geliştirme çıktıları, seçilen birleşim ve eşikler stres verisi değerlendirilmeden önce dondurulur. Sonuç metadata'sı [docs/benchmarks/erpsim_fusion_v4](docs/benchmarks/erpsim_fusion_v4) altındadır; klondaki yeni eğitim farklı analiz kimliği üretebilir. Yereldeki DEV ön tarama dosyası isteğe bağlı bir kaynak izidir; formüller değiştirilmemiştir.
 
 Hocaya `Etiketli ERPsim` ekranında OOF geliştirme kıyasını, TP/FP/FN belgelerini ve kaynak satırlarını gösterin. Model filtresi yalnız inceleme içindir; önceden seçilmiş model/eşik değişmez. Gerçek şirketlerde aynı başarının elde edildiği veya tüm anomali türlerinin tanındığı sonucu çıkarılamaz. Daha ileri aşamanın ölçülebilir şartı yeni bağımsız etiketli veri veya kör uzman değerlendirmesidir.
 
@@ -97,11 +108,15 @@ Tamamlanmış yerel paketlerde ek doğrulama:
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m erpsim_context.audit_v3
 .\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_erpsim_source_artifacts_v3.py tests/test_erpsim_account_artifacts.py
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_erpsim_fusion_v4.py tests/test_erpsim_fusion_service_v4.py tests/test_erpsim_fusion_artifacts_v4.py tests/test_erpsim_verification_requests.py
 cd web
 npm run smoke:erpsim-account -- http://127.0.0.1:8000
+npm run smoke:teacher-demo -- http://127.0.0.1:8000 --screenshots
 ```
 
 Bağımsız denetim üç katın normal referanslarını ve bütün sınıflandırıcılarını yeniden fit eder; OOF olasılıklarını kayıtlı sonuçlarla karşılaştırır ve ayrı rapor yazar. Tarayıcı kontrolü bütün v2/v3 adaylarının rapor, örnek, satır birleştirme ve belge kanıtını; sürüm değiştirmeyi ve mobil yerleşimi yalnız GET istekleriyle sınar.
+
+Toplantı tarayıcı kontrolü v4'ün 12 adayını, TP/FP/FN/TN örneklerini, ebeveyn skorlarından birleşimi, kaynak alanlarını ve 390 px mobil yerleşimi sınar. Bütünlük hatası davranışı yalnız tarayıcıda sahte 503 GET yanıtlarıyla kontrol edilir; kaynak dosyaları değiştirilmez. `--screenshots` ile `outputs/teacher-demo-desktop.png` ve `outputs/teacher-demo-mobile.png` oluşur. Temiz CI klonu veri ve ağırlık içermediğinden gerçek paket testleri atlanır; bu yerel kontrolün yerine geçmez.
 
 ## Kaynaklar ve doğru yorum
 

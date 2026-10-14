@@ -20,7 +20,7 @@ class ErpsimReview:
     """Read a frozen ERPsim artifact version without changing its selection."""
 
     def __init__(self, root, version="v1"):
-        if version not in {"v1", "v2", "v3"}:
+        if version not in {"v1", "v2", "v3", "v4"}:
             raise ValueError("Unknown ERPsim experiment version")
         self.root = Path(root)
         self.version = version
@@ -28,11 +28,15 @@ class ErpsimReview:
             "v1": "erpsim_context_v1_utf8",
             "v2": "erpsim_account_v2",
             "v3": "erpsim_source_v3_complete",
+            "v4": "erpsim_fusion_v4",
         }[version]
         self.output = self.root / "outputs" / output_name
         self.report = verify(self.root, self.output)
         if version == "v1":
             self._load_v1()
+        elif version == "v4":
+            from .fusion_service_v4 import load_review
+            load_review(self)
         else:
             self._load_v2()
 
@@ -241,6 +245,9 @@ class ErpsimReview:
         name = self.inspect_model(model)
         if getattr(self, "version", "v1") == "v1":
             return self._evidence_v1(document_id, name)
+        if self.version == "v4":
+            from .fusion_service_v4 import evidence
+            return evidence(self, document_id, name)
         return self._evidence_v2(document_id, name)
 
     def _evidence_v1(self, document_id, name):
