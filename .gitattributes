@@ -11,6 +11,7 @@ labeled_erp/pipeline_v2.py text eol=lf
 erpsim_context/*.py text eol=lf
 erp_benchmark/pipeline.py text eol=lf
 erp_benchmark/ingest.py text eol=lf
+erp_benchmark/advanced.py text eol=lf
 anomaly_recognition/integrity.py text eol=lf
 docs/benchmarks/sap_ides_context_v2/* text eol=lf
 docs/benchmarks/erpsim_context_v1/* text eol=lf
@@ -19,7 +20,16 @@ docs/benchmarks/erpsim_context_v1_utf8/* text eol=lf
 docs/benchmarks/erpsim_context_v1_utf8/checkpoint_source.json text eol=crlf
 # Keep source-bound files byte-identical, including their final blank line.
 erpsim_context/features.py whitespace=-blank-at-eof
+erpsim_context/models_v2.py whitespace=-blank-at-eof
 labeled_erp/change_features_v2.py whitespace=-blank-at-eof
 docs/benchmarks/erpsim_context_v1/manifest.sha256 text eol=crlf
 docs/benchmarks/erpsim_context_v1_utf8/manifest.sha256 text eol=crlf
 docs/benchmarks/sap_ides_context_v2/manifest.sha256 text eol=crlf
+docs/benchmarks/erpsim_account_v2/* text eol=lf
+docs/benchmarks/erpsim_account_v2/parents/* text eol=lf
+# This parent hash includes literal CRLF bytes, including in Git archives.
+docs/benchmarks/erpsim_account_v2/parents/advanced_benchmark.json -text whitespace=cr-at-eol
+docs/benchmarks/erpsim_account_v2/manifest.sha256 text eol=crlf
+docs/benchmarks/erpsim_source_v3_complete/* text eol=lf
+docs/benchmarks/erpsim_source_v3_complete/manifest.sha256 text eol=crlf
+docs/benchmarks/erpsim_source_v3_refit_audit/* text eol=lf

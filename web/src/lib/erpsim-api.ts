@@ -1,4 +1,5 @@
 export type ErpsimOutcome = 'tp' | 'fp' | 'fn' | 'tn'
+export type ErpsimVersion = 'v1' | 'v2' | 'v3'
 
 export interface ErpsimMetric {
   precision: number | null
@@ -25,6 +26,7 @@ export interface ErpsimFold {
 }
 
 export interface ErpsimReport {
+  version?: string
   analysis_id: string
   evaluation_kind: string
   scope_note: string
@@ -57,6 +59,13 @@ export interface ErpsimReport {
     document_metrics: ErpsimMetric
     selected_model: string
   }
+  promotion_eligible?: boolean | null
+  prior_oof?: Pick<ErpsimMetric, 'precision' | 'recall' | 'f1' | 'average_precision' | 'tp' | 'fp' | 'fn' | 'tn' | 'alarms'> & {
+    threshold?: number | null
+    both_90_targets_met?: boolean
+    strategy?: string
+  }
+  learner_specs?: Record<string, ['document' | 'row', boolean, string]>
   candidates: string[]
 }
 
@@ -97,18 +106,22 @@ export interface ErpsimEvidence {
   positive_scenarios: string[]
   model_scores: Record<string, ErpsimModelScore>
   feature_values: Record<string, unknown>
+  model_input_unit?: 'source_row' | 'document'
+  focus_record_id?: string | null
+  contributing_record_ids?: string[]
+  pooling_rule?: 'max' | 'top_two_mean' | 'document'
   source_rows_total: number
-  source_rows: Record<string, unknown>[]
+  source_rows: (Record<string, unknown> & { inspection_score?: number | null })[]
   scope_note: string
   limitations: string[]
 }
 
-export function erpsimExamplesUrl(outcome: ErpsimOutcome, page: number, pageSize = 20, model = 'selected'): string {
-  const params = new URLSearchParams({ outcome, page: String(page), page_size: String(pageSize), model })
+export function erpsimExamplesUrl(outcome: ErpsimOutcome, page: number, pageSize = 20, model = 'selected', version: ErpsimVersion = 'v1'): string {
+  const params = new URLSearchParams({ outcome, page: String(page), page_size: String(pageSize), model, version })
   return `/api/erpsim-context/examples?${params.toString()}`
 }
 
-export function erpsimEvidenceUrl(documentId: string, model = 'selected'): string {
-  const params = new URLSearchParams({ model })
+export function erpsimEvidenceUrl(documentId: string, model = 'selected', version: ErpsimVersion = 'v1'): string {
+  const params = new URLSearchParams({ model, version })
   return `/api/erpsim-context/evidence/${encodeURIComponent(documentId)}?${params.toString()}`
 }
