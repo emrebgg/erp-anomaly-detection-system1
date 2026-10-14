@@ -1,6 +1,7 @@
 """Synthetic review/evidence checks for ERPsim fusion v4."""
 
 from types import SimpleNamespace
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -116,7 +117,7 @@ def _setup(monkeypatch, tmp_path, *, altered_component=False, identity_mismatch=
         "fraud_3_predictions.parquet": predictions,
         "fraud_3_components.parquet": component_file,
     }
-    monkeypatch.setattr(service.pd, "read_parquet", lambda path: files[str(path).split("\\")[-1]])
+    monkeypatch.setattr(service.pd, "read_parquet", lambda path: files[Path(path).name])
     monkeypatch.setattr(service.joblib, "load", lambda _path: rules)
     import erpsim_context.service as parent_service
     monkeypatch.setattr(parent_service, "ErpsimReview",
