@@ -67,6 +67,15 @@ GPU bulunmazsa `--task-type CPU` kullanılır. GPU eğitimi bit düzeyinde deter
 
 ## Gerçek ölçüm için hazır uzman akışı
 
+Uygulamadan bağımsız, puan ve adaylık bilgisi içermeyen kaynak paketi üretilebilir. Paket her faturanın **tüm** ham satırlarını ayrı CSV, fatura/dosya eşlemesini, içerik hash'lerini, Türkçe etiket kılavuzunu ve boş etiket şablonunu içerir. Mevcut dosyanın üzerine yazmaz. Varsayılan pilot v2 için:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m sales_invoices.review_packet `
+  --version v2 --output outputs/sales_review_v2_meeting.zip
+```
+
+V3 için sürüm ve çıktı adı birlikte değiştirilir. Öğretim üyesine paylaşılacak ana paket v2'nin 120 faturası / 4.869 kaynak satırıdır. V3 araştırma paketi farklı 120 fatura / 3.437 satır içerir; iki sürümün etiketleri karıştırılmaz. İncelemecilere `outputs` dizinindeki model/rapor dosyalarını vermeyin. Paket, tek başına yeterli bağlamı olmayan kayıtlar için `unassessable` kullanımını açıkça tanımlar.
+
 Ekran her sürüme ait 60 kuyruk adayı + 60 kuyruk dışı gerçek faturayı puansız sunar. **İki uzman aynı 120 faturayı birbirinden ve model puanından bağımsız incelemelidir.** Diğer ekranlar skor gösterdiğinden tam kör çalışma için ayrı kaynak dosyaları/oturum kullanılmalıdır. Kod, uzmanların bağımsızlığını veya körlüğünü kanıtlayamaz. Etiketler `anomaly`, `normal`, `uncertain`, `unassessable`; anlamları kaynak kayıtta uzman değerlendirmesidir, doğrulanmış hile veya hukuki ihlal değildir.
 
 `/api/sales-invoices/review-template.csv?version=v3` şablonunu iki uzmana ayrı verin. Sürüm/analiz kimliği korunmalı; örneklem tabakası ve skor paylaşılmamalı. Her uzman kendi `reviewer_id` değerini ve etiketlerini doldurur. Anlaşmazlıkların tamamını üçüncü uzman aynı şemada ayrı CSV ile karara bağlar. Anlaşılmış satırların üzerine karar yazılamaz.

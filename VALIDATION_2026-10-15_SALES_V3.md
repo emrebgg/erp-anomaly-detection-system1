@@ -26,4 +26,8 @@ Görseller yerel `outputs/playwright/sales-invoices-v3/{price-context,desktop,mo
 
 ## Sınır ve sonraki kapı
 
+Ek uzman paketi modülü **6 testten** geçti; CSV formül kaçışı, 100'ü aşan satırların tamamı, ham alan beyaz listesi, analiz/satır sayısı eşleşmesi ve üzerine yazmama denetlendi. Değerlendirme modülünün nihai sürümüyle birlikte **20 test** geçti. Gerçek V2/V3 ZIP çıktıları ayrı olarak açıldı: sırasıyla 120 fatura / 4.869 satır ve 120 / 3.437 satır. Tüm arşiv girdisi hash'leri, kaynak satırı kimlikleri, ürün, miktar ve fiyatlar karşılaştırıldı; model alanı yok, etiket şablonu boş. ZIP dosyaları yerelde kalır; Git'e yalnız üretici kod ve test eklenir.
+
+İlk PR CI turu (`f43842e`, run `38796593188`): **1.020 geçti, 156 veri/çıktı bağımlı test atlandı, 1 mevcut uyarı**, 149,12 saniye. Web ve GitGuardian geçti. Yereldeki tam veri denetimleri CI'de dağıtılmayan veri/model dosyaları nedeniyle ayrı koşulmuştur.
+
 Yeni kuyruk adayları doğrulanmış anomali değildir. İnceleme kapasitesini artırmak gerçek recall ölçümü oluşturmaz. 80 kaynak faturanın 10 farklı çarpanı bağımsız 800 gerçek anomali sayılmaz. Uzman etiketleri kaynak alanlarının izin verdiği operasyonel anomali değerlendirmesidir; fraud/mevzuat etiketi değildir. Modelin kabulü için puansız iki uzman değerlendirmesi, anlaşmazlıkların üçüncü uzmanla çözümü ve ayrı sonraki dönem/şirket doğrulaması gerekir. Eksik değerlendirmeyle nüfus geneli metrik üretilmez; örneklem tahminlerinin güven aralıkları bu sürümde hesaplanmaz.

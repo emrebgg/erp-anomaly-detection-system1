@@ -213,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
                      if adjudication_bytes is not None else None)
     result = evaluate_reviews(sample, service.manifest["analysis_id"], reviewer_a, reviewer_b, adjudications)
     result["version"] = args.version
+    result["evaluator_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     result["sample_sha256"] = sample_hash
     result["reviewer_a_sha256"] = hashlib.sha256(reviewer_a_bytes).hexdigest()
     result["reviewer_b_sha256"] = hashlib.sha256(reviewer_b_bytes).hexdigest()
