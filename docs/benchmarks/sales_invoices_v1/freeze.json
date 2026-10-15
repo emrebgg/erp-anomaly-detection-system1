@@ -1,0 +1,48 @@
+{
+  "version": "sales_invoices_v1",
+  "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "code": {
+    "sales_invoices/ingest.py": "6f98022d8fa9c37a3e75a0f248bc7049fd521f3eabc6f41990c145737f86b60b",
+    "sales_invoices/detector.py": "eb86d8daa2352d368d5394815fdc378ea678356566555d09b5578b04b7366bb3",
+    "sales_invoices/benchmark.py": "203efcdb71e94b19dc606bad9627789318cee088277e34984fc2b57cd7901229",
+    "sales_invoices/pipeline.py": "d3dfaaa734b57cf190dcc820bd047c0fb303718d0c2703bbec798752adb1779b",
+    "sales_invoices/integrity.py": "b6c7a4f28272b214b65852b3879cc67ca0252c0fb57526d39d7831a06a7eb573"
+  },
+  "model_sha256": "b3911e1a8116c50a71c30f54ba351e1c8f184725028f47ddd8ed15915ffe4c38",
+  "policy": {
+    "version": "sales_invoice_rank_v1",
+    "fit_labels_used": false,
+    "context_fit_population": "training lines with quantity > 0 and unit_price > 0 only",
+    "context_min_observations_per_stock": 20,
+    "context_price_reference": "exponential median of log unit prices",
+    "context_fit_timing": "training partition only; caller supplies chronologically disjoint partitions",
+    "product_context_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+    "observed_adjustment_inference": "A-prefix plus every negative-price row description starting with 'Adjust bad debt'; inferred from values, not a publisher schema field",
+    "price_ratio_high": 5.0,
+    "price_ratio_low": 0.2,
+    "quantity_ratio_high": 10.0,
+    "quantity_upper_quantile": 0.995,
+    "quantity_upper_bound_comparison": "quantity > training 99.5th percentile",
+    "if_random_state": 42,
+    "if_n_jobs": 2,
+    "calibration_quantile": 0.995,
+    "calibration_threshold": 0.665383168470308,
+    "calibration_documents": 16459,
+    "price_context_stocks": 2857,
+    "quantity_context_stocks": 2857,
+    "threshold_comparison": "raw_if_score > calibration_threshold"
+  },
+  "partition_boundaries": [
+    "2010-12-01",
+    "2011-09-01"
+  ],
+  "train_used_for_context_and_if_fit": true,
+  "calibration_labels_used": false,
+  "calibration_used_for_if_quantile_only": true,
+  "test_used_for_fit_or_threshold": false,
+  "injections_used_for_fit_or_threshold": false,
+  "refit_after_test": false,
+  "controlled_seed": 20261015,
+  "controlled_per_scenario": 80,
+  "evaluation_kind": "unlabelled_real_invoices_and_separate_controlled_changes"
+}

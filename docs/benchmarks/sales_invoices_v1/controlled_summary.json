@@ -1,0 +1,123 @@
+{
+  "target_definition": "injected_change_present",
+  "seed": 20261015,
+  "changed_invoices": 720,
+  "control_invoices": 9441,
+  "detected_changes": 640,
+  "alerted_controls": 1009,
+  "recall_on_injected_changes": 0.8888888888888888,
+  "control_alert_rate": 0.10687427179324224,
+  "scenarios": [
+    {
+      "code": "price_up",
+      "title": "Ürün fiyatı: referansın 8 katı",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 9,
+      "newly_flagged": 71,
+      "any_alerts": 80,
+      "expected_finding": "product_price_deviation"
+    },
+    {
+      "code": "price_down",
+      "title": "Ürün fiyatı: referansın onda biri",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 9,
+      "newly_flagged": 71,
+      "any_alerts": 80,
+      "expected_finding": "product_price_deviation"
+    },
+    {
+      "code": "quantity_up",
+      "title": "Ürün miktarı: geçmiş üst sınırının belirgin üstü",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 5,
+      "newly_flagged": 75,
+      "any_alerts": 80,
+      "expected_finding": "product_quantity_deviation"
+    },
+    {
+      "code": "negative_price",
+      "title": "Satış belgesine negatif fiyat",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 14,
+      "newly_flagged": 66,
+      "any_alerts": 80,
+      "expected_finding": "negative_unit_price"
+    },
+    {
+      "code": "customer_conflict",
+      "title": "Aynı faturada farklı müşteri",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 14,
+      "newly_flagged": 66,
+      "any_alerts": 80,
+      "expected_finding": "multiple_customers"
+    },
+    {
+      "code": "country_conflict",
+      "title": "Aynı faturada farklı ülke",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 14,
+      "newly_flagged": 66,
+      "any_alerts": 80,
+      "expected_finding": "multiple_countries"
+    },
+    {
+      "code": "date_conflict",
+      "title": "Aynı faturada farklı tarih",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 14,
+      "newly_flagged": 66,
+      "any_alerts": 80,
+      "expected_finding": "inconsistent_invoice_timestamp"
+    },
+    {
+      "code": "cancel_sign",
+      "title": "İptal işaretine rağmen pozitif miktar",
+      "changed": 80,
+      "detected": 80,
+      "detection_rate": 1.0,
+      "baseline_alerts": 14,
+      "newly_flagged": 66,
+      "any_alerts": 80,
+      "expected_finding": "cancellation_positive_quantity"
+    },
+    {
+      "code": "subtle_price_up",
+      "title": "Zorlayıcı test: fiyat referansın 2 katı",
+      "changed": 80,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "baseline_alerts": 9,
+      "newly_flagged": 0,
+      "any_alerts": 9,
+      "expected_finding": "product_price_deviation"
+    }
+  ],
+  "real_precision": null,
+  "real_recall": null,
+  "limitations": [
+    "Değişiklikler sentetiktir; gerçek şirket satırları yalnız başlangıç noktasıdır.",
+    "Kontroller değiştirilmemiş kaynak faturalarıdır; uzman tarafından normal diye doğrulanmamıştır.",
+    "Başarı, amaçlanan yeni bulgunun üretilmesini gerektirir; ilgisiz eski uyarılar isabet sayılmaz.",
+    "Yapısal senaryolar önceden yazılmış kaynak kontrollerini sınar; öğrenilmiş hile tespiti başarısı değildir.",
+    "Aynı kaynak fatura farklı senaryolarda tekrar kullanılabilir; senaryolar bağımsız şirket örnekleri değildir.",
+    "İki kat fiyat testi bilerek eşik altında kalabilir; her kasıtlı değişiklik gözlenen alanlardan ayırt edilemez.",
+    "Gerçek precision/recall ve Türk mevzuatı uygunluğu bu deneyden hesaplanamaz."
+  ],
+  "original_controlled_report_sha256": "a754197a4bde6023142ac7cfe3c888b50dc543b67b5edbe38b76320bab19018a"
+}
