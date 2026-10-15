@@ -1,0 +1,137 @@
+{
+  "oof_metrics": {
+    "doc_source_cb_nan_balanced": {
+      "alarms": 40,
+      "average_precision": 0.32486387085131285,
+      "both_90_targets_met": false,
+      "f1": 0.4482758620689655,
+      "fn": 5,
+      "fp": 27,
+      "precision": 0.325,
+      "precision_interval95": [
+        0.200845022317827,
+        0.47982253810122333
+      ],
+      "recall": 0.7222222222222222,
+      "recall_interval95": [
+        0.4912734343970254,
+        0.8750024662044601
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32513,
+      "tp": 13
+    },
+    "doc_source_cb_nan_none": {
+      "alarms": 17,
+      "average_precision": 0.42526516770437356,
+      "both_90_targets_met": false,
+      "f1": 0.45714285714285713,
+      "fn": 10,
+      "fp": 9,
+      "precision": 0.47058823529411764,
+      "precision_interval95": [
+        0.26165106442409436,
+        0.6903676493999558
+      ],
+      "recall": 0.4444444444444444,
+      "recall_interval95": [
+        0.24559518127005633,
+        0.6628358435795723
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32531,
+      "tp": 8
+    },
+    "doc_source_cb_nan_sqrt": {
+      "alarms": 22,
+      "average_precision": 0.38811158825262293,
+      "both_90_targets_met": false,
+      "f1": 0.6,
+      "fn": 6,
+      "fp": 10,
+      "precision": 0.5454545454545454,
+      "precision_interval95": [
+        0.3465979532073494,
+        0.7307970581918668
+      ],
+      "recall": 0.6666666666666666,
+      "recall_interval95": [
+        0.43749467295945105,
+        0.837212252491663
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32530,
+      "tp": 12
+    },
+    "doc_source_lgb_native_balanced": {
+      "alarms": 23,
+      "average_precision": 0.37567415380059377,
+      "both_90_targets_met": false,
+      "f1": 0.43902439024390244,
+      "fn": 9,
+      "fp": 14,
+      "precision": 0.391304347826087,
+      "precision_interval95": [
+        0.22157622792477952,
+        0.592144776086183
+      ],
+      "recall": 0.5,
+      "recall_interval95": [
+        0.29031021505169974,
+        0.7096897849483003
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32526,
+      "tp": 9
+    },
+    "doc_source_xgb_onehot_none": {
+      "alarms": 9,
+      "average_precision": 0.3177915736895536,
+      "both_90_targets_met": false,
+      "f1": 0.4444444444444444,
+      "fn": 12,
+      "fp": 3,
+      "precision": 0.6666666666666666,
+      "precision_interval95": [
+        0.3542021355803963,
+        0.879416181613089
+      ],
+      "recall": 0.3333333333333333,
+      "recall_interval95": [
+        0.1627877475083369,
+        0.5625053270405489
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32537,
+      "tp": 6
+    }
+  },
+  "prior_oof": {
+    "alarms": 19,
+    "average_precision": 0.41733666586420004,
+    "both_90_targets_met": false,
+    "f1": 0.5405405405405406,
+    "fn": 8,
+    "fp": 9,
+    "precision": 0.5263157894736842,
+    "recall": 0.5555555555555556,
+    "strategy": "precision AND recall >=90%, otherwise max OOF F1; tie: precision then threshold",
+    "threshold": 0.4097704536267945,
+    "tn": 32531,
+    "tp": 10
+  },
+  "promotion_eligible": false,
+  "selected_model": "doc_source_cb_nan_sqrt",
+  "thresholds": {
+    "doc_source_cb_nan_balanced": 0.6782473491731731,
+    "doc_source_cb_nan_none": 0.08521303940959155,
+    "doc_source_cb_nan_sqrt": 0.3056014408662111,
+    "doc_source_lgb_native_balanced": 0.5827928639551838,
+    "doc_source_xgb_onehot_none": 0.34597840905189514
+  }
+}

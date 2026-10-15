@@ -26,6 +26,10 @@ _REPORT_FREEZE_FIELDS = {
     "development_replay": "development_replay",
     "development_preflight": "development_preflight",
     "new_classifier_fits": "new_classifier_fits",
+    "model_parameters": "model_parameters",
+    "fitted_classifiers": "fitted_classifiers",
+    "development": "development",
+    "timing_seconds": "timing_seconds",
 }
 
 
