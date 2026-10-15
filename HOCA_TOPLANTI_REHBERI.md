@@ -1,5 +1,13 @@
 # ERPsim toplantı demosu · 5–8 dakika
 
+## Son eklenen gerçek işlem karşılaştırması · IEEE-CIS
+
+[IEEE v1](http://127.0.0.1:8000/ieee-cis?version=v1) ve [bağlam geliştirmesi v2](http://127.0.0.1:8000/ieee-cis?version=v2): 590.540 gerçek Vesta e-ticaret işlemi, 20.663 yayıncı sahtecilik etiketi. İlk 120 gün eğitim, sonraki 30 gün doğrulama, kalan 92.427 işlem değerlendirme. Ödeme sahteciliğidir; ERP veya Türk mevzuatı başarısı değildir.
+
+V1 ana politika %74,97 precision / %39,62 recall verdi. Eğitimden öğrenilmiş işlem bağlamı ve daha güçlü modellerle v2 %71,38 precision / %53,87 recall verdi: **458 ek pozitif**, **269 ek yanlış alarm**. V2 görülen dönem üzerinde geliştirmedir; bağımsız kör test denmez. Yüksek recall modunda %85,56 yakalama, %15,55 precision ve 14.931 yanlış alarm vardır; yalnız recall'ı gösterip bedeli gizlemeyin. Her iki %90 hedefi henüz birlikte karşılanmadı.
+
+Akış: önce sürüm kapsamını okuyun, üç politika kartını karşılaştırın, bir TP/FP/FN işlem açın, bileşen katkılarını inceleyin. Ortalama/maksimum için tek bir SHAP toplamı olmadığına dikkat edin. [Yöntem/sonuç](IEEE_RECALL_EXPERIMENTS.md).
+
 ## 15 Ekim 2026 güncellemesi · önce bu iki ekran
 
 1. [ERP grup doğrulaması](http://127.0.0.1:8000/grup-dogrulama): benzer belgelerin karşı tarafa sızmasını engelleyen üç dış/iki iç katlı yöntem. 40 model tamamlandı. Ana sonuç **9 TP / 21 FP / 9 FN**, precision **%30**, recall **%50**. Yalnız 18 pozitif belge bulunduğunu ve bunun daha fazla bağımsız etiket ihtiyacını gösterdiğini söyleyin. Sonra bir TP, bir FP ve bir FN belgesini kaynak ve model katkılarıyla açın.

@@ -63,7 +63,19 @@ Yeni özellikler, [NVIDIA'nın IEEE-CIS çözüm incelemesindeki](https://develo
 - Yalnız eğitimden kategori/birleşim frekansları.
 - Üç birleşim için tutar sayısı/ortalaması/popülasyon standart sapması. Eğitim satırında kendi tutarı referanstan çıkarılır; doğrulama/son dönem yalnız sabit eğitim referansına bakar. Yeni grup sayısı 0, bilinmeyen ortalama/sapma NaN.
 
-Küçük taban korunur; güçlü adaylarda ağaç kapasitesi artırılır. Bu nedenle güçlü v1/v2 karşılaştırması yalnız özellik etkisini izole etmez. Aynı küçük tabanın v1/v2 karşılaştırması ayrıca gösterilebilir. Beş fit/yedi aday ve üç politika korunur. Sonuçlar tamamlanan pakette ayrıca raporlanacaktır.
+Küçük taban korunur; güçlü adaylarda ağaç kapasitesi artırılır. Bu nedenle güçlü v1/v2 karşılaştırması yalnız özellik etkisini izole etmez. Aynı küçük tabanın v1/v2 karşılaştırması ayrıca gösterilir. Beş fit/yedi aday ve üç politika korunur. Tamamlanan v2: **516 girdi, 53 kategorik alan**, beş fit; hedefler ve parametreler görülen dönemin yeni tahmininden önce sabitlendi.
+
+| Politika | Doğrulamada seçilen | TP / FP / FN | Precision | Recall |
+|---|---|---|---:|---:|
+| Precision ≥%90 | Beş model maksimumu | 1.397 / 266 / 1.816 | %84,00 | %43,48 |
+| **Dengeli ≥%80** | **Beş model ortalaması** | **1.731 / 694 / 1.482** | **%71,38** | **%53,87** |
+| Recall ≥%90 | CatBoost SqrtBalanced | 2.749 / 14.931 / 464 | %15,55 | %85,56 |
+
+Ana politikada v1'e göre **458 ek pozitif** yakalandı, **269 ek yanlış alarm** oluştu: recall **%39,62 → %53,87**, precision **%74,97 → %71,38**. AP **0,5163 → 0,6261**. Bu noktalar her sürümün doğrulamada seçilmiş model/eşiğine aittir; eşit test precision'ında kontrollü karşılaştırma değildir. **Birlikte %90 hedefi karşılanmadı.** Yüksek recall modunda yanlış alarm 18.685'ten 14.931'e azaldı; aynı anda 31 ek pozitif kaçırıldı. Recall yükselmiş gibi sunulmaz.
+
+Aynı küçük CatBoost tabanında yalnız bağlam özellikleri eklendiğinde ana politika **1.084 → 1.669 TP**, recall **%33,74 → %51,95**, precision **%74,55 → %69,28**, FP **370 → 740** oldu. GPU eğitiminin bit düzeyindeki rastlantısallığı ve eşiklerin ayrı doğrulamada seçilmesi nedeniyle bu tek koşu bir nedensel etki veya istatistiksel anlamlılık kanıtı değildir.
+
+V2 analiz: `bb9a7cbc5b4ff532e689272cdd86bbc1ea7573bb0511cb989ce147606a0d33cf`. [Aggregate rapor](docs/benchmarks/ieee_context_recall_v2/report.json). Geliştirme sonucu; bağımsız yeni dönem/şirket verisinde tekrar sınanmalıdır.
 
 ## Çalıştırma ve kanıt
 
