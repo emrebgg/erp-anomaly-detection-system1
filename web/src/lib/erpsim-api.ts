@@ -1,5 +1,5 @@
 export type ErpsimOutcome = 'tp' | 'fp' | 'fn' | 'tn'
-export type ErpsimVersion = 'v1' | 'v2' | 'v3' | 'v4'
+export type ErpsimVersion = 'v1' | 'v2' | 'v3' | 'v4' | 'v5'
 
 export interface ErpsimMetric {
   precision: number | null
@@ -97,6 +97,24 @@ export interface ErpsimModelScore {
   flag: boolean
 }
 
+export interface ErpsimAttributionContribution {
+  feature: string
+  value: unknown
+  contribution: number
+}
+
+export interface ErpsimModelAttribution {
+  method: 'native_tree_shap'
+  unit: 'raw_log_odds'
+  base_value: number
+  raw_margin: number
+  score: number
+  additivity_error: number
+  other_contribution: number
+  contributions: ErpsimAttributionContribution[]
+  notes: string[]
+}
+
 export interface ErpsimEvidence {
   analysis_id: string
   document_id: string
@@ -109,6 +127,7 @@ export interface ErpsimEvidence {
   positive_scenarios: string[]
   model_scores: Record<string, ErpsimModelScore>
   feature_values: Record<string, unknown>
+  model_attribution?: ErpsimModelAttribution
   model_input_unit?: 'source_row' | 'document' | 'ensemble'
   focus_record_id?: string | null
   contributing_record_ids?: string[]

@@ -1,5 +1,7 @@
 # ERP işlem günlüklerinde anomali tespiti — System 1
 
+**Yeni v5 karşılaştırması:** aynı ERPsim muhasebe belgesi girdilerinde CatBoost, LightGBM ve XGBoost ile beş sabit aday araştırıldı. OOF seçimi **12 TP / 10 FP / 6 FN**, precision **%54,55**, recall **%66,67**, AP **0,3881** verdi; önceki geliştirme kapısı geçilmedi. Bu sonuç başarı artışı olarak sunulmaz. v5 kanıtına ayrıca skoru artıran/azaltan yerel TreeSHAP katkıları eklenmiştir: başlangıç değeri ve bütün katkıların toplamı ham model çıktısıyla doğrulanır. [v5 yöntem/sonuç raporu](ERP_SIM_LEARNERS_V5.md), [yeni veri araştırması](DATASET_RESEARCH_2026-10-14_V5.md). Varsayılan toplantı gösterimi v4 olarak korunur.
+
 Muhasebe fişlerini, satın alma olay günlüklerini ve satış siparişlerini kendi veri şemalarıyla inceleyen araştırma prototipi. Etiketli muhasebe deneyi, gerçek BPI satın alma logu ve gerçek SAP satış analizi ayrı modeller/sonuçlardır. System 2/LLM ve Türk mevzuatı gerekçelendirmesi sonraki aşamadır. Ayrıntı: [KAPSAM.md](KAPSAM.md).
 
 **Toplantı için yeni gösterim:** [Toplantı demosu](http://127.0.0.1:8000/hoca-demo?version=v4), kapsam → model ölçümü → kaynak belge akışını tek ekranda sunar. SAP ERPsim muhasebe pilotundaki v4, hesap ve kaynak modellerinin önceden belirlenmiş 12 skor birleşimini karşılaştırır. OOF geliştirmede seçilen `four_max`, **13 TP / 12 FP / 5 FN**; **%52 precision / %72,22 recall** verdi. Önceden görülmüş `fraud_3` koşusunda **7 TP / 2 FP / 7 FN**, **%77,78 precision / %50 recall** elde edildi. Seçilen v3 ile stres tespit sayıları aynı; sıralama AP'si **0,5532 → 0,7124** oldu. Bu, eşikte daha fazla anomali bulunduğu veya %90 hedefinin sağlandığı anlamına gelmez. Veri yayıncı etiketli oyun simülasyonudur. [5–8 dakikalık toplantı rehberi](HOCA_TOPLANTI_REHBERI.md), [v4 yöntem ve tüm sonuçlar](ERP_SIM_FUSION_V4.md), [doğrulama kaydı](VALIDATION_2026-10-14_FUSION.md).
@@ -90,11 +92,13 @@ Bu yol CPU'da çalışır; LLM, Laya, Torch ve TabICL kurulumu gerektirmez. Temi
 .\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_v2
 .\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_v3 --output outputs/erpsim_source_v3_complete
 .\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_fusion_v4
+.\.venv\Scripts\python.exe -X utf8 -m erpsim_context.pipeline_v5
 .\run_web.ps1 -Rebuild
 # v2: http://127.0.0.1:8000/etiketli-erpsim?version=v2
 # v3: http://127.0.0.1:8000/etiketli-erpsim?version=v3
 # v4: http://127.0.0.1:8000/etiketli-erpsim?version=v4
 # toplantı: http://127.0.0.1:8000/hoca-demo?version=v4
+# v5 inceleme: http://127.0.0.1:8000/hoca-demo?version=v5
 ```
 
 Hazırlama yalnız yayıncı verisini ve önceki kıyasın üç metadata dosyasını getirir; eski v1 ağırlıklarını kurmaz. v3, yeni v2'nin geliştirme çıktısını da bağladığı için komut sırası önemlidir. Git'teki rapor özetleri çalıştırılabilir model paketi değildir. Ham veri, kaynak etiket satırları, tahminler ve ağırlıklar yerelde tutulur. Tamamlanan çıktılar değişmez; tekrar çağrı bütünlüğü doğrular. Eğitim uzun sürebilir; yarım deneyi yeni bir çıktı sürümüyle tamamlayın. Bu çalışma alanındaki kesilmiş v3 devamı ve bağımsız yeniden fit denetimi [v3 raporunda](ERP_SIM_SOURCE_V3.md) açıklanır.
@@ -112,6 +116,7 @@ Tamamlanmış yerel paketlerde ek doğrulama:
 cd web
 npm run smoke:erpsim-account -- http://127.0.0.1:8000
 npm run smoke:teacher-demo -- http://127.0.0.1:8000 --screenshots
+npm run smoke:erpsim-learners -- http://127.0.0.1:8000 --screenshots
 ```
 
 Bağımsız denetim üç katın normal referanslarını ve bütün sınıflandırıcılarını yeniden fit eder; OOF olasılıklarını kayıtlı sonuçlarla karşılaştırır ve ayrı rapor yazar. Tarayıcı kontrolü bütün v2/v3 adaylarının rapor, örnek, satır birleştirme ve belge kanıtını; sürüm değiştirmeyi ve mobil yerleşimi yalnız GET istekleriyle sınar.

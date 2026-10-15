@@ -1,0 +1,60 @@
+{
+  "document_schema": {
+    "categorical_features": 42,
+    "total_features": 412
+  },
+  "documents": 32558,
+  "duplicate_documents": 9855,
+  "identical_input_group_oracle": {
+    "best_f1": 1.0,
+    "decision_rule": "Sort groups by positive label share; evaluate each prefix and the empty prediction.",
+    "fn": 0,
+    "fp": 0,
+    "predicted_groups": 17,
+    "tp": 18
+  },
+  "interpretation_limits": [
+    "This is a diagnostic of exact normalized input collisions in the finite V3 DEV sample, not a new model evaluation.",
+    "The theoretical group oracle uses DEV labels to bound decisions when identical normalized inputs must share one output; it is not training, a performance claim, or a generalization guarantee.",
+    "Input equivalence is a property of this normalization and schema; it is not causal evidence, fraud proof, or a legal conclusion.",
+    "All development document negatives are retained in the counts and oracle calculation."
+  ],
+  "mixed_label_groups": 0,
+  "negative_documents": 32540,
+  "negative_documents_in_mixed_groups": 0,
+  "parent_version": "erpsim_source_v3",
+  "positive_documents": 18,
+  "positive_documents_in_mixed_groups": 0,
+  "sources_sha256": {
+    "code": {
+      "anomaly_recognition/integrity.py": "30abd1d547602ddcb5153d9e98a16a72b1d683a9a66bc60f42bdadd525b82d33",
+      "erp_benchmark/advanced.py": "f7303fd3d35659c3474670161c9a2b8482c4efd88d20805173e6b89c478c0118",
+      "erp_benchmark/ingest.py": "9405b57ed2655da453576a5f1f6bdf808805a35787df1a8572637942c16897ed",
+      "erp_benchmark/pipeline.py": "f6c4caef28f80ef8b7f774581ae17fd237fd5468e3f7fcae34e9b3e05040331b",
+      "erpsim_context/__init__.py": "3b6efd17aefb58349e652793bee1fa317cc58b260919b1a3eef6c7469337b5e2",
+      "erpsim_context/account_features_v2.py": "342c7d2bb51614893519be2a92d1725b90de07e8392f72a8809cf75defbace35",
+      "erpsim_context/documents.py": "26f35e9ef44671e050ff0d3ed010786dcd1f6381e5c5773993669a2eb0682a69",
+      "erpsim_context/documents_fast.py": "16a4d253191e7f8add636e3602759d52486023de3ff27b73b76bf9c83fc561bf",
+      "erpsim_context/feature_audit_v5.py": "aeaa8018b421f7d2829df9f8a316d74282052c98fc4a79fa1555139aafeec684",
+      "erpsim_context/features.py": "0ad3d0be0aedce3dfab5dba1a730389ade9fb26cf8202d5ff626fa16155106ae",
+      "erpsim_context/integrity.py": "ab51e72a88d3d0f6c3986fd2b0fcaf717e54ffaaaec7e631be2e8a2270364c15",
+      "erpsim_context/integrity_v2.py": "86c5d87305ce7203505a28fa61554096cc8c91c0ac222fc3ce26fc5a8af45236",
+      "erpsim_context/models.py": "e230e51b51b54c303052b9c37c3381fef25e0e8b6e2d393ef3f1b9e76e595523",
+      "erpsim_context/models_v2.py": "5daf9d474c4fefc0a2c6f675e56fe55d73d57ceb17ca9175d61a0e7524f9e755",
+      "erpsim_context/models_v3.py": "edc818a1b8150ce81c13261675073e7808c99b3630c6e0bbf8912b42b3b1fda6",
+      "erpsim_context/pipeline.py": "b1d7ee398a305f9a0f63a253ee1796e6c46445341461cba7b5061b145742e25d",
+      "erpsim_context/pipeline_v2.py": "aaacbbc7a1629eac9314fd564cab9767c6a3389606714562be787fe52eca3152",
+      "erpsim_context/pipeline_v3.py": "635303ab7c2054cdd47b90d2cf547f2e7715f369ec92fef3ab4ed6776754eb4f",
+      "erpsim_context/resume_v3.py": "c6f31deae0cf1ac30b9bce300d1240301f39fa2a284c40a9d374c7650e020342",
+      "erpsim_context/source_features_v3.py": "02e31f8c5e6312a20b4f75c96403f38af04f861efe71800c52205a1fd1c5e8ee"
+    },
+    "development_truth": "b62ee7357383a110d6c28d216dbf67fdd9736d31d3afde97549c8b002851696e",
+    "features": "a4e0e8c4c4a866e796c77f4834979a9dde04bcd21caa49ef84ffc14fc155fc00",
+    "parent_freeze": "8f230aa7174b78ddc290404b8c70c8c7986ffa81ad058dc70a805d2efa4d64fc",
+    "parent_manifest": "e437c1bb3f4e16b299ca984afa78d1778d52118996bdae6405c206f4ad2d73e8"
+  },
+  "unavoidable_fn_at_zero_fp": 0,
+  "unavoidable_fp_at_100_percent_recall": 0,
+  "unique_normalized_input_groups": 22703,
+  "version": "erpsim_feature_audit_v5"
+}
