@@ -246,7 +246,7 @@ function EvidenceView({ evidence }: { evidence: ErpsimEvidence }) {
 export function LabeledErpsimPage() {
   const [version, setVersion] = useState<ErpsimVersion>(() => {
     const requested = new URLSearchParams(window.location.search).get('version')
-    return requested === 'v2' || requested === 'v3' || requested === 'v4' ? requested : 'v1'
+    return requested === 'v2' || requested === 'v3' || requested === 'v4' || requested === 'v5' ? requested : 'v1'
   })
   const [outcome, setOutcome] = useState<ErpsimOutcome>('fn')
   const [model, setModel] = useState('selected')
@@ -279,6 +279,7 @@ export function LabeledErpsimPage() {
             <SelectItem value="v2">Hesap ve satır modeli v2</SelectItem>
             <SelectItem value="v3">Geniş kaynak ve hesap modeli v3</SelectItem>
             <SelectItem value="v4">Sabit model birleşimi v4</SelectItem>
+            <SelectItem value="v5">Eksik değer ve sınıf ağırlığı v5</SelectItem>
           </SelectContent>
         </Select>
       </Section>

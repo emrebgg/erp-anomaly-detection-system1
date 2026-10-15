@@ -46,6 +46,16 @@ Sürüm düğmelerinden v3'e geçin. v3'ün seçili modeli `doc_source_cb`; `fra
 
 Şöyle çerçeveleyin: “Aynı yeniden kullanılan stres koşusunda, bu iki seçilmiş sürümün AP değerleri farklı. Bu tek farkı genel veya her ölçütte bir iyileşme diye sunmuyoruz; bağımsız kör doğrulama da değil.” Sonra v4'e dönüp toplantıyı yeni, bağımsız şirket verisi veya kör uzman değerlendirmesinin sonraki doğrulama adımı olduğunu söyleyerek kapatın.
 
+## İsteğe bağlı ek · v5 skor açıklaması ve yöntem denetimi
+
+Ana sunumdan sonra <http://127.0.0.1:8000/hoca-demo?version=v5> adresini açabilirsiniz. Beş sabit CatBoost/LightGBM/XGBoost adayı toplam 20 sınıflandırıcıyla karşılaştırıldı. Geliştirmede seçilen v5'in stres sonucu **7 TP / 4 FP / 7 FN**, precision **%63,64**, recall **%50** oldu. Geliştirme kapısı geçilmedi; v4 ana gösterim olarak korundu. Bu bölüm yeni bir doğruluk iyileşmesi iddiası değildir.
+
+Bir belge açıp “Model katkıları (TreeSHAP)” bölümünü gösterin. Başlangıç değeri ve özellik katkıları modelin ham skorunu yeniden oluşturur; ham skorun sigmoid dönüşümü ekrandaki model skoruyla doğrulanır. Katkılar neden sonuç ilişkisi, mevzuat ihlali veya kalibre edilmiş hile olasılığı değildir. Kaynak satırları ve 412 girdi alanı ayrıca incelenebilir.
+
+Yöntem denetiminde, nihai v3 referansına göre eşit girdili **2.724 grubun** katlar arasında dağıldığı görüldü; bu gruplarda **11.940 belge**, biri iki pozitif belge içeren bir pozitif grup var. Katlara özgü referanslar farklı olduğundan bu, her katın girdilerinin birebir aynı olduğunun kanıtı değildir. Mevcut OOF sonuçlarına olası benzerlik etkisini gösteren bir tanıdır. Sonraki deneyde etiketlerden bağımsız ham işlem imzalarıyla grupları ayırmak ve referansları yalnız eğitim tarafında kurmak gerekir.
+
+Yöntem ve tüm adaylar: [ERP_SIM_LEARNERS_V5.md](ERP_SIM_LEARNERS_V5.md). Tam doğrulama kaydı: [VALIDATION_2026-10-15_V5.md](VALIDATION_2026-10-15_V5.md).
+
 ## Muhtemel sorular
 
 **Etiket hileyi doğruluyor mu?** Hayır. SAP ERPsim yayıncısının simülasyon senaryosu etiketidir; gerçek şirket, uzman veya hukuki doğrulama değildir.
