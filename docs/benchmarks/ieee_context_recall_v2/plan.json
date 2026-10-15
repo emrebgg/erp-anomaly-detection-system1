@@ -1,0 +1,194 @@
+{
+  "candidates": [
+    "catboost_baseline_gpu",
+    "catboost_sqrt_gpu",
+    "catboost_balanced_gpu",
+    "lightgbm_weight10",
+    "lightgbm_balanced",
+    "mean_all",
+    "max_all"
+  ],
+  "code_sha256": {
+    "anomaly_recognition/integrity.py": "30abd1d547602ddcb5153d9e98a16a72b1d683a9a66bc60f42bdadd525b82d33",
+    "erpsim_context/integrity_v2.py": "86c5d87305ce7203505a28fa61554096cc8c91c0ac222fc3ce26fc5a8af45236",
+    "ieee_benchmark/__init__.py": "7125ed16361990eb60429b9ad4662e08a0564cf373286cc8c6a7e7efad6736e7",
+    "ieee_benchmark/context_features_v2.py": "72ab41ed4cf734baab25cfd3cf9ca5337ddd2eb16fe0036c15565824bcce1acd",
+    "ieee_benchmark/features.py": "3ee8a159e26f5bac75a3f6ede308c2eec42c36f7b0cc283861284c4c6e603400",
+    "ieee_benchmark/ingest.py": "97615b34f21a57b167e2e985f7bcdafa93946519cf1599c94eb1ddc4280364c8",
+    "ieee_benchmark/integrity.py": "288a320073fdc77b2908ad5bf5ce3ca6de123dbea225ccd5eac22e94d4d2331e",
+    "ieee_benchmark/integrity_v2.py": "7f63fcf98fc9af4e807f08c4a553340bc0a0da6b2fe932422ecef36bc2eeb4fb",
+    "ieee_benchmark/models.py": "d362f6dcf83a30ea7bdea6b565396e7849c63a649aa2191ea0b45b68dced4f1b",
+    "ieee_benchmark/models_v2.py": "26275aa111dc60faa00eb3f8cbf7623a161f3d75db318f1e661eb67f98731c6d",
+    "ieee_benchmark/pipeline.py": "7da6a48724088ffadb8afa4d6ef62006878d716fa6710a3b54f38278e356eb9f",
+    "ieee_benchmark/pipeline_v2.py": "6f396951de66b5532e3cc3187d172a95c172dd9b410b6a5c353bc1d8e15d45c7",
+    "ieee_benchmark/splits.py": "0c03923697654a53783511d9b6c3e40cc2047bfddc5b1623a605a9c0783d8ae4",
+    "payment_benchmark/metrics.py": "7f6c5b9812abcef38544d19b46daa321f251b73920262aa554087c97b8ea383f",
+    "payment_benchmark/recall_policy_v2.py": "00022b632cde0ca5a2d3affe094473e3f77a7e0257b783e26bde84ecec5c31be"
+  },
+  "ensembles": {
+    "max_all": [
+      "catboost_baseline_gpu",
+      "catboost_sqrt_gpu",
+      "catboost_balanced_gpu",
+      "lightgbm_weight10",
+      "lightgbm_balanced"
+    ],
+    "mean_all": [
+      "catboost_baseline_gpu",
+      "catboost_sqrt_gpu",
+      "catboost_balanced_gpu",
+      "lightgbm_weight10",
+      "lightgbm_balanced"
+    ]
+  },
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 617.14",
+    "packages": {
+      "catboost": "1.2.10",
+      "joblib": "1.6.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "pyarrow": "25.0.1",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "python": "3.13.14",
+    "system": "Windows"
+  },
+  "limitations": [
+    "Bu dönem v1 sonucunda görüldü: v2 geliştirme karşılaştırmasıdır, bağımsız kör test değildir.",
+    "Birleşik anahtarlar gerçek müşteri kimliği değildir. Matematiksel zaman/D farkları hesap açılış tarihi diye yorumlanmaz.",
+    "Gerçek Vesta e-ticaret ödemesi; ERP muhasebe veya Türk mevzuatı doğrulaması değildir.",
+    "OpenML yarışma verisinin aynasıdır; orijinal Kaggle/IEEE-CIS kullanım koşulları korunur. Ham veri dağıtılmaz.",
+    "Yaklaşık altı aylık anonim örneklem; güncel üretim veya başka şirket başarısı garanti edilmez.",
+    "Satır kimliği kaynak sırasıdır; müşteri/kart kimliği veya bağımsız müşteri ayrımı kanıtı değildir.",
+    "Girdi tekrarı temizliği sonraki etiketsiz X değerlerini kullanır; çevrimdışı zaman değerlendirmesidir.",
+    "Yayıncı türetilmiş V/C/D alanlarının geçmiş hesaplama kapsamı bağımsız doğrulanamaz.",
+    "Eşik ve model doğrulamada seçilir; doğrulama sonucu iyimser olabilir. Test sonrası ayar yapılmaz.",
+    "Recall hedefi doğrulamada sağlansa bile sonraki zamanda sağlanmayabilir; FP ve precision birlikte okunmalıdır.",
+    "Skorlar kalibre edilmez; ortalama/maksimum skorlar da hile olasılığı değildir. Katkılar nedensel/hukuki kanıt değildir.",
+    "GPU CatBoost eğitimi bit düzeyinde deterministik değildir; bu tamamlanan koşu hash ile sabitlenir."
+  ],
+  "parameters": {
+    "catboost_balanced_gpu": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "Balanced",
+        "border_count": 64,
+        "depth": 8,
+        "devices": "0",
+        "gpu_ram_part": 0.75,
+        "iterations": 1600,
+        "l2_leaf_reg": 12,
+        "learning_rate": 0.04,
+        "max_ctr_complexity": 1,
+        "one_hot_max_size": 4,
+        "random_seed": 42,
+        "task_type": "GPU",
+        "thread_count": 4,
+        "verbose": false
+      }
+    },
+    "catboost_baseline_gpu": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "SqrtBalanced",
+        "border_count": 64,
+        "depth": 5,
+        "devices": "0",
+        "gpu_ram_part": 0.75,
+        "iterations": 350,
+        "l2_leaf_reg": 8,
+        "learning_rate": 0.06,
+        "max_ctr_complexity": 1,
+        "one_hot_max_size": 4,
+        "random_seed": 42,
+        "task_type": "GPU",
+        "thread_count": 4,
+        "verbose": false
+      }
+    },
+    "catboost_sqrt_gpu": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "SqrtBalanced",
+        "border_count": 64,
+        "depth": 8,
+        "devices": "0",
+        "gpu_ram_part": 0.75,
+        "iterations": 1600,
+        "l2_leaf_reg": 12,
+        "learning_rate": 0.04,
+        "max_ctr_complexity": 1,
+        "one_hot_max_size": 4,
+        "random_seed": 42,
+        "task_type": "GPU",
+        "thread_count": 4,
+        "verbose": false
+      }
+    },
+    "lightgbm_balanced": {
+      "engine": "lightgbm",
+      "params": {
+        "cat_smooth": 20,
+        "class_weight": "balanced",
+        "learning_rate": 0.05,
+        "max_bin": 127,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "min_data_per_group": 30,
+        "n_estimators": 1600,
+        "n_jobs": 4,
+        "num_leaves": 127,
+        "random_state": 42,
+        "reg_lambda": 8,
+        "verbosity": -1
+      }
+    },
+    "lightgbm_weight10": {
+      "engine": "lightgbm",
+      "params": {
+        "cat_smooth": 20,
+        "class_weight": {
+          "0": 1,
+          "1": 10
+        },
+        "learning_rate": 0.05,
+        "max_bin": 127,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "min_data_per_group": 30,
+        "n_estimators": 1200,
+        "n_jobs": 4,
+        "num_leaves": 63,
+        "random_state": 42,
+        "reg_lambda": 8,
+        "verbosity": -1
+      }
+    }
+  },
+  "protocol": {
+    "candidates": "Small GPU CatBoost baseline, two stronger GPU CatBoost and two CPU LightGBM fixed sets; equal mean and maximum of all five scores",
+    "duplicates": "Verified equal raw predictors excluding ID/time/target; remove earlier-window copies, retain all final test rows",
+    "features": "Train-only composite-key frequencies, leave-one-out amount contexts, observed cyclic time and mathematical time/D offsets; no target encoding, raw ID/time or labels",
+    "fit": "All retained training rows; no negative downsampling, SMOTE, early stopping, tuning loop, refit, or calibration",
+    "independent_test": false,
+    "preflight": "Source labels and partition class counts known for schema/adequacy only; no test scores used for selection",
+    "primary_policy": "balanced80: maximize recall subject to validation precision>=.80, at least10TP",
+    "prior_test_seen": true,
+    "selection": "Validation only: precision90, balanced80, recall90 policies with min10TP; infeasible fallback is explicit maxF2",
+    "test": "REUSED previously seen IEEE final period; development comparison only. No v2 transform/prediction before new classifier/feature/policy freeze",
+    "time_windows": "Relative to first source event: first120days train, next30days validation, all remaining days final test"
+  },
+  "source_sha256": {
+    "data/ieee_cis/raw/dataset_46858.pq": "c313ad335223589693e26d5808267ed6ff03d871be5d9bb63deb3b847fa4b891",
+    "data/ieee_cis/raw/source_metadata.json": "ddf9cf76345cbed61b6d19847890200af7c68fea6e3b7cd5fde378b0704b634d",
+    "docs/benchmarks/ieee_real_recall_v1/report.json": "baabea8f51dbd8f1d9a64d9139e5cd5112b9aa11a31b99282ddb1f61a1cdede7"
+  },
+  "version": "ieee_context_recall_v2"
+}
