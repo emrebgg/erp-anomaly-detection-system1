@@ -1,5 +1,7 @@
 # ERP işlem günlüklerinde anomali tespiti — System 1
 
+**V6: grup ayrımlı iç içe doğrulama.** Aynı ham belge özetine sahip kayıtlar aynı tarafta tutulur; her dış kattaki model ve eşik yalnız iç eğitim OOF'sinde seçilir. Yeni muhasebe ilişkileri, kaynak özellikleriyle aynı katlarda karşılaştırılır. Ana nested sonuç ile son kullanım için seçilen modelin iyimser olabilen OOF ölçümü ayrıdır. [Yöntem ve çalıştırma](ERP_SIM_GROUPED_V6.md), [grup doğrulaması ekranı](http://127.0.0.1:8000/grup-dogrulama). Gerçek şirket/kör test iddiası veya varsayılan V4 gösteriminin değişmesi anlamına gelmez.
+
 **Yeni v5 karşılaştırması:** aynı ERPsim muhasebe belgesi girdilerinde CatBoost, LightGBM ve XGBoost ile beş sabit aday araştırıldı. OOF seçimi **12 TP / 10 FP / 6 FN**, precision **%54,55**, recall **%66,67**, AP **0,3881** verdi; önceki geliştirme kapısı geçilmedi. Bu sonuç başarı artışı olarak sunulmaz. v5 kanıtına ayrıca skoru artıran/azaltan yerel TreeSHAP katkıları eklenmiştir: başlangıç değeri ve bütün katkıların toplamı ham model çıktısıyla doğrulanır. [v5 yöntem/sonuç raporu](ERP_SIM_LEARNERS_V5.md), [yeni veri araştırması](DATASET_RESEARCH_2026-10-14_V5.md). Varsayılan toplantı gösterimi v4 olarak korunur.
 
 Muhasebe fişlerini, satın alma olay günlüklerini ve satış siparişlerini kendi veri şemalarıyla inceleyen araştırma prototipi. Etiketli muhasebe deneyi, gerçek BPI satın alma logu ve gerçek SAP satış analizi ayrı modeller/sonuçlardır. System 2/LLM ve Türk mevzuatı gerekçelendirmesi sonraki aşamadır. Ayrıntı: [KAPSAM.md](KAPSAM.md).

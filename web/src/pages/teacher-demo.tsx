@@ -132,7 +132,7 @@ function TreeShapPanel({ attribution }: { attribution?: ErpsimModelAttribution }
   </details>
 }
 
-function Evidence({ evidence }: { evidence: ErpsimEvidence }) {
+export function Evidence({ evidence }: { evidence: ErpsimEvidence }) {
   const [showAll, setShowAll] = useState(false)
   const rows = showAll ? evidence.source_rows : evidence.source_rows.slice(0, 10)
   const isEnsemble = evidence.model_input_unit === 'ensemble'
