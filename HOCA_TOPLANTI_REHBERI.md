@@ -1,4 +1,8 @@
-# ERPsim toplantı demosu · 5–8 dakika
+# Toplantı rehberi · satış faturası pilotu
+
+**Güncel ana gösterim:** [Satış faturaları](http://127.0.0.1:8000/satis-faturalari). [Satış pilotu yöntem ve toplantı akışını](SALES_INVOICE_PILOT.md) izleyin: gerçek şirket fatura satırları → bir inceleme bulgusu → geçmiş ürün referansı ve kaynak kalemi → ayrı kontrollü değişiklik deneyi → kaçırılan iki kat fiyat değişimi → gerçek uzman etiketi ihtiyacı. Kaynak perakendecidir; fabrika, mali fiş görüntüsü veya Türk KDV verisi değildir.
+
+Aşağıdaki ERPsim ve ödeme gösterimleri önceki karşılaştırmalardır; satış faturası başarısına eklenmez.
 
 ## Son eklenen gerçek işlem karşılaştırması · IEEE-CIS
 
