@@ -148,9 +148,9 @@ def test_unknown_document_is_404_after_one_verification_on_the_warm_reader(reque
 
 
 @pytest.mark.parametrize("route", [
-    "/api/erpsim-context/report?version=v5",
-    "/api/erpsim-context/examples?version=v5",
-    "/api/erpsim-context/evidence/synthetic_run%3Adoc%3A1?version=v5",
+    "/api/erpsim-context/report?version=v6",
+    "/api/erpsim-context/examples?version=v6",
+    "/api/erpsim-context/evidence/synthetic_run%3Adoc%3A1?version=v6",
 ])
 def test_invalid_version_is_rejected_before_constructing_or_verifying_a_reader(requests_fixture, route):
     fixture = requests_fixture

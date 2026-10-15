@@ -48,6 +48,7 @@ Arayüz sayfaları: genel bakış, işlemler/CSV analizi, gerçek satın alma ve
 | `npm run smoke:live` | Gerçek API ile gerçek veri kanıtı ve CSV/sağlanan-geçmiş yükleme smoke'u |
 | `npm run smoke:legacy` | İnceleme kararı yazıp silen ve kalıcı analiz yükleyen eski uçtan uca smoke |
 | `npm run smoke:teacher-demo` | Gerçek ERPsim v4 sonuçları, birleşim kanıtı, toplantı akışı ve mobil görünüm; yalnız GET |
+| `npm run smoke:erpsim-learners` | Gerçek ERPsim v5 belge öğrenicileri, kaynak kanıtı, toplantı akışı ve mobil görünüm; yalnız GET |
 
 Salt okunur smoke gerçek Microsoft Edge kullanır ancak API çağrılarını tarayıcı içinde mock'lar; sunucuya inceleme kararı veya yükleme göndermez:
 
@@ -111,6 +112,8 @@ npm run smoke:teacher-demo -- http://127.0.0.1:8000 --screenshots
 ```
 
 Kontrol bütün v4 adaylarının örnek/kanıt yanıtlarını, gerçek skor birleşimini, sürüm geçişini ve 390 px görünümü sınar. Tarayıcıda dar kapsamlı sahte 503 yanıtları, eski önbellek verisinin doğrulama hatasında gizlendiğini sınar; sunucu dosyalarını değiştirmez. Ekran görüntüleri kökteki `outputs/` dizinine yazılır. [Toplantı rehberi](../HOCA_TOPLANTI_REHBERI.md) ve [v4 yöntem raporu](../ERP_SIM_FUSION_V4.md).
+
+`/hoca-demo?version=v5` beş belge öğrenicisi karşılaştırmasını açar. “Model katkıları (TreeSHAP)” bölümünde ham log-odds düzeyindeki pozitif/negatif katkılar, başlangıç değeri ve gösterilmeyen katkıların toplamı incelenir. Katkılar model skorunu yeniden oluşturur; nedensel/hukuki gerekçe değildir. `npm run smoke:erpsim-learners -- http://127.0.0.1:8000 --screenshots`, gerçek v5 paketindeki bütün adayları salt okunur sınar. v5 kurulumu ve sonuçlar [yöntem raporunda](../ERP_SIM_LEARNERS_V5.md).
 
 Yeni salt okunur kontrol: `npm run smoke:real -- http://127.0.0.1:8000`. Gerçek satış başlık/kalemleri, 180 siparişlik kör örneklem ve yeni BPI adayının olay kanıtını kontrol eder; karar veya yükleme yazmaz. Bütünlük için servis kaynak/meta hash'lerini doğrular. Uzman arayüzü erişim rolleri sağlamaz; aday kuyruğu ile kör örnekleme aynı kullanıcı erişebilir.
 

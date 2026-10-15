@@ -572,14 +572,14 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             raise HTTPException(422, str(exc)) from exc
 
     @app.get('/api/erpsim-context/report')
-    def erpsim_context_report(version: str | None = Query(None, pattern='^(v1|v2|v3|v4)$')):
+    def erpsim_context_report(version: str | None = Query(None, pattern='^(v1|v2|v3|v4|v5)$')):
         return erpsim_context_result(erpsim_context_data(version), 'report_payload')
 
     @app.get('/api/erpsim-context/examples')
     def erpsim_context_examples(outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
                                page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100),
                                model: str = Query('selected', pattern='^(selected|[A-Za-z0-9_]{1,80})$'),
-                               version: str | None = Query(None, pattern='^(v1|v2|v3|v4)$')):
+                               version: str | None = Query(None, pattern='^(v1|v2|v3|v4|v5)$')):
         service = erpsim_context_data(version)
         name = erpsim_context_model(service, model)
         return erpsim_context_result(service, 'examples', outcome, page, page_size, name)
@@ -587,7 +587,7 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     @app.get('/api/erpsim-context/evidence/{document_id}')
     def erpsim_context_evidence(document_id: str,
                                model: str = Query('selected', pattern='^(selected|[A-Za-z0-9_]{1,80})$'),
-                               version: str | None = Query(None, pattern='^(v1|v2|v3|v4)$')):
+                               version: str | None = Query(None, pattern='^(v1|v2|v3|v4|v5)$')):
         from erpsim_context.service import DocumentNotFound
         service = erpsim_context_data(version)
         name = erpsim_context_model(service, model)

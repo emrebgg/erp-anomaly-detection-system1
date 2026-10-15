@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ErrorBlock, LoadingBlock } from '@/components/primitives'
 import { Button } from '@/components/ui/button'
 import { useApi } from '@/hooks/use-api'
-import { erpsimEvidenceUrl, erpsimExamplesUrl, type ErpsimEvidence, type ErpsimExamplesPage, type ErpsimMetric, type ErpsimOutcome, type ErpsimReport, type ErpsimVersion } from '@/lib/erpsim-api'
+import { erpsimEvidenceUrl, erpsimExamplesUrl, type ErpsimEvidence, type ErpsimExamplesPage, type ErpsimMetric, type ErpsimModelAttribution, type ErpsimOutcome, type ErpsimReport, type ErpsimVersion } from '@/lib/erpsim-api'
 import { formatInteger, formatPercent } from '@/lib/format'
 
 const OUTCOMES: { key: ErpsimOutcome; label: string; short: string; tone: string }[] = [
@@ -75,6 +75,63 @@ function OutcomeSummary({ outcome, metric }: { outcome: ErpsimOutcome; metric: E
   </div>
 }
 
+function signedDecimal(value: number) {
+  return value > 0 ? `+${decimal(value, 5)}` : value < 0 ? `−${decimal(Math.abs(value), 5)}` : decimal(0, 5)
+}
+
+function TreeShapPanel({ attribution }: { attribution?: ErpsimModelAttribution }) {
+  if (!attribution) return null
+  const maxMagnitude = Math.max(...attribution.contributions.map((item) => Math.abs(item.contribution)), 0)
+  const shownContribution = attribution.contributions.reduce((sum, item) => sum + item.contribution, 0)
+  const reconstructedMargin = attribution.base_value + shownContribution + attribution.other_contribution
+
+  return <details className="mt-4 min-w-0 max-w-full rounded-lg border border-emerald-900/20 p-3">
+    <summary className="cursor-pointer break-words text-sm font-semibold">Model katkıları (TreeSHAP)</summary>
+    <div className="mt-3 min-w-0 max-w-full space-y-4">
+      <p className="text-xs leading-relaxed text-muted-foreground">Ağaç modelinin ham log-odds skoruna katkılarını gösterir. Katkılar nedensel açıklama, hukuki kanıt veya kalibre edilmiş hile olasılığı değildir. En fazla 12 özellik gösterilir; kalan katkılar “Diğer katkılar” içinde toplanır.</p>
+      <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="min-w-0 rounded-md bg-muted/30 p-3"><p className="text-xs text-muted-foreground">Başlangıç değeri · ham log-odds</p><p className="mt-1 break-all font-mono text-sm tabular-nums">{decimal(attribution.base_value, 5)}</p></div>
+        <div className="min-w-0 rounded-md bg-muted/30 p-3"><p className="text-xs text-muted-foreground">Ham marj · ham log-odds</p><p className="mt-1 break-all font-mono text-sm tabular-nums">{decimal(attribution.raw_margin, 5)}</p></div>
+        <div className="min-w-0 rounded-md bg-muted/30 p-3"><p className="text-xs text-muted-foreground">Model skoru · olasılık olarak kalibre edilmemiştir</p><p className="mt-1 break-all font-mono text-sm tabular-nums">{decimal(attribution.score, 5)}</p></div>
+      </div>
+      <div className="min-w-0 rounded-md border p-3">
+        <div className="mb-2 flex min-w-0 flex-wrap items-baseline justify-between gap-2">
+          <p className="text-xs font-medium">Katkı yönü · ham log-odds</p>
+          <p className="text-xs text-muted-foreground">Pozitif skoru artırır · Negatif skoru azaltır</p>
+        </div>
+        {attribution.contributions.length > 0 ? <ol className="grid min-w-0 grid-cols-1 gap-2">
+          {attribution.contributions.map((item) => {
+            const magnitude = maxMagnitude === 0 ? 0 : Math.abs(item.contribution) / maxMagnitude * 100
+            const positive = item.contribution > 0
+            const negative = item.contribution < 0
+            return <li key={item.feature} className="grid min-w-0 max-w-full grid-cols-1 items-center gap-x-3 gap-y-2 rounded-md border px-3 py-2 sm:grid-cols-[minmax(0,1fr)_minmax(7rem,0.8fr)_auto]">
+              <div className="min-w-0">
+                <p className="break-words text-sm font-medium">{labelFor(item.feature)}</p>
+                <p className="break-words text-xs text-muted-foreground">Değer: {show(item.value)}</p>
+              </div>
+              <div className="grid h-4 min-w-0 grid-cols-[minmax(0,1fr)_2px_minmax(0,1fr)] items-center" aria-hidden="true">
+                <div className="flex h-3 min-w-0 justify-end"><span className={`h-full rounded-l ${negative ? 'bg-slate-500' : ''}`} style={{ width: negative ? `${magnitude}%` : 0 }} /></div>
+                <span className="h-4 w-0.5 bg-slate-400" />
+                <div className="flex h-3 min-w-0 justify-start"><span className={`h-full rounded-r ${positive ? 'bg-emerald-700' : ''}`} style={{ width: positive ? `${magnitude}%` : 0 }} /></div>
+              </div>
+              <div className="min-w-0 text-left sm:text-right">
+                <p className="break-all font-mono text-sm tabular-nums">{signedDecimal(item.contribution)}</p>
+                <p className="text-xs text-muted-foreground">{positive ? 'Pozitif · artırır' : negative ? 'Negatif · azaltır' : 'Sıfır etki'}</p>
+              </div>
+            </li>
+          })}
+        </ol> : <p className="text-sm text-muted-foreground">Öne çıkan özellik katkısı bulunmuyor.</p>}
+      </div>
+      <div className="min-w-0 rounded-md bg-muted/30 p-3 text-xs leading-relaxed">
+        <p className="font-medium">Toplanan katkılar</p>
+        <p className="mt-1 break-words font-mono tabular-nums">Başlangıç {decimal(attribution.base_value, 5)} + gösterilen {decimal(shownContribution, 5)} + diğer katkılar {decimal(attribution.other_contribution, 5)} = ham marj {decimal(reconstructedMargin, 5)} · model ham marjı {decimal(attribution.raw_margin, 5)}</p>
+        <p className="mt-1 text-muted-foreground">Eklemelilik farkı: {decimal(attribution.additivity_error, 5)} · katkı birimi: {attribution.unit}</p>
+      </div>
+      {attribution.notes.length > 0 && <ul className="grid min-w-0 gap-1 text-xs leading-relaxed text-muted-foreground">{attribution.notes.map((note, index) => <li key={`${index}-${note}`} className="break-words">{note}</li>)}</ul>}
+    </div>
+  </details>
+}
+
 function Evidence({ evidence }: { evidence: ErpsimEvidence }) {
   const [showAll, setShowAll] = useState(false)
   const rows = showAll ? evidence.source_rows : evidence.source_rows.slice(0, 10)
@@ -95,6 +152,8 @@ function Evidence({ evidence }: { evidence: ErpsimEvidence }) {
       <div><p className="text-xs uppercase tracking-wider text-muted-foreground">Yayıncı simülasyon etiketi</p><p className="mt-1 text-lg font-semibold">{evidence.is_fraud ? 'Pozitif' : 'Negatif'}</p><p className="mt-1 text-sm text-muted-foreground">Model tahmininden ayrı bir referans etikettir.</p></div>
     </div>
 
+    <TreeShapPanel attribution={evidence.model_attribution} />
+
     <details className="group min-w-0 rounded-lg border p-3">
       <summary className="cursor-pointer text-sm font-semibold">Model ayrıntıları <span className="font-normal text-muted-foreground">· girdi ve skor kaynağı</span></summary>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -111,7 +170,7 @@ function Evidence({ evidence }: { evidence: ErpsimEvidence }) {
         </div>
       </section>}
       {!isEnsemble && <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        {Object.entries(evidence.model_scores).map(([name, score]) => <div key={name} className="flex items-center justify-between gap-3 border-t py-2 text-sm"><span>{name}</span><span className="tabular-nums">{decimal(score.score)} / {decimal(score.threshold)} · {score.flag ? 'alarm' : 'alarm yok'}</span></div>)}
+        {Object.entries(evidence.model_scores).map(([name, score]) => <div key={name} className="flex min-w-0 items-center justify-between gap-3 border-t py-2 text-sm"><span className="min-w-0 break-all">{name}</span><span className="shrink-0 tabular-nums">{decimal(score.score)} / {decimal(score.threshold)} · {score.flag ? 'alarm' : 'alarm yok'}</span></div>)}
       </div>}
       <details className="mt-3 min-w-0 rounded-md border p-3"><summary className="cursor-pointer text-sm font-medium">Model özellik değerleri · {formatInteger(Object.keys(evidence.feature_values).length)} alan</summary><dl className="mt-3 grid min-w-0 grid-cols-1 gap-x-4 sm:grid-cols-2">{Object.entries(evidence.feature_values).map(([key, value]) => <div key={key} className="min-w-0 border-b py-2 text-sm"><dt className="text-xs text-muted-foreground">{labelFor(key)}</dt><dd className="break-words font-medium">{show(value)}</dd></div>)}</dl></details>
     </details>
@@ -142,9 +201,9 @@ export function TeacherDemoPage() {
   const location = useLocation()
   const navigate = useNavigate()
   const params = new URLSearchParams(location.search)
-  const allowed = ['v2', 'v3', 'v4'] as const
+  const allowed = ['v2', 'v3', 'v4', 'v5'] as const
   const requested = params.get('version')
-  const version: ErpsimVersion = requested === 'v2' || requested === 'v3' || requested === 'v4' ? requested : 'v4'
+  const version: ErpsimVersion = requested === 'v2' || requested === 'v3' || requested === 'v4' || requested === 'v5' ? requested : 'v4'
   const [outcome, setOutcome] = useState<ErpsimOutcome>('fp')
   const [selected, setSelected] = useState<string | null>(null)
   const reportState = useApi<ErpsimReport>(`/api/erpsim-context/report?version=${version}`)
