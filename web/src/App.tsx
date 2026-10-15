@@ -21,12 +21,14 @@ const AnomalyCoveragePage = lazy(() => import('@/pages/anomaly-coverage').then((
 const LabeledErpPage = lazy(() => import('@/pages/labeled-erp').then((module) => ({ default: module.LabeledErpPage })))
 const LabeledErpsimPage = lazy(() => import('@/pages/labeled-erpsim').then((module) => ({ default: module.LabeledErpsimPage })))
 const TeacherDemoPage = lazy(() => import('@/pages/teacher-demo').then((module) => ({ default: module.TeacherDemoPage })))
+const GroupedErpsimPage = lazy(() => import('@/pages/grouped-erpsim').then((module) => ({ default: module.GroupedErpsimPage })))
+const CardPaymentsPage = lazy(() => import('@/pages/card-payments').then((module) => ({ default: module.CardPaymentsPage })))
 
 function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
   const location = useLocation()
   const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
-  const independentRealData = ['/gercek-veri', '/gercek-satis', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo'].includes(location.pathname)
+  const independentRealData = ['/gercek-veri', '/gercek-satis', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri'].includes(location.pathname)
   if (deploymentMode?.review_only && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
@@ -51,6 +53,8 @@ function Pages() {
           <Route path="etiketli-erp" element={<LabeledErpPage />} />
           <Route path="etiketli-erpsim" element={<LabeledErpsimPage />} />
           <Route path="hoca-demo" element={<TeacherDemoPage />} />
+          <Route path="grup-dogrulama" element={<GroupedErpsimPage />} />
+          <Route path="kart-odemeleri" element={<CardPaymentsPage />} />
           <Route path="inceleme" element={<ReviewQueuePage />} />
           <Route path="inceleme/:entryId" element={<EntryDetailPage />} />
           <Route path="mevzuat" element={<LegislationPage />} />

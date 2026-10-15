@@ -1,0 +1,170 @@
+{
+  "candidates": [
+    "doc_source_cb_nan_sqrt",
+    "doc_source_cb_nan_balanced",
+    "doc_source_cb_nan_none",
+    "doc_source_lgb_native_balanced",
+    "doc_source_xgb_onehot_none"
+  ],
+  "code_sha256": {
+    "anomaly_recognition/integrity.py": "30abd1d547602ddcb5153d9e98a16a72b1d683a9a66bc60f42bdadd525b82d33",
+    "erpsim_context/integrity_v2.py": "86c5d87305ce7203505a28fa61554096cc8c91c0ac222fc3ce26fc5a8af45236",
+    "erpsim_context/models_v2.py": "5daf9d474c4fefc0a2c6f675e56fe55d73d57ceb17ca9175d61a0e7524f9e755",
+    "erpsim_context/models_v5.py": "9af8a32f8d64a5e6268bf2aa1bd57c98e2a2b3cceb62221fec71686cc721a028",
+    "payment_benchmark/__init__.py": "6dd6dd64dd7c0291173f0bbc3c4497bcdd39806145f72bda3a6bf7d1e8360739",
+    "payment_benchmark/ingest.py": "5ec45254b43e66acb1ea569724e501232f0e02581cae73e99c23ef8619f7c417",
+    "payment_benchmark/integrity.py": "bdde0e15b3f0ccd02afa8165cc7cbae7929bea9a5c099afe9b69e1ed12dcd0ae",
+    "payment_benchmark/metrics.py": "7f6c5b9812abcef38544d19b46daa321f251b73920262aa554087c97b8ea383f",
+    "payment_benchmark/pipeline.py": "f5ac41d2ae0c9bc3536c7257879a4ea3cc6782d185362740b8ca3e846e598e81",
+    "payment_benchmark/splits.py": "007bf7bb11b3ea166008fe6a4db31959fb3aeddf6434b19176753754c04b9ab9"
+  },
+  "environment": {
+    "packages": {
+      "catboost": "1.2.10",
+      "joblib": "1.6.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "pyarrow": "25.0.1",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.13.14",
+    "system": "Windows"
+  },
+  "feature_columns": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "limitations": [
+    "Bu anonim gerçek kart işlemi veri setidir; ERP muhasebe veya Türk mevzuatı başarısı değildir.",
+    "Kaynak Eylül 2013'te iki güne aittir; güncel veya uzun dönem dağılım değişimini temsil etmez.",
+    "Kart/müşteri kimlikleri yoktur; tam girdi tekrarlarının ayrılması müşteri bazında bağımsızlık kanıtlamaz.",
+    "Çevrimdışı tekrar temizliği daha sonraki etiketsiz girdi kimliklerini kullanır; gerçek zamanlı akış protokolü değildir.",
+    "PCA dönüşümü yayıncı tarafından sağlanır; hangi örneklerle kurulduğu ve özgün iş alanları doğrulanamaz.",
+    "Beş aday ve eşik doğrulamada seçilir; doğrulama ölçümü iyimser olabilir. Test sonucu seçim için kullanılmaz.",
+    "Kart etiketi yayıncının sahtecilik hedefidir; bağımsız uzman veya hukuki kararın bu prototipte yeniden doğrulanması değildir.",
+    "Skor kalibre edilmiş olasılık değildir; katkılar anonim bileşenleri açıklar, iş gerekçesi veya nedensellik sağlamaz."
+  ],
+  "model_parameters": {
+    "doc_source_cb_nan_balanced": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "Balanced",
+        "depth": 5,
+        "iterations": 350,
+        "l2_leaf_reg": 8,
+        "learning_rate": 0.06,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false
+      }
+    },
+    "doc_source_cb_nan_none": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": null,
+        "depth": 5,
+        "iterations": 350,
+        "l2_leaf_reg": 8,
+        "learning_rate": 0.06,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false
+      }
+    },
+    "doc_source_cb_nan_sqrt": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "SqrtBalanced",
+        "depth": 5,
+        "iterations": 350,
+        "l2_leaf_reg": 8,
+        "learning_rate": 0.06,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false
+      }
+    },
+    "doc_source_lgb_native_balanced": {
+      "engine": "lightgbm",
+      "params": {
+        "cat_smooth": 10,
+        "class_weight": "balanced",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 5,
+        "min_data_per_group": 5,
+        "n_estimators": 350,
+        "n_jobs": 2,
+        "num_leaves": 15,
+        "random_state": 42,
+        "reg_lambda": 8,
+        "verbosity": -1
+      }
+    },
+    "doc_source_xgb_onehot_none": {
+      "engine": "xgboost",
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "n_estimators": 400,
+        "n_jobs": 2,
+        "random_state": 42,
+        "reg_alpha": 0.1,
+        "reg_lambda": 8,
+        "scale_pos_weight": 1,
+        "subsample": 0.85,
+        "tree_method": "hist"
+      }
+    }
+  },
+  "protocol": {
+    "candidate_family": "Five unchanged V5 estimator parameter sets; train-only class weights and category handling; all numeric here",
+    "duplicate_control": "Exact V1..V28+Amount groups; remove earlier-window rows if group appears later; keep ALL final-test rows",
+    "final_model": "No train+validation refit; evaluate the same trained model and frozen validation cutoff",
+    "predictors": "Only 28 anonymized PCA components and Amount; no Time, Class, source row ID or flag",
+    "selection": "Validation both90(min10TP), F1, AP, precision, name; fallback maxF1 is not a passing gate",
+    "test_use": "Source counts and split adequacy audited before training; no test predictions/threshold metrics until freeze",
+    "threshold": "Validation P/R>=.90 min10TP else maxF1; ties precision then higher threshold; >= decision",
+    "training": "Time <86400 seconds; validation 86400<=Time<129600; final test Time>=129600"
+  },
+  "source_sha256": {
+    "data/card_payments/raw/creditcard.arff": "fdaf12730dc1fc426f318b71349f24f5c5fd00aa1152940be7e7509ae3d89d2a",
+    "data/card_payments/raw/source_metadata.json": "c3d88ffd1e8e9455b95520722d7de7f73de863a8b5efb77c025253aaa1d214c0"
+  },
+  "version": "real_card_payments_temporal_v1"
+}

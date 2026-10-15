@@ -1,0 +1,99 @@
+{
+  "model_metrics": {
+    "relation_cb_balanced": {
+      "alarms": 76,
+      "average_precision": 0.2512495241490827,
+      "both_90_targets_met": false,
+      "f1": 0.3404255319148936,
+      "fn": 2,
+      "fp": 60,
+      "precision": 0.21052631578947367,
+      "precision_interval95": [
+        0.1339514670987436,
+        0.31495639793896757
+      ],
+      "recall": 0.8888888888888888,
+      "recall_interval95": [
+        0.672002348698212,
+        0.9689804773543876
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32480,
+      "tp": 16
+    },
+    "relation_cb_sqrt": {
+      "alarms": 26,
+      "average_precision": 0.399187620415505,
+      "both_90_targets_met": false,
+      "f1": 0.45454545454545453,
+      "fn": 8,
+      "fp": 16,
+      "precision": 0.38461538461538464,
+      "precision_interval95": [
+        0.22428594435712798,
+        0.5746514991488447
+      ],
+      "recall": 0.5555555555555556,
+      "recall_interval95": [
+        0.33716415642042774,
+        0.7544048187299437
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32524,
+      "tp": 10
+    },
+    "relation_lgb_balanced": {
+      "alarms": 42,
+      "average_precision": 0.22976632135444108,
+      "both_90_targets_met": false,
+      "f1": 0.43333333333333335,
+      "fn": 5,
+      "fp": 29,
+      "precision": 0.30952380952380953,
+      "precision_interval95": [
+        0.19071102858794878,
+        0.4602599393608908
+      ],
+      "recall": 0.7222222222222222,
+      "recall_interval95": [
+        0.4912734343970254,
+        0.8750024662044601
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32511,
+      "tp": 13
+    },
+    "source_cb_sqrt": {
+      "alarms": 23,
+      "average_precision": 0.34443032345855934,
+      "both_90_targets_met": false,
+      "f1": 0.5365853658536586,
+      "fn": 7,
+      "fp": 12,
+      "precision": 0.4782608695652174,
+      "precision_interval95": [
+        0.29237157416646653,
+        0.6703726266357259
+      ],
+      "recall": 0.6111111111111112,
+      "recall_interval95": [
+        0.3861904160223791,
+        0.7969475342783638
+      ],
+      "records": 32558,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 32528,
+      "tp": 11
+    }
+  },
+  "selected_model": "source_cb_sqrt",
+  "thresholds": {
+    "relation_cb_balanced": 0.2822573264418551,
+    "relation_cb_sqrt": 0.35814136679853936,
+    "relation_lgb_balanced": 0.1622593692311991,
+    "source_cb_sqrt": 0.32647020999207793
+  }
+}

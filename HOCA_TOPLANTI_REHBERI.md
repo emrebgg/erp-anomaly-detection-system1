@@ -1,5 +1,14 @@
 # ERPsim toplantı demosu · 5–8 dakika
 
+## 15 Ekim 2026 güncellemesi · önce bu iki ekran
+
+1. [ERP grup doğrulaması](http://127.0.0.1:8000/grup-dogrulama): benzer belgelerin karşı tarafa sızmasını engelleyen üç dış/iki iç katlı yöntem. 40 model tamamlandı. Ana sonuç **9 TP / 21 FP / 9 FN**, precision **%30**, recall **%50**. Yalnız 18 pozitif belge bulunduğunu ve bunun daha fazla bağımsız etiket ihtiyacını gösterdiğini söyleyin. Sonra bir TP, bir FP ve bir FN belgesini kaynak ve model katkılarıyla açın.
+2. [Gerçek kart işlemleri](http://127.0.0.1:8000/kart-odemeleri): 284.807 gerçek işlem ve 492 yayıncı sahtecilik etiketi. İlk 24 saat eğitim, sonraki 12 saat doğrulama, kalan dönem test. Doğrulamada seçilmiş XGBoost testte **81 TP / 10 FP / 34 FN**, precision **%89,01**, recall **%70,43** verdi. Bu ayrı ödeme sahteciliği karşılaştırmasıdır; ERP/mevzuat başarısı diye sunmayın. Bir yanlış alarm ve kaçırılan işlemi gösterin.
+
+Her iki %90 hedefinin henüz birlikte karşılanmadığını açıkça belirtin. Kart testinden sonra eşik/model değiştirilmedi; test artık yeni araştırmalar için kör değildir. System 2 bu gösterimde yoktur. Toplantıdaki somut talep: ERP muhasebe kapsamını koruyarak yeni dönemden bağımsız pozitif belge ve uzman etiketi sağlanması. [Doğrulama kaydı](VALIDATION_2026-10-15_GROUPED_PAYMENT.md).
+
+Aşağıdaki akış önceki V4 çalışmasının tarihsel gösterimidir; yeni sıkı grup değerlendirmesiyle aynı protokol değildir.
+
 ## Açılış
 
 Toplantı ekranı: <http://127.0.0.1:8000/hoca-demo?version=v4>

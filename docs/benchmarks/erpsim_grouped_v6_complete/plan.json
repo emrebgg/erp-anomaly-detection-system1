@@ -1,0 +1,192 @@
+{
+  "candidates": [
+    "source_cb_sqrt",
+    "relation_cb_sqrt",
+    "relation_cb_balanced",
+    "relation_lgb_balanced"
+  ],
+  "code_sha256": {
+    "anomaly_recognition/integrity.py": "30abd1d547602ddcb5153d9e98a16a72b1d683a9a66bc60f42bdadd525b82d33",
+    "erp_benchmark/advanced.py": "f7303fd3d35659c3474670161c9a2b8482c4efd88d20805173e6b89c478c0118",
+    "erp_benchmark/ingest.py": "9405b57ed2655da453576a5f1f6bdf808805a35787df1a8572637942c16897ed",
+    "erp_benchmark/pipeline.py": "f6c4caef28f80ef8b7f774581ae17fd237fd5468e3f7fcae34e9b3e05040331b",
+    "erpsim_context/__init__.py": "3b6efd17aefb58349e652793bee1fa317cc58b260919b1a3eef6c7469337b5e2",
+    "erpsim_context/account_features_v2.py": "342c7d2bb51614893519be2a92d1725b90de07e8392f72a8809cf75defbace35",
+    "erpsim_context/documents.py": "26f35e9ef44671e050ff0d3ed010786dcd1f6381e5c5773993669a2eb0682a69",
+    "erpsim_context/documents_fast.py": "16a4d253191e7f8add636e3602759d52486023de3ff27b73b76bf9c83fc561bf",
+    "erpsim_context/features.py": "0ad3d0be0aedce3dfab5dba1a730389ade9fb26cf8202d5ff626fa16155106ae",
+    "erpsim_context/grouping_v6.py": "43d280e0a5c9584b93422e62003a33a13767371ddf4543c68fde09bf3b3f82d0",
+    "erpsim_context/integrity.py": "ab51e72a88d3d0f6c3986fd2b0fcaf717e54ffaaaec7e631be2e8a2270364c15",
+    "erpsim_context/integrity_v2.py": "86c5d87305ce7203505a28fa61554096cc8c91c0ac222fc3ce26fc5a8af45236",
+    "erpsim_context/models.py": "e230e51b51b54c303052b9c37c3381fef25e0e8b6e2d393ef3f1b9e76e595523",
+    "erpsim_context/models_v2.py": "5daf9d474c4fefc0a2c6f675e56fe55d73d57ceb17ca9175d61a0e7524f9e755",
+    "erpsim_context/models_v3.py": "edc818a1b8150ce81c13261675073e7808c99b3630c6e0bbf8912b42b3b1fda6",
+    "erpsim_context/models_v5.py": "9af8a32f8d64a5e6268bf2aa1bd57c98e2a2b3cceb62221fec71686cc721a028",
+    "erpsim_context/pipeline.py": "b1d7ee398a305f9a0f63a253ee1796e6c46445341461cba7b5061b145742e25d",
+    "erpsim_context/pipeline_grouped_v6.py": "cd21cc74aabb4f0f17f8166e7a736d7310024a8d1ca8fa2b71177a30771e58eb",
+    "erpsim_context/pipeline_v2.py": "aaacbbc7a1629eac9314fd564cab9767c6a3389606714562be787fe52eca3152",
+    "erpsim_context/pipeline_v3.py": "635303ab7c2054cdd47b90d2cf547f2e7715f369ec92fef3ab4ed6776754eb4f",
+    "erpsim_context/relational_v6.py": "2fb1df8b2698391919ec4b6cc1a681fc6d643c8cfd1fd47361770e15f1365689",
+    "erpsim_context/resume_grouped_v6.py": "55d7af3eb87e9de46d830e2606fb94502f33edd6eb574bec4a23ee14aa64910d",
+    "erpsim_context/source_features_v3.py": "02e31f8c5e6312a20b4f75c96403f38af04f861efe71800c52205a1fd1c5e8ee"
+  },
+  "development_runs": [
+    "normal_2",
+    "fraud_1",
+    "fraud_2"
+  ],
+  "environment": {
+    "packages": {
+      "catboost": "1.2.10",
+      "joblib": "1.6.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "pyarrow": "25.0.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.13.14"
+  },
+  "learner_specs": {
+    "relation_cb_balanced": {
+      "learner": "doc_source_cb_nan_balanced",
+      "relational": true
+    },
+    "relation_cb_sqrt": {
+      "learner": "doc_source_cb_nan_sqrt",
+      "relational": true
+    },
+    "relation_lgb_balanced": {
+      "learner": "doc_source_lgb_native_balanced",
+      "relational": true
+    },
+    "source_cb_sqrt": {
+      "learner": "doc_source_cb_nan_sqrt",
+      "relational": false
+    }
+  },
+  "limitations": [
+    "SAP ERPsim yayıncı senaryo etiketli oyun simülasyonudur; gerçek şirket veya mevzuat doğrulaması değildir.",
+    "Yalnız 18 pozitif geliştirme belgesi vardır; kat sonuçları küçük örnekleme çok duyarlıdır.",
+    "Aynı geliştirme verisi önceki araştırmalarda görülmüştür; nested CV yeni bağımsız kör veri sağlamaz.",
+    "Ham özet imzası eşitliği grupları ayırır; bütün yakın benzerlikleri veya şirket/katılımcı bağlarını yakalama garantisi yoktur.",
+    "OOF nihai model seçimi ve eşik ayarı için kullanılır; bu seçim ölçümü nested dış değerlendirmeden ayrıdır.",
+    "Dış katlarda seçilen modeller/eşikler farklı olabilir. Birleşik skor AP'si ortak kalibrasyon veya tek model performansı değildir.",
+    "Belge Wilson aralıkları belge bağımsızlığı yaklaşımıdır; gruplar içi korelasyonu hesaba katan güven garantisi değildir.",
+    "Finansal oran veya TreeSHAP katkısı hile, nedensellik ya da hukuki ihlal kanıtı değildir."
+  ],
+  "model_parameters": {
+    "relation_cb_balanced": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "Balanced",
+        "depth": 5,
+        "iterations": 350,
+        "l2_leaf_reg": 8,
+        "learning_rate": 0.06,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false
+      }
+    },
+    "relation_cb_sqrt": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "SqrtBalanced",
+        "depth": 5,
+        "iterations": 350,
+        "l2_leaf_reg": 8,
+        "learning_rate": 0.06,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false
+      }
+    },
+    "relation_lgb_balanced": {
+      "engine": "lightgbm",
+      "params": {
+        "cat_smooth": 10,
+        "class_weight": "balanced",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 5,
+        "min_data_per_group": 5,
+        "n_estimators": 350,
+        "n_jobs": 2,
+        "num_leaves": 15,
+        "random_state": 42,
+        "reg_lambda": 8,
+        "verbosity": -1
+      }
+    },
+    "source_cb_sqrt": {
+      "engine": "catboost",
+      "params": {
+        "allow_writing_files": false,
+        "auto_class_weights": "SqrtBalanced",
+        "depth": 5,
+        "iterations": 350,
+        "l2_leaf_reg": 8,
+        "learning_rate": 0.06,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false
+      }
+    }
+  },
+  "protocol": {
+    "deployment_selection": "All outer candidate OOF used to choose final DEV model/threshold; selection-biased, not nested estimate",
+    "feature_fit": "Fresh source references fitted only on entirely negative training documents at every stage",
+    "grouping": "Label-independent raw document aggregate signature; every group stays on one side",
+    "inner_folds": 2,
+    "model_selection": "Inner group OOF only: both90, F1, AP, precision, name; four fixed candidates",
+    "outer_evaluation": "Each document scored once by the outer model and threshold chosen without its outer-fold labels",
+    "outer_folds": 3,
+    "resume_metadata": {
+      "change": "Only development-frame equality ignores pandas object/StringDtype storage difference; bytes and values still checked",
+      "inherited_classifier_count": 8,
+      "kind": "partial_checkpoint_parquet_string_dtype_validation_repair",
+      "parent_output": "outputs/erpsim_grouped_v6",
+      "parent_plan_sha256": "4a47829b5f1029bf5d3bfba4050b96fd2bdc8436e7da8f8f44f29aecaff83d16",
+      "training_inputs_models_splits_parameters_threshold_rule_changed": false
+    },
+    "seed": 42,
+    "stress": "No fraud_3 or normal_1 rows, labels or outcome files are read",
+    "threshold_selection": "Inner group OOF: P/R >= .90 min3TP, else max F1; ties precision then threshold; flag >="
+  },
+  "source_sha256": {
+    "data/erpsim/raw/column_information.csv": "8e0da42a70a312f4c9dbdc9693e3d7c399c87ea41289d880c95c39bf6fedbff6",
+    "data/erpsim/raw/erp_fraud_data.zip": "63541679ce87dc6240a73f8e91e8c8cab0111c015e8e6545e912d2d672e0f53b",
+    "data/erpsim/raw/fraud_1.csv": "40bdfeaacd82b19b3a4ff605d3c5e8a9ac95a4af443ed193432b6f8117037ce6",
+    "data/erpsim/raw/fraud_2.csv": "fd9301bdbd1dccfc6513052047c56c3b405d78219f6abc4ba47506c6b9dd227e",
+    "data/erpsim/raw/normal_2.csv": "7ff5e32d4ca066876c2268fd96232bd5cadb9a825a31bf824f14c9f9406426a8",
+    "outputs/erpsim_grouped_v6/development_relational_features.parquet": "7aabc69f904bd06fa96e8a8e451cefc99f845521edd4cbf4ceed3b23181bf19b",
+    "outputs/erpsim_grouped_v6/development_truth.parquet": "b62ee7357383a110d6c28d216dbf67fdd9736d31d3afde97549c8b002851696e",
+    "outputs/erpsim_grouped_v6/groups.parquet": "0408a5d5a420b455eb1212c2b757435da83925c2e77bd1838946556993f5f0bd",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_reference.joblib": "9e3623ecf851011d85592ce864e830fb124eb1f8e2475aee823e0854b416f9bd",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_relation_cb_balanced.joblib": "42abee4322e93bd3824496e792c2b34b0682470bfc870da7e2eb89f073150d73",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_relation_cb_sqrt.joblib": "0d3bae94cb22db385aa18a1b6b766a136d035131ebc69902c81dd65826f13a24",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_relation_lgb_balanced.joblib": "0a8bd018decde54435492b9ea3dcf0bb4ca2c2a83e29660b5ecd86fb5ff61dff",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_scores.parquet": "9a9a3bf1ada55aadebcb5396e84f6313be2d433807d2d477a812326ffa0db640",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_source_cb_sqrt.joblib": "0eb094ac7cd3e569062d1a16c811f713dc57d9f28527f51e7924ef6b67bf5969",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_training_source.parquet": "481c65b0279d4c41164e61ed9dc3b833f17a860b75d47d7eea30c36f1635ab1c",
+    "outputs/erpsim_grouped_v6/outer_0_inner_0_validation_source.parquet": "4542cec01f1e3c79907b71e21eb197944afae22e7237e5ee374055283bf9d387",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_reference.joblib": "7ce44870fc8b1dad926b23a25742f9c0f60dfddfdafb24accef990cdcb0cd117",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_relation_cb_balanced.joblib": "f06b2abacf0c7182078802efbc50ee551caebfdf1bbfa33fc942de87e3882249",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_relation_cb_sqrt.joblib": "83437b644e9df2246d81e1f050b83a061ba92790bb888c6575311db7ba64a670",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_relation_lgb_balanced.joblib": "0185b567f4787c671303b33c5aa8cd2b7572eb878a9e358ee7850543b9292916",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_scores.parquet": "e2063da836b184441fb44143edbd1dd5ed3f449e67c516760161aa5e81a95f06",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_source_cb_sqrt.joblib": "b68fde1559e64fb3eae1b2fa133ab14f439fb675eee692a026a3f396256af38e",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_training_source.parquet": "f8415b24b182aaa5e70a64712cdc4a6e71e3372c065dfa01f203c2288a57ce4a",
+    "outputs/erpsim_grouped_v6/outer_0_inner_1_validation_source.parquet": "f78ff9fb4b190cc0a36c2edf96b78620785686d9156d529d404ea5a3061eae8f",
+    "outputs/erpsim_grouped_v6/outer_0_inner_oof.parquet": "c33d94ac08c5a604d58a2da412c2b66a45955dd84e189284f1b6de38951a939b",
+    "outputs/erpsim_grouped_v6/outer_0_selection.json": "a6a6908272b4f4070c5222457f22280ba94c23947bbb2fcb899cd8b625e1593c",
+    "outputs/erpsim_grouped_v6/plan.json": "4a47829b5f1029bf5d3bfba4050b96fd2bdc8436e7da8f8f44f29aecaff83d16",
+    "outputs/erpsim_grouped_v6/progress.json": "325794894151dc3feeea1d524626aee9519ca67d499cc308c993723d0a63c66c"
+  },
+  "version": "erpsim_grouped_nested_v6"
+}
