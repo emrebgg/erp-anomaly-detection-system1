@@ -66,6 +66,20 @@ Yalnız bu çalışma alanındaki korunmuş kısmi paket için devam komutu:
 
 Ham kaynaklar, grupların belge eşlemeleri, model girdileri, etiketler ve ağırlıklar Git dışında tutulur. Aggregate metadata, tamamlanan deneye bağlı olarak ayrıca yayımlanabilir.
 
-## Yorum sınırları
+## Tamamlanan yerel sonuç · 15 Ekim 2026
+
+40 sınıflandırıcı ve 10 normal referansı tamamlandı. 32.558 belgenin 18'i pozitif, 32.540'ı negatiftir; tüm negatifler değerlendirmede kaldı. 22.666 ham imza grubu ve 17 pozitif grup var; dış veya iç kat sınırını aşan grup yok. Ana nested sonuç **9 TP / 21 FP / 9 FN / 32.519 TN**, precision **%30**, recall **%50**, F1 **0,375**. Pozitif grupların **8/17'si (%47,06)** yakalandı. Her iki %90 hedefi karşılanmadı; `promotion_eligible=false`.
+
+| Dış kat | TP | FP | FN | Precision | Recall | AP |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 4 | 16 | 2 | %20 | %66,67 | 0,2645 |
+| 2 | 3 | 3 | 3 | %50 | %50 | 0,4917 |
+| 3 | 2 | 2 | 4 | %50 | %33,33 | 0,4566 |
+
+Bu daha sıkı protokol, V4/V5'in rastgele belge ayrımıyla doğrudan başarı sıralaması değildir. Model/eşik seçimini dış etiketlerden ayırmak ve benzer belgeleri aynı tarafta tutmak ölçüm iyimserliğini azaltır; yüksek başarı sağlanmış gibi sunulmaz. Ana nested ölçümde farklı dış modellerin skorları birleştirilerek AP hesaplanmaz.
+
+Analiz kimliği: `173fbece7597a919f8c0c8d18fdab3ea88c28b8fe5d49d26aeff5f0e05ee7bbf`. [Aggregate metadata](docs/benchmarks/erpsim_grouped_v6_complete/report.json), [ekran](http://127.0.0.1:8000/grup-dogrulama). 40 kaydedilmiş modelin parametreleri, eğitim girdileri, dış/iç skorları; ham kaynak etiketleri, grup ayrımları ve bütünlük hatası davranışı dört yerel artifact testiyle doğrulandı.
+
+## Yorum sınırları ve sonraki adım
 
 18 pozitif belgeden güçlü bir genelleme garantisi çıkmaz. Grup korelasyonu, katlar arası farklar ve önceki geliştirme araştırması sürer. Belge Wilson aralıkları grup bağımsızlığını sağlamaz. Gerçek şirkete aktarım için bağımsız etiketli veri veya kör uzman değerlendirmesi gerekir. System 2/LLM bu deneyde yoktur.

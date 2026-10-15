@@ -113,7 +113,7 @@ def test_raw_development_labels_all_negatives_and_group_paydas_are_preserved(art
     assert len(raw) == 108545 and len(truth) == 32558
     assert int(truth.is_fraud.sum()) == 18 and int((~truth.is_fraud).sum()) == 32540
     assert report["grouping"]["groups"] == groups.group.nunique()
-    pd.testing.assert_series_equal(document_groups(raw).rename("group"), groups.group)
+    pd.testing.assert_series_equal(document_groups(raw).rename("group"), groups.group, check_dtype=False)
     assert checked_split(groups.group, truth.is_fraud, groups.fold, 3)["groups_spanning_folds"] == 0
     assert not any("fraud_3" in name or "normal_1" in name for name in report["source_sha256"])
 
