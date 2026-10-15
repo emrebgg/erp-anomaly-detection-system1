@@ -122,6 +122,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     grouped_erpsim_services = {}
     payment_lock = threading.Lock()
     payment_services = {}
+    ieee_lock = threading.Lock()
+    ieee_services = {}
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -665,6 +667,46 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     @app.get('/api/card-payments/evidence/{row_id}')
     def payment_evidence(row_id: int = ApiPath(ge=0), model: str = Query('selected', pattern=payment_pattern)):
         return payment_result('evidence', row_id, model)
+
+    def ieee_result(method, *args, version='v1'):
+        try:
+            from ieee_benchmark.service import IeeeReview, IeeeRowNotFound
+            if version == 'v2':
+                from ieee_benchmark.service_v2 import IeeeContextReview as IeeeReview
+        except ImportError as exc:
+            raise HTTPException(503, f'IEEE işlem deneyi bağımlılıkları hazır değil: {exc}') from exc
+        try:
+            with ieee_lock:
+                service = ieee_services.get(version)
+                if service is None:
+                    service = IeeeReview(root)
+                    ieee_services[version] = service
+            return getattr(service, method)(*args)
+        except IeeeRowNotFound:
+            raise HTTPException(404, 'İşlem IEEE zaman testinde bulunamadı.') from None
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, AssertionError) as exc:
+            raise HTTPException(503, f'IEEE işlem deneyi hazır değil veya değişmiş: {exc}') from exc
+
+    ieee_mode_pattern = '^(precision90|balanced80|recall90)$'
+    ieee_model_pattern = '^(selected|catboost_baseline_gpu|catboost_sqrt_gpu|catboost_balanced_gpu|lightgbm_weight10|lightgbm_balanced|mean_all|max_all)$'
+
+    @app.get('/api/ieee/report')
+    def ieee_report(version: str = Query('v1', pattern='^(v1|v2)$')):
+        return ieee_result('report_payload', version=version)
+
+    @app.get('/api/ieee/examples')
+    def ieee_examples(outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
+                      page: int = Query(1, ge=1), page_size: int = Query(10, ge=1, le=50),
+                      mode: str = Query('balanced80', pattern=ieee_mode_pattern),
+                      model: str = Query('selected', pattern=ieee_model_pattern),
+                      version: str = Query('v1', pattern='^(v1|v2)$')):
+        return ieee_result('examples', outcome, page, page_size, mode, model, version=version)
+
+    @app.get('/api/ieee/evidence/{row_id}')
+    def ieee_evidence(row_id: int = ApiPath(ge=0), mode: str = Query('balanced80', pattern=ieee_mode_pattern),
+                      model: str = Query('selected', pattern=ieee_model_pattern),
+                      version: str = Query('v1', pattern='^(v1|v2)$')):
+        return ieee_result('evidence', row_id, mode, model, version=version)
 
     def expert_procurement_source():
         # A new sample is bound to the new detector. Earlier samples/labels stay
