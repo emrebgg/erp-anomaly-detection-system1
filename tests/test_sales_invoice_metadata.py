@@ -11,7 +11,7 @@ from sales_invoices.integrity import json_bytes
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize('version', ['v1', 'v2'])
+@pytest.mark.parametrize('version', ['v1', 'v2', 'v3'])
 def test_committed_sales_metadata_matches_bound_sources_and_scope(version):
     output = ROOT / 'docs/benchmarks' / f'sales_invoices_{version}'
     manifest = json.loads((output / 'manifest.json').read_text(encoding='utf8'))
@@ -44,3 +44,15 @@ def test_committed_sales_metadata_matches_bound_sources_and_scope(version):
         assert sha256(parent) == manifest['parent']['manifest_sha256']
         assert scenarios['new_product_quantity']['detected'] == 80
         assert controlled['shared_v1_scenarios'] == {'changed': 720, 'detected': 640}
+    if version == 'v3':
+        assert report['prior_test_seen'] is True and report['independent_test'] is False
+        assert frozen['price_models_fit_training_only'] is True
+        assert frozen['thresholds_calibration_only'] is True
+        assert frozen['model_selected_using_test'] is False
+        assert frozen['primary_model'] == 'supported_levels' and frozen['primary_budget'] == 0.01
+        parent = ROOT / 'docs/benchmarks/sales_invoices_v2/manifest.json'
+        assert sha256(parent) == manifest['parent']['manifest_sha256']
+        experiment = report['price_context_experiment']
+        assert len(experiment['models']) == 2
+        assert len(experiment['paired_price_changes']) == 10
+        assert controlled['inherited_v2_scenarios'] == {'changed': 800, 'detected': 720}

@@ -1,0 +1,1283 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "UCI Online Retail II · gerçek satış satırları",
+    "source_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "license": "CC BY 4.0",
+    "currency": "GBP",
+    "attribution": "Chen, D. (2012). Online Retail II. UCI. DOI: 10.24432/C5CG6D.",
+    "description": "Birleşik Krallık merkezli çevrim içi perakendeci; çok sayıda müşteri toptancı. 2009–2011."
+  },
+  "population": {
+    "rows": 1044848,
+    "invoices": 53628,
+    "products": 5304,
+    "customers": 5942,
+    "cancellation_invoices": 8292
+  },
+  "partitions": [
+    {
+      "name": "train",
+      "rows": 502938,
+      "invoices": 27728,
+      "start": "2009-12-01T07:45:00",
+      "end": "2010-11-30T19:35:00",
+      "candidates": 2012,
+      "product_context_supported_lines": 487364,
+      "product_context_coverage": 0.9690339564717718
+    },
+    {
+      "name": "calibration",
+      "rows": 320705,
+      "invoices": 16459,
+      "start": "2010-12-01T08:26:00",
+      "end": "2011-08-31T17:45:00",
+      "candidates": 1864,
+      "product_context_supported_lines": 269244,
+      "product_context_coverage": 0.8395378930793096
+    },
+    {
+      "name": "test",
+      "rows": 221205,
+      "invoices": 9441,
+      "start": "2011-09-01T08:25:00",
+      "end": "2011-12-09T12:50:00",
+      "candidates": 1206,
+      "product_context_supported_lines": 148942,
+      "product_context_coverage": 0.6733211274609525
+    }
+  ],
+  "source": {
+    "publisher_rows": 1067371,
+    "sheets": [
+      {
+        "name": "Year 2009-2010",
+        "rows": 525461,
+        "start": "2009-12-01T07:45:00",
+        "end": "2010-12-09T20:01:00"
+      },
+      {
+        "name": "Year 2010-2011",
+        "rows": 541910,
+        "start": "2010-12-01T08:26:00",
+        "end": "2011-12-09T12:50:00"
+      }
+    ],
+    "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "cross_sheet_identical_invoices_collapsed": 1088,
+    "cross_sheet_rows_removed": 22523,
+    "canonical_rows": 1044848,
+    "within_sheet_repeated_rows_preserved": true,
+    "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "source_bytes": 45622418,
+    "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "source_page": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "license": "CC BY 4.0",
+    "attribution": "Chen, D. (2012). Online Retail II. UCI. DOI: 10.24432/C5CG6D.",
+    "parquet_sha256": "6583b301395bf4989f45f7fa7ffac9f7ce43fba9a4710fbfc66bbdfd1862baac"
+  },
+  "policy": {
+    "version": "sales_invoice_rank_v1",
+    "fit_labels_used": false,
+    "context_fit_population": "training lines with quantity > 0 and unit_price > 0 only",
+    "context_min_observations_per_stock": 20,
+    "context_price_reference": "exponential median of log unit prices",
+    "context_fit_timing": "training partition only; caller supplies chronologically disjoint partitions",
+    "product_context_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+    "observed_adjustment_inference": "A-prefix plus every negative-price row description starting with 'Adjust bad debt'; inferred from values, not a publisher schema field",
+    "price_ratio_high": 5.0,
+    "price_ratio_low": 0.2,
+    "quantity_ratio_high": 10.0,
+    "quantity_upper_quantile": 0.995,
+    "quantity_upper_bound_comparison": "quantity > training 99.5th percentile",
+    "if_random_state": 42,
+    "if_n_jobs": 2,
+    "calibration_quantile": 0.995,
+    "calibration_threshold": 0.665383168470308,
+    "calibration_documents": 16459,
+    "price_context_stocks": 2857,
+    "quantity_context_stocks": 2857,
+    "threshold_comparison": "raw_if_score > calibration_threshold",
+    "global_guards": {
+      "version": "sales_invoice_global_guards_v2",
+      "fit_population": "training merchandise lines only; quantity > 0 and unit_price > 0 for quantity threshold; absolute nonzero quantity*unit_price for line-value threshold",
+      "merchandise_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+      "quantity_quantile": 0.999,
+      "quantity_threshold": 576.0,
+      "global_quantity_threshold": 576.0,
+      "line_value_quantile": 0.9995,
+      "absolute_line_value_threshold": 1142.5608000000939,
+      "global_line_value_threshold": 1142.5608000000939,
+      "comparison": "strict greater-than",
+      "product_context_supported_at_observations": 20,
+      "fit_timing": "training partition only; no calibration or test observations",
+      "interpretation": "review magnitude extremes across products, including products without supported product-specific history; not a fraud finding",
+      "timestamp_tolerance_minutes": 5,
+      "timestamp_tolerance_interpretation": "same-calendar-day differences up to five minutes are a review note, not a hard structural finding; policy choice, not a publisher fact"
+    },
+    "price_context": {
+      "primary_model": "supported_levels",
+      "primary_budget": 0.01,
+      "selection": "Primary supported levels and 1% incremental calibration budget declared before this run; no test or injection selection",
+      "sensitivity_budgets": [
+        0.005,
+        0.01,
+        0.02,
+        0.05
+      ],
+      "models": {
+        "supported_levels": {
+          "version": "supported_price_levels_v3",
+          "fit_timing": "training partition only; no calibration or test rows",
+          "eligible_population": "positive quantity and unit price, ordinary merchandise rows, invoice IDs not beginning C or A",
+          "merchandise_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+          "invoice_observation": "exact business-row duplicates removed; median price per distinct invoice × SKU × quantity band; SKU fallback uses one median per distinct invoice × SKU",
+          "quantity_band": "floor(log2(quantity)), clipped to [0, 16]",
+          "minimum_context_invoices": 20,
+          "minimum_invoices_per_exact_price_level": 3,
+          "price_levels": "exact observed float prices; no penny rounding; nearest recurring supported level in absolute log distance; lower price wins exact ties",
+          "fallback": "if a context has no exact price level with minimum support, use its invoice-weighted median and retain context support count",
+          "context_fallback_order": "SKU × quantity band, then SKU, otherwise unsupported",
+          "nonconformity": "absolute log(price / nearest supported reference); unsupported rows are NaN",
+          "minimum_effect_floor": "caller should predeclare at least log(1.15) before alerting; this module does not choose a cutoff",
+          "price_supported_meaning": "a supported context reference exists; it does not mean the observed price conforms",
+          "cancellations_returns_zero_or_negative_prices_and_nonmerchandise": "unsupported by this model; source rules and review context remain separate"
+        },
+        "conditional_quantiles": {
+          "version": "conditional_price_quantiles_v3",
+          "fit_timing": "training partition only; no calibration or test rows",
+          "target": "log raw unit price; reported bounds transformed back to GBP unit price",
+          "quantiles": [
+            0.05,
+            0.95
+          ],
+          "estimators": "two CatBoostRegressor quantile models",
+          "parameters": {
+            "iterations": 350,
+            "depth": 6,
+            "learning_rate": 0.06,
+            "random_seed": 42,
+            "thread_count": 2,
+            "task_type": "GPU",
+            "verbose": false,
+            "allow_writing_files": false
+          },
+          "features": [
+            "stock_code",
+            "customer_id",
+            "country",
+            "log_quantity",
+            "month_sin",
+            "month_cos"
+          ],
+          "merchandise_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+          "eligible_population": "positive quantity and unit price; ordinary merchandise; invoice IDs not beginning C or A",
+          "invoice_observation": "exact business-row deduplication; median raw unit price and quantity per distinct invoice × SKU × quantity band; first customer and country",
+          "quantity_band": "floor(log2(quantity)), clipped to [0, 16]",
+          "minimum_sku_support_invoices": 20,
+          "support_unit": "distinct training invoice × SKU × quantity-band observations",
+          "crossing_repair": "sort predicted lower and upper log quantiles per row",
+          "nonconformity": "max(lower_log - observed_log_price, observed_log_price - upper_log, 0)",
+          "interpretation": "conditional price interval context; no alert threshold, fraud probability, or label",
+          "unsupported": "unknown or low-support SKU, cancellation/adjustment, non-merchandise, or nonpositive quantity/price"
+        }
+      },
+      "calibration": {
+        "supported_levels": {
+          "0.005": {
+            "budget": 0.005,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 1.252762968495368,
+                "global_fallback": false,
+                "new_alerts": 4
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 1.3981288187668934,
+                "global_fallback": false,
+                "new_alerts": 8
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 1.498212277323876,
+                "global_fallback": false,
+                "new_alerts": 3
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 1.498212277323876,
+                "global_fallback": false,
+                "new_alerts": 2
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          },
+          "0.01": {
+            "budget": 0.01,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 1.0296194171811583,
+                "global_fallback": false,
+                "new_alerts": 8
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 1.313172096290928,
+                "global_fallback": false,
+                "new_alerts": 17
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 1.442383827770934,
+                "global_fallback": false,
+                "new_alerts": 41
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 1.4687011360883075,
+                "global_fallback": false,
+                "new_alerts": 26
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          },
+          "0.02": {
+            "budget": 0.02,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 0.8539980529570235,
+                "global_fallback": false,
+                "new_alerts": 16
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 1.1144856378244,
+                "global_fallback": false,
+                "new_alerts": 35
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 1.3694872428035092,
+                "global_fallback": false,
+                "new_alerts": 90
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 1.442383827770934,
+                "global_fallback": false,
+                "new_alerts": 44
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          },
+          "0.05": {
+            "budget": 0.05,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 0.15535044001916254,
+                "global_fallback": false,
+                "new_alerts": 43
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 0.4353180712578456,
+                "global_fallback": false,
+                "new_alerts": 87
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 1.1718156926914045,
+                "global_fallback": false,
+                "new_alerts": 230
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 1.3137236682850553,
+                "global_fallback": false,
+                "new_alerts": 149
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          }
+        },
+        "conditional_quantiles": {
+          "0.005": {
+            "budget": 0.005,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 1.3218143617494547,
+                "global_fallback": false,
+                "new_alerts": 4
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 1.1901798117778581,
+                "global_fallback": false,
+                "new_alerts": 8
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 1.1892269436372085,
+                "global_fallback": false,
+                "new_alerts": 23
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 1.2542022771125465,
+                "global_fallback": false,
+                "new_alerts": 15
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          },
+          "0.01": {
+            "budget": 0.01,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 1.041169499620709,
+                "global_fallback": false,
+                "new_alerts": 8
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 0.934501878813193,
+                "global_fallback": false,
+                "new_alerts": 17
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 0.9964980415129879,
+                "global_fallback": false,
+                "new_alerts": 47
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 1.2223003665475352,
+                "global_fallback": false,
+                "new_alerts": 30
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          },
+          "0.02": {
+            "budget": 0.02,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 0.2872101699872578,
+                "global_fallback": false,
+                "new_alerts": 17
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 0.6542464299685067,
+                "global_fallback": false,
+                "new_alerts": 35
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 0.895136205869734,
+                "global_fallback": false,
+                "new_alerts": 94
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 1.0706588641378134,
+                "global_fallback": false,
+                "new_alerts": 60
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          },
+          "0.05": {
+            "budget": 0.05,
+            "aggregation": "maximum supported line log-distance per invoice",
+            "population": "baseline-unflagged calibration invoices with supported positive merchandise prices",
+            "line_count_buckets": [
+              "1",
+              "2-5",
+              "6-20",
+              "21+"
+            ],
+            "minimum_bucket_calibration_invoices": 200,
+            "small_bucket_fallback": "pooled supported unflagged calibration invoices",
+            "minimum_log_effect": 0.13976194237515863,
+            "strict_comparison": "score > cutoff; ties underfill capacity",
+            "calibration_invoices": 10383,
+            "buckets": [
+              {
+                "bucket": "1",
+                "calibration_invoices": 869,
+                "threshold": 0.16678270072522627,
+                "global_fallback": false,
+                "new_alerts": 43
+              },
+              {
+                "bucket": "2-5",
+                "calibration_invoices": 1759,
+                "threshold": 0.25410151906887535,
+                "global_fallback": false,
+                "new_alerts": 87
+              },
+              {
+                "bucket": "6-20",
+                "calibration_invoices": 4747,
+                "threshold": 0.5779586135300853,
+                "global_fallback": false,
+                "new_alerts": 237
+              },
+              {
+                "bucket": "21+",
+                "calibration_invoices": 3008,
+                "threshold": 0.9888178316984213,
+                "global_fallback": false,
+                "new_alerts": 150
+              }
+            ],
+            "no_supported_calibration": "abstain; infinite internal threshold serialized as null",
+            "interpretation": "empirical incremental review capacity, not FPR, precision, recall, or conformal coverage"
+          }
+        }
+      }
+    }
+  },
+  "candidate_count": 1206,
+  "total_candidate_count": 5082,
+  "findings_summary": [
+    {
+      "code": "missing_customer",
+      "title": "Müşteri bilgisi eksik",
+      "invoices": 1093
+    },
+    {
+      "code": "repeated_line",
+      "title": "Tekrarlanan satır",
+      "invoices": 925
+    },
+    {
+      "code": "zero_unit_price",
+      "title": "Sıfır birim fiyat",
+      "invoices": 712
+    },
+    {
+      "code": "product_quantity_deviation",
+      "title": "Ürün miktarı geçmişten sapıyor",
+      "invoices": 667
+    },
+    {
+      "code": "product_price_deviation",
+      "title": "Ürün fiyatı geçmişten sapıyor",
+      "invoices": 364
+    },
+    {
+      "code": "conditional_price_deviation",
+      "title": "Miktar bağlamında alışılmadık fiyat",
+      "invoices": 321
+    },
+    {
+      "code": "global_quantity_extreme",
+      "title": "Şirket genelinde uç miktar",
+      "invoices": 116
+    },
+    {
+      "code": "statistical_outlier",
+      "title": "İstatistiksel sıralamada üst uç",
+      "invoices": 84
+    },
+    {
+      "code": "global_line_value_extreme",
+      "title": "Şirket genelinde uç satır değeri",
+      "invoices": 68
+    },
+    {
+      "code": "minute_timestamp_variation",
+      "title": "Dakika düzeyinde tarih farkı",
+      "invoices": 5
+    }
+  ],
+  "real_precision": null,
+  "real_recall": null,
+  "system2_used": false,
+  "limitations": [
+    "Kaynakta doğrulanmış anomali/hile etiketi yok; gerçek precision ve recall bilinmiyor.",
+    "Bu tek şirket çevrim içi perakende verisidir; fabrika veya Türkiye satış süreçlerine genelleme doğrulanmadı.",
+    "Kayıtlar fatura/iptal numarası ve kalemleridir; fatura görseli, fiş belgesi, KDV, iskonto, tahsilat ve muhasebe kaydı bulunmaz.",
+    "C öneki iptal kaydıdır; negatif miktarlı iade/iptal kendi başına hile sayılmaz.",
+    "Ürün fiyat ve miktar geçmişi yalnız eğitim döneminden alınır; toptan satış, fiyat değişimi ve promosyonlar inceleme uyarısı üretebilir.",
+    "Eğitim dönemi skorları modelin kendi öğrenim verisidir; bağımsız performans ölçümü değildir.",
+    "Skor sıralama içindir, hile olasılığı değildir. Uyarı yokluğu işlemin doğru olduğunu kanıtlamaz.",
+    "Türk mevzuatı, gerçek mükerrer tahsilat, yetkisiz iskonto, eksik sevkiyat ve belge toplamı mutabakatı bu kaynakla sınanamaz.",
+    "V2, v1 son dönem bulguları görüldükten sonra geliştirilmiştir; bağımsız kör değerlendirme değildir.",
+    "Şirket geneli yüksek miktar/tutar uyarısı geçerli toptan satış ve iadelerde de üretilebilir.",
+    "Aynı gün beş dakikayı aşmayan zaman farkı v2 varsayımıyla tek başına yapısal hata sayılmaz.",
+    "Önceden görülen son dönem üzerindeki geliştirme karşılaştırması; yeni kör test değildir.",
+    "Kalibrasyon bütçesi etiketlenmemiş ek inceleme yüküdür; yanlış pozitif oranı değildir. Zamanla kayabilir.",
+    "Gerçek doğrulanmış etiket yok; gerçek precision/recall hesaplanamaz.",
+    "Eğitimde desteklenen fiyat seviyeleri geçerli fiyat değişimini, iskonto veya promosyonu kapsamayabilir.",
+    "İki kat fiyat mevcut geçerli fiyat seviyesiyle çakışabilir; her değişikliği yakalamak beklenmez.",
+    "Birincil model ve bütçe önceden sabitlendi; CatBoost ve diğer bütçeler duyarlılık karşılaştırmasıdır.",
+    "Fiyatı koruyan sıra/kimlik kontrolleri yazılım tutarlılığını sınar; normal ticari işlem etiketi değildir.",
+    "Tekrarlanan seviye modelinde alt/üst değer aynı nokta referansıdır; tahmin aralığı değildir.",
+    "80 eşleştirilmiş kaynak fatura birçok faktörde tekrar kullanılır; 800 bağımsız gerçek anomali değildir."
+  ],
+  "version": "v3",
+  "parent_analysis_id": "4fe522c88ad7e97dbbd774abe5ab18c57a210ec24a5c23636e4000055f063c2d",
+  "evaluation_kind": "reused_sales_invoice_development_v3",
+  "prior_test_seen": true,
+  "independent_test": false,
+  "delta": {
+    "base_candidates": 1074,
+    "additional_candidates": 132,
+    "removed_candidates": 0
+  },
+  "price_context_experiment": {
+    "primary_model": "supported_levels",
+    "primary_budget": 0.01,
+    "selection": "Primary supported levels and 1% incremental calibration budget declared before this run; no test or injection selection",
+    "models": [
+      {
+        "name": "supported_levels",
+        "title": "Tekrarlanan ürün/miktar fiyat seviyeleri",
+        "primary": true,
+        "policy": {
+          "version": "supported_price_levels_v3",
+          "fit_timing": "training partition only; no calibration or test rows",
+          "eligible_population": "positive quantity and unit price, ordinary merchandise rows, invoice IDs not beginning C or A",
+          "merchandise_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+          "invoice_observation": "exact business-row duplicates removed; median price per distinct invoice × SKU × quantity band; SKU fallback uses one median per distinct invoice × SKU",
+          "quantity_band": "floor(log2(quantity)), clipped to [0, 16]",
+          "minimum_context_invoices": 20,
+          "minimum_invoices_per_exact_price_level": 3,
+          "price_levels": "exact observed float prices; no penny rounding; nearest recurring supported level in absolute log distance; lower price wins exact ties",
+          "fallback": "if a context has no exact price level with minimum support, use its invoice-weighted median and retain context support count",
+          "context_fallback_order": "SKU × quantity band, then SKU, otherwise unsupported",
+          "nonconformity": "absolute log(price / nearest supported reference); unsupported rows are NaN",
+          "minimum_effect_floor": "caller should predeclare at least log(1.15) before alerting; this module does not choose a cutoff",
+          "price_supported_meaning": "a supported context reference exists; it does not mean the observed price conforms",
+          "cancellations_returns_zero_or_negative_prices_and_nonmerchandise": "unsupported by this model; source rules and review context remain separate"
+        },
+        "coverage": [
+          {
+            "partition": "train",
+            "rows": 502938,
+            "supported_lines": 475843,
+            "coverage": 0.9461265603314921
+          },
+          {
+            "partition": "calibration",
+            "rows": 320705,
+            "supported_lines": 262957,
+            "coverage": 0.8199342074492134
+          },
+          {
+            "partition": "test",
+            "rows": 221205,
+            "supported_lines": 146210,
+            "coverage": 0.6609705928889492
+          }
+        ],
+        "operating_points": [
+          {
+            "budget": 0.005,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 17,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 151,
+            "test_new_candidates": 21,
+            "subtle_price_new_hits": 0,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 22
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 35
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 2
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 92
+              }
+            ]
+          },
+          {
+            "budget": 0.01,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 92,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 321,
+            "test_new_candidates": 132,
+            "subtle_price_new_hits": 0,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 34
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 106
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 11
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 170
+              }
+            ]
+          },
+          {
+            "budget": 0.02,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 185,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 451,
+            "test_new_candidates": 221,
+            "subtle_price_new_hits": 0,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 95
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 161
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 13
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 182
+              }
+            ]
+          },
+          {
+            "budget": 0.05,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 509,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 1027,
+            "test_new_candidates": 644,
+            "subtle_price_new_hits": 7,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 196
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 405
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 41
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 385
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "conditional_quantiles",
+        "title": "CatBoost koşullu fiyat aralığı",
+        "primary": false,
+        "policy": {
+          "version": "conditional_price_quantiles_v3",
+          "fit_timing": "training partition only; no calibration or test rows",
+          "target": "log raw unit price; reported bounds transformed back to GBP unit price",
+          "quantiles": [
+            0.05,
+            0.95
+          ],
+          "estimators": "two CatBoostRegressor quantile models",
+          "parameters": {
+            "iterations": 350,
+            "depth": 6,
+            "learning_rate": 0.06,
+            "random_seed": 42,
+            "thread_count": 2,
+            "task_type": "GPU",
+            "verbose": false,
+            "allow_writing_files": false
+          },
+          "features": [
+            "stock_code",
+            "customer_id",
+            "country",
+            "log_quantity",
+            "month_sin",
+            "month_cos"
+          ],
+          "merchandise_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+          "eligible_population": "positive quantity and unit price; ordinary merchandise; invoice IDs not beginning C or A",
+          "invoice_observation": "exact business-row deduplication; median raw unit price and quantity per distinct invoice × SKU × quantity band; first customer and country",
+          "quantity_band": "floor(log2(quantity)), clipped to [0, 16]",
+          "minimum_sku_support_invoices": 20,
+          "support_unit": "distinct training invoice × SKU × quantity-band observations",
+          "crossing_repair": "sort predicted lower and upper log quantiles per row",
+          "nonconformity": "max(lower_log - observed_log_price, observed_log_price - upper_log, 0)",
+          "interpretation": "conditional price interval context; no alert threshold, fraud probability, or label",
+          "unsupported": "unknown or low-support SKU, cancellation/adjustment, non-merchandise, or nonpositive quantity/price"
+        },
+        "coverage": [
+          {
+            "partition": "train",
+            "rows": 502938,
+            "supported_lines": 475843,
+            "coverage": 0.9461265603314921
+          },
+          {
+            "partition": "calibration",
+            "rows": 320705,
+            "supported_lines": 262957,
+            "coverage": 0.8199342074492134
+          },
+          {
+            "partition": "test",
+            "rows": 221205,
+            "supported_lines": 146210,
+            "coverage": 0.6609705928889492
+          }
+        ],
+        "operating_points": [
+          {
+            "budget": 0.005,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 50,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 71,
+            "test_new_candidates": 47,
+            "subtle_price_new_hits": 0,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 2
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 17
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 52
+              }
+            ]
+          },
+          {
+            "budget": 0.01,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 102,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 170,
+            "test_new_candidates": 124,
+            "subtle_price_new_hits": 0,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 16
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 89
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 1
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 64
+              }
+            ]
+          },
+          {
+            "budget": 0.02,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 206,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 338,
+            "test_new_candidates": 240,
+            "subtle_price_new_hits": 0,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 40
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 126
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 10
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 162
+              }
+            ]
+          },
+          {
+            "budget": 0.05,
+            "calibration_supported_invoices": 10383,
+            "calibration_new_alerts": 517,
+            "test_supported_invoices": 6974,
+            "test_price_alerts": 950,
+            "test_new_candidates": 673,
+            "subtle_price_new_hits": 4,
+            "subtle_price_cases": 80,
+            "by_line_count": [
+              {
+                "bucket": "2-5",
+                "invoices": 1384,
+                "price_alerts": 95
+              },
+              {
+                "bucket": "unsupported",
+                "invoices": 2467,
+                "price_alerts": 0
+              },
+              {
+                "bucket": "6-20",
+                "invoices": 3195,
+                "price_alerts": 362
+              },
+              {
+                "bucket": "1",
+                "invoices": 466,
+                "price_alerts": 15
+              },
+              {
+                "bucket": "21+",
+                "invoices": 1929,
+                "price_alerts": 478
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "paired_price_changes": [
+      {
+        "factor": 0.2,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 74,
+            "newly_detected": 73,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 26,
+            "newly_detected": 26,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 0.3333333333333333,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 17,
+            "newly_detected": 16,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 10,
+            "newly_detected": 10,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 0.5,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 8,
+            "newly_detected": 7,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 2,
+            "newly_detected": 2,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 0.6666666666666666,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 6,
+            "newly_detected": 5,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 2,
+            "newly_detected": 2,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 0.8,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 2,
+            "newly_detected": 1,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 1.25,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 1.5,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 2.0,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 3.0,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 6,
+            "newly_detected": 6,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 0,
+            "newly_detected": 0,
+            "baseline_price_alerts": 0
+          }
+        ]
+      },
+      {
+        "factor": 5.0,
+        "cases": 80,
+        "models": [
+          {
+            "name": "supported_levels",
+            "detected": 33,
+            "newly_detected": 33,
+            "baseline_price_alerts": 1
+          },
+          {
+            "name": "conditional_quantiles",
+            "detected": 14,
+            "newly_detected": 14,
+            "baseline_price_alerts": 0
+          }
+        ]
+      }
+    ],
+    "implementation_checks": [
+      {
+        "model": "supported_levels",
+        "source_invoices": 80,
+        "row_order_and_id_invariance": true
+      },
+      {
+        "model": "conditional_quantiles",
+        "source_invoices": 80,
+        "row_order_and_id_invariance": true
+      }
+    ],
+    "limitations": [
+      "Önceden görülen son dönem üzerindeki geliştirme karşılaştırması; yeni kör test değildir.",
+      "Kalibrasyon bütçesi etiketlenmemiş ek inceleme yüküdür; yanlış pozitif oranı değildir. Zamanla kayabilir.",
+      "Gerçek doğrulanmış etiket yok; gerçek precision/recall hesaplanamaz.",
+      "Eğitimde desteklenen fiyat seviyeleri geçerli fiyat değişimini, iskonto veya promosyonu kapsamayabilir.",
+      "İki kat fiyat mevcut geçerli fiyat seviyesiyle çakışabilir; her değişikliği yakalamak beklenmez.",
+      "Birincil model ve bütçe önceden sabitlendi; CatBoost ve diğer bütçeler duyarlılık karşılaştırmasıdır.",
+      "Fiyatı koruyan sıra/kimlik kontrolleri yazılım tutarlılığını sınar; normal ticari işlem etiketi değildir.",
+      "Tekrarlanan seviye modelinde alt/üst değer aynı nokta referansıdır; tahmin aralığı değildir.",
+      "80 eşleştirilmiş kaynak fatura birçok faktörde tekrar kullanılır; 800 bağımsız gerçek anomali değildir."
+    ]
+  }
+}
