@@ -106,6 +106,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     real_service = None
     sales_lock = threading.Lock()
     sales_service = None
+    sales_invoice_lock = threading.Lock()
+    sales_invoice_services = {}
     sequence_lock = threading.Lock()
     sequence_service = None
     broad_lock = threading.Lock()
@@ -164,6 +166,79 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         except (FileNotFoundError, ValueError, KeyError, OSError) as exc:
             raise HTTPException(503, 'Gerçek SAP satış analizi hazır değil veya bütünlük doğrulanamadı. '
                                 'python -m salt_audit.pipeline komutunu çalıştırın. ' + str(exc)) from exc
+
+    def sales_invoice_data(version: str):
+        try:
+            with sales_invoice_lock:
+                if version not in sales_invoice_services:
+                    from sales_invoices.service import SalesInvoiceService
+                    sales_invoice_services[version] = SalesInvoiceService(root, version=version)
+                service = sales_invoice_services[version]
+            service.assert_unchanged()
+            return service
+        except Exception as exc:
+            raise HTTPException(503, 'Satış faturası analizi hazır değil veya bütünlük doğrulanamadı. '
+                                'python -m sales_invoices.pipeline komutunu çalıştırın. ' + str(exc)) from exc
+
+    @app.get('/api/sales-invoices/report')
+    def sales_invoice_report(version: str = Query('v2', pattern='^(v1|v2)$')):
+        return sales_invoice_data(version).metadata()
+
+    @app.get('/api/sales-invoices/candidates')
+    def sales_invoice_candidates(version: str = Query('v2', pattern='^(v1|v2)$'),
+                                 partition: str = Query('test', pattern='^(all|train|calibration|test)$'),
+                                 channel: str = Query('all', pattern='^(all|statistical|structural|product_context|data_quality|company_context)$'),
+                                 q: str = Query('', max_length=200), page: int = Query(1, ge=1),
+                                 page_size: int = Query(25, ge=1, le=100)):
+        return sales_invoice_data(version).candidates(partition, channel, q, page, page_size)
+
+    @app.get('/api/sales-invoices/documents/{invoice_id}/evidence')
+    def sales_invoice_evidence(invoice_id: str, version: str = Query('v2', pattern='^(v1|v2)$')):
+        from sales_invoices.service import InvoiceNotFound
+        try:
+            return sales_invoice_data(version).evidence(invoice_id)
+        except InvoiceNotFound:
+            raise HTTPException(404, 'Satış faturası bulunamadı.') from None
+
+    @app.get('/api/sales-invoices/documents/{invoice_id}/lines.csv')
+    def sales_invoice_lines_csv(invoice_id: str, version: str = Query('v2', pattern='^(v1|v2)$')):
+        from sales_invoices.service import InvoiceNotFound
+        try:
+            payload = sales_invoice_data(version).lines_csv(invoice_id)
+        except InvoiceNotFound:
+            raise HTTPException(404, 'Satış faturası bulunamadı.') from None
+        return Response(payload, media_type='text/csv; charset=utf-8',
+                        headers={'Content-Disposition': f'attachment; filename="sales-invoice-{quote(invoice_id)}-lines.csv"'})
+
+    @app.get('/api/sales-invoices/export.csv')
+    def sales_invoice_export(version: str = Query('v2', pattern='^(v1|v2)$')):
+        payload = sales_invoice_data(version).export_csv()
+        return Response(payload, media_type='text/csv; charset=utf-8',
+                        headers={'Content-Disposition': 'attachment; filename="sales-invoices.csv"'})
+
+    @app.get('/api/sales-invoices/review-sample')
+    def sales_invoice_review_sample(version: str = Query('v2', pattern='^(v1|v2)$')):
+        return sales_invoice_data(version).review_sample()
+
+    @app.get('/api/sales-invoices/review-template.csv')
+    def sales_invoice_review_template(version: str = Query('v2', pattern='^(v1|v2)$')):
+        payload = sales_invoice_data(version).review_template_csv()
+        return Response(payload, media_type='text/csv; charset=utf-8',
+                        headers={'Content-Disposition': 'attachment; filename="sales-invoice-review-template.csv"'})
+
+    @app.get('/api/sales-invoices/review-sample/{invoice_id}/evidence')
+    def sales_invoice_review_evidence(invoice_id: str, version: str = Query('v2', pattern='^(v1|v2)$')):
+        from sales_invoices.service import InvoiceNotFound
+        try:
+            return sales_invoice_data(version).review_evidence(invoice_id)
+        except InvoiceNotFound:
+            raise HTTPException(404, 'Bu fatura kör inceleme örnekleminde bulunamadı.') from None
+
+    @app.get('/api/sales-invoices/controlled-report')
+    def sales_invoice_controlled_report(version: str = Query('v2', pattern='^(v1|v2)$')):
+        service = sales_invoice_data(version)
+        service.assert_unchanged()
+        return service.controlled_report
 
     def sequence_data():
         nonlocal sequence_service

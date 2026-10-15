@@ -1,4 +1,20 @@
-# İlk aşama: muhasebe fişlerinde anomali tespiti
+# İlk aşama: satış departmanında fatura ve işlem anomalileri
+
+**15 Ekim 2026 kapsam kararı:** güncel ana pilot, bir şirketin satış departmanındaki fatura kalemleri ve iptal kayıtlarıdır. Bütün ERP sistemi veya kart ödeme sahteciliği ana hedef değildir. Yeni ekran: [Satış faturaları](http://127.0.0.1:8000/satis-faturalari). Yöntem, çalıştırma ve toplantı akışı: [SALES_INVOICE_PILOT.md](SALES_INVOICE_PILOT.md).
+
+İlk kaynak, [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) içindeki gerçek bir çevrim içi perakendecinin 2009–2011 işlem satırlarıdır. Kaynak 1.067.371 satır içerir. İki çalışma sayfasında birebir aynı tam faturalar birleştirildikten sonra 1.044.848 satır ve 53.628 belge kalır; fatura içindeki tekrarlar korunur. Şirketin birçok müşterisi toptancıdır; kaynak fabrika veya Türkiye şirketi değildir.
+
+Değerlendirme birimi **tam fatura/iptal belgesi**; kanıt birimi kaynak kalemidir. Ürün, miktar, birim fiyat, müşteri, ülke ve zaman alanları birlikte incelenir. Ürün geçmişinden fiyat/miktar sapmaları, belge başlığı tutarsızlıkları ve kaynağa uygun veri kalitesi sinyalleri gösterilir. İade/iptal, toptan miktar, sıfır fiyat veya satır tekrarı tek başına hile kabul edilmez.
+
+Kaynakta gerçek anomali etiketi yoktur. Gerçek precision/recall **bilinmiyor**. Ayrı kontrollü değişiklik deneyinde amaçlanan bulgunun bulunma oranı hesaplanır; bu, gerçek fraud recall olarak sunulmaz. Gerçek başarı değerlendirmesi için hem adaylardan hem kuyruk dışından bağımsız uzman etiketi ve yeni şirket/dönem verisi gerekir.
+
+Fatura görseli, mali belge toplamı, KDV, iskonto/onay, tahsilat, sevkiyat, muhasebe fişi ve belge bağlantıları bu kaynakta yoktur. Bunlara ilişkin kontroller, fiş/fiş görüntüsü analizi ve Türk mevzuatı gerekçelendirmesi henüz doğrulanmış kapsam değildir. System 2/LLM, tespit bulgularını ve kanıtlarını açıklamak için sonraki aşamadır.
+
+Hocaya kapsam cümlesi: “Öneriniz doğrultusunda ilk aşamayı satış departmanının fatura ve iptal kayıtlarıyla sınırlandırdık. Gerçek satış verisinde ürün fiyatı, miktarı ve belge tutarlılığını inceleyen System 1 prototipi kurduk. İnceleme adaylarını kaynak satırlarıyla gösteriyoruz; gerçek başarıyı uzman etiketleriyle ölçmeyi planlıyoruz. Sonraki aşamada şirketin fatura, fiş ve mevzuat alanlarını ekleyeceğiz.”
+
+## Önceki muhasebe pilotunun tarihsel kapsamı
+
+Aşağıdaki açıklamalar önceki muhasebe deneylerinin kaydıdır; güncel satış pilotuyla aynı veri, belge türü veya başarı ölçümü değildir.
 
 Önerilen çalışma başlığı: **ERP muhasebe fişlerinde bağlam ve kayıt ilişkileriyle anomali tespiti**.
 
@@ -53,7 +69,7 @@ Satın alma, satış, üretim, stok ve tam ERP entegrasyonu sonraki kapsam geni�
 
 System 2/LLM ve mevzuat gerekçelendirme sonraki aşamadır. VUK/KDV/MASAK ve diğer mevzuat için ayrı kanıt alanları, kural eşlemesi ve uzman doğrulaması gerekir. Mevcut yabancı sentetik etiketler Türk mevzuatı ihlali olarak yeniden adlandırılmaz.
 
-## Hocaya sunulacak kapsam cümlesi
+## Önceki muhasebe pilotunun kapsam cümlesi (tarihsel)
 
 “Kapsam öneriniz doğrultusunda ilk prototipi, mevcut veri setiyle uyumlu olarak muhasebe bölümündeki fiş kayıtlarıyla sınırlandırıyoruz. Tutar, hesap, zaman, kullanıcı ve fişler arasındaki referans ilişkilerinden anomalileri tespit edip kaynak kayıtlarla incelemeye sunacağız. İlk aşamada System 1'in tespit başarısını ve yanlış alarm yükünü değerlendireceğiz; sonraki aşamada mevzuat gerekçelendirme ve diğer süreçlere genişlemeyi ele alacağız.”
 

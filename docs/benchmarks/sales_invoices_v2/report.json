@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "UCI Online Retail II · gerçek satış satırları",
+    "source_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "license": "CC BY 4.0",
+    "currency": "GBP",
+    "attribution": "Chen, D. (2012). Online Retail II. UCI. DOI: 10.24432/C5CG6D.",
+    "description": "Birleşik Krallık merkezli çevrim içi perakendeci; çok sayıda müşteri toptancı. 2009–2011."
+  },
+  "population": {
+    "rows": 1044848,
+    "invoices": 53628,
+    "products": 5304,
+    "customers": 5942,
+    "cancellation_invoices": 8292
+  },
+  "partitions": [
+    {
+      "name": "train",
+      "rows": 502938,
+      "invoices": 27728,
+      "start": "2009-12-01T07:45:00",
+      "end": "2010-11-30T19:35:00",
+      "candidates": 1994,
+      "product_context_supported_lines": 487364,
+      "product_context_coverage": 0.9690339564717718
+    },
+    {
+      "name": "calibration",
+      "rows": 320705,
+      "invoices": 16459,
+      "start": "2010-12-01T08:26:00",
+      "end": "2011-08-31T17:45:00",
+      "candidates": 1772,
+      "product_context_supported_lines": 269244,
+      "product_context_coverage": 0.8395378930793096
+    },
+    {
+      "name": "test",
+      "rows": 221205,
+      "invoices": 9441,
+      "start": "2011-09-01T08:25:00",
+      "end": "2011-12-09T12:50:00",
+      "candidates": 1074,
+      "product_context_supported_lines": 148942,
+      "product_context_coverage": 0.6733211274609525
+    }
+  ],
+  "source": {
+    "publisher_rows": 1067371,
+    "sheets": [
+      {
+        "name": "Year 2009-2010",
+        "rows": 525461,
+        "start": "2009-12-01T07:45:00",
+        "end": "2010-12-09T20:01:00"
+      },
+      {
+        "name": "Year 2010-2011",
+        "rows": 541910,
+        "start": "2010-12-01T08:26:00",
+        "end": "2011-12-09T12:50:00"
+      }
+    ],
+    "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "cross_sheet_identical_invoices_collapsed": 1088,
+    "cross_sheet_rows_removed": 22523,
+    "canonical_rows": 1044848,
+    "within_sheet_repeated_rows_preserved": true,
+    "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "source_bytes": 45622418,
+    "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "source_page": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "license": "CC BY 4.0",
+    "attribution": "Chen, D. (2012). Online Retail II. UCI. DOI: 10.24432/C5CG6D.",
+    "parquet_sha256": "6583b301395bf4989f45f7fa7ffac9f7ce43fba9a4710fbfc66bbdfd1862baac"
+  },
+  "policy": {
+    "version": "sales_invoice_rank_v1",
+    "fit_labels_used": false,
+    "context_fit_population": "training lines with quantity > 0 and unit_price > 0 only",
+    "context_min_observations_per_stock": 20,
+    "context_price_reference": "exponential median of log unit prices",
+    "context_fit_timing": "training partition only; caller supplies chronologically disjoint partitions",
+    "product_context_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+    "observed_adjustment_inference": "A-prefix plus every negative-price row description starting with 'Adjust bad debt'; inferred from values, not a publisher schema field",
+    "price_ratio_high": 5.0,
+    "price_ratio_low": 0.2,
+    "quantity_ratio_high": 10.0,
+    "quantity_upper_quantile": 0.995,
+    "quantity_upper_bound_comparison": "quantity > training 99.5th percentile",
+    "if_random_state": 42,
+    "if_n_jobs": 2,
+    "calibration_quantile": 0.995,
+    "calibration_threshold": 0.665383168470308,
+    "calibration_documents": 16459,
+    "price_context_stocks": 2857,
+    "quantity_context_stocks": 2857,
+    "threshold_comparison": "raw_if_score > calibration_threshold",
+    "global_guards": {
+      "version": "sales_invoice_global_guards_v2",
+      "fit_population": "training merchandise lines only; quantity > 0 and unit_price > 0 for quantity threshold; absolute nonzero quantity*unit_price for line-value threshold",
+      "merchandise_stock_code_pattern": "^[0-9]{5}[A-Za-z]*$",
+      "quantity_quantile": 0.999,
+      "quantity_threshold": 576.0,
+      "global_quantity_threshold": 576.0,
+      "line_value_quantile": 0.9995,
+      "absolute_line_value_threshold": 1142.5608000000939,
+      "global_line_value_threshold": 1142.5608000000939,
+      "comparison": "strict greater-than",
+      "product_context_supported_at_observations": 20,
+      "fit_timing": "training partition only; no calibration or test observations",
+      "interpretation": "review magnitude extremes across products, including products without supported product-specific history; not a fraud finding",
+      "timestamp_tolerance_minutes": 5,
+      "timestamp_tolerance_interpretation": "same-calendar-day differences up to five minutes are a review note, not a hard structural finding; policy choice, not a publisher fact"
+    }
+  },
+  "candidate_count": 1074,
+  "total_candidate_count": 4840,
+  "findings_summary": [
+    {
+      "code": "missing_customer",
+      "title": "Müşteri bilgisi eksik",
+      "invoices": 1093
+    },
+    {
+      "code": "repeated_line",
+      "title": "Tekrarlanan satır",
+      "invoices": 925
+    },
+    {
+      "code": "zero_unit_price",
+      "title": "Sıfır birim fiyat",
+      "invoices": 712
+    },
+    {
+      "code": "product_quantity_deviation",
+      "title": "Ürün miktarı geçmişten sapıyor",
+      "invoices": 667
+    },
+    {
+      "code": "product_price_deviation",
+      "title": "Ürün fiyatı geçmişten sapıyor",
+      "invoices": 364
+    },
+    {
+      "code": "global_quantity_extreme",
+      "title": "Şirket genelinde uç miktar",
+      "invoices": 116
+    },
+    {
+      "code": "statistical_outlier",
+      "title": "İstatistiksel sıralamada üst uç",
+      "invoices": 84
+    },
+    {
+      "code": "global_line_value_extreme",
+      "title": "Şirket genelinde uç satır değeri",
+      "invoices": 68
+    },
+    {
+      "code": "minute_timestamp_variation",
+      "title": "Dakika düzeyinde tarih farkı",
+      "invoices": 5
+    }
+  ],
+  "real_precision": null,
+  "real_recall": null,
+  "system2_used": false,
+  "limitations": [
+    "Kaynakta doğrulanmış anomali/hile etiketi yok; gerçek precision ve recall bilinmiyor.",
+    "Bu tek şirket çevrim içi perakende verisidir; fabrika veya Türkiye satış süreçlerine genelleme doğrulanmadı.",
+    "Kayıtlar fatura/iptal numarası ve kalemleridir; fatura görseli, fiş belgesi, KDV, iskonto, tahsilat ve muhasebe kaydı bulunmaz.",
+    "C öneki iptal kaydıdır; negatif miktarlı iade/iptal kendi başına hile sayılmaz.",
+    "Ürün fiyat ve miktar geçmişi yalnız eğitim döneminden alınır; toptan satış, fiyat değişimi ve promosyonlar inceleme uyarısı üretebilir.",
+    "Eğitim dönemi skorları modelin kendi öğrenim verisidir; bağımsız performans ölçümü değildir.",
+    "Skor sıralama içindir, hile olasılığı değildir. Uyarı yokluğu işlemin doğru olduğunu kanıtlamaz.",
+    "Türk mevzuatı, gerçek mükerrer tahsilat, yetkisiz iskonto, eksik sevkiyat ve belge toplamı mutabakatı bu kaynakla sınanamaz.",
+    "V2, v1 son dönem bulguları görüldükten sonra geliştirilmiştir; bağımsız kör değerlendirme değildir.",
+    "Şirket geneli yüksek miktar/tutar uyarısı geçerli toptan satış ve iadelerde de üretilebilir.",
+    "Aynı gün beş dakikayı aşmayan zaman farkı v2 varsayımıyla tek başına yapısal hata sayılmaz."
+  ],
+  "version": "v2",
+  "parent_analysis_id": "502e81e305c8ea945128a1a8b5d529498f222c194970ab4f301280e34ec83eb2",
+  "evaluation_kind": "reused_sales_invoice_development_v2",
+  "prior_test_seen": true,
+  "independent_test": false,
+  "delta": {
+    "base_candidates": 1009,
+    "additional_candidates": 68,
+    "removed_candidates": 3
+  }
+}
