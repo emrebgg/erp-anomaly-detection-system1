@@ -118,6 +118,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     labeled_erp_services = {}
     erpsim_context_lock = threading.Lock()
     erpsim_context_services = {}
+    grouped_erpsim_lock = threading.Lock()
+    grouped_erpsim_services = {}
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -595,6 +597,39 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             return erpsim_context_result(service, 'evidence', document_id, name)
         except DocumentNotFound:
             raise HTTPException(404, 'Belge etiketli ERPsim değerlendirmesinde bulunamadı.') from None
+
+    def grouped_erpsim_result(method, *args):
+        try:
+            from erpsim_context.grouped_service_v6 import GroupedDocumentNotFound
+        except ImportError as exc:
+            raise HTTPException(503, f'Grup ayrımlı ERPsim bağımlılıkları hazır değil: {exc}') from exc
+        try:
+            with grouped_erpsim_lock:
+                service = grouped_erpsim_services.get('v6')
+                if service is None:
+                    from erpsim_context.grouped_service_v6 import GroupedReview
+                    service = GroupedReview(root)
+                    grouped_erpsim_services['v6'] = service
+            return getattr(service, method)(*args)
+        except GroupedDocumentNotFound:
+            raise HTTPException(404, 'Belge grup ayrımlı ERPsim değerlendirmesinde bulunamadı.') from None
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, AssertionError) as exc:
+            raise HTTPException(503, f'Grup ayrımlı ERPsim deneyi hazır değil veya değişmiş: {exc}') from exc
+
+    @app.get('/api/erpsim-grouped/report')
+    def grouped_erpsim_report():
+        return grouped_erpsim_result('report_payload')
+
+    @app.get('/api/erpsim-grouped/examples')
+    def grouped_erpsim_examples(outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
+                               page: int = Query(1, ge=1), page_size: int = Query(10, ge=1, le=100),
+                               model: str = Query('selected', pattern='^(selected|source_cb_sqrt|relation_cb_sqrt|relation_cb_balanced|relation_lgb_balanced)$')):
+        return grouped_erpsim_result('examples', outcome, page, page_size, model)
+
+    @app.get('/api/erpsim-grouped/evidence/{document_id}')
+    def grouped_erpsim_evidence(document_id: str,
+                               model: str = Query('selected', pattern='^(selected|source_cb_sqrt|relation_cb_sqrt|relation_cb_balanced|relation_lgb_balanced)$')):
+        return grouped_erpsim_result('evidence', document_id, model)
 
     def expert_procurement_source():
         # A new sample is bound to the new detector. Earlier samples/labels stay
