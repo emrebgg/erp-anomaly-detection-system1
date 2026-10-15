@@ -1,0 +1,122 @@
+{
+  "fold": 1,
+  "inner_split": {
+    "documents": 21705,
+    "documents_in_spanning_groups": 0,
+    "folds": {
+      "0": {
+        "documents": 10853,
+        "groups": 7555,
+        "groups_in_training": 0,
+        "negative_documents": 10847,
+        "positive_documents": 6
+      },
+      "1": {
+        "documents": 10852,
+        "groups": 7555,
+        "groups_in_training": 0,
+        "negative_documents": 10846,
+        "positive_documents": 6
+      }
+    },
+    "groups": 15110,
+    "groups_spanning_folds": 0
+  },
+  "model_metrics": {
+    "relation_cb_balanced": {
+      "alarms": 79,
+      "average_precision": 0.09224318923447075,
+      "both_90_targets_met": false,
+      "f1": 0.15384615384615385,
+      "fn": 5,
+      "fp": 72,
+      "precision": 0.08860759493670886,
+      "precision_interval95": [
+        0.04358529598731306,
+        0.17178342246211697
+      ],
+      "recall": 0.5833333333333334,
+      "recall_interval95": [
+        0.31951131254954973,
+        0.8067396863412435
+      ],
+      "records": 21705,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 21621,
+      "tp": 7
+    },
+    "relation_cb_sqrt": {
+      "alarms": 25,
+      "average_precision": 0.20826986755257382,
+      "both_90_targets_met": false,
+      "f1": 0.32432432432432434,
+      "fn": 6,
+      "fp": 19,
+      "precision": 0.24,
+      "precision_interval95": [
+        0.11496313693401444,
+        0.4342968335542908
+      ],
+      "recall": 0.5,
+      "recall_interval95": [
+        0.2537815976337061,
+        0.7462184023662939
+      ],
+      "records": 21705,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 21674,
+      "tp": 6
+    },
+    "relation_lgb_balanced": {
+      "alarms": 12,
+      "average_precision": 0.11322675117688234,
+      "both_90_targets_met": false,
+      "f1": 0.3333333333333333,
+      "fn": 8,
+      "fp": 8,
+      "precision": 0.3333333333333333,
+      "precision_interval95": [
+        0.13812009109121315,
+        0.6093779111272004
+      ],
+      "recall": 0.3333333333333333,
+      "recall_interval95": [
+        0.13812009109121315,
+        0.6093779111272004
+      ],
+      "records": 21705,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 21685,
+      "tp": 4
+    },
+    "source_cb_sqrt": {
+      "alarms": 28,
+      "average_precision": 0.1608904285195447,
+      "both_90_targets_met": false,
+      "f1": 0.3,
+      "fn": 6,
+      "fp": 22,
+      "precision": 0.21428571428571427,
+      "precision_interval95": [
+        0.1021246033289788,
+        0.3953858565372187
+      ],
+      "recall": 0.5,
+      "recall_interval95": [
+        0.2537815976337061,
+        0.7462184023662939
+      ],
+      "records": 21705,
+      "strategy": "Both precision and recall >=.90, min 3 TP; else max OOF F1; ties precision then threshold. Development selection only.",
+      "tn": 21671,
+      "tp": 6
+    }
+  },
+  "selected_model": "relation_lgb_balanced",
+  "thresholds": {
+    "relation_cb_balanced": 0.08003918209012463,
+    "relation_cb_sqrt": 0.054803325693711095,
+    "relation_lgb_balanced": 0.6501511147131179,
+    "source_cb_sqrt": 0.03928767194241822
+  }
+}

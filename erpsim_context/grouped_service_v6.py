@@ -25,8 +25,8 @@ FORBIDDEN_FEATURE_NAMES = {
     "belegnummer", "position", "transaktionsart", "erfassungsuhrzeit",
 }
 SCOPE_NOTE = (
-    "Grouped nested evaluation on previously used SAP ERPsim development runs only. "
-    "Publisher labels describe a game simulation and do not validate real-company fraud or law."
+    "Önceden kullanılmış SAP ERPsim geliştirme verisinde grup ayrımlı iç içe belge değerlendirmesi. "
+    "Yayıncı etiketleri oyun senaryosudur; gerçek şirket hilesi veya mevzuat doğrulaması değildir."
 )
 
 

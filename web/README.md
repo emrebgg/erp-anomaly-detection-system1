@@ -123,3 +123,9 @@ Etiketli ERPsim karşılaştırması: `/etiketli-erpsim?version=v2` hesap/satır
 `/grup-dogrulama`, iç katlarda seçilmiş model/eşiklerle üretilen dış kat kararlarını gösterir. Ana sonuç, adayların ayrı eşik kararları ve tüm geliştirmeden yapılan son model seçimi ayrıdır. Örnekler aynı belgenin dış kat modelinden TreeSHAP ve kaynak satır kanıtını açar; ana sonuç bir final modelin eğitim ölçümü değildir. Paket hazır değilse veya bütünlük kontrolü başarısızsa 503 gösterilir ve eski sonuç gizlenir.
 
 Tam yerel paket ve çalışan API ile: `npm run smoke:erpsim-grouped -- http://127.0.0.1:8000 --screenshots`. Script 20 sonuç listesini, beş karar modunun kanıtını, mobil genişliği ve kontrollü GET 503 durumunu inceler. Ham veri/model dosyalarını değiştirmez.
+
+## Gerçek kart işlemleri · ayrı karşılaştırma
+
+`/kart-odemeleri`, ULB/Worldline verisinin sabit zaman testini açar. ERP ve mevzuat sonucu olarak sunulmaz. Model/eşik testten önce seçilir; seçilen XGBoost'un precision'ı %89,01, recall'ı %70,43'tür; birlikte %90 hedefi geçilmedi. Beş adayın sonuçları, bütün TP/FP/FN/TN kayıtları ve anonim model katkıları incelenebilir. Kökte `python -m payment_benchmark.pipeline` ile paket hazırlanır.
+
+`npm run smoke:card-payments -- http://127.0.0.1:8000` gerçek Edge'de altı model modu × dört sonuç listesini, altı native TreeSHAP kanıtını, model değişiminde kanıt temizliğini, 390 px görünümü ve kontrollü 503 durumunda eski metriklerin gizlenmesini yalnız GET istekleriyle doğrular. Ayrıntı: [kart deneyi](../CARD_PAYMENTS_V1.md).
