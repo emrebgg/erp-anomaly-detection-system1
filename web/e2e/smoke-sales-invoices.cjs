@@ -113,7 +113,12 @@ async function main() {
     await page.getByText(`Kanıt · ${item.invoice_id}`, { exact: true }).waitFor()
     await page.getByText(/Ürün satırları ·/).waitFor()
     await page.getByRole('link', { name: /Satır CSV'sini indir/ }).waitFor()
-    if (screenshots) { fs.mkdirSync(screenshotDir, { recursive: true }); await page.screenshot({ path: path.join(screenshotDir, 'desktop.png'), fullPage: false }) }
+    if (screenshots) {
+      fs.mkdirSync(screenshotDir, { recursive: true })
+      await page.getByText('Gerçek fatura inceleme kuyruğu', { exact: true }).evaluate((element) => element.scrollIntoView({ block: 'start' }))
+      await page.evaluate(() => window.scrollBy(0, -90))
+      await page.screenshot({ path: path.join(screenshotDir, 'desktop.png'), fullPage: false })
+    }
     assert.equal(await page.getByText('İnceleme bulguları', { exact: true }).count(), 1, 'findings appear once')
     if (first.total > first.page_size) {
       await page.getByRole('button', { name: 'Sonraki sayfa' }).click()
@@ -125,6 +130,8 @@ async function main() {
     await page.getByText(`Puan içermeyen kaynak kanıtı · ${reviewSample.items[0].invoice_id}`, { exact: true }).waitFor()
     await page.getByRole('link', { name: /Boş etiket şablonunu indir/ }).waitFor()
     await page.setViewportSize({ width: 390, height: 844 })
+    await page.getByText('Gerçek fatura inceleme kuyruğu', { exact: true }).evaluate((element) => element.scrollIntoView({ block: 'start' }))
+    await page.evaluate(() => window.scrollBy(0, -90))
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     const dimensions = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth }))
     assert.ok(dimensions.document <= dimensions.viewport + 2 && dimensions.body <= dimensions.viewport + 2, `390px overflow: ${JSON.stringify(dimensions)}`)
