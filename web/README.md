@@ -129,3 +129,14 @@ Tam yerel paket ve çalışan API ile: `npm run smoke:erpsim-grouped -- http://1
 `/kart-odemeleri`, ULB/Worldline verisinin sabit zaman testini açar. ERP ve mevzuat sonucu olarak sunulmaz. Model/eşik testten önce seçilir; seçilen XGBoost'un precision'ı %89,01, recall'ı %70,43'tür; birlikte %90 hedefi geçilmedi. Beş adayın sonuçları, bütün TP/FP/FN/TN kayıtları ve anonim model katkıları incelenebilir. Kökte `python -m payment_benchmark.pipeline` ile paket hazırlanır.
 
 `npm run smoke:card-payments -- http://127.0.0.1:8000` gerçek Edge'de altı model modu × dört sonuç listesini, altı native TreeSHAP kanıtını, model değişiminde kanıt temizliğini, 390 px görünümü ve kontrollü 503 durumunda eski metriklerin gizlenmesini yalnız GET istekleriyle doğrular. Ayrıntı: [kart deneyi](../CARD_PAYMENTS_V1.md).
+
+## IEEE-CIS recall deneyleri
+
+`/ieee-cis?version=v1` ilk bağımsız zaman testini, `?version=v2` görülen dönem üzerinde bağlam geliştirmesini açar. Varsayılan v1. Üç politika, yedi aday, tam TP/FP/FN/TN örnekleri ve her bileşenin ayrı native TreeSHAP kanıtı vardır. Sürüm/mod/aday değişimi önceki kanıtı temizler. V2 bağımsız test diye sunulmaz; ekran ve API yanıtları kapsamı açıkça taşır. Kaynak, yöntem ve sınırlamalar [deney raporunda](../IEEE_RECALL_EXPERIMENTS.md).
+
+```powershell
+npm run smoke:ieee -- http://127.0.0.1:8000 --version=v1 --screenshots
+npm run smoke:ieee -- http://127.0.0.1:8000 --version=v2 --screenshots
+```
+
+Her sürümde 40 sonuç listesi, yedi adayın kanıtı ve üç UI politika akışı; mobil genişlik, GET 503 sonrası gizleme/toparlanma kontrol edilir. Skor birleşimlerinde tek bir toplamsal SHAP uydurulmaz; bileşenlerin her biri kendi raw marjını yeniden üretir. Görseller `outputs/playwright/ieee-v1` ve `ieee-v2` altındadır.
