@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import pandas as pd
-from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Path as ApiPath, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -118,6 +118,10 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     labeled_erp_services = {}
     erpsim_context_lock = threading.Lock()
     erpsim_context_services = {}
+    grouped_erpsim_lock = threading.Lock()
+    grouped_erpsim_services = {}
+    payment_lock = threading.Lock()
+    payment_services = {}
 
     @app.exception_handler(ArtifactsMissing)
     async def artifacts_missing(_, exc: ArtifactsMissing):
@@ -595,6 +599,72 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             return erpsim_context_result(service, 'evidence', document_id, name)
         except DocumentNotFound:
             raise HTTPException(404, 'Belge etiketli ERPsim değerlendirmesinde bulunamadı.') from None
+
+    def grouped_erpsim_result(method, *args):
+        try:
+            from erpsim_context.grouped_service_v6 import GroupedDocumentNotFound
+        except ImportError as exc:
+            raise HTTPException(503, f'Grup ayrımlı ERPsim bağımlılıkları hazır değil: {exc}') from exc
+        try:
+            with grouped_erpsim_lock:
+                service = grouped_erpsim_services.get('v6')
+                if service is None:
+                    from erpsim_context.grouped_service_v6 import GroupedReview
+                    service = GroupedReview(root)
+                    grouped_erpsim_services['v6'] = service
+            return getattr(service, method)(*args)
+        except GroupedDocumentNotFound:
+            raise HTTPException(404, 'Belge grup ayrımlı ERPsim değerlendirmesinde bulunamadı.') from None
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, AssertionError) as exc:
+            raise HTTPException(503, f'Grup ayrımlı ERPsim deneyi hazır değil veya değişmiş: {exc}') from exc
+
+    @app.get('/api/erpsim-grouped/report')
+    def grouped_erpsim_report():
+        return grouped_erpsim_result('report_payload')
+
+    @app.get('/api/erpsim-grouped/examples')
+    def grouped_erpsim_examples(outcome: str = Query('fn', pattern='^(tp|fp|fn|tn)$'),
+                               page: int = Query(1, ge=1), page_size: int = Query(10, ge=1, le=100),
+                               model: str = Query('selected', pattern='^(selected|source_cb_sqrt|relation_cb_sqrt|relation_cb_balanced|relation_lgb_balanced)$')):
+        return grouped_erpsim_result('examples', outcome, page, page_size, model)
+
+    @app.get('/api/erpsim-grouped/evidence/{document_id}')
+    def grouped_erpsim_evidence(document_id: str,
+                               model: str = Query('selected', pattern='^(selected|source_cb_sqrt|relation_cb_sqrt|relation_cb_balanced|relation_lgb_balanced)$')):
+        return grouped_erpsim_result('evidence', document_id, model)
+
+    def payment_result(method, *args):
+        try:
+            from payment_benchmark.service import PaymentReview, CardRowNotFound
+        except ImportError as exc:
+            raise HTTPException(503, f'Kart karşılaştırması bağımlılıkları hazır değil: {exc}') from exc
+        try:
+            with payment_lock:
+                service = payment_services.get('v1')
+                if service is None:
+                    service = PaymentReview(root)
+                    payment_services['v1'] = service
+            return getattr(service, method)(*args)
+        except CardRowNotFound:
+            raise HTTPException(404, 'İşlem kart karşılaştırması test döneminde bulunamadı.') from None
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, AssertionError) as exc:
+            raise HTTPException(503, f'Kart karşılaştırması hazır değil veya değişmiş: {exc}') from exc
+
+    payment_pattern = '^(selected|doc_source_cb_nan_sqrt|doc_source_cb_nan_balanced|doc_source_cb_nan_none|doc_source_lgb_native_balanced|doc_source_xgb_onehot_none)$'
+
+    @app.get('/api/card-payments/report')
+    def payment_report():
+        return payment_result('report_payload')
+
+    @app.get('/api/card-payments/examples')
+    def payment_examples(outcome: str = Query('fn', pattern='^(all|tp|fp|fn|tn)$'),
+                         page: int = Query(1, ge=1), page_size: int = Query(10, ge=1, le=50),
+                         model: str = Query('selected', pattern=payment_pattern)):
+        return payment_result('examples', outcome, page, page_size, model)
+
+    @app.get('/api/card-payments/evidence/{row_id}')
+    def payment_evidence(row_id: int = ApiPath(ge=0), model: str = Query('selected', pattern=payment_pattern)):
+        return payment_result('evidence', row_id, model)
 
     def expert_procurement_source():
         # A new sample is bound to the new detector. Earlier samples/labels stay

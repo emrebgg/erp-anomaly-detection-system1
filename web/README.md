@@ -118,3 +118,14 @@ Kontrol bütün v4 adaylarının örnek/kanıt yanıtlarını, gerçek skor birl
 Yeni salt okunur kontrol: `npm run smoke:real -- http://127.0.0.1:8000`. Gerçek satış başlık/kalemleri, 180 siparişlik kör örneklem ve yeni BPI adayının olay kanıtını kontrol eder; karar veya yükleme yazmaz. Bütünlük için servis kaynak/meta hash'lerini doğrular. Uzman arayüzü erişim rolleri sağlamaz; aday kuyruğu ile kör örnekleme aynı kullanıcı erişebilir.
 
 Etiketli ERPsim karşılaştırması: `/etiketli-erpsim?version=v2` hesap/satır adaylarını, `?version=v3` geniş kaynak alanlarını açar. Parametre yoksa v1 açılır. Eksik/bozuk paket kendi sürümünde hata verir. Kökte `prepare_erpsim_account.py`, ardından `erpsim_context.pipeline_v2` ve `erpsim_context.pipeline_v3 --output outputs/erpsim_source_v3_complete` ile CPU paketleri hazırlanır; önceki v1 modelleri bu hazırlamayla kurulmaz. `npm run smoke:erpsim-account -- http://127.0.0.1:8000` üç yerel pakette tüm v2/v3 adaylarını, TP/FP/FN/TN örneklerini, satır skoru birleştirmelerini, sürüm seçiminde temizlenen kanıtı ve mobil görünümü yalnız GET istekleriyle kontrol eder.
+# ERPsim V6 grup doğrulaması
+
+`/grup-dogrulama`, iç katlarda seçilmiş model/eşiklerle üretilen dış kat kararlarını gösterir. Ana sonuç, adayların ayrı eşik kararları ve tüm geliştirmeden yapılan son model seçimi ayrıdır. Örnekler aynı belgenin dış kat modelinden TreeSHAP ve kaynak satır kanıtını açar; ana sonuç bir final modelin eğitim ölçümü değildir. Paket hazır değilse veya bütünlük kontrolü başarısızsa 503 gösterilir ve eski sonuç gizlenir.
+
+Tam yerel paket ve çalışan API ile: `npm run smoke:erpsim-grouped -- http://127.0.0.1:8000 --screenshots`. Script 20 sonuç listesini, beş karar modunun kanıtını, mobil genişliği ve kontrollü GET 503 durumunu inceler. Ham veri/model dosyalarını değiştirmez.
+
+## Gerçek kart işlemleri · ayrı karşılaştırma
+
+`/kart-odemeleri`, ULB/Worldline verisinin sabit zaman testini açar. ERP ve mevzuat sonucu olarak sunulmaz. Model/eşik testten önce seçilir; seçilen XGBoost'un precision'ı %89,01, recall'ı %70,43'tür; birlikte %90 hedefi geçilmedi. Beş adayın sonuçları, bütün TP/FP/FN/TN kayıtları ve anonim model katkıları incelenebilir. Kökte `python -m payment_benchmark.pipeline` ile paket hazırlanır.
+
+`npm run smoke:card-payments -- http://127.0.0.1:8000` gerçek Edge'de altı model modu × dört sonuç listesini, altı native TreeSHAP kanıtını, model değişiminde kanıt temizliğini, 390 px görünümü ve kontrollü 503 durumunda eski metriklerin gizlenmesini yalnız GET istekleriyle doğrular. Ayrıntı: [kart deneyi](../CARD_PAYMENTS_V1.md).
