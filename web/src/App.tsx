@@ -17,6 +17,7 @@ const TransactionsPage = lazy(() => import('@/pages/transactions').then((module)
 const RealDataPage = lazy(() => import('@/pages/real-data').then((module) => ({ default: module.RealDataPage })))
 const SalesRealPage = lazy(() => import('@/pages/sales-real').then((module) => ({ default: module.SalesRealPage })))
 const SalesInvoicesPage = lazy(() => import('@/pages/sales-invoices').then((module) => ({ default: module.SalesInvoicesPage })))
+const LabeledInvoicesPage = lazy(() => import('@/pages/labeled-invoices').then((module) => ({ default: module.LabeledInvoicesPage })))
 const ExpertReviewPage = lazy(() => import('@/pages/expert-review').then((module) => ({ default: module.ExpertReviewPage })))
 const AnomalyCoveragePage = lazy(() => import('@/pages/anomaly-coverage').then((module) => ({ default: module.AnomalyCoveragePage })))
 const LabeledErpPage = lazy(() => import('@/pages/labeled-erp').then((module) => ({ default: module.LabeledErpPage })))
@@ -30,7 +31,7 @@ function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
   const location = useLocation()
   const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
-  const independentRealData = ['/gercek-veri', '/gercek-satis', '/satis-faturalari', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
+  const independentRealData = ['/gercek-veri', '/gercek-satis', '/satis-faturalari', '/etiketli-faturalar', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
   if (deploymentMode?.review_only && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
@@ -51,6 +52,7 @@ function Pages() {
           <Route path="gercek-veri" element={<RealDataPage />} />
           <Route path="gercek-satis" element={<SalesRealPage />} />
           <Route path="satis-faturalari" element={<SalesInvoicesPage />} />
+          <Route path="etiketli-faturalar" element={<LabeledInvoicesPage />} />
           <Route path="uzman-incelemesi" element={<ExpertReviewPage />} />
           <Route path="kapsam" element={<AnomalyCoveragePage />} />
           <Route path="etiketli-erp" element={<LabeledErpPage />} />

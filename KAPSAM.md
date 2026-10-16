@@ -1,5 +1,7 @@
 # İlk aşama: satış departmanında fatura ve işlem anomalileri
 
+**16 Ekim 2026 etiketli değerlendirme eki:** temel fatura kontrolleri için dış kaynağın 50 sentetik, doğru yapılandırılmış örneği; model ölçümü için 100.000 yayıncı etiketli sentetik B2B işlem kaydı eklendi. [Etiketli fatura deneyi](http://127.0.0.1:8000/etiketli-faturalar) bu iki kanıtı ayrı gösterir. Modelin zaman-sonrası test sonucu %98,59 precision / %91,24 recall; yakın tutarlı tekrar faturalar %30,65 recall ile zayıftır. Temel kontrollerin V2 sonucu aynı 50 örnekte geliştirilmiş uygunluk ölçümüdür; bağımsız test değildir. Bu kaynaklar gerçek şirket satış departmanında doğrulanmış başarı veya Türk mevzuatı doğrulaması sağlamaz. Aşağıdaki gerçek UCI satış pilotu ve etiket yokluğu değişmez. [Yöntem ve kaynak araştırması](docs/LABELED_INVOICE_BENCHMARK.md).
+
 Güncel ek araştırma: [v3 fiyat bağlamı ve iki uzmanla değerlendirme](SALES_PRICE_CONTEXT_V3.md). Eski iki kat fiyat ailesinde birincil bütçede başarı artışı doğrulanmadı; v2 varsayılan kalır, v3 ayrı araştırma görünümüdür.
 
 **15 Ekim 2026 kapsam kararı:** güncel ana pilot, bir şirketin satış departmanındaki fatura kalemleri ve iptal kayıtlarıdır. Bütün ERP sistemi veya kart ödeme sahteciliği ana hedef değildir. Yeni ekran: [Satış faturaları](http://127.0.0.1:8000/satis-faturalari). Yöntem, çalıştırma ve toplantı akışı: [SALES_INVOICE_PILOT.md](SALES_INVOICE_PILOT.md).
