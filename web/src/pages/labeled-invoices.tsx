@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ExternalLink, FlaskConical, Search } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/app-shell'
+import { InvoicePlayground } from '@/components/invoice-playground'
 import { Loadable, Pagination, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -136,7 +137,10 @@ function CaseBrowser({ report }: { report: Report }) {
 export function LabeledInvoicesPage() {
   const reportState = useVerifiedApi<Report>('/api/invoice-benchmark/report')
   return <div className="flex min-w-0 flex-col gap-5">
-    <PageHeader title="Etiketli fatura deneyi" description="Sentetik faturalar üzerinde iş kuralı uygunluğu ve zaman sıralı anomali modeli sonuçları." />
+    <PageHeader title="Etiketli fatura deneyi" description="Fatura alanlarında canlı iş kuralı kontrolü ve ayrı etiketli deney sonuçları." />
+    <nav aria-label="Fatura demosu bölümleri" className="flex flex-wrap gap-4 text-sm"><a className="underline underline-offset-4" href="#canli-fatura-kontrolu">Canlı fatura kontrolü</a><a className="underline underline-offset-4" href="#etiketli-sonuclar">Etiketli deney sonuçları</a></nav>
+    <div id="canli-fatura-kontrolu" className="scroll-mt-20"><InvoicePlayground /></div>
+    <div id="etiketli-sonuclar" className="scroll-mt-20">
     <Loadable state={reportState} rows={6}>{(report) => <>
       <Alert className="border-amber-500/60 bg-amber-500/10"><FlaskConical aria-hidden /><AlertTitle>Sentetik veri · yayımlayıcı tarafından yerleştirilmiş etiketler</AlertTitle><AlertDescription>SynB2B kayıtları bütünüyle sentetiktir; pozitif etiketler generator tarafından yerleştirilmiştir ve gerçek şirket hilesinin doğrulanması değildir. 50 faturalık bölüm yapılandırılmış alanlarda temel iş kuralı kontrolüdür. 100.000 işlem bölümü zaman sıralı model deneyidir; sonuçları gerçek dünyadaki tespit başarısı olarak yorumlamayın.</AlertDescription></Alert>
 
@@ -169,5 +173,6 @@ export function LabeledInvoicesPage() {
       <Section title="SynB2B işlem inceleyici" description="Yayımlayıcı sentetik etiketi, model kararı, skor ve temel iş alanlarını birlikte inceleyin."><CaseBrowser report={report} /></Section>
       <p className="break-all text-xs text-muted-foreground">Analiz {report.analysis_id} · sürüm {report.version} · kaynak lisansı {report.dataset.license}. Rapor, model skorlarını olasılık ya da doğrulanmış hile kanıtı olarak sunmaz.</p>
     </>}</Loadable>
+    </div>
   </div>
 }

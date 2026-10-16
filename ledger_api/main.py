@@ -97,9 +97,12 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
 
     app = FastAPI(title='ERP muhasebe fişleri · System 1', docs_url='/api/docs', openapi_url='/api/openapi.json', lifespan=lifespan)
     from .review_mode import ReviewOnlyGuard, review_only_enabled
+    from .invoice_controls import InvoiceJSONLimit, router as invoice_controls_router
     review_only = review_only_enabled()
     app.add_middleware(ReviewOnlyGuard, enabled=review_only)
     app.add_middleware(UploadByteLimit, jobs=jobs)
+    app.add_middleware(InvoiceJSONLimit)
+    app.include_router(invoice_controls_router)
     app.state.workspace = workspace
     app.state.upload_jobs = jobs
     real_lock = threading.Lock()
