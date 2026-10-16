@@ -1,5 +1,7 @@
 # Hoca görüşmesi: canlı fatura kontrolü
 
+**Güncel kısa akış:** [Sonuçlar](http://127.0.0.1:8000/) → [İşlem inceleme](http://127.0.0.1:8000/synb2b-inceleme) → [Fatura denemesi](http://127.0.0.1:8000/fatura-denemesi). Yeni V3 sonuçları 500.000 yeni sentetik kayıtta P=%90,37 / R=%93,48; T2 recall=%78,27. İşlem listesi bu beş test ağının tamamını içerir. [Tek sayfalık güncel anlatım](ANA_CALISMA.md), [V3 protokolü ve sınırlar](SYNB2B_AUGMENTATION_V3.md). Aşağıdaki uzun akış eski ayrıntılı V1/V2 sayfasının kaydıdır.
+
 **Süre:** 5–7 dakika · **Ekran:** [`/etiketli-faturalar`](http://127.0.0.1:8000/etiketli-faturalar)
 
 **Ana çalışma kararı:** uzman etiketleyici bulunmadığı için ölçüm hazır etiketli sentetik SynB2B verisindedir. BPI 2019 yalnız ek süreç demosudur. Satıcı fatura/işlem alanları incelenir; bütün satın alma zinciri ölçülmez. Orijinal 100.000 etiket yayıncıdan, 500.000 ek kaydın etiketleri aynı yayıncının sabit üreticisinden gelir. [Kapsam, tek ana sonuç ve hocaya anlatım](ANA_CALISMA.md).

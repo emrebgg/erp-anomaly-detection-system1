@@ -21,6 +21,7 @@ async function main() {
   const t2 = await getJson(`/api/invoice-benchmark/cases?version=${version}&topology=T2_invoice_cycling&outcome=tp&page_size=1`)
   assert.ok(t2.total > 0)
   const selected = t2.items[0]
+  const missedT2 = await getJson(`/api/invoice-benchmark/cases?version=${version}&topology=T2_invoice_cycling&outcome=fn&page_size=1`)
   const evidence = await getJson(`/api/invoice-benchmark/cases/${encodeURIComponent(selected.transaction_id)}?version=${version}`)
   assert.equal(evidence.event.label, 1)
   assert.equal(evidence.event.outcome, 'tp')
@@ -32,6 +33,7 @@ async function main() {
     assert.equal(report.test_metrics.records, 500_000)
     assert.match(selected.transaction_id, /^202610162[1-5]:TX/)
     assert.equal(evidence.pair_reference.network_seed, selected.network_seed)
+    assert.equal(evidence.event.supplier_bank_account, evidence.pair_reference.supplier_bank_account)
     for (const outcome of ['tp', 'fp', 'fn', 'tn']) {
       const cases = await getJson(`/api/invoice-benchmark/cases?version=v3&outcome=${outcome}&page_size=1`)
       assert.equal(cases.total, report.test_metrics[outcome])
@@ -75,7 +77,8 @@ async function main() {
     await page.getByRole('heading', { name: 'Daha önceki benzer fatura · kaynak ilişkisi', exact: true }).waitFor()
     await page.getByRole('combobox', { name: 'Model sonucu' }).click()
     await page.getByRole('option', { name: 'Kaçırılan pozitif · FN', exact: true }).click()
-    await page.getByRole('row', { name: /\bFN\b/ }).first().waitFor()
+    if (missedT2.total) await page.getByRole('row', { name: /\bFN\b/ }).first().waitFor()
+    else await page.getByText('Bu filtrede kayıt yok.', { exact: true }).waitFor()
     await mainNav.getByRole('link', { name: 'Fatura denemesi', exact: true }).click()
     await page.getByRole('heading', { name: 'Fatura denemesi', exact: true }).waitFor()
     await page.getByRole('button', { name: 'Kontrolleri çalıştır', exact: true }).waitFor()
@@ -115,6 +118,6 @@ async function main() {
     assert.deepEqual(diagnostics.nonGetRequests, [])
   } finally { await browser.close() }
   return { ok: true, version, analysis_id: report.analysis_id, simple_navigation: true, archive_access: true,
-    fresh_evidence: true, mobile_width: 390, version_and_integrity_failure_handling: true, expert_mode_preserved: true, ...diagnostics }
+    source_evidence: true, fresh_test_cases: version === 'v3', mobile_width: 390, version_and_integrity_failure_handling: true, expert_mode_preserved: true, ...diagnostics }
 }
 main().then((result) => process.stdout.write(JSON.stringify(result) + '\n')).catch((error) => { process.stderr.write(String(error.stack ?? error) + '\n'); process.exitCode = 1 })

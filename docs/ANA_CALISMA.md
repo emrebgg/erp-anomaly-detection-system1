@@ -1,6 +1,6 @@
 # Ana çalışma: hazır etiketli fatura/işlem anomalileri
 
-**Karar:** uzman etiketleyici bulunmadığı için ana başarı ölçümü hazır etiketli veride yapılır. BPI 2019 satın alma adaylarını insan etiketlemesine bağlayıp ilerlemeyi bekletmeyiz. Yeni bir veri seti veya yeni bir model deneyi açılmadı; mevcut etiketli deney tek ana çalışma olarak seçildi.
+**Karar:** uzman etiketleyici bulunmadığı için ana başarı ölçümü hazır etiketli SynB2B verisindedir. Güncel model V3'tür; BPI 2019 ek süreç demosudur. Ana arayüz yalnız Sonuçlar, İşlem inceleme ve Fatura denemesi sayfalarından oluşur.
 
 **Araştırma sorusu:** satıcı fatura/işlem kayıtlarında tutar, vade, hesap ve önceki işlem ilişkileri kullanılarak yayıncının enjekte ettiği anomaliler, yanlış alarm yüküyle birlikte ne kadar iyi bulunabiliyor?
 
@@ -14,16 +14,16 @@ Ana senaryolar: yeni satıcı işlem patlaması, yakın tutarlı tekrar faturala
 
 ## Tek ana sonuç
 
-V1 hataları görüldükten sonra V2 geliştirildi. Model ve eşik yalnız eğitim/kalibrasyonda seçildi, yeni ağlar üretilmeden önce donduruldu. Yayıncının sabit üreticisiyle önceden belirlenmiş beş tohumda 100.000'er yeni kayıt ve etiket oluşturuldu. Bunlar ayrıca indirilmiş beş gerçek şirket veya beş farklı üretici değildir.
+V3, orijinal ilk 60.000 eğitim kaydına üç ayrı üretilmiş ağı ekledi: 360.000 eğitim kaydı / 4.995 pozitif. İki başka ağda 200.000 kayıt / 3.000 pozitif ile kalibrasyon yapıldı. Model ve eşik seçilip dondurulduktan sonra beş farklı test tohumunda 100.000'er kayıt ve etiket oluşturuldu. Bütün ağlar aynı yayıncının sabit üreticisindendir; gerçek şirket veya farklı üretici değildir.
 
 **500.000 yeni sentetik işlem / 7.500 pozitif**, bütün normal kayıtlar dahil ve her ağda boş geçmişten başlanarak:
 
-- Precision **%93,00**, recall **%87,71**.
-- **6.578 TP / 495 FP / 922 FN / 492.005 TN**.
-- Aynı kayıtlarda V1'e göre **536 ek pozitif ve 148 ek yanlış alarm**.
-- Yakın tutarlı tekrarlarda recall **%60,87**; 1.500 pozitifin 587'si kaçırıldı.
+- Precision **%90,37**, recall **%93,48**.
+- **7.011 TP / 747 FP / 489 FN / 491.753 TN**.
+- Aynı kayıtlarda V2'ye göre **net 487 ek pozitif ve 238 ek yanlış alarm**. V2 P/R=%92,76/%86,99.
+- Yakın tutarlı tekrar recall'u **%58,80 → %78,27**; 1.500 pozitifin 326'sı hâlâ kaçırıldı.
 
-Birlikte %90 precision/recall hedefi henüz sağlanmadı. Önceden görülen son 20.000 kayıttaki %98,78 / %95,29 sonucu geliştirme karşılaştırmasıdır; bu yeni ağ ölçümünün yerine kullanılmaz. Beş ağ artık sonuçları görülmüş değerlendirmelerdir; sonraki ayarlar için yeni kör test diye yeniden kullanılamaz.
+Birleşik sonuçta her iki %90 hedefi sağlandı; **iki test ağında precision %90'ın altında** (%89,99 ve %89,51). Bu üretime veya gerçek şirkete genelleme kanıtı değildir. Önceki V2'nin farklı beş ağdaki %93/%87,71 sonucu ve görülmüş 20.000 kaydı bu karşılaştırmanın paydası değildir. Yeni beş ağ artık görülmüştür; sonraki ayarlarda kör test diye yeniden kullanılamaz.
 
 ## Mevcut diğer ekranların yeri
 
@@ -34,12 +34,12 @@ Birlikte %90 precision/recall hedefi henüz sağlanmadı. Önceden görülen son
 
 ## Hocaya tek gösterim
 
-[Etiketli fatura deneyi V2](http://127.0.0.1:8000/etiketli-faturalar?version=v2#yeni-sentetik-aglar) açılır. Önce 500.000 kayıt sonucu, sonra T2 filtresinde yakalanan ve kaçırılan kayıtlar ile önceki benzer fatura gösterilir. İşlem inceleyicide açılan vakalar önceki görülmüş 20.000 kayıt dilimindendir; yeni ağların toplu sonuçlarıyla karıştırılmaz. Canlı toplam hatası ayrı öğretici örnek olarak denenebilir.
+[Sonuçlar](http://127.0.0.1:8000/) açılır. Önce 500.000 kayıt sonucu, sonra [İşlem inceleme](http://127.0.0.1:8000/synb2b-inceleme) sayfasında T2 filtresiyle yakalanan ve kaçırılan kayıtlar ile önceki benzer fatura gösterilir. Liste bu beş yeni test ağının bütün 500.000 kaydını içerir; kimlik başındaki tohum ağları ayırır. [Fatura denemesi](http://127.0.0.1:8000/fatura-denemesi) temel toplam hatasını gösteren ayrı öğretici formdur.
 
-> “İlk aşamayı satıcı fatura/işlem kayıtlarındaki anomalilerle sınırlandırdık. Uzman etiketleyicimiz olmadığı için yayıncı etiketli sentetik veride çalışıyoruz. Model ve eşikleri dondurduktan sonra yayıncının üreticisiyle oluşturduğumuz 500 bin yeni sentetik kayıtta %93 precision ve %87,71 recall elde ettik. Kaynak kayıtları, yanlış alarmları ve kaçırmaları birlikte gösteriyoruz. Bu sonuç gerçek şirket başarısı veya bütün satın alma zincirinin doğrulanması değildir.”
+> “İlk aşamayı satıcı fatura/işlem anomalileriyle sınırlandırdık. Uzman etiketleyicimiz olmadığı için yayıncı etiketli sentetik veride çalışıyoruz. Ayrı eğitim ve kalibrasyondan sonra modeli dondurup oluşturduğumuz 500 bin yeni kayıtta %90,37 precision ve %93,48 recall elde ettik. Aynı kayıtlarda önceki modele göre net 487 ek pozitif bulduk, 238 ek yanlış alarm oluştu. Yanlış alarmlar ve kaçırmalar kaynak kayıtlarıyla incelenebilir. Bu sonuç gerçek şirket veya bütün satın alma zinciri başarısı değildir.”
 
 ## Sonraki geliştirme
 
 Öncelik yeni ekran veya LLM eklemek değil, en zayıf tekrar senaryosunun doğru ayrımıdır. Eğitim/kalibrasyon içinde grup ve zaman ayrımlarını koruyarak aday geliştirilir; seçilen model/eşik dondurulduktan sonra önceki sonuçlarda kullanılmamış değerlendirme hazırlanır. Yüksek recall, precision ve yanlış alarm sayısı birlikte raporlanır. BPI adayları, model tahminleri veya LLM yanıtları doğruluk etiketi olarak kullanılmaz.
 
-Tam protokol, kaynak/kod özetleri ve tekrar üretim komutları: [Fatura ilişkileri V2](INVOICE_PAIR_CONTEXT_V2.md). Toplantıda bu tek sayfa ve ana ekran yeterlidir; eski deneylerin tamamını anlatmak gerekmez.
+Tam protokol, kaynak/kod özetleri ve tekrar üretim komutları: [SynB2B V3](SYNB2B_AUGMENTATION_V3.md). Toplantıda bu sayfa ve sade ana ekran yeterlidir; eski deneylerin tamamını anlatmak gerekmez.

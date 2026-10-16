@@ -249,7 +249,10 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         try:
             with invoice_benchmark_lock:
                 if version not in invoice_benchmark_services:
-                    if version == 'v2':
+                    if version == 'v3':
+                        from invoice_benchmark.augmentation_service_v3 import AugmentedInvoiceService
+                        invoice_benchmark_services[version] = AugmentedInvoiceService(root)
+                    elif version == 'v2':
                         from invoice_benchmark.pair_service_v2 import InvoicePairBenchmarkService
                         invoice_benchmark_services[version] = InvoicePairBenchmarkService(root)
                     else:
@@ -257,10 +260,10 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
                         invoice_benchmark_services[version] = InvoiceBenchmarkService(root)
                 return invoice_benchmark_services[version]
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
-            raise HTTPException(503, 'Etiketli fatura deneyi hazırlanamadı; invoice_benchmark.pipeline, controls_pipeline ve controls_pipeline_v2; V2 model deneyi için pair_pipeline_v2 çıktılarını doğrulayın. ' + str(exc)) from exc
+            raise HTTPException(503, 'Etiketli fatura deneyi hazırlanamadı; invoice_benchmark.pipeline, controls_pipeline ve controls_pipeline_v2; V2 için pair_pipeline_v2, V3 için augmentation_pipeline_v3 çıktılarını doğrulayın. ' + str(exc)) from exc
 
     @app.get('/api/invoice-benchmark/report')
-    def invoice_benchmark_report(version: str = Query('v1', pattern='^(v1|v2)$')):
+    def invoice_benchmark_report(version: str = Query('v1', pattern='^(v1|v2|v3)$')):
         try:
             return invoice_benchmark_data(version).metadata()
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
@@ -269,7 +272,7 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     @app.get('/api/invoice-benchmark/cases')
     def invoice_benchmark_cases(outcome: str = Query('all', pattern='^(all|tp|fp|fn|tn)$'),
                                 q: str = Query('', max_length=200), page: int = Query(1, ge=1),
-                                page_size: int = Query(20, ge=1, le=100), version: str = Query('v1', pattern='^(v1|v2)$'),
+                                page_size: int = Query(20, ge=1, le=100), version: str = Query('v1', pattern='^(v1|v2|v3)$'),
                                 topology: str = Query('all', pattern='^(all|T1_vendor_injection|T2_invoice_cycling|T3_payment_term_manipulation|T4_shell_supplier_ring|T5_wire_redirection)$')):
         try:
             reader = invoice_benchmark_data(version)
@@ -278,17 +281,17 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
             raise HTTPException(503, 'Etiketli fatura kanıtı doğrulanamadı: ' + str(exc)) from exc
 
     @app.get('/api/invoice-benchmark/cases/{transaction_id}')
-    def invoice_benchmark_evidence(transaction_id: str, version: str = Query('v1', pattern='^(v1|v2)$')):
+    def invoice_benchmark_evidence(transaction_id: str, version: str = Query('v1', pattern='^(v1|v2|v3)$')):
         from invoice_benchmark.service import InvoiceCaseNotFound
         try:
             return invoice_benchmark_data(version).evidence(transaction_id)
         except InvoiceCaseNotFound:
-            raise HTTPException(404, 'Son dönemde etiketli işlem bulunamadı.') from None
+            raise HTTPException(404, 'Seçilen değerlendirmede etiketli işlem bulunamadı.') from None
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
             raise HTTPException(503, 'Etiketli fatura kanıtı doğrulanamadı: ' + str(exc)) from exc
 
     @app.get('/api/invoice-benchmark/controls')
-    def invoice_benchmark_controls(version: str = Query('v1', pattern='^(v1|v2)$')):
+    def invoice_benchmark_controls(version: str = Query('v1', pattern='^(v1|v2|v3)$')):
         try:
             return invoice_benchmark_data(version).control_cases()
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
