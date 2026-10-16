@@ -1,4 +1,8 @@
-# İlk aşama: satış departmanında fatura ve işlem anomalileri
+# İlk aşama: etiketli satıcı fatura ve işlem anomalileri
+
+**Güncel karar · uzman etiketleyici yok:** ana ölçüm hazır yayıncı etiketli SynB2B verisindedir. Satıcı faturalarının tutar/vade/hesap/tekrar örüntüleriyle sınırlandırılır; siparişten mal kabulüne bütün satın alma sürecini kapsadığı iddia edilmez. Orijinal 100.000 işlem dış yayıncı etiketlidir; ek 500.000 kayıt ve etiketi aynı sabit yayıncı üreticisinden üretilmiştir. İkisi de sentetiktir. BPI 2019 gerçek ama etiketsiz olduğundan ek süreç gösterimi olarak kalır. Yeni şirket verisi veya uzman etiketinin temin edilmesi bu ilk sentetik deneyin önkoşulu değildir; gerçek şirket başarısı iddiası için ayrıca bağımsız doğrulama gerekir. [Ana çalışma ve hoca cümlesi](docs/ANA_CALISMA.md).
+
+## Önceki satış pilotu ve fatura deneylerinin kaydı
 
 **Fatura ilişkileri V2 eki:** model/eşik dondurulduktan sonra aynı yayıncı üreticisiyle oluşturulan beş yeni sentetik ağda 500.000 işlem / 7.500 pozitif değerlendirildi: **%93,00 precision / %87,71 recall**, 6.578 TP / 495 FP / 922 FN. V1'e göre 536 ek pozitif ve 148 ek yanlış alarm; yakın tutarlı tekrar recall'u %28,27'den %60,87'ye çıktı. Gerçek şirket/satış etiketi veya %90 recall başarısı değildir. [Protokol ve sınırlar](docs/INVOICE_PAIR_CONTEXT_V2.md), [V2 ekranı](http://127.0.0.1:8000/etiketli-faturalar?version=v2).
 

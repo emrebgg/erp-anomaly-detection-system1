@@ -228,6 +228,10 @@ export function RealDataPage() {
   return (
     <div className="flex flex-col gap-5">
       <PageHeader title="Gerçek veri · satın alma akışları" description="BPI 2019 satın alma sürecinden gerçek işlem günlüğü. Bu sayfa sentetik ERP muhasebe hilesi deneyinden ayrı tutulur." />
+      <Alert>
+        <AlertTitle>Etiketsiz kaynak · ek süreç demosu</AlertTitle>
+        <AlertDescription>Bu logda doğrulanmış anomali etiketleri yok. Uzman etiketi olmadan buradaki adaylardan precision/recall hesaplanmaz. Ana başarı ölçümü, hazır etiketleri bulunan sentetik fatura/işlem verisindedir. <a className="font-medium underline underline-offset-4" href="/etiketli-faturalar?version=v2#yeni-sentetik-aglar">Etiketli fatura deneyine geç</a></AlertDescription>
+      </Alert>
       <Loadable state={summary} rows={3}>
         {(data) => (
           <div className="flex flex-col gap-4">
