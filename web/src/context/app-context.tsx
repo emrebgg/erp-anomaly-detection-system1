@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 
 import { AppContext, type Theme } from '@/context/app-state'
 import { useApi } from '@/hooks/use-api'
@@ -23,7 +24,9 @@ function store(key: string, value: string) {
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const { data: meta, error: metaError, reload: reloadMeta } = useApi<Meta>('/api/meta')
+  const { pathname } = useLocation()
+  const needsLedger = ['/arastirma/genel-bakis', '/islemler', '/inceleme', '/mevzuat', '/raporlar'].some((path) => pathname === path || pathname.startsWith(`${path}/`))
+  const { data: meta, error: metaError, reload: reloadMeta } = useApi<Meta>(needsLedger ? '/api/meta' : null)
   const [chosen, setChosen] = useState(() => stored('ledger.dataset', EVALUATION))
   const [reviewer, setReviewerState] = useState(() => stored('ledger.reviewer', ''))
   const [theme, setTheme] = useState<Theme>(() =>
