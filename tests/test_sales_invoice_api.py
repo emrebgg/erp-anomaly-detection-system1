@@ -15,7 +15,7 @@ def test_invoice_api_is_independent_and_reports_unavailable_outputs(tmp_path):
     client.app.state.workspace.dataset = dataset
     assert client.get('/api/health').status_code == 200
     assert client.get('/api/sales-invoices/report?version=v1').status_code == 503
-    assert client.get('/api/sales-invoices/report?version=v3').status_code == 422
+    assert client.get('/api/sales-invoices/report?version=v3').status_code == 503
     dataset.assert_not_called()
 
 
@@ -150,14 +150,14 @@ def test_invoice_api_v2_context_is_retroactive_and_versioned(tmp_path, monkeypat
     integrity.verify_run = lambda root, out: {'analysis_id': 'v2-fixture'}
     monkeypatch.setitem(sys.modules, 'sales_invoices.integrity_v2', integrity)
     client = TestClient(create_app(tmp_path))
-    assert client.get('/api/sales-invoices/report?version=v3').status_code == 422
-    report_response = client.get('/api/sales-invoices/report')
+    assert client.get('/api/sales-invoices/report?version=v4').status_code == 422
+    report_response = client.get('/api/sales-invoices/report?version=v2')
     assert report_response.status_code == 200
     assert report_response.json()['version'] == 'v2'
     assert report_response.json()['analysis_id'] == 'v2-fixture'
     assert report_response.json()['independent_test'] is False
     assert report_response.json()['real_precision'] is None
-    packet = client.get('/api/sales-invoices/documents/INV-1/evidence').json()
+    packet = client.get('/api/sales-invoices/documents/INV-1/evidence?version=v2').json()
     assert packet['analysis_id'] == 'v2-fixture' and packet['version'] == 'v2'
     assert len(packet['company_context']['matches']) == 1
     match = packet['company_context']['matches'][0]
@@ -168,10 +168,10 @@ def test_invoice_api_v2_context_is_retroactive_and_versioned(tmp_path, monkeypat
     assert packet['company_context']['source_rows_examined'] == 10
     assert packet['company_context']['matches'][0]['source_row_id'] == 'INV-1:r102'
     assert all(line['is_focused'] for line in packet['lines'][:1])
-    exact_pair = client.get('/api/sales-invoices/documents/INV-3/evidence').json()['company_context']
+    exact_pair = client.get('/api/sales-invoices/documents/INV-3/evidence?version=v2').json()['company_context']
     assert exact_pair['potential_offset_pairs'] == 1
     assert exact_pair['matches'][0]['counterpart_invoice_id'] == 'CINV-4'
-    near_prices = client.get('/api/sales-invoices/documents/INV-5/evidence').json()['company_context']
+    near_prices = client.get('/api/sales-invoices/documents/INV-5/evidence?version=v2').json()['company_context']
     assert near_prices['potential_offset_pairs'] == 0
     base_packet = client.get('/api/sales-invoices/documents/INV-1/evidence?version=v1')
     assert base_packet.status_code == 503  # no v1 artifacts in this isolated test

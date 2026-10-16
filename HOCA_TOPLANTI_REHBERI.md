@@ -1,5 +1,7 @@
 # Toplantı rehberi · satış faturası pilotu
 
+Yeni karşılaştırma: [V3 fiyat modelleri ve uzman değerlendirme akışı](SALES_PRICE_CONTEXT_V3.md). %1 bütçede iki kat fiyat ailesi 0/80 kaldı; bu başarısızlığı ve bütçe/inceleme yükü farkını açıkça gösterin. V2 ana gösterim korunur.
+
 **Güncel ana gösterim:** [Satış faturaları](http://127.0.0.1:8000/satis-faturalari). [Satış pilotu yöntem ve toplantı akışını](SALES_INVOICE_PILOT.md) izleyin: gerçek şirket fatura satırları → bir inceleme bulgusu → geçmiş ürün referansı ve kaynak kalemi → ayrı kontrollü değişiklik deneyi → kaçırılan iki kat fiyat değişimi → gerçek uzman etiketi ihtiyacı. Kaynak perakendecidir; fabrika, mali fiş görüntüsü veya Türk KDV verisi değildir.
 
 Aşağıdaki ERPsim ve ödeme gösterimleri önceki karşılaştırmalardır; satış faturası başarısına eklenmez.

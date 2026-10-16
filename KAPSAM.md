@@ -1,5 +1,7 @@
 # İlk aşama: satış departmanında fatura ve işlem anomalileri
 
+Güncel ek araştırma: [v3 fiyat bağlamı ve iki uzmanla değerlendirme](SALES_PRICE_CONTEXT_V3.md). Eski iki kat fiyat ailesinde birincil bütçede başarı artışı doğrulanmadı; v2 varsayılan kalır, v3 ayrı araştırma görünümüdür.
+
 **15 Ekim 2026 kapsam kararı:** güncel ana pilot, bir şirketin satış departmanındaki fatura kalemleri ve iptal kayıtlarıdır. Bütün ERP sistemi veya kart ödeme sahteciliği ana hedef değildir. Yeni ekran: [Satış faturaları](http://127.0.0.1:8000/satis-faturalari). Yöntem, çalıştırma ve toplantı akışı: [SALES_INVOICE_PILOT.md](SALES_INVOICE_PILOT.md).
 
 İlk kaynak, [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) içindeki gerçek bir çevrim içi perakendecinin 2009–2011 işlem satırlarıdır. Kaynak 1.067.371 satır içerir. İki çalışma sayfasında birebir aynı tam faturalar birleştirildikten sonra 1.044.848 satır ve 53.628 belge kalır; fatura içindeki tekrarlar korunur. Şirketin birçok müşterisi toptancıdır; kaynak fabrika veya Türkiye şirketi değildir.
