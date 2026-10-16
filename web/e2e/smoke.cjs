@@ -36,7 +36,7 @@ async function main() {
   }
 
   await step('dashboard shows the KPI row and the top queue', async () => {
-    await page.goto(base)
+    await page.goto(`${base}/arastirma/genel-bakis`)
     await page.getByText('Genel risk özeti').waitFor()
     await page.getByText('Şüpheli işlemler').waitFor()
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

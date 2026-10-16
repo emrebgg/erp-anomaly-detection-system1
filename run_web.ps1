@@ -1,6 +1,6 @@
 param([switch]$Rebuild, [switch]$ExpertOnly, [int]$Port = 8000)
 # Builds the React interface when needed and serves it together with the API from one process.
-# Model files must exist first (run_demo.ps1); this script never trains anything.
+# Prepare labelled invoice bundles first; this script never trains anything.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 if ($ExpertOnly) {

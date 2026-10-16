@@ -29,12 +29,26 @@ async function main() {
   page.on('console', (message) => {
     if (message.type() !== 'error') return
     if (expectedApiError && message.text().includes('503')) return
-    problems.push(`console: ${message.text()}`)
+    problems.push(`console: ${message.text()} ${message.location().url}`)
   })
   await page.route('**/api/**', async (route) => {
     const request = route.request()
     const url = new URL(request.url())
     const path = url.pathname
+    if (path === '/api/expert-review/mode') {
+      await route.fulfill({ json: { review_only: false } })
+      return
+    }
+    if (path === '/api/real-data/broad-report') {
+      await route.fulfill({ json: { analysis_id: 'broad-smoke', source_analysis_id: 'bpi-analysis-smoke',
+        source_cases: 0, source_events: 0, combined_candidates: 0, local_candidates: 0, controlled_records: 0,
+        source_workload: [], per_family: [], limitations: [], expert_sample_records: 0, real_precision: null, real_recall: null } })
+      return
+    }
+    if (path === '/api/real-data/broad-candidates') {
+      await route.fulfill({ json: { analysis_id: 'broad-smoke', items: [], total: 0, page: 1, page_size: 20 } })
+      return
+    }
     if (path.endsWith('/review') && ['PUT', 'DELETE'].includes(request.method())) {
       reviewWrites += 1
       await route.fulfill({ status: 500, json: { detail: 'review mutation is forbidden in this smoke test' } })
@@ -162,7 +176,7 @@ async function main() {
   })
 
   try {
-    await page.goto(base)
+    await page.goto(`${base}/arastirma/genel-bakis`)
     await page.getByRole('heading', { name: 'Genel risk özeti' }).waitFor()
     await page.getByText('SYNTHETIC EVALUATION').waitFor()
 

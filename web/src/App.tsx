@@ -18,6 +18,9 @@ const RealDataPage = lazy(() => import('@/pages/real-data').then((module) => ({ 
 const SalesRealPage = lazy(() => import('@/pages/sales-real').then((module) => ({ default: module.SalesRealPage })))
 const SalesInvoicesPage = lazy(() => import('@/pages/sales-invoices').then((module) => ({ default: module.SalesInvoicesPage })))
 const LabeledInvoicesPage = lazy(() => import('@/pages/labeled-invoices').then((module) => ({ default: module.LabeledInvoicesPage })))
+const InvoiceOverviewPage = lazy(() => import('@/pages/invoice-workspace').then((module) => ({ default: module.InvoiceOverviewPage })))
+const InvoiceExplorerPage = lazy(() => import('@/pages/invoice-workspace').then((module) => ({ default: module.InvoiceExplorerPage })))
+const InvoicePlaygroundPage = lazy(() => import('@/pages/invoice-workspace').then((module) => ({ default: module.InvoicePlaygroundPage })))
 const ExpertReviewPage = lazy(() => import('@/pages/expert-review').then((module) => ({ default: module.ExpertReviewPage })))
 const AnomalyCoveragePage = lazy(() => import('@/pages/anomaly-coverage').then((module) => ({ default: module.AnomalyCoveragePage })))
 const LabeledErpPage = lazy(() => import('@/pages/labeled-erp').then((module) => ({ default: module.LabeledErpPage })))
@@ -31,7 +34,7 @@ function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
   const location = useLocation()
   const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
-  const independentRealData = ['/gercek-veri', '/gercek-satis', '/satis-faturalari', '/etiketli-faturalar', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
+  const independentRealData = ['/', '/synb2b-inceleme', '/fatura-denemesi', '/gercek-veri', '/gercek-satis', '/satis-faturalari', '/etiketli-faturalar', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
   if (deploymentMode?.review_only && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
@@ -47,7 +50,10 @@ function Pages() {
     <Suspense fallback={<main className="mx-auto w-full max-w-2xl p-6"><LoadingBlock rows={6} /></main>}>
       <Routes>
         <Route element={<AppShell />}>
-          <Route index element={<DashboardPage />} />
+          <Route index element={<InvoiceOverviewPage />} />
+          <Route path="synb2b-inceleme" element={<InvoiceExplorerPage />} />
+          <Route path="fatura-denemesi" element={<InvoicePlaygroundPage />} />
+          <Route path="arastirma/genel-bakis" element={<DashboardPage />} />
           <Route path="islemler" element={<TransactionsPage />} />
           <Route path="gercek-veri" element={<RealDataPage />} />
           <Route path="gercek-satis" element={<SalesRealPage />} />

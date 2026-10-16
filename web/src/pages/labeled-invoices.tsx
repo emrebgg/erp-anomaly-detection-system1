@@ -16,10 +16,10 @@ import { formatInteger, formatPercent } from '@/lib/format'
 const PAGE_SIZE = 20
 const CONTROL_PAGE_SIZE = 10
 type Metrics = { precision: number | null; recall: number | null; f1: number | null; average_precision: number | null; tp: number; fp: number; fn: number; tn: number; alarms: number; both_90_targets_met?: boolean; supplier_cluster_intervals95?: { precision: [number, number]; recall: [number, number] } }
-type Version = 'v1' | 'v2'
+export type Version = 'v1' | 'v2' | 'v3'
 type Topology = { code: string; positives: number; tp: number; fn: number; recall: number | null }
 type Replica = { seed: number; rows: number; positives: number; all_rows_metrics: Record<string, Metrics>; final_period_metrics: Record<string, Metrics>; all_rows_topologies: Topology[]; baseline_topologies: Topology[] }
-type Report = {
+export type Report = {
   analysis_id: string; version: string
   dataset: { name: string; source_url: string; license: string; synthetic: boolean }
   population: { rows: number; positives: number }
@@ -43,6 +43,7 @@ type CaseDetail = { analysis_id: string; event: Event & Record<string, unknown>;
 const FIELD_LABELS: Record<string, string> = {
   vendor: 'Satıcı', invoice_number: 'Fatura numarası', invoice_date: 'Fatura tarihi', due_date: 'Vade tarihi', po_number: 'Sipariş numarası', currency: 'Para birimi', subtotal: 'Ara toplam', discount: 'İskonto', tax: 'Vergi', total: 'Genel toplam',
   transaction_id: 'İşlem kimliği', invoice_id: 'Fatura kimliği', datetime_utc: 'İşlem zamanı · UTC', buyer_id: 'Alıcı kimliği', supplier_id: 'Satıcı kimliği', amount: 'Tutar', payment_terms_days: 'Ödeme vadesi · gün', supplier_category: 'Satıcı kategorisi', buyer_country: 'Alıcı ülkesi', label: 'Yayıncı etiketi', topology: 'Yayıncı senaryosu', score: 'Model skoru', predicted: 'Alarm kararı', outcome: 'Değerlendirme sonucu',
+  network_seed: 'Değerlendirme ağı', source_transaction_id: 'Kaynak işlem kimliği', supplier_bank_account: 'Satıcı banka hesabı', age_days: 'Önceki işlemden geçen gün', relative_amount_gap: 'Göreli tutar farkı', causal_earlier: 'Referans daha eski', interpretation: 'Yorum', timestamp: 'Kaynak zaman damgası',
 }
 const TOPOLOGY_LABELS: Record<string, string> = {
   T1_vendor_injection: 'T1 · Yeni satıcı işlem patlaması', T2_invoice_cycling: 'T2 · Yakın tutarlı tekrar faturalar', T3_payment_term_manipulation: 'T3 · Ödeme vadesi değişikliği', T4_shell_supplier_ring: 'T4 · Ortak hesaplı satıcı ağı', T5_wire_redirection: 'T5 · Ödeme hesabı yönlendirmesi',
@@ -54,7 +55,7 @@ function useVerifiedApi<T>(url: string) {
   return { ...state, data: state.error instanceof ApiError && state.error.status === 503 ? undefined : state.data }
 }
 
-function benchmarkUrl(path: string, version: Version) { return version === 'v1' ? path : `${path}${path.includes('?') ? '&' : '?'}version=v2` }
+function benchmarkUrl(path: string, version: Version) { return version === 'v1' ? path : `${path}${path.includes('?') ? '&' : '?'}version=${version}` }
 
 function percent(value: number | null | undefined): string { return value === null || value === undefined ? '–' : formatPercent(value, 1) }
 function number(value: number | null | undefined, digits = 4): string { return value === null || value === undefined ? '–' : value.toLocaleString('tr-TR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) }
@@ -86,8 +87,8 @@ function CaseDetailView({ id, version }: { id: string; version: Version }) {
   return <Loadable state={state} rows={4}>{(detail) => <div className="space-y-4">
     <Alert><AlertTitle>Yayıncı tarafından yerleştirilmiş sentetik etiket · {detail.event.label ? 'pozitif' : 'negatif'}</AlertTitle><AlertDescription>Model kararı: {detail.event.predicted ? 'alarm' : 'alarm yok'} · sonuç {detail.event.outcome.toUpperCase()} · skor {number(detail.event.score, 5)} · eşik {number(detail.threshold, 5)}. Özellik değerleri açıklayıcı bağlamdır; nedensel açıklama değildir.</AlertDescription></Alert>
     <div><h4 className="mb-2 text-sm font-semibold">İşlem alanları</h4><DataGrid values={detail.event} /></div>
-    {detail.pair_reference && <div className="rounded-lg border p-3"><h4 className="mb-2 text-sm font-semibold">Daha önceki benzer fatura · kaynak ilişkisi</h4><p className="mb-2 text-sm text-muted-foreground">Referans yalnız daha eski ve aynı alıcı/satıcı ilişkisindeki ham işlemdir. Benzerlik tek başına mükerrerlik veya hile kanıtı değildir.</p><DataGrid values={detail.pair_reference} /></div>}
-    <div><h4 className="mb-2 text-sm font-semibold">Model girdileri</h4><DataGrid values={detail.features} /></div>
+    {detail.pair_reference && <div className="rounded-lg border p-3"><h4 className="mb-2 text-sm font-semibold">Daha önceki benzer fatura · kaynak ilişkisi</h4><p className="mb-2 text-sm text-muted-foreground">Referans yalnız daha eski ve aynı alıcı/satıcı ilişkisindeki ham işlemdir. Benzerlik tek başına mükerrerlik veya hile kanıtı değildir.</p><DataGrid values={Object.fromEntries(Object.entries(detail.pair_reference).filter(([key]) => key !== 'timestamp' && key !== 'interpretation'))} /></div>}
+    <details className="rounded-lg border p-3"><summary className="cursor-pointer text-sm font-semibold">Model girdileri</summary><div className="mt-3"><DataGrid values={detail.features} /></div></details>
     {detail.signals.length > 0 && <div><h4 className="mb-2 text-sm font-semibold">İnceleme sinyalleri</h4><ul className="space-y-2">{detail.signals.map((signal) => <li key={signal.code} className="rounded-lg border p-3"><p className="text-sm font-medium">{signal.title} <span className="text-muted-foreground">· {valueText(signal.value)}</span></p><p className="mt-1 text-sm text-muted-foreground">{signal.meaning}</p></li>)}</ul></div>}
   </div>}</Loadable>
 }
@@ -117,7 +118,7 @@ function ControlsBrowser({ report, version }: { report: Report; version: Version
   }}</Loadable>
 }
 
-function CaseBrowser({ report, version }: { report: Report; version: Version }) {
+export function CaseBrowser({ report, version }: { report: Report; version: Version }) {
   const [outcome, setOutcome] = useState<Outcome>('all')
   const [topology, setTopology] = useState('all')
   const [queryDraft, setQueryDraft] = useState('')
@@ -125,14 +126,14 @@ function CaseBrowser({ report, version }: { report: Report; version: Version }) 
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<string | null>(null)
   const params = new URLSearchParams({ outcome, q: query, page: String(page), page_size: String(PAGE_SIZE) })
-  if (version === 'v2') params.set('topology', topology)
+  if (version !== 'v1') params.set('topology', topology)
   const state = useVerifiedApi<CasesPage>(benchmarkUrl(`/api/invoice-benchmark/cases?${params.toString()}`, version))
   return <div className="space-y-4">
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
       <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm">İşlem ara<Input value={queryDraft} onChange={(event) => setQueryDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') { setQuery(queryDraft.trim()); setPage(1); setSelected(null) } }} placeholder="İşlem, fatura veya taraf kimliği" /></label>
       <Button variant="outline" onClick={() => { setQuery(queryDraft.trim()); setPage(1); setSelected(null) }}><Search aria-hidden />Ara</Button>
       <label className="flex flex-col gap-1 text-sm">Sonuç<Select value={outcome} onValueChange={(value) => { setOutcome(value as Outcome); setPage(1); setSelected(null) }}><SelectTrigger aria-label="Model sonucu" className="w-full sm:w-56"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Tüm kayıtlar</SelectItem><SelectItem value="tp">Doğru alarm · TP</SelectItem><SelectItem value="fp">Yanlış alarm · FP</SelectItem><SelectItem value="fn">Kaçırılan pozitif · FN</SelectItem><SelectItem value="tn">Doğru negatif · TN</SelectItem></SelectContent></Select></label>
-      {version === 'v2' && <label className="flex min-w-0 flex-col gap-1 text-sm">Yayıncı senaryosu<Select value={topology} onValueChange={(value) => { setTopology(value); setPage(1); setSelected(null) }}><SelectTrigger aria-label="Yayıncı senaryosu" className="w-full sm:w-72"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Tüm senaryolar ve negatifler</SelectItem>{Object.entries(TOPOLOGY_LABELS).map(([code, label]) => <SelectItem key={code} value={code}>{label}</SelectItem>)}</SelectContent></Select></label>}
+      {version !== 'v1' && <label className="flex min-w-0 flex-col gap-1 text-sm">Yayıncı senaryosu<Select value={topology} onValueChange={(value) => { setTopology(value); setPage(1); setSelected(null) }}><SelectTrigger aria-label="Yayıncı senaryosu" className="w-full sm:w-72"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Tüm senaryolar ve negatifler</SelectItem>{Object.entries(TOPOLOGY_LABELS).map(([code, label]) => <SelectItem key={code} value={code}>{label}</SelectItem>)}</SelectContent></Select></label>}
     </div>
     <Loadable state={state} rows={5}>{(result) => <>
       <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[44rem] text-left text-sm"><thead className="bg-muted/50 text-xs text-muted-foreground"><tr><th className="px-3 py-2">Zaman</th><th className="px-3 py-2">İşlem / fatura</th><th className="px-3 py-2">Alıcı → tedarikçi</th><th className="px-3 py-2">Tutar</th><th className="px-3 py-2">Etiket / sonuç</th><th className="px-3 py-2">Skor</th></tr></thead><tbody className="divide-y">{result.items.map((item) => <tr key={item.transaction_id} className={selected === item.transaction_id ? 'bg-muted/50' : 'hover:bg-muted/30'}><td className="px-3 py-2 tabular-nums">{item.datetime_utc}</td><th scope="row" className="px-3 py-2 font-medium"><button type="button" className="break-all text-left underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-pressed={selected === item.transaction_id} onClick={() => setSelected(selected === item.transaction_id ? null : item.transaction_id)}>{item.transaction_id}<span className="block font-normal text-muted-foreground">{item.invoice_id}</span></button></th><td className="px-3 py-2">{item.buyer_id}<span className="block text-muted-foreground">{item.supplier_id}</span></td><td className="px-3 py-2 tabular-nums">{number(item.amount, 2)}</td><td className="px-3 py-2">{item.label ? `Sentetik pozitif · ${item.topology ?? 'etiketsiz'}` : 'Sentetik negatif'}<span className="block font-medium">{item.outcome.toUpperCase()}</span></td><td className="px-3 py-2 tabular-nums">{number(item.score, 5)}</td></tr>)}</tbody></table>
