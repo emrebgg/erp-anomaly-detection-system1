@@ -2,6 +2,8 @@
 
 **Süre:** 5–7 dakika · **Ekran:** [`/etiketli-faturalar`](http://127.0.0.1:8000/etiketli-faturalar)
 
+**Yeni model eki:** canlı formdan sonra [V2'yi açın](http://127.0.0.1:8000/etiketli-faturalar?version=v2#etiketli-sonuclar). Beş yeni sentetik ağın 500.000 işleminde **%93,00 precision / %87,71 recall**; V1'e göre **536 ek pozitif, 148 ek yanlış alarm**. Yakın tutarlı tekrarlar %28,27 → %60,87 recall. Bunlar aynı üreticinin yeni sentetik ağlarıdır; gerçek şirket ölçümü değildir. Önceki 20.000 kayıttaki %95,29 recall ise görülmüş dönem geliştirme karşılaştırmasıdır. T2 filtreli kaynak fatura ilişkisi ve kaçırmalar için [3 dakikalık gösterim ve tam protokol](INVOICE_PAIR_CONTEXT_V2.md#hocaya-3-dakikalık-ek-gösterim).
+
 ## 1. Canlı örnek (yaklaşık 3 dakika)
 
 Önce sayfadaki **Fatura üzerinde canlı kural denemesi** bölümüne inin. Form öğretici bir taslakla açılır; ortak bir başlangıç için örnek listesinden **Tutarlı fatura**yı seçin. Kapsamın **Fatura aritmetiği ve geçmiş mükerrerlik** (`invoice_only`) olduğunu gösterin. Bu seçimde miktar 10, birim fiyat 100, satır tutarı ve ara toplam 1.000, vergi 200, genel toplam 1.200 TL'dir. **Kontrolleri çalıştır** düğmesine basın. Vergi tutarı toplama hesabında kullanılır; vergi oranının hukuken doğruluğu sınanmaz.
