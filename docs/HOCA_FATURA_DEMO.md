@@ -35,7 +35,7 @@ Benchmark bölümüne geçince iki ayrı deneyi ayırın:
 
 **“50 örnekte %100 precision bağımsız doğrulama mı?”** Hayır. Aynı örnekler V2 geliştirilirken görülmüştü; örnekler sentetik ve JSON alanları hazırdı, OCR kapsam dışıydı.
 
-**“Sıradaki güvenilir adım ne?”** İzinli, anonimleştirilmiş, yeni ve etiketlenmemiş şirket örnekleri toplamak; OCR/alan çıkarımını kural değerlendirmesinden ayırmak; uzmanların bağımsız ve kör biçimde verdiği etiketlerle, önceden belirlenmiş zaman veya şirket ayrımında bir kez değerlendirmek. Önce bu kanıtı kurun; yeni model veya LLM eklemek doğrulamanın yerini tutmaz.
+**“Uzmanımız yok; sıradaki adım ne?”** Hazır yayıncı etiketli sentetik deneyde, özellikle yakın tutarlı tekrarların ayrımını geliştirmek. Adaylar eğitim/kalibrasyonda karşılaştırılır; model/eşik dondurulduktan sonra daha önce değerlendirilmemiş kayıtlarla ölçülür. Bu ilk prototip için kendi uzmanımızın etiket üretmesi gerekmez. Gerçek şirket başarısı iddiası ileride ayrıca yapılacaksa, o veriye ait bağımsız etiket veya doğrulama gerekir. OCR ve System 2 açıklaması ayrı değerlendirilir.
 
 ## Kaynaklar
 
