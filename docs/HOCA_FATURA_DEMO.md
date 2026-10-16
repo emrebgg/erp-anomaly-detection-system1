@@ -2,6 +2,8 @@
 
 **Süre:** 5–7 dakika · **Ekran:** [`/etiketli-faturalar`](http://127.0.0.1:8000/etiketli-faturalar)
 
+**Ana çalışma kararı:** uzman etiketleyici bulunmadığı için ölçüm hazır etiketli sentetik SynB2B verisindedir. BPI 2019 yalnız ek süreç demosudur. Satıcı fatura/işlem alanları incelenir; bütün satın alma zinciri ölçülmez. Orijinal 100.000 etiket yayıncıdan, 500.000 ek kaydın etiketleri aynı yayıncının sabit üreticisinden gelir. [Kapsam, tek ana sonuç ve hocaya anlatım](ANA_CALISMA.md).
+
 **Yeni model eki:** canlı formdan sonra [V2'yi açın](http://127.0.0.1:8000/etiketli-faturalar?version=v2#etiketli-sonuclar). Beş yeni sentetik ağın 500.000 işleminde **%93,00 precision / %87,71 recall**; V1'e göre **536 ek pozitif, 148 ek yanlış alarm**. Yakın tutarlı tekrarlar %28,27 → %60,87 recall. Bunlar aynı üreticinin yeni sentetik ağlarıdır; gerçek şirket ölçümü değildir. Önceki 20.000 kayıttaki %95,29 recall ise görülmüş dönem geliştirme karşılaştırmasıdır. T2 filtreli kaynak fatura ilişkisi ve kaçırmalar için [3 dakikalık gösterim ve tam protokol](INVOICE_PAIR_CONTEXT_V2.md#hocaya-3-dakikalık-ek-gösterim).
 
 ## 1. Canlı örnek (yaklaşık 3 dakika)
