@@ -83,6 +83,10 @@ Kontrollerin kapsamı aritmetik tutarlılık, mükerrer gönderim, sipariş/sat�
 
 ## Hoca demosu akışı
 
+Canlı gösterim eklendi: `/etiketli-faturalar#canli-fatura-kontrolu` üzerindeki form, yeni yapılandırılmış fatura alanlarını POST `/api/invoice-controls/analyze` ile işler. `invoice_only` toplam/kalem aritmetiği ve sağlanan geçmişte mükerrerliği sınar; `purchase_matching` ayrıca satın alma siparişi/mal kabul uyumunu sınar. Pozitif fatura akışıdır; kredi/iade belgeleri ayrı politika gerektirir. Sayısal değerler ondalık metindir; tarihler ve inceleme tarihi açıkça sağlanır. Geçmiş, kullanıcının bildirdiği önceki gönderim sırasıdır; geçmiş/inceleme tarihi alanları belge gerçekliğini kanıtlamaz. Negatif parasal alan ve ara toplamı aşan iskonto ayrıca incelemeye yönlendirilir.
+
+İstekler en fazla 256 KiB, 20 güncel kalem, 5 geçmiş fatura ve sınırlı sipariş/mal kabul bağlamıyla işlenir; etikete veya beklenen karara ait ilave alanlar reddedilir. Girdi ve sonuç diske yazılmaz. Kural ve uyarlama kodu ile girdi özetleri yanıtta döner. Hazır altı örnek bu proje için yazılmış öğretici girdilerdir; 50 kaynak fixture'ına veya SynB2B testine eklenmez. Canlı kontrol hiçbir eğitim/eşik/model işlemi yapmaz ve başarı metriği hesaplamaz. [Güncel 5–7 dakikalık sunum rehberi](HOCA_FATURA_DEMO.md).
+
 1. Donmuş çıktı dizinleri hazırsa, proje kökünden `.\run_web.ps1` ile web uygulamasını başlatın ve tarayıcıda `http://127.0.0.1:8000/etiketli-faturalar` adresini açın. `run_web.ps1` modeli eğitmez; API mevcut dondurulmuş raporları okur. Çıktılar yoksa önce aşağıdaki hazırlama komutlarını çalıştırın.
 2. Önce **Temel iş kuralı uygunluğu** bölümünde 50 örneğin oracle JSON ile ölçüldüğünü, V1 ve V2 karışıklık matrislerini ve metin katmanı olmayan tarama örneğini gösterin. V2'nin aynı örneklerden sonra geliştirildiğini özellikle söyleyin.
 3. Ardından **Zaman sıralı anomali deneyi** bölümünde 60k/20k/20k bölünmesini, test TP/FP/FN/TN sayılarını ve eşik seçiminin testten önce kalibrasyonda dondurulduğunu gösterin.
