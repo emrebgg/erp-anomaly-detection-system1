@@ -108,6 +108,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     sales_service = None
     sales_invoice_lock = threading.Lock()
     sales_invoice_services = {}
+    invoice_benchmark_lock = threading.Lock()
+    invoice_benchmark_service = None
     sequence_lock = threading.Lock()
     sequence_service = None
     broad_lock = threading.Lock()
@@ -239,6 +241,50 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         service = sales_invoice_data(version)
         service.assert_unchanged()
         return service.controlled_report
+
+    def invoice_benchmark_data():
+        nonlocal invoice_benchmark_service
+        try:
+            with invoice_benchmark_lock:
+                if invoice_benchmark_service is None:
+                    from invoice_benchmark.service import InvoiceBenchmarkService
+                    invoice_benchmark_service = InvoiceBenchmarkService(root)
+                return invoice_benchmark_service
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, 'Etiketli fatura deneyi hazırlanamadı; invoice_benchmark.pipeline, controls_pipeline ve controls_pipeline_v2 çıktılarını doğrulayın. ' + str(exc)) from exc
+
+    @app.get('/api/invoice-benchmark/report')
+    def invoice_benchmark_report():
+        try:
+            return invoice_benchmark_data().metadata()
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, 'Etiketli fatura kanıtı doğrulanamadı: ' + str(exc)) from exc
+
+    @app.get('/api/invoice-benchmark/cases')
+    def invoice_benchmark_cases(outcome: str = Query('all', pattern='^(all|tp|fp|fn|tn)$'),
+                                q: str = Query('', max_length=200), page: int = Query(1, ge=1),
+                                page_size: int = Query(20, ge=1, le=100)):
+        try:
+            return invoice_benchmark_data().cases(outcome, q, page, page_size)
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, 'Etiketli fatura kanıtı doğrulanamadı: ' + str(exc)) from exc
+
+    @app.get('/api/invoice-benchmark/cases/{transaction_id}')
+    def invoice_benchmark_evidence(transaction_id: str):
+        from invoice_benchmark.service import InvoiceCaseNotFound
+        try:
+            return invoice_benchmark_data().evidence(transaction_id)
+        except InvoiceCaseNotFound:
+            raise HTTPException(404, 'Son dönemde etiketli işlem bulunamadı.') from None
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, 'Etiketli fatura kanıtı doğrulanamadı: ' + str(exc)) from exc
+
+    @app.get('/api/invoice-benchmark/controls')
+    def invoice_benchmark_controls():
+        try:
+            return invoice_benchmark_data().control_cases()
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, 'Temel fatura kanıtı doğrulanamadı: ' + str(exc)) from exc
 
     def sequence_data():
         nonlocal sequence_service
