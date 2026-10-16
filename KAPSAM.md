@@ -1,5 +1,7 @@
 # İlk aşama: etiketli satıcı fatura ve işlem anomalileri
 
+**Güncel V3:** aynı üreticiden üç eğitim ve iki kalibrasyon ağı, yalnız orijinal ilk 60.000 eğitim kaydıyla birlikte kullanıldı. Beş ayrı yeni test ağının 500.000 kaydında P=%90,37 / R=%93,48; aynı kayıtlardaki V2'ye göre net 487 TP ve 238 FP artışı. T2 recall=%78,27; 326 T2 pozitif hâlâ kaçırılıyor. İki test ağında P %90'ın altında; gerçek şirket veya farklı üretici başarısı ölçülmedi. Ana arayüz üç sayfadır; diğer deneyler arşivde. [Tek çalışma notu](docs/ANA_CALISMA.md), [V3 yöntem ve sonuçlar](docs/SYNB2B_AUGMENTATION_V3.md).
+
 **Güncel karar · uzman etiketleyici yok:** ana ölçüm hazır yayıncı etiketli SynB2B verisindedir. Satıcı faturalarının tutar/vade/hesap/tekrar örüntüleriyle sınırlandırılır; siparişten mal kabulüne bütün satın alma sürecini kapsadığı iddia edilmez. Orijinal 100.000 işlem dış yayıncı etiketlidir; ek 500.000 kayıt ve etiketi aynı sabit yayıncı üreticisinden üretilmiştir. İkisi de sentetiktir. BPI 2019 gerçek ama etiketsiz olduğundan ek süreç gösterimi olarak kalır. Yeni şirket verisi veya uzman etiketinin temin edilmesi bu ilk sentetik deneyin önkoşulu değildir; gerçek şirket başarısı iddiası için ayrıca bağımsız doğrulama gerekir. [Ana çalışma ve hoca cümlesi](docs/ANA_CALISMA.md).
 
 ## Önceki satış pilotu ve fatura deneylerinin kaydı

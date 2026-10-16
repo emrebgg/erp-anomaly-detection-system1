@@ -9,7 +9,7 @@ import { useApi } from '@/hooks/use-api'
 import { formatInteger, formatPercent } from '@/lib/format'
 import { CaseBrowser, type Report, type Version } from '@/pages/labeled-invoices'
 
-const CURRENT: Version = 'v2'
+const CURRENT: Version = 'v3'
 const NAMES: Record<string, string> = {
   T1_vendor_injection: 'Yeni satıcı işlem patlaması',
   T2_invoice_cycling: 'Yakın tutarlı tekrar faturalar',
@@ -75,6 +75,7 @@ export function InvoiceOverviewPage() {
       const m = totals(report)
       const p = m.tp / (m.tp + m.fp)
       const r = m.tp / (m.tp + m.fn)
+      const lowPrecisionNetworks = (report.replications ?? []).filter((item) => (item.all_rows_metrics[report.selected_model].precision ?? 0) < .9).length
       const families = Object.entries(NAMES).map(([code, name]) => {
         const items = (report.replications ?? []).flatMap((item) => item.all_rows_topologies.filter((family) => family.code === code))
         return { name, tp: items.reduce((sum, item) => sum + item.tp, 0), positives: items.reduce((sum, item) => sum + item.positives, 0) }
@@ -87,7 +88,8 @@ export function InvoiceOverviewPage() {
           <StatTile label="Bulunan / kaçırılan" value={`${formatInteger(m.tp)} / ${formatInteger(m.fn)}`} hint="Yayıncının enjekte ettiği anomaliler" />
           <StatTile label="Yanlış alarm" value={formatInteger(m.fp)} hint="Normal etiketli, alarm alan işlemler" />
         </div>
-        <p className="rounded-lg border p-4 text-sm leading-relaxed">Önceki model aynı yeni kayıtlarda {pct(m.baselineTp / (m.baselineTp + m.baselineFp))} precision / {pct(m.baselineTp / (m.baselineTp + m.baselineFn))} recall verdi. Yeni model {formatInteger(m.tp - m.baselineTp)} ek pozitif buldu; yanlış alarm farkı {formatInteger(m.fp - m.baselineFp)}. {p >= .9 && r >= .9 ? 'Birleşik sentetik sonuçta her iki %90 hedefi sağlandı.' : 'Birlikte %90 precision / recall hedefi henüz sağlanmadı.'}</p>
+        <p className="rounded-lg border p-4 text-sm leading-relaxed">Önceki model aynı yeni kayıtlarda {pct(m.baselineTp / (m.baselineTp + m.baselineFp))} precision / {pct(m.baselineTp / (m.baselineTp + m.baselineFn))} recall verdi. Net {formatInteger(m.tp - m.baselineTp)} ek pozitif bulundu; yanlış alarm farkı {formatInteger(m.fp - m.baselineFp)}. {p >= .9 && r >= .9 ? 'Birleşik sentetik sonuçta her iki %90 hedefi sağlandı.' : 'Birlikte %90 precision / recall hedefi henüz sağlanmadı.'}</p>
+        {lowPrecisionNetworks > 0 && <p className="text-sm text-muted-foreground">{lowPrecisionNetworks} / {report.replications?.length} ağda precision %90'ın altında. Ağ bazındaki oranlar aşağıdaki yöntem bölümünde açılabilir.</p>}
         <Section title="Hangi anomalileri buluyor?" description="Beş yeni ağın tüm kayıtları değerlendirilir; kaçırılan türler de gösterilir.">
           <div className="overflow-x-auto"><table className="w-full min-w-[32rem] text-left text-sm"><thead className="border-b text-xs text-muted-foreground"><tr><th className="py-2">Senaryo</th><th className="px-3 py-2">Bulunan</th><th className="px-3 py-2">Kaçırılan</th><th className="px-3 py-2">Recall</th></tr></thead><tbody className="divide-y">{families.map((item) => <tr key={item.name}><th scope="row" className="py-3 font-medium">{item.name}</th><td className="px-3 py-3">{formatInteger(item.tp)} / {formatInteger(item.positives)}</td><td className="px-3 py-3">{formatInteger(item.positives - item.tp)}</td><td className="px-3 py-3">{pct(item.tp / item.positives)}</td></tr>)}</tbody></table></div>
         </Section>

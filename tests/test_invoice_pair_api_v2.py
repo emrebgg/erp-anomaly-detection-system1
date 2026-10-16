@@ -55,7 +55,7 @@ def test_readers_are_cached_separately_and_v1_remains_default(api):
 @pytest.mark.parametrize('path', ['report', 'cases', 'controls', 'cases/TX42'])
 def test_unknown_version_is_422_and_does_not_construct_a_reader(api, path):
     client, state = api
-    assert client.get('/api/invoice-benchmark/' + path + '?version=v3').status_code == 422
+    assert client.get('/api/invoice-benchmark/' + path + '?version=v4').status_code == 422
     assert state['v1'] == state['v2'] == 0
 
 
