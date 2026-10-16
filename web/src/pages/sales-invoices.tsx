@@ -11,7 +11,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useApi } from '@/hooks/use-api'
 import { formatDateTime, formatInteger, formatNumber, formatScore } from '@/lib/format'
 
-type Channel = 'all' | 'statistical' | 'structural' | 'product_context' | 'data_quality' | 'company_context'
+type Channel = 'all' | 'statistical' | 'structural' | 'product_context' | 'price_context' | 'data_quality' | 'company_context'
+interface PriceContextExperiment {
+  primary_model: string; primary_budget: number; selection: string
+  models: { name: string; title: string; primary: boolean; policy: Record<string, unknown>; coverage: { partition: string; rows: number; supported_lines: number; coverage: number }[]; operating_points: { budget: number; calibration_supported_invoices: number; calibration_new_alerts: number; test_supported_invoices: number; test_price_alerts: number; test_new_candidates: number; subtle_price_new_hits: number; subtle_price_cases: number }[] }[]
+  paired_price_changes: { factor: number; cases: number; models: { name: string; detected: number; newly_detected: number; baseline_price_alerts: number }[] }[]
+  limitations: string[]
+}
 interface Report {
   analysis_id: string
   dataset: { name: string; source_url: string; license: string; description: string; currency: string; attribution: string }
@@ -29,6 +35,7 @@ interface Report {
   limitations: string[]
   version?: string; parent_analysis_id?: string; evaluation_kind?: string; prior_test_seen?: boolean; independent_test?: boolean
   delta?: { base_candidates: number; additional_candidates: number; removed_candidates: number }
+  price_context_experiment?: PriceContextExperiment
 }
 interface Candidate {
   invoice_id: string; invoice_date: string; customer_id: string; country: string; is_cancellation: boolean
@@ -58,6 +65,7 @@ const withVersion = (path: string, version: string) => `${path}${path.includes('
 const CHANNELS: { key: Channel; name: string }[] = [
   { key: 'all', name: 'Tüm sinyaller' }, { key: 'statistical', name: 'İstatistiksel' },
   { key: 'structural', name: 'Yapısal' }, { key: 'product_context', name: 'Ürün geçmişi' },
+  { key: 'price_context', name: 'Fiyat bağlamı' },
   { key: 'company_context', name: 'Şirket bağlamı' }, { key: 'data_quality', name: 'Veri kalitesi' },
 ]
 function display(value: unknown): string {
@@ -72,6 +80,13 @@ function FieldGrid({ values }: { values: Record<string, unknown> }) {
     is_cancellation: 'İptal işareti', document_kind: 'Belge türü', line_count: 'Satır sayısı', total_gbp: 'Kalemlerden hesaplanan toplam (GBP)',
     score: 'Sıralama skoru', flagged: 'İnceleme kuyruğunda', channels: 'Sinyal kanalları', raw_if_score: 'Ham istatistiksel skor',
     is_focused: 'Bulgu ile ilişkili',
+    price_supported: 'Yeterli ürün fiyat geçmişi var', price_nonconformity: 'Aralık dışı log fiyat uzaklığı',
+    context_price: 'Fiyat bağlam referansı (GBP)', price_lower: 'Alt fiyat sınırı (GBP)',
+    price_upper: 'Üst fiyat sınırı (GBP)', price_support_invoices: 'Eğitimde destekleyen fatura',
+    price_context_level: 'Fiyat bağlam modeli', price_reference_method: 'Referans yöntemi',
+    price_context_invoices: 'Bağlamı destekleyen farklı fatura', price_context_threshold: 'Kalibrasyon eşiği (log uzaklık)',
+    price_context_flag: 'Yeni fiyat bağlamı sinyali', price_context_count: 'Fiyat bağlamı sinyalli satır',
+    price_nonconformity_max: 'En yüksek fiyat bağlamı uzaklığı (log)',
     price_ratio_max: 'Geçmişe göre en yüksek fiyat oranı', quantity_ratio_max: 'Geçmişe göre en yüksek miktar oranı',
     structural_count: 'Yapısal sinyal sayısı', repeated_line_count: 'Tekrarlanan satır sayısı', row_id: 'Kaynak satır kimliği',
     stock_code: 'Ürün kodu', description: 'Ürün açıklaması', quantity: 'Miktar', unit_price: 'Birim fiyat (GBP)',
@@ -83,6 +98,25 @@ function FieldGrid({ values }: { values: Record<string, unknown> }) {
     context_unsupported_extreme_count: 'Ürün geçmişi yetersiz uç satır',
   }
   return <dl className="grid gap-x-5 sm:grid-cols-2">{Object.entries(values).map(([key, value]) => <div key={key} className="min-w-0 border-b py-2 text-sm"><dt className="text-xs text-muted-foreground">{labels[key] ?? key.replaceAll('_', ' ')}</dt><dd className="break-words font-medium">{display(value)}</dd></div>)}</dl>
+}
+function PriceContextComparison({ experiment }: { experiment?: PriceContextExperiment }) {
+  if (!experiment) return null
+  const primaryModel = experiment.models.find((model) => model.name === experiment.primary_model)
+  const primaryPoint = primaryModel?.operating_points.find((point) => Math.abs(point.budget - experiment.primary_budget) < 1e-9)
+  return <Section title="Fiyat bağlamı modelleri · geliştirme karşılaştırması" description="Etiketsiz aynı satış dönemlerinde karşılaştırma. Gerçek fraud ölçümü değildir; model/bütçe seçimi test sonuçlarına göre yapılmamıştır.">
+    <div className="flex flex-col gap-4">
+      <Alert><AlertTitle>Gerçek hile precision/recall bilinmiyor</AlertTitle><AlertDescription>Destek kapsamı ve önceden belirlenen örnek vakalar gösterilir; bunlar gerçek fraud etiketi değildir. Birincil karşılaştırma kalibrasyonda önceden belirlenen {formatNumber(experiment.primary_budget * 100)}% fiyat uyarı bütçesidir. Diğer bütçeler duyarlılık görünümüdür.</AlertDescription></Alert>
+      <p className="text-xs text-muted-foreground">Birincil yöntem ve %1 bütçe son dönem skorlamasından önce sabitlendi. {experiment.primary_model === 'supported_levels' ? '“Destekli fiyat seviyeleri” yöntemi tek referans fiyatı üretir; alt/üst değerler aynı noktadır, tahmin aralığı değildir.' : ''}</p>
+      <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="p-2">Model / çalışma noktası</th><th className="p-2">Kalibrasyon: yeni uyarı</th><th className="p-2">Test: yeni aday</th><th className="p-2">İnce fiyat vakası: yakalandı</th><th className="p-2">Desteklenen test faturası</th></tr></thead><tbody>{experiment.models.flatMap((model) => model.operating_points.map((point) => {
+        const primary = model.name === experiment.primary_model && Math.abs(point.budget - experiment.primary_budget) < 1e-9
+        return <tr key={`${model.name}-${point.budget}`} className={`border-b ${primary ? 'bg-muted/50 font-medium' : ''}`}><td className="p-2">{model.title}{primary ? ' · birincil' : ` · ${formatNumber(point.budget * 100)}%`}</td><td className="p-2">{formatInteger(point.calibration_new_alerts)} / {formatInteger(point.calibration_supported_invoices)} destekli fatura</td><td className="p-2">{formatInteger(point.test_new_candidates)} · {formatInteger(point.test_price_alerts)} fiyat uyarısı</td><td className="p-2">{formatInteger(point.subtle_price_new_hits)} / {formatInteger(point.subtle_price_cases)}</td><td className="p-2">{formatInteger(point.test_supported_invoices)}</td></tr>
+      }))}</tbody></table></div>
+      {primaryPoint && <p className="text-xs text-muted-foreground">Birincil model: {primaryModel?.title} · fiyat uyarısı {formatInteger(primaryPoint.test_price_alerts)} · toplam yeni aday {formatInteger(primaryPoint.test_new_candidates)}. Ürün fiyat geçmişi kapsamı, kalite garantisi değildir.</p>}
+      <details className="rounded-lg border px-3 py-2"><summary className="cursor-pointer text-sm font-medium">Ürün fiyat geçmişi kapsamı</summary><div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="p-2">Model</th><th className="p-2">Bölüm</th><th className="p-2">Desteklenen satır</th><th className="p-2">Toplam satır</th><th className="p-2">Kapsam</th></tr></thead><tbody>{experiment.models.flatMap((model) => model.coverage.map((item) => <tr key={`${model.name}-${item.partition}`} className="border-b"><td className="p-2">{model.title}</td><td className="p-2">{item.partition}</td><td className="p-2">{formatInteger(item.supported_lines)}</td><td className="p-2">{formatInteger(item.rows)}</td><td className="p-2">{formatNumber(item.coverage * 100)}%</td></tr>))}</tbody></table></div></details>
+      {!!experiment.paired_price_changes.length && <details className="rounded-lg border px-3 py-2"><summary className="cursor-pointer text-sm font-medium">Kontrollü fiyat değişimi alt kümesi</summary><div className="mt-3 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="p-2">Önceden tanımlı değişim</th><th className="p-2">Vaka</th><th className="p-2">Model</th><th className="p-2">Bulunan</th><th className="p-2">Yeni yakalama</th><th className="p-2">Temel fiyat uyarısı</th></tr></thead><tbody>{experiment.paired_price_changes.flatMap((factor) => factor.models.map((model) => <tr key={`${factor.factor}-${model.name}`} className="border-b"><td className="p-2">{formatNumber(factor.factor)}× kaynak fiyat</td><td className="p-2">{formatInteger(factor.cases)}</td><td className="p-2">{model.name}</td><td className="p-2">{formatInteger(model.detected)}</td><td className="p-2">{formatInteger(model.newly_detected)}</td><td className="p-2">{formatInteger(model.baseline_price_alerts)}</td></tr>))}</tbody></table></div></details>}
+      {experiment.limitations.length > 0 && <details className="rounded-lg border px-3 py-2"><summary className="cursor-pointer text-sm font-medium">Fiyat deneyinin sınırları</summary><ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-muted-foreground">{experiment.limitations.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+    </div>
+  </Section>
 }
 function EvidencePanel({ invoiceId, version }: { invoiceId: string | null; version: string }) {
   const evidence = useApi<Evidence>(invoiceId ? withVersion(`/api/sales-invoices/documents/${encodeURIComponent(invoiceId)}/evidence`, version) : null)
@@ -129,7 +163,8 @@ function BlindReviewPanel({ version }: { version: string }) {
 }
 export function SalesInvoicesPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const version = searchParams.get('version') === 'v1' ? 'v1' : 'v2'
+  const requestedVersion = searchParams.get('version')
+  const version = requestedVersion === 'v1' || requestedVersion === 'v3' ? requestedVersion : 'v2'
   const meta = useApi<Report>(withVersion('/api/sales-invoices/report', version))
   const [partition, setPartition] = useState('test')
   const [channel, setChannel] = useState<Channel>('all')
@@ -144,8 +179,9 @@ export function SalesInvoicesPage() {
   if (meta.error) return <main className="mx-auto w-full max-w-2xl"><ErrorBlock error={meta.error} onRetry={meta.reload} /></main>
   return <div className="flex flex-col gap-5">
     <PageHeader title="Satış faturaları" description="Gerçek çevrimiçi perakende fatura satırlarında etiketlenmemiş inceleme sinyalleri. SAP ERP, vergi faturası görüntüsü veya doğrulanmış fraud veri kümesi değildir." />
-    <div className="flex justify-end"><Select value={version} onValueChange={(value) => { setSearchParams({ version: value }); setSelected(null); setPage(1) }}><SelectTrigger size="sm" aria-label="Satış analizi sürümü"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="v2">V2 · geliştirme</SelectItem><SelectItem value="v1">V1 · temel</SelectItem></SelectContent></Select></div>
+    <div className="flex justify-end"><Select value={version} onValueChange={(value) => { setSearchParams({ version: value }); setSelected(null); setPage(1) }}><SelectTrigger size="sm" aria-label="Satış analizi sürümü"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="v3">V3 · koşullu fiyat</SelectItem><SelectItem value="v2">V2 · şirket bağlamı</SelectItem><SelectItem value="v1">V1 · temel</SelectItem></SelectContent></Select></div>
     {version === 'v2' && <Alert><AlertTitle>V2 geliştirme sürümü · aynı test dönemi önceden görüldü</AlertTitle><AlertDescription>Bu sürüm V1 test verisini yeniden kullanır; bağımsız test değildir. {meta.data?.evaluation_kind ?? 'Geliştirme karşılaştırması'} · V1'e göre {formatInteger(meta.data?.delta?.additional_candidates ?? 0)} ek ve {formatInteger(meta.data?.delta?.removed_candidates ?? 0)} çıkarılan test adayı · gerçek fraud precision/recall bilinmiyor.</AlertDescription></Alert>}
+    {version === 'v3' && <Alert><AlertTitle>V3 deneysel karşılaştırma · iki kat fiyat açığı kapanmadı</AlertTitle><AlertDescription>Birincil %1 ek inceleme bütçesinde eski iki kat fiyat ailesi 0/80 kaldı. V2 varsayılan sürümdür; V3, {formatInteger(meta.data?.delta?.additional_candidates ?? 0)} ek doğrulanmamış adayla araştırma görünümüdür. Aynı son dönem yeniden kullanıldı; bağımsız test veya gerçek precision/recall ölçümü değildir.</AlertDescription></Alert>}
     <Alert><AlertTitle>Gerçek hile etiketleri yok</AlertTitle><AlertDescription>Kaynak, bir UK çevrimiçi perakendecisinin iki yıllık işlem satırlarıdır. Gerçek hile precision/recall bilinmiyor. Skorlar olasılık değildir; C ile başlayan faturalar iptal olarak işaretlenmiştir ve hile etiketi sayılmaz.</AlertDescription></Alert>
     <Loadable state={meta} rows={4}>{(data) => <div className="flex flex-col gap-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"><StatTile label="İşlem satırı" value={formatInteger(data.population.rows)} /><StatTile label="Fatura/iptal belgesi" value={formatInteger(data.population.invoices)} /><StatTile label="Ürün" value={formatInteger(data.population.products)} /><StatTile label="Müşteri" value={formatInteger(data.population.customers)} /><StatTile label="İptal faturası" value={formatInteger(data.population.cancellation_invoices)} /></div>
@@ -154,6 +190,7 @@ export function SalesInvoicesPage() {
         <p className="mt-3 text-xs text-muted-foreground">{data.dataset.attribution}</p>{data.limitations.length > 0 && <details className="mt-3 rounded-lg border px-3 py-2"><summary className="cursor-pointer text-sm font-medium">Kapsam ve sınırlamalar</summary><ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">{data.limitations.map((x) => <li key={x}>{x}</li>)}</ul></details>}
       </Section>
     </div>}</Loadable>
+    {version === 'v3' && <Loadable state={meta} rows={2}>{(data) => <PriceContextComparison experiment={data.price_context_experiment} />}</Loadable>}
     <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(24rem,1.1fr)]">
       <Section title="Gerçek fatura inceleme kuyruğu" description="Kaynak faturaları; iptal ve düzeltmeler kendi bağlamında incelenir. Enjekte edilmiş kayıtlar ayrı tutulur.">
         <div className="mb-4 flex w-full min-w-0 flex-wrap items-center gap-2">

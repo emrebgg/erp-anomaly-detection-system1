@@ -4,6 +4,8 @@ Bu pilotun araştırma sorusu: **Bir işletmenin satış faturası/iptal kalemle
 
 **Varsayılan sürüm v2 geliştirme karşılaştırmasıdır.** V1 korunur ve ekranda seçilebilir. V1 son dönemi incelendikten sonra yeni ürünlerdeki uç değer boşluğu ve dakika düzeyinde zaman farkları için v2 hazırlandı; v2 yeni kör test değildir. Gerçek precision/recall iki sürümde de bilinmiyor.
 
+**V3 fiyat araştırması ve uzman ölçüm aracı eklendi.** Fiyat seviyeleri ve CatBoost Quantile modelleri dört sabit inceleme bütçesinde karşılaştırıldı. %1 bütçede iki kat fiyat açığı kapanmadı; v2 varsayılan kaldı. Ayrı 80 kaynak faturada 800 fiyat değişimi ve iki uzman/üçüncü hakem akışı: [v3 yöntem, sonuç ve çalıştırma](SALES_PRICE_CONTEXT_V3.md). V3 ekranda seçilebilir; gerçek precision/recall hâlâ bilinmiyor.
+
 Gerçek çıktı yeniden üretimi, API/tarayıcı kontrolleri ve açık başarısızlıklar: [15 Ekim satış doğrulama kaydı](VALIDATION_2026-10-15_SALES.md).
 
 | Ölçüm | V1 | V2 |

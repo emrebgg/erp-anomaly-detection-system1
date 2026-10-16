@@ -18,11 +18,11 @@ class SalesInvoiceService:
     MAX_PAGE_SIZE = 100
     MAX_QUERY_LENGTH = 200
     PARTITIONS = {"all", "train", "calibration", "test"}
-    CHANNELS = {"all", "statistical", "structural", "product_context", "data_quality", "company_context"}
+    CHANNELS = {"all", "statistical", "structural", "product_context", "data_quality", "company_context", "price_context"}
 
     def __init__(self, root: Path | str, output: Path | str | None = None, version: str = "v1"):
-        if version not in {"v1", "v2"}:
-            raise ValueError("version must be v1 or v2")
+        if version not in {"v1", "v2", "v3"}:
+            raise ValueError("version must be v1, v2, or v3")
         self.version = version
         self.root = Path(root).resolve()
         self.output = Path(output) if output is not None else self.root / "outputs" / f"sales_invoices_{version}"
@@ -42,6 +42,10 @@ class SalesInvoiceService:
                           "invoice_date", "customer_id", "country", "unit_price_reference", "price_history_count",
                           "price_ratio", "quantity_reference", "quantity_ratio", "quantity_upper_bound",
                           "source_sheet", "source_row"}
+        if version == "v3":
+            required_lines |= {"price_supported", "price_nonconformity", "context_price", "price_lower",
+                               "price_upper", "price_support_invoices", "price_context_level",
+                               "price_context_flag", "price_context_threshold"}
         if required_docs - set(docs.columns) or required_lines - set(lines.columns):
             raise ValueError("Sales invoice artifacts do not match the expected schema.")
         docs["invoice_id"] = docs.invoice_id.astype(str)
@@ -50,14 +54,14 @@ class SalesInvoiceService:
             raise ValueError("Sales invoice artifacts contain duplicate identifiers.")
         self._docs = docs.set_index("invoice_id", drop=False)
         self._lines = lines
-        self._offset_index = self._build_potential_offset_index(lines) if version == "v2" else {}
+        self._offset_index = self._build_potential_offset_index(lines) if version in {"v2", "v3"} else {}
         self._fingerprints = self._capture_fingerprints()
         self.assert_unchanged()
 
     def _capture_fingerprints(self):
         paths = [self.output / name for name in ("report.json", "documents.parquet", "lines.parquet", "controlled_report.json")]
         paths += [self.root / "sales_invoices" / "service.py",
-                  self.root / "sales_invoices" / ("integrity_v2.py" if self.version == "v2" else "integrity.py")]
+                  self.root / "sales_invoices" / ("integrity_v3.py" if self.version == "v3" else "integrity_v2.py" if self.version == "v2" else "integrity.py")]
         return {str(p.resolve()): (p.stat().st_size, p.stat().st_mtime_ns) for p in paths}
 
     def assert_unchanged(self):
@@ -72,7 +76,9 @@ class SalesInvoiceService:
         self._verify_run()
 
     def _verify_run(self):
-        if self.version == "v2":
+        if self.version == "v3":
+            from .integrity_v3 import verify_run
+        elif self.version == "v2":
             from .integrity_v2 import verify_run
         else:
             from .integrity import verify_run
@@ -262,9 +268,11 @@ class SalesInvoiceService:
             quantities = pd.to_numeric(lines.quantity, errors="coerce")
             upper = pd.to_numeric(lines.quantity_upper_bound, errors="coerce")
             focus(ratios.ge(10.0) & quantities.gt(upper))
+        if self.version == "v3" and "conditional_price_deviation" in finding_codes and "price_context_flag" in lines:
+            focus(lines.price_context_flag.fillna(False).astype(bool))
         if "negative_unit_price" in finding_codes:
             focus(pd.to_numeric(lines.unit_price, errors="coerce").lt(0))
-        global_policy = self.report.get("policy", {}).get("global_guards", {}) if self.version == "v2" else {}
+        global_policy = self.report.get("policy", {}).get("global_guards", {}) if self.version in {"v2", "v3"} else {}
         merchandise = lines.stock_code.fillna("").astype(str).str.strip().str.fullmatch(r"[0-9]{5}[A-Za-z]*")
         if "global_quantity_extreme" in finding_codes:
             threshold = global_policy.get("global_quantity_threshold")
@@ -309,7 +317,7 @@ class SalesInvoiceService:
                 "focus_row_ids": sorted(focused_ids), "focused_line_count": len(focused_ids),
                 "real_precision": None, "real_recall": None,
                 "fraud_confirmed": False, "legal_violation_confirmed": False}
-        if self.version == "v2":
+        if self.version in {"v2", "v3"}:
             result["company_context"] = self._company_context(invoice_id, lines, focused_ids)
         return result
 

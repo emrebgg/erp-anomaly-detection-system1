@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core')
 const args = process.argv.slice(2)
 const base = (args.find((arg) => !arg.startsWith('--')) ?? 'http://127.0.0.1:8000').replace(/\/$/, '')
 const version = args.find((arg) => arg.startsWith('--version='))?.split('=')[1] ?? 'v2'
-assert.ok(['v1', 'v2'].includes(version), 'version must be v1 or v2')
+assert.ok(['v1', 'v2', 'v3'].includes(version), 'version must be v1, v2 or v3')
 const api = (path) => `${path}${path.includes('?') ? '&' : '?'}version=${version}`
 const screenshots = args.includes('--screenshots')
 const screenshotDir = path.resolve(__dirname, '../../outputs/playwright', `sales-invoices-${version}`)
@@ -30,7 +30,23 @@ async function main() {
   assert.equal(report.real_recall, null)
   assert.equal(report.system2_used, false)
   assert.equal(report.version ?? 'v1', version)
-  if (version === 'v2') { assert.equal(report.prior_test_seen, true); assert.equal(report.independent_test, false); assert.equal(report.real_precision, null) }
+  if (version !== 'v1') { assert.equal(report.prior_test_seen, true); assert.equal(report.independent_test, false); assert.equal(report.real_precision, null) }
+  if (version === 'v3') {
+    assert.equal(report.price_context_experiment.primary_model, 'supported_levels')
+    assert.equal(report.price_context_experiment.primary_budget, 0.01)
+    assert.equal(report.price_context_experiment.models.length, 2)
+    const primary = report.price_context_experiment.models.find((model) => model.name === 'supported_levels')
+    const point = primary.operating_points.find((value) => value.budget === 0.01)
+    const priceQueue = await getJson(api('/api/sales-invoices/candidates?channel=price_context'))
+    assert.equal(priceQueue.total, point.test_price_alerts)
+    const priceEvidence = await getJson(api(`/api/sales-invoices/documents/${priceQueue.items[0].invoice_id}/evidence`))
+    assert.ok(priceEvidence.lines.some((line) => line.price_context_flag && line.is_focused))
+    assert.ok(priceEvidence.lines[0].is_focused)
+    const unsupported = await getJson(api('/api/sales-invoices/documents/581483/evidence'))
+    assert.equal(unsupported.lines[0].price_supported, false)
+    assert.equal(unsupported.lines[0].context_price, null)
+    assert.equal(unsupported.lines[0].price_context_threshold, null)
+  }
   assert.equal(report.dataset.currency, 'GBP')
   assert.ok(report.population.invoices > 0 && report.population.rows > 0)
   const query = (options = {}) => new URLSearchParams({ version, partition: 'test', channel: 'all', q: '', page: '1', page_size: '25', ...options })
@@ -57,7 +73,7 @@ async function main() {
   assert.equal(evidence.legal_violation_confirmed, false)
   assert.equal(evidence.real_precision, null)
   assert.equal(evidence.real_recall, null)
-  if (version === 'v2') assert.ok(evidence.company_context && evidence.company_context.matches.length <= 100)
+  if (version !== 'v1') assert.ok(evidence.company_context && evidence.company_context.matches.length <= 100)
   assert.ok(evidence.lines.length <= 100)
   const lineCsvResponse = await fetch(new URL(api(`/api/sales-invoices/documents/${encodeURIComponent(item.invoice_id)}/lines.csv`), base))
   assert.equal(lineCsvResponse.status, 200)
@@ -106,6 +122,16 @@ async function main() {
     await page.getByRole('heading', { name: 'Satış faturaları', exact: true }).waitFor()
     await page.getByText('Gerçek hile etiketleri yok', { exact: true }).waitFor()
     await page.getByText(`Analiz: ${report.analysis_id}`, { exact: true }).waitFor()
+    if (version === 'v3') {
+      const comparison = page.getByText('Fiyat bağlamı modelleri · geliştirme karşılaştırması', { exact: true })
+      await comparison.waitFor()
+      if (screenshots) {
+        fs.mkdirSync(screenshotDir, { recursive: true })
+        await comparison.evaluate((element) => element.scrollIntoView({ block: 'start' }))
+        await page.evaluate(() => window.scrollBy(0, -90))
+        await page.screenshot({ path: path.join(screenshotDir, 'price-context.png'), fullPage: false })
+      }
+    }
     const invoiceButton = page.getByRole('button', { name: new RegExp(`Fatura ${item.invoice_id}`) }).first()
     await invoiceButton.waitFor()
     await page.getByRole('textbox', { name: 'Fatura numarasıyla kanıt aç' }).fill(item.invoice_id)
