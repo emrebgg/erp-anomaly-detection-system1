@@ -1,5 +1,7 @@
 # İşlem anomalileri — System 1 · satış faturası pilotu
 
+**Fatura modeli V2 · 500.000 yeni sentetik işlem:** yalnız geçmiş fatura ilişkilerini kullanan yeni model, önceden belirlenen beş ağda **%93,00 precision / %87,71 recall** verdi. V1 aynı kayıtlarda %94,57 / %80,56 idi: **536 ek pozitif, 148 ek yanlış alarm**. Yakın tutarlı tekrarların recall'u **%28,27 → %60,87**; %90 recall hedefi henüz sağlanmadı. Ağlar sabit yayıncı üreticisiyle model/eşik dondurulduktan sonra oluşturuldu; gerçek şirket başarısı değildir. [V2 demo ve önceki benzer fatura kanıtı](http://127.0.0.1:8000/etiketli-faturalar?version=v2#etiketli-sonuclar), [protokol, bütün senaryolar ve çalıştırma](docs/INVOICE_PAIR_CONTEXT_V2.md). Önceki 20.000 kayıttaki %98,78 / %95,29 sonucu ayrı, görülmüş dönem geliştirme karşılaştırmasıdır.
+
 **Hocaya canlı gösterim:** [Fatura kontrolü](http://127.0.0.1:8000/etiketli-faturalar#canli-fatura-kontrolu) artık düzenlenebilir fatura alanlarını analiz eder. Toplam, kalem hesabı ve sağlanan geçmişte mükerrerlik denetlenir; ayrı satın alma kapsamı sipariş fiyatı/miktarı ve mal kabulü ekler. Girdi kaydedilmez, etiket kabul edilmez, LLM kullanılmaz; canlı denemeden precision/recall üretilmez. Altı öğretici örnek ölçüm kümesinden ayrıdır. [5–7 dakikalık hoca akışı ve soru/yanıtlar](docs/HOCA_FATURA_DEMO.md).
 
 **16 Ekim · etiketli fatura deneyi:** [Yeni demo](http://127.0.0.1:8000/etiketli-faturalar), temel fatura kontrollerini ve ayrı bir zaman sıralı model deneyini gösterir. Yayıncı etiketli **100.000 sentetik SynB2B işleminde** eğitim/kalibrasyon/test ayrımı 60/20/20'dir. Kalibrasyonda seçilip dondurulan CatBoost, son 20.000 işlemde **%98,59 precision / %91,24 recall** verdi: **698 TP, 10 FP, 67 FN, 19.225 TN**. Yakın tutarlı tekrar faturalarda recall yalnız **%30,65**; yüksek genel skor her türde yüksek başarı değildir. Gerçek şirket hilesi başarısı ölçülmedi.
@@ -91,7 +93,7 @@ Linux/macOS için `.venv/bin/python` ile aşağıdaki Python komutlarını, web 
 
 ## Hocaya gösterilecek demo
 
-Yaklaşan toplantı için önce `/hoca-demo?version=v4` açın ve [toplantı rehberini](HOCA_TOPLANTI_REHBERI.md) kullanın. Bir TP, FP ve FN belgesini ham satırlarıyla karşılaştırın. Ayrıntılı aday incelemesi `/etiketli-erpsim?version=v4` içindedir. Aşağıdaki mevcut ekranlar ek örneklerdir; farklı veri kümelerinin başarılarını tek bir modelin başarısı gibi birleştirmeyin.
+Güncel fatura toplantısı için önce [canlı fatura akışını](docs/HOCA_FATURA_DEMO.md), sonra [V2 modelinin beş yeni sentetik ağını](docs/INVOICE_PAIR_CONTEXT_V2.md#hocaya-3-dakikalık-ek-gösterim) gösterin. Önceki muhasebe çalışmasını ayrıca göstermek isterseniz `/hoca-demo?version=v4` ve [muhasebe toplantı rehberi](HOCA_TOPLANTI_REHBERI.md) korunur. Bir TP, FP ve FN belgesini ham satırlarıyla karşılaştırın. Farklı veri kümelerinin başarılarını tek bir modelin başarısı gibi birleştirmeyin.
 
 1. **Raporlar:** dönem, sentetik kaynak, bütün normal kayıtları içeren payda, TP/FP/FN ve çalışma noktaları.
 2. **İnceleme:** bir alarmın ham satırları, bütün referansları, model katkıları ve kesim zamanı.

@@ -10,6 +10,7 @@ import pandas as pd
 
 from .integrity import verify
 from .controls_integrity_v2 import verify as verify_controls
+from .source import TOPOLOGIES
 
 
 class InvoiceCaseNotFound(LookupError):
@@ -63,13 +64,16 @@ class InvoiceBenchmarkService:
         self.assert_unchanged()
         return copy.deepcopy(self.report)
 
-    def cases(self, outcome='all', q='', page=1, page_size=20):
+    def cases(self, outcome='all', q='', page=1, page_size=20, topology='all'):
         self.assert_unchanged()
-        if outcome not in {'all', 'tp', 'fp', 'fn', 'tn'} or page < 1 or not 1 <= page_size <= 100 or len(q) > 200:
+        if (outcome not in {'all', 'tp', 'fp', 'fn', 'tn'} or page < 1 or not 1 <= page_size <= 100
+                or len(q) > 200 or topology not in {'all', *TOPOLOGIES}):
             raise ValueError('Invalid labelled invoice filters')
         frame = self.events
         if outcome != 'all':
             frame = frame[frame.outcome.eq(outcome)]
+        if topology != 'all':
+            frame = frame[frame.topology.eq(topology).fillna(False)]
         if q.strip():
             needle = q.strip().casefold()
             mask = pd.Series(False, index=frame.index)
