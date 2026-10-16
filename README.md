@@ -1,4 +1,6 @@
-# İşlem anomalileri — System 1 · satış faturası pilotu
+# System 1 · etiketli satıcı fatura/işlem anomalileri
+
+**Ana çalışma:** uzman etiketleyici bulunmadığı için başarı ölçümü hazır etiketli **SynB2B** verisinde yürütülür. Kapsam, satıcı fatura/işlem kayıtlarında tutar, vade, banka hesabı ve tekrar örüntüleridir. Orijinal 100.000 işlemin etiketleri dış yayıncıdan; ek 500.000 kaydın etiketleri aynı yayıncının sabitlenmiş üreticisinden gelir. Veri bütünüyle sentetiktir. BPI 2019 etiketsiz ek süreç demosudur; onun adayları doğruluk etiketi veya ana precision/recall kaynağı değildir. **[Tek sayfalık çalışma kararı ve hoca anlatımı](docs/ANA_CALISMA.md)** · **[Ana demo](http://127.0.0.1:8000/etiketli-faturalar?version=v2#yeni-sentetik-aglar)**.
 
 **Fatura modeli V2 · 500.000 yeni sentetik işlem:** yalnız geçmiş fatura ilişkilerini kullanan yeni model, önceden belirlenen beş ağda **%93,00 precision / %87,71 recall** verdi. V1 aynı kayıtlarda %94,57 / %80,56 idi: **536 ek pozitif, 148 ek yanlış alarm**. Yakın tutarlı tekrarların recall'u **%28,27 → %60,87**; %90 recall hedefi henüz sağlanmadı. Ağlar sabit yayıncı üreticisiyle model/eşik dondurulduktan sonra oluşturuldu; gerçek şirket başarısı değildir. [V2 demo ve önceki benzer fatura kanıtı](http://127.0.0.1:8000/etiketli-faturalar?version=v2#etiketli-sonuclar), [protokol, bütün senaryolar ve çalıştırma](docs/INVOICE_PAIR_CONTEXT_V2.md). Önceki 20.000 kayıttaki %98,78 / %95,29 sonucu ayrı, görülmüş dönem geliştirme karşılaştırmasıdır.
 

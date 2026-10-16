@@ -61,7 +61,11 @@ async function main() {
   page.setDefaultTimeout(30_000)
   page.on('pageerror', (error) => diagnostics.browserErrors.push(error.message))
   try {
-    await page.goto(`${base}/etiketli-faturalar?version=v2#etiketli-sonuclar`, { waitUntil: 'domcontentloaded' })
+    await page.goto(`${base}/gercek-veri`, { waitUntil: 'domcontentloaded' })
+    await page.getByText('Etiketsiz kaynak · ek süreç demosu', { exact: true }).waitFor()
+    await page.getByRole('link', { name: 'Etiketli fatura deneyine geç', exact: true }).click()
+    await page.waitForURL('**/etiketli-faturalar?version=v2#yeni-sentetik-aglar')
+    await page.getByText('Ana çalışma · hazır etiketli fatura/işlem verisi', { exact: true }).waitFor()
     await page.getByText('V2 geliştirme deneyi · önceki test görüldü', { exact: true }).waitFor()
     const replicationHeading = page.getByText('Yeni sentetik ağlarda sabit model deneyi', { exact: true })
     await replicationHeading.waitFor()
@@ -127,7 +131,7 @@ async function main() {
     assert.deepEqual(diagnostics.nonGetRequests, [])
   } finally { await browser.close() }
   return { ok: true, script: 'smoke-invoice-pairs-v2', analysis_id: report.analysis_id, fresh_records: 500_000,
-    causal_pair_evidence: true, t2_tp: 42, t2_fn: 20, version_isolation: true, wrong_version_hides_data: true,
+    causal_pair_evidence: true, t2_tp: 42, t2_fn: 20, version_isolation: true, wrong_version_hides_data: true, unlabelled_to_labelled_navigation: true,
     report_failure_hides_data: true, mobile_width: 390, ...diagnostics }
 }
 main().then((result) => process.stdout.write(JSON.stringify(result) + '\n')).catch((error) => {
