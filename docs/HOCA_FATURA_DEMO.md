@@ -2,6 +2,8 @@
 
 **Süre:** 5–7 dakika · **Ekran:** [`/etiketli-faturalar`](http://127.0.0.1:8000/etiketli-faturalar)
 
+**Ana çalışma kararı:** uzman etiketleyici bulunmadığı için ölçüm hazır etiketli sentetik SynB2B verisindedir. BPI 2019 yalnız ek süreç demosudur. Satıcı fatura/işlem alanları incelenir; bütün satın alma zinciri ölçülmez. Orijinal 100.000 etiket yayıncıdan, 500.000 ek kaydın etiketleri aynı yayıncının sabit üreticisinden gelir. [Kapsam, tek ana sonuç ve hocaya anlatım](ANA_CALISMA.md).
+
 **Yeni model eki:** canlı formdan sonra [V2'yi açın](http://127.0.0.1:8000/etiketli-faturalar?version=v2#etiketli-sonuclar). Beş yeni sentetik ağın 500.000 işleminde **%93,00 precision / %87,71 recall**; V1'e göre **536 ek pozitif, 148 ek yanlış alarm**. Yakın tutarlı tekrarlar %28,27 → %60,87 recall. Bunlar aynı üreticinin yeni sentetik ağlarıdır; gerçek şirket ölçümü değildir. Önceki 20.000 kayıttaki %95,29 recall ise görülmüş dönem geliştirme karşılaştırmasıdır. T2 filtreli kaynak fatura ilişkisi ve kaçırmalar için [3 dakikalık gösterim ve tam protokol](INVOICE_PAIR_CONTEXT_V2.md#hocaya-3-dakikalık-ek-gösterim).
 
 ## 1. Canlı örnek (yaklaşık 3 dakika)
@@ -33,7 +35,7 @@ Benchmark bölümüne geçince iki ayrı deneyi ayırın:
 
 **“50 örnekte %100 precision bağımsız doğrulama mı?”** Hayır. Aynı örnekler V2 geliştirilirken görülmüştü; örnekler sentetik ve JSON alanları hazırdı, OCR kapsam dışıydı.
 
-**“Sıradaki güvenilir adım ne?”** İzinli, anonimleştirilmiş, yeni ve etiketlenmemiş şirket örnekleri toplamak; OCR/alan çıkarımını kural değerlendirmesinden ayırmak; uzmanların bağımsız ve kör biçimde verdiği etiketlerle, önceden belirlenmiş zaman veya şirket ayrımında bir kez değerlendirmek. Önce bu kanıtı kurun; yeni model veya LLM eklemek doğrulamanın yerini tutmaz.
+**“Uzmanımız yok; sıradaki adım ne?”** Hazır yayıncı etiketli sentetik deneyde, özellikle yakın tutarlı tekrarların ayrımını geliştirmek. Adaylar eğitim/kalibrasyonda karşılaştırılır; model/eşik dondurulduktan sonra daha önce değerlendirilmemiş kayıtlarla ölçülür. Bu ilk prototip için kendi uzmanımızın etiket üretmesi gerekmez. Gerçek şirket başarısı iddiası ileride ayrıca yapılacaksa, o veriye ait bağımsız etiket veya doğrulama gerekir. OCR ve System 2 açıklaması ayrı değerlendirilir.
 
 ## Kaynaklar
 

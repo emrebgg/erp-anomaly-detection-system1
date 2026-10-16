@@ -186,6 +186,10 @@ export function LabeledInvoicesPage() {
     error: new Error('Sunucu yanıtının sürümü seçilen deneyle uyuşmuyor. Sunucuyu yeniden başlatıp tekrar deneyin.') } : rawReportState
   return <div className="flex min-w-0 flex-col gap-5">
     <PageHeader title="Etiketli fatura deneyi" description="Fatura alanlarında canlı iş kuralı kontrolü ve ayrı etiketli deney sonuçları." />
+    <Alert>
+      <AlertTitle>Ana çalışma · hazır etiketli fatura/işlem verisi</AlertTitle>
+      <AlertDescription>Odak, satıcı faturalarında tutar, vade, banka hesabı ve tekrar örüntüleridir. Orijinal 100.000 SynB2B işleminin etiketleri yayıncıdan gelir; 500.000 ek kaydın etiketleri aynı yayıncının sabit üreticisiyle oluşturulmuştur. Bu deney için kullanıcıdan uzman etiketi beklenmez. Veri sentetiktir; sipariş ve mal kabul dahil bütün satın alma zinciri veya gerçek şirket başarısı ölçülmez.</AlertDescription>
+    </Alert>
     <nav aria-label="Fatura demosu bölümleri" className="flex flex-wrap gap-4 text-sm"><a className="underline underline-offset-4" href="#canli-fatura-kontrolu">Canlı fatura kontrolü</a><a className="underline underline-offset-4" href="#etiketli-sonuclar">Etiketli deney sonuçları</a>{version === 'v2' && <a className="underline underline-offset-4" href="#yeni-sentetik-aglar">500 bin yeni işlem</a>}</nav>
     <label className="flex flex-col gap-1 text-sm sm:max-w-md">Model deneyi sürümü<Select value={version} onValueChange={(value) => setSearchParams({ version: value })}><SelectTrigger aria-label="Model deneyi sürümü" className="w-full"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="v1">V1 · Dondurulmuş temel deney</SelectItem><SelectItem value="v2">V2 · Fatura ilişkileri ve yeni sentetik ağlar</SelectItem></SelectContent></Select></label>
     <div id="canli-fatura-kontrolu" className="scroll-mt-20"><InvoicePlayground /></div>
