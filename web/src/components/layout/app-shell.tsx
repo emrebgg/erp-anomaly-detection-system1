@@ -1,4 +1,4 @@
-import { BadgeCheck, Database, FileChartColumn, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, FlaskConical, FileSearch, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, ChevronDown, Database, FileChartColumn, FolderOpen, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, FlaskConical, FileSearch, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
 
@@ -11,8 +11,16 @@ import { useApp } from '@/context/app-state'
 import { useApi } from '@/hooks/use-api'
 import { cn } from '@/lib/utils'
 
-const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[] = [
-  { to: '/', name: 'Genel bakış', icon: LayoutDashboard, end: true },
+type NavItem = { to: string; name: string; icon: LucideIcon; end?: boolean }
+
+const PRIMARY_NAVIGATION: NavItem[] = [
+  { to: '/', name: 'Sonuçlar', icon: LayoutDashboard, end: true },
+  { to: '/synb2b-inceleme', name: 'İşlem inceleme', icon: SearchCheck },
+  { to: '/fatura-denemesi', name: 'Fatura denemesi', icon: FileSearch },
+]
+
+const OTHER_NAVIGATION: NavItem[] = [
+  { to: '/arastirma/genel-bakis', name: 'Genel bakış', icon: LayoutDashboard, end: true },
   { to: '/islemler', name: 'İşlemler', icon: ListOrdered },
   { to: '/gercek-veri', name: 'Gerçek veri', icon: Database },
   { to: '/gercek-satis', name: 'Gerçek satış', icon: ShoppingCart },
@@ -30,6 +38,9 @@ const NAVIGATION: { to: string; name: string; icon: LucideIcon; end?: boolean }[
   { to: '/kart-odemeleri', name: 'Gerçek kart testi', icon: FlaskConical },
   { to: '/ieee-cis', name: 'IEEE · yüksek recall', icon: FlaskConical },
 ]
+
+const NAV_ITEM_CLASS =
+  'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
 
 function ReviewerDialog() {
   const { reviewer, setReviewer } = useApp()
@@ -66,13 +77,26 @@ export function AppShell() {
   const location = useLocation()
   const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
   const reviewOnly = deploymentMode?.review_only === true
+
+  const isArchivePage = OTHER_NAVIGATION.some((item) =>
+    item.end ? location.pathname === item.to : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`),
+  )
+  const [disclosure, setDisclosure] = useState({ path: location.pathname, open: isArchivePage })
+  const othersOpen = disclosure.path === location.pathname ? disclosure.open : isArchivePage
+
+  const isPrimaryRoute =
+    location.pathname === '/' || location.pathname.startsWith('/synb2b-inceleme') || location.pathname.startsWith('/fatura-denemesi')
+
+  const primaryItems = reviewOnly ? OTHER_NAVIGATION.filter((item) => item.to === '/uzman-incelemesi') : PRIMARY_NAVIGATION
+  const otherItems = reviewOnly ? [] : OTHER_NAVIGATION
+
   if (reviewOnly && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
   const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/satis-faturalari') || location.pathname.startsWith('/etiketli-faturalar') || location.pathname.startsWith('/uzman-incelemesi') || location.pathname.startsWith('/etiketli-erp') || location.pathname.startsWith('/hoca-demo') || location.pathname.startsWith('/grup-dogrulama') || location.pathname.startsWith('/kart-odemeleri') || location.pathname.startsWith('/ieee-cis')
   return (
     <div className="grid min-h-svh grid-cols-1 md:grid-cols-[14.5rem_1fr]">
-      <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:border-r md:border-b-0">
+      <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:overflow-y-auto md:border-r md:border-b-0">
         <div className="flex items-center gap-2.5 px-2 py-2">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <ShieldCheck className="size-4.5" aria-hidden />
@@ -82,23 +106,51 @@ export function AppShell() {
             <span className="text-xs text-muted-foreground">System 1 · İşlem inceleme</span>
           </span>
         </div>
-        <nav className="mt-2 flex gap-1 overflow-x-auto md:flex-col" aria-label="Ana menü">
-          {NAVIGATION.filter((item) => !reviewOnly || item.to === '/uzman-incelemesi').map((item) => (
+        <nav className="mt-2 flex flex-wrap items-center gap-1 md:flex-col md:items-stretch" aria-label="Ana menü">
+          {primaryItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
-              className={({ isActive }) =>
-                cn(
-                  'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-                  isActive && 'bg-muted text-foreground',
-                )
-              }
+              onClick={() => setDisclosure({ path: item.to, open: false })}
+              className={({ isActive }) => cn(NAV_ITEM_CLASS, 'whitespace-nowrap', isActive && 'bg-muted text-foreground')}
             >
               <item.icon className="size-4" aria-hidden />
               {item.name}
             </NavLink>
           ))}
+          {otherItems.length > 0 && (
+            <div className="flex w-full flex-col gap-1">
+              <button
+                type="button"
+                onClick={() => setDisclosure({ path: location.pathname, open: !othersOpen })}
+                aria-expanded={othersOpen}
+                aria-controls="diger-calismalar"
+                className={cn(NAV_ITEM_CLASS, 'justify-between gap-3 whitespace-nowrap', othersOpen && 'text-foreground')}
+              >
+                <span className="flex items-center gap-2.5">
+                  <FolderOpen className="size-4" aria-hidden />
+                  Diğer çalışmalar
+                </span>
+                <ChevronDown className={cn('size-4 shrink-0 transition-transform', othersOpen && 'rotate-180')} aria-hidden />
+              </button>
+              {othersOpen && (
+                <div id="diger-calismalar" className="flex flex-wrap gap-1 border-l pl-2 md:flex-col">
+                  {otherItems.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) => cn(NAV_ITEM_CLASS, 'min-w-0', isActive && 'bg-muted text-foreground')}
+                    >
+                      <item.icon className="size-4 shrink-0" aria-hidden />
+                      {item.name}
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </nav>
         <p className="mt-auto hidden px-2 pb-1 text-xs leading-relaxed text-muted-foreground md:block">
           Gerçek ve sentetik veri analizleri ayrıdır. Skorlar doğrulanmış hile veya hukuki ihlal kanıtı değildir.
@@ -106,7 +158,7 @@ export function AppShell() {
       </aside>
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-10 flex flex-wrap items-center justify-end gap-2 border-b bg-background/85 px-4 py-2.5 backdrop-blur md:px-6">
-          {meta && !isRealDataPage && (
+          {meta && !isRealDataPage && !isPrimaryRoute && (
             <Select value={dataset} onValueChange={setDataset}>
               <SelectTrigger size="sm" className="max-w-72" aria-label="Veri kümesi">
                 <SelectValue />
@@ -120,7 +172,7 @@ export function AppShell() {
               </SelectContent>
             </Select>
           )}
-          <ReviewerDialog />
+          {!isPrimaryRoute && <ReviewerDialog />}
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}>
             {theme === 'dark' ? <Sun /> : <Moon />}
           </Button>

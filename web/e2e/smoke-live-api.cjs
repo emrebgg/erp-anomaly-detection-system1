@@ -19,7 +19,7 @@ async function main() {
     if (request.url().includes('/review') && ['PUT', 'DELETE'].includes(request.method())) reviewWrites.push(request.url())
   })
   try {
-    await page.goto(base, { waitUntil: 'domcontentloaded' })
+    await page.goto(`${base}/arastirma/genel-bakis`, { waitUntil: 'domcontentloaded' })
     await page.getByRole('link', { name: 'Gerçek veri' }).click()
     await page.getByText('Gerçek hile precision', { exact: true }).waitFor({ timeout: 180_000 })
     await page.getByRole('button', { name: /Belge/ }).first().click()
