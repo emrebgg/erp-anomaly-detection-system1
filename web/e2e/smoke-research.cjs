@@ -23,7 +23,7 @@ async function main() {
   page.on('pageerror', error => errors.push(error.message))
   try {
     const data = {}
-    for (const name of ['bidcorpus', 'general-benchmark', 'hospital-procurement']) {
+    for (const name of ['bidcorpus', 'general-benchmark', 'hospital-procurement', 'literature-benchmark']) {
       const response = await context.request.get(`${base}/api/research/${name}`)
       assert.equal(response.status(), 200)
       data[name] = await response.json()
@@ -31,9 +31,16 @@ async function main() {
     assert.equal(data['general-benchmark'].runs.length, 30)
     assert.equal(data.bidcorpus.test.word_char_tfidf.documents, 182)
     assert.equal(data['hospital-procurement'].report.precision, null)
+    assert.equal(data['literature-benchmark'].runs.length, 18)
+    assert.equal(data['literature-benchmark'].primary_dataset, 'fault')
     await page.goto(`${base}/karsilastirmalar`)
     await page.getByRole('heading', { name: 'Veri setleriyle karşılaştırma', exact: true }).waitFor()
     await page.getByRole('row', { name: /Kelime temel modeli/ }).waitFor()
+    await page.getByRole('row', { name: /^fault / }).waitFor()
+    assert.equal(await page.getByRole('row', { name: /^fault / }).count(), 1)
+    await page.getByRole('button', { name: 'Tekrar grupları kontrolü', exact: true }).click()
+    await page.getByRole('row', { name: /^fault / }).getByText('Ayrım farklı', { exact: true }).waitFor()
+    await page.getByRole('button', { name: 'Yayıncı prosedürü', exact: true }).click()
     await page.getByText('334', { exact: true }).waitFor()
     assert.equal(await page.getByRole('article').count(), 3)
     await page.getByRole('row', { name: /annthyroid/ }).waitFor()
@@ -55,10 +62,18 @@ async function main() {
     await page.getByText('Source integrity failed for test', { exact: false }).waitFor()
     assert.equal(await page.getByRole('row', { name: /Kelime temel modeli/ }).count(), 0)
     await page.getByText('334', { exact: true }).waitFor()
+    await page.route('**/api/research/literature-benchmark', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ detail: 'Literature integrity failed for test' }) }))
+    await page.reload()
+    await page.getByText('Literature integrity failed for test', { exact: false }).waitFor()
+    assert.equal(await page.getByRole('row', { name: /^fault / }).count(), 0)
+    await page.route('**/api/research/literature-benchmark', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ version: 'unexpected_version' }) }))
+    await page.reload()
+    await page.getByText('Literatür raporu beklenen deney sürümüyle uyuşmuyor.', { exact: true }).waitFor()
+    assert.equal(await page.getByRole('row', { name: /^fault / }).count(), 0)
     assert.deepEqual(failures, [])
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({ ok: true, actual_edge: true, read_only: true, ledger_independent: true,
-      general_splits: 30, text_documents: 182, nhs_awards: 334, nhs_candidates: 3, mobile_no_overflow: true, failed_source_hidden: true }))
+      literature_splits: 18, general_splits: 30, text_documents: 182, nhs_awards: 334, nhs_candidates: 3, mobile_no_overflow: true, failed_source_hidden: true, literature_version_guard: true }))
   } finally { await browser.close() }
 }
 main().catch(error => { console.error(error); process.exitCode = 1 })

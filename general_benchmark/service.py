@@ -20,6 +20,12 @@ def bidcorpus_report(root):
     return verify_text(root, root / 'outputs/bidcorpus_text_v1')
 
 
+def literature_report(root):
+    from literature_benchmark.pipeline import verify as verify_literature
+    root = Path(root)
+    return verify_literature(root, root / 'outputs/adbench_supervised_literature_v1')
+
+
 def hospital_report(root):
     root = Path(root)
     output = root / 'outputs/hospital_procurement_v1'
@@ -74,5 +80,9 @@ def router(root):
     @api.get('/bidcorpus')
     def bidcorpus():
         return serve(bidcorpus_report)
+
+    @api.get('/literature-benchmark')
+    def literature():
+        return serve(literature_report)
 
     return api

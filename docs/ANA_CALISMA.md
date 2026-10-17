@@ -27,6 +27,8 @@ Birleşik sonuçta her iki %90 hedefi sağlandı; **iki test ağında precision 
 
 ## Toplantı sonrası ek araştırma · 17 Ekim
 
+**Öncelik artık genel benchmark'ta literatürle aynı rejimde karşılaştırma.** Hastane çalışması ek pilot olarak korunur. Yeni ADBench tam etiketli deneyinde birincil hedef fault, diğer iki veri keşifsel kontrol olarak testten önce sabitlendi. Aynı ayrımlarda beş temel model yeniden eğitildi. CatBoost AP %83,70 ile en güçlü temel yöntem oldu; sabit grup cross-fit stacking **%87,11** verdi. Artış **+3,41 puan**, koşullu grup bootstrap %95 aralığı **+1,96…+4,54**; üç tohum farkı da olumlu. Tekrar grupları ayrılan kontrolde de AP %81,00→%83,90. PageBlocks kazanç sağlamadı; Wilt artışı belirsiz. AP, recall veya accuracy değildir. Model etiketleri kullanır, daha çok hesap yapar ve standart stacking kullanır; yeni algoritma/evrensel üstünlük iddiası yoktur. [Protokol ve ayrıntılar](LITERATURE_BENCHMARK_V1.md).
+
 [Veri karşılaştırmaları](http://127.0.0.1:8000/karsilastirmalar) ayrı araştırma sayfasıdır. Gerçek BidCorpus uzman etiketli ihale risk metinlerinde aynı 182 test belgesinde micro F1 %84,71→%88,89, micro recall %87,80→%93,66 elde edildi. Bu, aynı deneydeki kelime temel modeline göre iyileşmedir; makaledeki beş kat sonucunu geçtiğimiz veya kesinleşmiş hile bulduğumuz anlamına gelmez. Beş genel veri setindeki etiketsiz eğitim birleşimi başarısız oldu ve değiştirilmeden raporlandı. Gerçek NHS duyurularında334 aktif award'dan123'ü puanlandı;3 aday için doğruluk etiketi yoktur. [Araştırma kaynakları ve kararlar](../DATASET_RESEARCH_2026-10-17.md).
 
 ## Mevcut diğer ekranların yeri
