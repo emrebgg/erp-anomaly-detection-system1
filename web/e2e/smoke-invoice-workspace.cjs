@@ -85,7 +85,7 @@ async function main() {
     assert.equal(diagnostics.ledgerRequestsOnPrimary, 0)
 
     await mainNav.getByRole('button', { name: 'Diğer çalışmalar', exact: true }).click()
-    assert.equal(await mainNav.getByRole('link').count(), 20)
+    assert.equal(await mainNav.getByRole('link').count(), 21)
     await mainNav.getByRole('link', { name: 'Etiketli faturalar', exact: true }).click()
     await page.getByRole('heading', { name: 'Etiketli fatura deneyi', exact: true }).waitFor()
     await page.getByText('Dondurulmuş test sonucu · history_catboost_d6', { exact: true }).waitFor()

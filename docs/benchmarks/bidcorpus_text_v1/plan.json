@@ -1,0 +1,71 @@
+{
+  "version": "bidcorpus_text_v1",
+  "dataset_commit": "7dd1c1fc7fa8e4187bd25d6462be38c5947e3943",
+  "subset": "bidCorpus_gold",
+  "source": "https://huggingface.co/datasets/tcepi/bidCorpus",
+  "license": "apache-2.0",
+  "labels": [
+    "certidao_protesto",
+    "certificado_boas_praticas",
+    "comprovante_localizacao",
+    "idoneidade_financeira",
+    "integralizado",
+    "licenca_ambiental",
+    "n_min_max_limitacao_atestados"
+  ],
+  "supervision": "Expert-labelled multilabel procurement red flags, NOT confirmed fraud",
+  "split": "Published HF train/validation/test 1454/182/182; not the paper five-fold average",
+  "normalized_text_overlaps": {
+    "train__validation": 0,
+    "train__test": 0,
+    "validation__test": 0
+  },
+  "models": {
+    "word_tfidf": "Pipeline(steps=[('features',\n                 TfidfVectorizer(max_features=30000, min_df=2,\n                                 ngram_range=(1, 2), strip_accents='unicode',\n                                 sublinear_tf=True)),\n                ('classifier',\n                 OneVsRestClassifier(estimator=LogisticRegression(C=4,\n                                                                  max_iter=1000,\n                                                                  random_state=42,\n                                                                  solver='liblinear'),\n                                     n_jobs=1))])",
+    "word_char_tfidf": "Pipeline(steps=[('features',\n                 FeatureUnion(transformer_list=[('word',\n                                                 TfidfVectorizer(max_features=30000,\n                                                                 min_df=2,\n                                                                 ngram_range=(1,\n                                                                              2),\n                                                                 strip_accents='unicode',\n                                                                 sublinear_tf=True)),\n                                                ('char',\n                                                 TfidfVectorizer(analyzer='char_wb',\n                                                                 max_features=60000,\n                                                                 min_df=2,\n                                                                 ngram_range=(3,\n                                                                              5),\n                                                                 strip_accents='unicode',\n                                                                 sublinear_tf=True))])),\n                ('classifier',\n                 OneVsRestClassifier(estimator=LogisticRegression(C=4,\n                                                                  max_iter=1000,\n                                                                  random_state=42,\n                                                                  solver='liblinear'),\n                                     n_jobs=1))])"
+  },
+  "primary": "word_char_tfidf",
+  "baseline": "word_tfidf",
+  "model_selection": null,
+  "threshold_selection": "One global threshold per fixed model; max validation micro F1; ties higher threshold",
+  "thresholds": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9
+  ],
+  "training": "Train split only; no train+validation refit; TFIDF vocabulary/IDF train only",
+  "paper_table_9": {
+    "jurisbert_f1": 0.9293,
+    "evaluation": "Five-fold average; metric averaging not verified; not a same-split comparator"
+  },
+  "code_sha256": {
+    "general_benchmark/bidcorpus.py": "93df19ff66e7a2f83c78b24c2a9dcf999a5acdfc40a862e443653a31d1971974",
+    "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193",
+    "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b"
+  },
+  "source_sha256": {
+    "data/general_adbench/bidcorpus_audit/train-00000-of-00001.parquet": "6cb02246394428fff054e0822f5af7fd69a9af2d4213169b60e2cebc3b71eeb3",
+    "data/general_adbench/bidcorpus_audit/validation-00000-of-00001.parquet": "3ff97a5b4386b64071c3d6caadd86ea36c1910234505863ee8eb602f769e1751",
+    "data/general_adbench/bidcorpus_audit/test-00000-of-00001.parquet": "454181021c1cd19acb1a2f204abb5df48bf383a62dbf4889e31bb17465082496"
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  }
+}

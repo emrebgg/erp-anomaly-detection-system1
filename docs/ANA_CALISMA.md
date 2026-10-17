@@ -25,6 +25,10 @@ V3, orijinal ilk 60.000 eğitim kaydına üç ayrı üretilmiş ağı ekledi: 36
 
 Birleşik sonuçta her iki %90 hedefi sağlandı; **iki test ağında precision %90'ın altında** (%89,99 ve %89,51). Bu üretime veya gerçek şirkete genelleme kanıtı değildir. Önceki V2'nin farklı beş ağdaki %93/%87,71 sonucu ve görülmüş 20.000 kaydı bu karşılaştırmanın paydası değildir. Yeni beş ağ artık görülmüştür; sonraki ayarlarda kör test diye yeniden kullanılamaz.
 
+## Toplantı sonrası ek araştırma · 17 Ekim
+
+[Veri karşılaştırmaları](http://127.0.0.1:8000/karsilastirmalar) ayrı araştırma sayfasıdır. Gerçek BidCorpus uzman etiketli ihale risk metinlerinde aynı 182 test belgesinde micro F1 %84,71→%88,89, micro recall %87,80→%93,66 elde edildi. Bu, aynı deneydeki kelime temel modeline göre iyileşmedir; makaledeki beş kat sonucunu geçtiğimiz veya kesinleşmiş hile bulduğumuz anlamına gelmez. Beş genel veri setindeki etiketsiz eğitim birleşimi başarısız oldu ve değiştirilmeden raporlandı. Gerçek NHS duyurularında334 aktif award'dan123'ü puanlandı;3 aday için doğruluk etiketi yoktur. [Araştırma kaynakları ve kararlar](../DATASET_RESEARCH_2026-10-17.md).
+
 ## Mevcut diğer ekranların yeri
 
 - **BPI 2019 / Gerçek veri:** gerçek satın alma logunda kaynak olay ve süreç sapması gösterimi. Etiket yok; ana başarı ölçümü değil.

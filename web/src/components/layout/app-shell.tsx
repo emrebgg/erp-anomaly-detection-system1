@@ -20,6 +20,7 @@ const PRIMARY_NAVIGATION: NavItem[] = [
 ]
 
 const OTHER_NAVIGATION: NavItem[] = [
+  { to: '/karsilastirmalar', name: 'Veri karşılaştırmaları', icon: FlaskConical },
   { to: '/arastirma/genel-bakis', name: 'Genel bakış', icon: LayoutDashboard, end: true },
   { to: '/islemler', name: 'İşlemler', icon: ListOrdered },
   { to: '/gercek-veri', name: 'Gerçek veri', icon: Database },
@@ -93,7 +94,7 @@ export function AppShell() {
   if (reviewOnly && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
-  const isRealDataPage = location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/satis-faturalari') || location.pathname.startsWith('/etiketli-faturalar') || location.pathname.startsWith('/uzman-incelemesi') || location.pathname.startsWith('/etiketli-erp') || location.pathname.startsWith('/hoca-demo') || location.pathname.startsWith('/grup-dogrulama') || location.pathname.startsWith('/kart-odemeleri') || location.pathname.startsWith('/ieee-cis')
+  const isRealDataPage = location.pathname.startsWith('/karsilastirmalar') || location.pathname.startsWith('/gercek-veri') || location.pathname.startsWith('/gercek-satis') || location.pathname.startsWith('/satis-faturalari') || location.pathname.startsWith('/etiketli-faturalar') || location.pathname.startsWith('/uzman-incelemesi') || location.pathname.startsWith('/etiketli-erp') || location.pathname.startsWith('/hoca-demo') || location.pathname.startsWith('/grup-dogrulama') || location.pathname.startsWith('/kart-odemeleri') || location.pathname.startsWith('/ieee-cis')
   return (
     <div className="grid min-h-svh grid-cols-1 md:grid-cols-[14.5rem_1fr]">
       <aside className="flex flex-col gap-1 border-b bg-sidebar p-3 md:sticky md:top-0 md:h-svh md:overflow-y-auto md:border-r md:border-b-0">

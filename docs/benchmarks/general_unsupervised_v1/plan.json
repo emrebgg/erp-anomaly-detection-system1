@@ -1,0 +1,115 @@
+{
+  "version": "general_unsupervised_v1",
+  "upstream_commit": "3dac8221081e190f157d78e93bfa8867f90d0965",
+  "datasets": {
+    "annthyroid": [
+      "2_annthyroid.npz",
+      7200,
+      6,
+      534,
+      66547,
+      "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b"
+    ],
+    "cardio": [
+      "6_cardio.npz",
+      1831,
+      21,
+      176,
+      68471,
+      "bc5009bde6930b4d298b594f31b34485a9a17210cff0e8fb00a8c3068b885a2d"
+    ],
+    "mammography": [
+      "23_mammography.npz",
+      11183,
+      6,
+      260,
+      166764,
+      "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea"
+    ],
+    "satimage-2": [
+      "31_satimage-2.npz",
+      5803,
+      36,
+      71,
+      181405,
+      "1b056e357f801b8b20c3f380a30224a3c4088d7ed764ec5a24828dc9b1918d6f"
+    ],
+    "shuttle": [
+      "32_shuttle.npz",
+      49097,
+      9,
+      3511,
+      332929,
+      "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1"
+    ]
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "modes": [
+    "adbench_style",
+    "group_holdout"
+  ],
+  "methods": [
+    "isolation_forest",
+    "knn",
+    "lof",
+    "rank_mean"
+  ],
+  "parameters": {
+    "isolation_forest": {
+      "n_estimators": 100,
+      "max_samples": "auto",
+      "contamination": "auto",
+      "n_jobs": 4
+    },
+    "knn": {
+      "n_neighbors": 5,
+      "metric": "minkowski",
+      "p": 2,
+      "n_jobs": 4
+    },
+    "lof": {
+      "n_neighbors": 20,
+      "novelty": true,
+      "contamination": "auto",
+      "n_jobs": 4
+    },
+    "rank_mean": "Equal mean of three training-reference empirical mid-CDF ranks; fixed before any test"
+  },
+  "primary_method": "rank_mean",
+  "primary_metric": "average_precision",
+  "comparison": "Fixed rank_mean vs reproduced IsolationForest on identical rows; ALL methods and datasets reported",
+  "training_labels_used": false,
+  "model_selection": null,
+  "threshold_selection": null,
+  "split_labels_used": "Source targets used for benchmark stratification/group-conflict audit only, never estimator fit",
+  "budgets": "Top 1% and 5% of each test batch; score ties ordered by source row ID; no target prevalence used",
+  "protocol": "70:30 train/test, at most 10k rows per seed, train-only MinMax. Separate exact-input-group holdout audit.",
+  "paper_claim": "ADBench-inspired modern-library reproduction, not exact paper numbers or SOTA superiority",
+  "inference": "Three overlapping repeated holdouts are not independent datasets or a significance test",
+  "code_sha256": {
+    "general_benchmark/__init__.py": "879affc981730b552811fe7d6481bed1e128c96954a721b250ce3280d503719d",
+    "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b",
+    "general_benchmark/core.py": "f067d7d048079676e9159176b79f784d361fe399990a027a6fe5ff59723baeb5",
+    "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193"
+  },
+  "source_sha256": {
+    "data/general_adbench/raw/2_annthyroid.npz": "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b",
+    "data/general_adbench/raw/6_cardio.npz": "bc5009bde6930b4d298b594f31b34485a9a17210cff0e8fb00a8c3068b885a2d",
+    "data/general_adbench/raw/23_mammography.npz": "a0308ac9712d78321073b1c2dc98dc37665c0f35c1cc33019416fe8f8d7de7ea",
+    "data/general_adbench/raw/31_satimage-2.npz": "1b056e357f801b8b20c3f380a30224a3c4088d7ed764ec5a24828dc9b1918d6f",
+    "data/general_adbench/raw/32_shuttle.npz": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    }
+  }
+}

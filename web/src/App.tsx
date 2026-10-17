@@ -29,12 +29,13 @@ const TeacherDemoPage = lazy(() => import('@/pages/teacher-demo').then((module) 
 const GroupedErpsimPage = lazy(() => import('@/pages/grouped-erpsim').then((module) => ({ default: module.GroupedErpsimPage })))
 const CardPaymentsPage = lazy(() => import('@/pages/card-payments').then((module) => ({ default: module.CardPaymentsPage })))
 const IeeeCisPage = lazy(() => import('@/pages/ieee-cis').then((module) => ({ default: module.IeeeCisPage })))
+const ResearchComparisonPage = lazy(() => import('@/pages/research-comparison').then((module) => ({ default: module.ResearchComparisonPage })))
 
 function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
   const location = useLocation()
   const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
-  const independentRealData = ['/', '/synb2b-inceleme', '/fatura-denemesi', '/gercek-veri', '/gercek-satis', '/satis-faturalari', '/etiketli-faturalar', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
+  const independentRealData = ['/', '/synb2b-inceleme', '/fatura-denemesi', '/karsilastirmalar', '/gercek-veri', '/gercek-satis', '/satis-faturalari', '/etiketli-faturalar', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
   if (deploymentMode?.review_only && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
@@ -67,6 +68,7 @@ function Pages() {
           <Route path="grup-dogrulama" element={<GroupedErpsimPage />} />
           <Route path="kart-odemeleri" element={<CardPaymentsPage />} />
           <Route path="ieee-cis" element={<IeeeCisPage />} />
+          <Route path="karsilastirmalar" element={<ResearchComparisonPage />} />
           <Route path="inceleme" element={<ReviewQueuePage />} />
           <Route path="inceleme/:entryId" element={<EntryDetailPage />} />
           <Route path="mevzuat" element={<LegislationPage />} />

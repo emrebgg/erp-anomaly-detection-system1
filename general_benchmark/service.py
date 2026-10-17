@@ -1,0 +1,78 @@
+"""Read-only verified research reports; never trains or downloads from an API request."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .hospital import INITIAL_URL, normalized_awards, score_awards
+from .pipeline import verify
+from .source import digest
+
+
+def general_report(root):
+    root = Path(root)
+    return verify(root, root / 'outputs/general_unsupervised_v1')
+
+
+def bidcorpus_report(root):
+    from .bidcorpus import verify as verify_text
+    root = Path(root)
+    return verify_text(root, root / 'outputs/bidcorpus_text_v1')
+
+
+def hospital_report(root):
+    root = Path(root)
+    output = root / 'outputs/hospital_procurement_v1'
+    report = json.loads((output / 'report.json').read_text(encoding='utf8'))
+    for name, checksum in report['code_sha256'].items():
+        if digest(root / name) != checksum:
+            raise ValueError('Hospital pilot code differs')
+    source = report['source']
+    if source['initial_url'] != INITIAL_URL:
+        raise ValueError('Hospital source window differs')
+    folder = root / 'data/hospital_procurement/nhs_2025_01'
+    if json.loads((folder / 'snapshot.json').read_text(encoding='utf8')) != source:
+        raise ValueError('Hospital snapshot metadata differs')
+    releases = []
+    for name, checksum in source['pages_sha256'].items():
+        path = folder / name
+        if path.parent != folder or digest(path) != checksum:
+            raise ValueError('Hospital source hash differs')
+        releases.extend(json.loads(path.read_text(encoding='utf8'))['releases'])
+    rows, selected = normalized_awards(releases)
+    scored, candidates = score_awards(rows)
+    for name, expected in [('awards.json', rows), ('scored.json', scored), ('candidates.json', candidates)]:
+        if json.loads((output / name).read_text(encoding='utf8')) != expected:
+            raise ValueError('Hospital source evidence differs: ' + name)
+    for key, expected in [('total_api_releases', len(releases)), ('nhs_hospital_releases', selected),
+                          ('valid_unique_active_awards', len(rows)), ('scorable_awards', len(scored)), ('candidate_count', len(candidates))]:
+        if report[key] != expected:
+            raise ValueError('Hospital report count differs: ' + key)
+    if report['labels_available'] or any(report[key] is not None for key in ('precision', 'recall', 'confirmed_frauds')):
+        raise ValueError('Unlabelled procurement cannot claim fraud metrics')
+    return {'report': report, 'candidates': candidates[:10]}
+
+
+def router(root):
+    from fastapi import APIRouter, HTTPException
+    api = APIRouter(prefix='/api/research')
+
+    def serve(reader):
+        try:
+            return reader(root)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(503, 'Karşılaştırma paketi eksik veya doğrulanamadı: ' + str(exc)) from exc
+
+    @api.get('/general-benchmark')
+    def general():
+        return serve(general_report)
+
+    @api.get('/hospital-procurement')
+    def hospital():
+        return serve(hospital_report)
+
+    @api.get('/bidcorpus')
+    def bidcorpus():
+        return serve(bidcorpus_report)
+
+    return api

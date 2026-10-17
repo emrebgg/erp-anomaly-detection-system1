@@ -1,0 +1,364 @@
+{
+  "version": "bidcorpus_text_v1",
+  "plan": {
+    "version": "bidcorpus_text_v1",
+    "dataset_commit": "7dd1c1fc7fa8e4187bd25d6462be38c5947e3943",
+    "subset": "bidCorpus_gold",
+    "source": "https://huggingface.co/datasets/tcepi/bidCorpus",
+    "license": "apache-2.0",
+    "labels": [
+      "certidao_protesto",
+      "certificado_boas_praticas",
+      "comprovante_localizacao",
+      "idoneidade_financeira",
+      "integralizado",
+      "licenca_ambiental",
+      "n_min_max_limitacao_atestados"
+    ],
+    "supervision": "Expert-labelled multilabel procurement red flags, NOT confirmed fraud",
+    "split": "Published HF train/validation/test 1454/182/182; not the paper five-fold average",
+    "normalized_text_overlaps": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    },
+    "models": {
+      "word_tfidf": "Pipeline(steps=[('features',\n                 TfidfVectorizer(max_features=30000, min_df=2,\n                                 ngram_range=(1, 2), strip_accents='unicode',\n                                 sublinear_tf=True)),\n                ('classifier',\n                 OneVsRestClassifier(estimator=LogisticRegression(C=4,\n                                                                  max_iter=1000,\n                                                                  random_state=42,\n                                                                  solver='liblinear'),\n                                     n_jobs=1))])",
+      "word_char_tfidf": "Pipeline(steps=[('features',\n                 FeatureUnion(transformer_list=[('word',\n                                                 TfidfVectorizer(max_features=30000,\n                                                                 min_df=2,\n                                                                 ngram_range=(1,\n                                                                              2),\n                                                                 strip_accents='unicode',\n                                                                 sublinear_tf=True)),\n                                                ('char',\n                                                 TfidfVectorizer(analyzer='char_wb',\n                                                                 max_features=60000,\n                                                                 min_df=2,\n                                                                 ngram_range=(3,\n                                                                              5),\n                                                                 strip_accents='unicode',\n                                                                 sublinear_tf=True))])),\n                ('classifier',\n                 OneVsRestClassifier(estimator=LogisticRegression(C=4,\n                                                                  max_iter=1000,\n                                                                  random_state=42,\n                                                                  solver='liblinear'),\n                                     n_jobs=1))])"
+    },
+    "primary": "word_char_tfidf",
+    "baseline": "word_tfidf",
+    "model_selection": null,
+    "threshold_selection": "One global threshold per fixed model; max validation micro F1; ties higher threshold",
+    "thresholds": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "training": "Train split only; no train+validation refit; TFIDF vocabulary/IDF train only",
+    "paper_table_9": {
+      "jurisbert_f1": 0.9293,
+      "evaluation": "Five-fold average; metric averaging not verified; not a same-split comparator"
+    },
+    "code_sha256": {
+      "general_benchmark/bidcorpus.py": "93df19ff66e7a2f83c78b24c2a9dcf999a5acdfc40a862e443653a31d1971974",
+      "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193",
+      "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b"
+    },
+    "source_sha256": {
+      "data/general_adbench/bidcorpus_audit/train-00000-of-00001.parquet": "6cb02246394428fff054e0822f5af7fd69a9af2d4213169b60e2cebc3b71eeb3",
+      "data/general_adbench/bidcorpus_audit/validation-00000-of-00001.parquet": "3ff97a5b4386b64071c3d6caadd86ea36c1910234505863ee8eb602f769e1751",
+      "data/general_adbench/bidcorpus_audit/test-00000-of-00001.parquet": "454181021c1cd19acb1a2f204abb5df48bf383a62dbf4889e31bb17465082496"
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.0.6",
+      "joblib": "1.6.0"
+    }
+  },
+  "validation": {
+    "word_tfidf": {
+      "documents": 182,
+      "threshold": 0.35,
+      "subset_accuracy": 0.7472527472527473,
+      "precision_micro": 0.8638743455497382,
+      "recall_micro": 0.8375634517766497,
+      "f1_micro": 0.8505154639175257,
+      "precision_macro": 0.8068857464245541,
+      "recall_macro": 0.6103896103896105,
+      "f1_macro": 0.6831390685827307,
+      "per_label": {
+        "certidao_protesto": {
+          "positives": 12,
+          "tp": 7,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.7368421052631579,
+          "average_precision": 0.8418412930474334
+        },
+        "certificado_boas_praticas": {
+          "positives": 8,
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "f1": 0.8571428571428571,
+          "average_precision": 0.9861111111111112
+        },
+        "comprovante_localizacao": {
+          "positives": 110,
+          "tp": 105,
+          "fp": 22,
+          "fn": 5,
+          "f1": 0.8860759493670886,
+          "average_precision": 0.9479967143927107
+        },
+        "idoneidade_financeira": {
+          "positives": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "f1": 0.0,
+          "average_precision": 0.5777777777777777
+        },
+        "integralizado": {
+          "positives": 33,
+          "tp": 27,
+          "fp": 1,
+          "fn": 6,
+          "f1": 0.8852459016393442,
+          "average_precision": 0.9842127347184995
+        },
+        "licenca_ambiental": {
+          "positives": 27,
+          "tp": 18,
+          "fp": 3,
+          "fn": 9,
+          "f1": 0.75,
+          "average_precision": 0.8553662360142416
+        },
+        "n_min_max_limitacao_atestados": {
+          "positives": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "f1": 0.6666666666666666,
+          "average_precision": 0.875
+        }
+      }
+    },
+    "word_char_tfidf": {
+      "documents": 182,
+      "threshold": 0.3,
+      "subset_accuracy": 0.8021978021978022,
+      "precision_micro": 0.8634146341463415,
+      "recall_micro": 0.8984771573604061,
+      "f1_micro": 0.8805970149253731,
+      "precision_macro": 0.9280627777395019,
+      "recall_macro": 0.7674723424723425,
+      "f1_macro": 0.8192845033432674,
+      "per_label": {
+        "certidao_protesto": {
+          "positives": 12,
+          "tp": 9,
+          "fp": 2,
+          "fn": 3,
+          "f1": 0.782608695652174,
+          "average_precision": 0.8677341177341177
+        },
+        "certificado_boas_praticas": {
+          "positives": 8,
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.9333333333333333,
+          "average_precision": 0.975
+        },
+        "comprovante_localizacao": {
+          "positives": 110,
+          "tp": 106,
+          "fp": 22,
+          "fn": 4,
+          "f1": 0.8907563025210085,
+          "average_precision": 0.9586504778732904
+        },
+        "idoneidade_financeira": {
+          "positives": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "f1": 0.5,
+          "average_precision": 0.7916666666666666
+        },
+        "integralizado": {
+          "positives": 33,
+          "tp": 28,
+          "fp": 1,
+          "fn": 5,
+          "f1": 0.9032258064516129,
+          "average_precision": 0.984139002664637
+        },
+        "licenca_ambiental": {
+          "positives": 27,
+          "tp": 23,
+          "fp": 3,
+          "fn": 4,
+          "f1": 0.8679245283018868,
+          "average_precision": 0.9452336970242934
+        },
+        "n_min_max_limitacao_atestados": {
+          "positives": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.8571428571428571,
+          "average_precision": 0.875
+        }
+      }
+    }
+  },
+  "test": {
+    "word_tfidf": {
+      "documents": 182,
+      "threshold": 0.35,
+      "subset_accuracy": 0.7087912087912088,
+      "precision_micro": 0.8181818181818182,
+      "recall_micro": 0.8780487804878049,
+      "f1_micro": 0.8470588235294118,
+      "precision_macro": 0.9273167044595617,
+      "recall_macro": 0.8420965421914189,
+      "f1_macro": 0.8764036295978752,
+      "per_label": {
+        "certidao_protesto": {
+          "positives": 16,
+          "tp": 12,
+          "fp": 2,
+          "fn": 4,
+          "f1": 0.8,
+          "average_precision": 0.8690090597719273
+        },
+        "certificado_boas_praticas": {
+          "positives": 12,
+          "tp": 10,
+          "fp": 0,
+          "fn": 2,
+          "f1": 0.9090909090909091,
+          "average_precision": 0.9833333333333335
+        },
+        "comprovante_localizacao": {
+          "positives": 102,
+          "tp": 100,
+          "fp": 35,
+          "fn": 2,
+          "f1": 0.8438818565400844,
+          "average_precision": 0.9769493105520586
+        },
+        "idoneidade_financeira": {
+          "positives": 5,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.8888888888888888,
+          "average_precision": 0.8999999999999999
+        },
+        "integralizado": {
+          "positives": 31,
+          "tp": 24,
+          "fp": 1,
+          "fn": 7,
+          "f1": 0.8571428571428571,
+          "average_precision": 0.950843960467844
+        },
+        "licenca_ambiental": {
+          "positives": 37,
+          "tp": 28,
+          "fp": 2,
+          "fn": 9,
+          "f1": 0.835820895522388,
+          "average_precision": 0.9467006140431959
+        },
+        "n_min_max_limitacao_atestados": {
+          "positives": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "average_precision": 1.0
+        }
+      }
+    },
+    "word_char_tfidf": {
+      "documents": 182,
+      "threshold": 0.3,
+      "subset_accuracy": 0.7747252747252747,
+      "precision_micro": 0.8458149779735683,
+      "recall_micro": 0.9365853658536586,
+      "f1_micro": 0.8888888888888888,
+      "precision_macro": 0.9316189642001002,
+      "recall_macro": 0.8915644330966913,
+      "f1_macro": 0.9064550668423907,
+      "per_label": {
+        "certidao_protesto": {
+          "positives": 16,
+          "tp": 13,
+          "fp": 3,
+          "fn": 3,
+          "f1": 0.8125,
+          "average_precision": 0.9051681248472329
+        },
+        "certificado_boas_praticas": {
+          "positives": 12,
+          "tp": 10,
+          "fp": 0,
+          "fn": 2,
+          "f1": 0.9090909090909091,
+          "average_precision": 0.9880952380952382
+        },
+        "comprovante_localizacao": {
+          "positives": 102,
+          "tp": 102,
+          "fp": 30,
+          "fn": 0,
+          "f1": 0.8717948717948718,
+          "average_precision": 0.9860316178212218
+        },
+        "idoneidade_financeira": {
+          "positives": 5,
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.8888888888888888,
+          "average_precision": 0.8909090909090909
+        },
+        "integralizado": {
+          "positives": 31,
+          "tp": 28,
+          "fp": 1,
+          "fn": 3,
+          "f1": 0.9333333333333333,
+          "average_precision": 0.9627333248104691
+        },
+        "licenca_ambiental": {
+          "positives": 37,
+          "tp": 33,
+          "fp": 1,
+          "fn": 4,
+          "f1": 0.9295774647887324,
+          "average_precision": 0.9851901608626479
+        },
+        "n_min_max_limitacao_atestados": {
+          "positives": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "average_precision": 1.0
+        }
+      }
+    }
+  },
+  "published_result_beaten": null,
+  "confirmed_fraud_performance": null,
+  "primary_micro_f1_delta_pp": 4.183006535947708,
+  "limitations": [
+    "Text red-flag labels are not confirmed corruption or fraud.",
+    "Only 182 test notices; rare labels have as few as two positives.",
+    "Exact normalized text overlap is zero, but near-duplicate templates/buyer independence cannot be excluded.",
+    "The paper reports five-fold averages; this is one HF published split, so direct numerical superiority is not established.",
+    "Portuguese/Brazilian tender qualification clauses, not Turkish law, hospital invoices or ERP event logs."
+  ]
+}

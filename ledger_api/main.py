@@ -103,6 +103,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     app.add_middleware(UploadByteLimit, jobs=jobs)
     app.add_middleware(InvoiceJSONLimit)
     app.include_router(invoice_controls_router)
+    from general_benchmark.service import router as research_router
+    app.include_router(research_router(root))
     app.state.workspace = workspace
     app.state.upload_jobs = jobs
     real_lock = threading.Lock()
