@@ -49,6 +49,21 @@ def sales_cases(root, outcome, page, limit):
     return read(root, outcome, page, limit)
 
 
+def sales_v2_report(root):
+    from sales_audit_v2.service import sales_report as read
+    return read(root)
+
+
+def sales_v2_cases(root, outcome, page, limit, change):
+    from sales_audit_v2.service import sales_cases as read
+    return read(root, outcome, page, limit, change)
+
+
+def sales_v2_explanation(root, source_row):
+    from sales_audit_v2.explain import read_explanation
+    return read_explanation(root, source_row)
+
+
 def hospital_report(root):
     root = Path(root)
     output = root / 'outputs/hospital_procurement_v1'
@@ -83,7 +98,7 @@ def hospital_report(root):
 
 
 def router(root):
-    from fastapi import APIRouter, HTTPException, Query
+    from fastapi import APIRouter, HTTPException, Query, Path as PathParameter
     api = APIRouter(prefix='/api/research')
 
     def serve(reader):
@@ -124,5 +139,22 @@ def router(root):
     def cases(outcome: Literal['all', 'tp', 'fp', 'fn', 'tn'] = 'all',
               page: int = Query(1, ge=1, le=10000), limit: int = Query(20, ge=1, le=100)):
         return serve(lambda base: sales_cases(base, outcome, page, limit))
+
+    @api.get('/sales-audit-v2')
+    def sales_v2():
+        return serve(sales_v2_report)
+
+    @api.get('/sales-audit-v2/cases')
+    def cases_v2(outcome: Literal['all', 'tp', 'fp', 'fn', 'tn'] = 'all',
+                 page: int = Query(1, ge=1, le=10000), limit: int = Query(20, ge=1, le=100),
+                 change: Literal['all', 'new_tp', 'lost_tp', 'new_fp', 'removed_fp'] = 'all'):
+        return serve(lambda base: sales_v2_cases(base, outcome, page, limit, change))
+
+    @api.get('/sales-audit-v2/explanation/{source_row}')
+    def explanation(source_row: int = PathParameter(..., ge=1)):
+        try:
+            return serve(lambda base: sales_v2_explanation(base, source_row))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
 
     return api

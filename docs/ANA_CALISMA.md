@@ -1,5 +1,9 @@
 # System 1 · güncel çalışma ve önceki deneyler
 
+**18 Ekim · satış denetimi V2:** miktara bağlı birim tutar bağlamı, seyrek ürün dağılımları ve eğitim içinde temsilci ayrımlı model seçimi eklendi. Ana aile Ağırlıklı dağılım CatBoost: aynı2.442 raporda üç tohum ortalama **precision %84,61 / recall %88,54 / F1 %86,49 / AP %92,75**. Birlikte%90 hedefi sağlanmadı. **Bu V1’de görülmüş test üzerinde geliştirme karşılaştırmasıdır; yeni kör test değildir.** Yeni yakalanan/kaçırılanlar ve ek/giderilen yanlış alarmlar ayrı gösterilir; ilk koşunun gerçek model katkıları doğrulanır. [V2 raporu](SALES_AUDIT_V2.md), [V2 ekranı](http://127.0.0.1:8000/satis-denetimi?version=v2). V1 ağırlıkları ve sonucu korunur.
+
+**Terfi kararı:** V1 varsayılan kaldı. V2’de recall yükseldi, precision ve AP düştü; bu genel üstünlük olarak sunulmaz.
+
 **Güncel öncelik · 18 Ekim:** kullanıcının satış departmanında ölçüm isteği için yayıncı denetim etiketli DMwR2 sales deneyi tamamlandı. Ayrı temsilcilerden 2.442 rapor / 253 pozitif testte ana precision/recall **%86,68/%85,64**; yüksek recall noktası **%67,93/%94,60**. Birlikte %90 hedefi sağlanmadı. Şirket/kaynak ve denetim yöntemi açıklanmıyor; bütün şirket geneline veya bilinmeyen etiketlere sonuç taşınmaz. [Güncel satış raporu](SALES_AUDIT_V1.md), [gösterim ekranı](http://127.0.0.1:8000/satis-denetimi). Önceki SynB2B fatura deneyi ve genel benchmark çalışmaları aşağıda ayrı korunur; başarı oranları birleştirilmez.
 
 ## Önceki satıcı fatura profili
