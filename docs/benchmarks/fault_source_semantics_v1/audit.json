@@ -1,0 +1,52 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/198/steel+plates+faults.zip",
+  "archive_sha256": "cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919",
+  "member": "Faults.NNA",
+  "member_sha256": "08994f5b0185a8e6cc22afe9910fd36834990fb1ca30852ed79012a832fbff55",
+  "uci_shape": [
+    1941,
+    34
+  ],
+  "same_feature_rows_exact": false,
+  "same_label_as_other_faults_exact": true,
+  "original_class_counts": [
+    158,
+    190,
+    391,
+    72,
+    55,
+    402,
+    673
+  ],
+  "benchmark_positive_count": 673,
+  "note": "Semantic source audit only; no fit, threshold selection or test prediction.",
+  "adbench_feature_dtype": "float64",
+  "same_feature_rows_float32": false,
+  "maximum_feature_absolute_difference": 12987685.611508729,
+  "feature_rows_allclose_rtol1e_6_atol1e_7": false,
+  "feature_transform_matches": {
+    "StandardScaler": {
+      "allclose": false,
+      "max_absolute_difference": 0.010918064436829411
+    },
+    "MinMaxScaler": {
+      "allclose": false,
+      "max_absolute_difference": 41.3675483438693
+    },
+    "RobustScaler": {
+      "allclose": false,
+      "max_absolute_difference": 216.58959451327354
+    },
+    "zscore_ddof0": {
+      "allclose_1e_9": false,
+      "max_absolute_difference": 0.010918064436829411
+    },
+    "zscore_ddof1": {
+      "allclose_1e_9": true,
+      "max_absolute_difference": 7.815970093361102e-14
+    }
+  },
+  "minimum_corresponding_column_pearson": 0.9999999999999996,
+  "benchmark_source_sha256": "ec27301f9a4cf7c5d8b22c360cf37ddb043b7fb062465723dfd8b34e2771e5dd",
+  "interpretation": "All 1941 binary labels equal the UCI Other_Faults column in row order. UCI has seven fault types, NOT healthy versus defective examples. Features are transformed in the benchmark; correlation/transformation checks recorded, exact raw features do not match."
+}

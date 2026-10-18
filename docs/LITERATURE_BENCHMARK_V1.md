@@ -1,5 +1,7 @@
 # ADBench · etiket kullanımı eşit literatür karşılaştırması V1
 
+**18 Ekim kaynak denetimi:** fault ikili etiketi, UCI'nin yedi kusur türünden `Other_Faults` sınıfıdır; diğer kusurlar negatiftir. Bu sonuç sağlam/kusurlu levha ayrımı veya fabrika satın alma hilesi değildir. [Doğrudan etiket ve özellik eşleştirmesi](FAULT_LABEL_AUDIT.md).
+
 Amaç, genel bir anomali benchmark'ında yayımlanmış temel modelleri aynı etiket bütçesiyle yeniden çalıştırıp sabit bir yöntemin ölçülebilir kazanç sağlayıp sağlamadığını sınamaktır. Hastane satın alma ve etiket bulunmayan risk kuyrukları bu deneyin hedefi değildir. Önceki deneyler değiştirilmez.
 
 ## Kaynak ve karşılaştırma hedefi

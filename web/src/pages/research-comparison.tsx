@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { PageHeader } from '@/components/layout/app-shell'
 import { LiteratureResults } from '@/components/literature-results'
+import { BenchmarkControls } from '@/components/benchmark-controls'
 import { Loadable, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -25,7 +26,8 @@ export function ResearchComparisonPage() {
   const textStudy = useApi<TextReport>('/api/research/bidcorpus')
   const [mode, setMode] = useState('group_holdout')
   return <main className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-5 p-4 md:p-7">
-    <PageHeader title="Veri setleriyle karşılaştırma" description="Öncelik: aynı etiket ve ayrım düzeninde literatür temel modelleriyle karşılaştırma. Önceki deneyler aşağıda korunur." />
+    <PageHeader title="Veri setleriyle karşılaştırma" description="Öncelik: güçlü tek modele karşı gerçek katkı ve yüksek recall’un yanlış alarm maliyeti. Önceki literatür karşılaştırması aşağıda korunur." />
+    <BenchmarkControls />
     <LiteratureResults />
     <Section title="Etiketli gerçek ihale belgeleri · BidCorpus" description="Brezilya kamu ihalelerinin yeterlilik metinleri. Uzman etiketli yedi risk işareti; 1.454 eğitim, 182 doğrulama, 182 test belgesi.">
       <Loadable state={{ ...textStudy, data: textStudy.error ? undefined : textStudy.data }}>{data => <div className="flex flex-col gap-4">

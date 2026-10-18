@@ -26,6 +26,12 @@ def literature_report(root):
     return verify_literature(root, root / 'outputs/adbench_supervised_literature_v1')
 
 
+def controls_report(root):
+    from benchmark_controls.pipeline import verify as verify_controls
+    root = Path(root)
+    return verify_controls(root, root / 'outputs/adbench_controls_v1')
+
+
 def hospital_report(root):
     root = Path(root)
     output = root / 'outputs/hospital_procurement_v1'
@@ -84,5 +90,9 @@ def router(root):
     @api.get('/literature-benchmark')
     def literature():
         return serve(literature_report)
+
+    @api.get('/benchmark-controls')
+    def controls():
+        return serve(controls_report)
 
     return api
