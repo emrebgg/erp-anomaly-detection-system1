@@ -1,0 +1,253 @@
+{
+  "version": "adbench_prospective_v1",
+  "upstream_commit": "3dac8221081e190f157d78e93bfa8867f90d0965",
+  "datasets": {
+    "Ionosphere": [
+      "18_Ionosphere.npz",
+      351,
+      32,
+      126,
+      42913,
+      "bca46cb0cfd1bf9ddef6cde5ad2215d54fb0189508d0d4c4eb98e788cad69001"
+    ],
+    "optdigits": [
+      "26_optdigits.npz",
+      5216,
+      64,
+      150,
+      197633,
+      "60de17a375a278ba220a7849727d998aa02b5e2f9fd17732a004bba28de4656e"
+    ],
+    "pendigits": [
+      "28_pendigits.npz",
+      6870,
+      16,
+      156,
+      653509,
+      "c4936b89dcdad59d303020e492f763a0f54170080d787c77497609acbb9c2d79"
+    ],
+    "SpamBase": [
+      "35_SpamBase.npz",
+      4207,
+      57,
+      1679,
+      152038,
+      "d0c46c7928e43f6496bcd06e09de0b70f6bc8143792dfa0a43f450263d254e9b"
+    ]
+  },
+  "model_seeds": [
+    1,
+    2,
+    3
+  ],
+  "split_seed": 20261018,
+  "methods": [
+    "default_RF",
+    "default_LGB",
+    "default_XGB",
+    "default_CatB",
+    "default_SVM",
+    "cat",
+    "lgb",
+    "extra",
+    "svm",
+    "selected_single",
+    "mean",
+    "stack"
+  ],
+  "primary_method": "selected_single",
+  "source_status": "Not used in previous project experiments; selected before fitting/scoring. Models/policy fixed from prior development sources. Labels used for stratification; not an air-gapped evaluator.",
+  "selection_rationale": "Radar, scanned digits, pen digits and email features. Landsat rejected because same source family as previously used satimage-2. Digit tasks related; no independence across domains claimed.",
+  "split": "One fixed grouped70/30 outer holdout per source; reserve20% of outer train groups for calibration. Approx56/14/30. SAME fit/cal/test rows across model seeds; no row-count pooling across seeds. No sample cap on these four sources.",
+  "supervision": "Fully supervised. Every method receives identical fit labels; separate calibration labels choose cutoffs only. Test labels used only for evaluation after all bundles frozen.",
+  "primary_policy": "Max pooled 5-fold exact-input-group OOF AP among four fixed members; first listed member wins ties. No calibration/test family choice. Ensemble comparisons are fixed secondary controls, not alternate winning submissions.",
+  "parameters": {
+    "CatB": {
+      "iterations": 1000,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 3
+    },
+    "LGB": {
+      "n_estimators": 600,
+      "num_leaves": 15,
+      "learning_rate": 0.03,
+      "min_child_samples": 10,
+      "colsample_bytree": 0.9
+    },
+    "ExtraTrees": {
+      "n_estimators": 400,
+      "max_features": 1.0,
+      "min_samples_leaf": 1
+    },
+    "SVM": {
+      "C": 10,
+      "kernel": "rbf",
+      "gamma": "scale",
+      "probability": true,
+      "scaling": "train-fitted StandardScaler inside each fold"
+    },
+    "meta": {
+      "class": "LogisticRegression",
+      "C": 1,
+      "max_iter": 2000
+    },
+    "crossfit": "5-fold StratifiedGroupKFold; exact input groups never split; OOF base scores fit meta learner",
+    "selection": "No search, tuning, test selection, early stopping, or seed selection"
+  },
+  "default_parameters_seed1": {
+    "RF": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": 4,
+      "oob_score": false,
+      "random_state": 1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "LGB": {
+      "boosting_type": "gbdt",
+      "class_weight": null,
+      "colsample_bytree": 1.0,
+      "importance_type": "split",
+      "learning_rate": 0.1,
+      "max_depth": -1,
+      "min_child_samples": 20,
+      "min_child_weight": 0.001,
+      "min_split_gain": 0.0,
+      "n_estimators": 100,
+      "n_jobs": 4,
+      "num_leaves": 31,
+      "objective": null,
+      "random_state": 1,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0,
+      "subsample": 1.0,
+      "subsample_for_bin": 200000,
+      "subsample_freq": 0,
+      "verbosity": -1
+    },
+    "XGB": {
+      "objective": "binary:logistic",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": null,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": null,
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": null,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": null,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": "nan",
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": null,
+      "n_jobs": 4,
+      "num_parallel_tree": null,
+      "random_state": 1,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": null,
+      "tree_method": null,
+      "validate_parameters": null,
+      "verbosity": null
+    },
+    "CatB": {
+      "thread_count": 4,
+      "verbose": false,
+      "allow_writing_files": false,
+      "random_state": 1
+    },
+    "SVM": {
+      "C": 1.0,
+      "break_ties": false,
+      "cache_size": 200,
+      "class_weight": null,
+      "coef0": 0.0,
+      "decision_function_shape": "ovr",
+      "degree": 3,
+      "gamma": "scale",
+      "kernel": "rbf",
+      "max_iter": -1,
+      "probability": true,
+      "random_state": 1,
+      "shrinking": true,
+      "tol": 0.001,
+      "verbose": false
+    }
+  },
+  "preprocessing": "Each fold and final fit has its own MinMax; SVM member adds StandardScaler. Defaults use author-wrapper configurations under current libraries, all with fold-safe transforms.",
+  "operating_points": "Probability0.5 and separately highest calibration cutoff achieving recall>=90%; ties all positive. No guaranteed test recall; no post-test adjustment.",
+  "budget": "Per model seed/source: 24 shared member fits +1 meta +5 single-default fits =29 base and1 meta. Not compute-matched to a default single learner. Selected member reported workflow cost24; optimized deployment would require20 OOF +1 refit. SVC internal probability fits excluded; actual timings retained.",
+  "primary_comparison": "Equal-weight mean across all four tasks of primary meanAP minus strongest meanAP among five reproduced defaults on same rows. Baseline reselected within each conditional paired bootstrap resample.",
+  "success_gate": "Macro AP gain>=1 percentage point, positive gain on every task, conditional paired group bootstrap95% lower>0. Fixed engineering check, not universal SOTA, not a new algorithm or direct published-table comparison.",
+  "bootstrap": {
+    "repeats": 1000,
+    "seed": 20261018,
+    "unit": "exact input group; common across model seeds; independent weights per fixed task"
+  },
+  "code_sha256": {
+    "literature_benchmark/__init__.py": "b2386bca66ce4a76663cd09dca2c26b80ffb0dfc3034825bff9b9d92c1646494",
+    "literature_benchmark/source.py": "77e25ef88a184506b70f4f796ca06bd664b885c81278b8a362608f6cf289a2ad",
+    "literature_benchmark/models.py": "36b1f93d8271f4c67d09edacd33ae5074f90d8ecea95d98a257da23bed0ecc94",
+    "literature_benchmark/metrics.py": "24982e77750da486138942c1ba47f504d8d5de64406c795cb0a4f7ed9236470a",
+    "literature_benchmark/pipeline.py": "47142204b15cab26b26c7967c2c00a4fe67a50d9b51ef9fc627c0cfd582681bc",
+    "general_benchmark/core.py": "f067d7d048079676e9159176b79f784d361fe399990a027a6fe5ff59723baeb5",
+    "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b",
+    "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193",
+    "benchmark_controls/__init__.py": "cb7026d6ca77aa833c19200c1ce45f5003ae929977e069a6299db02e8be1eb36",
+    "benchmark_controls/core.py": "97488c8c72a45d6350e03e9f62bced4e2c4fdc3622e0038b5d0bac97c53c40c9",
+    "benchmark_controls/pipeline.py": "8e3341324f0fa1862ed8ebee797c89546d7da5c5c87040bc6b2c77c0fbdeb66b",
+    "prospective_benchmark/__init__.py": "9b83eac6f918708121f8d002c806d376cfbddc02d15933f93a4494df842acb61",
+    "prospective_benchmark/source.py": "7bcff901e8631a5eaefedd67a95ba018d1092f9ef043e5e60ef8366b8355767a",
+    "prospective_benchmark/core.py": "de8011c5d6c397ab1f0c7be7139810cf921e862bb75465f0fc616f9c0f8b19d8",
+    "prospective_benchmark/pipeline.py": "40d0c874149e81af675805190f60806dd821b7934fd62a9e0a386a78d644ae13"
+  },
+  "source_sha256": {
+    "data/general_adbench/raw/18_Ionosphere.npz": "bca46cb0cfd1bf9ddef6cde5ad2215d54fb0189508d0d4c4eb98e788cad69001",
+    "data/general_adbench/raw/26_optdigits.npz": "60de17a375a278ba220a7849727d998aa02b5e2f9fd17732a004bba28de4656e",
+    "data/general_adbench/raw/28_pendigits.npz": "c4936b89dcdad59d303020e492f763a0f54170080d787c77497609acbb9c2d79",
+    "data/general_adbench/raw/35_SpamBase.npz": "d0c46c7928e43f6496bcd06e09de0b70f6bc8143792dfa0a43f450263d254e9b"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0"
+    }
+  }
+}
