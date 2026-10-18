@@ -33,6 +33,12 @@ def source_paths():
         GENERATOR_PATH, 'data/repeat_benchmark/source_features.parquet']
 
 
+def text_values(series):
+    # pandas string arrays with missing values can truncate to <U1 when dtype=str
+    # is passed directly. Materialize object values first, then infer full width.
+    return series.fillna('').to_numpy(dtype=object).astype(str)
+
+
 def source(root):
     raw = load(root / source_paths()[0])
     x = pd.read_parquet(root / source_paths()[-1]).loc[raw.transaction_id, ALL_COLUMNS]
@@ -115,7 +121,7 @@ def fresh(root, folder, seed, frozen):
 
 
 def score_cohort(root, folder, name, raw, x, frozen):
-    y, topology = raw.fraud_injected.to_numpy(int), raw.fraud_topology.fillna('').to_numpy(str)
+    y, topology = raw.fraud_injected.to_numpy(int), text_values(raw.fraud_topology)
     runs, pairs = [], []
     for seed in SEEDS:
         bundle = joblib.load(folder / f'{seed}.joblib')
@@ -179,7 +185,7 @@ def run(root, phase):
                 raise ValueError('Preserve incomplete repeat fits')
             else:
                 started = time.perf_counter()
-                bundle = fit(x.iloc[:50000], raw.fraud_injected.iloc[:50000].to_numpy(int), raw.fraud_topology.iloc[:50000].to_numpy(str), seed)
+                bundle = fit(x.iloc[:50000], raw.fraud_injected.iloc[:50000].to_numpy(int), text_values(raw.fraud_topology.iloc[:50000]), seed)
                 scores = predict(bundle, x.iloc[cal])
                 thresholds, gates = {}, {}
                 for m in METHODS:
@@ -189,7 +195,7 @@ def run(root, phase):
                 joblib.dump(bundle, path)
                 saved = {'sha256': digest(path), 'seed': seed, 'fit_seconds': time.perf_counter() - started, 'thresholds': thresholds,
                     'calibration_gates': gates, 'calibration_choice': chosen, 'test_unscored': True,
-                    'calibration_metrics': {m: evaluate(y, scores[m], thresholds[m]['precision_policy'], raw.fraud_topology.iloc[cal].to_numpy(str)) for m in METHODS}}
+                    'calibration_metrics': {m: evaluate(y, scores[m], thresholds[m]['precision_policy'], text_values(raw.fraud_topology.iloc[cal])) for m in METHODS}}
                 write(checkpoint, saved)
                 print('fit', seed, round(saved['fit_seconds'], 1), flush=True)
             artifacts.extend([path.name, checkpoint.name])

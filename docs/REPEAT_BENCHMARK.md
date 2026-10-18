@@ -27,3 +27,5 @@ Amaç, genel yüksek skorda zayıf kalan T2 yakın tutarlı tekrarları daha yü
 ```
 
 Yerel kaynak ve modeller `data/repeat_benchmark` / `outputs/repeat_benchmark_v1`; Git yalnız toplu JSON metadata içerir. Kaynak, model, kod veya plan değişirse mevcut paketin doğrulaması reddedilir; sonraki değişiklik yeni deney sürümü gerektirir.
+
+Eğitim öncesi kayıt5617960 sonrasında ilk koşu uzman hedefindeki pandas nullable-string→NumPy dönüşümünün tek harfe kısalmasını yakalayıp durdu. Ağırlık/checkpoint veya kalibrasyon/test tahmini kaydedilmedi; yeni ağ üretilmedi. Dönüşüm nesne dizisi üzerinden tam metin genişliğini koruyacak şekilde düzeltildi ve regresyon testi eklendi. İlk plan `registration_5617960.json` olarak korunarak, düzeltme eğitimden önce yeniden kaydedildi. Yöntem, split, seed ve seçim politikası değişmedi.

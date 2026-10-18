@@ -4,7 +4,7 @@ import pytest
 
 from repeat_benchmark import core
 from repeat_benchmark.features import build, EXTRA
-from repeat_benchmark.pipeline import fresh, run
+from repeat_benchmark.pipeline import fresh, run, text_values
 
 
 def raw():
@@ -13,6 +13,12 @@ def raw():
         'payment_terms_days': [30] * 5, 'supplier_bank_account': ['bank'] * 5,
         'supplier_category': ['m'] * 5, 'buyer_country': ['TR'] * 5,
         'label': [0, 1, 1, 0, 0], 'fraud_topology': ['untrusted'] * 5})
+
+
+def test_nullable_string_topology_preserves_full_target_names():
+    values = text_values(pd.Series([None, core.T2, 'T1_vendor_injection'], dtype='str'))
+    assert values.tolist() == ['', core.T2, 'T1_vendor_injection']
+    assert (values == core.T2).sum() == 1
 
 
 def test_repeat_context_excludes_labels_ids_and_timestamp_peers():
