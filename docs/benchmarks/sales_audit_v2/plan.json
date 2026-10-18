@@ -1,0 +1,218 @@
+{
+  "version": "sales_audit_v2",
+  "evaluation_status": "development_comparison_on_already_seen_v1_holdout",
+  "source_commit": "c19cb08742040b245b1c5c03069ccbe5643aff72",
+  "source_audit": {
+    "raw_rows": 401146,
+    "labelled_before_cleaning": 15732,
+    "unlabelled_rows": 385414,
+    "ambiguous_input_groups": 2,
+    "ambiguous_labelled_rows_excluded": 4,
+    "same_label_duplicate_rows_excluded": 2480,
+    "canonical_labelled_rows": 13248,
+    "canonical_fraud": 1267,
+    "canonical_ok": 11981,
+    "labelled_salespeople": 2842
+  },
+  "role_audit": {
+    "train": {
+      "rows": 7929,
+      "positives": 756,
+      "salespeople": 1704,
+      "missing_quantity": 80,
+      "missing_value": 26
+    },
+    "calibration": {
+      "rows": 2877,
+      "positives": 258,
+      "salespeople": 569,
+      "missing_quantity": 22,
+      "missing_value": 11
+    },
+    "test": {
+      "rows": 2442,
+      "positives": 253,
+      "salespeople": 569,
+      "missing_quantity": 22,
+      "missing_value": 12
+    },
+    "reference_rows": 199052,
+    "train_test_shared_salespeople": 0,
+    "train_calibration_shared_salespeople": 0,
+    "calibration_test_shared_salespeople": 0
+  },
+  "provenance": "Author-published DMwR2 sales reports with ok/fraud/unkn inspection labels. Company and inspection methodology undisclosed; no independently verified real-company or legal-fraud claim.",
+  "cleaning": "Only inspected ok/fraud targets; unknown NEVER negative. Collapse identical ID/Prod/Quant/Val reports with same label; exclude both ambiguous input groups BEFORE split; preserve all missing numeric fields.",
+  "scope": "Scores evaluate canonical INSPECTED cohort only. Nonrandom inspection selection and unknown labels prevent full401146 population precision/recall claims. Original duplicate and ambiguous counts retained.",
+  "roles": "Identical V1 salesperson-disjoint train/calibration/test. No V1 test record/label enters fitting, OOF selection, profiles or cutoff calculation. V2 design is informed by V1 results; test is NOT independent blind evidence.",
+  "features": [
+    "Prod",
+    "log_quantity",
+    "log_value",
+    "log_unit",
+    "quantity_missing",
+    "value_missing",
+    "profile_known",
+    "log_product_support",
+    "reference_log_unit",
+    "reference_log_quantity",
+    "reference_log_value",
+    "unit_log_gap",
+    "unit_abs_z",
+    "quantity_log_gap",
+    "value_log_gap",
+    "distribution_known",
+    "log_distribution_support",
+    "unit_percentile",
+    "quantity_percentile",
+    "unit_iqr_z",
+    "unit_lower_gap",
+    "unit_upper_gap",
+    "nearest_unit_gap",
+    "neighbor_unit_radius",
+    "conditional_known",
+    "log_conditional_support",
+    "conditional_unit_gap",
+    "conditional_unit_z"
+  ],
+  "context_parameters": {
+    "min_product_support": 5,
+    "min_conditional_support": 10,
+    "quantity_bins": 4,
+    "log_scale_floor": 0.1,
+    "nearest_neighbors": 10,
+    "log_round_digits": 12
+  },
+  "context": "V1 profile plus train-only per-product midrank percentiles, IQR, 5/95% tails, nearest/k-neighbor log-unit radii; support>=5. Quantity quartile-conditioned unit median/MAD requires support>=10. Low support is explicit; no global product price substitution. Unknown labels are never negatives.",
+  "primary_method": "selected_single",
+  "primary_point": "calibration_max_f1",
+  "methods": [
+    "raw_catboost",
+    "profile_catboost",
+    "distribution_catboost",
+    "recall_catboost",
+    "distribution_lightgbm",
+    "distribution_extra_trees",
+    "mean_boosting",
+    "mean_all",
+    "selected_single"
+  ],
+  "candidates": [
+    "profile_catboost",
+    "distribution_catboost",
+    "recall_catboost",
+    "distribution_lightgbm",
+    "distribution_extra_trees"
+  ],
+  "selection": "One shared seed11, three StratifiedGroupKFold training-salesperson folds. Refit ALL reference distributions and all five learners inside each fold using only fold-training salespeople. Choose highest concatenated OOF AP among five SINGLE learners, ties declared candidate order. Means are secondary and never candidates.",
+  "parameters": {
+    "catboost": {
+      "iterations": 1000,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 3,
+      "loss_function": "Logloss",
+      "thread_count": 4,
+      "verbose": false,
+      "allow_writing_files": false
+    },
+    "recall_catboost": {
+      "iterations": 1000,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 3,
+      "loss_function": "Logloss",
+      "thread_count": 4,
+      "verbose": false,
+      "allow_writing_files": false,
+      "auto_class_weights": "SqrtBalanced"
+    },
+    "lightgbm": {
+      "n_estimators": 600,
+      "learning_rate": 0.04,
+      "num_leaves": 15,
+      "min_child_samples": 25,
+      "reg_lambda": 3.0,
+      "colsample_bytree": 0.9,
+      "verbosity": -1,
+      "n_jobs": 4,
+      "deterministic": true,
+      "force_col_wise": true
+    },
+    "extra_trees": {
+      "n_estimators": 300,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "max_depth": 20,
+      "n_jobs": 4
+    },
+    "oof_folds": 3,
+    "selection_seed": 11,
+    "fold_seed": 20261020
+  },
+  "model_seeds": [
+    11,
+    22,
+    33
+  ],
+  "points": [
+    "calibration_max_f1",
+    "fixed_half",
+    "calibration_recall90",
+    "calibration_precision90"
+  ],
+  "thresholds": "Only original calibration labels: maxF1 (highest tied cutoff), fixed0.5, highest cutoff giving recall>=90%, lowest cutoff with precision>=90% (no feasible -> nextafter1; no alerts). No threshold or family selection from test.",
+  "budget": {
+    "selection_base_fits": 15,
+    "final_new_base_fits": 12,
+    "reused_v1_catboost_models": 6
+  },
+  "baseline": "All V1 raw/profile CatBoost final weights reused byte-for-byte; same source rows and each baseline calibration policy. For paired primary comparison preserve ORIGINAL V1 F1 cutoffs. Retrained profile CatBoost occurs only in OOF folds.",
+  "engineering_target": "Mean selected-single precision>=.90 and recall>=.90 at calibration maxF1 on reused holdout. Publish failure, per-seed values and paired gains/losses; not a blind or company-wide gate.",
+  "freeze": "Register code/plan before selection/training; fit+calibrate all seeds then freeze. Separate evaluate phase scores the reused test only after all models, chosen family and cutoffs are fixed. Same test across seeds, never pool counts.",
+  "bootstrap": "1000 common salesperson draws, conditional on fixed models and inspected cohort; paired differences vs V1. No refit/selection/inspection selection/product/company inference.",
+  "case_seed": 11,
+  "code_sha256": {
+    "literature_benchmark/__init__.py": "b2386bca66ce4a76663cd09dca2c26b80ffb0dfc3034825bff9b9d92c1646494",
+    "literature_benchmark/source.py": "77e25ef88a184506b70f4f796ca06bd664b885c81278b8a362608f6cf289a2ad",
+    "literature_benchmark/models.py": "36b1f93d8271f4c67d09edacd33ae5074f90d8ecea95d98a257da23bed0ecc94",
+    "literature_benchmark/metrics.py": "24982e77750da486138942c1ba47f504d8d5de64406c795cb0a4f7ed9236470a",
+    "literature_benchmark/pipeline.py": "47142204b15cab26b26c7967c2c00a4fe67a50d9b51ef9fc627c0cfd582681bc",
+    "general_benchmark/core.py": "f067d7d048079676e9159176b79f784d361fe399990a027a6fe5ff59723baeb5",
+    "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b",
+    "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193",
+    "benchmark_controls/__init__.py": "cb7026d6ca77aa833c19200c1ce45f5003ae929977e069a6299db02e8be1eb36",
+    "benchmark_controls/core.py": "97488c8c72a45d6350e03e9f62bced4e2c4fdc3622e0038b5d0bac97c53c40c9",
+    "benchmark_controls/pipeline.py": "8e3341324f0fa1862ed8ebee797c89546d7da5c5c87040bc6b2c77c0fbdeb66b",
+    "sales_audit/__init__.py": "939a43d81017de36327ddff9b0c4942d3d3fb42415cb8f7d1015eae3fd883268",
+    "sales_audit/source.py": "c6c74d29e09a8e11ac188647f7be67a5533980ef3a0f00fe0cc10731286bb37e",
+    "sales_audit/core.py": "559316990fe6eeb18d54ef2f29d5b7822d6775c944eace1a8c92890d597ac570",
+    "sales_audit/metrics.py": "86a44e4b11911e45ca7366a7ecf0fc862e17c89600d4ae2617e5dc56e6febabb",
+    "sales_audit/pipeline.py": "0d7948bae3a908c9e2e1c7b19653ee5b80e67b397b2ce14ca82098a5d3106911",
+    "sales_audit_v2/__init__.py": "a9131a1813732cde4b850552739b72128d268671cafc3363448fcbb06401cf07",
+    "sales_audit_v2/context.py": "dc157d33292050f2b6777beaa5f503ae41792c96bb2beedd14afc30a856719f7",
+    "sales_audit_v2/core.py": "3e87957d9b9b8a0c1ec50554ff0bc9c67e63956ed3940918e0788f38750bd729",
+    "sales_audit_v2/metrics.py": "e3637be28be90edd1f9b01a215771706a770f902f7f91ff389469f9d06da74ee",
+    "sales_audit_v2/pipeline.py": "5bdb26cb7d38527ccd2dfd0dd0b3c801347446bb248b1730221287e6097693d2"
+  },
+  "source_sha256": {
+    "data/sales_audit/raw/sales.RData": "a79706f38bcd4c50c21f6f837dbc72f5b85620a465059daf5470c6d8cc6af543",
+    "data/sales_audit/raw/sales.Rd": "b965d0841794e1903c566234cc5cf0e716b82839870063a0a62abc0b9d6deeca",
+    "data/sales_audit/raw/DESCRIPTION": "e31921d11b2667e968ca829a4671a75f2d2dd3d16c6d1b33ec2b62a039b93abb",
+    "outputs/sales_audit_v1/manifest.json": "3f581c2a3c9692757972f3ae00247e69663469b4970812d711bb832a40aea93e",
+    "outputs/sales_audit_v1/11.joblib": "480d4cecc17c1d112d961133dbb389fb98f962a122da39a32b28b23698bc5c2f",
+    "outputs/sales_audit_v1/22.joblib": "8fb18bbe2b40ef4f57f75d658a7462c261d5c4442dcdb38147a0938a7227bd92",
+    "outputs/sales_audit_v1/33.joblib": "e99682efcb6ea0cd6cd0d5ca26859e2d3041def617143a5f239786224255453f"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0",
+      "joblib": "1.6.0"
+    }
+  }
+}
