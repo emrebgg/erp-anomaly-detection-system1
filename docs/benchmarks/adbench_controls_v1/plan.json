@@ -1,0 +1,161 @@
+{
+  "version": "adbench_controls_v1",
+  "datasets": {
+    "fault": [
+      "12_fault.npz",
+      1941,
+      27,
+      673,
+      192040,
+      "ec27301f9a4cf7c5d8b22c360cf37ddb043b7fb062465723dfd8b34e2771e5dd"
+    ],
+    "PageBlocks": [
+      "27_PageBlocks.npz",
+      5393,
+      10,
+      510,
+      102998,
+      "10a9b4d5bb5d3b9083caab4c4062f665610eada703c3d927bf7c34b1f2d0d223"
+    ],
+    "Wilt": [
+      "44_Wilt.npz",
+      4819,
+      5,
+      257,
+      134531,
+      "c70b72aa611ec87b20efb400943ef3ce4f8bf7aa58fcef825fbd28cc5cee3cc9"
+    ]
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "methods": [
+    "cat",
+    "lgb",
+    "extra",
+    "svm",
+    "selected_member",
+    "tuned_cat",
+    "tuned_lgb",
+    "tuned_best",
+    "mean",
+    "stack"
+  ],
+  "primary_method": "stack",
+  "primary_dataset": "fault",
+  "primary_comparator": "tuned_best",
+  "primary_metric": "average_precision",
+  "status": "development; source data and outer holdouts already seen in literature V1; NOT a new confirmatory or blind test",
+  "split": "Same group_holdout outer70/30 as V1. Reserve20% of outer train input groups for calibration (seed+1000). All methods fit only remaining approx56% of source, calibrate approx14%, test approx30%. No calibration refit.",
+  "supervision": "Fully supervised; all methods use identical fit rows and inner folds; calibration labels used only for cutoffs.",
+  "preprocessing": "Raw source features; MinMax fitted inside each inner fold and final fit. SVM additionally has train-fitted StandardScaler.",
+  "fixed_member_parameters": {
+    "CatB": {
+      "iterations": 1000,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 3
+    },
+    "LGB": {
+      "n_estimators": 600,
+      "num_leaves": 15,
+      "learning_rate": 0.03,
+      "min_child_samples": 10,
+      "colsample_bytree": 0.9
+    },
+    "ExtraTrees": {
+      "n_estimators": 400,
+      "max_features": 1.0,
+      "min_samples_leaf": 1
+    },
+    "SVM": {
+      "C": 10,
+      "kernel": "rbf",
+      "gamma": "scale",
+      "probability": true,
+      "scaling": "train-fitted StandardScaler inside each fold"
+    },
+    "meta": {
+      "class": "LogisticRegression",
+      "C": 1,
+      "max_iter": 2000
+    },
+    "crossfit": "5-fold StratifiedGroupKFold; exact input groups never split; OOF base scores fit meta learner",
+    "selection": "No search, tuning, test selection, early stopping, or seed selection"
+  },
+  "grid_overrides": {
+    "cat": [
+      {},
+      {
+        "depth": 4
+      },
+      {
+        "depth": 8
+      },
+      {
+        "l2_leaf_reg": 10
+      }
+    ],
+    "lgb": [
+      {},
+      {
+        "num_leaves": 31
+      },
+      {
+        "num_leaves": 63,
+        "min_child_samples": 20
+      },
+      {
+        "n_estimators": 1000,
+        "learning_rate": 0.02
+      }
+    ]
+  },
+  "selection": "Max pooled five-fold group OOF AP on FIT rows only; first candidate wins ties. Fixed member selector and tuned family selector also use FIT OOF AP only.",
+  "budget": {
+    "per_family_base_fit_cap": 24,
+    "tuned_family_actual": 21,
+    "stack_base_fits": 24,
+    "stack_meta_fits": 1,
+    "pooled_tuned_best_base_fits": 42,
+    "definition": "Bounded estimator-fit allocation, NOT equal CPU time. Four candidates x five folds + one selected refit per tuned family. SVC internal probability fitting excluded from base-fit count. Timings include fit and OOF prediction, serial four-thread estimators. Shared fits counted per standalone path, not duplicated in actual run."
+  },
+  "operating_points": {
+    "fixed": 0.5,
+    "calibrated": "Highest calibration threshold giving recall>=.90; ties all flagged. Calibration target is not a guaranteed test recall. Each method gets its own threshold; no test optimization."
+  },
+  "stack": "Same fixed four members for single-member ablation, equal probability mean and OOF LogisticRegression(C1) stacking; shared fitted weights and OOF predictions. No weights or variants selected on outer test.",
+  "inference": "Descriptive conditional paired group bootstrap1000 seed20261018; no confirmatory success gate or universal superiority claim. Report all three datasets, ten methods and seeds, including negatives.",
+  "code_sha256": {
+    "literature_benchmark/__init__.py": "b2386bca66ce4a76663cd09dca2c26b80ffb0dfc3034825bff9b9d92c1646494",
+    "literature_benchmark/source.py": "77e25ef88a184506b70f4f796ca06bd664b885c81278b8a362608f6cf289a2ad",
+    "literature_benchmark/models.py": "36b1f93d8271f4c67d09edacd33ae5074f90d8ecea95d98a257da23bed0ecc94",
+    "literature_benchmark/metrics.py": "24982e77750da486138942c1ba47f504d8d5de64406c795cb0a4f7ed9236470a",
+    "literature_benchmark/pipeline.py": "47142204b15cab26b26c7967c2c00a4fe67a50d9b51ef9fc627c0cfd582681bc",
+    "general_benchmark/core.py": "f067d7d048079676e9159176b79f784d361fe399990a027a6fe5ff59723baeb5",
+    "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b",
+    "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193",
+    "benchmark_controls/__init__.py": "cb7026d6ca77aa833c19200c1ce45f5003ae929977e069a6299db02e8be1eb36",
+    "benchmark_controls/core.py": "97488c8c72a45d6350e03e9f62bced4e2c4fdc3622e0038b5d0bac97c53c40c9",
+    "benchmark_controls/pipeline.py": "8e3341324f0fa1862ed8ebee797c89546d7da5c5c87040bc6b2c77c0fbdeb66b"
+  },
+  "source_sha256": {
+    "data/general_adbench/raw/12_fault.npz": "ec27301f9a4cf7c5d8b22c360cf37ddb043b7fb062465723dfd8b34e2771e5dd",
+    "data/general_adbench/raw/27_PageBlocks.npz": "10a9b4d5bb5d3b9083caab4c4062f665610eada703c3d927bf7c34b1f2d0d223",
+    "data/general_adbench/raw/44_Wilt.npz": "c70b72aa611ec87b20efb400943ef3ce4f8bf7aa58fcef825fbd28cc5cee3cc9"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0",
+      "xgboost": "3.4.1",
+      "joblib": "1.6.0"
+    }
+  }
+}
