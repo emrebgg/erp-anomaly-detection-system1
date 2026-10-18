@@ -72,3 +72,77 @@ Plan/toplulaştırılmış kanıtlar `docs/benchmarks/learner_benchmark_v1/`,
 tam kaynak/ağırlık/skorlar yalnız yerel `outputs/learner_benchmark_v1/`
 altındadır. Yeni eşiklerin, aile seçiminin veya test sonuçlarının değiştirilmesi
 mevcut dondurulmuş paketin doğrulamasını bozar; yeni araştırma yeni sürüm gerektirir.
+
+## Dondurulmuş sonuçlar · 18 Ekim 2026
+
+Önkayıt **1fd331d**, dokuz model/aile dondurma **8b9c92e**, bağımsız eşik
+dondurma **32680c6** commitlerinde kaydedildi. Yeni test ağları son dondurmadan
+sonra üretildi. Altı yeni CPU öğrenicisinin tamamında gerçek ağaç/tur sayısı
+1.000 olarak doğrulandı; üç CatBoost referans dosyası önceki ağırlıklarla
+bayt düzeyinde aynıdır.
+
+Geliştirme AP ortalamaları: CatBoost **%98,1269**, LGBM **%98,0255**,
+XGB **%98,0153**. Önceden belirlenen kuralla **CatBoost** seçildi.
+Yeni doğrulama ve test sonuçları bu aile seçimini değiştirmedi.
+
+| Yeni test / ana precision profili | Precision | Recall | F1 | AP | T2 recall |
+|---|---:|---:|---:|---:|---:|
+| Seçilen CatBoost / kontrol | %93,4749 | %91,4222 | %92,4354 | %98,2127 | %69,1111 |
+| LightGBM | %93,1812 | %91,1630 | %92,1599 | %98,0648 | %67,8889 |
+| XGBoost | %93,1140 | %91,0222 | %92,0555 | %98,0185 | %67,7778 |
+
+| Aynı yeni test / doğrulamada toplam recall≥%95 profili | Precision | Recall | T2 recall |
+|---|---:|---:|---:|
+| Seçilen CatBoost / kontrol | %88,2855 | %95,0815 | %83,9630 |
+| LightGBM | %87,6632 | %95,1704 | %83,4815 |
+| XGBoost | %87,4039 | %95,0889 | %83,6667 |
+
+Değerler üç test ağını ve üç model tohumunu eşit ağırlıklandırır. XGB'nin
+tam örneklemli deterministik ayarlarında tohumlar aynı tahminleri verir;
+aynı işlemlerin üç bağımsız yeniden gözlemi değildir. AP profil değişiminden
+etkilenmez; yalnız alarm eşiği değişir. LGBM'nin yüksek recall profilindeki
+küçük recall farkı testten aile seçmek için kullanılmadı.
+
+| Yeni ağ | CatBoost ana P / R | CatBoost yüksek recall P / R |
+|---|---:|---:|
+| 2026101853 | %92,97 / %91,69 | %87,78 / %95,11 |
+| 2026101854 | %93,52 / %91,07 | %88,15 / %95,22 |
+| 2026101855 | %93,93 / %91,51 | %88,93 / %94,91 |
+
+Ana profilin üç ağında da ortalama P/R≥%90 sağlandı. Ancak yeni aile
+seçilmediği ve kontrole göre kazanç bulunmadığı için **öğrenici üstünlüğü
+hipotezi başarısızdır**. Seçilen aile kontrolün kendisi olduğundan fark ve
+eşli fark aralığı sıfırdır; bu, genel performans belirsizliğinin sıfır olduğu
+anlamına gelmez. Yakın tekrarlar ana profilde hâlâ belirgin açık oluşturur.
+
+Yalnız model tohumu11 ve 300.000 farklı işlemde ana profil **4.092 TP /
+274 FP / 408 FN**; yüksek recall profili **4.272 TP / 545 FP / 228 FN** verdi.
+Aynı modellerde eşik değişikliği **180 ek pozitif / 271 ek yanlış alarm**
+getirdi. Bu sayılar üç model tohumu toplanarak üretilmedi. Önceki deneylerin
+farklı test ağlarındaki P/R değerleriyle doğrudan artış/azalış sonucu çıkarılmaz.
+
+## Canlı inceleme ve karar
+
+`/karsilastirmalar` sayfasının ilk kartı bu deneyi gösterir. İki profil seçimi
+hem tabloyu hem işlem kuyruğunu hem açıklamanın eşiklerini birlikte değiştirir.
+Kuyruk model tohumu11 içindir. Alarmlar, yanlış alarmlar, kaçırılanlar,
+yeni/kaybedilen tespitler, ek/azalan yanlış alarmlar ve yakın tekrarlar ayrı
+görülür. Seçilen aile kontrolün kendisi olduğundan fark kuyrukları boştur;
+bu, kayıt eksikliği değildir.
+
+Bir işleme **İncele** ile girilince üç modelin skoru, eşiği ve ayrı yerleşik
+TreeSHAP açıklaması açılır. Her açıklama 74 girdi ve başlangıç değeriyle ham
+log-odds skorunu yeniden kurar; sigmoid çıktısı kayıtlı skorla doğrulanır.
+CatBoost/LGBM için toplama toleransı 1e-7, XGB'nin float32 çıktısı için
+2e-4'tür; gerçek hata ve kullanılan tolerans ekranda gösterilir. Ayrıca skor
+dönüşümünün en çok1e-6, kayıtlı skorla en çok1e-7 farkına izin verilir.
+Başlangıç değeri ham log-odds temel değeridir; marj eşiği veya gerçek hile
+olasılığı değildir. Çoklu/tekrarlanan işlem satırıyla açıklama reddedilir.
+Etiket/senaryo yalnız denetim sonucunu değerlendirmeye yarar, gerekçe üretmez.
+
+Üretimdeki V3 ve eski çalışmalar korunur. Sonraki model araştırmasının
+önceliği yalnız yeni kütüphane eklemek değil, eğitim/geliştirme tarafında
+yakın tekrar ile geçerli tekrarlanan faturanın ayrımını sınayan önceden
+ilan edilmiş kayıp/örnekleme/birleşim deneyleridir. Böyle bir aday için
+yine başka görülmemiş test ağları gerekir. Gerçek satış veya ERP başarısı
+ayrıca uygun etiketli gerçek alan verisiyle ölçülmelidir.

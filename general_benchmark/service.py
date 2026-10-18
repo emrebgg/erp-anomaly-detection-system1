@@ -89,6 +89,11 @@ def matched_report(root):
     return read(root)
 
 
+def learner_report(root):
+    from learner_benchmark.pipeline import verify as read
+    return read(root)
+
+
 def repeat_cases(root, cohort, outcome, page, limit):
     from repeat_benchmark.service import cases
     return cases(root, cohort, outcome, page, limit)
@@ -181,6 +186,29 @@ def router(root):
     @api.get('/matched-repeat')
     def matched():
         return serve(matched_report)
+
+    @api.get('/learner-benchmark')
+    def learners():
+        return serve(learner_report)
+
+    @api.get('/learner-benchmark/cases')
+    def learner_rows(cohort: int = Query(2026101853, ge=1), point: Literal['precision92', 'pooled_recall95'] = 'precision92',
+                     change: Literal['all', 'flagged', 'fp', 'fn', 'new_tp', 'lost_tp', 'new_fp', 'removed_fp', 't2'] = 'flagged',
+                     page: int = Query(1, ge=1, le=10000), limit: int = Query(10, ge=1, le=100)):
+        from learner_benchmark.service import cases as read
+        try:
+            return serve(lambda base: read(base, cohort, point, change, page, limit))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @api.get('/learner-benchmark/explanation/{cohort}/{identity}')
+    def learner_reason(cohort: int = PathParameter(..., ge=1), identity: str = PathParameter(..., max_length=100),
+                       point: Literal['precision92', 'pooled_recall95'] = 'precision92'):
+        from learner_benchmark.service import explanation as read
+        try:
+            return serve(lambda base: read(base, cohort, identity, point))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
 
     @api.get('/matched-repeat/cases')
     def matched_rows(cohort: int = Query(2026101841, ge=1),

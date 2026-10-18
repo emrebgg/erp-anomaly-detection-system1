@@ -1,0 +1,2673 @@
+{
+  "version": "learner_benchmark_v1",
+  "selected_family": "catboost",
+  "model_seeds": [
+    11,
+    22,
+    33
+  ],
+  "train_rows": 360000,
+  "selection_rows": 200000,
+  "independent_calibration_rows": 200000,
+  "cohorts": [
+    {
+      "seed": 2026101853,
+      "rows": 100000,
+      "positives": 1500,
+      "runs": [
+        {
+          "seed": 11,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9811400870846126,
+                "pr_auc_trapezoid": 0.981134578077371,
+                "roc_auc": 0.9996571505922165,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9309637730690362,
+                "recall": 0.908,
+                "f1": 0.9193385082686466,
+                "review_fraction": 0.01463,
+                "tp": 1362,
+                "fp": 101,
+                "fn": 138,
+                "tn": 98399,
+                "threshold": 0.47190252693317847,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 279,
+                    "recall": 0.93
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 200,
+                    "recall": 0.6666666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9790673491452001,
+                "pr_auc_trapezoid": 0.979061409069291,
+                "roc_auc": 0.9996053333333333,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9272108843537415,
+                "recall": 0.9086666666666666,
+                "f1": 0.9178451178451178,
+                "review_fraction": 0.0147,
+                "tp": 1363,
+                "fp": 107,
+                "fn": 137,
+                "tn": 98393,
+                "threshold": 0.446062990225138,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 280,
+                    "recall": 0.9333333333333333
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 201,
+                    "recall": 0.67
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 282,
+                    "recall": 0.94
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9781654888011941,
+                "pr_auc_trapezoid": 0.9781593118683879,
+                "roc_auc": 0.9995854145516074,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9262798634812287,
+                "recall": 0.9046666666666666,
+                "f1": 0.9153456998313659,
+                "review_fraction": 0.01465,
+                "tp": 1357,
+                "fp": 108,
+                "fn": 143,
+                "tn": 98392,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 280,
+                    "recall": 0.9333333333333333
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 194,
+                    "recall": 0.6466666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9811400870846126,
+                "pr_auc_trapezoid": 0.981134578077371,
+                "roc_auc": 0.9996571505922165,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8839950372208437,
+                "recall": 0.95,
+                "f1": 0.9158097686375323,
+                "review_fraction": 0.01612,
+                "tp": 1425,
+                "fp": 187,
+                "fn": 75,
+                "tn": 98313,
+                "threshold": 0.2612735354564552,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 286,
+                    "recall": 0.9533333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 252,
+                    "recall": 0.84
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9790673491452001,
+                "pr_auc_trapezoid": 0.979061409069291,
+                "roc_auc": 0.9996053333333333,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8676021964612569,
+                "recall": 0.948,
+                "f1": 0.9060210258043964,
+                "review_fraction": 0.01639,
+                "tp": 1422,
+                "fp": 217,
+                "fn": 78,
+                "tn": 98283,
+                "threshold": 0.1790895658971405,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 288,
+                    "recall": 0.96
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 243,
+                    "recall": 0.81
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 291,
+                    "recall": 0.97
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9781654888011941,
+                "pr_auc_trapezoid": 0.9781593118683879,
+                "roc_auc": 0.9995854145516074,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8646844660194175,
+                "recall": 0.95,
+                "f1": 0.9053367217280813,
+                "review_fraction": 0.01648,
+                "tp": 1425,
+                "fp": 223,
+                "fn": 75,
+                "tn": 98277,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 248,
+                    "recall": 0.8266666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9813749937084929,
+                "pr_auc_trapezoid": 0.9813695761619325,
+                "roc_auc": 0.9996591133671743,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9296246648793566,
+                "recall": 0.9246666666666666,
+                "f1": 0.9271390374331551,
+                "review_fraction": 0.01492,
+                "tp": 1387,
+                "fp": 105,
+                "fn": 113,
+                "tn": 98395,
+                "threshold": 0.44732522900451216,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 285,
+                    "recall": 0.95
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 217,
+                    "recall": 0.7233333333333334
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 285,
+                    "recall": 0.95
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9797545845967397,
+                "pr_auc_trapezoid": 0.9797488065433576,
+                "roc_auc": 0.9996219966159053,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9216745442268738,
+                "recall": 0.91,
+                "f1": 0.9158000670915801,
+                "review_fraction": 0.01481,
+                "tp": 1365,
+                "fp": 116,
+                "fn": 135,
+                "tn": 98384,
+                "threshold": 0.45299366236368804,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 282,
+                    "recall": 0.94
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 201,
+                    "recall": 0.67
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 282,
+                    "recall": 0.94
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9781654888011941,
+                "pr_auc_trapezoid": 0.9781593118683879,
+                "roc_auc": 0.9995854145516074,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9262798634812287,
+                "recall": 0.9046666666666666,
+                "f1": 0.9153456998313659,
+                "review_fraction": 0.01465,
+                "tp": 1357,
+                "fp": 108,
+                "fn": 143,
+                "tn": 98392,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 280,
+                    "recall": 0.9333333333333333
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 194,
+                    "recall": 0.6466666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9813749937084929,
+                "pr_auc_trapezoid": 0.9813695761619325,
+                "roc_auc": 0.9996591133671743,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.872782874617737,
+                "recall": 0.9513333333333334,
+                "f1": 0.9103668261562999,
+                "review_fraction": 0.01635,
+                "tp": 1427,
+                "fp": 208,
+                "fn": 73,
+                "tn": 98292,
+                "threshold": 0.23828361339579418,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 288,
+                    "recall": 0.96
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 252,
+                    "recall": 0.84
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9797545845967397,
+                "pr_auc_trapezoid": 0.9797488065433576,
+                "roc_auc": 0.9996219966159053,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8759259259259259,
+                "recall": 0.946,
+                "f1": 0.9096153846153846,
+                "review_fraction": 0.0162,
+                "tp": 1419,
+                "fp": 201,
+                "fn": 81,
+                "tn": 98299,
+                "threshold": 0.19826261219623437,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 242,
+                    "recall": 0.8066666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9781654888011941,
+                "pr_auc_trapezoid": 0.9781593118683879,
+                "roc_auc": 0.9995854145516074,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8646844660194175,
+                "recall": 0.95,
+                "f1": 0.9053367217280813,
+                "review_fraction": 0.01648,
+                "tp": 1425,
+                "fp": 223,
+                "fn": 75,
+                "tn": 98277,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 248,
+                    "recall": 0.8266666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9815191995681881,
+                "pr_auc_trapezoid": 0.9815138773119375,
+                "roc_auc": 0.9996577597292724,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9285232636547539,
+                "recall": 0.918,
+                "f1": 0.9232316459939659,
+                "review_fraction": 0.01483,
+                "tp": 1377,
+                "fp": 106,
+                "fn": 123,
+                "tn": 98394,
+                "threshold": 0.4488090951714732,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 281,
+                    "recall": 0.9366666666666666
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 211,
+                    "recall": 0.7033333333333334
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 285,
+                    "recall": 0.95
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9794469726644711,
+                "pr_auc_trapezoid": 0.9794411632270796,
+                "roc_auc": 0.9996098815566836,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9294520547945205,
+                "recall": 0.9046666666666666,
+                "f1": 0.9168918918918918,
+                "review_fraction": 0.0146,
+                "tp": 1357,
+                "fp": 103,
+                "fn": 143,
+                "tn": 98397,
+                "threshold": 0.476783411578533,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 281,
+                    "recall": 0.9366666666666666
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 194,
+                    "recall": 0.6466666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 282,
+                    "recall": 0.94
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9781654888011941,
+                "pr_auc_trapezoid": 0.9781593118683879,
+                "roc_auc": 0.9995854145516074,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9262798634812287,
+                "recall": 0.9046666666666666,
+                "f1": 0.9153456998313659,
+                "review_fraction": 0.01465,
+                "tp": 1357,
+                "fp": 108,
+                "fn": 143,
+                "tn": 98392,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 280,
+                    "recall": 0.9333333333333333
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 194,
+                    "recall": 0.6466666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9815191995681881,
+                "pr_auc_trapezoid": 0.9815138773119375,
+                "roc_auc": 0.9996577597292724,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8766114180478821,
+                "recall": 0.952,
+                "f1": 0.912751677852349,
+                "review_fraction": 0.01629,
+                "tp": 1428,
+                "fp": 201,
+                "fn": 72,
+                "tn": 98299,
+                "threshold": 0.23165245836902126,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 286,
+                    "recall": 0.9533333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 255,
+                    "recall": 0.85
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9794469726644711,
+                "pr_auc_trapezoid": 0.9794411632270796,
+                "roc_auc": 0.9996098815566836,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8681652490886999,
+                "recall": 0.9526666666666667,
+                "f1": 0.9084551811824538,
+                "review_fraction": 0.01646,
+                "tp": 1429,
+                "fp": 217,
+                "fn": 71,
+                "tn": 98283,
+                "threshold": 0.1805333250661935,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 289,
+                    "recall": 0.9633333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 249,
+                    "recall": 0.83
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 291,
+                    "recall": 0.97
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9781654888011941,
+                "pr_auc_trapezoid": 0.9781593118683879,
+                "roc_auc": 0.9995854145516074,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8646844660194175,
+                "recall": 0.95,
+                "f1": 0.9053367217280813,
+                "review_fraction": 0.01648,
+                "tp": 1425,
+                "fp": 223,
+                "fn": 75,
+                "tn": 98277,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 248,
+                    "recall": 0.8266666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "mean_metrics": {
+        "precision92": {
+          "catboost": {
+            "precision": 0.9297039005343822,
+            "recall": 0.9168888888888889,
+            "f1": 0.9232363972319225,
+            "average_precision": 0.9813447601204311,
+            "review_fraction": 0.014793333333333334
+          },
+          "lightgbm": {
+            "precision": 0.9261124944583786,
+            "recall": 0.9077777777777777,
+            "f1": 0.9168456922761966,
+            "average_precision": 0.9794229688021369,
+            "review_fraction": 0.014703333333333334
+          },
+          "xgboost": {
+            "precision": 0.9262798634812287,
+            "recall": 0.9046666666666666,
+            "f1": 0.9153456998313659,
+            "average_precision": 0.9781654888011942,
+            "review_fraction": 0.014650000000000002
+          }
+        },
+        "pooled_recall95": {
+          "catboost": {
+            "precision": 0.8777964432954876,
+            "recall": 0.9511111111111111,
+            "f1": 0.9129760908820604,
+            "average_precision": 0.9813447601204311,
+            "review_fraction": 0.01625333333333333
+          },
+          "lightgbm": {
+            "precision": 0.8705644571586276,
+            "recall": 0.9488888888888889,
+            "f1": 0.9080305305340782,
+            "average_precision": 0.9794229688021369,
+            "review_fraction": 0.01635
+          },
+          "xgboost": {
+            "precision": 0.8646844660194176,
+            "recall": 0.9499999999999998,
+            "f1": 0.9053367217280813,
+            "average_precision": 0.9781654888011942,
+            "review_fraction": 0.01648
+          }
+        }
+      },
+      "t2_recall": {
+        "precision92": {
+          "catboost": 0.6977777777777779,
+          "lightgbm": 0.6622222222222223,
+          "xgboost": 0.6466666666666666
+        },
+        "pooled_recall95": {
+          "catboost": 0.8433333333333333,
+          "lightgbm": 0.8155555555555556,
+          "xgboost": 0.8266666666666667
+        }
+      }
+    },
+    {
+      "seed": 2026101854,
+      "rows": 100000,
+      "positives": 1500,
+      "runs": [
+        {
+          "seed": 11,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9813950651895775,
+                "pr_auc_trapezoid": 0.9813897386785714,
+                "roc_auc": 0.9996503485617597,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9365954514128187,
+                "recall": 0.906,
+                "f1": 0.9210437139952559,
+                "review_fraction": 0.01451,
+                "tp": 1359,
+                "fp": 92,
+                "fn": 141,
+                "tn": 98408,
+                "threshold": 0.47190252693317847,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 280,
+                    "recall": 0.9333333333333333
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 194,
+                    "recall": 0.6466666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 285,
+                    "recall": 0.95
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9799938550239319,
+                "pr_auc_trapezoid": 0.9799882190499658,
+                "roc_auc": 0.9996096920473775,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9327445652173914,
+                "recall": 0.9153333333333333,
+                "f1": 0.923956931359354,
+                "review_fraction": 0.01472,
+                "tp": 1373,
+                "fp": 99,
+                "fn": 127,
+                "tn": 98401,
+                "threshold": 0.446062990225138,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 205,
+                    "recall": 0.6833333333333333
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9803340756027478,
+                "pr_auc_trapezoid": 0.9803285228011324,
+                "roc_auc": 0.9996157969543147,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9289099526066351,
+                "recall": 0.9146666666666666,
+                "f1": 0.9217332885455156,
+                "review_fraction": 0.01477,
+                "tp": 1372,
+                "fp": 105,
+                "fn": 128,
+                "tn": 98395,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 206,
+                    "recall": 0.6866666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9813950651895775,
+                "pr_auc_trapezoid": 0.9813897386785714,
+                "roc_auc": 0.9996503485617597,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8852357320099256,
+                "recall": 0.9513333333333334,
+                "f1": 0.9170951156812339,
+                "review_fraction": 0.01612,
+                "tp": 1427,
+                "fp": 185,
+                "fn": 73,
+                "tn": 98315,
+                "threshold": 0.2612735354564552,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 248,
+                    "recall": 0.8266666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 289,
+                    "recall": 0.9633333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9799938550239319,
+                "pr_auc_trapezoid": 0.9799882190499658,
+                "roc_auc": 0.9996096920473775,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.874390243902439,
+                "recall": 0.956,
+                "f1": 0.913375796178344,
+                "review_fraction": 0.0164,
+                "tp": 1434,
+                "fp": 206,
+                "fn": 66,
+                "tn": 98294,
+                "threshold": 0.1790895658971405,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 291,
+                    "recall": 0.97
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 253,
+                    "recall": 0.8433333333333334
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9803340756027478,
+                "pr_auc_trapezoid": 0.9803285228011324,
+                "roc_auc": 0.9996157969543147,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8743872549019608,
+                "recall": 0.9513333333333334,
+                "f1": 0.9112388250319284,
+                "review_fraction": 0.01632,
+                "tp": 1427,
+                "fp": 205,
+                "fn": 73,
+                "tn": 98295,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 248,
+                    "recall": 0.8266666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 289,
+                    "recall": 0.9633333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9818259064672198,
+                "pr_auc_trapezoid": 0.9818206983947408,
+                "roc_auc": 0.9996591878172588,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9358361774744027,
+                "recall": 0.914,
+                "f1": 0.9247892074198989,
+                "review_fraction": 0.01465,
+                "tp": 1371,
+                "fp": 94,
+                "fn": 129,
+                "tn": 98406,
+                "threshold": 0.44732522900451216,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 282,
+                    "recall": 0.94
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 203,
+                    "recall": 0.6766666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 286,
+                    "recall": 0.9533333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9808392869305136,
+                "pr_auc_trapezoid": 0.9808338575301964,
+                "roc_auc": 0.9996307478849407,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9322493224932249,
+                "recall": 0.9173333333333333,
+                "f1": 0.924731182795699,
+                "review_fraction": 0.01476,
+                "tp": 1376,
+                "fp": 100,
+                "fn": 124,
+                "tn": 98400,
+                "threshold": 0.45299366236368804,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 207,
+                    "recall": 0.69
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 285,
+                    "recall": 0.95
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9803340756027478,
+                "pr_auc_trapezoid": 0.9803285228011324,
+                "roc_auc": 0.9996157969543147,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9289099526066351,
+                "recall": 0.9146666666666666,
+                "f1": 0.9217332885455156,
+                "review_fraction": 0.01477,
+                "tp": 1372,
+                "fp": 105,
+                "fn": 128,
+                "tn": 98395,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 206,
+                    "recall": 0.6866666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9818259064672198,
+                "pr_auc_trapezoid": 0.9818206983947408,
+                "roc_auc": 0.9996591878172588,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8804682686383241,
+                "recall": 0.9526666666666667,
+                "f1": 0.915145693243676,
+                "review_fraction": 0.01623,
+                "tp": 1429,
+                "fp": 194,
+                "fn": 71,
+                "tn": 98306,
+                "threshold": 0.23828361339579418,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 251,
+                    "recall": 0.8366666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 288,
+                    "recall": 0.96
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9808392869305136,
+                "pr_auc_trapezoid": 0.9808338575301964,
+                "roc_auc": 0.9996307478849407,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8800738007380073,
+                "recall": 0.954,
+                "f1": 0.9155470249520153,
+                "review_fraction": 0.01626,
+                "tp": 1431,
+                "fp": 195,
+                "fn": 69,
+                "tn": 98305,
+                "threshold": 0.19826261219623437,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 252,
+                    "recall": 0.84
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 289,
+                    "recall": 0.9633333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9803340756027478,
+                "pr_auc_trapezoid": 0.9803285228011324,
+                "roc_auc": 0.9996157969543147,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8743872549019608,
+                "recall": 0.9513333333333334,
+                "f1": 0.9112388250319284,
+                "review_fraction": 0.01632,
+                "tp": 1427,
+                "fp": 205,
+                "fn": 73,
+                "tn": 98295,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 248,
+                    "recall": 0.8266666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 289,
+                    "recall": 0.9633333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9814475406560274,
+                "pr_auc_trapezoid": 0.9814422209858618,
+                "roc_auc": 0.9996523451776649,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9331514324693042,
+                "recall": 0.912,
+                "f1": 0.9224544841537424,
+                "review_fraction": 0.01466,
+                "tp": 1368,
+                "fp": 98,
+                "fn": 132,
+                "tn": 98402,
+                "threshold": 0.4488090951714732,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 282,
+                    "recall": 0.94
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 202,
+                    "recall": 0.6733333333333333
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9805039956895686,
+                "pr_auc_trapezoid": 0.9804984728196492,
+                "roc_auc": 0.9996220913705582,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9314789687924017,
+                "recall": 0.9153333333333333,
+                "f1": 0.9233355749831876,
+                "review_fraction": 0.01474,
+                "tp": 1373,
+                "fp": 101,
+                "fn": 127,
+                "tn": 98399,
+                "threshold": 0.476783411578533,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 285,
+                    "recall": 0.95
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 203,
+                    "recall": 0.6766666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 285,
+                    "recall": 0.95
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9803340756027478,
+                "pr_auc_trapezoid": 0.9803285228011324,
+                "roc_auc": 0.9996157969543147,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9289099526066351,
+                "recall": 0.9146666666666666,
+                "f1": 0.9217332885455156,
+                "review_fraction": 0.01477,
+                "tp": 1372,
+                "fp": 105,
+                "fn": 128,
+                "tn": 98395,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 206,
+                    "recall": 0.6866666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9814475406560274,
+                "pr_auc_trapezoid": 0.9814422209858618,
+                "roc_auc": 0.9996523451776649,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8788437884378844,
+                "recall": 0.9526666666666667,
+                "f1": 0.9142674344209851,
+                "review_fraction": 0.01626,
+                "tp": 1429,
+                "fp": 197,
+                "fn": 71,
+                "tn": 98303,
+                "threshold": 0.23165245836902126,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 291,
+                    "recall": 0.97
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 249,
+                    "recall": 0.83
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 289,
+                    "recall": 0.9633333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9805039956895686,
+                "pr_auc_trapezoid": 0.9804984728196492,
+                "roc_auc": 0.9996220913705582,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8714198659354052,
+                "recall": 0.9533333333333334,
+                "f1": 0.9105380452085323,
+                "review_fraction": 0.01641,
+                "tp": 1430,
+                "fp": 211,
+                "fn": 70,
+                "tn": 98289,
+                "threshold": 0.1805333250661935,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 250,
+                    "recall": 0.8333333333333334
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.9803340756027478,
+                "pr_auc_trapezoid": 0.9803285228011324,
+                "roc_auc": 0.9996157969543147,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8743872549019608,
+                "recall": 0.9513333333333334,
+                "f1": 0.9112388250319284,
+                "review_fraction": 0.01632,
+                "tp": 1427,
+                "fp": 205,
+                "fn": 73,
+                "tn": 98295,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 290,
+                    "recall": 0.9666666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 248,
+                    "recall": 0.8266666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 289,
+                    "recall": 0.9633333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "mean_metrics": {
+        "precision92": {
+          "catboost": {
+            "precision": 0.9351943537855085,
+            "recall": 0.9106666666666667,
+            "f1": 0.9227624685229657,
+            "average_precision": 0.9815561707709416,
+            "review_fraction": 0.014606666666666665
+          },
+          "lightgbm": {
+            "precision": 0.9321576188343393,
+            "recall": 0.916,
+            "f1": 0.9240078963794135,
+            "average_precision": 0.9804457125480047,
+            "review_fraction": 0.014739999999999998
+          },
+          "xgboost": {
+            "precision": 0.928909952606635,
+            "recall": 0.9146666666666666,
+            "f1": 0.9217332885455156,
+            "average_precision": 0.9803340756027478,
+            "review_fraction": 0.01477
+          }
+        },
+        "pooled_recall95": {
+          "catboost": {
+            "precision": 0.881515929695378,
+            "recall": 0.9522222222222222,
+            "f1": 0.9155027477819649,
+            "average_precision": 0.9815561707709416,
+            "review_fraction": 0.016203333333333333
+          },
+          "lightgbm": {
+            "precision": 0.8752946368586172,
+            "recall": 0.9544444444444444,
+            "f1": 0.9131536221129638,
+            "average_precision": 0.9804457125480047,
+            "review_fraction": 0.01635666666666667
+          },
+          "xgboost": {
+            "precision": 0.8743872549019608,
+            "recall": 0.9513333333333334,
+            "f1": 0.9112388250319284,
+            "average_precision": 0.9803340756027478,
+            "review_fraction": 0.01632
+          }
+        }
+      },
+      "t2_recall": {
+        "precision92": {
+          "catboost": 0.6655555555555556,
+          "lightgbm": 0.6833333333333332,
+          "xgboost": 0.6866666666666666
+        },
+        "pooled_recall95": {
+          "catboost": 0.831111111111111,
+          "lightgbm": 0.8388888888888889,
+          "xgboost": 0.8266666666666667
+        }
+      }
+    },
+    {
+      "seed": 2026101855,
+      "rows": 100000,
+      "positives": 1500,
+      "runs": [
+        {
+          "seed": 11,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9835144229092927,
+                "pr_auc_trapezoid": 0.9835097955221218,
+                "roc_auc": 0.9996841759729271,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9442148760330579,
+                "recall": 0.914,
+                "f1": 0.9288617886178862,
+                "review_fraction": 0.01452,
+                "tp": 1371,
+                "fp": 81,
+                "fn": 129,
+                "tn": 98419,
+                "threshold": 0.47190252693317847,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 276,
+                    "recall": 0.92
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 212,
+                    "recall": 0.7066666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.982014143723311,
+                "pr_auc_trapezoid": 0.982009069091316,
+                "roc_auc": 0.9996572115059221,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9337883959044369,
+                "recall": 0.912,
+                "f1": 0.9227655986509274,
+                "review_fraction": 0.01465,
+                "tp": 1368,
+                "fp": 97,
+                "fn": 132,
+                "tn": 98403,
+                "threshold": 0.446062990225138,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 277,
+                    "recall": 0.9233333333333333
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 207,
+                    "recall": 0.69
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.982055808599168,
+                "pr_auc_trapezoid": 0.9820508127839803,
+                "roc_auc": 0.9996522301184433,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.938229238160604,
+                "recall": 0.9113333333333333,
+                "f1": 0.9245857287791681,
+                "review_fraction": 0.01457,
+                "tp": 1367,
+                "fp": 90,
+                "fn": 133,
+                "tn": 98410,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 276,
+                    "recall": 0.92
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 210,
+                    "recall": 0.7
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 281,
+                    "recall": 0.9366666666666666
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9835144229092927,
+                "pr_auc_trapezoid": 0.9835097955221218,
+                "roc_auc": 0.9996841759729271,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8913998744507219,
+                "recall": 0.9466666666666667,
+                "f1": 0.9182023924991917,
+                "review_fraction": 0.01593,
+                "tp": 1420,
+                "fp": 173,
+                "fn": 80,
+                "tn": 98327,
+                "threshold": 0.2612735354564552,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 250,
+                    "recall": 0.8333333333333334
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.982014143723311,
+                "pr_auc_trapezoid": 0.982009069091316,
+                "roc_auc": 0.9996572115059221,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8789182544560541,
+                "recall": 0.9533333333333334,
+                "f1": 0.9146146466261593,
+                "review_fraction": 0.01627,
+                "tp": 1430,
+                "fp": 197,
+                "fn": 70,
+                "tn": 98303,
+                "threshold": 0.1790895658971405,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 286,
+                    "recall": 0.9533333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 258,
+                    "recall": 0.86
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 286,
+                    "recall": 0.9533333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.982055808599168,
+                "pr_auc_trapezoid": 0.9820508127839803,
+                "roc_auc": 0.9996522301184433,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8830445544554455,
+                "recall": 0.9513333333333334,
+                "f1": 0.9159178433889602,
+                "review_fraction": 0.01616,
+                "tp": 1427,
+                "fp": 189,
+                "fn": 73,
+                "tn": 98311,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 257,
+                    "recall": 0.8566666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9835103590445098,
+                "pr_auc_trapezoid": 0.9835056951442175,
+                "roc_auc": 0.9996870389170897,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9397260273972603,
+                "recall": 0.9146666666666666,
+                "f1": 0.927027027027027,
+                "review_fraction": 0.0146,
+                "tp": 1372,
+                "fp": 88,
+                "fn": 128,
+                "tn": 98412,
+                "threshold": 0.44732522900451216,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 276,
+                    "recall": 0.92
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 212,
+                    "recall": 0.7066666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9820309377841591,
+                "pr_auc_trapezoid": 0.9820258801795214,
+                "roc_auc": 0.999656812182741,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9358799454297408,
+                "recall": 0.9146666666666666,
+                "f1": 0.9251517194875253,
+                "review_fraction": 0.01466,
+                "tp": 1372,
+                "fp": 94,
+                "fn": 128,
+                "tn": 98406,
+                "threshold": 0.45299366236368804,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 277,
+                    "recall": 0.9233333333333333
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 212,
+                    "recall": 0.7066666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.982055808599168,
+                "pr_auc_trapezoid": 0.9820508127839803,
+                "roc_auc": 0.9996522301184433,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.938229238160604,
+                "recall": 0.9113333333333333,
+                "f1": 0.9245857287791681,
+                "review_fraction": 0.01457,
+                "tp": 1367,
+                "fp": 90,
+                "fn": 133,
+                "tn": 98410,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 276,
+                    "recall": 0.92
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 210,
+                    "recall": 0.7
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 281,
+                    "recall": 0.9366666666666666
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9835103590445098,
+                "pr_auc_trapezoid": 0.9835056951442175,
+                "roc_auc": 0.9996870389170897,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8917396745932415,
+                "recall": 0.95,
+                "f1": 0.9199483537766301,
+                "review_fraction": 0.01598,
+                "tp": 1425,
+                "fp": 173,
+                "fn": 75,
+                "tn": 98327,
+                "threshold": 0.23828361339579418,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 255,
+                    "recall": 0.85
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9820309377841591,
+                "pr_auc_trapezoid": 0.9820258801795214,
+                "roc_auc": 0.999656812182741,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8899312070043778,
+                "recall": 0.9486666666666667,
+                "f1": 0.9183607615359795,
+                "review_fraction": 0.01599,
+                "tp": 1423,
+                "fp": 176,
+                "fn": 77,
+                "tn": 98324,
+                "threshold": 0.19826261219623437,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 286,
+                    "recall": 0.9533333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 251,
+                    "recall": 0.8366666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 286,
+                    "recall": 0.9533333333333334
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.982055808599168,
+                "pr_auc_trapezoid": 0.9820508127839803,
+                "roc_auc": 0.9996522301184433,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8830445544554455,
+                "recall": 0.9513333333333334,
+                "f1": 0.9159178433889602,
+                "review_fraction": 0.01616,
+                "tp": 1427,
+                "fp": 189,
+                "fn": 73,
+                "tn": 98311,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 257,
+                    "recall": 0.8566666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "metrics": {
+            "precision92": {
+              "catboost": {
+                "average_precision": 0.9834146048785471,
+                "pr_auc_trapezoid": 0.9834099297863327,
+                "roc_auc": 0.9996834788494078,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9341032608695652,
+                "recall": 0.9166666666666666,
+                "f1": 0.9253028263795423,
+                "review_fraction": 0.01472,
+                "tp": 1375,
+                "fp": 97,
+                "fn": 125,
+                "tn": 98403,
+                "threshold": 0.4488090951714732,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 276,
+                    "recall": 0.92
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 215,
+                    "recall": 0.7166666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9821777379745475,
+                "pr_auc_trapezoid": 0.9821727579287838,
+                "roc_auc": 0.9996553502538073,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.9418282548476454,
+                "recall": 0.9066666666666666,
+                "f1": 0.9239130434782609,
+                "review_fraction": 0.01444,
+                "tp": 1360,
+                "fp": 84,
+                "fn": 140,
+                "tn": 98416,
+                "threshold": 0.476783411578533,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 276,
+                    "recall": 0.92
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 203,
+                    "recall": 0.6766666666666666
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 281,
+                    "recall": 0.9366666666666666
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.982055808599168,
+                "pr_auc_trapezoid": 0.9820508127839803,
+                "roc_auc": 0.9996522301184433,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.938229238160604,
+                "recall": 0.9113333333333333,
+                "f1": 0.9245857287791681,
+                "review_fraction": 0.01457,
+                "tp": 1367,
+                "fp": 90,
+                "fn": 133,
+                "tn": 98410,
+                "threshold": 0.4610042870044708,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 276,
+                    "recall": 0.92
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 210,
+                    "recall": 0.7
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 281,
+                    "recall": 0.9366666666666666
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            },
+            "pooled_recall95": {
+              "catboost": {
+                "average_precision": 0.9834146048785471,
+                "pr_auc_trapezoid": 0.9834099297863327,
+                "roc_auc": 0.9996834788494078,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8846153846153846,
+                "recall": 0.9506666666666667,
+                "f1": 0.9164524421593829,
+                "review_fraction": 0.01612,
+                "tp": 1426,
+                "fp": 186,
+                "fn": 74,
+                "tn": 98314,
+                "threshold": 0.23165245836902126,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 284,
+                    "recall": 0.9466666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 255,
+                    "recall": 0.85
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "lightgbm": {
+                "average_precision": 0.9821777379745475,
+                "pr_auc_trapezoid": 0.9821727579287838,
+                "roc_auc": 0.9996553502538073,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8832612723903644,
+                "recall": 0.9533333333333334,
+                "f1": 0.9169605642834242,
+                "review_fraction": 0.01619,
+                "tp": 1430,
+                "fp": 189,
+                "fn": 70,
+                "tn": 98311,
+                "threshold": 0.1805333250661935,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 256,
+                    "recall": 0.8533333333333334
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              },
+              "xgboost": {
+                "average_precision": 0.982055808599168,
+                "pr_auc_trapezoid": 0.9820508127839803,
+                "roc_auc": 0.9996522301184433,
+                "recall_at_5pct_fpr_interpolated": 1.0,
+                "precision": 0.8830445544554455,
+                "recall": 0.9513333333333334,
+                "f1": 0.9159178433889602,
+                "review_fraction": 0.01616,
+                "tp": 1427,
+                "fp": 189,
+                "fn": 73,
+                "tn": 98311,
+                "threshold": 0.18581616878509521,
+                "per_topology": {
+                  "T1_vendor_injection": {
+                    "positives": 300,
+                    "tp": 283,
+                    "recall": 0.9433333333333334
+                  },
+                  "T2_invoice_cycling": {
+                    "positives": 300,
+                    "tp": 257,
+                    "recall": 0.8566666666666667
+                  },
+                  "T3_payment_term_manipulation": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  },
+                  "T4_shell_supplier_ring": {
+                    "positives": 300,
+                    "tp": 287,
+                    "recall": 0.9566666666666667
+                  },
+                  "T5_wire_redirection": {
+                    "positives": 300,
+                    "tp": 300,
+                    "recall": 1.0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "mean_metrics": {
+        "precision92": {
+          "catboost": {
+            "precision": 0.9393480547666279,
+            "recall": 0.9151111111111111,
+            "f1": 0.9270638806748185,
+            "average_precision": 0.9834797956107831,
+            "review_fraction": 0.014613333333333334
+          },
+          "lightgbm": {
+            "precision": 0.9371655320606077,
+            "recall": 0.9111111111111111,
+            "f1": 0.9239434538722379,
+            "average_precision": 0.9820742731606726,
+            "review_fraction": 0.014583333333333332
+          },
+          "xgboost": {
+            "precision": 0.938229238160604,
+            "recall": 0.9113333333333333,
+            "f1": 0.9245857287791681,
+            "average_precision": 0.982055808599168,
+            "review_fraction": 0.01457
+          }
+        },
+        "pooled_recall95": {
+          "catboost": {
+            "precision": 0.889251644553116,
+            "recall": 0.9491111111111111,
+            "f1": 0.9182010628117349,
+            "average_precision": 0.9834797956107831,
+            "review_fraction": 0.01601
+          },
+          "lightgbm": {
+            "precision": 0.8840369112835988,
+            "recall": 0.9517777777777777,
+            "f1": 0.916645324148521,
+            "average_precision": 0.9820742731606726,
+            "review_fraction": 0.016149999999999998
+          },
+          "xgboost": {
+            "precision": 0.8830445544554455,
+            "recall": 0.9513333333333334,
+            "f1": 0.9159178433889602,
+            "average_precision": 0.982055808599168,
+            "review_fraction": 0.01616
+          }
+        }
+      },
+      "t2_recall": {
+        "precision92": {
+          "catboost": 0.71,
+          "lightgbm": 0.6911111111111111,
+          "xgboost": 0.6999999999999998
+        },
+        "pooled_recall95": {
+          "catboost": 0.8444444444444444,
+          "lightgbm": 0.8500000000000001,
+          "xgboost": 0.8566666666666668
+        }
+      }
+    }
+  ],
+  "selection_ap": {
+    "catboost": 0.9812692131094596,
+    "lightgbm": 0.980254972201062,
+    "xgboost": 0.9801526510648401
+  },
+  "macro": {
+    "precision92": {
+      "catboost": {
+        "precision": 0.9347487696955062,
+        "recall": 0.9142222222222222,
+        "f1": 0.9243542488099022,
+        "average_precision": 0.982126908834052,
+        "review_fraction": 0.014671111111111112
+      },
+      "lightgbm": {
+        "precision": 0.931811881784442,
+        "recall": 0.9116296296296297,
+        "f1": 0.9215990141759494,
+        "average_precision": 0.9806476515036048,
+        "review_fraction": 0.014675555555555555
+      },
+      "xgboost": {
+        "precision": 0.9311396847494892,
+        "recall": 0.9102222222222222,
+        "f1": 0.9205549057186833,
+        "average_precision": 0.98018512433437,
+        "review_fraction": 0.014663333333333334
+      }
+    },
+    "pooled_recall95": {
+      "catboost": {
+        "precision": 0.8828546725146605,
+        "recall": 0.9508148148148149,
+        "f1": 0.9155599671585867,
+        "average_precision": 0.982126908834052,
+        "review_fraction": 0.01615555555555555
+      },
+      "lightgbm": {
+        "precision": 0.8766320017669479,
+        "recall": 0.9517037037037036,
+        "f1": 0.912609825598521,
+        "average_precision": 0.9806476515036048,
+        "review_fraction": 0.016285555555555557
+      },
+      "xgboost": {
+        "precision": 0.8740387584589412,
+        "recall": 0.9508888888888888,
+        "f1": 0.9108311300496567,
+        "average_precision": 0.98018512433437,
+        "review_fraction": 0.01632
+      }
+    }
+  },
+  "macro_t2_recall": {
+    "precision92": {
+      "catboost": 0.6911111111111111,
+      "lightgbm": 0.6788888888888889,
+      "xgboost": 0.6777777777777777
+    },
+    "pooled_recall95": {
+      "catboost": 0.8396296296296296,
+      "lightgbm": 0.8348148148148149,
+      "xgboost": 0.8366666666666668
+    }
+  },
+  "delta_pp": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "average_precision": 0.0,
+    "review_fraction": 0.0
+  },
+  "paired_recall_delta": {
+    "recall": {
+      "low_pp": 0.0,
+      "high_pp": 0.0,
+      "valid_resamples": 1000,
+      "resamples": 1000,
+      "scope": "Shared supplier draws within each fixed generated network, averaged across model seeds/networks; conditional fixed models/three generated cohorts, not a population-of-companies interval."
+    },
+    "t2_recall": {
+      "low_pp": 0.0,
+      "high_pp": 0.0,
+      "valid_resamples": 1000,
+      "resamples": 1000,
+      "scope": "Shared supplier draws within each fixed generated network, averaged across model seeds/networks; conditional fixed models/three generated cohorts, not a population-of-companies interval."
+    }
+  },
+  "gates": {
+    "new_family_selected": false,
+    "calibration_precision92": true,
+    "each_network_precision90": true,
+    "macro_recall90": true,
+    "recall_gain1pp": false,
+    "recall_interval_above_zero": false,
+    "t2_not_lower": true,
+    "ap_loss_at_most_point1pp": true
+  },
+  "hypothesis_met": false,
+  "limits": [
+    "All data synthetic from ONE pinned publisher generator; no real company, sales-department validation, external-generator OOD or SOTA claim.",
+    "Existing V3 training and selection networks are reused development data. Independent cutoff networks and final tests have new disjoint registered seeds.",
+    "Same74 features/rows,1000 boosting rounds,depth6,lr.04. Tree structure, regularization semantics and categorical splitting differ across libraries; not equal FLOPs/walltime or exactly matched capacity.",
+    "CatBoost control weights reused byte-for-byte from matched study. LGBM/XGB fit CPU4 threads; no GPU contention or paid model. Train-only category levels, unseen categories become missing for LGBM/XGB.",
+    "Empirical92% calibration precision buffer motivated by prior network variation, not a guarantee of90% deployment precision. Score is not calibrated fraud probability.",
+    "Three model seeds share each test network; macro means never sum their confusion counts. Supplier bootstrap conditional on fixed networks/models, not population-of-companies uncertainty.",
+    "Labels/topology used only as supervised targets/evaluation, IDs only for grouping/history. Every generated network resets history; strictly earlier events only. System2/LLM unused."
+  ],
+  "deployment": "Research only. Production V3 weights/cutoff unchanged; no test runner-up selection."
+}
