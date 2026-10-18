@@ -32,6 +32,12 @@ def controls_report(root):
     return verify_controls(root, root / 'outputs/adbench_controls_v1')
 
 
+def prospective_report(root):
+    from prospective_benchmark.pipeline import verify as verify_prospective
+    root = Path(root)
+    return verify_prospective(root, root / 'outputs/adbench_prospective_v1')
+
+
 def hospital_report(root):
     root = Path(root)
     output = root / 'outputs/hospital_procurement_v1'
@@ -94,5 +100,9 @@ def router(root):
     @api.get('/benchmark-controls')
     def controls():
         return serve(controls_report)
+
+    @api.get('/prospective-benchmark')
+    def prospective():
+        return serve(prospective_report)
 
     return api
