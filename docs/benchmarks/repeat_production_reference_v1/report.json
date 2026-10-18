@@ -1,0 +1,173 @@
+{
+  "version": "repeat_production_reference_v1",
+  "repeat_parent_sha256": "fa9de0a29b851a7eae8892afe9492777f593132f0eace15708534d1e64f32d8c",
+  "production_parent_sha256": "a041c72e48caac8d7eae424dca2d24ab74d023d79a848508dc03437e29c2320c",
+  "selected_model": "aug_catboost_d6",
+  "threshold": 0.3520850197321028,
+  "model_sha256": "659f90a5c9af8a0f08c82d08e0e19d1e2d2e5538397beded243ada2e859d212a",
+  "fresh_seeds": [
+    2026101831,
+    2026101832,
+    2026101833
+  ],
+  "training_rows": 360000,
+  "model_repeats": 1,
+  "scope": "POST-HOC SUPPLEMENT decided after repeatV1 results were seen. Production V3 weights and threshold predate these generated networks; NO retrain, threshold search or candidate selection. ONE already selected model on all three networks. Training360000 vs repeat50000, so NOT matched capacity/training comparison. Same generator, not real companies/OOD; repeat gate remains failed.",
+  "code_sha256": {
+    "repeat_benchmark/production.py": "60df7a209d12dc59eebe49fb3a06c7a4b02337859be38c80b4d469733ae8aeac"
+  },
+  "networks": [
+    {
+      "seed": 2026101831,
+      "rows": 100000,
+      "metrics": {
+        "average_precision": 0.979062140950441,
+        "pr_auc_trapezoid": 0.979056189054343,
+        "roc_auc": 0.999606964467005,
+        "recall_at_5pct_fpr_interpolated": 1.0,
+        "precision": 0.9088524590163934,
+        "recall": 0.924,
+        "f1": 0.9163636363636364,
+        "review_fraction": 0.01525,
+        "tp": 1386,
+        "fp": 139,
+        "fn": 114,
+        "tn": 98361,
+        "threshold": 0.3520850197321028,
+        "per_topology": {
+          "T1_vendor_injection": {
+            "positives": 300,
+            "tp": 277,
+            "recall": 0.9233333333333333
+          },
+          "T2_invoice_cycling": {
+            "positives": 300,
+            "tp": 230,
+            "recall": 0.7666666666666667
+          },
+          "T3_payment_term_manipulation": {
+            "positives": 300,
+            "tp": 300,
+            "recall": 1.0
+          },
+          "T4_shell_supplier_ring": {
+            "positives": 300,
+            "tp": 279,
+            "recall": 0.93
+          },
+          "T5_wire_redirection": {
+            "positives": 300,
+            "tp": 300,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2026101832,
+      "rows": 100000,
+      "metrics": {
+        "average_precision": 0.9790205898310229,
+        "pr_auc_trapezoid": 0.9790146962492816,
+        "roc_auc": 0.9996054450084602,
+        "recall_at_5pct_fpr_interpolated": 1.0,
+        "precision": 0.9031209362808843,
+        "recall": 0.926,
+        "f1": 0.9144173798551679,
+        "review_fraction": 0.01538,
+        "tp": 1389,
+        "fp": 149,
+        "fn": 111,
+        "tn": 98351,
+        "threshold": 0.3520850197321028,
+        "per_topology": {
+          "T1_vendor_injection": {
+            "positives": 300,
+            "tp": 282,
+            "recall": 0.94
+          },
+          "T2_invoice_cycling": {
+            "positives": 300,
+            "tp": 224,
+            "recall": 0.7466666666666667
+          },
+          "T3_payment_term_manipulation": {
+            "positives": 300,
+            "tp": 300,
+            "recall": 1.0
+          },
+          "T4_shell_supplier_ring": {
+            "positives": 300,
+            "tp": 283,
+            "recall": 0.9433333333333334
+          },
+          "T5_wire_redirection": {
+            "positives": 300,
+            "tp": 300,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2026101833,
+      "rows": 100000,
+      "metrics": {
+        "average_precision": 0.9823539242584789,
+        "pr_auc_trapezoid": 0.9823488226519028,
+        "roc_auc": 0.9996745313028765,
+        "recall_at_5pct_fpr_interpolated": 1.0,
+        "precision": 0.908150064683053,
+        "recall": 0.936,
+        "f1": 0.9218647406434669,
+        "review_fraction": 0.01546,
+        "tp": 1404,
+        "fp": 142,
+        "fn": 96,
+        "tn": 98358,
+        "threshold": 0.3520850197321028,
+        "per_topology": {
+          "T1_vendor_injection": {
+            "positives": 300,
+            "tp": 278,
+            "recall": 0.9266666666666666
+          },
+          "T2_invoice_cycling": {
+            "positives": 300,
+            "tp": 236,
+            "recall": 0.7866666666666666
+          },
+          "T3_payment_term_manipulation": {
+            "positives": 300,
+            "tp": 300,
+            "recall": 1.0
+          },
+          "T4_shell_supplier_ring": {
+            "positives": 300,
+            "tp": 290,
+            "recall": 0.9666666666666667
+          },
+          "T5_wire_redirection": {
+            "positives": 300,
+            "tp": 300,
+            "recall": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "mean_metrics": {
+    "precision": 0.9067078199934436,
+    "recall": 0.9286666666666666,
+    "f1": 0.9175485856207571,
+    "average_precision": 0.980145551679981,
+    "review_fraction": 0.015363333333333333
+  },
+  "mean_t2_recall": 0.7666666666666666,
+  "counts": {
+    "tp": 4179,
+    "fp": 430,
+    "fn": 321,
+    "tn": 295070
+  }
+}

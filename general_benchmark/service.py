@@ -79,6 +79,11 @@ def repeat_report(root):
     return read(root)
 
 
+def repeat_production_report(root):
+    from repeat_benchmark.production import verify as read
+    return read(root)
+
+
 def repeat_cases(root, cohort, outcome, page, limit):
     from repeat_benchmark.service import cases
     return cases(root, cohort, outcome, page, limit)
@@ -163,6 +168,10 @@ def router(root):
     @api.get('/repeat-benchmark')
     def repeats():
         return serve(repeat_report)
+
+    @api.get('/repeat-production-reference')
+    def repeat_production():
+        return serve(repeat_production_report)
 
     @api.get('/repeat-benchmark/cases')
     def repeat_rows(cohort: int = Query(2026101831, ge=1), outcome: Literal['all', 'tp', 'fp', 'fn', 'tn'] = 'tp',
