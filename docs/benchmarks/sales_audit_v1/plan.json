@@ -1,0 +1,173 @@
+{
+  "version": "sales_audit_v1",
+  "source_commit": "c19cb08742040b245b1c5c03069ccbe5643aff72",
+  "source_files": {
+    "sales.RData": [
+      "data/sales.RData",
+      2473410,
+      "a79706f38bcd4c50c21f6f837dbc72f5b85620a465059daf5470c6d8cc6af543"
+    ],
+    "sales.Rd": [
+      "man/sales.Rd",
+      819,
+      "b965d0841794e1903c566234cc5cf0e716b82839870063a0a62abc0b9d6deeca"
+    ],
+    "DESCRIPTION": [
+      "DESCRIPTION",
+      702,
+      "e31921d11b2667e968ca829a4671a75f2d2dd3d16c6d1b33ec2b62a039b93abb"
+    ]
+  },
+  "source_audit": {
+    "raw_rows": 401146,
+    "labelled_before_cleaning": 15732,
+    "unlabelled_rows": 385414,
+    "ambiguous_input_groups": 2,
+    "ambiguous_labelled_rows_excluded": 4,
+    "same_label_duplicate_rows_excluded": 2480,
+    "canonical_labelled_rows": 13248,
+    "canonical_fraud": 1267,
+    "canonical_ok": 11981,
+    "labelled_salespeople": 2842
+  },
+  "provenance": "Author-published DMwR2 sales reports with ok/fraud/unkn inspection labels. Company and inspection methodology undisclosed; no independently verified real-company or legal-fraud claim.",
+  "cleaning": "Only inspected ok/fraud targets; unknown NEVER negative. Collapse identical ID/Prod/Quant/Val reports with same label; exclude both ambiguous input groups BEFORE split; preserve all missing numeric fields.",
+  "evaluation_unit": "Canonical inspected sales report; no timestamp, invoice number, currency, payment, tax or legal fields.",
+  "split_seed": 20261018,
+  "model_seeds": [
+    11,
+    22,
+    33
+  ],
+  "role_audit": {
+    "train": {
+      "rows": 7929,
+      "positives": 756,
+      "salespeople": 1704,
+      "missing_quantity": 80,
+      "missing_value": 26
+    },
+    "calibration": {
+      "rows": 2877,
+      "positives": 258,
+      "salespeople": 569,
+      "missing_quantity": 22,
+      "missing_value": 11
+    },
+    "test": {
+      "rows": 2442,
+      "positives": 253,
+      "salespeople": 569,
+      "missing_quantity": 22,
+      "missing_value": 12
+    },
+    "reference_rows": 199052,
+    "train_test_shared_salespeople": 0,
+    "train_calibration_shared_salespeople": 0,
+    "calibration_test_shared_salespeople": 0
+  },
+  "split": "60/20/20 labelled-salesperson groups, stratified by salesperson having any fraud label. Same roles for all model seeds. All raw records of training salespeople only build product context. Other salespeople NEVER enter profiles/model/imputer/rank references.",
+  "profile": "Label-free product log-unit median/MAD and quantity/value medians, minimum20 support, MADfloor.10. Uses raw training-salesperson rows, including uninspected training reports; no assumption unknown=normal. Snapshot audit, not causal/time validation.",
+  "primary_method": "profile_catboost",
+  "methods": [
+    "raw_catboost",
+    "profile_catboost",
+    "isolation_forest",
+    "unit_deviation"
+  ],
+  "primary_point": "calibration_max_f1",
+  "feature_columns": {
+    "raw": [
+      "Prod",
+      "log_quantity",
+      "log_value",
+      "log_unit",
+      "quantity_missing",
+      "value_missing"
+    ],
+    "profile": [
+      "Prod",
+      "log_quantity",
+      "log_value",
+      "log_unit",
+      "quantity_missing",
+      "value_missing",
+      "profile_known",
+      "log_product_support",
+      "reference_log_unit",
+      "reference_log_quantity",
+      "reference_log_value",
+      "unit_log_gap",
+      "unit_abs_z",
+      "quantity_log_gap",
+      "value_log_gap"
+    ]
+  },
+  "excluded_predictors": [
+    "ID",
+    "Insp",
+    "label",
+    "source_row"
+  ],
+  "parameters": {
+    "catboost": {
+      "iterations": 1000,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 3,
+      "loss_function": "Logloss",
+      "thread_count": 4,
+      "verbose": false,
+      "allow_writing_files": false
+    },
+    "isolation_forest": {
+      "n_estimators": 300,
+      "max_samples": 256,
+      "n_jobs": 4
+    },
+    "reference_min_support": 20,
+    "log_mad_floor": 0.1,
+    "unsupervised_fit_cap": 100000
+  },
+  "selection": "No hyperparameter or model search. Fixed profile CatBoost is primary; raw CatBoost, IsolationForest and unit deviation are controls. Calibration only chooses cutoff, never model family.",
+  "thresholds": "Primary: calibration maxF1, tie highest cutoff. Also fixed0.5 and calibration recall>=90% highest cutoff. No test cutoff selection. IF/unit scores are train empirical ranks, not fraud probabilities.",
+  "engineering_target": "Primary model, calibration-maxF1 cutoff: three-seed mean precision>=.90 and recall>=.90 on canonical inspected heldout-salesperson cohort. Report failures and per-seed stability; not company-wide validation.",
+  "freeze": "Fit and calibrate every model seed before ANY test score. Separate fit/evaluate commands. Same source holdout across three model seeds; counts never pooled across seeds.",
+  "scope": "Scores evaluate canonical INSPECTED cohort only. Nonrandom inspection selection and unknown labels prevent full401146 population precision/recall claims. Original duplicate and ambiguous counts retained.",
+  "bootstrap": "1000 shared heldout-salesperson resamples across model seeds, seed20261018; conditional on fixed models/inspection cohort, not refit or population-of-companies inference.",
+  "code_sha256": {
+    "literature_benchmark/__init__.py": "b2386bca66ce4a76663cd09dca2c26b80ffb0dfc3034825bff9b9d92c1646494",
+    "literature_benchmark/source.py": "77e25ef88a184506b70f4f796ca06bd664b885c81278b8a362608f6cf289a2ad",
+    "literature_benchmark/models.py": "36b1f93d8271f4c67d09edacd33ae5074f90d8ecea95d98a257da23bed0ecc94",
+    "literature_benchmark/metrics.py": "24982e77750da486138942c1ba47f504d8d5de64406c795cb0a4f7ed9236470a",
+    "literature_benchmark/pipeline.py": "47142204b15cab26b26c7967c2c00a4fe67a50d9b51ef9fc627c0cfd582681bc",
+    "general_benchmark/core.py": "f067d7d048079676e9159176b79f784d361fe399990a027a6fe5ff59723baeb5",
+    "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b",
+    "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193",
+    "benchmark_controls/__init__.py": "cb7026d6ca77aa833c19200c1ce45f5003ae929977e069a6299db02e8be1eb36",
+    "benchmark_controls/core.py": "97488c8c72a45d6350e03e9f62bced4e2c4fdc3622e0038b5d0bac97c53c40c9",
+    "benchmark_controls/pipeline.py": "8e3341324f0fa1862ed8ebee797c89546d7da5c5c87040bc6b2c77c0fbdeb66b",
+    "sales_audit/__init__.py": "939a43d81017de36327ddff9b0c4942d3d3fb42415cb8f7d1015eae3fd883268",
+    "sales_audit/source.py": "c6c74d29e09a8e11ac188647f7be67a5533980ef3a0f00fe0cc10731286bb37e",
+    "sales_audit/core.py": "559316990fe6eeb18d54ef2f29d5b7822d6775c944eace1a8c92890d597ac570",
+    "sales_audit/metrics.py": "86a44e4b11911e45ca7366a7ecf0fc862e17c89600d4ae2617e5dc56e6febabb",
+    "sales_audit/pipeline.py": "0d7948bae3a908c9e2e1c7b19653ee5b80e67b397b2ce14ca82098a5d3106911"
+  },
+  "source_sha256": {
+    "data/sales_audit/raw/sales.RData": "a79706f38bcd4c50c21f6f837dbc72f5b85620a465059daf5470c6d8cc6af543",
+    "data/sales_audit/raw/sales.Rd": "b965d0841794e1903c566234cc5cf0e716b82839870063a0a62abc0b9d6deeca",
+    "data/sales_audit/raw/DESCRIPTION": "e31921d11b2667e968ca829a4671a75f2d2dd3d16c6d1b33ec2b62a039b93abb"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "joblib": "1.6.0",
+      "rdata": "1.1.0",
+      "xarray": "2026.9.0"
+    }
+  }
+}

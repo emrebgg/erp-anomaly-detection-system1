@@ -1,1 +1,1 @@
-"""Sales event-log anomaly detection; System 2 is deliberately a later stage."""
+"""Labelled sales-report audit, separate from invoice and generic benchmark experiments."""
