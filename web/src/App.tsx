@@ -30,12 +30,13 @@ const GroupedErpsimPage = lazy(() => import('@/pages/grouped-erpsim').then((modu
 const CardPaymentsPage = lazy(() => import('@/pages/card-payments').then((module) => ({ default: module.CardPaymentsPage })))
 const IeeeCisPage = lazy(() => import('@/pages/ieee-cis').then((module) => ({ default: module.IeeeCisPage })))
 const ResearchComparisonPage = lazy(() => import('@/pages/research-comparison').then((module) => ({ default: module.ResearchComparisonPage })))
+const SalesAuditPage = lazy(() => import('@/pages/sales-audit').then((module) => ({ default: module.SalesAuditPage })))
 
 function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
   const location = useLocation()
   const { data: deploymentMode } = useApi<{ review_only: boolean }>('/api/expert-review/mode')
-  const independentRealData = ['/', '/synb2b-inceleme', '/fatura-denemesi', '/karsilastirmalar', '/gercek-veri', '/gercek-satis', '/satis-faturalari', '/etiketli-faturalar', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
+  const independentRealData = ['/', '/synb2b-inceleme', '/fatura-denemesi', '/satis-denetimi', '/karsilastirmalar', '/gercek-veri', '/gercek-satis', '/satis-faturalari', '/etiketli-faturalar', '/uzman-incelemesi', '/kapsam', '/etiketli-erp', '/etiketli-erpsim', '/hoca-demo', '/grup-dogrulama', '/kart-odemeleri', '/ieee-cis'].includes(location.pathname)
   if (deploymentMode?.review_only && location.pathname !== '/uzman-incelemesi') {
     return <Navigate to="/uzman-incelemesi" replace />
   }
@@ -69,6 +70,7 @@ function Pages() {
           <Route path="kart-odemeleri" element={<CardPaymentsPage />} />
           <Route path="ieee-cis" element={<IeeeCisPage />} />
           <Route path="karsilastirmalar" element={<ResearchComparisonPage />} />
+          <Route path="satis-denetimi" element={<SalesAuditPage />} />
           <Route path="inceleme" element={<ReviewQueuePage />} />
           <Route path="inceleme/:entryId" element={<EntryDetailPage />} />
           <Route path="mevzuat" element={<LegislationPage />} />

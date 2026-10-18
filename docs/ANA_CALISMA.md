@@ -1,4 +1,8 @@
-# Ana çalışma: hazır etiketli fatura/işlem anomalileri
+# System 1 · güncel çalışma ve önceki deneyler
+
+**Güncel öncelik · 18 Ekim:** kullanıcının satış departmanında ölçüm isteği için yayıncı denetim etiketli DMwR2 sales deneyi tamamlandı. Ayrı temsilcilerden 2.442 rapor / 253 pozitif testte ana precision/recall **%86,68/%85,64**; yüksek recall noktası **%67,93/%94,60**. Birlikte %90 hedefi sağlanmadı. Şirket/kaynak ve denetim yöntemi açıklanmıyor; bütün şirket geneline veya bilinmeyen etiketlere sonuç taşınmaz. [Güncel satış raporu](SALES_AUDIT_V1.md), [gösterim ekranı](http://127.0.0.1:8000/satis-denetimi). Önceki SynB2B fatura deneyi ve genel benchmark çalışmaları aşağıda ayrı korunur; başarı oranları birleştirilmez.
+
+## Önceki satıcı fatura profili
 
 **Karar:** uzman etiketleyici bulunmadığı için ana başarı ölçümü hazır etiketli SynB2B verisindedir. Güncel model V3'tür; BPI 2019 ek süreç demosudur. Ana arayüz yalnız Sonuçlar, İşlem inceleme ve Fatura denemesi sayfalarından oluşur.
 

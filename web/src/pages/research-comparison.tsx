@@ -28,6 +28,7 @@ export function ResearchComparisonPage() {
   const [mode, setMode] = useState('group_holdout')
   return <main className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-5 p-4 md:p-7">
     <PageHeader title="Veri setleriyle karşılaştırma" description="Öncelik: önceden kullanılmayan kaynaklarda sabit yöntemi doğrulamak. Güçlü model kontrolleri ve önceki literatür sonuçları aşağıda korunur." />
+    <a className="rounded-lg border p-4 text-sm underline" href="/satis-denetimi">Etiketli satış denetimi · satış temsilcilerinin miktar ve tutar raporlarında yeni alan testi</a>
     <ProspectiveResults />
     <BenchmarkControls />
     <LiteratureResults />

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Literal
 
 from .hospital import INITIAL_URL, normalized_awards, score_awards
 from .pipeline import verify
@@ -36,6 +37,16 @@ def prospective_report(root):
     from prospective_benchmark.pipeline import verify as verify_prospective
     root = Path(root)
     return verify_prospective(root, root / 'outputs/adbench_prospective_v1')
+
+
+def sales_report(root):
+    from sales_audit.service import sales_report as read
+    return read(root)
+
+
+def sales_cases(root, outcome, page, limit):
+    from sales_audit.service import sales_cases as read
+    return read(root, outcome, page, limit)
 
 
 def hospital_report(root):
@@ -72,7 +83,7 @@ def hospital_report(root):
 
 
 def router(root):
-    from fastapi import APIRouter, HTTPException
+    from fastapi import APIRouter, HTTPException, Query
     api = APIRouter(prefix='/api/research')
 
     def serve(reader):
@@ -104,5 +115,14 @@ def router(root):
     @api.get('/prospective-benchmark')
     def prospective():
         return serve(prospective_report)
+
+    @api.get('/sales-audit')
+    def sales():
+        return serve(sales_report)
+
+    @api.get('/sales-audit/cases')
+    def cases(outcome: Literal['all', 'tp', 'fp', 'fn', 'tn'] = 'all',
+              page: int = Query(1, ge=1, le=10000), limit: int = Query(20, ge=1, le=100)):
+        return serve(lambda base: sales_cases(base, outcome, page, limit))
 
     return api
