@@ -52,6 +52,8 @@ async function main() {
     await cases.locator('tbody tr').first().waitFor()
     await page.getByRole('button', { name: 'Model katkıları', exact: true }).first().click()
     const dialog = page.getByRole('dialog')
+    await dialog.getByRole('region', { name: 'İşlem açıklaması', exact: true }).waitFor()
+    await dialog.getByRole('region', { name: 'Tutar duyarlılığı', exact: true }).waitFor()
     await dialog.getByText('Skor katkısı; hile kanıtı değil', { exact: true }).waitFor()
     await dialog.getByText('Bütün model girdileri ve katkılar', { exact: true }).click()
     assert.ok(await dialog.getByRole('table', { name: 'Satış SHAP girdileri' }).locator('tbody tr').count() >= 15)

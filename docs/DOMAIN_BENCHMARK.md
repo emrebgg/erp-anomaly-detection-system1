@@ -29,3 +29,26 @@
 ```
 
 Yerel paket `outputs/domain_benchmark_v1` altındadır. Git yalnız toplu plan/fit/freeze/rapor/manifest JSON dosyalarını içerir; model, ham veri ve işlem bazlı tahminler paylaşılmaz. Kod, kaynak veya model değişirse mevcut paket doğrulamayı reddeder. Sonuçtan sonra protokol değiştirilmez; yeni deney yeni sürüm gerektirir.
+
+## Dondurulmuş sonuçlar
+
+Protokol eğitimden önce **cf82197** commitinde kaydedildi. Altı paket içinde bütün24 model eğitilip dondurulduktan sonra testler puanlandı. Aşağıdaki değerler aynı holdout üzerinde üç model tohumunun ortalamasıdır; test sayısı üçle çarpılmaz.
+
+| Kaynak / yöntem | AP | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| SynB2B ham LR | %27,66 | %35,12 | %39,75 | %37,30 |
+| SynB2B ham HGB | %59,90 | %99,73 | %40,88 | %57,99 |
+| SynB2B ham CatBoost, aynı kapasite | %66,38 | %99,70 | %37,24 | %54,22 |
+| SynB2B geçmiş bağlamı + HGB | %99,35 | %97,41 | %93,13 | %95,22 |
+| **SynB2B System1, geçmiş + CatBoost** | **%99,57** | **%96,97** | **%93,84** | **%95,38** |
+| Shill LR | %98,00 | %85,78 | %100 | %92,34 |
+| Shill HGB | %99,9781 | %99,49 | %98,99 | %99,24 |
+| **Shill System1 CatBoost** | **%99,9958** | **%99,33** | **%99,83** | **%99,58** |
+
+Precision/recall/F1 sabit0,5 eşikte. AP eşikten bağımsız sıralama ölçütüdür. [Bütün sonuçlar](benchmarks/domain_benchmark_v1/report.json) ayrıca trapez PR-AUC, ROC, tekrarlar ve hata sayılarını içerir.
+
+SynB2B ham HGB'ye AP farkı **+39,6659 yüzde puan**, koşullu%95 aralık **+36,0200…+43,6350**; kayıtlı yerel hedef sağlandı. Aynı kapasiteli ham CatBoost'a fark+33,1933 puan. Fakat **aynı geçmiş bilgisindeki HGB'ye yalnız+0,2239 puan**, aralık **−0,0022…+0,5085**: bu güçlü kontrolden üstünlük gösterilmedi. Ana bilimsel bulgu işlem geçmişi temsilinin katkısıdır; yeni öğrenme algoritması üstünlüğü değildir. Shill'de HGB'ye fark+0,0178 puan, aralık−0,0097…+0,0766: burada da kesin üstünlük yoktur.
+
+Örnek SynB2B tohum11: **836TP /24FP /52FN /29088TN**. T2 yakın tekrarların yalnız59/94'ü bulundu; diğer tohumlarda63/94 ve60/94. Genel yüksek skor bu zayıflığı ortadan kaldırmaz. T3 veT5 üç tohumda da%100 recall verdi; sabit sentetik şablonların kolay öğrenilebilmesi gerçek dünya genellemesi değildir.
+
+Sonraki deney için öncelik: yalnız eğitim/verifikasyon tarafında T2 tekrarlarını geçerli periyodik faturalardan ayıran özellikler ve kalibrasyon politikası geliştirmek; ardından önceden ayrılmış, mevcut sonuçlarla tasarlanmamış bir kaynak veya farklı üretim mekanizmasında sınamak. Bu V1 testine bakıp ayarlanan bir V2, bağımsız kör sonuç olarak sunulmaz.

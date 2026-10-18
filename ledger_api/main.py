@@ -292,6 +292,17 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
             raise HTTPException(503, 'Etiketli fatura kanıtı doğrulanamadı: ' + str(exc)) from exc
 
+    @app.get('/api/invoice-benchmark/model-explanation/{transaction_id}')
+    def invoice_model_explanation(transaction_id: str, version: str = Query('v3', pattern='^v3$')):
+        from invoice_benchmark.active_explanation_v3 import read_explanation
+        from invoice_benchmark.service import InvoiceCaseNotFound
+        try:
+            return read_explanation(invoice_benchmark_data(version), transaction_id)
+        except InvoiceCaseNotFound:
+            raise HTTPException(404, 'Seçilen değerlendirmede etiketli işlem bulunamadı.') from None
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(503, 'Fatura model katkıları doğrulanamadı: ' + str(exc)) from exc
+
     @app.get('/api/invoice-benchmark/controls')
     def invoice_benchmark_controls(version: str = Query('v1', pattern='^(v1|v2|v3)$')):
         try:

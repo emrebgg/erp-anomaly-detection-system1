@@ -4,6 +4,7 @@ import { ExternalLink, FlaskConical, Search } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/app-shell'
 import { InvoicePlayground } from '@/components/invoice-playground'
+import { InvoiceExplanation } from '@/components/invoice-explanation'
 import { Loadable, Pagination, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -86,6 +87,7 @@ function CaseDetailView({ id, version }: { id: string; version: Version }) {
   const state = useVerifiedApi<CaseDetail>(benchmarkUrl(`/api/invoice-benchmark/cases/${encodeURIComponent(id)}`, version))
   return <Loadable state={state} rows={4}>{(detail) => <div className="space-y-4">
     <Alert><AlertTitle>Yayıncı tarafından yerleştirilmiş sentetik etiket · {detail.event.label ? 'pozitif' : 'negatif'}</AlertTitle><AlertDescription>Model kararı: {detail.event.predicted ? 'alarm' : 'alarm yok'} · sonuç {detail.event.outcome.toUpperCase()} · skor {number(detail.event.score, 5)} · eşik {number(detail.threshold, 5)}. Özellik değerleri açıklayıcı bağlamdır; nedensel açıklama değildir.</AlertDescription></Alert>
+    {version === 'v3' && <InvoiceExplanation key={id} id={id} analysisId={detail.analysis_id} />}
     <div><h4 className="mb-2 text-sm font-semibold">İşlem alanları</h4><DataGrid values={detail.event} /></div>
     {detail.pair_reference && <div className="rounded-lg border p-3"><h4 className="mb-2 text-sm font-semibold">Daha önceki benzer fatura · kaynak ilişkisi</h4><p className="mb-2 text-sm text-muted-foreground">Referans yalnız daha eski ve aynı alıcı/satıcı ilişkisindeki ham işlemdir. Benzerlik tek başına mükerrerlik veya hile kanıtı değildir.</p><DataGrid values={Object.fromEntries(Object.entries(detail.pair_reference).filter(([key]) => key !== 'timestamp' && key !== 'interpretation'))} /></div>}
     <details className="rounded-lg border p-3"><summary className="cursor-pointer text-sm font-semibold">Model girdileri</summary><div className="mt-3"><DataGrid values={detail.features} /></div></details>

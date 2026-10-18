@@ -24,6 +24,23 @@ def test_fixed_operating_point_does_not_optimize_test_threshold():
     assert result['average_precision'] == pytest.approx(average_precision_score(y, score))
 
 
+@pytest.mark.parametrize('changed', ['code.py', 'source.bin', 'report.json'])
+def test_domain_verification_fails_closed_on_changed_evidence(tmp_path, monkeypatch, changed):
+    monkeypatch.setattr(pipeline, 'CODE', ['code.py'])
+    folder = tmp_path / 'outputs' / pipeline.VERSION
+    folder.mkdir(parents=True)
+    (tmp_path / 'code.py').write_text('code')
+    (tmp_path / 'source.bin').write_bytes(b'source')
+    (folder / 'report.json').write_text(json.dumps({'version': pipeline.VERSION, 'primary': core.PRIMARY, 'datasets': {'synb2b': {}, 'shill': {}}}))
+    (folder / 'manifest.json').write_text(json.dumps({'code_sha256': {'code.py': digest(tmp_path / 'code.py')},
+        'source_sha256': {'source.bin': digest(tmp_path / 'source.bin')}, 'files_sha256': {'report.json': digest(folder / 'report.json')}}))
+    assert pipeline.verify(tmp_path)['version'] == pipeline.VERSION
+    target = folder / changed if changed == 'report.json' else tmp_path / changed
+    target.write_bytes(target.read_bytes() + b' ')
+    with pytest.raises(ValueError, match='integrity differs'):
+        pipeline.verify(tmp_path)
+
+
 def test_two_source_roles_and_target_free_predictor_schemas_if_installed():
     root = Path(__file__).resolve().parents[1]
     if not (root / 'data/domain_benchmark/derived/synb2b_features.parquet').exists():

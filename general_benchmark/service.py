@@ -61,7 +61,17 @@ def sales_v2_cases(root, outcome, page, limit, change):
 
 def sales_v2_explanation(root, source_row):
     from sales_audit_v2.explain import read_explanation
-    return read_explanation(root, source_row)
+    from sales_audit_v2.narrative import read_evidence
+    result = read_explanation(root, source_row)
+    evidence = read_evidence(root, source_row)
+    if abs(evidence['decision']['score'] - result['reconstructed_score']) > 1e-12:
+        raise ValueError('Sales explanation and facts scores differ')
+    return {**result, 'evidence': evidence}
+
+
+def domain_report(root):
+    from domain_benchmark.pipeline import verify as read
+    return read(root)
 
 
 def hospital_report(root):
@@ -130,6 +140,10 @@ def router(root):
     @api.get('/prospective-benchmark')
     def prospective():
         return serve(prospective_report)
+
+    @api.get('/domain-benchmark')
+    def domain():
+        return serve(domain_report)
 
     @api.get('/sales-audit')
     def sales():
