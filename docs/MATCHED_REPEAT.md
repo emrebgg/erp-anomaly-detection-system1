@@ -41,3 +41,63 @@ içindir; başarı kapısı geçilse bile kendiliğinden üretime alınmaz.
 
 Plan ve toplulaştırılmış kanıtlar `docs/benchmarks/matched_repeat_v1/`, tam yerel
 veri/ağırlık/skorlar Git dışındaki `outputs/matched_repeat_v1/` altındadır.
+
+## Sonuç: 18 Ekim 2026
+
+Plan/kod commit'i **2deedc1**, altı model/eşik dondurma commit'i **e4e670a**.
+Üç test ağı bu dondurmadan sonra üretildi. Her biri 100.000 işlem / 1.500 pozitif
+ve her hile senaryosunda 300 pozitif içerir. Tek bir yöntem önceden ana aday
+ilan edildi; test sonucuna göre kazanan aile seçilmedi.
+
+| Yöntem | Precision | Recall | F1 | AP | T2 recall |
+|---|---:|---:|---:|---:|---:|
+| Kontrol74 | %90,3751 | %93,3556 | %91,8381 | %98,0847 | %79,0000 |
+| Ana aday90 | %89,9869 | %93,1778 | %91,5529 | %97,9977 | %78,4074 |
+
+Değerler üç ağ ve üç model tohumunun eşit ortalamasıdır. Ana adayın recall farkı
+**−0,1778 puan**, T2 recall farkı **−0,5926 puan**. Satıcı gruplarıyla 1.000 eşli
+bootstrap tekrarında koşullu %95 aralıklar sırasıyla **−0,5144…+0,1412** ve
+**−2,0709…+0,8218** puandır. İkisi de sıfırı içerir: üstünlük kanıtı yoktur.
+Bu aralıklar sabit üç ağ/model setine koşulludur.
+
+| Yeni ağ | Kontrol P / R | Aday P / R | T2 kontrol / aday |
+|---|---:|---:|---:|
+| 2026101841 | %91,19 / %93,18 | %90,55 / %93,07 | %81,11 / %81,00 |
+| 2026101842 | %88,95 / %93,22 | %88,61 / %92,80 | %77,22 / %75,33 |
+| 2026101843 | %90,98 / %93,67 | %90,80 / %93,67 | %78,67 / %78,89 |
+
+Bütün ana aday doğrulama eşikleri precision kapısını geçti. Testte genel recall
+ve AP kaybı koşulları sağlandı; her ağda precision, en az +3 puan T2 kazancı ve
+pozitif aralık koşulları sağlanmadı. **Hipotez başarısızdır.** Önceki küçük
+eğitim bütçeli deneyin zayıflığı, bu özelliklerin yararını tek başına
+açıklamıyormuş; eşit ve daha büyük bütçede de kazanç gözlenmedi.
+
+Yalnız **model tohumu11** için 300.000 farklı işlemde kontrol: **4.193 TP /
+435 FP / 307 FN**; aday: **4.196 TP / 450 FP / 304 FN**. Bu tek koşuda adayın
+3 ek tespiti, üç tohum ortalamasının daha kötü oluşuyla çelişmez; iyi görünen
+tohum seçilmemelidir. Bu hata sayıları üç modelin toplamı değildir.
+
+Kontrolün bu koşudaki 307 kaçırmasının 194'ü T2, 65'i satıcı enjeksiyonu,
+48'i kabuk satıcı halkasıdır. T3/T5'te bu koşuda kaçırma yoktur; bütün
+koşullarda kusursuzluk anlamına gelmez. En büyük açık hâlâ yakın tekrarlardır.
+
+## Ekran ve açıklama
+
+`/karsilastirmalar` sayfasının ilk kartında aynı bütçeli tablo, başarı koşulları,
+ağ sonuçları ve yeni bulunan/kaybedilen/ek yanlış alarm/azalan yanlış alarm
+filtreleri bulunur. İnceleme kuyruğu yalnız **model tohumu11** içindir; iki
+model de kendi doğrulamada dondurulmuş eşiğini kullanır. **Karşılaştır** düğmesi
+aynı faturada iki modelin skorlarını ve ayrı native TreeSHAP açıklamalarını açar.
+Kontrolün 74, adayın 90 katkısı ham log-odds toplamını yeniden kurar; sigmoid
+dönüşümü kayıtlı skorla doğrulanır. Etiket/senaryo yalnız ölçüm/gösterim içindir,
+model veya açıklama girdisi değildir. LLM kullanılmaz; nedensel/hukuki gerekçe
+ve gerçek hile olasılığı iddiası kurulmaz.
+
+## Karar ve sonraki deney
+
+Çalışan V3 korunur. Bu negatif sonucu silip aynı testte eşik/özellik aramak
+yerine, sonraki geliştirme eğitim/doğrulamada farklı öğrenici veya kayıp
+işlevinin etkisini ayrı bir kayıtlı karşılaştırmada sınamalıdır. Yeni bir ana
+aday ilan edilirse başka görülmemiş test ağları gerekir. Gerçek şirket
+başarısını ölçmek için ayrıca uygun etiketli gerçek fatura verisi gerekir;
+aynı üreticiden yeni tohumlar bu eksikliği gidermez.

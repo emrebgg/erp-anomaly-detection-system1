@@ -73,6 +73,14 @@ def test_local_matched_features_targets_fits_and_all_fresh_scores():
         target = pd.read_parquet(ROOT / pipeline.PARENT / f'{role}_targets.parquet')
         pd.testing.assert_frame_equal(x[core.COLUMNS], old)
         assert x.index.equals(target.index) and x.index.is_unique
+        networks = ['original', *pipeline.TRAIN_SEEDS] if role == 'train' else pipeline.CALIBRATION_SEEDS
+        for network in networks:
+            raw = pipeline.load(ROOT / pipeline.SOURCE_PATH) if network == 'original' else pd.read_parquet(ROOT / pipeline.PARENT / 'networks' / str(network) / 'source.parquet')
+            # IDs repeat across networks; each network must start with its own
+            # empty history, never inherit state from the previous network.
+            replay = pipeline.build(raw.iloc[:1000][['transaction_id', *pipeline.RAW_FIELDS]])
+            replay.index = pd.Index([f'{network}:{i}' for i in replay.index], name='transaction_id')
+            pd.testing.assert_frame_equal(x.loc[replay.index, core.ALL_COLUMNS[74:]], replay)
     cal = pd.read_parquet(folder / 'calibration_features.parquet')
     target = pd.read_parquet(ROOT / pipeline.PARENT / 'calibration_targets.parquet')
     for seed in core.SEEDS:

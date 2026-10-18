@@ -84,6 +84,11 @@ def repeat_production_report(root):
     return read(root)
 
 
+def matched_report(root):
+    from matched_repeat.pipeline import verify as read
+    return read(root)
+
+
 def repeat_cases(root, cohort, outcome, page, limit):
     from repeat_benchmark.service import cases
     return cases(root, cohort, outcome, page, limit)
@@ -172,6 +177,28 @@ def router(root):
     @api.get('/repeat-production-reference')
     def repeat_production():
         return serve(repeat_production_report)
+
+    @api.get('/matched-repeat')
+    def matched():
+        return serve(matched_report)
+
+    @api.get('/matched-repeat/cases')
+    def matched_rows(cohort: int = Query(2026101841, ge=1),
+                     change: Literal['all', 'new_tp', 'lost_tp', 'new_fp', 'removed_fp', 'fp', 'fn', 't2'] = 'all',
+                     page: int = Query(1, ge=1, le=10000), limit: int = Query(10, ge=1, le=100)):
+        from matched_repeat.service import cases as read
+        try:
+            return serve(lambda base: read(base, cohort, change, page, limit))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @api.get('/matched-repeat/explanation/{cohort}/{identity}')
+    def matched_reason(cohort: int = PathParameter(..., ge=1), identity: str = PathParameter(..., max_length=100)):
+        from matched_repeat.service import explanation as read
+        try:
+            return serve(lambda base: read(base, cohort, identity))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
 
     @api.get('/repeat-benchmark/cases')
     def repeat_rows(cohort: int = Query(2026101831, ge=1), outcome: Literal['all', 'tp', 'fp', 'fn', 'tn'] = 'tp',

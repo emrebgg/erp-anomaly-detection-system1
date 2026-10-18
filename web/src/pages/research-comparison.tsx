@@ -6,6 +6,7 @@ import { BenchmarkControls } from '@/components/benchmark-controls'
 import { ProspectiveResults } from '@/components/prospective-results'
 import { DomainResults } from '@/components/domain-results'
 import { RepeatResults } from '@/components/repeat-results'
+import { MatchedRepeat } from '@/components/matched-repeat'
 import { Loadable, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -31,6 +32,7 @@ export function ResearchComparisonPage() {
   return <main className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-5 p-4 md:p-7">
     <PageHeader title="Veri setleriyle karşılaştırma" description="Alan içi güçlü temel modeller, ikinci ticari veri kaynağı ve önceki deneyler. Her sonuç kendi veri türü ve test kapsamıyla değerlendirilir." />
     <a className="rounded-lg border p-4 text-sm underline" href="/satis-denetimi">Etiketli satış denetimi · satış temsilcilerinin miktar ve tutar raporlarında yeni alan testi</a>
+    <MatchedRepeat />
     <RepeatResults />
     <DomainResults />
     <ProspectiveResults />
