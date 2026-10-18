@@ -74,6 +74,21 @@ def domain_report(root):
     return read(root)
 
 
+def repeat_report(root):
+    from repeat_benchmark.pipeline import verify as read
+    return read(root)
+
+
+def repeat_cases(root, cohort, outcome, page, limit):
+    from repeat_benchmark.service import cases
+    return cases(root, cohort, outcome, page, limit)
+
+
+def repeat_explanation(root, cohort, identity):
+    from repeat_benchmark.service import explanation
+    return explanation(root, cohort, identity)
+
+
 def hospital_report(root):
     root = Path(root)
     output = root / 'outputs/hospital_procurement_v1'
@@ -144,6 +159,25 @@ def router(root):
     @api.get('/domain-benchmark')
     def domain():
         return serve(domain_report)
+
+    @api.get('/repeat-benchmark')
+    def repeats():
+        return serve(repeat_report)
+
+    @api.get('/repeat-benchmark/cases')
+    def repeat_rows(cohort: int = Query(2026101831, ge=1), outcome: Literal['all', 'tp', 'fp', 'fn', 'tn'] = 'tp',
+                    page: int = Query(1, ge=1, le=10000), limit: int = Query(20, ge=1, le=100)):
+        try:
+            return serve(lambda base: repeat_cases(base, cohort, outcome, page, limit))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @api.get('/repeat-benchmark/explanation/{cohort}/{identity}')
+    def repeat_reason(cohort: int = PathParameter(..., ge=1), identity: str = PathParameter(..., max_length=100)):
+        try:
+            return serve(lambda base: repeat_explanation(base, cohort, identity))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
 
     @api.get('/sales-audit')
     def sales():
