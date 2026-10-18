@@ -1,0 +1,140 @@
+{
+  "version": "domain_benchmark_v1",
+  "primary": "system1_catboost",
+  "baseline": "raw_hgb",
+  "methods": {
+    "synb2b": [
+      "raw_logistic",
+      "raw_hgb",
+      "raw_catboost",
+      "context_hgb",
+      "system1_catboost"
+    ],
+    "shill": [
+      "raw_logistic",
+      "raw_hgb",
+      "system1_catboost"
+    ]
+  },
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "parameters": {
+    "catboost": {
+      "iterations": 400,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3,
+      "loss_function": "Logloss",
+      "thread_count": 4,
+      "verbose": false,
+      "allow_writing_files": false
+    },
+    "hgb": {
+      "max_iter": 100,
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "early_stopping": false,
+      "l2_regularization": 0
+    },
+    "logistic": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 2000
+    }
+  },
+  "audits": {
+    "synb2b": {
+      "rows": 100000,
+      "train_rows": 70000,
+      "train_positives": 612,
+      "test_rows": 30000,
+      "test_positives": 888,
+      "strict_time_boundary": true,
+      "test_previously_seen": true,
+      "labels": "Fully synthetic injected topology labels; not real company fraud.",
+      "source_url": "https://zenodo.org/records/21668281"
+    },
+    "shill": {
+      "rows": 6321,
+      "train_rows": 4390,
+      "train_positives": 476,
+      "test_rows": 1931,
+      "test_positives": 199,
+      "shared_auctions": 0,
+      "shared_bidders": 609,
+      "shared_predictor_vectors": 0,
+      "test_previously_seen": false,
+      "labels": "Publisher behavioural/clustering labels on scraped eBay bid-in-auction records; not judicial fraud truth.",
+      "scope": "Completed-auction feature classification. No raw timestamp history; source features may use full cohort. Same bidders can cross auction roles; not unseen-bidder or prospective detection.",
+      "source_url": "https://archive.ics.uci.edu/dataset/562/shill+bidding+dataset"
+    }
+  },
+  "split": "SynB2B published chronological70/30 (boundary strict). Shill auction-group70/30, stratify auction any-positive, seed20261018; identifiers excluded.",
+  "selection": "No search, selection or calibration. CatBoost fixed400/depth6/lr.05 for BOTH datasets. Raw CatBoost matched capacity and context HGB same-information controls on SynB2B. Each source retrains weights; NOT cross-source transfer.",
+  "features": "SynB2B raw5 fields stated in paper incl observed first-seen supplier age; primary74 strictly-past features, no labels/IDs/topology as predictors. Shill9 publisher numeric indicators, completed-auction/cohort context, not causal event features.",
+  "operating_point": "Fixed0.5 for precision/recall/F1. AP primary; trapezoid PR-AUC also retained. Interpolated recall@5%FPR is a test ROC ranking statistic, NOT a deployment cutoff.",
+  "hypothesis": "SynB2B mean AP gain >=1pp vs retrained raw HGB with paired95% supplier-cluster interval lower>0; report matched raw CatBoost and context HGB regardless of outcome. Shill is secondary external-source check, all results retained.",
+  "freeze": "Register plan in Git BEFORE fit. Fit ALL 24 models in six bundles before ANY new test score. Three seeds share ONE split; do not pool counts. Separate fit/evaluate.",
+  "bootstrap": "500 shared supplier (SynB2B) or auction (Shill) resamples, seed20261018, conditional on fitted models/source cohort.",
+  "published_reference": {
+    "paper_url": "https://doi.org/10.5281/zenodo.21670659",
+    "data_url": "https://zenodo.org/records/21668281",
+    "split": "chronological70/30; 30000 test,888 positive",
+    "raw_logistic": {
+      "pr_auc": 0.2916,
+      "roc_auc": 0.7551,
+      "recall_at_5pct_fpr": 0.4448
+    },
+    "raw_hgb": {
+      "pr_auc": 0.6063,
+      "roc_auc": 0.8443,
+      "recall_at_5pct_fpr": 0.6104
+    },
+    "comparability": "Reference only: exact baseline hyperparameters, PR integration and ROC interpolation implementation unspecified. Local reruns are NOT exact paper reproductions; no SOTA claim."
+  },
+  "limitations": [
+    "SynB2B is fully synthetic; current70/30 overlaps previously inspected project test rows. Development/reference comparison, NOT a fresh blind result.",
+    "Shill is freshly modeled but publisher clustering/behaviour labels are proxies, not adjudicated fraud. Features summarize completed auctions and may use full-cohort statistics. Auction-disjoint does not imply bidder-disjoint.",
+    "Different source tasks/feature schemas; no pooled score or claim of cross-company ERP transfer. Fixed.5 is not calibrated population fraud probability.",
+    "Frozen code/source/weights are verified; Git stores aggregate metadata only, not raw data, row identities, predictions or models."
+  ],
+  "code_sha256": {
+    "domain_benchmark/__init__.py": "1f78fa0815011f9870d0237ac11979991f597eb061e4680541dd1f37759ec249",
+    "domain_benchmark/source.py": "75d9bec8bdba94121e6fb0de3e400499a8501da49ecbbcbd34c9592809e4f6fa",
+    "domain_benchmark/core.py": "49b69690241ca69057075c1d7e6cb5c63da592736b4f5f113a2711b295c6df57",
+    "domain_benchmark/metrics.py": "5cfa54b2e128598e609fd0af99869dffbfe5bf0955cfd23a21c6e30905f0b8e7",
+    "domain_benchmark/pipeline.py": "12e42f321e3cd84741edb89a047a3f754199c5edbec9e513d4bcfcf073370840",
+    "invoice_benchmark/__init__.py": "7b9f1c22a732b95146603eda5d18a534ba9e4b75606bef276a8cb12517d36d08",
+    "invoice_benchmark/source.py": "a637231e895c1af811acbc6af95e94d05e5ba652d108a0af66ea04f432325bde",
+    "invoice_benchmark/features.py": "a8463c875f6c49b14bbf0f1bed1b9a7e097e1d1bab6a06c77866e99cf6a9649e",
+    "invoice_benchmark/pair_features_v2.py": "6adb2f44c9175f378d4491560e770f62dd0f42fb88cf2c391733c60883024df2",
+    "invoice_benchmark/pair_models_v2.py": "a62c0505d664ba9fe28d0c28b2be600fba7c12434d52bcee1005970f09e161c6",
+    "general_benchmark/__init__.py": "879affc981730b552811fe7d6481bed1e128c96954a721b250ce3280d503719d",
+    "general_benchmark/pipeline.py": "9aedea6c0823011e91698a04c6f82beba3904347a31844b8a799604598ff2193",
+    "general_benchmark/source.py": "e888eed117539c458543d484d7517345d78f8481ad908544d1e1e16a851efc5b",
+    "literature_benchmark/__init__.py": "b2386bca66ce4a76663cd09dca2c26b80ffb0dfc3034825bff9b9d92c1646494",
+    "literature_benchmark/pipeline.py": "47142204b15cab26b26c7967c2c00a4fe67a50d9b51ef9fc627c0cfd582681bc"
+  },
+  "source_sha256": {
+    "data/synb2b/raw/synb2b_fraud.parquet": "00d63a34e5658d989671c2603990fb76644fce70aae9e735296173108823509b",
+    "data/domain_benchmark/raw/shill.csv": "f76ed5d0223a7f1a36a80bedcccc2beff080e27fd6873cab0ea74253730600db",
+    "data/domain_benchmark/raw/synb2b_paper.tex": "aa8549abdcb0c1d73fd0ab8cbd71bea6e3da1ad26d89845cb99552b7e5e688f1",
+    "data/domain_benchmark/derived/synb2b_features.parquet": "32b15b1247dc294cfb6c0b00547a73580b1c92a213ede00d5d6f7f3b442419c9"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "joblib": "1.6.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.7.0"
+    }
+  }
+}
