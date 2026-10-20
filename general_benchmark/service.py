@@ -142,6 +142,8 @@ def router(root):
     api = APIRouter(prefix='/api/research')
     from portable_invoices.service import router as portable_router
     api.include_router(portable_router(root))
+    from joint_finance.service import router as joint_router
+    api.include_router(joint_router(root))
 
     def serve(reader):
         try:

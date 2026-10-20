@@ -1,0 +1,181 @@
+{
+  "artifacts": {
+    "development/cal_finrca_2026102071.audit.json": "aa68dc101c3ec110a2887be0fbe4e53141eb4e97c9de38ec28268531e245c349",
+    "development/cal_finrca_2026102071.parquet": "83007c5e2af7ce524bb03539b0742009b1c28c9d441c852d9feab69ed1de2a6b",
+    "development/cal_finrca_2026102072.audit.json": "8bdca80a7412bb95d1b9196921a280817707667a4916121fdf650596d42b27ae",
+    "development/cal_finrca_2026102072.parquet": "31047a5761ad43361f20e8ff80494f6de48fcf73fb48ff107ed1dfbdeb167e21",
+    "development/cal_synb2b_2026101614.parquet": "3ddb0ff6aa18681b03368752c2ad860eab63670d7776da1aa3a136307c5e5386",
+    "development/cal_synb2b_2026101615.parquet": "9317679a13d92d68124bf4e287da703fa95c62daea78f0b9925b68774b33372f",
+    "development/finrca_2026102051.audit.json": "ff1accbda91600a5d795b41800c8af853a4f6d2acaab1acd5d893431dbfb7421",
+    "development/finrca_2026102051.parquet": "44d6689cc432acd8365603cdb8b41e61f6aa488696c2d6564d84152b578cab0c",
+    "development/finrca_2026102052.audit.json": "eea429d9913b037287f1a545cff40f77cd7b5d38988c1d7df2f0387c490733b9",
+    "development/finrca_2026102052.parquet": "1378aeaaa29cf27ef0d08377cc9dca9cdd0c786c47a5e508093c1f344e70e2fd",
+    "development/finrca_2026102053.audit.json": "209d352e0fcbe3a8689acc0ab80d37e65a0f923c9cceb77a66f41425f07488a5",
+    "development/finrca_2026102053.parquet": "654d10208ef9f0e71e98fadaf23f6b5ad575edb902f8420dbf8142d3d2e12018",
+    "development/synb2b_2026101611.parquet": "0a73586d64a6dbbfaf4c0ef7804183fc1d8ca44b8655652c5efb24641523c551",
+    "development/synb2b_2026101612.parquet": "c3883835aabd059fed035e62e93ffcdf6d6bf2651aef9e31eed0da794ceef18a",
+    "development/synb2b_2026101613.parquet": "deaba11bff55e88e2fdef14f836370d03c3ceedb629809b10f499d5b8e9e333c",
+    "development/synb2b_original.parquet": "328a872687c0389d448dd090dfa0f4989c193b7de743b3469a8188667f684221",
+    "joint_catboost.cbm": "bdd1b4c056de30467a5f1b4f820d092372ae26c054ad59fb1a9ef2962bc5ff12",
+    "joint_hgb.joblib": "f439e58ebf1f9159f4c432ac00a1eb0b19d64d5be4ac55509ba0fb74041f22ef",
+    "worlds/finrca_2026102071/generation.json": "006553e08409391d5cb595ee1ace31ba74a81b422efae71143a7f3c92705852b",
+    "worlds/finrca_2026102072/generation.json": "d2441efe43855f641a49f2f5dbbaa222f74e3df8c868a2a671e844d052c98427"
+  },
+  "calibration_rows": 204500,
+  "candidate": "joint_catboost",
+  "finrca_train_rows": 6750,
+  "models": {
+    "joint_catboost": {
+      "calibration": {
+        "groups": {
+          "finrca_2026102071": {
+            "alarms": 1523,
+            "average_precision": 0.9983783159226292,
+            "both_90_targets_met": true,
+            "f1": 0.9751902084022495,
+            "fn": 26,
+            "fp": 49,
+            "positives": 1500,
+            "precision": 0.9678266579120157,
+            "recall": 0.9826666666666667,
+            "records": 2250,
+            "tn": 701,
+            "tp": 1474
+          },
+          "finrca_2026102072": {
+            "alarms": 1536,
+            "average_precision": 0.9982658086441598,
+            "both_90_targets_met": true,
+            "f1": 0.97167325428195,
+            "fn": 25,
+            "fp": 61,
+            "positives": 1500,
+            "precision": 0.9602864583333334,
+            "recall": 0.9833333333333333,
+            "records": 2250,
+            "tn": 689,
+            "tp": 1475
+          },
+          "synb2b_2026101614": {
+            "alarms": 1383,
+            "average_precision": 0.9472214046962493,
+            "both_90_targets_met": false,
+            "f1": 0.8733957682969129,
+            "fn": 241,
+            "fp": 124,
+            "positives": 1500,
+            "precision": 0.9103398409255242,
+            "recall": 0.8393333333333334,
+            "records": 100000,
+            "tn": 98376,
+            "tp": 1259
+          },
+          "synb2b_2026101615": {
+            "alarms": 1433,
+            "average_precision": 0.9493578413243596,
+            "both_90_targets_met": false,
+            "f1": 0.8796454142516195,
+            "fn": 210,
+            "fp": 143,
+            "positives": 1500,
+            "precision": 0.9002093510118633,
+            "recall": 0.86,
+            "records": 100000,
+            "tn": 98357,
+            "tp": 1290
+          }
+        },
+        "macro_ap": 0.9733058426468495,
+        "macro_f1": 0.924976161308183,
+        "macro_precision": 0.9346655770456842,
+        "macro_recall": 0.9163333333333333,
+        "precision_gate": true
+      },
+      "filename": "joint_catboost.cbm",
+      "fit_count": 1,
+      "model_sha256": "bdd1b4c056de30467a5f1b4f820d092372ae26c054ad59fb1a9ef2962bc5ff12",
+      "threshold": 0.3950435676578512
+    },
+    "joint_hgb": {
+      "calibration": {
+        "groups": {
+          "finrca_2026102071": {
+            "alarms": 1510,
+            "average_precision": 0.9984102337673528,
+            "both_90_targets_met": true,
+            "f1": 0.9760797342192691,
+            "fn": 31,
+            "fp": 41,
+            "positives": 1500,
+            "precision": 0.9728476821192052,
+            "recall": 0.9793333333333333,
+            "records": 2250,
+            "tn": 709,
+            "tp": 1469
+          },
+          "finrca_2026102072": {
+            "alarms": 1531,
+            "average_precision": 0.9981086319444537,
+            "both_90_targets_met": true,
+            "f1": 0.9712966017815903,
+            "fn": 28,
+            "fp": 59,
+            "positives": 1500,
+            "precision": 0.961463096015676,
+            "recall": 0.9813333333333333,
+            "records": 2250,
+            "tn": 691,
+            "tp": 1472
+          },
+          "synb2b_2026101614": {
+            "alarms": 1425,
+            "average_precision": 0.9603860418457373,
+            "both_90_targets_met": false,
+            "f1": 0.8854700854700854,
+            "fn": 205,
+            "fp": 130,
+            "positives": 1500,
+            "precision": 0.9087719298245615,
+            "recall": 0.8633333333333333,
+            "records": 100000,
+            "tn": 98370,
+            "tp": 1295
+          },
+          "synb2b_2026101615": {
+            "alarms": 1447,
+            "average_precision": 0.9578272472992828,
+            "both_90_targets_met": false,
+            "f1": 0.8856464200882254,
+            "fn": 195,
+            "fp": 142,
+            "positives": 1500,
+            "precision": 0.9018659295093296,
+            "recall": 0.87,
+            "records": 100000,
+            "tn": 98358,
+            "tp": 1305
+          }
+        },
+        "macro_ap": 0.9786830387142066,
+        "macro_f1": 0.9296232103897926,
+        "macro_precision": 0.9362371593671932,
+        "macro_recall": 0.9235,
+        "precision_gate": true
+      },
+      "filename": "joint_hgb.joblib",
+      "fit_count": 1,
+      "model_sha256": "f439e58ebf1f9159f4c432ac00a1eb0b19d64d5be4ac55509ba0fb74041f22ef",
+      "threshold": 0.4330893711181691
+    }
+  },
+  "plan_sha256": "3647ebeee207736cc6baea1e03fb32d2582018fe9ac18fecb14c5a3e82c63fb1",
+  "reference": {
+    "model_path": "outputs/portable_invoice_transfer_v1/model.cbm",
+    "model_sha256": "c9a22f7ec32551d9abef506bcf04fb2448d771c470a51f4f16f5ec2f911eb04f",
+    "threshold": 0.44785635597587015
+  },
+  "source_train_rows": 360000,
+  "train_rows": 366750,
+  "training_weight_policy": "Half per source, equal within source cohorts; mean sample weight1.",
+  "version": "joint_finance_v1"
+}
