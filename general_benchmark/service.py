@@ -144,6 +144,8 @@ def router(root):
     api.include_router(portable_router(root))
     from joint_finance.service import router as joint_router
     api.include_router(joint_router(root))
+    from joint_finance_v2.service import router as joint_v2_router
+    api.include_router(joint_v2_router(root))
 
     def serve(reader):
         try:
