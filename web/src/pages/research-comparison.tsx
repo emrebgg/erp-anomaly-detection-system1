@@ -10,6 +10,7 @@ import { MatchedRepeat } from '@/components/matched-repeat'
 import { LearnerResults } from '@/components/learner-results'
 import { FinrcaResults } from '@/components/finrca-results'
 import { DatasetReadiness } from '@/components/dataset-readiness'
+import { PortableInvoiceResults } from '@/components/portable-invoice-results'
 import { Loadable, Section, StatTile } from '@/components/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -36,6 +37,7 @@ export function ResearchComparisonPage() {
     <PageHeader title="Veri setleriyle karşılaştırma" description="Güncel fatura modeli, bağımsız eşik/test verileri ve önceki deneyler. Alarmı açarak modelin kullandığı girdileri inceleyin." />
     <a className="rounded-lg border p-4 text-sm underline" href="/satis-denetimi">Etiketli satış denetimi · satış temsilcilerinin miktar ve tutar raporlarında yeni alan testi</a>
     <DatasetReadiness />
+    <PortableInvoiceResults />
     <FinrcaResults />
     <LearnerResults />
     <details className="rounded-lg border p-4">
