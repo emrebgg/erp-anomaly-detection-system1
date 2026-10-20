@@ -191,6 +191,31 @@ def router(root):
     def learners():
         return serve(learner_report)
 
+    @api.get('/finrca')
+    def finrca():
+        from finrca_benchmark.pipeline import verify as read
+        return serve(read)
+
+    @api.get('/dataset-readiness')
+    def dataset_readiness():
+        from research_sources.readiness import report as read
+        return serve(read)
+
+    @api.get('/finrca/cases')
+    def finrca_cases(split: Literal['test', 'challenge_test'] = 'test',
+                     outcome: Literal['all', 'flagged', 'fp', 'fn', 'wrong_type'] = 'flagged',
+                     page: int = Query(1, ge=1, le=10000), limit: int = Query(10, ge=1, le=100)):
+        from finrca_benchmark.service import cases as read
+        return serve(lambda base: read(base, split, outcome, page, limit))
+
+    @api.get('/finrca/explanation/{split}/{identity}')
+    def finrca_reason(split: Literal['test', 'challenge_test'], identity: str = PathParameter(..., max_length=100)):
+        from finrca_benchmark.service import explanation as read
+        try:
+            return serve(lambda base: read(base, split, identity))
+        except LookupError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
     @api.get('/learner-benchmark/cases')
     def learner_rows(cohort: int = Query(2026101853, ge=1), point: Literal['precision92', 'pooled_recall95'] = 'precision92',
                      change: Literal['all', 'flagged', 'fp', 'fn', 'new_tp', 'lost_tp', 'new_fp', 'removed_fp', 't2'] = 'flagged',

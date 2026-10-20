@@ -1,0 +1,3586 @@
+{
+  "as_of": "2026-06-30",
+  "baseline": "Local re-run of all 22 published LR/RF/HGB candidates; selected on validation only. Not an exact environment reproduction.",
+  "catboost_auto_class_weights": "Balanced",
+  "catboost_grid": [
+    {
+      "depth": 4,
+      "iterations": 400
+    },
+    {
+      "depth": 4,
+      "iterations": 800
+    },
+    {
+      "depth": 6,
+      "iterations": 400
+    },
+    {
+      "depth": 6,
+      "iterations": 800
+    }
+  ],
+  "catboost_l2_leaf_reg": 3,
+  "catboost_learning_rate": 0.05,
+  "categorical_features": [
+    "primary_entity_type",
+    "invoice_currency",
+    "invoice_status",
+    "invoice_payment_terms",
+    "invoice_department",
+    "invoice_gl_account",
+    "po_currency",
+    "po_status",
+    "po_department",
+    "po_gl_account",
+    "vendor_type",
+    "vendor_country",
+    "vendor_currency",
+    "vendor_payment_terms",
+    "vendor_default_payment_method",
+    "vendor_status",
+    "payment_method",
+    "payment_currency",
+    "payment_status",
+    "settlement_status",
+    "bank_transaction_type",
+    "bank_currency",
+    "bank_direction",
+    "bank_status",
+    "final_approval_role",
+    "final_approval_action",
+    "gl_primary_transaction_type"
+  ],
+  "classes": [
+    "F01_DUPLICATE_INVOICE",
+    "F02_PO_INVOICE_AMOUNT_MISMATCH",
+    "F03_QUANTITY_MISMATCH",
+    "F04_INCORRECT_VENDOR_ASSOCIATION",
+    "F05_PAYMENT_WITHOUT_VALID_INVOICE",
+    "F06_INVOICE_PAID_TWICE",
+    "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE",
+    "F08_APPROVAL_WORKFLOW_FAILURE",
+    "F09_GL_POSTING_MISMATCH",
+    "F10_WRONG_ACCOUNTING_PERIOD",
+    "F11_VENDOR_MASTER_CHANGE_CONFLICT",
+    "F12_ERP_PAYMENT_MISSING_FROM_BANK",
+    "F13_BANK_TRANSACTION_MISSING_FROM_ERP",
+    "F14_BANK_ERP_AMOUNT_MISMATCH",
+    "F15_INCORRECT_PAYMENT_BANK_MATCH",
+    "NO_FAILURE"
+  ],
+  "code_sha256": {
+    "finrca_benchmark/__init__.py": "aabd7e8184d89e56a5176094cf23c5d74b709ddf13c4f88b93ef12c42b45067f",
+    "finrca_benchmark/core.py": "9dc09a2ef12d5f67c4d829818b00513823330d44f7d56f7b5eece693b6899300",
+    "finrca_benchmark/pipeline.py": "007d3b16d36673dd20d332d12b565536a8848bddd6c0c07afd25ee8a10eecb55",
+    "finrca_benchmark/source.py": "f0036133fd2d7e79cbeb5cbb472ae1d96d1b943f8a81b3c3fe9d3e191d8de114",
+    "research_sources/finrca_download.py": "f17752db87dd176c42631cb49d12be8a39f420c7e80b5b68ca4abe8e69f56ce5"
+  },
+  "decision": "Argmax of 16-class probabilities, no test-selected threshold. Binary alarm iff prediction != NO_FAILURE.",
+  "download_manifest_sha256": "5d132722f503e2f185366a1aea6f20cc0c4ad5745700a6501470c1dd357cda8b",
+  "feature_files": {
+    "challenge_test.parquet": "7b615659f575a0a4f1ec609d62afa0b107e4a185e74bdf0fa05df68ec833e445",
+    "test.parquet": "7ee7fcb596eaea396c9a2b797da4cfcdab35ec5ba1672cc295bc928a6551dccd",
+    "train.parquet": "e4f371f80be9dde5f3c33877aa912bab4f32350c6eea60749f3de5fd1b6e576f",
+    "validation.parquet": "a460544e327eff616756ed9cd4fd79d41b95b3d7ccff2156e1366f47eeca5e57"
+  },
+  "features": [
+    {
+      "definition": "Whitelisted primary entity type.",
+      "feature_id": "CAT001",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "primary_entity_type",
+      "notes": "",
+      "source_tables": "routing metadata",
+      "temporal_safety": "Available at routing time"
+    },
+    {
+      "definition": "Currency of representative scoped invoice.",
+      "feature_id": "CAT002",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "invoice_currency",
+      "notes": "",
+      "source_tables": "invoices",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized operational invoice status.",
+      "feature_id": "CAT003",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "invoice_status",
+      "notes": "",
+      "source_tables": "invoices",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized invoice payment terms.",
+      "feature_id": "CAT004",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "invoice_payment_terms",
+      "notes": "",
+      "source_tables": "invoices",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Mode department across representative invoice lines, lexical tie-break.",
+      "feature_id": "CAT005",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "invoice_department",
+      "notes": "",
+      "source_tables": "invoice_lines",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Mode GL account across representative invoice lines, lexical tie-break.",
+      "feature_id": "CAT006",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "invoice_gl_account",
+      "notes": "",
+      "source_tables": "invoice_lines",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Currency of invoice-linked PO.",
+      "feature_id": "CAT007",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "po_currency",
+      "notes": "",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized status of invoice-linked PO.",
+      "feature_id": "CAT008",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "po_status",
+      "notes": "",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized department of invoice-linked PO.",
+      "feature_id": "CAT009",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "po_department",
+      "notes": "",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized header GL account of invoice-linked PO.",
+      "feature_id": "CAT010",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "po_gl_account",
+      "notes": "",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized vendor type for representative scoped vendor.",
+      "feature_id": "CAT011",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "vendor_type",
+      "notes": "",
+      "source_tables": "vendors",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized vendor country.",
+      "feature_id": "CAT012",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "vendor_country",
+      "notes": "",
+      "source_tables": "vendors",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized vendor master currency.",
+      "feature_id": "CAT013",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "vendor_currency",
+      "notes": "",
+      "source_tables": "vendors",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized vendor master payment terms.",
+      "feature_id": "CAT014",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "vendor_payment_terms",
+      "notes": "",
+      "source_tables": "vendors",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized vendor default payment method.",
+      "feature_id": "CAT015",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "vendor_default_payment_method",
+      "notes": "",
+      "source_tables": "vendors",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized operational vendor status.",
+      "feature_id": "CAT016",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "vendor_status",
+      "notes": "",
+      "source_tables": "vendors",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized representative payment method.",
+      "feature_id": "CAT017",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "payment_method",
+      "notes": "",
+      "source_tables": "payments",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Representative payment currency.",
+      "feature_id": "CAT018",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "payment_currency",
+      "notes": "",
+      "source_tables": "payments",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized representative payment status.",
+      "feature_id": "CAT019",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "payment_status",
+      "notes": "",
+      "source_tables": "payments",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized representative settlement status.",
+      "feature_id": "CAT020",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "settlement_status",
+      "notes": "",
+      "source_tables": "payments",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Normalized representative bank transaction type.",
+      "feature_id": "CAT021",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "bank_transaction_type",
+      "notes": "",
+      "source_tables": "bank_transactions",
+      "temporal_safety": "Rows posted through AS_OF_DATE only"
+    },
+    {
+      "definition": "Representative bank transaction currency.",
+      "feature_id": "CAT022",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "bank_currency",
+      "notes": "",
+      "source_tables": "bank_transactions",
+      "temporal_safety": "Rows posted through AS_OF_DATE only"
+    },
+    {
+      "definition": "Normalized representative bank direction.",
+      "feature_id": "CAT023",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "bank_direction",
+      "notes": "",
+      "source_tables": "bank_transactions",
+      "temporal_safety": "Rows posted through AS_OF_DATE only"
+    },
+    {
+      "definition": "Normalized representative bank status.",
+      "feature_id": "CAT024",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "bank_status",
+      "notes": "",
+      "source_tables": "bank_transactions",
+      "temporal_safety": "Rows posted through AS_OF_DATE only"
+    },
+    {
+      "definition": "Role on latest effective approval event at/before payment creation.",
+      "feature_id": "CAT025",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "final_approval_role",
+      "notes": "",
+      "source_tables": "approval_events",
+      "temporal_safety": "Event timestamp <= payment creation"
+    },
+    {
+      "definition": "Action on latest effective approval event at/before payment creation.",
+      "feature_id": "CAT026",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "final_approval_action",
+      "notes": "",
+      "source_tables": "approval_events",
+      "temporal_safety": "Event timestamp <= payment creation"
+    },
+    {
+      "definition": "Mode transaction type among source-linked GL rows.",
+      "feature_id": "CAT027",
+      "feature_type": "categorical",
+      "missing_handling": "__MISSING__",
+      "name": "gl_primary_transaction_type",
+      "notes": "",
+      "source_tables": "gl_entries",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Representative invoice total",
+      "feature_id": "NUM001",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_total",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Representative invoice subtotal",
+      "feature_id": "NUM002",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_subtotal",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Representative invoice tax",
+      "feature_id": "NUM003",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_tax",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Representative invoice shipping",
+      "feature_id": "NUM004",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_shipping",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "AS_OF_DATE minus invoice_date in calendar days",
+      "feature_id": "NUM005",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_age_calendar_days",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "due_date minus invoice_date in calendar days",
+      "feature_id": "NUM006",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_due_lag_days",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "received_date minus invoice_date in calendar days",
+      "feature_id": "NUM007",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_received_delay_days",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Count of representative invoice lines",
+      "feature_id": "NUM008",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_line_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoice_lines",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum of parseable invoice-line quantities",
+      "feature_id": "NUM009",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_line_quantity_sum",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoice_lines",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum of parseable invoice-line amounts",
+      "feature_id": "NUM010",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_line_amount_sum",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoice_lines",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Mean parseable invoice-line unit price",
+      "feature_id": "NUM011",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "invoice_line_unit_price_mean",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoice_lines",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Linked PO total",
+      "feature_id": "NUM012",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_total",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Linked PO subtotal",
+      "feature_id": "NUM013",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_subtotal",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Linked PO tax",
+      "feature_id": "NUM014",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_tax",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Linked PO shipping",
+      "feature_id": "NUM015",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_shipping",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "AS_OF_DATE minus po_date in calendar days",
+      "feature_id": "NUM016",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_age_calendar_days",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Count of linked PO lines",
+      "feature_id": "NUM017",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_line_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "po_lines",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum of parseable PO-line quantities",
+      "feature_id": "NUM018",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_line_quantity_sum",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "po_lines",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum of parseable PO-line amounts",
+      "feature_id": "NUM019",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "po_line_amount_sum",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "po_lines",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Representative payment amount",
+      "feature_id": "NUM020",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "payment_amount",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payments",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "AS_OF_DATE minus payment_date in calendar days",
+      "feature_id": "NUM021",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "payment_age_calendar_days",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payments",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Count of allocations in scoped payment/invoice relationships",
+      "feature_id": "NUM022",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "allocation_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payment_allocations",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum of parseable scoped allocations",
+      "feature_id": "NUM023",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "allocated_amount_sum",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payment_allocations",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Distinct existing linked invoices",
+      "feature_id": "NUM024",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "linked_invoice_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payment_allocations;invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum of totals for distinct linked invoices",
+      "feature_id": "NUM025",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "linked_invoice_total_sum",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payment_allocations;invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Distinct existing linked payments",
+      "feature_id": "NUM026",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "linked_payment_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payment_allocations;payments",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Representative posted bank transaction amount",
+      "feature_id": "NUM027",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "bank_amount",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "bank_transactions",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "AS_OF_DATE minus bank posted_date in calendar days",
+      "feature_id": "NUM028",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "bank_age_calendar_days",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "bank_transactions",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Bank rows sharing normalized representative payment reference",
+      "feature_id": "NUM029",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "bank_reference_match_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Count of source-linked GL lines",
+      "feature_id": "NUM030",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "gl_line_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payments;gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Distinct source-linked journal count",
+      "feature_id": "NUM031",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "gl_journal_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payments;gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum debit across source-linked GL rows",
+      "feature_id": "NUM032",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "gl_total_debit",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Sum credit across source-linked GL rows",
+      "feature_id": "NUM033",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "gl_total_credit",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Debit on exact AP control account across source-linked rows",
+      "feature_id": "NUM034",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "gl_ap_debit",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Credit on exact cash control account across source-linked rows",
+      "feature_id": "NUM035",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "gl_cash_credit",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Count of scoped approval events",
+      "feature_id": "NUM036",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "approval_event_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "approval_events",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "APPROVED/AUTO_APPROVED events at/before payment creation",
+      "feature_id": "NUM037",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "approval_effective_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "approval_events",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Maximum parseable effective approval level",
+      "feature_id": "NUM038",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "approval_max_level",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "approval_events",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Distinct normalized roles on effective approval events",
+      "feature_id": "NUM039",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "approval_distinct_role_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "approval_events",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Human effective approval actors without employee row",
+      "feature_id": "NUM040",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "approval_missing_employee_actor_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "approval_events;employees",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Bank-account-token change count for scoped vendor",
+      "feature_id": "NUM041",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "vendor_change_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "vendor_change_log",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Bank-token changes at/before payment creation",
+      "feature_id": "NUM042",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "vendor_change_before_payment_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "vendor_change_log;payments",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Unicode character length after NFKC/whitespace normalization",
+      "feature_id": "NUM043",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "vendor_name_length",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "vendors",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Whitespace token count after NFKC normalization",
+      "feature_id": "NUM044",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "vendor_name_token_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "vendors",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Other active positive invoices with same vendor",
+      "feature_id": "NUM045",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "duplicate_same_vendor_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Same-vendor invoices with equal normalized reference",
+      "feature_id": "NUM046",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "duplicate_exact_reference_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Maximum normalized Levenshtein similarity to same-vendor invoice",
+      "feature_id": "NUM047",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "duplicate_best_reference_similarity",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Minimum absolute invoice-date gap to same-vendor invoice",
+      "feature_id": "NUM048",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "duplicate_min_date_gap_days",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Minimum absolute total gap to same-vendor same-currency invoice",
+      "feature_id": "NUM049",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "duplicate_min_amount_gap",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "invoices",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Debit total of source-linked BANK_FEE journals",
+      "feature_id": "NUM050",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "bank_fee_debit_total",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "bank_transactions;gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Distinct source-linked FX_SETTLEMENT journals",
+      "feature_id": "NUM051",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "fx_journal_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "bank_transactions;gl_entries",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "FX_CONVERSION_APPLIED events through AS_OF_DATE",
+      "feature_id": "NUM052",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "fx_event_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "bank_transactions;audit_log",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Payments sharing normalized representative reference",
+      "feature_id": "NUM053",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "payment_reference_use_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payments",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "Posted bank rows with same currency/token, amount within quantum, and date within 7 days",
+      "feature_id": "NUM054",
+      "feature_type": "numeric",
+      "missing_handling": "Training median; explicit entity missingness retained",
+      "name": "bank_economic_candidate_count",
+      "notes": "Decimal converted to float only after deterministic arithmetic",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "AS_OF_DATE/delivered snapshot; no historical aggregate"
+    },
+    {
+      "definition": "abs(invoice_total-po_total)",
+      "feature_id": "DIF001",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_po_total_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoices;purchase_orders",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(invoice_total-po_total)/max(abs(po_total),0.01)",
+      "feature_id": "DIF002",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_po_total_rel_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoices;purchase_orders",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(invoice_tax-po_tax)",
+      "feature_id": "DIF003",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_po_tax_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoices;purchase_orders",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(invoice_shipping-po_shipping)",
+      "feature_id": "DIF004",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_po_shipping_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoices;purchase_orders",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(sum(invoice lines)-sum(PO lines))",
+      "feature_id": "DIF005",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_po_line_amount_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoice_lines;po_lines",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(sum(invoice quantities)-sum(PO quantities))",
+      "feature_id": "DIF006",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_po_line_quantity_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoice_lines;po_lines",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(payment_amount-sum(allocations))",
+      "feature_id": "DIF007",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "payment_allocated_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;payment_allocations",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "absolute payment/allocation difference divided by max(abs(payment_amount),0.01)",
+      "feature_id": "DIF008",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "payment_allocated_rel_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;payment_allocations",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(invoice_total-effective allocated sum)",
+      "feature_id": "DIF009",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_paid_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoices;payment_allocations;payments",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "absolute invoice/effective-paid difference divided by max(abs(invoice_total),0.01)",
+      "feature_id": "DIF010",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "invoice_paid_rel_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoices;payment_allocations;payments",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(payment_amount-representative bank amount)",
+      "feature_id": "DIF011",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "payment_bank_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "absolute payment/bank difference divided by max(abs(payment_amount),0.01)",
+      "feature_id": "DIF012",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "payment_bank_rel_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(total debit-total credit)",
+      "feature_id": "DIF013",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "gl_balance_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "gl_entries",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(payment_amount-AP debit)",
+      "feature_id": "DIF014",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "payment_ap_debit_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;gl_entries",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(payment_amount-cash credit)",
+      "feature_id": "DIF015",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "payment_cash_credit_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;gl_entries",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "abs(abs(payment-bank amount)-linked fee debit)",
+      "feature_id": "DIF016",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "bank_fee_adjusted_abs_diff",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;bank_transactions;gl_entries",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "invoice_date-po_date in calendar days",
+      "feature_id": "DIF017",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "days_po_to_invoice",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "purchase_orders;invoices",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "payment_date-invoice_date in calendar days",
+      "feature_id": "DIF018",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "days_invoice_to_payment",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "invoices;payments",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "bank transaction_date-payment_date in calendar days",
+      "feature_id": "DIF019",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "days_payment_to_bank",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "payment created_at-final effective approval timestamp in minutes",
+      "feature_id": "DIF020",
+      "feature_type": "numeric",
+      "missing_handling": "Training median plus missingness features",
+      "name": "minutes_final_approval_to_payment",
+      "notes": "Relative denominator floor is 0.01",
+      "source_tables": "approval_events;payments",
+      "temporal_safety": "Only delivered/as-of rows; approval event <= payment creation"
+    },
+    {
+      "definition": "1 when po_id is nonempty",
+      "feature_id": "MAT001",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "invoice_has_po",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoices",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "1 when linked PO exists",
+      "feature_id": "MAT002",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "po_found",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoices;purchase_orders",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Trimmed case-sensitive vendor IDs equal",
+      "feature_id": "MAT003",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "invoice_po_vendor_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoices;purchase_orders",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Normalized currencies equal",
+      "feature_id": "MAT004",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "invoice_po_currency_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoices;purchase_orders",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "All nonempty invoice-line PO references resolve",
+      "feature_id": "MAT005",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "all_invoice_lines_po_linked",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoice_lines;po_lines",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Any nonempty invoice-line PO reference is unresolved",
+      "feature_id": "MAT006",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "any_invoice_line_missing_po_target",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoice_lines;po_lines",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "All resolved line quantities are exactly equal integers",
+      "feature_id": "MAT007",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "invoice_po_quantities_all_equal",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoice_lines;po_lines",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "At least one allocation exists",
+      "feature_id": "MAT008",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "payment_has_allocations",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;payment_allocations",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Every scoped allocation references an existing invoice",
+      "feature_id": "MAT009",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "allocations_all_invoices_found",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payment_allocations;invoices",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "All scoped payment/invoice currencies equal",
+      "feature_id": "MAT010",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "payment_invoice_currency_all_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;invoices",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "All scoped payment/invoice vendor IDs equal",
+      "feature_id": "MAT011",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "payment_invoice_vendor_all_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;invoices",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Normalized payment reference is nonempty",
+      "feature_id": "MAT012",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "payment_reference_present",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Normalized representative payment reference occurs once",
+      "feature_id": "MAT013",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "payment_reference_unique",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "At least one bank row has normalized payment reference",
+      "feature_id": "MAT014",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "bank_reference_match_found",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Exactly one bank row has normalized payment reference",
+      "feature_id": "MAT015",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "bank_reference_match_unique",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Representative payment/bank currencies equal",
+      "feature_id": "MAT016",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "payment_bank_currency_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Payment destination token equals bank counterparty token",
+      "feature_id": "MAT017",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "payment_bank_token_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "At least one source-linked GL row exists",
+      "feature_id": "MAT018",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "gl_source_found",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;gl_entries",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "All source-linked GL currencies equal payment currency",
+      "feature_id": "MAT019",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "gl_currency_all_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;gl_entries",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "All source-linked GL periods/posting months equal payment month",
+      "feature_id": "MAT020",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "gl_period_all_match_payment_month",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;gl_entries",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Payment destination token equals current vendor token",
+      "feature_id": "MAT021",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "vendor_current_token_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "payments;vendors",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "At least one bank-account-token history row exists",
+      "feature_id": "MAT022",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "vendor_bank_history_present",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "vendor_change_log",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Latest effective human approver has employee row; auto is missing",
+      "feature_id": "MAT023",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "final_approver_employee_found",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "approval_events;employees",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Latest effective human employee is active",
+      "feature_id": "MAT024",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "final_approver_active",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "approval_events;employees",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Latest event role equals employee role",
+      "feature_id": "MAT025",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "final_approver_role_match",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "approval_events;employees",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "Normalized invoice number is nonempty",
+      "feature_id": "MAT026",
+      "feature_type": "binary",
+      "missing_handling": "-1 unknown, 0 false, 1 true",
+      "name": "invoice_reference_present",
+      "notes": "IDs/tokens are used only for equality, never retained",
+      "source_tables": "invoices",
+      "temporal_safety": "Delivered/as-of evidence only"
+    },
+    {
+      "definition": "No representative scoped invoice",
+      "feature_id": "MIS001",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_invoice",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "invoices",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Invoice declares PO but target is absent",
+      "feature_id": "MIS002",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_po",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "purchase_orders",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Representative scoped vendor row absent",
+      "feature_id": "MIS003",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_vendor",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "vendors",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "No representative scoped payment",
+      "feature_id": "MIS004",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_payment",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "payments",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "No representative as-of bank row",
+      "feature_id": "MIS005",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_bank_transaction",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "bank_transactions",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "No source-linked GL row",
+      "feature_id": "MIS006",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_gl",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "gl_entries",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "No scoped approval event",
+      "feature_id": "MIS007",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_approval",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "approval_events",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "A relied-upon human approval actor has no employee row",
+      "feature_id": "MIS008",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_employee",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "employees",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Representative invoice/payment reference absent",
+      "feature_id": "MIS009",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_reference",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "invoices;payments;bank_transactions",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Representative economic currency absent",
+      "feature_id": "MIS010",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_currency",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "invoices;payments;bank_transactions",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Representative economic amount absent/unparseable",
+      "feature_id": "MIS011",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_amount",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "invoices;payments;bank_transactions",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Representative invoice has zero lines",
+      "feature_id": "MIS012",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_invoice_lines",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "invoice_lines",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Declared/found PO has zero lines",
+      "feature_id": "MIS013",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_po_lines",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "po_lines",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Representative payment/invoice scope has zero allocations",
+      "feature_id": "MIS014",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_allocations",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "payment_allocations",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Scoped vendor has zero bank-token history rows",
+      "feature_id": "MIS015",
+      "feature_type": "binary",
+      "missing_handling": "Always observed 0/1",
+      "name": "missing_vendor_change_history",
+      "notes": "No annotation-package missingness is used",
+      "source_tables": "vendor_change_log",
+      "temporal_safety": "Missingness derives only from model-visible snapshot"
+    },
+    {
+      "definition": "Distinct invoices reachable from primary via permitted direct relationships.",
+      "feature_id": "REL001",
+      "feature_type": "numeric",
+      "missing_handling": "0",
+      "name": "scope_invoice_count",
+      "notes": "",
+      "source_tables": "invoices;payment_allocations",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Distinct payments reachable from primary via permitted direct relationships.",
+      "feature_id": "REL002",
+      "feature_type": "numeric",
+      "missing_handling": "0",
+      "name": "scope_payment_count",
+      "notes": "",
+      "source_tables": "payments;payment_allocations",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Distinct as-of bank rows reachable by normalized reference.",
+      "feature_id": "REL003",
+      "feature_type": "numeric",
+      "missing_handling": "0",
+      "name": "scope_bank_count",
+      "notes": "",
+      "source_tables": "payments;bank_transactions",
+      "temporal_safety": "Bank posted_date <= AS_OF_DATE"
+    },
+    {
+      "definition": "Distinct nonmissing vendor IDs among scoped invoices.",
+      "feature_id": "REL004",
+      "feature_type": "numeric",
+      "missing_handling": "0",
+      "name": "scope_distinct_invoice_vendor_count",
+      "notes": "Raw IDs are discarded",
+      "source_tables": "invoices",
+      "temporal_safety": "Delivered snapshot"
+    },
+    {
+      "definition": "Distinct nonmissing vendor IDs among scoped payments.",
+      "feature_id": "REL005",
+      "feature_type": "numeric",
+      "missing_handling": "0",
+      "name": "scope_distinct_payment_vendor_count",
+      "notes": "Raw IDs are discarded",
+      "source_tables": "payments",
+      "temporal_safety": "Delivered snapshot"
+    }
+  ],
+  "numeric_features": [
+    "invoice_total",
+    "invoice_subtotal",
+    "invoice_tax",
+    "invoice_shipping",
+    "invoice_age_calendar_days",
+    "invoice_due_lag_days",
+    "invoice_received_delay_days",
+    "invoice_line_count",
+    "invoice_line_quantity_sum",
+    "invoice_line_amount_sum",
+    "invoice_line_unit_price_mean",
+    "po_total",
+    "po_subtotal",
+    "po_tax",
+    "po_shipping",
+    "po_age_calendar_days",
+    "po_line_count",
+    "po_line_quantity_sum",
+    "po_line_amount_sum",
+    "payment_amount",
+    "payment_age_calendar_days",
+    "allocation_count",
+    "allocated_amount_sum",
+    "linked_invoice_count",
+    "linked_invoice_total_sum",
+    "linked_payment_count",
+    "bank_amount",
+    "bank_age_calendar_days",
+    "bank_reference_match_count",
+    "gl_line_count",
+    "gl_journal_count",
+    "gl_total_debit",
+    "gl_total_credit",
+    "gl_ap_debit",
+    "gl_cash_credit",
+    "approval_event_count",
+    "approval_effective_count",
+    "approval_max_level",
+    "approval_distinct_role_count",
+    "approval_missing_employee_actor_count",
+    "vendor_change_count",
+    "vendor_change_before_payment_count",
+    "vendor_name_length",
+    "vendor_name_token_count",
+    "duplicate_same_vendor_count",
+    "duplicate_exact_reference_count",
+    "duplicate_best_reference_similarity",
+    "duplicate_min_date_gap_days",
+    "duplicate_min_amount_gap",
+    "bank_fee_debit_total",
+    "fx_journal_count",
+    "fx_event_count",
+    "payment_reference_use_count",
+    "bank_economic_candidate_count",
+    "invoice_po_total_abs_diff",
+    "invoice_po_total_rel_diff",
+    "invoice_po_tax_abs_diff",
+    "invoice_po_shipping_abs_diff",
+    "invoice_po_line_amount_abs_diff",
+    "invoice_po_line_quantity_abs_diff",
+    "payment_allocated_abs_diff",
+    "payment_allocated_rel_diff",
+    "invoice_paid_abs_diff",
+    "invoice_paid_rel_diff",
+    "payment_bank_abs_diff",
+    "payment_bank_rel_diff",
+    "gl_balance_abs_diff",
+    "payment_ap_debit_abs_diff",
+    "payment_cash_credit_abs_diff",
+    "bank_fee_adjusted_abs_diff",
+    "days_po_to_invoice",
+    "days_invoice_to_payment",
+    "days_payment_to_bank",
+    "minutes_final_approval_to_payment",
+    "invoice_has_po",
+    "po_found",
+    "invoice_po_vendor_match",
+    "invoice_po_currency_match",
+    "all_invoice_lines_po_linked",
+    "any_invoice_line_missing_po_target",
+    "invoice_po_quantities_all_equal",
+    "payment_has_allocations",
+    "allocations_all_invoices_found",
+    "payment_invoice_currency_all_match",
+    "payment_invoice_vendor_all_match",
+    "payment_reference_present",
+    "payment_reference_unique",
+    "bank_reference_match_found",
+    "bank_reference_match_unique",
+    "payment_bank_currency_match",
+    "payment_bank_token_match",
+    "gl_source_found",
+    "gl_currency_all_match",
+    "gl_period_all_match_payment_month",
+    "vendor_current_token_match",
+    "vendor_bank_history_present",
+    "final_approver_employee_found",
+    "final_approver_active",
+    "final_approver_role_match",
+    "invoice_reference_present",
+    "missing_invoice",
+    "missing_po",
+    "missing_vendor",
+    "missing_payment",
+    "missing_bank_transaction",
+    "missing_gl",
+    "missing_approval",
+    "missing_employee",
+    "missing_reference",
+    "missing_currency",
+    "missing_amount",
+    "missing_invoice_lines",
+    "missing_po_lines",
+    "missing_allocations",
+    "missing_vendor_change_history",
+    "scope_invoice_count",
+    "scope_payment_count",
+    "scope_bank_count",
+    "scope_distinct_invoice_vendor_count",
+    "scope_distinct_payment_vendor_count"
+  ],
+  "primary_metric": "16-class macro F1",
+  "routes_sha256": "59b3182ba8e88a3894014f6208fe15752951a1ec56d861766d59b851c14c3356",
+  "routing_audit": {
+    "case_overlap": 0,
+    "counts": {
+      "challenge_test": 203,
+      "test": 439,
+      "train": 1192,
+      "validation": 416
+    },
+    "direct_invoice_payment_vendor_counts": {
+      "challenge_test": 32,
+      "test": 103,
+      "train": 247,
+      "validation": 106
+    },
+    "direct_vendor_overlap": {
+      "challenge_test:test": 4,
+      "challenge_test:train": 9,
+      "challenge_test:validation": 5,
+      "test:train": 12,
+      "test:validation": 9,
+      "validation:train": 15
+    },
+    "direct_vendor_purged_case_ids": {
+      "challenge_test": [
+        "RCA_000037",
+        "RCA_000046",
+        "RCA_000076",
+        "RCA_000096",
+        "RCA_000097",
+        "RCA_000101",
+        "RCA_000115",
+        "RCA_000145",
+        "RCA_000151",
+        "RCA_000152",
+        "RCA_000171",
+        "RCA_000179",
+        "RCA_000199",
+        "RCA_000206",
+        "RCA_000216",
+        "RCA_000219",
+        "RCA_000241",
+        "RCA_000253",
+        "RCA_000257",
+        "RCA_000294",
+        "RCA_000297",
+        "RCA_000299",
+        "RCA_000300",
+        "RCA_000404",
+        "RCA_000413",
+        "RCA_000452",
+        "RCA_000455",
+        "RCA_000466",
+        "RCA_000490",
+        "RCA_000503",
+        "RCA_000504",
+        "RCA_000507",
+        "RCA_000522",
+        "RCA_000545",
+        "RCA_000547",
+        "RCA_000548",
+        "RCA_000562",
+        "RCA_000570",
+        "RCA_000574",
+        "RCA_000582",
+        "RCA_000597",
+        "RCA_000608",
+        "RCA_000622",
+        "RCA_000628",
+        "RCA_000650",
+        "RCA_000656",
+        "RCA_000679",
+        "RCA_000694",
+        "RCA_000708",
+        "RCA_000715",
+        "RCA_000737",
+        "RCA_000755",
+        "RCA_000756",
+        "RCA_000773",
+        "RCA_000786",
+        "RCA_000791",
+        "RCA_000808",
+        "RCA_000822",
+        "RCA_000823",
+        "RCA_000848",
+        "RCA_000897",
+        "RCA_001001",
+        "RCA_001003",
+        "RCA_001025",
+        "RCA_001041",
+        "RCA_001076",
+        "RCA_001095",
+        "RCA_001097",
+        "RCA_001152",
+        "RCA_001176",
+        "RCA_001177",
+        "RCA_001187",
+        "RCA_001188",
+        "RCA_001190",
+        "RCA_001193",
+        "RCA_001301",
+        "RCA_001318",
+        "RCA_001321",
+        "RCA_001328",
+        "RCA_001338",
+        "RCA_001354",
+        "RCA_001405",
+        "RCA_001406",
+        "RCA_001409",
+        "RCA_001428",
+        "RCA_001435",
+        "RCA_001454",
+        "RCA_001463",
+        "RCA_001465",
+        "RCA_001471",
+        "RCA_001474",
+        "RCA_001490",
+        "RCA_001491",
+        "RCA_001495",
+        "RCA_001502",
+        "RCA_001505",
+        "RCA_001514",
+        "RCA_001520",
+        "RCA_001525",
+        "RCA_001529",
+        "RCA_001556",
+        "RCA_001630",
+        "RCA_001639",
+        "RCA_001662",
+        "RCA_001678",
+        "RCA_001698",
+        "RCA_001701",
+        "RCA_001706",
+        "RCA_001710",
+        "RCA_001723",
+        "RCA_001737",
+        "RCA_001749",
+        "RCA_001768",
+        "RCA_001774",
+        "RCA_001778",
+        "RCA_001794",
+        "RCA_001799",
+        "RCA_001825",
+        "RCA_001833",
+        "RCA_001854",
+        "RCA_001857",
+        "RCA_001866",
+        "RCA_001880",
+        "RCA_001882",
+        "RCA_001884",
+        "RCA_001892",
+        "RCA_001922",
+        "RCA_001932",
+        "RCA_001943",
+        "RCA_001949",
+        "RCA_001958",
+        "RCA_001985",
+        "RCA_001987",
+        "RCA_002006",
+        "RCA_002029",
+        "RCA_002042",
+        "RCA_002044",
+        "RCA_002058",
+        "RCA_002059",
+        "RCA_002070",
+        "RCA_002082",
+        "RCA_002089",
+        "RCA_002098",
+        "RCA_002110",
+        "RCA_002114",
+        "RCA_002119",
+        "RCA_002135",
+        "RCA_002139",
+        "RCA_002141",
+        "RCA_002142",
+        "RCA_002152",
+        "RCA_002156",
+        "RCA_002174",
+        "RCA_002186",
+        "RCA_002204",
+        "RCA_002210",
+        "RCA_002216",
+        "RCA_002238"
+      ],
+      "test": [
+        "RCA_000001",
+        "RCA_000006",
+        "RCA_000007",
+        "RCA_000012",
+        "RCA_000013",
+        "RCA_000018",
+        "RCA_000024",
+        "RCA_000036",
+        "RCA_000042",
+        "RCA_000048",
+        "RCA_000058",
+        "RCA_000062",
+        "RCA_000063",
+        "RCA_000067",
+        "RCA_000069",
+        "RCA_000070",
+        "RCA_000075",
+        "RCA_000085",
+        "RCA_000090",
+        "RCA_000105",
+        "RCA_000107",
+        "RCA_000113",
+        "RCA_000128",
+        "RCA_000132",
+        "RCA_000137",
+        "RCA_000140",
+        "RCA_000141",
+        "RCA_000146",
+        "RCA_000153",
+        "RCA_000156",
+        "RCA_000161",
+        "RCA_000165",
+        "RCA_000168",
+        "RCA_000169",
+        "RCA_000170",
+        "RCA_000174",
+        "RCA_000175",
+        "RCA_000182",
+        "RCA_000189",
+        "RCA_000209",
+        "RCA_000214",
+        "RCA_000215",
+        "RCA_000217",
+        "RCA_000225",
+        "RCA_000234",
+        "RCA_000244",
+        "RCA_000250",
+        "RCA_000261",
+        "RCA_000268",
+        "RCA_000274",
+        "RCA_000279",
+        "RCA_000284",
+        "RCA_000293",
+        "RCA_000306",
+        "RCA_000311",
+        "RCA_000313",
+        "RCA_000331",
+        "RCA_000362",
+        "RCA_000372",
+        "RCA_000409",
+        "RCA_000421",
+        "RCA_000430",
+        "RCA_000432",
+        "RCA_000433",
+        "RCA_000436",
+        "RCA_000444",
+        "RCA_000447",
+        "RCA_000453",
+        "RCA_000457",
+        "RCA_000462",
+        "RCA_000465",
+        "RCA_000469",
+        "RCA_000473",
+        "RCA_000478",
+        "RCA_000479",
+        "RCA_000481",
+        "RCA_000482",
+        "RCA_000484",
+        "RCA_000486",
+        "RCA_000494",
+        "RCA_000495",
+        "RCA_000518",
+        "RCA_000523",
+        "RCA_000538",
+        "RCA_000539",
+        "RCA_000544",
+        "RCA_000558",
+        "RCA_000563",
+        "RCA_000571",
+        "RCA_000581",
+        "RCA_000584",
+        "RCA_000586",
+        "RCA_000594",
+        "RCA_000603",
+        "RCA_000604",
+        "RCA_000610",
+        "RCA_000615",
+        "RCA_000629",
+        "RCA_000630",
+        "RCA_000635",
+        "RCA_000639",
+        "RCA_000666",
+        "RCA_000669",
+        "RCA_000674",
+        "RCA_000676",
+        "RCA_000682",
+        "RCA_000685",
+        "RCA_000688",
+        "RCA_000689",
+        "RCA_000692",
+        "RCA_000695",
+        "RCA_000709",
+        "RCA_000721",
+        "RCA_000728",
+        "RCA_000733",
+        "RCA_000735",
+        "RCA_000736",
+        "RCA_000738",
+        "RCA_000741",
+        "RCA_000752",
+        "RCA_000758",
+        "RCA_000760",
+        "RCA_000762",
+        "RCA_000766",
+        "RCA_000767",
+        "RCA_000772",
+        "RCA_000774",
+        "RCA_000776",
+        "RCA_000780",
+        "RCA_000783",
+        "RCA_000784",
+        "RCA_000788",
+        "RCA_000794",
+        "RCA_000812",
+        "RCA_000813",
+        "RCA_000830",
+        "RCA_000831",
+        "RCA_000834",
+        "RCA_000839",
+        "RCA_000840",
+        "RCA_000851",
+        "RCA_000852",
+        "RCA_000865",
+        "RCA_000866",
+        "RCA_000867",
+        "RCA_000880",
+        "RCA_000883",
+        "RCA_001006",
+        "RCA_001010",
+        "RCA_001013",
+        "RCA_001020",
+        "RCA_001024",
+        "RCA_001030",
+        "RCA_001036",
+        "RCA_001038",
+        "RCA_001040",
+        "RCA_001042",
+        "RCA_001044",
+        "RCA_001045",
+        "RCA_001047",
+        "RCA_001049",
+        "RCA_001057",
+        "RCA_001069",
+        "RCA_001073",
+        "RCA_001077",
+        "RCA_001078",
+        "RCA_001086",
+        "RCA_001094",
+        "RCA_001096",
+        "RCA_001101",
+        "RCA_001102",
+        "RCA_001107",
+        "RCA_001111",
+        "RCA_001114",
+        "RCA_001115",
+        "RCA_001117",
+        "RCA_001128",
+        "RCA_001132",
+        "RCA_001133",
+        "RCA_001140",
+        "RCA_001141",
+        "RCA_001146",
+        "RCA_001147",
+        "RCA_001151",
+        "RCA_001154",
+        "RCA_001158",
+        "RCA_001159",
+        "RCA_001170",
+        "RCA_001171",
+        "RCA_001194",
+        "RCA_001303",
+        "RCA_001305",
+        "RCA_001310",
+        "RCA_001315",
+        "RCA_001317",
+        "RCA_001320",
+        "RCA_001323",
+        "RCA_001330",
+        "RCA_001332",
+        "RCA_001356",
+        "RCA_001358",
+        "RCA_001365",
+        "RCA_001378",
+        "RCA_001380",
+        "RCA_001388",
+        "RCA_001408",
+        "RCA_001416",
+        "RCA_001419",
+        "RCA_001427",
+        "RCA_001429",
+        "RCA_001431",
+        "RCA_001432",
+        "RCA_001443",
+        "RCA_001455",
+        "RCA_001457",
+        "RCA_001459",
+        "RCA_001462",
+        "RCA_001469",
+        "RCA_001472",
+        "RCA_001481",
+        "RCA_001484",
+        "RCA_001486",
+        "RCA_001494",
+        "RCA_001497",
+        "RCA_001498",
+        "RCA_001504",
+        "RCA_001509",
+        "RCA_001510",
+        "RCA_001512",
+        "RCA_001521",
+        "RCA_001543",
+        "RCA_001550",
+        "RCA_001557",
+        "RCA_001573",
+        "RCA_001584",
+        "RCA_001585",
+        "RCA_001586",
+        "RCA_001588",
+        "RCA_001594",
+        "RCA_001611",
+        "RCA_001623",
+        "RCA_001624",
+        "RCA_001625",
+        "RCA_001629",
+        "RCA_001633",
+        "RCA_001636",
+        "RCA_001640",
+        "RCA_001644",
+        "RCA_001650",
+        "RCA_001656",
+        "RCA_001657",
+        "RCA_001658",
+        "RCA_001661",
+        "RCA_001668",
+        "RCA_001675",
+        "RCA_001677",
+        "RCA_001685",
+        "RCA_001687",
+        "RCA_001689",
+        "RCA_001695",
+        "RCA_001707",
+        "RCA_001709",
+        "RCA_001720",
+        "RCA_001729",
+        "RCA_001730",
+        "RCA_001754",
+        "RCA_001757",
+        "RCA_001761",
+        "RCA_001762",
+        "RCA_001765",
+        "RCA_001770",
+        "RCA_001783",
+        "RCA_001785",
+        "RCA_001798",
+        "RCA_001806",
+        "RCA_001814",
+        "RCA_001816",
+        "RCA_001823",
+        "RCA_001829",
+        "RCA_001832",
+        "RCA_001838",
+        "RCA_001839",
+        "RCA_001846",
+        "RCA_001848",
+        "RCA_001850",
+        "RCA_001856",
+        "RCA_001862",
+        "RCA_001865",
+        "RCA_001868",
+        "RCA_001881",
+        "RCA_001897",
+        "RCA_001910",
+        "RCA_001913",
+        "RCA_001914",
+        "RCA_001916",
+        "RCA_001917",
+        "RCA_001918",
+        "RCA_001924",
+        "RCA_001931",
+        "RCA_001934",
+        "RCA_001938",
+        "RCA_001942",
+        "RCA_001950",
+        "RCA_001956",
+        "RCA_001965",
+        "RCA_001970",
+        "RCA_001972",
+        "RCA_001974",
+        "RCA_001979",
+        "RCA_001986",
+        "RCA_001995",
+        "RCA_001998",
+        "RCA_002002",
+        "RCA_002005",
+        "RCA_002007",
+        "RCA_002008",
+        "RCA_002012",
+        "RCA_002018",
+        "RCA_002023",
+        "RCA_002030",
+        "RCA_002033",
+        "RCA_002036",
+        "RCA_002039",
+        "RCA_002040",
+        "RCA_002065",
+        "RCA_002066",
+        "RCA_002074",
+        "RCA_002075",
+        "RCA_002078",
+        "RCA_002086",
+        "RCA_002097",
+        "RCA_002113",
+        "RCA_002117",
+        "RCA_002134",
+        "RCA_002138",
+        "RCA_002144",
+        "RCA_002146",
+        "RCA_002159",
+        "RCA_002161",
+        "RCA_002163",
+        "RCA_002170",
+        "RCA_002184",
+        "RCA_002192",
+        "RCA_002196",
+        "RCA_002203",
+        "RCA_002208",
+        "RCA_002225",
+        "RCA_002239",
+        "RCA_002245"
+      ]
+    },
+    "purged_scope": "Secondary binary metrics only: known direct invoice/payment/vendor route vendor absent from train AND validation direct vendor sets. Unresolved bank/journal routes excluded. Not a full auxiliary graph separation.",
+    "scope": "Direct invoice/payment/vendor route audit only. Shared operational snapshot; bank/journal auxiliary linkage is not certified independent.",
+    "unresolved_vendor_routes": {
+      "challenge_test": 17,
+      "test": 56,
+      "train": 124,
+      "validation": 40
+    }
+  },
+  "scope": "Synthetic routed reconciliation cases, shared operational snapshot, 15 error types plus legitimate exceptions. Not a whole-ledger discovery or real-company fraud trial.",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "selection": "Validation macro F1, weighted F1, lowest FPR, candidate ID. Deterministic ties replace publisher timing tie-break.",
+  "selection_blinding": "Public aggregate baseline report was already known. Individual held-out labels are not used for selection. Routing parser reads question JSON but discards expected answers before features.",
+  "selection_seed": 314159,
+  "source": "https://github.com/PratikGhawate/FinRCA-AI-Bench",
+  "source_access_audit": {
+    "accessed_columns": [
+      "approval_events.action",
+      "approval_events.approval_event_id",
+      "approval_events.approval_level",
+      "approval_events.approver_id",
+      "approval_events.approver_role",
+      "approval_events.event_timestamp",
+      "approval_events.invoice_id",
+      "audit_log.entity_id",
+      "audit_log.entity_type",
+      "audit_log.event_id",
+      "audit_log.event_type",
+      "audit_log.timestamp",
+      "bank_statements.bank_statement_id",
+      "bank_transactions.amount",
+      "bank_transactions.bank_transaction_id",
+      "bank_transactions.counterparty_token",
+      "bank_transactions.currency",
+      "bank_transactions.direction",
+      "bank_transactions.payment_reference",
+      "bank_transactions.posted_date",
+      "bank_transactions.status",
+      "bank_transactions.transaction_date",
+      "bank_transactions.transaction_type",
+      "employees.active_status",
+      "employees.employee_id",
+      "employees.role",
+      "gl_entries.accounting_period",
+      "gl_entries.credit",
+      "gl_entries.currency",
+      "gl_entries.debit",
+      "gl_entries.gl_account",
+      "gl_entries.journal_id",
+      "gl_entries.journal_line_id",
+      "gl_entries.posting_date",
+      "gl_entries.source_transaction_id",
+      "gl_entries.transaction_type",
+      "invoice_lines.department",
+      "invoice_lines.gl_account",
+      "invoice_lines.invoice_id",
+      "invoice_lines.invoice_line_id",
+      "invoice_lines.line_amount",
+      "invoice_lines.po_line_id",
+      "invoice_lines.quantity",
+      "invoice_lines.unit_price",
+      "invoices.currency",
+      "invoices.due_date",
+      "invoices.invoice_date",
+      "invoices.invoice_id",
+      "invoices.invoice_number",
+      "invoices.invoice_total",
+      "invoices.payment_terms",
+      "invoices.po_id",
+      "invoices.received_date",
+      "invoices.shipping",
+      "invoices.status",
+      "invoices.subtotal",
+      "invoices.tax",
+      "invoices.vendor_id",
+      "payment_allocations.allocated_amount",
+      "payment_allocations.allocation_date",
+      "payment_allocations.invoice_id",
+      "payment_allocations.payment_id",
+      "payments.bank_account_id",
+      "payments.created_at",
+      "payments.payment_amount",
+      "payments.payment_currency",
+      "payments.payment_date",
+      "payments.payment_id",
+      "payments.payment_method",
+      "payments.payment_status",
+      "payments.reference_number",
+      "payments.settlement_status",
+      "payments.vendor_id",
+      "po_lines.line_amount",
+      "po_lines.po_id",
+      "po_lines.po_line_id",
+      "po_lines.quantity",
+      "purchase_orders.currency",
+      "purchase_orders.department",
+      "purchase_orders.gl_account",
+      "purchase_orders.po_date",
+      "purchase_orders.po_id",
+      "purchase_orders.po_total",
+      "purchase_orders.shipping",
+      "purchase_orders.status",
+      "purchase_orders.subtotal",
+      "purchase_orders.tax",
+      "purchase_orders.vendor_id",
+      "vendor_change_log.change_id",
+      "vendor_change_log.changed_at",
+      "vendor_change_log.field_changed",
+      "vendor_change_log.vendor_id",
+      "vendors.bank_account_token",
+      "vendors.country",
+      "vendors.currency",
+      "vendors.default_payment_method",
+      "vendors.payment_terms",
+      "vendors.vendor_id",
+      "vendors.vendor_name",
+      "vendors.vendor_status",
+      "vendors.vendor_type"
+    ],
+    "opened_paths": [
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\vendors.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\vendor_change_log.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\purchase_orders.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\po_lines.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\invoices.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\invoice_lines.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\approval_events.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\payments.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\payment_allocations.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\gl_entries.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\bank_transactions.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\bank_statements.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\employees.csv",
+      "C:\\Users\\EMRE\\Desktop\\tez\\data\\finrca\\raw\\76c93ec32536e29826e2ab9e68b58e0351410bc7\\data\\benchmark\\full\\audit_log.csv"
+    ],
+    "prohibited_artifact_paths_opened": [],
+    "prohibited_column_accesses": [],
+    "schema_or_load_issues": [],
+    "status": "PASS"
+  },
+  "source_commit": "76c93ec32536e29826e2ab9e68b58e0351410bc7",
+  "source_files": {
+    "LICENSE": {
+      "bytes": 1065,
+      "git_blob_sha1": "2f2786a8067832ae4d05ec2c8559d2823ad7e228",
+      "sha256": "485457c4afff7eefb93d99cbef5b9b91a6da05577246b17ed9427861b52d86e9"
+    },
+    "README.md": {
+      "bytes": 13449,
+      "git_blob_sha1": "c475c97a688eab91ad3dc117e28a576ea767ddb0",
+      "sha256": "26438e17925818bf8ff216b1a4cfe10574fc0a31a6f61401dc21885487efdca1"
+    },
+    "config.yaml": {
+      "bytes": 938,
+      "git_blob_sha1": "3a3cb3d3a92cee43edde5dc8ed34f8b9b5fdfd2b",
+      "sha256": "756f5c10556d6823ecb071a5e8d464f1465fbfa2018845c77b766d0f1f72084f"
+    },
+    "data/benchmark/challenge_test/benchmark_questions.jsonl": {
+      "bytes": 498858,
+      "git_blob_sha1": "fff6e55e0b4957469332a4301782aedbf76f79d4",
+      "sha256": "21efc4b72beaf021a7ce70fbbcdfd28c8ba56785177228322db9405165b170a8"
+    },
+    "data/benchmark/challenge_test/case_entity_records.jsonl": {
+      "bytes": 506376,
+      "git_blob_sha1": "0465491a17ac3e4149cc2d457ca47a30a4642abe",
+      "sha256": "5fb26c557d2e8c587dd586786c4206fe8b4a10cbca301ba667e932fc269196a5"
+    },
+    "data/benchmark/challenge_test/case_ids.txt": {
+      "bytes": 2233,
+      "git_blob_sha1": "eda267c1a9718d07539fac6a33ec02d19c36eb95",
+      "sha256": "584b8897fe53e8318f86092c754a3c9e9dc1c082367b89d9d5cd20e5cda4d28a"
+    },
+    "data/benchmark/challenge_test/failure_manifest.csv": {
+      "bytes": 29264,
+      "git_blob_sha1": "c45d6d19132a717bd7d56b8d140a57737ac4f784",
+      "sha256": "e3f79466251d5b5f2dd77173e8048b25c524f045f105b710ef6f24a147954fd4"
+    },
+    "data/benchmark/challenge_test/rca_ground_truth.jsonl": {
+      "bytes": 215475,
+      "git_blob_sha1": "f7b719002ada3b5f6157de05dbfc45d9de6742ba",
+      "sha256": "27d94fff852f806b7b1afad19fd0e1661efe88dd9ffc9c03826e2e273906a72a"
+    },
+    "data/benchmark/dataset_quality_report.json": {
+      "bytes": 65899,
+      "git_blob_sha1": "9cff078ea7b4325a75654fd8ee611299b058e8e6",
+      "sha256": "3eddc653265f2d918f16167d22d6b363a280462290f3ec486a59dbf63624fb60"
+    },
+    "data/benchmark/dataset_statistics.md": {
+      "bytes": 1732,
+      "git_blob_sha1": "6f82e5e60a620608df117b0d924723b55a404669",
+      "sha256": "80d3d73b606d3cdc1029ae36ec6d6e87c981965a8a0df275f20b5215ff00f27e"
+    },
+    "data/benchmark/failure_manifest.csv": {
+      "bytes": 311793,
+      "git_blob_sha1": "4e51773f161a9e23c6d3d8b5fae8301da5802930",
+      "sha256": "e6ef55d20485619f8bb1a84baa0c8adf17295dfe7bef7058088f2cec464278fa"
+    },
+    "data/benchmark/full/approval_events.csv": {
+      "bytes": 2640720,
+      "git_blob_sha1": "bf826a00c47b1bbd73f980e200727f6e28bd7344",
+      "sha256": "1b06ae818dd5db4e994ae33604996949c85bda4f09b1d5212d9b2918165060d6"
+    },
+    "data/benchmark/full/audit_log.csv": {
+      "bytes": 2806719,
+      "git_blob_sha1": "92ac0df4f258b214871e1cf8e251e6e358e4b35f",
+      "sha256": "df9672985bb829933c520f8070007351161f155e79c3ad75f310431bcc33fa38"
+    },
+    "data/benchmark/full/bank_statements.csv": {
+      "bytes": 5279,
+      "git_blob_sha1": "bbb189dfe0121801c0e3db005a7c55f62d1f0f19",
+      "sha256": "03ae8c7053d9f496ac1572e8935a3e7a90a932bb7174b06e8f5a1256ef8c2933"
+    },
+    "data/benchmark/full/bank_transactions.csv": {
+      "bytes": 970897,
+      "git_blob_sha1": "d1de765b1dfb93882b892ab15e482270f6dff04d",
+      "sha256": "3692b353dda734eb89eb4f90c547493112852d90cff291f0b816719544fca513"
+    },
+    "data/benchmark/full/employees.csv": {
+      "bytes": 5986,
+      "git_blob_sha1": "9cf9317e8d6bbed4198be2ee6e642b98ee3c82a5",
+      "sha256": "1fa83c16c723e07c1f437869536a23d65bfe732123e18f83e5747e92e904e203"
+    },
+    "data/benchmark/full/gl_entries.csv": {
+      "bytes": 6897304,
+      "git_blob_sha1": "5f3c0e380c273fe81da1c5a9d034fd251542dbb6",
+      "sha256": "fb3bb454d7a1c2278286fd9d71dbca579d893c94c49dc305659e34585fc8852a"
+    },
+    "data/benchmark/full/invoice_lines.csv": {
+      "bytes": 1792301,
+      "git_blob_sha1": "6333a2e723e640a6fe5a7a1adb59c2bb716c99b2",
+      "sha256": "630c357a611a99e7fd8b59d0ce9facfd1b5d8f7940907ba73e493b385b575d47"
+    },
+    "data/benchmark/full/invoices.csv": {
+      "bytes": 1234475,
+      "git_blob_sha1": "933cae4877daf3f39cc3ff8c254c8d50f6794562",
+      "sha256": "49a529ab18e6b0d2373cbf9ab5352a5ab1df74580907ef96900af012e85416e8"
+    },
+    "data/benchmark/full/payment_allocations.csv": {
+      "bytes": 358928,
+      "git_blob_sha1": "1a09d790f214999810f33bb978f5b98864e92374",
+      "sha256": "0bff28018ce3053352ba3e41d084d931d6cede03bfa12ca05e5e4332b3b441aa"
+    },
+    "data/benchmark/full/payments.csv": {
+      "bytes": 823402,
+      "git_blob_sha1": "49bb864013757a375f99918baf600619554fc8df",
+      "sha256": "0289a1fe560edb8afc5f199d2dc6f485e08f14c805bffa532b4781f9e474c2f2"
+    },
+    "data/benchmark/full/po_lines.csv": {
+      "bytes": 1578112,
+      "git_blob_sha1": "0cb5d3e996921ef7a364b2e190d6c52f6c825d23",
+      "sha256": "6a8edf1f626d4257000203fc59477b77be17c533b6e420f273e2e233b31f4b36"
+    },
+    "data/benchmark/full/purchase_orders.csv": {
+      "bytes": 703940,
+      "git_blob_sha1": "398891a8d1a1e2783167141f924b477d7d545303",
+      "sha256": "191886778cd6884a41ca69fc4f47760ad40077990ceb41d940e5642ba19845a0"
+    },
+    "data/benchmark/full/vendor_change_log.csv": {
+      "bytes": 28143,
+      "git_blob_sha1": "6c228c4e207e101033b20cf5558b0b0d8d8a7895",
+      "sha256": "98218759f5e365219221a342dc559a2b2827106ead4d7685db9ae6cf7b1d9e6f"
+    },
+    "data/benchmark/full/vendors.csv": {
+      "bytes": 94985,
+      "git_blob_sha1": "367356eaae2caf30f02895f808c63f0be3353d46",
+      "sha256": "75bebafe8fdec13bc9c52a8bf344a034d104088d034b137b537039cc732190c5"
+    },
+    "data/benchmark/rca_ground_truth.jsonl": {
+      "bytes": 2375704,
+      "git_blob_sha1": "20753669344dfac7393591cb2aea57e6b2abfe92",
+      "sha256": "295b0cbaa7a382cbe0d41180584cf1a82e21ec8c5282962bdca73d53f84a8d72"
+    },
+    "data/benchmark/resolved_config.yaml": {
+      "bytes": 925,
+      "git_blob_sha1": "3d3f7a6a9d24a628b3e35c55170c52787c804835",
+      "sha256": "f067cd6814f03dbf99f2a96191672b48d890f46e8bfddde59c0014f4a55240b5"
+    },
+    "data/benchmark/test/benchmark_questions.jsonl": {
+      "bytes": 1066519,
+      "git_blob_sha1": "b6d53d9fdc2ba19f604f23c4479997d6aa5cbcb4",
+      "sha256": "46764e71d537843e3ef2bd04b58fee8d2b4d2b734f0903368093301054bb4818"
+    },
+    "data/benchmark/test/case_entity_records.jsonl": {
+      "bytes": 1040163,
+      "git_blob_sha1": "e4fe6389aacfdc9b23cb836011e6eec699d0af3b",
+      "sha256": "206ce3b34cd2270fb52a01daa99528248818c2ee23ade541d5edb51ef33a3cb8"
+    },
+    "data/benchmark/test/case_ids.txt": {
+      "bytes": 4829,
+      "git_blob_sha1": "28690cc965cb396032b24e36717c820671d0be3f",
+      "sha256": "6bb26ae102ba5d957e6d70a0e58fda6fa94bd82f68a9dbaeca3561b8f3df1584"
+    },
+    "data/benchmark/test/failure_manifest.csv": {
+      "bytes": 60148,
+      "git_blob_sha1": "3dff6d9bdee8db1d52f43b2c3dab88b3272f3240",
+      "sha256": "285dc740959cedccbf9db5141085a9cbdd92ff138759c35d22dd08b840c85eb5"
+    },
+    "data/benchmark/test/rca_ground_truth.jsonl": {
+      "bytes": 462954,
+      "git_blob_sha1": "e2f8d402688f8204525ab6d035ebb78911fe35aa",
+      "sha256": "60fad1341c8bdb1f41a934f0992aa1444025916c643ee05f0ec9231d0c912033"
+    },
+    "data/benchmark/train/benchmark_questions.jsonl": {
+      "bytes": 2899556,
+      "git_blob_sha1": "44a1347962b75260690f8d04b223a3a6477fe093",
+      "sha256": "2a0a258c8dcd95446de5e9bff445051f7e65ee66bd13a4361e78064c9fb448cd"
+    },
+    "data/benchmark/train/case_entity_records.jsonl": {
+      "bytes": 2845113,
+      "git_blob_sha1": "5b09fe1813d9fcbea01c18776fddbbeb7882d813",
+      "sha256": "72161beebeecb7e7e9aa95e8853d43960882b0b04f745737f82b371c3e4519f7"
+    },
+    "data/benchmark/train/case_ids.txt": {
+      "bytes": 13112,
+      "git_blob_sha1": "1e14c33870aaad274e99b7a0f5fced042011fbd1",
+      "sha256": "f0e45a78d34b96cb1b66ef329db77a64f61f8cb86229880393510ec44c647aa9"
+    },
+    "data/benchmark/train/failure_manifest.csv": {
+      "bytes": 164161,
+      "git_blob_sha1": "4af9b3f99953d35126cd4cd771ba32090a1601e2",
+      "sha256": "4007876f3a365fbf913f5cdf74998b637fa21622d92ccfc16a2f9c12b533ea56"
+    },
+    "data/benchmark/train/rca_ground_truth.jsonl": {
+      "bytes": 1257887,
+      "git_blob_sha1": "f24ffaf5cb9e51bddbf5fd3fde3b493662921c07",
+      "sha256": "7f1fe32586637450c558633f2b20c090f9e7031257582ef24dbc141d68b279b5"
+    },
+    "data/benchmark/validation/benchmark_questions.jsonl": {
+      "bytes": 1019814,
+      "git_blob_sha1": "19e646e19b6c1d5599cee2d6329b16bccea30b6c",
+      "sha256": "d1b57b2d320d01183a9e62ac593dabad49c7aa86b35153a34d57f372044c5cca"
+    },
+    "data/benchmark/validation/case_entity_records.jsonl": {
+      "bytes": 1024412,
+      "git_blob_sha1": "0afa2854198579c5f0a6480c1e6e14d6e0b62510",
+      "sha256": "bc3f76bf4c831095dc796415ab21df1840d206ca4ff49726442ddc5b3d83d4af"
+    },
+    "data/benchmark/validation/case_ids.txt": {
+      "bytes": 4576,
+      "git_blob_sha1": "0045520cb1d6fdd478c00c53e8f20c2d03424949",
+      "sha256": "fcfab5e4f0e980194eb27c490f18972df4fb39a85407db00e5af5bb4d1dbd769"
+    },
+    "data/benchmark/validation/failure_manifest.csv": {
+      "bytes": 58661,
+      "git_blob_sha1": "c9e18613d9883e20467fd8a6e966905abff90c76",
+      "sha256": "4450ca6aca386032a3087a9252c22ad5ebf1d47e315b1fa3a6ccd5f906935f14"
+    },
+    "data/benchmark/validation/rca_ground_truth.jsonl": {
+      "bytes": 439388,
+      "git_blob_sha1": "91f58bd89021466bac49ff1e7066d26b97d03938",
+      "sha256": "de77604e13c2f00fad98b940c2c6bdd05f089f8be3d4101926a44911b72a401b"
+    },
+    "docs/classical_ml_baseline_evaluation_v1.0.md": {
+      "bytes": 13146,
+      "git_blob_sha1": "96178435374d599a1795230773fe8d8c02388133",
+      "sha256": "2e289a31e636671ab40c0463d95074b45d768555aeab2b1c3281e6dc622c01dc"
+    },
+    "docs/data_dictionary.md": {
+      "bytes": 5399,
+      "git_blob_sha1": "381ead8e6623543237aa6d07073c1fe4c2f13aaa",
+      "sha256": "3061fa32d016ddc77c236ec1d25658dbc9ebe8e1a859cb78425f116f63023476"
+    },
+    "docs/direct_llm_case_packet_leakage_audit_v1.0.md": {
+      "bytes": 7729,
+      "git_blob_sha1": "b1ae7cc4385b6dc620dce6aea92e8bf0d8be4ae0",
+      "sha256": "ede00ee73e449fb28e1f2fbb303f3c25bee11af27c61fead06f2acaeb0a20c19"
+    },
+    "docs/direct_llm_pre_live_run_audit_v1.0.md": {
+      "bytes": 2831,
+      "git_blob_sha1": "53c9bd8307b5319476ff54caa98612f48dd038ed",
+      "sha256": "f5f524f7dae88e6cb7581ba3a23413a30566cff9dc8661d1505de3cc498568d3"
+    },
+    "docs/direct_llm_validation_packet_coverage_audit_v1.0.md": {
+      "bytes": 929,
+      "git_blob_sha1": "563eb9e654c594efc907bc69700efe4dcdb4c6fd",
+      "sha256": "56c68858c0ac54a31ebd84f5c63caed19e67c389036c1e4d13460a55acd90702"
+    },
+    "docs/failure_taxonomy.md": {
+      "bytes": 16290,
+      "git_blob_sha1": "2fc5937118b17934d484e0621f285dbfdb82ec1b",
+      "sha256": "1e8de87b49b9cd34921efea20ce6efc581d27ecd2e6a0321feb102bd15ffb900"
+    },
+    "docs/frozen_direct_llm_baseline_spec_v1.0.md": {
+      "bytes": 19559,
+      "git_blob_sha1": "0cb33850c891f198347bfccd422b9ad3c0001193",
+      "sha256": "fb71556291a92d96913b3a3d8b86b636a88b28569002751bcc6627ed2f487212"
+    },
+    "docs/frozen_direct_llm_baseline_spec_v1.0.sha256": {
+      "bytes": 106,
+      "git_blob_sha1": "9bd4248fa55f5de68b0763e1704fb87a0fb19ba3",
+      "sha256": "bc68a78dc3aa8d53c70b0efb81aa4c04354cbaddcc21e5a3855ce32ff06bae5f"
+    },
+    "docs/frozen_ml_baseline_spec_v1.0.md": {
+      "bytes": 18139,
+      "git_blob_sha1": "1f03622441efb127c4f1516aa28faccace6c187d",
+      "sha256": "0d220564335a85e6fe3a193e212d68aec2abbf7744a23f267ba4390b428d6897"
+    },
+    "docs/frozen_ml_baseline_spec_v1.0.sha256": {
+      "bytes": 98,
+      "git_blob_sha1": "fe9e1b68edb0e88b72ecf647e1255d099841bbaa",
+      "sha256": "2bf785ddfd57a344a1e69a8b1a1bc08e08a926005be6beebaa8f6039fad84ef9"
+    },
+    "docs/frozen_rag_baseline_spec_v1.0.md": {
+      "bytes": 59220,
+      "git_blob_sha1": "719ecbbcd4575c8f58cb9ad87c5991aea1009fe6",
+      "sha256": "390a23c63989a1b7593d336bd96b51f171180729f1e66284688032a01243d715"
+    },
+    "docs/frozen_rag_baseline_spec_v1.0.sha256": {
+      "bytes": 99,
+      "git_blob_sha1": "1069a16bfe1517fe23599817be3ac4bbdd43c72e",
+      "sha256": "d85330cfe81c6c73638430ff19feee969201e069f7bcc5d124ece3183c526bb3"
+    },
+    "docs/frozen_rules_sql_baseline_spec_v1.0.md": {
+      "bytes": 92443,
+      "git_blob_sha1": "746351231bd0945d18bc0bb32ac2e3a5b7968a44",
+      "sha256": "0ee3192dd760dd2521791ef46543c9c7337cc6d8eff0f3cd4a7cba9e5d645675"
+    },
+    "docs/frozen_rules_sql_baseline_spec_v1.0.sha256": {
+      "bytes": 105,
+      "git_blob_sha1": "bc5cf4fb0f38e6e4f7f7988f4a37f588fb6cbd3d",
+      "sha256": "7a54893c0307e96e3995f0d75cf404447c2e185097956b82517768b02a28e98c"
+    },
+    "docs/generation_methodology.md": {
+      "bytes": 5918,
+      "git_blob_sha1": "0e5d541c7f5b4b80c0062967e297ce52f8213885",
+      "sha256": "b5ff5adea06c4df0bf96c9b932bde888eceb0bea72e020815e93fbf8b844b0ed"
+    },
+    "docs/ml_feature_leakage_audit_v1.0.md": {
+      "bytes": 14944,
+      "git_blob_sha1": "5d500b84b687b34fad0c35f2ab527050fa6c111e",
+      "sha256": "f53d1ae30c4bb0f70e88b139c97a11445d96d8641287f0e9f3aeb55572a026bc"
+    },
+    "docs/ml_feature_pipeline_audit_v1.0.md": {
+      "bytes": 2914,
+      "git_blob_sha1": "106fab10b2ff1af0c8cf45bffc68a5d0bc8c2c51",
+      "sha256": "12d34922eca2cd1830e0ed8ec5fcfe994f86a60de946877eb5871c353f5f7292"
+    },
+    "docs/ml_feature_registry_v1.0.csv": {
+      "bytes": 32747,
+      "git_blob_sha1": "cc4b87a655f130c0052fe9af480bee938f4ba5f6",
+      "sha256": "b515b9f81e8284281dc7bddfcc2b32e9655d09fce71d8aed998b8687f7840d3d"
+    },
+    "docs/ml_feature_registry_v1.0.sha256": {
+      "bytes": 95,
+      "git_blob_sha1": "7fdae55515edb00525c9881ad042f472e496718e",
+      "sha256": "9956816476eabb748ff4c5d1b9ec7c39365c117a2161898a910accb5557ede5f"
+    },
+    "docs/ml_post_evaluation_implementation_defect_v1.0.md": {
+      "bytes": 2220,
+      "git_blob_sha1": "d030bd18af6f7b06139f49f2ad5f8cee367dfcdb",
+      "sha256": "82e270f3f9637b6ec81c80e993a252e8d560757c4dc0e6a59b1bc16f0d0df7f1"
+    },
+    "docs/rag_implementation_mapping_v1.0.md": {
+      "bytes": 5312,
+      "git_blob_sha1": "75635b8525fd6d416e483b55bf47a9a5b317d3c1",
+      "sha256": "e96c60cb8bf72d98405fbf82c6f2d641d468f65827a131fd9cfd3317b931faf4"
+    },
+    "docs/rag_no_graph_compliance_audit_v1.0.md": {
+      "bytes": 1045,
+      "git_blob_sha1": "f61265f01fd93b70632ac524847def30c9264a6b",
+      "sha256": "399e85b4c433ba0881a68d88116168531b8b862d2fba4f5629f57fe4dbc5dae5"
+    },
+    "docs/rag_pre_live_implementation_defect_20260812.md": {
+      "bytes": 2563,
+      "git_blob_sha1": "3f7e663cdc81a53241b42ef2e153c9d263391754",
+      "sha256": "c42df32e9e874610f33876c6f41baf00c23eefad995301e26ada07e49d02b4f2"
+    },
+    "docs/rag_pre_live_run_audit_v1.0.md": {
+      "bytes": 1049,
+      "git_blob_sha1": "ef7cc1509d953a40c27c55f10662005600891240",
+      "sha256": "0b6da03046cce66afc0298cd5dd88106f0e3cdc1b0a53bdc8bebbafe6b15f18e"
+    },
+    "docs/rag_runtime_leakage_audit_v1.0.md": {
+      "bytes": 2043,
+      "git_blob_sha1": "bc24c2ceac1e3f4a3a64fc1f9cafb53fe8ccb74a",
+      "sha256": "9b67e55da09ca69ce29473d36e30b7e108fe3ce6e4d25790a542db4aaf96eb99"
+    },
+    "docs/rules_sql_baseline_evaluation_v1.0.md": {
+      "bytes": 9546,
+      "git_blob_sha1": "cb16381839ad80eb14ac09b55e61c86c8771a99e",
+      "sha256": "a1e675de6307d6ef5d081c4dc1a699faacafd9bf8ef1f91ddde8ee88abaecf41"
+    },
+    "docs/rules_sql_schema_mapping_v1.0.csv": {
+      "bytes": 10099,
+      "git_blob_sha1": "9974d0715bcf9d7ea032ad87a322d278ce7fdbb0",
+      "sha256": "11d8766f32830adddfec39aefd28df3581d18adcc00c254fcd842bb992a7a7a9"
+    },
+    "docs/schema.md": {
+      "bytes": 4743,
+      "git_blob_sha1": "a6691760f6cd9e585e274093d39949f5bb7b1bb0",
+      "sha256": "4dbacbda870d31ca5718ecf400e83ab8a023da82ce55b8af3a8d08ed7cb6279c"
+    },
+    "generate_finrca_bench.py": {
+      "bytes": 1646,
+      "git_blob_sha1": "bedec813f68f4ef1c0dd1a7544b706f6e7251700",
+      "sha256": "ea173b48844908fbcf61e85a626fbb97136568738aca64d76bf22ca4b5250d61"
+    },
+    "requirements.txt": {
+      "bytes": 150,
+      "git_blob_sha1": "ba4846068be62bb7508652da143eb16190aab182",
+      "sha256": "efaddfcb612deaa8ad6f0f5eb225841ea08fdbe1a63de4e2304bdc603278c306"
+    },
+    "src/__init__.py": {
+      "bytes": 89,
+      "git_blob_sha1": "e1ab0e3c2681d5ecbed4d096d90d51ce09cbfc8f",
+      "sha256": "ff7542dba349a390bbb29e0ae4bc380634c8cc9beeae9b9fffe5f500747e849e"
+    },
+    "src/classical_ml/__init__.py": {
+      "bytes": 64,
+      "git_blob_sha1": "fccf5f042768c46e4c37bf9c74a73e3bfb038fd2",
+      "sha256": "229392a8d2bfb34beb2e83773260522995feecd22cfd3557a40565b59793f6b8"
+    },
+    "src/classical_ml/audits.py": {
+      "bytes": 8897,
+      "git_blob_sha1": "7909f9cfb4b6bd881d372e7ad87f7a8a9993c69c",
+      "sha256": "f308c1764e47b2e4145bbd03baa89f36a866e964b97ce7a190c2c13bb88a8a3d"
+    },
+    "src/classical_ml/cli.py": {
+      "bytes": 28432,
+      "git_blob_sha1": "9493ff5bb294b25bd24fa5a9c6f8f553a48c879d",
+      "sha256": "1633f362a93d636defdbfa464d87dd2e35ee9c533ea0091ea19b62edd94e834f"
+    },
+    "src/classical_ml/data.py": {
+      "bytes": 6044,
+      "git_blob_sha1": "65fd5e30b5829166e1be07b3a1f1e82252ccee68",
+      "sha256": "6b3d01b5c012350dfcdfcf6b8e37cab02ce62e5c7967573b11c6a0b70fc29889"
+    },
+    "src/classical_ml/evaluation.py": {
+      "bytes": 21096,
+      "git_blob_sha1": "65c0e0f290c6eefceba3951acfc4f8bfb2694d85",
+      "sha256": "99a53dc1b9eee419627b65312e298e927525d3523bf3ba4c3820cba81f339cb4"
+    },
+    "src/classical_ml/features.py": {
+      "bytes": 41465,
+      "git_blob_sha1": "dde3e68b43938c0cb6e73fd4b201657968a112b9",
+      "sha256": "d57fd09a6479cfbb8c4ef0ee579cc805e2a1ec1b621b8b89b946507868d6ce19"
+    },
+    "src/classical_ml/freeze_documents.py": {
+      "bytes": 3183,
+      "git_blob_sha1": "af54a3603c91160be4d31530dc5ed3b12f28dd0c",
+      "sha256": "0266c3d3915ea6d10f817fad9a366ac8210ac38cb8ebfb8743d0a7a6d33fa09d"
+    },
+    "src/classical_ml/modeling.py": {
+      "bytes": 7180,
+      "git_blob_sha1": "3f6994ca83e532d25326d9c0e5f0154fb9e77cd3",
+      "sha256": "bf77613db50dfbdaa7330c8bd722433ab919985751bd85288f8478e9b2b1e3c6"
+    },
+    "src/classical_ml/normalization.py": {
+      "bytes": 3584,
+      "git_blob_sha1": "08eddcab0ecb14cfc71f6843f42d0904cad79b99",
+      "sha256": "eb18ae6a787779fc482b37ea723aeaf8d92a1500a3e85ab1b7ecbfce192ef26c"
+    },
+    "src/classical_ml/registry.py": {
+      "bytes": 23628,
+      "git_blob_sha1": "505b423936f9dcd202b995888c8436ddb227920f",
+      "sha256": "9bc64ebe67518235ed13668348f1f0081c5cbc944987fd9314fc3be532db8957"
+    },
+    "src/classical_ml/reporting.py": {
+      "bytes": 13561,
+      "git_blob_sha1": "dd944884d3c69c5d5ba8b37459f03e0445127c27",
+      "sha256": "8f7aff151d6a475f4da689ebe2fad4c98faeab41a09669c5d22688858d1dca5c"
+    },
+    "src/config.py": {
+      "bytes": 2854,
+      "git_blob_sha1": "f93f6ee4e2ca4220673f5dfcc670d580c52de1c6",
+      "sha256": "fea1ec3b6514cda97b4199403d6a469b8552b26d182ec2cc41eb1113309e7e98"
+    },
+    "src/direct_llm/__init__.py": {
+      "bytes": 210,
+      "git_blob_sha1": "51ea79f47f6be7bc130e1ba669df7e9af8d9d1e3",
+      "sha256": "aa9ca180da0c8e7e5e25f35aa0664dc6c0714f73f7abd0dc563c6a376785ed4b"
+    },
+    "src/direct_llm/artifacts.py": {
+      "bytes": 2236,
+      "git_blob_sha1": "e1565c4e75e6ab53bf6bad26e8536f396366acfe",
+      "sha256": "c131dcd285b4303c9fa10d00eab483606af6840add360247cd151baabfd86e3f"
+    },
+    "src/direct_llm/audits.py": {
+      "bytes": 6315,
+      "git_blob_sha1": "36840451a84e8f264c2159d303417da59f72746e",
+      "sha256": "f7aebbb6f1236fe52eff94cbee6ccde5f650214e4cc9c6c0d150be5a528bc091"
+    },
+    "src/direct_llm/cli.py": {
+      "bytes": 30135,
+      "git_blob_sha1": "7edc5281c16238a52f03336f34cfeded1a06adc6",
+      "sha256": "7432fefb6fe44b2002069929e9d1a08b248320d14b8931bf49fcd6667544d814"
+    },
+    "src/direct_llm/client.py": {
+      "bytes": 11111,
+      "git_blob_sha1": "20d6d816833a87f70a4c7c6513fdd9988f0b56ba",
+      "sha256": "7587aea9eb050e9662f0b4e5577647350d792feb1352281b16826adf0fb7c535"
+    },
+    "src/direct_llm/config.py": {
+      "bytes": 3215,
+      "git_blob_sha1": "4e4e08323e04daf9031ae80e3661df9386cb0e77",
+      "sha256": "e74694cc05452dc6d3d43d331e0fb66f4fb0a0dc89a039bd06fde88a6bea4fc0"
+    },
+    "src/direct_llm/evaluation.py": {
+      "bytes": 33567,
+      "git_blob_sha1": "2acd27b408e0caa61f6c275839620f4270f649c2",
+      "sha256": "3cba849270d10cd97db4137ebf48ede663488615d45ff638e2649198dd6de5c7"
+    },
+    "src/direct_llm/normalization.py": {
+      "bytes": 873,
+      "git_blob_sha1": "cf99beb5d738752a2e139c6126e77c1048f62a27",
+      "sha256": "c2da4fb5f1c0feaad6c7d78a39ef963d90aca8aa0f52d6dd56710f8d123ed623"
+    },
+    "src/direct_llm/output.py": {
+      "bytes": 3528,
+      "git_blob_sha1": "c2452e093162334246abf7e10a69ec8519bf59cc",
+      "sha256": "66214fb572723e4be5fb016ddaa1d17828df32736d439b1b941cbd3edb10bc99"
+    },
+    "src/direct_llm/packet.py": {
+      "bytes": 20797,
+      "git_blob_sha1": "9d812eabb991584c1ea0593f95bf31090a87a5f7",
+      "sha256": "7f38fd1efdf7ceb57818461b9b6a5a2fa567afa0507167f51f5f5024571a080a"
+    },
+    "src/direct_llm/report.py": {
+      "bytes": 8072,
+      "git_blob_sha1": "31701634de2b4f54850ffcbd4326b8cd257d2861",
+      "sha256": "a2bf67dcc8ee37854f4e66dd53b5f0d834b3ef5824a5e7d2409f000979067309"
+    },
+    "src/direct_llm/request.py": {
+      "bytes": 824,
+      "git_blob_sha1": "b6dbba81c1a642685859be7cca7d7cca17c7d330",
+      "sha256": "2830dc53cda1e13a73ee1b0fab897bd105d5cd3e4e4b36564ca0b0fdb711a427"
+    },
+    "src/direct_llm/runner.py": {
+      "bytes": 12349,
+      "git_blob_sha1": "95e5b957368a5b75a1add3346b573292f8ab9013",
+      "sha256": "eb4fb26cb993b816134947b25e52c666e226d992d5a181f79af1634b6ffb3ef5"
+    },
+    "src/failures/__init__.py": {
+      "bytes": 151,
+      "git_blob_sha1": "8b53df12f48702a84dfbb9907884c187571252d1",
+      "sha256": "11dda1d74b95b82449d0c5490bff2c01db3b331a304cb1a0a7e6f389dcdd311e"
+    },
+    "src/failures/base.py": {
+      "bytes": 9458,
+      "git_blob_sha1": "120005ad0908772b6b58e4578e474c86a3e18bce",
+      "sha256": "bd84ff6ed168bb8c7f8bb52262e98782de04f54b156f7224ddd9f64e79265977"
+    },
+    "src/failures/f01_duplicate_invoice.py": {
+      "bytes": 2743,
+      "git_blob_sha1": "a25b5684ff7dcab4f6e631e19ae0f95cf7f9692c",
+      "sha256": "aaa3b92ef1f6167e1cf79d60c5ba954f82a00e18ec4ae33b945a26c1003bb118"
+    },
+    "src/failures/f02_po_invoice_amount.py": {
+      "bytes": 3667,
+      "git_blob_sha1": "0c3c0cce49f5e51cf68d641d7235bb2e6aa8bc6a",
+      "sha256": "fb4db994fd281237476ed04b4512efe8c800f73f8c7b0ed0cdb39d10e1337567"
+    },
+    "src/failures/f03_quantity_mismatch.py": {
+      "bytes": 2889,
+      "git_blob_sha1": "9c558740e47fa2cca9d95818a122cf118c58f75d",
+      "sha256": "d8ed28d062af6d33e266969bc48ee60e2eccad87a4385cf09188a707d038b9c4"
+    },
+    "src/failures/f04_wrong_vendor.py": {
+      "bytes": 3016,
+      "git_blob_sha1": "a1055a0f07d8712750364f9e7b2f4484e13d2691",
+      "sha256": "0f6891c1deaff52a11f29766971ac17b8d824fbfec671208ba0748433fc63dcf"
+    },
+    "src/failures/f05_payment_without_invoice.py": {
+      "bytes": 2959,
+      "git_blob_sha1": "ca5531fc897d79159749f6c026dc4423398713a6",
+      "sha256": "80dcc1000892000fb60bfbf545f1cb06139a62b5c192aa7ad10df17d8257d24a"
+    },
+    "src/failures/f06_double_payment.py": {
+      "bytes": 3975,
+      "git_blob_sha1": "0be7bada74560c4d404675c9e4a994f446e96c83",
+      "sha256": "a7de1c00a160bc1d707bb14577c47b53add223760693cac1572c1d7deb442233"
+    },
+    "src/failures/f07_partial_payment.py": {
+      "bytes": 3685,
+      "git_blob_sha1": "c7529ad5ce6c84e3b8f6d2b1f2e854c6b122a27c",
+      "sha256": "5940157b702ef87da1fd168e96ba418d1f4b0f90127392f6e70958e9ecdbff5c"
+    },
+    "src/failures/f08_approval_failure.py": {
+      "bytes": 3151,
+      "git_blob_sha1": "db12bdf1ecacd166859b6b766af7a06659712f58",
+      "sha256": "5d0715bcf07e60205a31fc48e0163fd62115326517e34deb311575255fb91ac4"
+    },
+    "src/failures/f09_gl_mismatch.py": {
+      "bytes": 2398,
+      "git_blob_sha1": "624f55ff5ac7752c9b67d5f0c7859f0876cd29e9",
+      "sha256": "20287b20c060e3bfc20ce249d0c700e8d23246da8a6b90d8c8e3f80ff0adcfeb"
+    },
+    "src/failures/f10_wrong_period.py": {
+      "bytes": 2796,
+      "git_blob_sha1": "9aad3ffd7a343e571ba92cbc247a4778fd41d9ed",
+      "sha256": "4189bb48a4aa7b0db6aa244785868a0b4bcb98d858237702385b15542dea8f06"
+    },
+    "src/failures/f11_vendor_change.py": {
+      "bytes": 4271,
+      "git_blob_sha1": "ea465629fc8f0109a9d1d37450e48692be0e2cf6",
+      "sha256": "8e45ce8a89e64bb4dd79a181d3c18f631145baf52ee9aea55d11ce10c4f5500d"
+    },
+    "src/failures/f12_erp_payment_missing_bank.py": {
+      "bytes": 2847,
+      "git_blob_sha1": "c2a675ae4d34d616ba24cd23fc6b4f6a84b8f2e8",
+      "sha256": "124d46ad3cafe346d43a4e9e5df549a64940c2f337a6dbb35ef87af335a8a780"
+    },
+    "src/failures/f13_bank_missing_erp.py": {
+      "bytes": 3147,
+      "git_blob_sha1": "89fd5a03199f869033ed1bc847fd5860297a4607",
+      "sha256": "ab554f81038bf3639eabf6128a4465168d2b1ff09d0adab5f3808e6df88d30cc"
+    },
+    "src/failures/f14_bank_erp_amount.py": {
+      "bytes": 3027,
+      "git_blob_sha1": "6a1a8859b8df0f7981b151262a840551210fd6d7",
+      "sha256": "ffa759a77a88bb9cbc9d5888e441d41a5fc444653e452a6825d66388c510feae"
+    },
+    "src/failures/f15_incorrect_bank_match.py": {
+      "bytes": 4513,
+      "git_blob_sha1": "2e7051cb974385c6677c8afc9d098d2b330c31c6",
+      "sha256": "d00e0d105e08e82c08519b9a856eaceb3d0eebbfe4b04b82a5b270cfd6ac97b3"
+    },
+    "src/failures/hard_negatives.py": {
+      "bytes": 46409,
+      "git_blob_sha1": "abd9d655016a54916c117735f0a0a16e59468784",
+      "sha256": "1044dbd136a1ec834a708431cd40d51f9c3216d942b2160b56042c7da47a15bc"
+    },
+    "src/failures/pipeline.py": {
+      "bytes": 1175,
+      "git_blob_sha1": "aac92302699f05b3f01e5610a943fa7dc5625ec8",
+      "sha256": "b9e3da29fdbec84cebec41531f20bacd167daa3f250e8ef6407ebea6fb8690ea"
+    },
+    "src/failures/registry.py": {
+      "bytes": 1591,
+      "git_blob_sha1": "5922a87e81e339ef24b5ed16eb1da27ee9be07a2",
+      "sha256": "010120c6127c9c173480e59f360ec9329ce9db3e1fb05ea5c510eecdeec22cc1"
+    },
+    "src/generators/__init__.py": {
+      "bytes": 144,
+      "git_blob_sha1": "1d950cf717ea1bc328f841e7562a441528ebc0bb",
+      "sha256": "7507207ba408c46c937f65935832cfe0aa1a5c992b65ca2c83a47ad2df34f874"
+    },
+    "src/generators/approval_generator.py": {
+      "bytes": 3493,
+      "git_blob_sha1": "dcd6bc132bbe6c30b2d33c1db835fd77a9bb58b6",
+      "sha256": "be9685e2961e21980e1093c12b34e1193389b8f16d5207b38a86e2f7063e39a1"
+    },
+    "src/generators/bank_generator.py": {
+      "bytes": 6794,
+      "git_blob_sha1": "f16df6d25659265ce861e73e2ae1118b64c9c292",
+      "sha256": "14a09d763a40ff882ccec3b2a3f0cb3ff7194dea8fbad7428a5cc310b16f5144"
+    },
+    "src/generators/context.py": {
+      "bytes": 1932,
+      "git_blob_sha1": "34c6cb70189c2cc1ce9040b3291664c07d6bc8a7",
+      "sha256": "55c4dd22cfc0683a7486115410470de4b9c1e2d90fd72bb758f0851b66f8b21b"
+    },
+    "src/generators/gl_generator.py": {
+      "bytes": 4137,
+      "git_blob_sha1": "218f0c494e5ec91d6b07c9610c577e69d3f7af91",
+      "sha256": "99481aaba0beab4bfd861e8efe6ff8650bb364268f8f9eea08184ab94aa2c8d1"
+    },
+    "src/generators/invoice_generator.py": {
+      "bytes": 8176,
+      "git_blob_sha1": "9b9bcfa1ba354ed3684ef8d54c8b42680f48ce18",
+      "sha256": "4c55288ff9205d9cf9c4e59fbcea760bef4c00d1ace9e3c3c7e51a1640751a7c"
+    },
+    "src/generators/payment_generator.py": {
+      "bytes": 5969,
+      "git_blob_sha1": "a5f759402518317b2689e11715141cb86b04f35d",
+      "sha256": "25f03086039741899a8a3ba24bd28959475acb3b859b693261311f047c21dfe8"
+    },
+    "src/generators/pipeline.py": {
+      "bytes": 1356,
+      "git_blob_sha1": "2525aae5ca7d1ffea39e290abac20c7272e9c82e",
+      "sha256": "b0c2e6f43b5929e7eae7cbfdc0166047b353afda6365378a3492188ea7c8e852"
+    },
+    "src/generators/po_generator.py": {
+      "bytes": 4461,
+      "git_blob_sha1": "636213699b705b65f0aa182e7441ba90f158a51d",
+      "sha256": "e6ce0207f3ee86d252af74777116062f7daaf911a57c9a6468473a82a1c7b45a"
+    },
+    "src/generators/vendor_generator.py": {
+      "bytes": 5872,
+      "git_blob_sha1": "8e4b89329193c2f513ea386e605133bdf92b8bfe",
+      "sha256": "3596b2595ee73ae5d46055f271dba584b7706fb0996977249735f0613372c6f1"
+    },
+    "src/graphrag/__init__.py": {
+      "bytes": 139,
+      "git_blob_sha1": "0598ca60672a8af7506cbe9fc0f7d4f00a450833",
+      "sha256": "d9bca9823c6093f53ce35048977b8a9f90e11ce66f61492a0f581e185d3035ce"
+    },
+    "src/graphrag/anchor_resolver.py": {
+      "bytes": 2844,
+      "git_blob_sha1": "d32cf80a34d6bbbf873cde4b952191d632ef611f",
+      "sha256": "64a411f0449a9dbd38148fd9376ce32f9ca11c6d6aea0904f756c0a04d72cbe7"
+    },
+    "src/graphrag/config.py": {
+      "bytes": 2623,
+      "git_blob_sha1": "df6f76dfa1eb0b448c2e2e5dfb6ed9d2ebcab001",
+      "sha256": "657b7057d8e587e398c375b160eaf7ccf9e9876d45c32df610109e6d222397d6"
+    },
+    "src/graphrag/evidence_selector.py": {
+      "bytes": 2247,
+      "git_blob_sha1": "a69b072da0f2c7cf91e6423a204dfc13f489bc49",
+      "sha256": "84d424b0c2e1e37937e7af3ca468b9ac09d7bc8a402a4314766548597e8b2c59"
+    },
+    "src/graphrag/graph_builder.py": {
+      "bytes": 19379,
+      "git_blob_sha1": "9ea33b5f732a3c6db3bda89e833e509cce547275",
+      "sha256": "7667f6bd1ca9f91322321be4cdc33ca0520bc9b4b7474ad7e3c849ee2c3e263e"
+    },
+    "src/graphrag/graph_types.py": {
+      "bytes": 4260,
+      "git_blob_sha1": "c537401c097b4b1df7f712e5e81f20cfd9cc8a78",
+      "sha256": "992b0e517ac11178f3513062c04a0496f7d10c437dbce067ed1ded1d84dd7785"
+    },
+    "src/graphrag/motif_engine.py": {
+      "bytes": 5485,
+      "git_blob_sha1": "f008c40ea95300291f3f9fd0dc38b85590694f93",
+      "sha256": "740f4d1eb51673e92435ec0e901c5b496c6deefac5c838cf3ab5c422087e7abd"
+    },
+    "src/graphrag/path_ranker.py": {
+      "bytes": 1840,
+      "git_blob_sha1": "c6723369d9cc11efb2d0194cb06bb6469b487841",
+      "sha256": "c800e420fc6131c667cdec8d9626476cd34e5e678a9baebeb0fd404df1b7a3c1"
+    },
+    "src/graphrag/registry_loader.py": {
+      "bytes": 2915,
+      "git_blob_sha1": "330e765064babd2aef68c78ba9b4236477fa007f",
+      "sha256": "925853319efffeefc36f72d8fd70df80c645f0d50aa99e64f0838a68f864d474"
+    },
+    "src/graphrag/retrieval.py": {
+      "bytes": 10407,
+      "git_blob_sha1": "4cde14083a530619a489c3929d2f4dd0ab97c872",
+      "sha256": "81484b4bcd7a3ea34d961391721ce8412ad2532514b28eb70d1f6aa0dab47034"
+    },
+    "src/graphrag/runner.py": {
+      "bytes": 37701,
+      "git_blob_sha1": "451f8bfc0d74875732f40ef993f1d063e39c77b8",
+      "sha256": "c71a762c64fe06239e8e41bed5fed8898382ebe1bf39b93e00c91b7d90029a4f"
+    },
+    "src/graphrag/v1_1/__init__.py": {
+      "bytes": 502,
+      "git_blob_sha1": "4852b373955d7e20a04d18b7e96ab97dd09b23b5",
+      "sha256": "a635f172f5b4bf68d1cc7ef012d338ee4e6b73b0e996640cfe3814dcad2e228f"
+    },
+    "src/graphrag/v1_1/candidate_traversal.py": {
+      "bytes": 29101,
+      "git_blob_sha1": "821cd9ce5643e6c81d78593a587bf85867e0fd9c",
+      "sha256": "f023a9db1ea03546af1f5e9e3afaa33cc437c6a20238356bb2be41af716daedc"
+    },
+    "src/graphrag/v1_1/evidence_selection.py": {
+      "bytes": 38874,
+      "git_blob_sha1": "a64bfd7eda9e9528bf978895a763868283f20002",
+      "sha256": "4df1daa856c325652cc0e91e049b0c66033bfa9f57684b3a84ce5436cc7939aa"
+    },
+    "src/graphrag/v1_1/graph_reasoning.py": {
+      "bytes": 8419,
+      "git_blob_sha1": "40198009bdb1138091fed2af7ec5277147eb944b",
+      "sha256": "05165523936ee68ae4683745a032e7a47769e744f05630d08ec5c23249885ae1"
+    },
+    "src/graphrag/v1_1/llm_evaluation.py": {
+      "bytes": 24951,
+      "git_blob_sha1": "f672e7aa10df14506b71fa0d8d15879f5e1a57c7",
+      "sha256": "6926a39fc80fce2f54a1e7dbb1c9edce31f9328e5e2833fad273229ca533541a"
+    },
+    "src/graphrag/v1_1/llm_evaluation.py.bak_phase6b_evalfix": {
+      "bytes": 23192,
+      "git_blob_sha1": "3c03f0c13a7ec21b65679b17806c89cb197b66e7",
+      "sha256": "334a0d0387e0b1c97bbf06f99e665bd2b5303dd5d3510939a399a743fe4aab1e"
+    },
+    "src/graphrag/v1_1/preflight.py": {
+      "bytes": 5233,
+      "git_blob_sha1": "d6661fe61099da954cdaf2fccfc5bcf3b44e95f4",
+      "sha256": "5cda3afe1778873ccd045c8cb9820720489ffafc0bd1000f567926b276620d4e"
+    },
+    "src/graphrag/v1_1/runner.py": {
+      "bytes": 33082,
+      "git_blob_sha1": "4cfb29486946986369947381b8fc9496d4493ac2",
+      "sha256": "314c8b92522846662e83856ea537a3d6d814106f549ff441e7066ef10c8c3202"
+    },
+    "src/graphrag/v1_1/split_neutral_traversal.py": {
+      "bytes": 17922,
+      "git_blob_sha1": "5ece0b12e989a9c196434235eab368bfcd65d0c4",
+      "sha256": "38b663aa2c392b17d3d1e1769b4faefc1eb747ae729cd85629b50a6d544ad971"
+    },
+    "src/graphrag/v1_1/typed_grammar_loader.py": {
+      "bytes": 6690,
+      "git_blob_sha1": "9845b5a623c04ee3e4ab9f6d72ffeaa29f32aaad",
+      "sha256": "52cadf9c2290f901cf880505f94cb28510a00e43d1d98109ed2b8a0d8d4f9925"
+    },
+    "src/graphrag/validation.py": {
+      "bytes": 24726,
+      "git_blob_sha1": "a3db2e5bad6efe2099a0b7ebf456dfc19c5d79bc",
+      "sha256": "9397bf077456313dcc5eb2c78db89cbe6def422e865840fb559a16a21cf08540"
+    },
+    "src/ground_truth/__init__.py": {
+      "bytes": 252,
+      "git_blob_sha1": "8b5ad1e8d8864c85c00c8ec2437c07b4384410e5",
+      "sha256": "39bceb38936d300c4f7e8d63fed8b343be185e19eb8d843de2a3bf1139543246"
+    },
+    "src/ground_truth/causal_graph_builder.py": {
+      "bytes": 705,
+      "git_blob_sha1": "c4f6b18212bc480ad73a19a74aa68a79e7d069aa",
+      "sha256": "e0e4e6b8c8b0e07d011f18e06102fe449b9622dd45bf13ff1949fa06c13d5844"
+    },
+    "src/ground_truth/question_generator.py": {
+      "bytes": 2788,
+      "git_blob_sha1": "2ae2de3d46cfa9972cebcb8043ee18f072c9e618",
+      "sha256": "d393720413f74e761fe1b83f75de3f9b8296526a2650605ee0af4cc909d6a89b"
+    },
+    "src/ground_truth/rca_builder.py": {
+      "bytes": 5651,
+      "git_blob_sha1": "10ed3fd86883872a9e02a096fdae2a7d85bd6744",
+      "sha256": "64e0939ff287b02cf39aff7c173a75cdeb34f5f5c5fd4ed99b58c0f0b42c155f"
+    },
+    "src/ground_truth/splits.py": {
+      "bytes": 2355,
+      "git_blob_sha1": "b658555b8a056e532ebb0b3be94c3b193d2f5db0",
+      "sha256": "78aedcc761b4be0247b68ba2670f2ddfe62d1a579cb7e0df5bea5c315ea577ce"
+    },
+    "src/io.py": {
+      "bytes": 5267,
+      "git_blob_sha1": "febbe6515b0b3e25334426668ac85fbc2e356139",
+      "sha256": "30f2626cd54155b799c08a46e3dfb8b32308e3f154de0392303a98fb71b4ad89"
+    },
+    "src/models.py": {
+      "bytes": 1651,
+      "git_blob_sha1": "879105cf0cc69f47f68ffd0ddd52af48fc9f7963",
+      "sha256": "2611ce8cd086b738194b160702d7a22a5c1c8e7487cc5e8c2fb6d2d8b70656ac"
+    },
+    "src/pipeline.py": {
+      "bytes": 2465,
+      "git_blob_sha1": "02dc0c1f19fa25aa1cda893e76155e8435748d7a",
+      "sha256": "2e451c09f9e4ab031673c862f67dd3c0f2303bf9661c32aea8057be477cda841"
+    },
+    "src/rag/__init__.py": {
+      "bytes": 376,
+      "git_blob_sha1": "2dd246a21c23ed44de71662f19ee83e2dbb04c5b",
+      "sha256": "45f6dcfd2c9cf6ffbf6879954af0a0d14d977f52db974ae34eb3cae02202f613"
+    },
+    "src/rag/artifacts.py": {
+      "bytes": 1805,
+      "git_blob_sha1": "7de3836f3d8107ff8a27b2be0356d54025428b20",
+      "sha256": "1b4c89cf9b45b34e9bc12e2ca7f557a0581cf9662661c6c2c719b617b7a316a2"
+    },
+    "src/rag/audits.py": {
+      "bytes": 9673,
+      "git_blob_sha1": "28dba19d26469b8a97e5ea7d83cf96b90e023ba2",
+      "sha256": "0f60a449c089b88ceb828c68c1fc814a1121fa79201633e0ecfceac60152a51a"
+    },
+    "src/rag/cli.py": {
+      "bytes": 43593,
+      "git_blob_sha1": "fdbd90eb949d0d19e4e3dc322b553979329a3f29",
+      "sha256": "cef318beaa87c13bf55ced6919f9882a532fc7116e75712b4be356024299c294"
+    },
+    "src/rag/config.py": {
+      "bytes": 7024,
+      "git_blob_sha1": "38f4162ed3bcbeb8d6d2ba6ab865fe4412cf75fa",
+      "sha256": "93b72a62ce484c0a7d5270723e104a7b1638f183a1996a524c16991337d2e383"
+    },
+    "src/rag/corpus.py": {
+      "bytes": 15152,
+      "git_blob_sha1": "fa04d32d6b29f7efd95661f77ad2ff8fe2b87927",
+      "sha256": "ca50fb2bc5d30894948eaab135f1b4b1ad1321b2ceb5b06b94c9443705281451"
+    },
+    "src/rag/costs.py": {
+      "bytes": 7809,
+      "git_blob_sha1": "c81ae465444766e22cba9bc03322efa06026eabf",
+      "sha256": "20d10090dd46973d8c63f0d0ab3b1d22ac8a9a8ede84cca4eac27b340f7c5ddc"
+    },
+    "src/rag/embeddings.py": {
+      "bytes": 14899,
+      "git_blob_sha1": "a442f01dd2f254e3e8e1561b2c8d0583d0960ec0",
+      "sha256": "c633550470157a8f3ded553481be87f84c9936a46abc00b74ec484c9101dce2b"
+    },
+    "src/rag/evaluation.py": {
+      "bytes": 24834,
+      "git_blob_sha1": "4ec252f6c9599c4e3be03f1dd786855d50cfb625",
+      "sha256": "6de22bdbfc4d0a3e0c6f582c2c5b060cfe2c97af49b37ca7ff674c6798ec5807"
+    },
+    "src/rag/evidence.py": {
+      "bytes": 2505,
+      "git_blob_sha1": "d219a4c64785165d886a49355105699090d09450",
+      "sha256": "8f35e9697f671905620d4f8221720ce9e4cd05d713c086981a07f81586614f94"
+    },
+    "src/rag/index.py": {
+      "bytes": 5226,
+      "git_blob_sha1": "0a7a642771957ad1958951ef8ace9b15206b92ef",
+      "sha256": "0f3988f16d99c96fbb160a88dc7fb074c9b45e52b5d478110833328993f7cbc9"
+    },
+    "src/rag/leakage.py": {
+      "bytes": 4544,
+      "git_blob_sha1": "0b95a13b708959dd343512c74398134568597e45",
+      "sha256": "34b288b77c43f76693e34eab71b697d23629f97008422b350c1d299de17cc3f3"
+    },
+    "src/rag/oracle.py": {
+      "bytes": 1570,
+      "git_blob_sha1": "22df0cee3462b222460c41fae1ab0b885bd6febb",
+      "sha256": "ecb655f2ed138d2be9bf5daf9161c1a15953b738b3a14e57face290af2a4feeb"
+    },
+    "src/rag/prompt.py": {
+      "bytes": 1302,
+      "git_blob_sha1": "b85f924dab6bcfb73195b5343a384f1524d38c25",
+      "sha256": "bcd5b67e4e43a2bfc863c60f7ea78c94ed11fef7e1e269049b4addb0b31ec472"
+    },
+    "src/rag/query.py": {
+      "bytes": 3880,
+      "git_blob_sha1": "c204fba4070aefa8f87d1ca798e112f9513c5c94",
+      "sha256": "947818f336668feb2e1ef26a45e062954dbf68f82cd4fb714d9678cc1627cffb"
+    },
+    "src/rag/reasoner.py": {
+      "bytes": 11455,
+      "git_blob_sha1": "49b1316ef5a11b662c092d4d4ab71c8c456605bf",
+      "sha256": "b503a71b8260e0308e9216325b5879557a045689049a5163d1ddaabdc911cf3d"
+    },
+    "src/rag/retrieval_runner.py": {
+      "bytes": 9008,
+      "git_blob_sha1": "eaf6d0b9399dd3b9c5ad4693ba862abeaffce613",
+      "sha256": "7c79e15a213520927efca485d08ff41e3d5ad3e9f1eef8c4674cea72540fb5a1"
+    },
+    "src/rag/retriever.py": {
+      "bytes": 2775,
+      "git_blob_sha1": "d916112a6cf984eb034728318169b53910590261",
+      "sha256": "2f800e9da00023a75d977f7b1dec6a395f2e7706337abc11dd90d7ac92822c0e"
+    },
+    "src/rag/routes.py": {
+      "bytes": 3052,
+      "git_blob_sha1": "096f5bc6ea6ab0bb19e109c0807d6c962b74586f",
+      "sha256": "34b053d3096f23be594c47c2a71304b452bc1b6a2c9bf4c01585985055a46543"
+    },
+    "src/rag/runner.py": {
+      "bytes": 11931,
+      "git_blob_sha1": "4884b525ee7821cb2740cbfaf44a3cda94bd42ef",
+      "sha256": "91c43618251e7c0693f0b5be53de34d20510a614e2701a1cf656356e1b09c008"
+    },
+    "src/rag/schemas.py": {
+      "bytes": 3929,
+      "git_blob_sha1": "3e98fd2f6f845ccd54473accd5139079344a3759",
+      "sha256": "b3d486eb2c74b24df8438fe2ef69c1a783e6bda73b87b4bb3afb4f09d21ab73a"
+    },
+    "src/rag/serialization.py": {
+      "bytes": 1402,
+      "git_blob_sha1": "77bb79c997542d8b93708cca4f60100f65ee0225",
+      "sha256": "39c648cccf3c20b9ee3b24e47d224f3f0ad968a56525166b49bac693e2d465b6"
+    },
+    "src/rag/tokens.py": {
+      "bytes": 1556,
+      "git_blob_sha1": "b35e1609024b2c5f3c9e574523e5abef6756038a",
+      "sha256": "e1c039cded573159e89475ff05507c8e0bc0ea3aa911632c8ff22dc65b9e026d"
+    },
+    "src/reporting.py": {
+      "bytes": 8197,
+      "git_blob_sha1": "6f69cf85547d846aa03e626ee7bf34e1f1e7133f",
+      "sha256": "008feebe15ac36f3c962182e84ef8f19a47c20173ede82df38e6e1cf2eaede70"
+    },
+    "src/rules_sql/__init__.py": {
+      "bytes": 142,
+      "git_blob_sha1": "f77294706e0842c1dc72b2902921cc84493b5373",
+      "sha256": "6b37df4832b0ef27a269a75a34a6bccb7a1e262390352bcaba94dd383fcff6fb"
+    },
+    "src/rules_sql/cli.py": {
+      "bytes": 21755,
+      "git_blob_sha1": "141f7da4b42e44f90bfa2d054d2b927ac8112b42",
+      "sha256": "70df11b0ffbf4d1359c81d6af9a3ddbd442548de9ba52c05007069b53092413c"
+    },
+    "src/rules_sql/engine.py": {
+      "bytes": 88513,
+      "git_blob_sha1": "160e8c991f1f44219c880ceabdc5989aa5944d7b",
+      "sha256": "72c2fd53d3fa0cd708c6fce03b38f668284a445432dba857a50565fdbb545230"
+    },
+    "src/rules_sql/evaluation.py": {
+      "bytes": 22501,
+      "git_blob_sha1": "4d56b9048c0d031894db7b33aafa41a4cb9bbf90",
+      "sha256": "b13bc9c781e4d5fab6d1aa26c3e0f049d68455f5eabe31394457972aa1ffc60e"
+    },
+    "src/rules_sql/normalization.py": {
+      "bytes": 4905,
+      "git_blob_sha1": "89886c2cd016712ee8087275299b3c859100f27a",
+      "sha256": "e4923a730cfcefa6c88251f3aa16ac4d1206f69351460c6f306c781a8b7c1cd3"
+    },
+    "src/rules_sql/registry.py": {
+      "bytes": 11956,
+      "git_blob_sha1": "d3481249421c6b2608a127c23d2028d2c56e1af7",
+      "sha256": "c229894aae82f60aa533faa07322c926e2a3e1204e03da7f6fd0db521a07952e"
+    },
+    "src/rules_sql/store.py": {
+      "bytes": 7625,
+      "git_blob_sha1": "0a5ea8b9943e8059d3dc1bca7950210078e6ca0b",
+      "sha256": "efce9ab4579e126283d0cbad88efc36bfad8bd0c2f18e6e5bcf1bccf0aef795c"
+    },
+    "src/schema.py": {
+      "bytes": 4784,
+      "git_blob_sha1": "54999e7b7501a64a3e3f4bea4cfdcfc60d6882c7",
+      "sha256": "267ac22b557a52720b78deaca78dddb8a8a1a2bda27596264bf406a126e4d371"
+    },
+    "src/utils/__init__.py": {
+      "bytes": 47,
+      "git_blob_sha1": "5b683f6c67dd6461a268e14e6396bfd5e3be6321",
+      "sha256": "443769b013555067812c49dcc7fb814199b06b1339dbd110b095bc356846184b"
+    },
+    "src/utils/dates.py": {
+      "bytes": 1449,
+      "git_blob_sha1": "829dd8284f653ee4a58f0c4688af359a62faf3d4",
+      "sha256": "d8ec0c4fa685f1c09668bc27ed53507d8f8239c70d072f82e743bc7e62ef5afa"
+    },
+    "src/utils/ids.py": {
+      "bytes": 683,
+      "git_blob_sha1": "58b76440b5644182b79da56fd904b3dae7214c89",
+      "sha256": "510fc2e3a0f06da797b45745d19939c4354c0460b1ab1b9b4a3eb745f8bf10a9"
+    },
+    "src/utils/money.py": {
+      "bytes": 1573,
+      "git_blob_sha1": "5684f9469a1e01bc519f7a739c14b6c835c3ebbf",
+      "sha256": "408507eea21dba7eae00121e9b4f52d71ede0402fa496136804fa31d4d1f684b"
+    },
+    "src/utils/random_utils.py": {
+      "bytes": 1363,
+      "git_blob_sha1": "19ccc8f676aa6a5b10ddcaad25288272e71e4bdd",
+      "sha256": "73aeb87519b4f48833f013fd7c0ceb7eefee5568c67d7ea70ed88903bdf424df"
+    },
+    "src/validation/__init__.py": {
+      "bytes": 165,
+      "git_blob_sha1": "3c99435237fe4f86b6297e01960f934085fc6051",
+      "sha256": "c131c218ce76ce3262b30ace69e6049505eee073db848868f8f64cea92f97929"
+    },
+    "src/validation/dataset_validator.py": {
+      "bytes": 2320,
+      "git_blob_sha1": "efc52331b4054e202c19ff858b329bb132fc1b0d",
+      "sha256": "803cfafbfca9458a608189e0db15f422d2db722b9cee30873a60f08b81450b84"
+    },
+    "src/validation/failure_signatures.py": {
+      "bytes": 8836,
+      "git_blob_sha1": "f500f7f6641ff336139f77a31ed070169f0b9af6",
+      "sha256": "b22ca41fa5f38f803463d00dea7ffc64b0ea937b9dfc867bdb1c4ef26fb135bb"
+    },
+    "src/validation/financial_rules.py": {
+      "bytes": 5962,
+      "git_blob_sha1": "28bdffcd7dfcb3e532afbf8dbce80334bb29f665",
+      "sha256": "aedbc2ccfc2d8cc5a0c66a96a0593aeaa4ac58372ac307601f5a0652b38b06cc"
+    },
+    "src/validation/reconciliation_rules.py": {
+      "bytes": 2401,
+      "git_blob_sha1": "a5f56cd4bb33080bb6be16b569fb626a38dede1d",
+      "sha256": "b417752d97840ec663abf40d5a093928b80f48cf6c353da9d9785e9f8c87849d"
+    },
+    "src/validation/temporal_rules.py": {
+      "bytes": 3479,
+      "git_blob_sha1": "7858489e9fe67280835901b1f5d3b177611fb4df",
+      "sha256": "1d585b4b29fcb79637413a3405896d42877a31a32dd174aa49f8cc8465a5cc89"
+    },
+    "tests/__init__.py": {
+      "bytes": 32,
+      "git_blob_sha1": "6340b76711b19d561a7e6e461e8e54fef7af6394",
+      "sha256": "95f6b3a4172e2486cadd78e6f87d47bf6d4da7de6c7f869952d31f7531c29152"
+    },
+    "tests/classical_ml/test_ml_baseline.py": {
+      "bytes": 9813,
+      "git_blob_sha1": "66752aace28be77688cbd92e1addd0c2358b3a88",
+      "sha256": "76ca0b0454d688c2e017081ad724aa578e98211cbf6ba9d5df5a6475cc015a7e"
+    },
+    "tests/direct_llm/__init__.py": {
+      "bytes": 49,
+      "git_blob_sha1": "61000051cadb7720a0457682cf1ebf744b20af24",
+      "sha256": "a28d1d557917eba3f1100a0d36751e5632ba681a92f3ec4943fb03998dae4768"
+    },
+    "tests/direct_llm/test_evaluation_and_cli.py": {
+      "bytes": 1965,
+      "git_blob_sha1": "0864188ba943f727bf85156f7d4d74256172a68c",
+      "sha256": "9342ca0e72338b918919004192040514e5bfc0c048ecee84eae3643f79274df0"
+    },
+    "tests/direct_llm/test_output_and_runner.py": {
+      "bytes": 9481,
+      "git_blob_sha1": "0c0a15f6b8d233d15e00a7c98bad99bc3ae77d00",
+      "sha256": "c212a8147ed80af362f17dfecddeb2d2c2cfcc621ca23e77de7511bbdbbcea55"
+    },
+    "tests/direct_llm/test_packet_and_prompt.py": {
+      "bytes": 4233,
+      "git_blob_sha1": "4aba25467b36bbd666e4f5845cae80e81880aff2",
+      "sha256": "4a0c9b4158daacbe0a99e4031de3134ab04dc30430fd5bb746ff6af7825c39ef"
+    },
+    "tests/graphrag/test_evidence_selection_v1_1.py": {
+      "bytes": 21159,
+      "git_blob_sha1": "7be2d590458270e9a05b4bf0b3117ba26ee4fdbc",
+      "sha256": "8bcb18ce46ff1d671e2ab3ea85d1c4222b737c93b097dd1ff26aa28cdab32524"
+    },
+    "tests/graphrag/test_phase6a3_graph_v1_1.py": {
+      "bytes": 8467,
+      "git_blob_sha1": "0350c68f8e42e8c5ea24c6266928b4b8ee990c24",
+      "sha256": "83ea6649b4e803b74c96bf75a1b56bd08b89b0fb4b6173f12b76586f7f179417"
+    },
+    "tests/graphrag/test_phase6a_core.py": {
+      "bytes": 9771,
+      "git_blob_sha1": "02600f2aaab129491b34c847fd21caffbd8135b5",
+      "sha256": "c2b2f5b153517390939c9cc235fe172cb6fd764c1942e51455b76150dac7a451"
+    },
+    "tests/graphrag/test_phase6b_graph_llm_experiment.py": {
+      "bytes": 7426,
+      "git_blob_sha1": "e5169469db00cdb79f6ad8ffd6d17c313499fa13",
+      "sha256": "f9cc6aff86d23a0cb3a995cd7f65eb916579dc2734c18c333f392317289db24b"
+    },
+    "tests/rag/__init__.py": {
+      "bytes": 41,
+      "git_blob_sha1": "963bf9da15bdd7adf1a3220ed33b2e5bbf92fcbd",
+      "sha256": "dd1e4f4ea00977a4edc5b55405a428d2cb09f41b746dcd239f1ff578b4f34ce2"
+    },
+    "tests/rag/conftest.py": {
+      "bytes": 397,
+      "git_blob_sha1": "a988889f19bbc66f710478ceb7b39ea7b1480e12",
+      "sha256": "02df34233cf6630a5b72d2a42a6929ea277ae137ae0eae69fdab53e64fccd7c6"
+    },
+    "tests/rag/test_corpus_and_serialization.py": {
+      "bytes": 3923,
+      "git_blob_sha1": "5757570bb70c54426e2396d28b986d558fd7b143",
+      "sha256": "8c452ccb7489063c3040fbf2cc3f805f784f9fb625b6ab4b30dc0ebd1dc5f4ea"
+    },
+    "tests/rag/test_costs_and_oracle.py": {
+      "bytes": 3183,
+      "git_blob_sha1": "722d8343d8c38194209b26a1ab6ebe250b20cd68",
+      "sha256": "bd8c65f9b4cef6e05b49b39f7a0409955c9050a5848eb7c9db1ea3e5f104705a"
+    },
+    "tests/rag/test_embedding_index_query_retrieval.py": {
+      "bytes": 6273,
+      "git_blob_sha1": "22a57aa8bc8eecb85457d586216fec2dcf17c5e9",
+      "sha256": "4d4e2dbb810ecf4b7d7d5aae799682825d6fd1b3676de1f7e97e9a9ab03e8f15"
+    },
+    "tests/rag/test_evaluation_and_selection.py": {
+      "bytes": 5360,
+      "git_blob_sha1": "809446dba41419bf606e58acc842008623b4ff6c",
+      "sha256": "2e49b2afcddd3bbb2bbe51ad6fd57046e675b5aa4400c798bd4b65c196d7962c"
+    },
+    "tests/rag/test_reasoner_runner_and_isolation.py": {
+      "bytes": 6715,
+      "git_blob_sha1": "4c473fb7073a7174579fa062d8e5af4cf2644dc5",
+      "sha256": "22546437e785266d3ddb14b4371f28902d74af5f59df3123ba6d7e0d6e226d1d"
+    },
+    "tests/rules_sql/__init__.py": {
+      "bytes": 47,
+      "git_blob_sha1": "5944a14b051e9feee8f09a05af5477b47cc7de9a",
+      "sha256": "4dc5a0f660f1a0d335b6f33c4d2058c8d985013995472b7cc36e873f06c995bf"
+    },
+    "tests/rules_sql/helpers.py": {
+      "bytes": 2192,
+      "git_blob_sha1": "d4003a316d033c1aa264fca89bf04e4038c2fccc",
+      "sha256": "2cf6572edae06da0c304a9774e2d8ffa49c3666ad7a4872bef10ec1eecae17fa"
+    },
+    "tests/rules_sql/test_normalization.py": {
+      "bytes": 1859,
+      "git_blob_sha1": "1cedef266fb3115356a59ea4860d634bee435349",
+      "sha256": "316c07af7037e3a9734f077563ec78ea4c469210d5d06ffc6f29f1b8362564f0"
+    },
+    "tests/rules_sql/test_registry_and_missing.py": {
+      "bytes": 2591,
+      "git_blob_sha1": "0874a12c50192877a4288a03a014761cd2507543",
+      "sha256": "6a792cd473c4a1841195d2e6c5ce230d95289bac4364ca03fc2c8a84b931ec55"
+    },
+    "tests/rules_sql/test_rule_boundaries.py": {
+      "bytes": 12172,
+      "git_blob_sha1": "ffe5eae254ff7b4e463e69ea01995a49189257a7",
+      "sha256": "77a010d03a5116247499f1e93ce37079fe4d5570362ff5ce3ea38ae34b3e30d5"
+    },
+    "tests/rules_sql/test_validation_integration.py": {
+      "bytes": 3056,
+      "git_blob_sha1": "8231141f8569c3780a0c6014742809b933278515",
+      "sha256": "6d496aaba50386944c5bec3a22cbcfd26ba02fcda5d7d09b2b94d72cf2a7997b"
+    },
+    "tests/test_failure_injections.py": {
+      "bytes": 3641,
+      "git_blob_sha1": "bc2fdd5fd2a355ea0fbea2e1a45bb0bda3266bf0",
+      "sha256": "42467c4c706dec2dca893c00fbd61c9ef71521b1f200a352188addc369fe00ed"
+    },
+    "tests/test_financial_constraints.py": {
+      "bytes": 2886,
+      "git_blob_sha1": "fd72d87b8200372131cee17e5b8672fbe4495b62",
+      "sha256": "e07dde9ff76a377ab4605a00fa858f75d9e4b760e06287fcdaa9e22a83175c70"
+    },
+    "tests/test_reproducibility.py": {
+      "bytes": 1025,
+      "git_blob_sha1": "72aa2bdb7b9e88fdffcb3806276aaf8482d9385c",
+      "sha256": "3d821614c8d484b425ccc676fc6a73c7b1048376b337caf10a432c56dc80396e"
+    },
+    "tests/test_temporal_constraints.py": {
+      "bytes": 1343,
+      "git_blob_sha1": "12490e04ecbf2c01367e9439d33cbd8c4e503bf2",
+      "sha256": "9147ee86bbcd35f5a191b508aa25cb9b7d658c95ae8a8cdd1f4d4bc5e142ae82"
+    }
+  },
+  "tables": {
+    "approval_events": {
+      "columns": 11,
+      "duplicate_primary_keys": 0,
+      "rows": 17429
+    },
+    "audit_log": {
+      "columns": 10,
+      "duplicate_primary_keys": 0,
+      "rows": 28034
+    },
+    "bank_statements": {
+      "columns": 8,
+      "duplicate_primary_keys": 0,
+      "rows": 57
+    },
+    "bank_transactions": {
+      "columns": 13,
+      "duplicate_primary_keys": 0,
+      "rows": 6263
+    },
+    "employees": {
+      "columns": 6,
+      "duplicate_primary_keys": 0,
+      "rows": 120
+    },
+    "gl_entries": {
+      "columns": 14,
+      "duplicate_primary_keys": 0,
+      "rows": 46765
+    },
+    "invoice_lines": {
+      "columns": 11,
+      "duplicate_primary_keys": 0,
+      "rows": 18299
+    },
+    "invoices": {
+      "columns": 17,
+      "duplicate_primary_keys": 0,
+      "rows": 8147
+    },
+    "payment_allocations": {
+      "columns": 5,
+      "duplicate_primary_keys": 0,
+      "rows": 7180
+    },
+    "payments": {
+      "columns": 12,
+      "duplicate_primary_keys": 0,
+      "rows": 6200
+    },
+    "po_lines": {
+      "columns": 11,
+      "duplicate_primary_keys": 0,
+      "rows": 11231
+    },
+    "purchase_orders": {
+      "columns": 15,
+      "duplicate_primary_keys": 0,
+      "rows": 5000
+    },
+    "vendor_change_log": {
+      "columns": 9,
+      "duplicate_primary_keys": 0,
+      "rows": 186
+    },
+    "vendors": {
+      "columns": 14,
+      "duplicate_primary_keys": 0,
+      "rows": 500
+    }
+  },
+  "target": "CatBoost mean test macro F1 gain >=1 percentage point; both binary precision and recall >=.90. Challenge reported separately. Secondary direct-vendor-purged binary views fixed before labels.",
+  "training": "Train only. Train-only publisher numeric imputation/scaling/one-hot for baseline; native categorical CatBoost.",
+  "version": "finrca_comparison_v1",
+  "versions": {
+    "catboost": "1.2.10",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  }
+}
