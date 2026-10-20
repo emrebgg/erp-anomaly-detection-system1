@@ -140,6 +140,8 @@ def hospital_report(root):
 def router(root):
     from fastapi import APIRouter, HTTPException, Query, Path as PathParameter
     api = APIRouter(prefix='/api/research')
+    from portable_invoices.service import router as portable_router
+    api.include_router(portable_router(root))
 
     def serve(reader):
         try:
