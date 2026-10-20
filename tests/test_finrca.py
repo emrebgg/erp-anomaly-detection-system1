@@ -6,7 +6,7 @@ import pytest
 from catboost import CatBoostClassifier
 
 from finrca_benchmark import core, pipeline, service
-from finrca_benchmark.source import routing_audit
+from finrca_benchmark.source import routing_audit, routes
 from research_sources.finrca_download import file_path, selected, git_blob
 
 
@@ -64,18 +64,32 @@ def test_purged_view_excludes_train_validation_and_unresolved_vendors():
     assert audited['unresolved_vendor_routes']['test'] == 1
 
 
+def test_routes_reject_answers_and_cross_split_case_reuse(tmp_path):
+    def with_answer(path):
+        return [{'case_id': path.name, 'primary_entity_type': 'invoice', 'primary_entity_id': 'INV1', 'expected_answer': True}]
+    with pytest.raises(ValueError, match='Unwhitelisted'):
+        routes(tmp_path, with_answer)
+    def overlapping(path):
+        return [{'case_id': 'same', 'primary_entity_type': 'invoice', 'primary_entity_id': 'INV1'}]
+    with pytest.raises(ValueError, match='overlap'):
+        routes(tmp_path, overlapping)
+
+
 def test_native_multiclass_shap_for_alarm_and_normal():
     rng = np.random.default_rng(42)
     x = pd.DataFrame({'amount': rng.normal(size=180), 'kind': np.tile(['a', 'b', 'c'], 60)})
     y = np.where(x.amount < -.3, 'F01', np.where(x.amount > .3, 'F02', core.NORMAL))
     model = CatBoostClassifier(iterations=20, depth=3, loss_function='MultiClass', cat_features=['kind'],
         thread_count=1, verbose=False, allow_writing_files=False).fit(x, y)
+    predictions = []
     for position in [int(np.argmin(abs(x.amount))), int(np.argmax(x.amount))]:
         result = service.native_attribution(model, x.iloc[[position]])
+        predictions.append(result['predicted'])
         assert result['additivity_error'] < 1e-7
         assert abs(sum(result['contributions']) + result['expected_margin_gap'] - result['raw_margin_gap']) < 1e-7
         assert result['predicted'] != result['reference']
         assert len(result['contributions']) == 2
+    assert core.NORMAL in predictions and any(p != core.NORMAL for p in predictions)
     with pytest.raises(ValueError, match='Exactly one'):
         service.native_attribution(model, x.iloc[:2])
     with pytest.raises(ValueError, match='registered'):
@@ -98,6 +112,13 @@ def test_registration_bound_to_code_when_published():
     labeled = re.findall(r"\b([a-z][a-z0-9_]+):\s*'", source)
     assert len(labeled) == len(set(labeled)) == 147
     assert set(labeled) == {f['name'] for f in plan['features']}
+    publication = path.parent / 'publication.json'
+    if publication.exists():
+        record = core.read(publication)
+        assert record['protocol_git_commit'] == '99472cd'
+        assert record['raw_data_or_model_weights_redistributed'] is False
+        for name, checksum in record['files_sha256'].items():
+            assert core.sha(path.parent / name) == checksum, name
 
 
 def test_api_validates_inputs_and_missing_bundles(tmp_path):
@@ -129,6 +150,18 @@ def test_historical_dataset_readiness_does_not_invent_real_data_metrics():
     assert not any(key in real for key in ['precision', 'recall', 'f1'])
 
 
+def test_tampered_dataset_summary_is_not_served(tmp_path):
+    import shutil
+    from research_sources.readiness import report
+    root = Path(__file__).resolve().parents[1]
+    folder = root / 'docs/research/2026-10-20'
+    copied = tmp_path / 'docs/research/2026-10-20'
+    shutil.copytree(folder, copied)
+    (copied / 'availability.json').write_text('{}', encoding='utf8')
+    with pytest.raises(ValueError, match='özeti'):
+        report(tmp_path)
+
+
 @pytest.mark.skipif(not (Path(__file__).resolve().parents[1] / 'outputs' / core.VERSION / 'manifest.json').exists(), reason='Local FinRCA data/model artifacts not redistributed')
 def test_frozen_cases_and_native_explanation_reproduce_counts():
     root = Path(__file__).resolve().parents[1]
@@ -142,5 +175,30 @@ def test_frozen_cases_and_native_explanation_reproduce_counts():
         result = service.explanation(root, split, first['case_id'])
         assert len(result['features']) == 147 and result['additivity_error'] < 1e-7
         assert result['predicted'] == first['predicted']
+        for outcome in ['fp', 'fn']:
+            queue = service.cases(root, split, outcome)
+            if queue['total']:
+                result = service.explanation(root, split, queue['rows'][0]['case_id'])
+                assert (result['predicted'] == core.NORMAL) is (outcome == 'fn')
+                assert len(result['features']) == 147 and result['additivity_error'] < 1e-7
     with pytest.raises(LookupError):
         service.explanation(root, 'test', 'missing')
+
+
+@pytest.mark.skipif(not (Path(__file__).resolve().parents[1] / 'outputs' / core.VERSION / 'manifest.json').exists(), reason='Local FinRCA data/model artifacts not redistributed')
+def test_real_bundle_api_cases_and_explanation():
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from general_benchmark.service import router
+    root = Path(__file__).resolve().parents[1]
+    app = FastAPI()
+    app.include_router(router(root))
+    with TestClient(app) as client:
+        assert client.get('/api/research/finrca').status_code == 200
+        ready = client.get('/api/research/dataset-readiness')
+        assert ready.status_code == 200 and ready.json()['european_cartels']['model_trained'] is False
+        queue = client.get('/api/research/finrca/cases?split=challenge_test').json()
+        identity = queue['rows'][0]['case_id']
+        result = client.get('/api/research/finrca/explanation/challenge_test/' + identity)
+        assert result.status_code == 200 and len(result.json()['features']) == 147
+        assert client.get('/api/research/finrca/explanation/test/missing').status_code == 404

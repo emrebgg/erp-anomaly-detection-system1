@@ -2,6 +2,25 @@
 
 Bu deney bir şirketin satın alma–fatura–ödeme zincirindeki basit ve ilişkili hataları **etiketli, sentetik** vakalar üzerinde ölçer. Ana uygulamadaki SynB2B modelinin yerine geçmez. Yeni veri alanında, aynı girdileri kullanan güçlü bir temel modelin yeniden çalıştırılmasıyla karşılaştırmadır.
 
+## Sonuç
+
+Üç eğitim tohumu ortalaması; bütün modeller ve iki bölümün tahminleri, hedef etiketleriyle değerlendirmeden önce kilitlendi. Testten önceki yerel protokol kaydı: `99472cd`.
+
+| Bölüm / yöntem | Precision | Recall | İkili F1 | 16 sınıf macro F1 |
+|---|---:|---:|---:|---:|
+| Ana test · yerel yayıncı ML | %96,64 | %97,63 | %97,13 | %96,59 |
+| Ana test · CatBoost | %88,94 | %99,89 | %94,09 | %93,13 |
+| Challenge · yerel yayıncı ML | %93,60 | %95,12 | %94,35 | %93,96 |
+| Challenge · CatBoost | %85,79 | %99,73 | %92,23 | %92,08 |
+
+**+1 puan hedefi geçilmedi:** ana macro F1 farkı **−3,46 yüzde puan**. CatBoost daha yüksek recall karşılığında daha fazla yanlış alarm üretiyor; precision ≥%90 koşulu da geçilmedi. Bu, toplu bir iyileşme veya yeni yönteme üstünlük iddiası değildir. Üretimdeki model değiştirilmedi.
+
+Kuyrukta gösterilen tohum 11'in ana testinde temel model TP288/FP10/FN7/TN134; CatBoost TP294/FP33/FN1/TN111. Challenge'da CatBoost TP123/FP21/FN0/TN59. Dolayısıyla “bütün hataları her koşulda buluyoruz” sonucu çıkarılmaz. Geçerli istisnaların bir kısmı özellikle sipariş tutarı ve onay akışı hatası sanılmıştır. Onay akışında doğru hata türünü ayırmak da zayıf kalmıştır. Bu hata analizi test sonrası teşhistir; bu testte yeniden eşik/ayar seçilmedi.
+
+Doğrudan satıcı ayrımı yapılan ek görünümde de kazanç yok: tohum 11 ana testinde temel model P%96,46/R%96,89; CatBoost P%88,19/R%99,56. Challenge görünümünde temel P%91,84/R%95,74; CatBoost P%82,46/R%100. Tam yardımcı ağ ayrımı ve dış şirket başarısı iddiası yoktur.
+
+Sonraki geliştirme, geçerli istisnaları daha iyi ayıran bir yöntemi eğitim/doğrulamada kurmak ve **yeni, ayrıca kilitlenmiş** testte sınamak olmalıdır. Bu açılmış testi tekrar tekrar ayar seçmek için kullanmayacağız. Gerçek veri yönündeki öncelik, Avrupa satın alma kaynağında yayıncı filtre/gösterge/grup protokolünün yeniden kurulmasıdır.
+
 Kaynak: [FinRCA-AI-Bench](https://github.com/PratikGhawate/FinRCA-AI-Bench), sabit sürüm `76c93ec32536e29826e2ab9e68b58e0351410bc7`. Depoda MIT lisansı bulunur. Yerel indirmede dosyalar Git blob SHA1 ve SHA256 ile doğrulanır. Ham veri ve ağırlıklar Git'e eklenmez. Yayıncının tüm CLI'si çalıştırılmaz: Windows'ta bulunmayan `resource` modülü yerine, incelenmiş veri/girdi/model modüllerini kullanan taşınabilir bir deney yürütücüsü vardır.
 
 Paylaşılan girdi tanımları için yayıncının [telif ve izin bildirimi](third_party/FinRCA-LICENSE.txt) korunur. Kaynak deposunda Rules/SQL gibi başka yaklaşımlar da vardır; buradaki karşılaştırma yalnız klasik ML adaylarıyla sınırlıdır ve tüm yayıncı yöntemlerini geçtiğimiz anlamına gelmez.

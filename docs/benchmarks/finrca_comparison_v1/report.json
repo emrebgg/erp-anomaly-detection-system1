@@ -1,0 +1,2462 @@
+{
+  "baseline": "Local re-run of all 22 published LR/RF/HGB candidates; selected on validation only. Not an exact environment reproduction.",
+  "feature_count": 147,
+  "freeze_sha256": "b1419abeaed7d04e7511a98cfbc957b8a4987fd15811bb947ca35711db3d013c",
+  "limitations": [
+    "Synthetic routed cases; not real-company fraud or full-ledger discovery.",
+    "Three training seeds share the same test cases; they are not three independent datasets.",
+    "Same published features isolate learner effects, not a novel root-cause reasoning method.",
+    "Source aggregate baseline results known before registration; local individual held-out labels withheld until prediction lock.",
+    "Shared retrospective snapshot as of 2026-06-30; observed direct vendor overlaps exist. Not an independent-company or online temporal evaluation.",
+    "No test-selected threshold, no post-test model promotion. Baseline environment and tie-break differ from publisher."
+  ],
+  "plan_sha256": "7036ef67b95b813267f3917d94330ba42b87b5186ee5473c1fc5cff648db67b1",
+  "prediction_lock_sha256": "dedef247eae6c3028202ce64a66cc53c14eea2d2c654646116c35330910aa7d2",
+  "primary_macro_f1_delta_pp": -3.4644519729489676,
+  "primary_metric": "16-class macro F1",
+  "routing_audit": {
+    "case_overlap": 0,
+    "counts": {
+      "challenge_test": 203,
+      "test": 439,
+      "train": 1192,
+      "validation": 416
+    },
+    "direct_invoice_payment_vendor_counts": {
+      "challenge_test": 32,
+      "test": 103,
+      "train": 247,
+      "validation": 106
+    },
+    "direct_vendor_overlap": {
+      "challenge_test:test": 4,
+      "challenge_test:train": 9,
+      "challenge_test:validation": 5,
+      "test:train": 12,
+      "test:validation": 9,
+      "validation:train": 15
+    },
+    "direct_vendor_purged_case_ids": {
+      "challenge_test": [
+        "RCA_000037",
+        "RCA_000046",
+        "RCA_000076",
+        "RCA_000096",
+        "RCA_000097",
+        "RCA_000101",
+        "RCA_000115",
+        "RCA_000145",
+        "RCA_000151",
+        "RCA_000152",
+        "RCA_000171",
+        "RCA_000179",
+        "RCA_000199",
+        "RCA_000206",
+        "RCA_000216",
+        "RCA_000219",
+        "RCA_000241",
+        "RCA_000253",
+        "RCA_000257",
+        "RCA_000294",
+        "RCA_000297",
+        "RCA_000299",
+        "RCA_000300",
+        "RCA_000404",
+        "RCA_000413",
+        "RCA_000452",
+        "RCA_000455",
+        "RCA_000466",
+        "RCA_000490",
+        "RCA_000503",
+        "RCA_000504",
+        "RCA_000507",
+        "RCA_000522",
+        "RCA_000545",
+        "RCA_000547",
+        "RCA_000548",
+        "RCA_000562",
+        "RCA_000570",
+        "RCA_000574",
+        "RCA_000582",
+        "RCA_000597",
+        "RCA_000608",
+        "RCA_000622",
+        "RCA_000628",
+        "RCA_000650",
+        "RCA_000656",
+        "RCA_000679",
+        "RCA_000694",
+        "RCA_000708",
+        "RCA_000715",
+        "RCA_000737",
+        "RCA_000755",
+        "RCA_000756",
+        "RCA_000773",
+        "RCA_000786",
+        "RCA_000791",
+        "RCA_000808",
+        "RCA_000822",
+        "RCA_000823",
+        "RCA_000848",
+        "RCA_000897",
+        "RCA_001001",
+        "RCA_001003",
+        "RCA_001025",
+        "RCA_001041",
+        "RCA_001076",
+        "RCA_001095",
+        "RCA_001097",
+        "RCA_001152",
+        "RCA_001176",
+        "RCA_001177",
+        "RCA_001187",
+        "RCA_001188",
+        "RCA_001190",
+        "RCA_001193",
+        "RCA_001301",
+        "RCA_001318",
+        "RCA_001321",
+        "RCA_001328",
+        "RCA_001338",
+        "RCA_001354",
+        "RCA_001405",
+        "RCA_001406",
+        "RCA_001409",
+        "RCA_001428",
+        "RCA_001435",
+        "RCA_001454",
+        "RCA_001463",
+        "RCA_001465",
+        "RCA_001471",
+        "RCA_001474",
+        "RCA_001490",
+        "RCA_001491",
+        "RCA_001495",
+        "RCA_001502",
+        "RCA_001505",
+        "RCA_001514",
+        "RCA_001520",
+        "RCA_001525",
+        "RCA_001529",
+        "RCA_001556",
+        "RCA_001630",
+        "RCA_001639",
+        "RCA_001662",
+        "RCA_001678",
+        "RCA_001698",
+        "RCA_001701",
+        "RCA_001706",
+        "RCA_001710",
+        "RCA_001723",
+        "RCA_001737",
+        "RCA_001749",
+        "RCA_001768",
+        "RCA_001774",
+        "RCA_001778",
+        "RCA_001794",
+        "RCA_001799",
+        "RCA_001825",
+        "RCA_001833",
+        "RCA_001854",
+        "RCA_001857",
+        "RCA_001866",
+        "RCA_001880",
+        "RCA_001882",
+        "RCA_001884",
+        "RCA_001892",
+        "RCA_001922",
+        "RCA_001932",
+        "RCA_001943",
+        "RCA_001949",
+        "RCA_001958",
+        "RCA_001985",
+        "RCA_001987",
+        "RCA_002006",
+        "RCA_002029",
+        "RCA_002042",
+        "RCA_002044",
+        "RCA_002058",
+        "RCA_002059",
+        "RCA_002070",
+        "RCA_002082",
+        "RCA_002089",
+        "RCA_002098",
+        "RCA_002110",
+        "RCA_002114",
+        "RCA_002119",
+        "RCA_002135",
+        "RCA_002139",
+        "RCA_002141",
+        "RCA_002142",
+        "RCA_002152",
+        "RCA_002156",
+        "RCA_002174",
+        "RCA_002186",
+        "RCA_002204",
+        "RCA_002210",
+        "RCA_002216",
+        "RCA_002238"
+      ],
+      "test": [
+        "RCA_000001",
+        "RCA_000006",
+        "RCA_000007",
+        "RCA_000012",
+        "RCA_000013",
+        "RCA_000018",
+        "RCA_000024",
+        "RCA_000036",
+        "RCA_000042",
+        "RCA_000048",
+        "RCA_000058",
+        "RCA_000062",
+        "RCA_000063",
+        "RCA_000067",
+        "RCA_000069",
+        "RCA_000070",
+        "RCA_000075",
+        "RCA_000085",
+        "RCA_000090",
+        "RCA_000105",
+        "RCA_000107",
+        "RCA_000113",
+        "RCA_000128",
+        "RCA_000132",
+        "RCA_000137",
+        "RCA_000140",
+        "RCA_000141",
+        "RCA_000146",
+        "RCA_000153",
+        "RCA_000156",
+        "RCA_000161",
+        "RCA_000165",
+        "RCA_000168",
+        "RCA_000169",
+        "RCA_000170",
+        "RCA_000174",
+        "RCA_000175",
+        "RCA_000182",
+        "RCA_000189",
+        "RCA_000209",
+        "RCA_000214",
+        "RCA_000215",
+        "RCA_000217",
+        "RCA_000225",
+        "RCA_000234",
+        "RCA_000244",
+        "RCA_000250",
+        "RCA_000261",
+        "RCA_000268",
+        "RCA_000274",
+        "RCA_000279",
+        "RCA_000284",
+        "RCA_000293",
+        "RCA_000306",
+        "RCA_000311",
+        "RCA_000313",
+        "RCA_000331",
+        "RCA_000362",
+        "RCA_000372",
+        "RCA_000409",
+        "RCA_000421",
+        "RCA_000430",
+        "RCA_000432",
+        "RCA_000433",
+        "RCA_000436",
+        "RCA_000444",
+        "RCA_000447",
+        "RCA_000453",
+        "RCA_000457",
+        "RCA_000462",
+        "RCA_000465",
+        "RCA_000469",
+        "RCA_000473",
+        "RCA_000478",
+        "RCA_000479",
+        "RCA_000481",
+        "RCA_000482",
+        "RCA_000484",
+        "RCA_000486",
+        "RCA_000494",
+        "RCA_000495",
+        "RCA_000518",
+        "RCA_000523",
+        "RCA_000538",
+        "RCA_000539",
+        "RCA_000544",
+        "RCA_000558",
+        "RCA_000563",
+        "RCA_000571",
+        "RCA_000581",
+        "RCA_000584",
+        "RCA_000586",
+        "RCA_000594",
+        "RCA_000603",
+        "RCA_000604",
+        "RCA_000610",
+        "RCA_000615",
+        "RCA_000629",
+        "RCA_000630",
+        "RCA_000635",
+        "RCA_000639",
+        "RCA_000666",
+        "RCA_000669",
+        "RCA_000674",
+        "RCA_000676",
+        "RCA_000682",
+        "RCA_000685",
+        "RCA_000688",
+        "RCA_000689",
+        "RCA_000692",
+        "RCA_000695",
+        "RCA_000709",
+        "RCA_000721",
+        "RCA_000728",
+        "RCA_000733",
+        "RCA_000735",
+        "RCA_000736",
+        "RCA_000738",
+        "RCA_000741",
+        "RCA_000752",
+        "RCA_000758",
+        "RCA_000760",
+        "RCA_000762",
+        "RCA_000766",
+        "RCA_000767",
+        "RCA_000772",
+        "RCA_000774",
+        "RCA_000776",
+        "RCA_000780",
+        "RCA_000783",
+        "RCA_000784",
+        "RCA_000788",
+        "RCA_000794",
+        "RCA_000812",
+        "RCA_000813",
+        "RCA_000830",
+        "RCA_000831",
+        "RCA_000834",
+        "RCA_000839",
+        "RCA_000840",
+        "RCA_000851",
+        "RCA_000852",
+        "RCA_000865",
+        "RCA_000866",
+        "RCA_000867",
+        "RCA_000880",
+        "RCA_000883",
+        "RCA_001006",
+        "RCA_001010",
+        "RCA_001013",
+        "RCA_001020",
+        "RCA_001024",
+        "RCA_001030",
+        "RCA_001036",
+        "RCA_001038",
+        "RCA_001040",
+        "RCA_001042",
+        "RCA_001044",
+        "RCA_001045",
+        "RCA_001047",
+        "RCA_001049",
+        "RCA_001057",
+        "RCA_001069",
+        "RCA_001073",
+        "RCA_001077",
+        "RCA_001078",
+        "RCA_001086",
+        "RCA_001094",
+        "RCA_001096",
+        "RCA_001101",
+        "RCA_001102",
+        "RCA_001107",
+        "RCA_001111",
+        "RCA_001114",
+        "RCA_001115",
+        "RCA_001117",
+        "RCA_001128",
+        "RCA_001132",
+        "RCA_001133",
+        "RCA_001140",
+        "RCA_001141",
+        "RCA_001146",
+        "RCA_001147",
+        "RCA_001151",
+        "RCA_001154",
+        "RCA_001158",
+        "RCA_001159",
+        "RCA_001170",
+        "RCA_001171",
+        "RCA_001194",
+        "RCA_001303",
+        "RCA_001305",
+        "RCA_001310",
+        "RCA_001315",
+        "RCA_001317",
+        "RCA_001320",
+        "RCA_001323",
+        "RCA_001330",
+        "RCA_001332",
+        "RCA_001356",
+        "RCA_001358",
+        "RCA_001365",
+        "RCA_001378",
+        "RCA_001380",
+        "RCA_001388",
+        "RCA_001408",
+        "RCA_001416",
+        "RCA_001419",
+        "RCA_001427",
+        "RCA_001429",
+        "RCA_001431",
+        "RCA_001432",
+        "RCA_001443",
+        "RCA_001455",
+        "RCA_001457",
+        "RCA_001459",
+        "RCA_001462",
+        "RCA_001469",
+        "RCA_001472",
+        "RCA_001481",
+        "RCA_001484",
+        "RCA_001486",
+        "RCA_001494",
+        "RCA_001497",
+        "RCA_001498",
+        "RCA_001504",
+        "RCA_001509",
+        "RCA_001510",
+        "RCA_001512",
+        "RCA_001521",
+        "RCA_001543",
+        "RCA_001550",
+        "RCA_001557",
+        "RCA_001573",
+        "RCA_001584",
+        "RCA_001585",
+        "RCA_001586",
+        "RCA_001588",
+        "RCA_001594",
+        "RCA_001611",
+        "RCA_001623",
+        "RCA_001624",
+        "RCA_001625",
+        "RCA_001629",
+        "RCA_001633",
+        "RCA_001636",
+        "RCA_001640",
+        "RCA_001644",
+        "RCA_001650",
+        "RCA_001656",
+        "RCA_001657",
+        "RCA_001658",
+        "RCA_001661",
+        "RCA_001668",
+        "RCA_001675",
+        "RCA_001677",
+        "RCA_001685",
+        "RCA_001687",
+        "RCA_001689",
+        "RCA_001695",
+        "RCA_001707",
+        "RCA_001709",
+        "RCA_001720",
+        "RCA_001729",
+        "RCA_001730",
+        "RCA_001754",
+        "RCA_001757",
+        "RCA_001761",
+        "RCA_001762",
+        "RCA_001765",
+        "RCA_001770",
+        "RCA_001783",
+        "RCA_001785",
+        "RCA_001798",
+        "RCA_001806",
+        "RCA_001814",
+        "RCA_001816",
+        "RCA_001823",
+        "RCA_001829",
+        "RCA_001832",
+        "RCA_001838",
+        "RCA_001839",
+        "RCA_001846",
+        "RCA_001848",
+        "RCA_001850",
+        "RCA_001856",
+        "RCA_001862",
+        "RCA_001865",
+        "RCA_001868",
+        "RCA_001881",
+        "RCA_001897",
+        "RCA_001910",
+        "RCA_001913",
+        "RCA_001914",
+        "RCA_001916",
+        "RCA_001917",
+        "RCA_001918",
+        "RCA_001924",
+        "RCA_001931",
+        "RCA_001934",
+        "RCA_001938",
+        "RCA_001942",
+        "RCA_001950",
+        "RCA_001956",
+        "RCA_001965",
+        "RCA_001970",
+        "RCA_001972",
+        "RCA_001974",
+        "RCA_001979",
+        "RCA_001986",
+        "RCA_001995",
+        "RCA_001998",
+        "RCA_002002",
+        "RCA_002005",
+        "RCA_002007",
+        "RCA_002008",
+        "RCA_002012",
+        "RCA_002018",
+        "RCA_002023",
+        "RCA_002030",
+        "RCA_002033",
+        "RCA_002036",
+        "RCA_002039",
+        "RCA_002040",
+        "RCA_002065",
+        "RCA_002066",
+        "RCA_002074",
+        "RCA_002075",
+        "RCA_002078",
+        "RCA_002086",
+        "RCA_002097",
+        "RCA_002113",
+        "RCA_002117",
+        "RCA_002134",
+        "RCA_002138",
+        "RCA_002144",
+        "RCA_002146",
+        "RCA_002159",
+        "RCA_002161",
+        "RCA_002163",
+        "RCA_002170",
+        "RCA_002184",
+        "RCA_002192",
+        "RCA_002196",
+        "RCA_002203",
+        "RCA_002208",
+        "RCA_002225",
+        "RCA_002239",
+        "RCA_002245"
+      ]
+    },
+    "purged_scope": "Secondary binary metrics only: known direct invoice/payment/vendor route vendor absent from train AND validation direct vendor sets. Unresolved bank/journal routes excluded. Not a full auxiliary graph separation.",
+    "scope": "Direct invoice/payment/vendor route audit only. Shared operational snapshot; bank/journal auxiliary linkage is not certified independent.",
+    "unresolved_vendor_routes": {
+      "challenge_test": 17,
+      "test": 56,
+      "train": 124,
+      "validation": 40
+    }
+  },
+  "runs": [
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9667405764966741,
+        "binary_precision": 0.9646017699115044,
+        "binary_recall": 0.9688888888888889,
+        "false_positive_rate": 0.06451612903225806,
+        "fn": 7,
+        "fp": 8,
+        "positives": 225,
+        "rows": 349,
+        "tn": 116,
+        "tp": 218
+      },
+      "method": "publisher_ml",
+      "metrics": {
+        "binary_f1": 0.9713322091062394,
+        "binary_precision": 0.9664429530201343,
+        "binary_recall": 0.976271186440678,
+        "exact_accuracy": 0.958997722095672,
+        "false_positive_rate": 0.06944444444444445,
+        "fn": 7,
+        "fp": 10,
+        "macro_f1": 0.9659469260953023,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8571428571428571,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "support": 20.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 0.972972972972973,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.9047619047619048,
+            "precision": 0.95,
+            "recall": 0.8636363636363636,
+            "support": 22.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.8571428571428571,
+            "precision": 0.8333333333333334,
+            "recall": 0.8823529411764706,
+            "support": 17.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 0.9787234042553191,
+            "precision": 0.9583333333333334,
+            "recall": 1.0,
+            "support": 23.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 28.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.9696969696969697,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "support": 16.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 0.9743589743589743,
+            "precision": 1.0,
+            "recall": 0.95,
+            "support": 20.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.9403508771929825,
+            "precision": 0.950354609929078,
+            "recall": 0.9305555555555556,
+            "support": 144.0
+          },
+          "accuracy": 0.958997722095672,
+          "macro avg": {
+            "f1-score": 0.9659469260953023,
+            "precision": 0.962421749151152,
+            "recall": 0.9704090537730243,
+            "support": 439.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9591254140058176,
+            "precision": 0.9599874456380777,
+            "recall": 0.958997722095672,
+            "support": 439.0
+          }
+        },
+        "positives": 295,
+        "rows": 439,
+        "tn": 134,
+        "tp": 288,
+        "weighted_f1": 0.9591254140058176
+      },
+      "seed": 11,
+      "split": "test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9352818371607515,
+        "binary_precision": 0.8818897637795275,
+        "binary_recall": 0.9955555555555555,
+        "false_positive_rate": 0.24193548387096775,
+        "fn": 1,
+        "fp": 30,
+        "positives": 225,
+        "rows": 349,
+        "tn": 94,
+        "tp": 224
+      },
+      "method": "catboost",
+      "metrics": {
+        "binary_f1": 0.9453376205787781,
+        "binary_precision": 0.8990825688073395,
+        "binary_recall": 0.9966101694915255,
+        "exact_accuracy": 0.9157175398633257,
+        "false_positive_rate": 0.22916666666666666,
+        "fn": 1,
+        "fp": 33,
+        "macro_f1": 0.9352819443509981,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 0.918918918918919,
+            "precision": 0.85,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 0.972972972972973,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.7755102040816326,
+            "precision": 0.7037037037037037,
+            "recall": 0.8636363636363636,
+            "support": 22.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.7906976744186046,
+            "precision": 0.6538461538461539,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 23.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 28.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.8648648648648649,
+            "precision": 0.7619047619047619,
+            "recall": 1.0,
+            "support": 16.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 0.9743589743589743,
+            "precision": 1.0,
+            "recall": 0.95,
+            "support": 20.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.8671875,
+            "precision": 0.9910714285714286,
+            "recall": 0.7708333333333334,
+            "support": 144.0
+          },
+          "accuracy": 0.9157175398633257,
+          "macro avg": {
+            "f1-score": 0.9352819443509981,
+            "precision": 0.9109100709840842,
+            "recall": 0.974029356060606,
+            "support": 439.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9176269644990084,
+            "precision": 0.9369876831751907,
+            "recall": 0.9157175398633257,
+            "support": 439.0
+          }
+        },
+        "positives": 295,
+        "rows": 439,
+        "tn": 111,
+        "tp": 294,
+        "weighted_f1": 0.9176269644990084
+      },
+      "seed": 11,
+      "split": "test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9667405764966741,
+        "binary_precision": 0.9646017699115044,
+        "binary_recall": 0.9688888888888889,
+        "false_positive_rate": 0.06451612903225806,
+        "fn": 7,
+        "fp": 8,
+        "positives": 225,
+        "rows": 349,
+        "tn": 116,
+        "tp": 218
+      },
+      "method": "publisher_ml",
+      "metrics": {
+        "binary_f1": 0.9713322091062394,
+        "binary_precision": 0.9664429530201343,
+        "binary_recall": 0.976271186440678,
+        "exact_accuracy": 0.958997722095672,
+        "false_positive_rate": 0.06944444444444445,
+        "fn": 7,
+        "fp": 10,
+        "macro_f1": 0.9659469260953023,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8571428571428571,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "support": 20.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 0.972972972972973,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.9047619047619048,
+            "precision": 0.95,
+            "recall": 0.8636363636363636,
+            "support": 22.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.8571428571428571,
+            "precision": 0.8333333333333334,
+            "recall": 0.8823529411764706,
+            "support": 17.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 0.9787234042553191,
+            "precision": 0.9583333333333334,
+            "recall": 1.0,
+            "support": 23.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 28.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.9696969696969697,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "support": 16.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 0.9743589743589743,
+            "precision": 1.0,
+            "recall": 0.95,
+            "support": 20.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.9403508771929825,
+            "precision": 0.950354609929078,
+            "recall": 0.9305555555555556,
+            "support": 144.0
+          },
+          "accuracy": 0.958997722095672,
+          "macro avg": {
+            "f1-score": 0.9659469260953023,
+            "precision": 0.962421749151152,
+            "recall": 0.9704090537730243,
+            "support": 439.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9591254140058176,
+            "precision": 0.9599874456380777,
+            "recall": 0.958997722095672,
+            "support": 439.0
+          }
+        },
+        "positives": 295,
+        "rows": 439,
+        "tn": 134,
+        "tp": 288,
+        "weighted_f1": 0.9591254140058176
+      },
+      "seed": 22,
+      "split": "test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9240246406570842,
+        "binary_precision": 0.8587786259541985,
+        "binary_recall": 1.0,
+        "false_positive_rate": 0.29838709677419356,
+        "fn": 0,
+        "fp": 37,
+        "positives": 225,
+        "rows": 349,
+        "tn": 87,
+        "tp": 225
+      },
+      "method": "catboost",
+      "metrics": {
+        "binary_f1": 0.9365079365079365,
+        "binary_precision": 0.8805970149253731,
+        "binary_recall": 1.0,
+        "exact_accuracy": 0.9020501138952164,
+        "false_positive_rate": 0.2777777777777778,
+        "fn": 0,
+        "fp": 40,
+        "macro_f1": 0.9285420038806328,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.7843137254901961,
+            "precision": 0.6451612903225806,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 0.918918918918919,
+            "precision": 0.85,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 0.972972972972973,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.7142857142857143,
+            "precision": 0.5882352941176471,
+            "recall": 0.9090909090909091,
+            "support": 22.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.8095238095238095,
+            "precision": 0.68,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 0.9787234042553191,
+            "precision": 0.9583333333333334,
+            "recall": 1.0,
+            "support": 23.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 28.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.8648648648648649,
+            "precision": 0.7619047619047619,
+            "recall": 1.0,
+            "support": 16.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 0.9743589743589743,
+            "precision": 1.0,
+            "recall": 0.95,
+            "support": 20.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.8387096774193549,
+            "precision": 1.0,
+            "recall": 0.7222222222222222,
+            "support": 144.0
+          },
+          "accuracy": 0.9020501138952164,
+          "macro avg": {
+            "f1-score": 0.9285420038806328,
+            "precision": 0.9019376937956847,
+            "recall": 0.9738320707070707,
+            "support": 439.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9041171965658459,
+            "precision": 0.9319799013966515,
+            "recall": 0.9020501138952164,
+            "support": 439.0
+          }
+        },
+        "positives": 295,
+        "rows": 439,
+        "tn": 104,
+        "tp": 295,
+        "weighted_f1": 0.9041171965658459
+      },
+      "seed": 22,
+      "split": "test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9667405764966741,
+        "binary_precision": 0.9646017699115044,
+        "binary_recall": 0.9688888888888889,
+        "false_positive_rate": 0.06451612903225806,
+        "fn": 7,
+        "fp": 8,
+        "positives": 225,
+        "rows": 349,
+        "tn": 116,
+        "tp": 218
+      },
+      "method": "publisher_ml",
+      "metrics": {
+        "binary_f1": 0.9713322091062394,
+        "binary_precision": 0.9664429530201343,
+        "binary_recall": 0.976271186440678,
+        "exact_accuracy": 0.958997722095672,
+        "false_positive_rate": 0.06944444444444445,
+        "fn": 7,
+        "fp": 10,
+        "macro_f1": 0.9659469260953023,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8571428571428571,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "support": 20.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 0.972972972972973,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.9047619047619048,
+            "precision": 0.95,
+            "recall": 0.8636363636363636,
+            "support": 22.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.8571428571428571,
+            "precision": 0.8333333333333334,
+            "recall": 0.8823529411764706,
+            "support": 17.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 0.9787234042553191,
+            "precision": 0.9583333333333334,
+            "recall": 1.0,
+            "support": 23.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 28.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.9696969696969697,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "support": 16.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 0.9743589743589743,
+            "precision": 1.0,
+            "recall": 0.95,
+            "support": 20.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.9403508771929825,
+            "precision": 0.950354609929078,
+            "recall": 0.9305555555555556,
+            "support": 144.0
+          },
+          "accuracy": 0.958997722095672,
+          "macro avg": {
+            "f1-score": 0.9659469260953023,
+            "precision": 0.962421749151152,
+            "recall": 0.9704090537730243,
+            "support": 439.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9591254140058176,
+            "precision": 0.9599874456380777,
+            "recall": 0.958997722095672,
+            "support": 439.0
+          }
+        },
+        "positives": 295,
+        "rows": 439,
+        "tn": 134,
+        "tp": 288,
+        "weighted_f1": 0.9591254140058176
+      },
+      "seed": 33,
+      "split": "test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9297520661157025,
+        "binary_precision": 0.8687258687258688,
+        "binary_recall": 1.0,
+        "false_positive_rate": 0.27419354838709675,
+        "fn": 0,
+        "fp": 34,
+        "positives": 225,
+        "rows": 349,
+        "tn": 90,
+        "tp": 225
+      },
+      "method": "catboost",
+      "metrics": {
+        "binary_f1": 0.9409888357256778,
+        "binary_precision": 0.8885542168674698,
+        "binary_recall": 1.0,
+        "exact_accuracy": 0.9066059225512528,
+        "false_positive_rate": 0.2569444444444444,
+        "fn": 0,
+        "fp": 37,
+        "macro_f1": 0.9300832708658071,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8163265306122449,
+            "precision": 0.6896551724137931,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 0.9444444444444444,
+            "precision": 0.8947368421052632,
+            "recall": 1.0,
+            "support": 17.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 18.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.7142857142857143,
+            "precision": 0.5882352941176471,
+            "recall": 0.9090909090909091,
+            "support": 22.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.7804878048780488,
+            "precision": 0.6666666666666666,
+            "recall": 0.9411764705882353,
+            "support": 17.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 20.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 0.9583333333333334,
+            "precision": 0.92,
+            "recall": 1.0,
+            "support": 23.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 21.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 28.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.8648648648648649,
+            "precision": 0.7619047619047619,
+            "recall": 1.0,
+            "support": 16.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 0.95,
+            "precision": 0.95,
+            "recall": 0.95,
+            "support": 20.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.852589641434263,
+            "precision": 1.0,
+            "recall": 0.7430555555555556,
+            "support": 144.0
+          },
+          "accuracy": 0.9066059225512528,
+          "macro avg": {
+            "f1-score": 0.9300832708658071,
+            "precision": 0.9044499210755083,
+            "recall": 0.9714576834521688,
+            "support": 439.0
+          },
+          "weighted avg": {
+            "f1-score": 0.908922727644764,
+            "precision": 0.9330947967163168,
+            "recall": 0.9066059225512528,
+            "support": 439.0
+          }
+        },
+        "positives": 295,
+        "rows": 439,
+        "tn": 107,
+        "tp": 295,
+        "weighted_f1": 0.908922727644764
+      },
+      "seed": 33,
+      "split": "test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9375,
+        "binary_precision": 0.9183673469387755,
+        "binary_recall": 0.9574468085106383,
+        "false_positive_rate": 0.125,
+        "fn": 4,
+        "fp": 8,
+        "positives": 94,
+        "rows": 158,
+        "tn": 56,
+        "tp": 90
+      },
+      "method": "publisher_ml",
+      "metrics": {
+        "binary_f1": 0.9435483870967742,
+        "binary_precision": 0.936,
+        "binary_recall": 0.9512195121951219,
+        "exact_accuracy": 0.9310344827586207,
+        "false_positive_rate": 0.1,
+        "fn": 6,
+        "fp": 8,
+        "macro_f1": 0.939560064532142,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.9411764705882353,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 11.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 9.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.7058823529411765,
+            "precision": 0.6666666666666666,
+            "recall": 0.75,
+            "support": 8.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.5333333333333333,
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "support": 8.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.9411764705882353,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 13.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.9113924050632911,
+            "precision": 0.9230769230769231,
+            "recall": 0.9,
+            "support": 80.0
+          },
+          "accuracy": 0.9310344827586207,
+          "macro avg": {
+            "f1-score": 0.939560064532142,
+            "precision": 0.9336843711843712,
+            "recall": 0.946875,
+            "support": 203.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9304627656387742,
+            "precision": 0.9309021575031426,
+            "recall": 0.9310344827586207,
+            "support": 203.0
+          }
+        },
+        "positives": 123,
+        "rows": 203,
+        "tn": 72,
+        "tp": 117,
+        "weighted_f1": 0.9304627656387742
+      },
+      "seed": 11,
+      "split": "challenge_test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9038461538461539,
+        "binary_precision": 0.8245614035087719,
+        "binary_recall": 1.0,
+        "false_positive_rate": 0.3125,
+        "fn": 0,
+        "fp": 20,
+        "positives": 94,
+        "rows": 158,
+        "tn": 44,
+        "tp": 94
+      },
+      "method": "catboost",
+      "metrics": {
+        "binary_f1": 0.9213483146067416,
+        "binary_precision": 0.8541666666666666,
+        "binary_recall": 1.0,
+        "exact_accuracy": 0.8866995073891626,
+        "false_positive_rate": 0.2625,
+        "fn": 0,
+        "fp": 21,
+        "macro_f1": 0.9210432232582934,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8421052631578947,
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 11.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 0.9333333333333333,
+            "precision": 0.875,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 9.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.46153846153846156,
+            "precision": 0.3333333333333333,
+            "recall": 0.75,
+            "support": 8.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.7619047619047619,
+            "precision": 0.6153846153846154,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.8888888888888888,
+            "precision": 0.8,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 13.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.8489208633093526,
+            "precision": 1.0,
+            "recall": 0.7375,
+            "support": 80.0
+          },
+          "accuracy": 0.8866995073891626,
+          "macro avg": {
+            "f1-score": 0.9210432232582934,
+            "precision": 0.8969369172494173,
+            "recall": 0.96796875,
+            "support": 203.0
+          },
+          "weighted avg": {
+            "f1-score": 0.8969581349852295,
+            "precision": 0.9356301744232779,
+            "recall": 0.8866995073891626,
+            "support": 203.0
+          }
+        },
+        "positives": 123,
+        "rows": 203,
+        "tn": 59,
+        "tp": 123,
+        "weighted_f1": 0.8969581349852295
+      },
+      "seed": 11,
+      "split": "challenge_test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9375,
+        "binary_precision": 0.9183673469387755,
+        "binary_recall": 0.9574468085106383,
+        "false_positive_rate": 0.125,
+        "fn": 4,
+        "fp": 8,
+        "positives": 94,
+        "rows": 158,
+        "tn": 56,
+        "tp": 90
+      },
+      "method": "publisher_ml",
+      "metrics": {
+        "binary_f1": 0.9435483870967742,
+        "binary_precision": 0.936,
+        "binary_recall": 0.9512195121951219,
+        "exact_accuracy": 0.9310344827586207,
+        "false_positive_rate": 0.1,
+        "fn": 6,
+        "fp": 8,
+        "macro_f1": 0.939560064532142,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.9411764705882353,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 11.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 9.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.7058823529411765,
+            "precision": 0.6666666666666666,
+            "recall": 0.75,
+            "support": 8.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.5333333333333333,
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "support": 8.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.9411764705882353,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 13.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.9113924050632911,
+            "precision": 0.9230769230769231,
+            "recall": 0.9,
+            "support": 80.0
+          },
+          "accuracy": 0.9310344827586207,
+          "macro avg": {
+            "f1-score": 0.939560064532142,
+            "precision": 0.9336843711843712,
+            "recall": 0.946875,
+            "support": 203.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9304627656387742,
+            "precision": 0.9309021575031426,
+            "recall": 0.9310344827586207,
+            "support": 203.0
+          }
+        },
+        "positives": 123,
+        "rows": 203,
+        "tn": 72,
+        "tp": 117,
+        "weighted_f1": 0.9304627656387742
+      },
+      "seed": 22,
+      "split": "challenge_test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9038461538461539,
+        "binary_precision": 0.8245614035087719,
+        "binary_recall": 1.0,
+        "false_positive_rate": 0.3125,
+        "fn": 0,
+        "fp": 20,
+        "positives": 94,
+        "rows": 158,
+        "tn": 44,
+        "tp": 94
+      },
+      "method": "catboost",
+      "metrics": {
+        "binary_f1": 0.9213483146067416,
+        "binary_precision": 0.8541666666666666,
+        "binary_recall": 1.0,
+        "exact_accuracy": 0.8866995073891626,
+        "false_positive_rate": 0.2625,
+        "fn": 0,
+        "fp": 21,
+        "macro_f1": 0.9210432232582934,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8421052631578947,
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 11.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 0.9333333333333333,
+            "precision": 0.875,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 9.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.46153846153846156,
+            "precision": 0.3333333333333333,
+            "recall": 0.75,
+            "support": 8.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.7619047619047619,
+            "precision": 0.6153846153846154,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.8888888888888888,
+            "precision": 0.8,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 13.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.8489208633093526,
+            "precision": 1.0,
+            "recall": 0.7375,
+            "support": 80.0
+          },
+          "accuracy": 0.8866995073891626,
+          "macro avg": {
+            "f1-score": 0.9210432232582934,
+            "precision": 0.8969369172494173,
+            "recall": 0.96796875,
+            "support": 203.0
+          },
+          "weighted avg": {
+            "f1-score": 0.8969581349852295,
+            "precision": 0.9356301744232779,
+            "recall": 0.8866995073891626,
+            "support": 203.0
+          }
+        },
+        "positives": 123,
+        "rows": 203,
+        "tn": 59,
+        "tp": 123,
+        "weighted_f1": 0.8969581349852295
+      },
+      "seed": 22,
+      "split": "challenge_test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9375,
+        "binary_precision": 0.9183673469387755,
+        "binary_recall": 0.9574468085106383,
+        "false_positive_rate": 0.125,
+        "fn": 4,
+        "fp": 8,
+        "positives": 94,
+        "rows": 158,
+        "tn": 56,
+        "tp": 90
+      },
+      "method": "publisher_ml",
+      "metrics": {
+        "binary_f1": 0.9435483870967742,
+        "binary_precision": 0.936,
+        "binary_recall": 0.9512195121951219,
+        "exact_accuracy": 0.9310344827586207,
+        "false_positive_rate": 0.1,
+        "fn": 6,
+        "fp": 8,
+        "macro_f1": 0.939560064532142,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.9411764705882353,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 11.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 9.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.7058823529411765,
+            "precision": 0.6666666666666666,
+            "recall": 0.75,
+            "support": 8.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.5333333333333333,
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "support": 8.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.9411764705882353,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 13.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.9113924050632911,
+            "precision": 0.9230769230769231,
+            "recall": 0.9,
+            "support": 80.0
+          },
+          "accuracy": 0.9310344827586207,
+          "macro avg": {
+            "f1-score": 0.939560064532142,
+            "precision": 0.9336843711843712,
+            "recall": 0.946875,
+            "support": 203.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9304627656387742,
+            "precision": 0.9309021575031426,
+            "recall": 0.9310344827586207,
+            "support": 203.0
+          }
+        },
+        "positives": 123,
+        "rows": 203,
+        "tn": 72,
+        "tp": 117,
+        "weighted_f1": 0.9304627656387742
+      },
+      "seed": 33,
+      "split": "challenge_test"
+    },
+    {
+      "direct_vendor_purged": {
+        "binary_f1": 0.9029126213592233,
+        "binary_precision": 0.8303571428571429,
+        "binary_recall": 0.9893617021276596,
+        "false_positive_rate": 0.296875,
+        "fn": 1,
+        "fp": 19,
+        "positives": 94,
+        "rows": 158,
+        "tn": 45,
+        "tp": 93
+      },
+      "method": "catboost",
+      "metrics": {
+        "binary_f1": 0.9242424242424242,
+        "binary_precision": 0.8652482269503546,
+        "binary_recall": 0.991869918699187,
+        "exact_accuracy": 0.8916256157635468,
+        "false_positive_rate": 0.2375,
+        "fn": 1,
+        "fp": 19,
+        "macro_f1": 0.9202176509348489,
+        "per_class": {
+          "F01_DUPLICATE_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6.0
+          },
+          "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+            "f1-score": 0.8421052631578947,
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F03_QUANTITY_MISMATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 11.0
+          },
+          "F04_INCORRECT_VENDOR_ASSOCIATION": {
+            "f1-score": 0.9333333333333333,
+            "precision": 0.875,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F06_INVOICE_PAID_TWICE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 12.0
+          },
+          "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 9.0
+          },
+          "F08_APPROVAL_WORKFLOW_FAILURE": {
+            "f1-score": 0.5,
+            "precision": 0.375,
+            "recall": 0.75,
+            "support": 8.0
+          },
+          "F09_GL_POSTING_MISMATCH": {
+            "f1-score": 0.7,
+            "precision": 0.5833333333333334,
+            "recall": 0.875,
+            "support": 8.0
+          },
+          "F10_WRONG_ACCOUNTING_PERIOD": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 7.0
+          },
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4.0
+          },
+          "F14_BANK_ERP_AMOUNT_MISMATCH": {
+            "f1-score": 0.8888888888888888,
+            "precision": 0.8,
+            "recall": 1.0,
+            "support": 8.0
+          },
+          "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+            "f1-score": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 13.0
+          },
+          "NO_FAILURE": {
+            "f1-score": 0.8591549295774648,
+            "precision": 0.9838709677419355,
+            "recall": 0.7625,
+            "support": 80.0
+          },
+          "accuracy": 0.8916256157635468,
+          "macro avg": {
+            "f1-score": 0.9202176509348489,
+            "precision": 0.8965298142717497,
+            "recall": 0.96171875,
+            "support": 203.0
+          },
+          "weighted avg": {
+            "f1-score": 0.9000673936744078,
+            "precision": 0.929652836966519,
+            "recall": 0.8916256157635468,
+            "support": 203.0
+          }
+        },
+        "positives": 123,
+        "rows": 203,
+        "tn": 61,
+        "tp": 122,
+        "weighted_f1": 0.9000673936744078
+      },
+      "seed": 33,
+      "split": "challenge_test"
+    }
+  ],
+  "scope": "Synthetic routed reconciliation cases, shared operational snapshot, 15 error types plus legitimate exceptions. Not a whole-ledger discovery or real-company fraud trial.",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "selected": {
+    "catboost": {
+      "candidate": "catboost_03",
+      "method": "catboost",
+      "parameters": {
+        "depth": 6,
+        "iterations": 800
+      }
+    },
+    "publisher_ml": {
+      "candidate": "hist_gradient_boosting_03",
+      "family": "hist_gradient_boosting",
+      "method": "publisher_ml",
+      "parameters": {
+        "class_weight": "balanced",
+        "early_stopping": false,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "random_state": 314159
+      }
+    }
+  },
+  "selection_blinding": "Public aggregate baseline report was already known. Individual held-out labels are not used for selection. Routing parser reads question JSON but discards expected answers before features.",
+  "source": "https://github.com/PratikGhawate/FinRCA-AI-Bench",
+  "source_commit": "76c93ec32536e29826e2ab9e68b58e0351410bc7",
+  "success": {
+    "macro_f1_gain_at_least_1pp": false,
+    "test_precision90": false,
+    "test_recall90": true
+  },
+  "summary": {
+    "challenge_test": {
+      "catboost": {
+        "binary_f1": 0.9223130178186358,
+        "binary_precision": 0.8578605200945626,
+        "binary_recall": 0.997289972899729,
+        "exact_accuracy": 0.8883415435139573,
+        "false_positive_rate": 0.25416666666666665,
+        "fn": 0.3333333333333333,
+        "fp": 20.333333333333332,
+        "macro_f1": 0.9207680324838119,
+        "positives": 123.0,
+        "rows": 203.0,
+        "tn": 59.666666666666664,
+        "tp": 122.66666666666667,
+        "weighted_f1": 0.8979945545482889
+      },
+      "publisher_ml": {
+        "binary_f1": 0.9435483870967744,
+        "binary_precision": 0.936,
+        "binary_recall": 0.9512195121951219,
+        "exact_accuracy": 0.9310344827586207,
+        "false_positive_rate": 0.10000000000000002,
+        "fn": 6.0,
+        "fp": 8.0,
+        "macro_f1": 0.939560064532142,
+        "positives": 123.0,
+        "rows": 203.0,
+        "tn": 72.0,
+        "tp": 117.0,
+        "weighted_f1": 0.9304627656387742
+      }
+    },
+    "test": {
+      "catboost": {
+        "binary_f1": 0.9409447976041309,
+        "binary_precision": 0.8894112668667274,
+        "binary_recall": 0.9988700564971751,
+        "exact_accuracy": 0.9081245254365983,
+        "false_positive_rate": 0.2546296296296296,
+        "fn": 0.3333333333333333,
+        "fp": 36.666666666666664,
+        "macro_f1": 0.9313024063658126,
+        "positives": 295.0,
+        "rows": 439.0,
+        "tn": 107.33333333333333,
+        "tp": 294.6666666666667,
+        "weighted_f1": 0.9102222962365394
+      },
+      "publisher_ml": {
+        "binary_f1": 0.9713322091062394,
+        "binary_precision": 0.9664429530201343,
+        "binary_recall": 0.976271186440678,
+        "exact_accuracy": 0.9589977220956719,
+        "false_positive_rate": 0.06944444444444445,
+        "fn": 7.0,
+        "fp": 10.0,
+        "macro_f1": 0.9659469260953023,
+        "positives": 295.0,
+        "rows": 439.0,
+        "tn": 134.0,
+        "tp": 288.0,
+        "weighted_f1": 0.9591254140058177
+      }
+    }
+  },
+  "tables": {
+    "approval_events": {
+      "columns": 11,
+      "duplicate_primary_keys": 0,
+      "rows": 17429
+    },
+    "audit_log": {
+      "columns": 10,
+      "duplicate_primary_keys": 0,
+      "rows": 28034
+    },
+    "bank_statements": {
+      "columns": 8,
+      "duplicate_primary_keys": 0,
+      "rows": 57
+    },
+    "bank_transactions": {
+      "columns": 13,
+      "duplicate_primary_keys": 0,
+      "rows": 6263
+    },
+    "employees": {
+      "columns": 6,
+      "duplicate_primary_keys": 0,
+      "rows": 120
+    },
+    "gl_entries": {
+      "columns": 14,
+      "duplicate_primary_keys": 0,
+      "rows": 46765
+    },
+    "invoice_lines": {
+      "columns": 11,
+      "duplicate_primary_keys": 0,
+      "rows": 18299
+    },
+    "invoices": {
+      "columns": 17,
+      "duplicate_primary_keys": 0,
+      "rows": 8147
+    },
+    "payment_allocations": {
+      "columns": 5,
+      "duplicate_primary_keys": 0,
+      "rows": 7180
+    },
+    "payments": {
+      "columns": 12,
+      "duplicate_primary_keys": 0,
+      "rows": 6200
+    },
+    "po_lines": {
+      "columns": 11,
+      "duplicate_primary_keys": 0,
+      "rows": 11231
+    },
+    "purchase_orders": {
+      "columns": 15,
+      "duplicate_primary_keys": 0,
+      "rows": 5000
+    },
+    "vendor_change_log": {
+      "columns": 9,
+      "duplicate_primary_keys": 0,
+      "rows": 186
+    },
+    "vendors": {
+      "columns": 14,
+      "duplicate_primary_keys": 0,
+      "rows": 500
+    }
+  },
+  "version": "finrca_comparison_v1",
+  "versions": {
+    "catboost": "1.2.10",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  }
+}
