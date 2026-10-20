@@ -1,0 +1,20 @@
+# İlişkilerle ortak finans modeli V1 · deney planı
+
+20 Ekim 2026. Önceki tek kaynaklı fatura modeli FinRCA'ya aktarılamadı. Bu sürüm, fatura–sipariş–ödeme–onay–muhasebe–banka ilişkilerini kullanarak **iki sentetik kaynaktan birlikte öğrenen tek CatBoost adayı** kurar. Her kaynakta ayrı model seçilmez. Güçlü karşılaştırma modeli aynı girdilerle tek HistGradientBoosting'dir. Henüz başarı sonucu veya üretim terfisi yoktur.
+
+[Eğitim öncesi sabit plan](benchmarks/joint_finance_v1/plan.json). Bu yerel Git kaydıdır, bağımsız dış ön kayıt değildir.
+
+- Ortak model girdisi: **159 sayısal alan** = 41 geçmiş göstergesi + 117 operasyonel ilişki göstergesi + ilişki tablolarının gözlendiğini belirten tek alan. 13 operasyonel tablo kullanılır; `audit_log` hiç açılmaz. Açıklamalar, etiketler, mutasyon kayıtları, temiz dünya, nedensellik grafı ve yayıncının vaka için seçtiği kanıt paketleri model girdisi değildir.
+- Kaynak SynB2B: 360.000 eğitim, 200.000 kalibrasyon işlemi. Önceki geliştirme verileri yeniden kullanılır. FinRCA: önceki deneyde görülmüş üç dünya, artık açıkça eğitim rolünde; 6.750 vaka. İki yeni FinRCA kalibrasyon dünyası, toplam 4.500 vaka. Her kaynağa eğitim ağırlığının yarısı verilir; kaynak içinde dünyalar eşit ağırlıklıdır.
+- CatBoost: 1.000 ağaç/derinlik6, seed42, CPU4. HistGradientBoosting: 300 iterasyon/31 yaprak. Her yöntem bir kez eğitilir, parametre araması yoktur. Kapasiteler/CPU süreleri eşit değildir; aynı girdiler, kayıtlar, ağırlıklar ve kalibrasyon politikası kullanılır.
+- Her yönteme bütün kaynaklarda geçerli **tek eşik**. Dört kalibrasyon dünyasının her birinde P≥%90 ve en az10 TP şartıyla dünya ortalaması recall en yükseklenir. Şart mümkün değilse dünya ortalaması F1 en yükseklenir. Bağ çözme sırası planda sabittir. Testten kaynak veya vaka türü bazlı eşik seçilmez.
+- Modeller ve eşikler sabitlendikten sonra üç yeni SynB2B ağı (`2026102091`–`2026102093`, toplam300.000 işlem) ve üç yeni FinRCA dünyası (`2026102081`–`2026102083`, toplam6.750 vaka) üretilir. İki yöntem ve önceki sabit41-göstergeli referansın **altı gruptaki bütün tahminleri** kilitlenmeden test etiketleri değerlendirilmez. Her etiket dosyası okunmadan önce kaynak özeti tekrar doğrulanır.
+- Ana hedef: adayın altı dünyanın **her birinde** precision ve recall en az%90; vaka atılmamalı. Ek karşılaştırma hedefi: aynı girdili HGB'ye karşı eşit dünya ağırlıklı AP farkı en az+1 puan. Bu hedefler birbirinden ayrı raporlanır; testte iyi çıkan yöntem sonradan ana aday yapılmaz. Mevcut SynB2B V3 korunur.
+
+Bu görev, **sentetik ve son durumdan yapılan koşullu vaka tespitidir**. SynB2B'nin hile topolojisi ile FinRCA'nın mutabakat hatası “herhangi bir anomali” başlığında birlikte öğrenilir; bunlar aynı etiket mekanizması değildir. FinRCA başlangıç kaydını verir; bütün defterden bilinmeyen vakaları keşfetme precision/recall'u ölçülmez. Tarihler geçmiş bilginin gerçekten o anda mevcut olduğunu kanıtlamaz. Gerçek şirket başarısı, yeni kaynaklara sıfırdan aktarım, erken uyarı veya nedensel kök neden başarısı iddia edilmez.
+
+SynB2B'de ilişkisel tablolar gözlenmediği için bütün ilişki değerleri eksik (`NaN`) bırakılır; “kayıp ödeme”, “sipariş yok” gibi sahte bulgular üretilmez. FinRCA'da gözlenmiş tabloda bulunmayan ilişki ile hiç sunulmayan tablo ayrıdır. Kaynak adı ve ham kimlik model girdisi değildir; eksiklik örüntüleri kaynağı dolaylı tanıtabilir. Ham parasal göstergeler kendi para birimlerindedir; kur dönüşümü ve genel para birimi değişmezliği iddia edilmez.
+
+Çalıştırma sırası: `python -m joint_finance.pipeline prepare`, `calibration-data`, `train`, `generate`, `predict`, `evaluate`, `verify`. Mevcut plan/çıktı üzerine yazılmaz. Kaynaklar ve eski dondurulmuş deney yerelde önceden hazırlanmış olmalıdır. Ham veriler, ağırlıklar ve satır tahminleri Git dışındadır.
+
+Kaynaklar: [SynB2B](https://zenodo.org/records/21668281), [FinRCA](https://github.com/PratikGhawate/FinRCA-AI-Bench), sabit FinRCA commit `76c93ec32536e29826e2ab9e68b58e0351410bc7`. FinRCA'nın MIT lisanslı sayısal operasyonel özellik çıkarıcısı sabit kaynak özetleriyle kullanılır; bu bir özellik çıkarma altyapısıdır, modelinin ağırlıkları aktarılmaz.
