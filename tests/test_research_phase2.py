@@ -136,7 +136,10 @@ def test_indexed_public_extractor_matches_original_and_does_not_patch_globals():
     from finrca_benchmark import source
     from joint_finance.features import snapshot
     from research_phase2.fast_finrca import extractor_class
-    root=Path(__file__).resolve().parents[1]; origin,_=source.pinned(root); modules=source.modules(origin)
+    root=Path(__file__).resolve().parents[1]
+    if not (root/'data/finrca/raw'/source.COMMIT).exists():
+        pytest.skip('Pinned local FinRCA publisher source not installed')
+    origin,_=source.pinned(root); modules=source.modules(origin)
     directory=root/'outputs/joint_finance_v3/worlds/finrca_2026102241/full'
     data=snapshot(directory,modules); module=modules['features']; original=module.parse_date
     indexed=extractor_class(module)(data); reference=module.FeatureExtractor(data)

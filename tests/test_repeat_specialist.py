@@ -92,6 +92,8 @@ def test_legacy_six_class_reference_has_an_explicit_verified_order():
     from pathlib import Path
     from payables_model_v3.pipeline import control,load
     root=Path(__file__).resolve().parents[1]
+    if not (root/'outputs/payables_model_v1').exists():
+        pytest.skip('Local V1 fitted reference models not installed')
     info=control(root,'v1_hgb_fixed',11); model=load(root,info)
     assert list(map(int,model.classes_))==list(range(6))
     info['classes']=list(range(6))

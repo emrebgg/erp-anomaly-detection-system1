@@ -1,6 +1,7 @@
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import pytest
 from finrca_benchmark.core import read
 from research_upgrades import snapshot,phase2_template
 from research_phase2.common import output
@@ -8,7 +9,17 @@ from research_phase2.pipeline import verify
 
 ROOT=Path(__file__).resolve().parents[1]
 
+# Published metadata is checked everywhere; full experiment locks stay local.
+# Only a wholly absent experiment skips; partial installs must fail verification.
+requires_phase2 = pytest.mark.skipif(
+    not output(ROOT).exists(),
+    reason='Full local phase-two experiment artifacts not installed')
+requires_operations = pytest.mark.skipif(
+    not output(ROOT).exists(),
+    reason='Local locked operations population and review sample not installed')
 
+
+@requires_phase2
 def test_completed_experiments_match_published_snapshot_and_all_locks():
     reports=verify(ROOT)
     published=snapshot(ROOT,'research_phase2_v1')
@@ -25,6 +36,11 @@ def test_full_population_capacity_is_not_labeled_case_capacity():
         assert row['alarms']==int(np.ceil(report['operational_roots']*fraction))
         assert row['whole_ledger_precision'] is None and row['whole_ledger_recall'] is None
         assert row['known_positive_detected']<=row['known_positive_cases']
+
+
+@requires_operations
+def test_operational_review_sample_covers_full_population():
+    report=snapshot(ROOT,'research_phase2_v1')['experiments']['operations']
     sample=pd.read_csv(phase2_template(ROOT))
     assert sample.annotation.isna().all() and sample.case_id.is_unique
     assert int(sample.groupby('stratum').N_h.first().sum())==report['operational_roots']
@@ -50,6 +66,7 @@ def test_missing_context_never_multiplies_unique_test_support():
     assert discovery['exact_features'] and discovery['exact_scores']
 
 
+@requires_operations
 def test_review_cli_rejects_incomplete_and_modified_templates(tmp_path):
     import pytest
     from research_phase2.review import evaluate
@@ -65,6 +82,7 @@ def test_review_cli_rejects_incomplete_and_modified_templates(tmp_path):
     assert not target.exists()
 
 
+@requires_operations
 def test_review_cli_complete_fixture_produces_weighted_estimate_without_replacing_report(tmp_path):
     from research_phase2.review import evaluate
     template=pd.read_csv(phase2_template(ROOT),keep_default_na=False)

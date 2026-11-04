@@ -19,7 +19,8 @@ def published_report(): return read(ROOT/'docs/benchmarks'/core.VERSION/'report.
 @pytest.fixture
 def api(tmp_path,monkeypatch,published_report):
     write_once(tmp_path/'docs/benchmarks'/core.VERSION/'report.json',published_report)
-    write_once(tmp_path/'outputs'/core.VERSION/'freeze.json',read(ROOT/'outputs'/core.VERSION/'freeze.json'))
+    # Route behavior uses checked-in frozen metadata; it does not need weights.
+    write_once(tmp_path/'outputs'/core.VERSION/'freeze.json',read(ROOT/'docs/benchmarks'/core.VERSION/'freeze.json'))
     monkeypatch.setattr(service,'verify',lambda root:None)
     app=FastAPI(); app.include_router(service.router(tmp_path)); return TestClient(app)
 
@@ -66,11 +67,14 @@ def test_integrity_failure_returns_503_without_path_leaks(api,monkeypatch):
 @pytest.mark.parametrize('field',['expert_validated','legal_validation','real_hospital_validated'])
 def test_false_validation_claim_is_not_served(api,monkeypatch,published_report,field):
     bad=deepcopy(published_report); bad[field]=True
-    monkeypatch.setattr(service,'read',lambda p:bad)
+    original_read=service.read
+    monkeypatch.setattr(service,'read',lambda p:bad if Path(p).name=='report.json' else original_read(p))
     assert api.get('/api/repeat-specialist/summary').status_code==503
 
 
 def test_real_publication_verifies_without_refitting():
+    if not (ROOT/'outputs'/core.VERSION).exists():
+        pytest.skip('Full local repeat experiment and fitted weights not installed')
     data=service.summary(ROOT)
     assert data['unique_repeat_cases']==750 and data['new_feasible_models']==0
 
