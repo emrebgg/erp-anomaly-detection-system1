@@ -1,0 +1,138 @@
+# Satın alma incelemesi — Tek bilgisayar sürümü
+
+**1.9.3:** Ortak banka referansında hem kapsam içi hem bekleyen/ters/diğer kapsam dışı hareket varsa, mutabakat mesajı yalnız değerlendirilen hareketleri kapsar. Kapsam dışında kalan hareketler mutabık ilan edilmez. Referans tekrarı tek başına mükerrer ödeme sayılmaz; eksik banka dayanağı ilgili kontrollerde ayrıca görünür. Eski kayıtlar kendi sonuçlarıyla açılır; güncel mesaj için yeniden inceleme yapın.
+
+**1.9.2:** Aktarım ve inceleme girişlerinde fatura, ödeme, sipariş, banka hareketi ve iş artışı durumlarını; fatura kalemi türünü ve teslim/iade olayını açıkça belirtin. Eksik durum onaylı, tamamlanmış, aktif veya taslak kabul edilmez; ilgili satır düzeltilmeden inceleme başlamaz. Önceki sürümlerde doldurulmuş olabilecek durumların kökeni eski kayıttan belirlenemez; yeniden incelemeden önce asıl dosyayla karşılaştırın. Eski sonuçlar değiştirilmez.
+
+**1.9.1:** Yıllık 22/d hesabında genel temsil/ağırlama etiketi tek başına istisna sağlamaz. Konaklama, seyahat veya iaşe türünü ve bu faaliyet kapsamını destekleyen belge referansını ayrıca belirtin. Diğer temsil giderleri parasal hesaba girer; tür veya dayanak belirsizse sonuç çekimser kalır. 21/f için bu istisna uygulanmaz. Önceki kaydedilmiş sonuçlar kendi motoruyla korunur; yeni değerlendirme için kayıtları yeniden inceleyin.
+
+**1.7.1:** Başka bir kurumun aynı banka referansını kullanması, sizin kurumunuzun kalem kabul incelemesini değiştirmez. Aynı kurumda tekrarlanan referans ve kurumu belirlenemeyen kayıtlar için belge mutabakatı gerekir. Önceki motorla kaydedilmiş incelemeler eski hesaplarıyla açılır; güncel sonuç için yeniden inceleme yapın.
+
+**1.7.0:** Çok bulgulu dosyada yerel model dayanak/belge seçimini küçük gruplar halinde yapar. Bir grup başarısız olursa diğer doğrulanmış seçimler korunur. Her bulguda seçimin modelden mi yoksa hesaplanan olgu/kaynaklardan mı geldiği belirtilir; rapor ve yedek bu ayrımı korur. Bulgular listesinde ilgili kayıt kimlikleri gösterilir. Önceki mevzuat hesapları ve eski kayıtlar korunur.
+
+## Açılış
+
+1. Windows x64 ZIP paketini normal bir klasöre tamamen çıkarın. ZIP'in içinden çalıştırmayın.
+2. **Baslat.cmd** dosyasını açın. Uygulama tarayıcıda `http://127.0.0.1:8780` adresinde açılır.
+3. Python, Node veya yapay zekâ modeli kurmanız gerekmez. Paket kendi çalışma ortamını içerir. Windows x64 ve güncel bir Edge/Chrome tarayıcısı gerekir; başka işletim sistemleri denenmedi.
+
+Tekrar Baslat dosyasına tıklamak aynı kurulumu açar. Tarayıcıyı kapatmak uygulamayı durdurmaz. İşiniz bitince **Durdur.cmd** dosyasını açın. Sürüm değiştirmeden önce çalışan uygulamayı kendi Durdur dosyasıyla kapatın.
+
+## İlk inceleme
+
+1. **Yardım ve yedek → Boş Excel şablonu** seçeneğini kullanın. Doldurulmuş örnek yalnız öğrenmek içindir ve gerçek kurum verisi değildir.
+2. Sipariş, fatura, ödeme ve kabul kayıtlarını uygun sayfalara ekleyin. Kimlikleri ve kayıtlar arasındaki bağlantıları koruyun. Formülleri sabit değer olarak aktarın. Dosya en fazla 1 MB; her ana tablo 200, kalem tablosu 400 kayıt olabilir.
+3. **İnceleme → Dosya yükle** ile Excel veya JSON dosyanızı seçin. Aktarım özetini kontrol edin. Kurum türü, kapsam ve inceleme tarihini gerçek işleme göre belirtin. Bilinmeyen alanları tahmin etmeyin.
+4. **İncelemeyi başlat** seçeneğini kullanın. Her bulguda hesaplanan olguları, ilgili kayıtları, mevzuat bağlantısını ve eksik dayanakları inceleyin.
+5. Bir ad verip **İncelemeyi kaydet** seçeneğini kullanın. Kaydedilmeyen çalışma yalnız geçici bellektedir; sayfayı yenilemek veya uygulamayı kapatmak bu çalışmayı kaybettirir. Menü içinde gidip gelmek taslağı korur.
+
+İlk açılışta örnek seçilmez. **Örnekle dene** ayrı bir öğrenme seçeneğidir. Örnek veriler kaydedilirse dosyada sentetik veri olduğu belirtilir.
+
+## İhale bildirimleri ve sözleşme aralığı
+
+**İhale süreci** menüsü, fatura/ödeme incelemesine ek iki dar kontrol sunar: ihale sonucu bildiriminin onaydan önceye tarihlenmesi ve bildirim–imza aralığının 4734 m.41/3 için açıkça kısa kalması. İlan süreleri, teklif değerlendirmesi ve bütün sözleşme şartları denetlenmez.
+
+- Formu kendi kayıtlarınızla doldurun veya **İhale JSON dosyası yükle** seçeneğini kullanın. En fazla 40 ihale, toplam 400 bildirim ve 1 MB JSON desteklenir. Dosyanın biçimini **Örnek JSON indir** ile görebilirsiniz.
+- **İhale örneğiyle dene** sentetik bir dosyadır. Kendi kayıtlarınıza geçmek için **Yeni ihale incelemesi** seçeneği boş form açar.
+- Kurum, 4734 kapsamı ve dayanağını; ihale usulü, onay/imza belgelerini ve bütün isteklilere gerçek tebliğ kayıtlarını belirtin. İstekli sayısı, bildirim referansları ve tamlık beyanı birlikte kontrol edilir. Bilinmeyen alanlar tahmin edilmez.
+- 21/b ve 21/c için beş, diğer desteklenen ihale usulleri için on günlük **takvim alt sınırı** incelenir. Tam sınır gününde otomatik aykırılık kararı verilmez. Son yasal imza günü, tatiller, tebliğ saatleri, davet, ön mali kontrol ve şikâyet süreleri ayrıca değerlendirilmelidir. Aralığın uzun olması bütün imza koşullarının sağlandığı anlamına gelmez.
+- Doğrudan temin, desteklenmeyen özel rejim ve bu modülün dışındaki kurumlar aynı kurala zorla sokulmaz. Kaynak aralığı 04.01.2009–01.11.2026 ile sınırlıdır; bu aralığın dışı güncel olarak onaylanmaz.
+- Sonucu kaydedebilir, not/durum ekleyebilir, raporlayabilir ve yedekleyebilirsiniz. **Kayıtları yeniden incele** ihale formunu geri açar; eski kaydı değiştirmez. Yerel model seçeneği yalnız izinli dayanak/belge önceliği içindir.
+
+## Sözleşme uygulaması: iş artışı ve devir
+
+**Sözleşme uygulaması** menüsü, birim fiyatlı mal ve hizmet sözleşmelerinde 4735 m.24 iş artışı toplamını/dayanak koşullarını ve m.16 devir koşullarını inceler. Formu doldurun veya **Sözleşme JSON dosyası yükle** seçeneğini kullanın. **Sözleşme örneğiyle dene** sentetik bir öğrenme örneğidir. 40 sözleşme ve toplam 400 artış/devir kaydı, 1 MB JSON sınırı desteklenir.
+
+İlk sözleşme bedelini ve her artışın ayrı tutarını, sözleşme fiyatlarıyla KDV ve fiyat farkı hariç aynı esasta girin. Artıştan iş eksilişi düşmeyin. Yalnız onaylı pozitif artışlar biriktirilir; örneğin %12 ve %10 birlikte %22 eder. Tam %20 aşım sayılmaz. Oran içinde kalmak, artışın zorunluluk/proje/ayrılamama/aynı yüklenici koşullarını kendiliğinden sağlamaz.
+
+Kurumun ve sözleşmenin kapsamını, özel/geçici rejim durumunu, karar ve koşulların belge referanslarını gerçek dosyaya göre belirtin. Devirde yazılı izin, zorunlu hal ve devralanın ilk ihale şartları ayrıca sorulur. Aynı gün izin/devir sırası bilinmiyorsa kanıt eksik kalır. Üç yıllık geçmiş ve yaptırımlar bu modülde hesaplanmaz. Doğrudan temin, yapım, götürü/karma bedel ve özel rejimler bu dar karşılaştırmanın dışındadır. Kaynak aralığı 15.08.2003–03.11.2026'dır.
+
+**Sözleşmeyi incele** sonrasında bulguları, olguları ve kaynakları kontrol edin; isterseniz kaydedin. Yeniden inceleme ilgili sözleşme formunu açar; eski dosyayı değiştirmez. Model seçeneği dayanak/belge önceliği içindir. Ayrıntılı kapsam ve doğrulama: [uygulamanın kapsam açıklaması](http://127.0.0.1:8780/yardim#kapsam).
+
+## Banka ve ERP ödeme mutabakatı
+
+**Banka / ERP mutabakatı** menüsünde fatura, ERP ödeme dağıtımı, banka hareketi ve bağlantı tablolarını birlikte inceleyebilirsiniz. **Tutar farkı örneği** ve **Belgeli toplu ödeme örneği** sentetik öğrenme örnekleridir. Kendi kayıtlarınıza geçmek için **Yeni ödeme mutabakatı** seçeneğini kullanın.
+
+Mutabakat JSON veya mevcut standart satın alma Excel/JSON dosyası yüklenebilir. Standart dosyada banka hareketi ve dağıtım bağlantıları bulunmaz; formdan veya mutabakat JSON dosyasından ayrıca ekleyin. Dosya en fazla 1 MB, normalize aktarım 400 KB; her ana tablo 200, dağıtım bağlantıları 400 kayıt olabilir. Sipariş/kabul/kalem kontrolleri İnceleme menüsünde yapılır.
+
+ERP ödeme tutarı, ilgili faturaya dağıtılan tutardır. Bir banka transferinin tamamını her fatura satırına tekrar yazmayın. Örneğin 1.000 TRY transfer 600 ve 400 TRY olarak iki faturaya dağıtılabilir. Bir banka hareketine birden çok ERP ödeme satırı bağlanabilir; aynı ERP ödeme satırı iki banka hareketine bağlanamaz. Hesap kodu, bankanın gerçek hareket anahtarı ve referans ayrı alanlardır. Taraf kodlarını aynı tüzel kişiye bağlayan belge dayanağını belirtin; gerçek hesap numarası yerine kurum içi kod kullanabilirsiniz.
+
+**Ödeme mutabakatını incele** tutar, taraf, fatura toplamı ve eksik bağlantıları gösterir. Referans tekrarı tek başına mükerrer ödeme sayılmaz. Tamlık beyanı ve referans bilgisi, belgenin gerçekliğinin doğrulaması değildir. 5018 m.33/1 dayanağı ana İnceleme ekranında kullanılabilir; yerel model bu mutabakat ekranında yalnız istenecek belgeleri önceliklendirir, mevzuat hükmü seçmez. Sonucu kaydedebilir, raporlayabilir, yeniden açabilir ve yedekleyebilirsiniz.
+
+## Yıllık alım sınırı ve Kurul görüşü
+
+**Yıllık alım sınırı** menüsünde kendi Excel/JSON dosyanızı yükleyin. Bu ekranın **Boş Excel şablonu** ve **Doldurulmuş Excel örneği** seçenekleri ayrıdır. Örnek sentetiktir. Dosya yükleme yalnız önizleme yapar; modeli çalıştırmaz ve kayıt saklamaz. İnceleme için ayrıca **İncelemeyi başlat**, kalıcı saklama için **İncelemeyi kaydet** kullanılır.
+
+4734 m.62/ı kapsamında 21/f ve 22/d giderleri; gerçek bütçe sahibi, takvim yılı ve mal/hizmet/yapım türü bazında ayrı değerlendirilir. Hastanenin harcama birimi olması bağımsız bütçe sahibi olduğunu kanıtlamaz. Bağımsız döner sermaye bütçelerini birleştirmeyin. Bütün ilgili birimlerin yılbaşından tam giderlerini, ödenek geçmişini ve görüşlerini belgeyle kontrol edin. Eksik geçmiş, bilinmeyen kapsam ve özel rejimde sonuç çekimserdir.
+
+Ödenek satırına artış farkını değil o tarihte onaylı **toplam ödeneği** yazın. Giderler TRY ve KDV hariç olmalı; gerçek ERP gider anahtarı her hareketi tekil tanımlamalıdır. Kur, KDV, iade veya mahsup dönüşümü yapılmaz. Her giderin kendi tarihindeki yöntem limiti ayrıca kontrol edilir. 22/d temsil/ağırlama istisnası, 21/f giderlerine otomatik uygulanmaz.
+
+Yüzde 10 yanında Tebliğ m.4/5–6 düşük ödenek koşulları uygulanır. Kurul görüşünde ilgili idare/yıl/alım türü, belge kapsamı ve izin verilen karşılaştırılabilir yıllık toplam gerekir. Görüş tutarı giderden düşülmez. Aynı gün karar/ödenek sırası sonucu değiştiriyorsa belgeyle doğrulanmış sıra gerekir. Sonraki ödenek veya karar önceki tarih kesitindeki adayı silmez.
+
+Sonuç sayıları **tarih kesitlerini** gösterir; aynı yıllık durum farklı tarihlerde görünebilir. Bunları bağımsız anomali sayısı veya hukuk doğruluğu oranı olarak kullanmayın. Yerel model yalnız uygun kesitlerde izinli dayanak/belge önceliğini seçer; modelin kullanıldığı kapsam ayrıca gösterilir. Kayıt, rapor, yeniden inceleme ve yedek akışı desteklenir.
+
+Şablon sayfaları: Baglam, Butceler, Odenekler, Harcamalar, KurulGorusleri; alan kodları ve seçenekler Aciklama sayfasındadır. 40 grup, grupta 100 ödenek / 1.000 gider / 100 görüş; 1 MiB dosya ve 256 KiB normalize inceleme sınırı vardır. Büyük dosyaları tam yıllık grupları bozmadan ayırın. Formül ve dış bağlantı kabul edilmez.
+
+Yıllık alım incelemesi içeren yedekleri 1.8.0 veya bu biçimi destekleyen sonraki sürümde açın. Önceki sürüm incelemeleri kendi sabitlenmiş hesaplama ve kaynaklarıyla korunur; yeniden inceleme eski kaydı değiştirmez.
+
+Seçili Tebliğ hükümleri 01.01.2021–04.11.2026 aralığında, standart parasal limitler 01.02.2025'ten itibaren desteklenir. Daha eski giderler için limit tahmin edilmez. Resmî belgeler **Mevzuat kaynakları** bölümündedir; bu kontrol bütün bütçe mevzuatına uygunluk kararı değildir.
+
+## Takip ve rapor
+
+**Kayıtlı dosyalar** bölümünde arama yapabilir, durum süzebilir, not ekleyebilir ve değişiklik geçmişini görebilirsiniz. “Kapatıldı” yalnız takip durumudur; uygunluk kararı değildir. Aynı dosya başka pencerede değişmişse mevcut notların üzerine yazılmaz; önce güncel kayıt yüklenir.
+
+**Yazdır / PDF kaydet** raporu açar. Rapordaki düğmeden tarayıcının yazdırma penceresine geçip PDF olarak kaydetmeyi seçin. Kaydedilmiş rapor o inceleme anındaki kayıtları ve kaynak durumunu gösterir. Güncel kaynaklarla tekrar çalışmak için **Kayıtları yeniden incele** seçeneğini kullanın; bu işlem eski sonucu değiştirmez, yeni inceleme oluşturur.
+
+## İnsan değerlendirmesi
+
+Kaydedilmiş dosyayı açıp **İnsan değerlendirmesi için dosya hazırla** bölümünden iki ayrı içerik indirebilirsiniz:
+
+- **Yalnız kayıtlar ve kaynaklar:** otomatik bulgu, hesaplanan olgu, gerekçe ve model seçimi eklenmez. İncelemeci dosyanın geneli için kendi işlem/mevzuat görüşünü yazabilir; alarm üretilmeyen veya kaçırılmış olabilecek durumlar da değerlendirilebilir.
+- **Otomatik sonuç dahil:** özgün sonuç, mevzuat gerekçesi, model seçimi ve kısmi model kullanım bilgileri korunur. Satın alma, ihale bildirimi, sözleşme, banka mutabakatı ve yıllık alım incelemeleri desteklenir.
+
+**Bu sonucu değerlendir** mevcut dosya için boş formu açar. Başka bir incelemecinin indirilmiş dosyayı açması için menüdeki **İnsan değerlendirmesi** kullanılır. Ad, görev, tarih, işlem işareti, mevzuat ilişkisi, gerekçe ve gerçek model seçimi ayrı alanlardır. İnsan görüşleri otomatik sonuçtan doldurulmaz. Kaynak havuzunda olmayan mevzuat veya belge dayanağı ayrıca yazılabilir; bu beyanlar doğrulanmış kaynaklara otomatik eklenmez. Banka mutabakatında model yalnız belge önceliği seçmişse bu görev açıkça belirtilir. Modelin kullanılmadığı veya kaynaklı gerekçeye dönülen bölüm, model seçimi olarak puanlanamaz.
+
+Görüşleri **Görüş dosyasını indir** ile saklayın; eksik form taslak olarak indirilebilir. Sayfalar arasında aynı pencerede geçiş notları korur. Tarayıcıyı kapatmak indirilmemiş notları kaybettirir. Dosya açma, görüş yazma ve indirme modeli çağırmaz veya görüşleri sunucuya kaydetmez. Silinen kayıtla ilişkili bu penceredeki değerlendirme taslağı da temizlenir; indirilmiş dosyalar silinmez.
+
+Özgün kayıttan açılan oturum, yüklenen paketin kaynak ve sonucunu o kayıtla karşılaştırır. Yalnız dosya özetini yeniden hesaplamak değiştirilmiş paketi kabul ettirmez. Ayrı dosya açma oturumu ise yalnız dosyanın kendi iç tutarlılığını denetler; kaynak veya incelemeci kimliğini doğrulamaz. Bağımsız değerlendirme için incelemecinin otomatik sonuçlara ve diğer kişinin görüşlerine erişimi ayrıca düzenlenmelidir.
+
+Dosya sınırı 2 MiB JSON'dur; yinelenen alanlar, aşırı iç içe yapı, geçersiz tarih ve bilinmeyen atıflar reddedilir. Hatalı dosya açık taslağın üzerine yazmaz. Yeni yerel değerlendirme biçimi, araştırma ekranındaki eski uzman paketi biçiminden ayrıdır. Kaynak uygulama sürümü pakette gösterilir.
+
+Formun dolması uzman doğrulaması, kesin hukuki karar veya gerçek başarı oranı oluşturmaz. Bu akış bağımsız insan görüşü toplamaya hazırlıktır; henüz gerçek kurum verisi veya uzman görüşü toplanmadı.
+
+## Saklama ve yedek
+
+Kayıtlar varsayılan olarak Windows kullanıcı klasörünüzdeki `%USERPROFILE%\SatinalmaInceleme` klasöründe tutulur. Gerçek klasör **Yardım ve yedek** bölümünde gösterilir. Uygulama ZIP klasörünü değiştirmek kayıtları silmez.
+
+**Yedek indir** kayıtlı dosyaları, notları ve geçmişi içerir. Yedeği düzenli olarak güvenli bir yerde saklayın. Dosya şifrelenmez; bilgisayarı ve yedekleri Windows erişim izinleriyle koruyun. Sadece güvendiğiniz yedekleri yükleyin. Bütünlük denetimi, yedeğin kimin tarafından üretildiğini doğrulayan bir imza değildir.
+
+**Yedek dosyası seç** önce bir önizleme sunar. Ekleme düğmesine basmadan kayıtlar değişmez. Geri yükleme yalnız yeni dosyaları ekler; mevcut incelemelerin ve notların üzerine yazmaz. Silinen bir dosya eski yedekten geri gelebilir. İndirilmiş yedekler, uygulamadaki silme işleminden etkilenmez.
+
+## Model ve mevzuat
+
+Standart inceleme internet veya yerel model gerektirmez. Açıklama hesaplanan kanıtlardan hazırlanır. İsteğe bağlı yerel model; işlem tarihine ve kapsama göre izinli mevzuat dayanaklarını, istenecek belge sorularını ve alternatif açıklamaları önceliklendirir. Yeni hüküm, tutar veya kesin hukuki karar ekleyemez. Gerekçe metni hesaplanan olgular ve kayıtlı koşullardan oluşturulur; bu, modelin bağımsız hukuki doğruluğunun kanıtı değildir. Bu seçenek için Ollama'da `qwen3.5:9b-q8_0` modeli ayrıca kurulu olmalıdır; bu paket modeli içermez. Model kullanılamazsa veya seçimi denetimi geçmezse kanıta bağlı gerekçe devam eder. Resmî mevzuat bağlantılarını açmak internet kullanır.
+
+**Mevzuat** sekmesinde “Hükmün koşulu”, “Bu bulguyla neden ilgili?”, “Koşullu uygulama ve sınır” ile eksik unsurlar birlikte gösterilir. “Koşullu aykırılık şüphesi” kesin ihlal değildir. “Yalnız bağlam sağlayan hüküm” bir ihlal dayanağı değildir. Tarih/kapsam veya belgeler tamamlanmamışsa “Hukuki dayanak tamamlanmadı” gösterilir. Belirli bir hüküm bulunamayan fiyat/miktar farkına zorla kanun maddesi atanmaz. Aynı bilgiler kayıt kimlikleriyle birlikte rapora da taşınır.
+
+Önceki sürümde kaydedilmiş dosyalar açılabilir. Yeni mevzuat gerekçesini oluşturmak için **Kayıtları yeniden incele** seçeneğini kullanın; eski inceleme ve notları değiştirilmez.
+
+**Yardım ve yedek → Bu sürüm neyi inceler?** bölümünde desteklenen satın alma kontrolleri ve otomatik denetim kapsamına alınmayan aşamalar açıklanır. İlan/teklif değerlendirmesi, teknik şartname ve bütün sözleşme yaptırımları bu sürümde otomatik denetlenmez.
+
+Program hukuki görüş veya kesin aykırılık kararı vermez. Kayıtların tamlığı, kurum kapsamı, işlem tarihi ve kaynakların yürürlük durumu önemlidir. Kaynak ekranında tarih/kapsam sorunları ayrıca gösterilir. 5018 m.33 birinci fıkra 01.01.2006–03.11.2026; m.71 birinci fıkra ve ikinci fıkra (a),(b) 04.05.2007–03.11.2026 aralığı için doğrulandı; diğer fıkralar ve bütün 5018 kapsamı bu doğrulamaya dahil değildir. Diğer hükümlerin doğrulama son tarihleri ayrı tutulur.
+
+Bu sürüm tek bilgisayar içindir; ağ üzerinden ortak kullanım, hesapla giriş ve kurumlar arası yetkilendirme içermez. Notlarda kullanılan ad kullanıcı beyanıdır. Uzman değerlendirmesi ve gerçek kurum verisiyle başarı ölçümü yapılmadı; bunların yapılmış olduğu ileri sürülmez.
+
+## Sorun olursa
+
+- Açılış tamamlanmıyorsa ZIP'in tamamını çıkardığınızı kontrol edin. Hata kayıtları kayıt klasöründeki `logs` altındadır; bu kayıtlar yüklenen dosya içeriğini yazmaz.
+- Bağlantı başka kurulum tarafından kullanılıyorsa açık kurulumun Durdur dosyasını çalıştırın. Başlatıcı ilgisiz programları kapatmaz.
+- Aktarım hatasında bildirilen sayfa, satır ve alanı düzeltin. Büyük dosyayı ilişkili kayıtları aynı grupta tutarak bölün.
+- Depolama hatasında diskte boş alanı ve kayıt klasörüne yazma iznini kontrol edin. Veritabanı dosyasını uygulama açıkken elle düzenlemeyin.
+
+## Çok bulgulu dosyada yerel model
+
+Dosyanın tamamı 12 bulgu sınırı yüzünden model olmadan hazırlanmaz. Uygun bulgular, bir istekte en fazla 12 bulgu ve belirli metin boyutuyla işlenir. Bir grubun seçimi doğrulanamazsa yalnız o grubun gerekçesi hesaplanan olgu ve kaynaklarla hazırlanır. Modelin kaç uygun bulguda seçim yaptığı sonuç ekranında ve raporda gösterilir; geri kalan bulguların nedeni sonuç ekranında açılabilir. Bu sayılar hukuki doğruluk oranı değildir.
+
+Yerel model için bir incelemede 64 POST denemesi ve 180 saniyelik çalışma bütçesi vardır. Yeni grup başlamadan kalan süre denetlenir; her HTTP isteğinin süre sınırı kalan bütçeyle kısıtlanır. İstek sınırı, süre, modelin kullanılamaması veya model sürümü değişmesi durumunda henüz işlenmemiş bulgular kaynaklı gerekçeyle tamamlanır. Bütün hesaplanan olgular, eksik unsurlar ve karşı açıklamalar korunur. Banka/ERP ekranında model yalnız belge önceliği seçmeye devam eder.
+
+Eski yedekler 1.7.0'da açılır. Yeni grup bilgisi içeren yedekleri 1.7.0 veya bu biçimi destekleyen sonraki sürümle açın. Geri yükleme önizlemesi mevcut dosyaların üzerine yazmaz.

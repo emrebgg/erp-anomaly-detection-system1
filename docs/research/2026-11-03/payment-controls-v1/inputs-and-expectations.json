@@ -1,0 +1,4864 @@
+[
+  {
+    "id": "bank-total-0.01-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "0.01",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "bank-total-0.01-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "0.01",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "bank-total-900.00-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "bank-total-900.00-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "bank-total-999.99-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "999.99",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "bank-total-999.99-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "999.99",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "bank-total-1000.00-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "no_signal"
+    ]
+  },
+  {
+    "id": "bank-total-1000.00-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "bank-total-1000.01-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.01",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "bank-total-1000.01-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.01",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "bank-total-1200.00-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1200.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "bank-total-1200.00-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1200.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "missing-account_id",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "missing-transaction_key",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "missing-bank_reference",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "missing-source_reference",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "excluded-status-pending",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "pending",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "excluded"
+    ]
+  },
+  {
+    "id": "excluded-status-reversed",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "reversed",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "excluded"
+    ]
+  },
+  {
+    "id": "excluded-direction-credit",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "credit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "excluded"
+    ]
+  },
+  {
+    "id": "excluded-transaction_type-batch",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "batch",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "excluded"
+    ]
+  },
+  {
+    "id": "excluded-purpose-other",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "other",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "excluded"
+    ]
+  },
+  {
+    "id": "unknown-direction",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "unknown",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "unknown-transaction_type",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "unknown",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "unknown-purpose",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "unknown",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "complete-payments_complete",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": false,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "complete-bank_extract_complete",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": false,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "currency-USD",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "USD",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "currency-EUR",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "EUR",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "currency-GBP",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "GBP",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "party-buyer_id-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "FARKLI-KOD",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_parties",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "party-buyer_id-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "FARKLI-KOD",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": ""
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_parties",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "party-supplier_id-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "FARKLI-KOD",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_parties",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "party-supplier_id-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "FARKLI-KOD",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": ""
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_parties",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "payment-kind-advance",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "advance"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "payment-kind-unknown",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "unknown"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "invoice-total-299.99",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "299.99",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "BANKA-02",
+          "account_id": "HESAP-02",
+          "transaction_key": "HAREKET-02",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "299.99",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-02",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "invoice_payment_total",
+    "expected_statuses": [
+      "no_signal"
+    ]
+  },
+  {
+    "id": "invoice-total-300.00",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "BANKA-02",
+          "account_id": "HESAP-02",
+          "transaction_key": "HAREKET-02",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-02",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "invoice_payment_total",
+    "expected_statuses": [
+      "no_signal"
+    ]
+  },
+  {
+    "id": "invoice-total-300.01",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "300.01",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "BANKA-02",
+          "account_id": "HESAP-02",
+          "transaction_key": "HAREKET-02",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "300.01",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-02",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "invoice_payment_total",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "invoice-total-600.00",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "300.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "BANKA-02",
+          "account_id": "HESAP-02",
+          "transaction_key": "HAREKET-02",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-02",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "invoice_payment_total",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "pending-state-same-key",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "PENDING",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "pending",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "shared_reference",
+    "expected_statuses": [
+      "no_signal"
+    ]
+  },
+  {
+    "id": "duplicate-real-bank-key",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "DUPLICATE",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "shared_reference",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "bank-reversal-needs-netting",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "REV",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "credit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01",
+          "reversal_of_id": "BANKA-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "shared_reference",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "dangling-bank-reversal",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        },
+        {
+          "id": "REV",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "credit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01",
+          "reversal_of_id": "EKSIK"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "bank_reversal_link",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "preinvoice-transfer",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-06",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "unmatched-bank-True",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": []
+    },
+    "control": "bank_link",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "unmatched-bank-False",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": []
+    },
+    "control": "bank_link",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "missing-invoices",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "1000.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "reference-without-bank-evidence",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "public_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "included",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": false,
+      "allocations_complete": false,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [],
+      "allocations": []
+    },
+    "control": "shared_reference",
+    "expected_statuses": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "operational-check-private_hospital",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "private_hospital",
+        "procurement_scope": "included",
+        "budget_scope": "exempt",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  },
+  {
+    "id": "operational-check-private_company",
+    "input": {
+      "format": "procurement_payment_v1",
+      "provider": "template",
+      "context": {
+        "country": "TR",
+        "institution_type": "private_company",
+        "procurement_scope": "included",
+        "budget_scope": "exempt",
+        "scope_reference": "ORNEK-KAPSAM",
+        "audit_date": "2026-11-03",
+        "data_origin": "synthetic_demo"
+      },
+      "payments_complete": true,
+      "bank_extract_complete": true,
+      "allocations_complete": true,
+      "invoices": [
+        {
+          "id": "FATURA-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-001",
+          "date": "2026-10-01",
+          "amount": "600.00",
+          "currency": "TRY"
+        },
+        {
+          "id": "FATURA-02",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "invoice_no": "F-002",
+          "date": "2026-10-02",
+          "amount": "400.00",
+          "currency": "TRY"
+        }
+      ],
+      "payments": [
+        {
+          "id": "ODEME-01",
+          "invoice_id": "FATURA-01",
+          "date": "2026-10-05",
+          "amount": "600.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        },
+        {
+          "id": "ODEME-02",
+          "invoice_id": "FATURA-02",
+          "date": "2026-10-05",
+          "amount": "400.00",
+          "currency": "TRY",
+          "bank_reference": "ORTAK-REF-01",
+          "kind": "settlement"
+        }
+      ],
+      "bank_transactions": [
+        {
+          "id": "BANKA-01",
+          "account_id": "HESAP-01",
+          "transaction_key": "GERCEK-HAREKET-01",
+          "bank_reference": "ORTAK-REF-01",
+          "buyer_id": "HASTANE-01",
+          "supplier_id": "TEDARIKCI-01",
+          "date": "2026-10-05",
+          "amount": "900.00",
+          "currency": "TRY",
+          "direction": "debit",
+          "status": "posted",
+          "transaction_type": "transfer",
+          "purpose": "procurement",
+          "source_reference": "EKSTRE-01-SATIR-17",
+          "party_mapping_reference": "TARAF-ESLESTIRME-01"
+        }
+      ],
+      "allocations": [
+        {
+          "id": "DAGITIM-01",
+          "payment_id": "ODEME-01",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        },
+        {
+          "id": "DAGITIM-02",
+          "payment_id": "ODEME-02",
+          "bank_transaction_id": "BANKA-01",
+          "reference": "ODEME-DAGITIM-01"
+        }
+      ]
+    },
+    "control": "allocation_amount",
+    "expected_statuses": [
+      "review_candidate"
+    ]
+  }
+]

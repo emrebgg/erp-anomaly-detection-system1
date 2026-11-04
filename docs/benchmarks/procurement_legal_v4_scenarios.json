@@ -1,0 +1,1266 @@
+{
+  "version": "procurement_legal_v4",
+  "generated_at": "2026-11-02T06:58:35.143199+00:00",
+  "kind": "developer_synthetic_regression",
+  "expert_validated": false,
+  "independent_holdout": false,
+  "real_hospital_performance": false,
+  "ml_model_metrics_modified": false,
+  "cases": 67,
+  "suite_parts": {
+    "historical_v3": 44,
+    "v4_additions": 23
+  },
+  "artifact_sha256": {
+    "inputs_v3": "fde6d7a2806d689d12daf1c3a6dc72141ce487daf93ea35190dd58c1b10ea00f",
+    "answers_v3": "8b1c2c36a05a96c90fd7a5fe596cc46ada629a030f71b25340f5c9178eb67d55",
+    "inputs_v4_additions": "0773b083c3ffd1a6130cde8cf3cc40ce36a6a20e95bbc315277ffead93d41ccf",
+    "answers_v4_additions": "371b254bb0ea282b7546ad06953d6d2c9f2f86ec81fbdcae9cdf389954c96104"
+  },
+  "code_sha256": "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f",
+  "registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+  "operational_controls": {
+    "checks": 136,
+    "passed": 136,
+    "precision": 1.0,
+    "recall": 1.0,
+    "confusion": {
+      "review_candidate": {
+        "review_candidate": 29,
+        "insufficient_evidence": 0,
+        "no_signal": 0
+      },
+      "insufficient_evidence": {
+        "review_candidate": 0,
+        "insufficient_evidence": 47,
+        "no_signal": 0
+      },
+      "no_signal": {
+        "review_candidate": 0,
+        "insufficient_evidence": 0,
+        "no_signal": 60
+      }
+    },
+    "outcomes": [
+      {
+        "case_id": "two-partial-deliveries",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "two-partial-deliveries",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "two-partial-deliveries",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "overprice",
+        "control": "line_price",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "overprice",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "overprice",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "discount",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "discount",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "discount",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "overquantity",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "overquantity",
+        "control": "line_quantity",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "overquantity",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "fractional-equal",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "fractional-equal",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "fractional-equal",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "short-delivery",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "short-delivery",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "short-delivery",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "different-currency",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "different-currency",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "different-currency",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "unknown-vat",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "unknown-vat",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "unknown-vat",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "different-vat",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "different-vat",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "different-vat",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "missing-contract",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "missing-contract",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "missing-contract",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "different-unit",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "different-unit",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "different-unit",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "different-product",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "different-product",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "different-product",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "dangling-order-line",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "dangling-order-line",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "dangling-order-line",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "dangling-invoice",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "dangling-invoice",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "dangling-invoice",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "partial-payment",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "partial-payment",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "partial-payment",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "advance",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "advance",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "advance",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "unknown-payment",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "unknown-payment",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "unknown-payment",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "missing-bank-reference",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "missing-bank-reference",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "missing-bank-reference",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "same-day",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "same-day",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "same-day",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "order_lines_complete-missing",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "order_lines_complete-missing",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "order_lines_complete-missing",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "invoice_lines_complete-missing",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "invoice_lines_complete-missing",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "invoice_lines_complete-missing",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "receipt_lines_complete-missing",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "receipt_lines_complete-missing",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "receipt_lines_complete-missing",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "receipts_complete-missing",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "receipts_complete-missing",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "receipts_complete-missing",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "payments_complete-missing",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "payments_complete-missing",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "payments_complete-missing",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unlinked",
+        "control": "line_price",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unlinked",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unlinked",
+        "control": "line_acceptance",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "return-before",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "return-before",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "return-before",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "return-after",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "return-after",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "return-after",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "two-bills-one-receipt-pool",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "two-bills-one-receipt-pool",
+        "control": "line_quantity",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "two-bills-one-receipt-pool",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "public_signals",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "public_signals",
+        "control": "payment_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "public_signals",
+        "control": "split_purchase",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "consistent",
+        "control": "invoice_repeat",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "consistent",
+        "control": "payment_repeat",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "consistent",
+        "control": "acceptance_before_payment",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "incomplete",
+        "control": "payment_repeat",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "incomplete",
+        "control": "acceptance_before_payment",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "private",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "private",
+        "control": "payment_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "dated_limit",
+        "control": "direct_22d_limit",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "vuk-current",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "vuk-before-effective",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "vuk-effective-day",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "vuk-foreign",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "vuk-unknown-country",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "vuk-after-verification",
+        "control": "invoice_repeat",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "goods-scoped",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "goods-unknown",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "goods-direct",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "goods-exempt",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "goods-foreign",
+        "control": "line_acceptance",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "22f-device-emergency",
+        "control": "medical_22f_basis",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "22f-medicine-patient",
+        "control": "medical_22f_basis",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "22f-medicine-emergency",
+        "control": "medical_22f_basis",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "22f-prosthesis-patient",
+        "control": "medical_22f_basis",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "22f-unknown-product",
+        "control": "medical_22f_basis",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "22f-missing-reference",
+        "control": "medical_22f_basis",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "22f-test-consumable",
+        "control": "medical_22f_basis",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "22f-exempt",
+        "control": "medical_22f_basis",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "22f-foreign",
+        "control": "medical_22f_basis",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "22f-unknown-scope",
+        "control": "medical_22f_basis",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "22f-before-commencement",
+        "control": "medical_22f_basis",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "sequence-reversed",
+        "control": "approval_research_sequence",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "sequence-ordered",
+        "control": "approval_research_sequence",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "sequence-same-day",
+        "control": "approval_research_sequence",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "sequence-missing-date",
+        "control": "approval_research_sequence",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "sequence-before-teblig",
+        "control": "approval_research_sequence",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "credit-net-corrected",
+        "control": "line_credit",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "credit-net-corrected",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "credit-net-still-excess",
+        "control": "line_credit",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "credit-net-still-excess",
+        "control": "line_quantity",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unknown-effect",
+        "control": "line_credit",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unknown-effect",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "credit-over-original",
+        "control": "line_credit",
+        "expected": "review_candidate",
+        "actual": "review_candidate",
+        "passed": true
+      },
+      {
+        "case_id": "credit-over-original",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unrelated-header",
+        "control": "line_quantity",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unrelated-header",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "credit-unrelated-header",
+        "control": "line_price",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "credit-after-payment",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      },
+      {
+        "case_id": "credit-after-payment",
+        "control": "line_quantity",
+        "expected": "insufficient_evidence",
+        "actual": "insufficient_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "future-orphan-receipt",
+        "control": "line_acceptance",
+        "expected": "no_signal",
+        "actual": "no_signal",
+        "passed": true
+      }
+    ]
+  },
+  "legal_reference_policy": {
+    "checks": 18,
+    "passed": 18,
+    "scope": "Kaynak seçimi, tarih ve kapsam kuralları; hukuki gerekçenin doğruluğu değildir.",
+    "outcomes": [
+      {
+        "case_id": "vuk-current",
+        "control": "invoice_repeat",
+        "source_id": "TR-213-230",
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "vuk-before-effective",
+        "control": "invoice_repeat",
+        "source_id": "TR-213-230",
+        "eligibility": "candidate",
+        "temporal_status": "unverified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "unverified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "vuk-effective-day",
+        "control": "invoice_repeat",
+        "source_id": "TR-213-230",
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "vuk-foreign",
+        "control": "invoice_repeat",
+        "source_id": "TR-213-230",
+        "eligibility": "out_of_scope",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "out_of_scope",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "vuk-unknown-country",
+        "control": "invoice_repeat",
+        "source_id": "TR-213-230",
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "unknown",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "vuk-after-verification",
+        "control": "invoice_repeat",
+        "source_id": "TR-213-230",
+        "eligibility": "candidate",
+        "temporal_status": "unverified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "unverified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "goods-scoped",
+        "control": "line_acceptance",
+        "source_id": "TR-GOODS-ACCEPTANCE",
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "goods-unknown",
+        "control": "line_acceptance",
+        "source_id": "TR-GOODS-ACCEPTANCE",
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "unknown",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "goods-direct",
+        "control": "line_acceptance",
+        "source_id": "TR-GOODS-ACCEPTANCE",
+        "eligibility": "out_of_scope",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "out_of_scope",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "goods-exempt",
+        "control": "line_acceptance",
+        "source_id": "TR-GOODS-ACCEPTANCE",
+        "eligibility": "out_of_scope",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "out_of_scope",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "goods-foreign",
+        "control": "line_acceptance",
+        "source_id": "TR-GOODS-ACCEPTANCE",
+        "eligibility": "out_of_scope",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "out_of_scope",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "public_signals",
+        "control": "payment_repeat",
+        "source_id": "TR-5018-33",
+        "eligibility": "candidate",
+        "temporal_status": "unverified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "unverified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "22f-device-emergency",
+        "control": "medical_22f_basis",
+        "source_id": "TR-4734-22F",
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "22f-medicine-patient",
+        "control": "medical_22f_basis",
+        "source_id": "TR-4734-22F",
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "22f-unknown-scope",
+        "control": "medical_22f_basis",
+        "source_id": "TR-4734-22F",
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "unknown",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "22f-before-commencement",
+        "control": "medical_22f_basis",
+        "source_id": "TR-4734-22F",
+        "eligibility": "candidate",
+        "temporal_status": "unverified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "unverified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "sequence-reversed",
+        "control": "approval_research_sequence",
+        "source_id": "TR-DT-4",
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "verified"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "sequence-before-teblig",
+        "control": "approval_research_sequence",
+        "source_id": "TR-DT-4",
+        "eligibility": "candidate",
+        "temporal_status": "partial",
+        "actual": [
+          {
+            "eligibility": "candidate",
+            "temporal_status": "partial"
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "llm_reasoning": {
+    "measured": false,
+    "expert_review_required": true,
+    "legal_accuracy": null
+  },
+  "legal_validation": false,
+  "real_precision": null,
+  "real_recall": null
+}

@@ -1,4 +1,20 @@
-# System 1 · güncel çalışma ve önceki deneyler
+# Ana çalışma · satıcı faturası ve ödeme kontrolü
+
+**28 Ekim · kontrollü System 2 çalışması:** Güçlendirilmiş sistem komutu ve ilişkili kanıt katkısını ortak kayıtlar/ortak doğrulayıcıyla ayıran yeni deney eklendi. Yerel model ve ücretsiz EVREN için üç koşul; başarısız yanıtlar ölçümde kalır. Mevcut alarmlar korunur ve araştırma sonuçları temel modele otomatik uygulanmaz. [Deney yöntemi](system2_controlled/YONTEM_20261028.md). Anomali açıklamalarının insan açısından doğruluğu ayrı değerlendirme gerektirir.
+
+**24 Ekim · güncel System 1 deneyi V3:** Aynı 360.000 SynB2B eğitim kaydı, sıra, etiket, ağırlık ve model ayarları doğrulandı; 16 ek geçmiş göstergesi iki öğrenici/üç tohumla sınandı. Yeni 511.250 test kaydında CatBoost tekrar recall aynı kalibrasyon temelinde %40,84 → %47,40 oldu; orijinal V2 %51,60 ve güçlü V1 HGB %53,73 ile daha yüksek kaldı. CatBoost tekrar AP farkı belirsiz; HGB farkı koşullu +1,92 puan. Genel kabul sağlanmadı; bütün kollar korunur. FinRCA modeli/eşiği aynıdır. [V3 raporu](PAYABLES_MODEL_V3.md), [plan](PAYABLES_MODEL_V3_PLAN.md), [deney omurgası](TEZ_DENEY_OMURGASI.md). System 2 sonraki aşama, mobil kapsam dışıdır.
+
+**Güncel System 1 V2:** 21 sabit model ve 511.250 farklı yeni sentetik test kaydı. Aynı testlerde SynB2B P/R **%90,87/%65,91 → %92,11/%75,70**, doğru fatura tekrarı recall **%31,98 → %51,40**. FinRCA **%97,00/%98,36 → %93,20/%99,85**. Kabul hedefi geçilmedi; eski HGB bazı yakalama ölçütlerinde daha iyi. Masaüstünde kazanım/kayıp ve tür düzeltme filtreleri, kanıt paketi, hata tablosu ve tez şekilleri hazır; mobil çalışma yapılmadı. [V2 sonuçlar](PAYABLES_MODEL_V2.md), [hata analizi](PAYABLES_MODEL_V2_ERRORS.md), [deney omurgası](TEZ_DENEY_OMURGASI.md).
+
+**Uygulama durumu · 21 Ekim, yeni model:** dokuz sabit eğitim ve 204.500 farklı yeni sentetik test kaydında System 1 tespit/tür tahmini tamamlandı. İlişkili CatBoost SynB2B **P %90,68 / R %66,50**, FinRCA **P %96,48 / R %98,31** verdi. Fatura tekrarı zayıflığı ve HGB'ye karşı **−1,43 puan AP farkı** nedeniyle kabul hedefi geçilmedi. Yeni sonuçlar ve yayıncı cevabı içermeyen System 2 paketi ana ekrandadır; LLM anlamlandırması ikinci aşamadadır. Gerçek veri veya uzman erişimi ilk sentetik deneyin önkoşulu değildir. [Yeni model raporu](PAYABLES_MODEL_V1.md), [System 1–2 sözleşmesi](SYSTEM1_SYSTEM2_CONTRACT.md). Önceki [V1 kapsam ayrımı](PAYABLES_PILOT_V1.md) açılır tarihsel bölümde korunur.
+
+**21 Ekim 2026 kapsam kararı:** ana araştırma muhasebe/finans bölümünde satıcı faturası ve ödeme mutabakatına odaklanır. SynB2B ve FinRCA bu dar süreçte ayrı etiketli deneyler olarak kullanılır; satış, ihale ve genel benchmark sonuçları yardımcı araştırmadır. VUK/KDV/MASAK ilk mevzuat kaynaklarıdır; eksik alanlar veya uygulanabilirlik doğrulanmadan hukuki uygunluk sonucu üretilmez.
+
+[Güncel tez kapsamı ve sıradaki iş paketleri](TEZ_KAPSAMI_2026-10-21.md), [toplantı rehberi](../HOCA_TOPLANTI_REHBERI.md). Önceki teknik araştırmalar [ortak finans V3](JOINT_FINANCE_V3.md), [tam kayıt taraması](FINRCA_DISCOVERY_V1.md) ve [ikinci geliştirme turunda](RESEARCH_PHASE2_2026-10-21.md) kayıtlıdır; bunlar yeni modelden ayrı deneylerdir. Eski ağırlıklar korunur.
+
+## Önceki öncelikler ve deney sonuçları
+
+Aşağıdaki “güncel”, “öncelik” ve “ana çalışma” ifadeleri kendi deney tarihlerine aittir. Yeni araştırma kapsamı için yukarıdaki 21 Ekim kararı esas alınır.
 
 **18 Ekim · satış denetimi V2:** miktara bağlı birim tutar bağlamı, seyrek ürün dağılımları ve eğitim içinde temsilci ayrımlı model seçimi eklendi. Ana aile Ağırlıklı dağılım CatBoost: aynı2.442 raporda üç tohum ortalama **precision %84,61 / recall %88,54 / F1 %86,49 / AP %92,75**. Birlikte%90 hedefi sağlanmadı. **Bu V1’de görülmüş test üzerinde geliştirme karşılaştırmasıdır; yeni kör test değildir.** Yeni yakalanan/kaçırılanlar ve ek/giderilen yanlış alarmlar ayrı gösterilir; ilk koşunun gerçek model katkıları doğrulanır. [V2 raporu](SALES_AUDIT_V2.md), [V2 ekranı](http://127.0.0.1:8000/satis-denetimi?version=v2). V1 ağırlıkları ve sonucu korunur.
 

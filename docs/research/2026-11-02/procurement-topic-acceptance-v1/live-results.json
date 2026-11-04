@@ -1,0 +1,1654 @@
+{
+  "cases": [
+    {
+      "id": "approval_sequence:original",
+      "analysis_sha256": "41cc65c97445c9b5ca5bd3915094ee6fd56b7a08daed8f58435a395463e15211",
+      "dossier": {
+        "version": "procurement_reasoning_v1",
+        "analysis_sha256": "41cc65c97445c9b5ca5bd3915094ee6fd56b7a08daed8f58435a395463e15211",
+        "case_sha256": "28d43c2070eb5a0f642576e8cd864d17db6aeb9e518f702abea89d00b4bb887c",
+        "engine_sha256": "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f",
+        "registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+        "rules_sha256": "71a66231b7fd043961fbf1c6d9c73fc39861776f7d8a0475f37e01fe5e142a19",
+        "mode": "llm_selection",
+        "attempts": 1,
+        "failure_code": null,
+        "telemetry": {
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 746,
+          "output_tokens": 63,
+          "elapsed_seconds": 24.5046
+        },
+        "entries": [
+          {
+            "finding_id": "A1",
+            "control": "approval_research_sequence",
+            "state": "conditional_concern",
+            "observation": "Piyasa fiyat araştırması tarihi onay tarihinden önce görünüyor; belge sırası incelenmeli.",
+            "facts": [
+              {
+                "id": "F1",
+                "label": "Onay tarihi",
+                "value": "2026-10-09",
+                "evidence_ids": [
+                  "O1"
+                ]
+              },
+              {
+                "id": "F2",
+                "label": "Piyasa fiyat araştırması tarihi",
+                "value": "2026-10-08",
+                "evidence_ids": [
+                  "O1"
+                ]
+              },
+              {
+                "id": "F3",
+                "label": "Onay referansı",
+                "value": "var",
+                "evidence_ids": [
+                  "O1"
+                ]
+              },
+              {
+                "id": "F4",
+                "label": "Piyasa fiyat araştırması referansı",
+                "value": "var",
+                "evidence_ids": [
+                  "O1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "O1"
+            ],
+            "arguments": [
+              {
+                "id": "A1:TR-DT-4",
+                "source_id": "TR-DT-4",
+                "role": "normative_condition",
+                "state": "conditional_concern",
+                "law": "Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ",
+                "article": "4",
+                "url": "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454",
+                "norm_paraphrase": "Alım için onay belgesi düzenlenir; onaydan sonra görevlendirilen kişiler piyasa fiyat araştırması yapar ve dayanaklarını onay belgesine ekler.",
+                "rule_connection": "Onay belgesi düzenlenmesi ve ardından piyasa fiyat araştırması yapılması, bildirilen belge tarih sırasıyla karşılaştırılır. Aynı gün kayıtlarında saat olmadan sıra belirlenemez; asıl belgeler gerekir.",
+                "conditional_application": "Bildirilen tarihler asıl onay ve fiyat araştırması belgeleriyle doğrulanırsa onaydan sonra araştırma yapılması koşuluyla çelişki şüphesi incelenebilir. Aynı gün için saat ve işlem sırası ayrıca gerekir.",
+                "mapping_limit": "Yalnız m.4/2. Referansların varlığı içerik ve zaman sırasını kanıtlamaz. Üç teklif veya her alımda zorunlu ilan şartı üretilmez.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "verified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-08",
+                      "source_id": "TR-DT-4",
+                      "version_id": "dt-4p2-20240201",
+                      "status": "verified",
+                      "document_sha256": [
+                        "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                      ],
+                      "excerpt_ids": [
+                        "dt-4p2",
+                        "dt-start"
+                      ],
+                      "effective_from": "2024-02-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "Tebliğ m.22 ve güncel fıkranın değişikliksiz metni; m.4/1 eklemesi bu fıkraya taşınmaz.",
+                      "document_urls": [
+                        "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454"
+                      ]
+                    },
+                    {
+                      "date": "2026-10-09",
+                      "source_id": "TR-DT-4",
+                      "version_id": "dt-4p2-20240201",
+                      "status": "verified",
+                      "document_sha256": [
+                        "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                      ],
+                      "excerpt_ids": [
+                        "dt-4p2",
+                        "dt-start"
+                      ],
+                      "effective_from": "2024-02-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "Tebliğ m.22 ve güncel fıkranın değişikliksiz metni; m.4/1 eklemesi bu fıkraya taşınmaz.",
+                      "document_urls": [
+                        "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454"
+                      ]
+                    },
+                    {
+                      "date": "2026-10-10",
+                      "source_id": "TR-DT-4",
+                      "version_id": "dt-4p2-20240201",
+                      "status": "verified",
+                      "document_sha256": [
+                        "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                      ],
+                      "excerpt_ids": [
+                        "dt-4p2",
+                        "dt-start"
+                      ],
+                      "effective_from": "2024-02-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "Tebliğ m.22 ve güncel fıkranın değişikliksiz metni; m.4/1 eklemesi bu fıkraya taşınmaz.",
+                      "document_urls": [
+                        "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454"
+                      ]
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-08",
+                    "2026-10-09",
+                    "2026-10-10"
+                  ],
+                  "reasons": [
+                    "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "dt-4p2",
+                    "document_id": "kik-dt",
+                    "text": "(2) Alımlar için onay belgesi düzenlenmesi, onayı takiben harcama yetkilisince görevlendirilen kişi veya kişiler tarafından piyasada fiyat araştırması yapılması ve buna ilişkin belgelerin dayanakları ile birlikte onay belgesine eklenmesi zorunludur.",
+                    "text_sha256": "b452ba1c859d7adae3cae9ae42e6bb870bbfe3d71fb6939f4de5fa4da3f0833c",
+                    "locator": {
+                      "kind": "paragraph",
+                      "index": 27
+                    },
+                    "verified": true,
+                    "document_sha256": "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                  }
+                ],
+                "fact_ids": [
+                  "F1",
+                  "F2",
+                  "F3",
+                  "F4"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A1:Q1",
+                "text": "Asıl onay belgesi ve piyasa fiyat araştırması dayanakları"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A1:C1",
+                "text": "Belge tarihleri aktarım sırasında yer değiştirmiş olabilir; asıl belgeler sonucu değiştirebilir."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": {
+              "finding_id": "A1",
+              "argument_ids": [
+                "A1:TR-DT-4"
+              ],
+              "fact_ids": [
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "question_ids": [
+                "A1:Q1"
+              ],
+              "counterpoint_ids": [
+                "A1:C1"
+              ],
+              "stance": "conditional_concern"
+            }
+          }
+        ],
+        "legal_validation": false,
+        "semantic_validation": false,
+        "confirmed_violation_count": null,
+        "selection_validation": true,
+        "llm_role": "provision_and_follow_up_selection",
+        "coverage": {
+          "conditional_concern": 1,
+          "context_only": 0,
+          "insufficient_basis": 0,
+          "no_legal_basis": 0
+        },
+        "rationale_sha256": "2ad7625f6a5e17c0306e34fe4058fc03de7da85324ccac75d2561998474f4799"
+      },
+      "actual_posts": 1
+    },
+    {
+      "id": "medical_22f_review:original",
+      "analysis_sha256": "a75d29a4a577a01587c0e24bff019f65bc3258946904ce2aa28f92aab3b40371",
+      "dossier": {
+        "version": "procurement_reasoning_v1",
+        "analysis_sha256": "a75d29a4a577a01587c0e24bff019f65bc3258946904ce2aa28f92aab3b40371",
+        "case_sha256": "f904f94cf6b307f9d5fba98a177a92edd7a7366bf2448eb7a5cd492c52b96215",
+        "engine_sha256": "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f",
+        "registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+        "rules_sha256": "71a66231b7fd043961fbf1c6d9c73fc39861776f7d8a0475f37e01fe5e142a19",
+        "mode": "llm_selection",
+        "attempts": 1,
+        "failure_code": null,
+        "telemetry": {
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 852,
+          "output_tokens": 65,
+          "elapsed_seconds": 1.6831
+        },
+        "entries": [
+          {
+            "finding_id": "A1",
+            "control": "medical_22f_basis",
+            "state": "conditional_concern",
+            "observation": "bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli",
+            "facts": [
+              {
+                "id": "F1",
+                "label": "Tıbbi ürün grubu",
+                "value": "Tıbbi cihaz",
+                "evidence_ids": [
+                  "O1"
+                ]
+              },
+              {
+                "id": "F2",
+                "label": "22/f gerekçesi",
+                "value": "Acil durumda kullanılacak ürün",
+                "evidence_ids": [
+                  "O1"
+                ]
+              },
+              {
+                "id": "F3",
+                "label": "Gerekçe referansı",
+                "value": "var",
+                "evidence_ids": [
+                  "O1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "O1"
+            ],
+            "arguments": [
+              {
+                "id": "A1:TR-4734-22F",
+                "source_id": "TR-4734-22F",
+                "role": "normative_condition",
+                "state": "conditional_concern",
+                "law": "4734 sayılı Kamu İhale Kanunu",
+                "article": "22 · birinci fıkra (f)",
+                "url": "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx",
+                "norm_paraphrase": "22/f; stoklanması ekonomik olmayan veya acil durumlarda kullanılacak belirtilen tıbbi ürünleri, hastaya göre belirlenen hastaya özgü sarf malzemelerini ve test/tetkik sarfı alımlarını düzenler.",
+                "rule_connection": "Bildirilen tıbbi ürün grubu ve somut alım gerekçesi, seçilen doğrudan temin bendindeki niteliklerle karşılaştırılır. Tıbbi ürün olmak tek başına yeterli değildir; üst veri eşleşmesi, gerekçenin gerçekliğini veya bent kapsamını kesinleştirmez.",
+                "conditional_application": "Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir.",
+                "mapping_limit": "Tıbbi ürün olmak tek başına 22/f gerekçesi değildir. Bildirilen ürün ve gerekçe eşleşmesi yalnız üst veri kontrolüdür. Asıl belge, alternatif bent, test/tetkik sarfının nitelendirilmesi ve somut kapsam uzman tarafından incelenmelidir. Yeni bir zorunlu belge türü veya hukuka aykırılık kararı üretilmez.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "verified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-10",
+                      "source_id": "TR-4734-22F",
+                      "version_id": "4734-22f-20081205",
+                      "status": "verified",
+                      "document_sha256": [
+                        "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd",
+                        "e77e34ac984de6ad14fde49381676eceec9e4ea797a3798a3b97619e053d57ba"
+                      ],
+                      "excerpt_ids": [
+                        "4734-22f",
+                        "5812-publication",
+                        "5812-8f",
+                        "5812-35"
+                      ],
+                      "effective_from": "2008-12-05",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "KİK güncel bent metni ve değişiklik notu 5812 m.8 ile karşılaştırıldı. TBMM resmî nüshası yayın tarihini 05.12.2008/27075 olarak verir; 5812 m.35(a) m.8 için yayım tarihinde yürürlük öngörür. Kabul tarihi 20.11.2008 başlangıç değildir.",
+                      "document_urls": [
+                        "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx",
+                        "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc093/kanuntbmmc093/kanuntbmmc09305812.pdf"
+                      ]
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-10"
+                  ],
+                  "reasons": [
+                    "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "4734-22f",
+                    "document_id": "kik-4734",
+                    "text": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.",
+                    "text_sha256": "afdfd751da884fbd2cc25b59f6df0a9a0c752361fd44c936930e202f7557441c",
+                    "locator": {
+                      "kind": "paragraph",
+                      "index": 455
+                    },
+                    "verified": true,
+                    "document_sha256": "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd"
+                  }
+                ],
+                "fact_ids": [
+                  "F1",
+                  "F2",
+                  "F3"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A1:Q1",
+                "text": "Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A1:C1",
+                "text": "Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": {
+              "finding_id": "A1",
+              "argument_ids": [
+                "A1:TR-4734-22F"
+              ],
+              "fact_ids": [
+                "F1",
+                "F2",
+                "F3"
+              ],
+              "question_ids": [
+                "A1:Q1"
+              ],
+              "counterpoint_ids": [
+                "A1:C1"
+              ],
+              "stance": "conditional_concern"
+            }
+          }
+        ],
+        "legal_validation": false,
+        "semantic_validation": false,
+        "confirmed_violation_count": null,
+        "selection_validation": true,
+        "llm_role": "provision_and_follow_up_selection",
+        "coverage": {
+          "conditional_concern": 1,
+          "context_only": 0,
+          "insufficient_basis": 0,
+          "no_legal_basis": 0
+        },
+        "rationale_sha256": "50b7c28c11adfbf58fa2c2a43e804043a3c7a977cddbbba2f2622e98aee1f516"
+      },
+      "actual_posts": 1
+    },
+    {
+      "id": "public_signals:original",
+      "analysis_sha256": "d6e78e4cd50aa2bf9c2de9d45399fc4fdd6a023e1e98e1711853bd70783ddd14",
+      "dossier": {
+        "version": "procurement_reasoning_v1",
+        "analysis_sha256": "d6e78e4cd50aa2bf9c2de9d45399fc4fdd6a023e1e98e1711853bd70783ddd14",
+        "case_sha256": "c9be56f968c991107c0567c1ad1ea81f632b351aa6ef17fedb1fd3fe6195f687",
+        "engine_sha256": "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f",
+        "registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+        "rules_sha256": "71a66231b7fd043961fbf1c6d9c73fc39861776f7d8a0475f37e01fe5e142a19",
+        "mode": "llm_selection",
+        "attempts": 1,
+        "failure_code": null,
+        "telemetry": {
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 2252,
+          "output_tokens": 148,
+          "elapsed_seconds": 3.6843
+        },
+        "entries": [
+          {
+            "finding_id": "A1",
+            "control": "invoice_repeat",
+            "state": "context_only",
+            "observation": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı var.",
+            "facts": [
+              {
+                "id": "F1",
+                "label": "Aynı taraf, yıl ve tam fatura numarasını taşıyan kayıt sayısı",
+                "value": "2",
+                "evidence_ids": [
+                  "I1",
+                  "I2"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "I1",
+              "I2"
+            ],
+            "arguments": [
+              {
+                "id": "A1:TR-213-230",
+                "source_id": "TR-213-230",
+                "role": "identity_context",
+                "state": "context_only",
+                "law": "213 sayılı Vergi Usul Kanunu",
+                "article": "230 · bent 1-3",
+                "url": "https://gib.gov.tr/mevzuat/kanun/434/madde/7130",
+                "norm_paraphrase": "Faturada düzenleme tarihi, seri/sıra numarası ve taraf bilgileri bulunması gerekir. Bu bilgiler belge kimliğini karşılaştırmaya yardım eder.",
+                "rule_connection": "Tarih, tam belge numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. ERP tekrarının aynı belgenin iki aktarımı mı ayrı belge mi olduğu asıl faturayla incelenir; bu hüküm tek başına tekrar ödeme yasağı olarak yorumlanmaz.",
+                "conditional_application": "Bu hüküm fatura kimliğini açıklayan bağlamdır. ERP tekrarından bu maddenin ihlal edildiği çıkarılmadı.",
+                "mapping_limit": "Aynı fatura numarasının ERP içinde birden çok bulunması, bu maddenin ihlal edildiğini tek başına kanıtlamaz; aynı belgenin iki aktarımı olabilir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "verified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-12",
+                      "source_id": "TR-213-230",
+                      "version_id": "vuk-230-b1-3-19810101",
+                      "status": "verified",
+                      "document_sha256": [
+                        "3d1393a14f17877917ccb69a954fc26f33fa93ddd367ac8cafb3dcf84f0890a7",
+                        "e594f5d157d46f0c3d1d19cff74d04693f6fc29ec5c699664c115c6abe41e085"
+                      ],
+                      "excerpt_ids": [
+                        "vuk-230-identity",
+                        "2365-34-identity",
+                        "2365-99"
+                      ],
+                      "effective_from": "1981-01-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "GİB güncel bent 1-3 metni, TBMM 2365 m.34 ve m.99 diğer hükümler için açık 01.01.1981 başlangıcı; 1985 değişikliği yalnız bent 5 içinde işaretlidir.",
+                      "document_urls": [
+                        "https://gib.gov.tr/api/gibportal/mevzuat/madde/findById?maddeId=7130&status=2",
+                        "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc064/kanunmgkc064/kanunmgkc06402365.pdf"
+                      ]
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-12"
+                  ],
+                  "reasons": [
+                    "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "vuk-230-identity",
+                    "document_id": "gib-230",
+                    "text": "(Değişik:30/12/1980-2365/34 md.)Faturada en az aşağıdaki bilgiler bulunur: 1. Faturanın düzenlenme tarihi, seri ve sıra numarası; 2. Faturayı düzenleyenin adı, varsa ticaret unvanı, iş adresi, bağlı olduğu vergi dairesi ve hesap numarası; 3. Müşterinin adı, ticaret unvanı, adresi, varsa vergi dairesi ve hesap numarası;",
+                    "text_sha256": "17347698150db3689cfef9bd9ef5e043c237b1665edbb6b4746b641f3c00e8cf",
+                    "locator": {
+                      "kind": "gib_fragment",
+                      "id": 7130
+                    },
+                    "verified": true,
+                    "document_sha256": "e594f5d157d46f0c3d1d19cff74d04693f6fc29ec5c699664c115c6abe41e085"
+                  }
+                ],
+                "fact_ids": [
+                  "F1"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A1:Q1",
+                "text": "Asıl fatura/e-fatura kimliği ve aktarım günlüğü"
+              },
+              {
+                "id": "A1:Q2",
+                "text": "İptal, düzeltme ve alacak notu bağlantıları"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A1:C1",
+                "text": "Tek belge iki kez aktarılmış olabilir; ayrı ödeme yapıldığı bu bulgudan çıkarılamaz."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": {
+              "finding_id": "A1",
+              "argument_ids": [
+                "A1:TR-213-230"
+              ],
+              "fact_ids": [
+                "F1"
+              ],
+              "question_ids": [
+                "A1:Q1",
+                "A1:Q2"
+              ],
+              "counterpoint_ids": [
+                "A1:C1"
+              ],
+              "stance": "context_only"
+            }
+          },
+          {
+            "finding_id": "A2",
+            "control": "payment_repeat",
+            "state": "insufficient_basis",
+            "observation": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor.",
+            "facts": [
+              {
+                "id": "F2",
+                "label": "Tamamlanmış ayrı banka işlemlerinin toplamı",
+                "value": "24000.00 TRY",
+                "evidence_ids": [
+                  "P1",
+                  "P2",
+                  "I1"
+                ]
+              },
+              {
+                "id": "F3",
+                "label": "Bağlı faturanın toplamı",
+                "value": "12000.00 TRY",
+                "evidence_ids": [
+                  "I1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "P1",
+              "P2",
+              "I1"
+            ],
+            "arguments": [
+              {
+                "id": "A2:TR-5018-33",
+                "source_id": "TR-5018-33",
+                "role": "normative_condition",
+                "state": "insufficient_basis",
+                "law": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+                "article": "33",
+                "url": "https://ms.hmb.gov.tr/uploads/sites/23/2024/07/KAMU-MALI-YONETIMI-VE-KONTROL-KANUNU-1.pdf#page=20",
+                "norm_paraphrase": "Kamu bütçesinden giderin gerçekleştirilmesinde alımın usule uygunluğu, yetkili onay ve gerçekleştirme belgeleri aranır; ödeme hak sahibine yapılır.",
+                "rule_connection": "Fatura tutarı ile ayrı banka işlemlerinin toplamı arasındaki fark, gider belgeleri ve hak sahibine ödeme zincirinin incelenmesini gerektirir. Avans, mahsup ve diğer yükümlülüklere dağıtım sonucu değiştirebilir.",
+                "conditional_application": "Bu hüküm için tarih, kapsam veya somut kanıt dayanağı tamamlanmadı. Aykırılık iddiası bu kaynağa dayandırılmadı; kaynak ve somut belgeler tamamlanmadan bu hüküm uygulanamaz.",
+                "mapping_limit": "Ödeme/teslim uyumsuzluğu inceleme işaretidir. Avans, özel ödeme usulü, kısmi kabul ve kurumun kanun kapsamı ayrıca incelenir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "unverified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-12",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    },
+                    {
+                      "date": "2026-10-15",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    },
+                    {
+                      "date": "2026-10-16",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-12",
+                    "2026-10-15",
+                    "2026-10-16"
+                  ],
+                  "reasons": [
+                    "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "5018-33p1-snapshot",
+                    "document_id": "hmb-5018-2024",
+                    "text": "Madde 33- Bütçelerden bir giderin yapılabilmesi için iş, mal veya hizmetin belirlenmiş usul ve esaslara uygun olarak alındığının veya gerçekleştirildiğinin, görevlendirilmiş kişi veya komisyonlarca onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir. (Değişik son cümle: 22/12/2005-5436/10 md.) Giderlerin gerçekleştirilmesi; harcama yetkililerince belirlenen görevli tarafından düzenlenen ödeme emri belgesinin harcama yetkilisince imzalanması ve tutarın hak sahibine ödenmesiyle tamamlanır.",
+                    "text_sha256": "d679f9221e1efd58d0fcacefad2ebfbe0d4f7f8e6c349fc4b0d06bd6bccf6618",
+                    "locator": {
+                      "kind": "pdf_page_fragment",
+                      "page": 20
+                    },
+                    "verified": true,
+                    "document_sha256": "23f7454a5652b5a8acb2b9257c28942dd0d3260bc06632c216ca88e1e5149a63"
+                  }
+                ],
+                "fact_ids": [
+                  "F2",
+                  "F3"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A2:Q1",
+                "text": "Avans, iade, mahsup, diğer faturalara dağıtım ve hak sahibi doğrulaması"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A2:C1",
+                "text": "Belgeli avans veya farklı yükümlülüklere ait dağıtım olabilir; tekrar ödeme kesinleşmedi."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": null
+          },
+          {
+            "finding_id": "A3",
+            "control": "acceptance_before_payment",
+            "state": "insufficient_basis",
+            "observation": "Tam olduğu bildirilen belgelerde ödeme tarihine kadar olumlu kabul kaydı bulunmuyor.",
+            "facts": [
+              {
+                "id": "F4",
+                "label": "Kabul belgesiyle eşleştirilecek ödeme tarihi",
+                "value": "2026-10-15",
+                "evidence_ids": [
+                  "P1",
+                  "I1",
+                  "O1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "P1",
+              "I1",
+              "O1"
+            ],
+            "arguments": [
+              {
+                "id": "A3:TR-5018-33",
+                "source_id": "TR-5018-33",
+                "role": "normative_condition",
+                "state": "insufficient_basis",
+                "law": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+                "article": "33",
+                "url": "https://ms.hmb.gov.tr/uploads/sites/23/2024/07/KAMU-MALI-YONETIMI-VE-KONTROL-KANUNU-1.pdf#page=20",
+                "norm_paraphrase": "Kamu bütçesinden giderin gerçekleştirilmesinde alımın usule uygunluğu, yetkili onay ve gerçekleştirme belgeleri aranır; ödeme hak sahibine yapılır.",
+                "rule_connection": "Ödeme tarihine kadarki teslim ve kabul dayanağı, giderin gerçekleştirilmesi belgeleriyle ilişkilidir. Avans, özel ödeme usulü ve eksik aktarım olasılığı doğrulanmadan belge yokluğu ihlal sayılmaz.",
+                "conditional_application": "Bu hüküm için tarih, kapsam veya somut kanıt dayanağı tamamlanmadı. Aykırılık iddiası bu kaynağa dayandırılmadı; kaynak ve somut belgeler tamamlanmadan bu hüküm uygulanamaz.",
+                "mapping_limit": "Ödeme/teslim uyumsuzluğu inceleme işaretidir. Avans, özel ödeme usulü, kısmi kabul ve kurumun kanun kapsamı ayrıca incelenir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "unverified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-15",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-15"
+                  ],
+                  "reasons": [
+                    "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "5018-33p1-snapshot",
+                    "document_id": "hmb-5018-2024",
+                    "text": "Madde 33- Bütçelerden bir giderin yapılabilmesi için iş, mal veya hizmetin belirlenmiş usul ve esaslara uygun olarak alındığının veya gerçekleştirildiğinin, görevlendirilmiş kişi veya komisyonlarca onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir. (Değişik son cümle: 22/12/2005-5436/10 md.) Giderlerin gerçekleştirilmesi; harcama yetkililerince belirlenen görevli tarafından düzenlenen ödeme emri belgesinin harcama yetkilisince imzalanması ve tutarın hak sahibine ödenmesiyle tamamlanır.",
+                    "text_sha256": "d679f9221e1efd58d0fcacefad2ebfbe0d4f7f8e6c349fc4b0d06bd6bccf6618",
+                    "locator": {
+                      "kind": "pdf_page_fragment",
+                      "page": 20
+                    },
+                    "verified": true,
+                    "document_sha256": "23f7454a5652b5a8acb2b9257c28942dd0d3260bc06632c216ca88e1e5149a63"
+                  }
+                ],
+                "fact_ids": [
+                  "F4"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A3:Q1",
+                "text": "Ödeme usulü, tam kabul tutanağı ve yetkili onay"
+              },
+              {
+                "id": "A3:Q2",
+                "text": "Sipariş toplamına/kalemine göre kısmi kabul kapsamı"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A3:C1",
+                "text": "Özel ödeme usulü veya bildirilen veri tamlığında hata olabilir."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": null
+          },
+          {
+            "finding_id": "A4",
+            "control": "acceptance_before_payment",
+            "state": "insufficient_basis",
+            "observation": "Tam olduğu bildirilen belgelerde ödeme tarihine kadar olumlu kabul kaydı bulunmuyor.",
+            "facts": [
+              {
+                "id": "F5",
+                "label": "Kabul belgesiyle eşleştirilecek ödeme tarihi",
+                "value": "2026-10-16",
+                "evidence_ids": [
+                  "P2",
+                  "I1",
+                  "O1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "P2",
+              "I1",
+              "O1"
+            ],
+            "arguments": [
+              {
+                "id": "A4:TR-5018-33",
+                "source_id": "TR-5018-33",
+                "role": "normative_condition",
+                "state": "insufficient_basis",
+                "law": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+                "article": "33",
+                "url": "https://ms.hmb.gov.tr/uploads/sites/23/2024/07/KAMU-MALI-YONETIMI-VE-KONTROL-KANUNU-1.pdf#page=20",
+                "norm_paraphrase": "Kamu bütçesinden giderin gerçekleştirilmesinde alımın usule uygunluğu, yetkili onay ve gerçekleştirme belgeleri aranır; ödeme hak sahibine yapılır.",
+                "rule_connection": "Ödeme tarihine kadarki teslim ve kabul dayanağı, giderin gerçekleştirilmesi belgeleriyle ilişkilidir. Avans, özel ödeme usulü ve eksik aktarım olasılığı doğrulanmadan belge yokluğu ihlal sayılmaz.",
+                "conditional_application": "Bu hüküm için tarih, kapsam veya somut kanıt dayanağı tamamlanmadı. Aykırılık iddiası bu kaynağa dayandırılmadı; kaynak ve somut belgeler tamamlanmadan bu hüküm uygulanamaz.",
+                "mapping_limit": "Ödeme/teslim uyumsuzluğu inceleme işaretidir. Avans, özel ödeme usulü, kısmi kabul ve kurumun kanun kapsamı ayrıca incelenir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "unverified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-16",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-16"
+                  ],
+                  "reasons": [
+                    "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "5018-33p1-snapshot",
+                    "document_id": "hmb-5018-2024",
+                    "text": "Madde 33- Bütçelerden bir giderin yapılabilmesi için iş, mal veya hizmetin belirlenmiş usul ve esaslara uygun olarak alındığının veya gerçekleştirildiğinin, görevlendirilmiş kişi veya komisyonlarca onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir. (Değişik son cümle: 22/12/2005-5436/10 md.) Giderlerin gerçekleştirilmesi; harcama yetkililerince belirlenen görevli tarafından düzenlenen ödeme emri belgesinin harcama yetkilisince imzalanması ve tutarın hak sahibine ödenmesiyle tamamlanır.",
+                    "text_sha256": "d679f9221e1efd58d0fcacefad2ebfbe0d4f7f8e6c349fc4b0d06bd6bccf6618",
+                    "locator": {
+                      "kind": "pdf_page_fragment",
+                      "page": 20
+                    },
+                    "verified": true,
+                    "document_sha256": "23f7454a5652b5a8acb2b9257c28942dd0d3260bc06632c216ca88e1e5149a63"
+                  }
+                ],
+                "fact_ids": [
+                  "F5"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A4:Q1",
+                "text": "Ödeme usulü, tam kabul tutanağı ve yetkili onay"
+              },
+              {
+                "id": "A4:Q2",
+                "text": "Sipariş toplamına/kalemine göre kısmi kabul kapsamı"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A4:C1",
+                "text": "Özel ödeme usulü veya bildirilen veri tamlığında hata olabilir."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": null
+          },
+          {
+            "finding_id": "A5",
+            "control": "split_purchase",
+            "state": "conditional_concern",
+            "observation": "Aynı alıcı ve ihtiyaç için kısa aralıkta birden çok 22/d alımı var; bölünme amacı doğrulanmadı.",
+            "facts": [
+              {
+                "id": "F6",
+                "label": "Aynı ihtiyaca bağlı yakın tarihli 22/d alımı sayısı",
+                "value": "2",
+                "evidence_ids": [
+                  "O1",
+                  "O2"
+                ]
+              },
+              {
+                "id": "F7",
+                "label": "Alımlar arasındaki gün sayısı",
+                "value": "3",
+                "evidence_ids": [
+                  "O1",
+                  "O2"
+                ]
+              },
+              {
+                "id": "F8",
+                "label": "Aynı para birimindeki alım toplamı",
+                "value": "24000.00 TRY",
+                "evidence_ids": [
+                  "O1",
+                  "O2"
+                ]
+              },
+              {
+                "id": "F9",
+                "label": "Kayıtlı alım yöntemi",
+                "value": "22/d",
+                "evidence_ids": [
+                  "O1",
+                  "O2"
+                ]
+              },
+              {
+                "id": "F10",
+                "label": "Aynı dönem ve idare sınıfı için doğrulanan standart limit",
+                "value": "1021827.00 TRY",
+                "evidence_ids": [
+                  "O1",
+                  "O2"
+                ],
+                "legal_source": {
+                  "source_id": "TR-LIMIT-22D",
+                  "version_id": "22d-2026-metropolitan",
+                  "document_sha256": "3e416b2553a8a78221f65d3715e1fb489094764f867262a0cddd72c4937f3c54",
+                  "excerpt_ids": [
+                    "limit-2026-22d",
+                    "limit-2026-start"
+                  ]
+                }
+              }
+            ],
+            "evidence_ids": [
+              "O1",
+              "O2"
+            ],
+            "arguments": [
+              {
+                "id": "A5:TR-4734-5",
+                "source_id": "TR-4734-5",
+                "role": "normative_condition",
+                "state": "conditional_concern",
+                "law": "4734 sayılı Kamu İhale Kanunu",
+                "article": "5",
+                "url": "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx",
+                "norm_paraphrase": "Kanun temel alım ilkelerini düzenler; eşik değerlerin altında kalmak amacıyla alımların parçalara bölünmesini yasaklar.",
+                "rule_connection": "Aynı ihtiyaca bağlı yakın tarihli alımlar, eşik değer altında kalma amacı yönünden inceleme sebebidir. Kullanılan gün aralığı araştırma sezgisidir; yasadaki süre veya bölünme amacının kanıtı değildir.",
+                "conditional_application": "Alımların tek ihtiyacın parçaları olduğu ve eşik değerin altında kalma amacı asıl dosyalarla doğrulanırsa bölünme yasağı bakımından aykırılık şüphesi incelenebilir. Tarih yakınlığı ve toplam tutar, amaç unsurunu tek başına kanıtlamaz.",
+                "mapping_limit": "Yakın tarihte aynı ihtiyaç için birden çok alım, amaç unsurunu veya parasal limit aşımını kanıtlamaz. İhtiyaç planı, istisna, yöntem ve işlem tarihindeki sınırlar incelenmelidir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "verified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-10",
+                      "source_id": "TR-4734-5",
+                      "version_id": "4734-5p3-20030101",
+                      "status": "verified",
+                      "document_sha256": [
+                        "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd"
+                      ],
+                      "excerpt_ids": [
+                        "4734-5p3",
+                        "4734-69"
+                      ],
+                      "effective_from": "2003-01-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "KİK güncel işlenmiş metninde değişiklik notu bulunmayan üçüncü fıkra; m.69 açık başlangıç tarihi.",
+                      "document_urls": [
+                        "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx"
+                      ]
+                    },
+                    {
+                      "date": "2026-10-13",
+                      "source_id": "TR-4734-5",
+                      "version_id": "4734-5p3-20030101",
+                      "status": "verified",
+                      "document_sha256": [
+                        "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd"
+                      ],
+                      "excerpt_ids": [
+                        "4734-5p3",
+                        "4734-69"
+                      ],
+                      "effective_from": "2003-01-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "KİK güncel işlenmiş metninde değişiklik notu bulunmayan üçüncü fıkra; m.69 açık başlangıç tarihi.",
+                      "document_urls": [
+                        "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx"
+                      ]
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-10",
+                    "2026-10-13"
+                  ],
+                  "reasons": [
+                    "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "4734-5p3",
+                    "document_id": "kik-4734",
+                    "text": "Eşik değerlerin altında kalmak amacıyla mal veya hizmet alımları ile yapım işleri kısımlara bölünemez.",
+                    "text_sha256": "3f95a2d2f96553751ca874fe7ae31cca77514bb4fdc4298bced17d4025fca337",
+                    "locator": {
+                      "kind": "paragraph",
+                      "index": 167
+                    },
+                    "verified": true,
+                    "document_sha256": "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd"
+                  }
+                ],
+                "fact_ids": [
+                  "F6",
+                  "F7",
+                  "F8",
+                  "F9",
+                  "F10"
+                ],
+                "legal_verdict": "not_determined"
+              },
+              {
+                "id": "A5:TR-DT-14",
+                "source_id": "TR-DT-14",
+                "role": "normative_condition",
+                "state": "conditional_concern",
+                "law": "Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ",
+                "article": "14",
+                "url": "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454",
+                "norm_paraphrase": "Fiyat araştırmasında parasal sınırın aşılması halinde ihale yoluna gidilir. İhale usulleriyle karşılanması gereken ihtiyaçlar limite göre bölünemez. Başka idare adına alımda yararlanıcı idarenin limiti esas alınır.",
+                "rule_connection": "İhtiyacın ihale usulüyle karşılanması ve parasal limit için bölünmemesi ilkeleri, ihtiyaç grubu ve yöntem seçimiyle ilişkilidir. Bağımsız ihtiyaçlar ve adına alım yapılan idare ayrıca doğrulanır.",
+                "conditional_application": "Alımların tek ihtiyacın parçaları olduğu ve eşik değerin altında kalma amacı asıl dosyalarla doğrulanırsa bölünme yasağı bakımından aykırılık şüphesi incelenebilir. Tarih yakınlığı ve toplam tutar, amaç unsurunu tek başına kanıtlamaz.",
+                "mapping_limit": "Yalnız m.14/3-5 doğrulandı. Temsil/ağırlama kolu, özel artırılmış limitler ve ihtiyaçların bağımsızlığı ayrıca değerlendirilmelidir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "verified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-10",
+                      "source_id": "TR-DT-14",
+                      "version_id": "dt-14p3-5-20240201",
+                      "status": "verified",
+                      "document_sha256": [
+                        "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                      ],
+                      "excerpt_ids": [
+                        "dt-14p3",
+                        "dt-14p4",
+                        "dt-14p5",
+                        "dt-start"
+                      ],
+                      "effective_from": "2024-02-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "Tebliğ m.22 açık yürürlük tarihi; KİK güncel metninde bu fıkralarda değişiklik yok; değişiklik listesi 23.08.2024 yalnız m.4/1 eklemesini gösterir.",
+                      "document_urls": [
+                        "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454"
+                      ]
+                    },
+                    {
+                      "date": "2026-10-13",
+                      "source_id": "TR-DT-14",
+                      "version_id": "dt-14p3-5-20240201",
+                      "status": "verified",
+                      "document_sha256": [
+                        "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                      ],
+                      "excerpt_ids": [
+                        "dt-14p3",
+                        "dt-14p4",
+                        "dt-14p5",
+                        "dt-start"
+                      ],
+                      "effective_from": "2024-02-01",
+                      "effective_to": null,
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "Tebliğ m.22 açık yürürlük tarihi; KİK güncel metninde bu fıkralarda değişiklik yok; değişiklik listesi 23.08.2024 yalnız m.4/1 eklemesini gösterir.",
+                      "document_urls": [
+                        "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454"
+                      ]
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-10",
+                    "2026-10-13"
+                  ],
+                  "reasons": [
+                    "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "dt-14p3",
+                    "document_id": "kik-dt",
+                    "text": "(3) Parasal limitler dâhilinde yapılacak alımlarda, piyasada yapılan fiyat araştırması sonucunda bu limitlerin aşılacağının tespit edilmesi halinde, ihtiyacın Kanunun ilgili hükümlerine göre ihale yoluyla temin edilmesi gerekir.",
+                    "text_sha256": "c165d9a48163db8fa53607a2cc20031b3a797059ef52ea6574411f6fc629a961",
+                    "locator": {
+                      "kind": "paragraph",
+                      "index": 90
+                    },
+                    "verified": true,
+                    "document_sha256": "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                  },
+                  {
+                    "id": "dt-14p4",
+                    "document_id": "kik-dt",
+                    "text": "(4) Kanunun 18 inci maddesinde öngörülen ihale usulleriyle temin edilmesi gereken ihtiyaçlar, parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünmek suretiyle temin edilemez.",
+                    "text_sha256": "bc2002859ed04ff3aa7db2d2029a07fe15ca93b2896b167813ada8b735b3cc96",
+                    "locator": {
+                      "kind": "paragraph",
+                      "index": 91
+                    },
+                    "verified": true,
+                    "document_sha256": "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                  },
+                  {
+                    "id": "dt-14p5",
+                    "document_id": "kik-dt",
+                    "text": "(5) Alım yapacak idarenin tabi olduğu parasal limit, idarenin büyükşehir belediyesi mücavir alan sınırları içerisinde bulunup bulunmadığına göre belirlenir. Ancak, büyükşehir belediyesi mücavir alan sınırları içerisindeki bir idarenin, büyükşehir belediyesi mücavir alan sınırları dışında olan başka bir idare adına alım yapması durumunda, adına alım yapılan idareler için belirlenen parasal limit uygulanır.",
+                    "text_sha256": "d6198365cd631246e24271225ca67fd31a18a2ab5fa26b6071e5eb66feadc8b9",
+                    "locator": {
+                      "kind": "paragraph",
+                      "index": 92
+                    },
+                    "verified": true,
+                    "document_sha256": "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+                  }
+                ],
+                "fact_ids": [
+                  "F6",
+                  "F7",
+                  "F8",
+                  "F9",
+                  "F10"
+                ],
+                "legal_verdict": "not_determined"
+              },
+              {
+                "id": "A5:TR-LIMIT-22D",
+                "source_id": "TR-LIMIT-22D",
+                "role": "normative_condition",
+                "state": "conditional_concern",
+                "law": "Kamu İhale Tebliğleri · 2025/1 ve 2026/1",
+                "article": "3",
+                "url": "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1541",
+                "norm_paraphrase": "Standart 22/d parasal limitleri 2025 ve 2026 tebliğlerinin yürürlük dönemine ve adına alım yapılan idarenin büyükşehir sınırı içinde olup olmamasına göre seçilir.",
+                "rule_connection": "Yalnız aynı yürürlük dönemi, idare sınıfı, para birimi ve KDV esası doğrulanmış alımların toplamı standart limitle karşılaştırılır. Toplamın aşması bölünme amacını kanıtlamaz.",
+                "conditional_application": "Alımların tek ihtiyacın parçaları olduğu ve eşik değerin altında kalma amacı asıl dosyalarla doğrulanırsa bölünme yasağı bakımından aykırılık şüphesi incelenebilir. Tarih yakınlığı ve toplam tutar, amaç unsurunu tek başına kanıtlamaz.",
+                "mapping_limit": "Temsil/ağırlama koluna, 22/f tıbbi alımlarına, özel artırılmış limitlere, yabancı para veya KDV dahil/bilinmeyen tutara otomatik uygulanmaz.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "verified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-10",
+                      "source_id": "TR-LIMIT-22D",
+                      "version_id": "limit-rule-2026",
+                      "status": "verified",
+                      "document_sha256": [
+                        "3e416b2553a8a78221f65d3715e1fb489094764f867262a0cddd72c4937f3c54"
+                      ],
+                      "excerpt_ids": [
+                        "limit-2026-22d",
+                        "limit-2026-start"
+                      ],
+                      "effective_from": "2026-02-01",
+                      "effective_to": "2027-02-01",
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "Kamu İhale Tebliği m.3/1(d), m.5 ve sonraki yıl tebliğinin güncellemesi.",
+                      "document_urls": [
+                        "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1541"
+                      ]
+                    },
+                    {
+                      "date": "2026-10-13",
+                      "source_id": "TR-LIMIT-22D",
+                      "version_id": "limit-rule-2026",
+                      "status": "verified",
+                      "document_sha256": [
+                        "3e416b2553a8a78221f65d3715e1fb489094764f867262a0cddd72c4937f3c54"
+                      ],
+                      "excerpt_ids": [
+                        "limit-2026-22d",
+                        "limit-2026-start"
+                      ],
+                      "effective_from": "2026-02-01",
+                      "effective_to": "2027-02-01",
+                      "verified_through": "2026-11-01",
+                      "temporal_basis": "Kamu İhale Tebliği m.3/1(d), m.5 ve sonraki yıl tebliğinin güncellemesi.",
+                      "document_urls": [
+                        "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1541"
+                      ]
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-10",
+                    "2026-10-13"
+                  ],
+                  "reasons": [
+                    "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "limit-2026-22d",
+                    "document_id": "kik-limit-2026",
+                    "text": "d) 22 nci maddesinin birinci fıkrasının (d) bendinde belirtilen 800.366,-TL (Sekizyüzbinüçyüzaltmışaltı Türk Lirası) 1.021.827,-TL (Birmilyonyirmibirbinsekizyüzyirmiyedi Türk Lirası), 266.618,-TL (İkiyüzaltmışaltıbinaltıyüzonsekiz Türk Lirası) 340.391,-TL (Üçyüzkırkbinüçyüzdoksanbir Türk Lirası),",
+                    "text_sha256": "a78556d5e31a268510a204ad20bceaa9ce00d879c04b55b77bc5cb589e84a4cd",
+                    "locator": {
+                      "kind": "paragraph",
+                      "index": 19
+                    },
+                    "verified": true,
+                    "document_sha256": "3e416b2553a8a78221f65d3715e1fb489094764f867262a0cddd72c4937f3c54"
+                  }
+                ],
+                "fact_ids": [
+                  "F6",
+                  "F7",
+                  "F8",
+                  "F9",
+                  "F10"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A5:Q1",
+                "text": "Yıllık ihtiyaç planı, bağımsız ihtiyaç gerekçeleri ve istisna belgeleri"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A5:C1",
+                "text": "Bağımsız veya öngörülemeyen ihtiyaçlar olabilir; yakınlık tek başına hukuka aykırılık değildir."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": {
+              "finding_id": "A5",
+              "argument_ids": [
+                "A5:TR-4734-5",
+                "A5:TR-DT-14",
+                "A5:TR-LIMIT-22D"
+              ],
+              "fact_ids": [
+                "F6",
+                "F7",
+                "F8",
+                "F9",
+                "F10"
+              ],
+              "question_ids": [
+                "A5:Q1"
+              ],
+              "counterpoint_ids": [
+                "A5:C1"
+              ],
+              "stance": "conditional_concern"
+            }
+          }
+        ],
+        "legal_validation": false,
+        "semantic_validation": false,
+        "confirmed_violation_count": null,
+        "selection_validation": true,
+        "llm_role": "provision_and_follow_up_selection",
+        "coverage": {
+          "conditional_concern": 1,
+          "context_only": 1,
+          "insufficient_basis": 3,
+          "no_legal_basis": 0
+        },
+        "rationale_sha256": "5648ebecaa60dc166bb170e08a2db00021f2f327cfc4e124b9b4f75c1f647c97"
+      },
+      "actual_posts": 1
+    },
+    {
+      "id": "blocked_5018_only",
+      "analysis_sha256": "e6b4fc797ed45a458f5348cb9667de79e2912cd3b88469e4406c3809d48a0a35",
+      "dossier": {
+        "version": "procurement_reasoning_v1",
+        "analysis_sha256": "e6b4fc797ed45a458f5348cb9667de79e2912cd3b88469e4406c3809d48a0a35",
+        "case_sha256": "e356db123eb0da9d0d756b2e66b27aadd4893ad9a146ad163b6849ffea7ec5ef",
+        "engine_sha256": "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f",
+        "registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+        "rules_sha256": "71a66231b7fd043961fbf1c6d9c73fc39861776f7d8a0475f37e01fe5e142a19",
+        "mode": "no_eligible_basis",
+        "attempts": 0,
+        "failure_code": "no_eligible_basis",
+        "telemetry": null,
+        "entries": [
+          {
+            "finding_id": "A1",
+            "control": "payment_repeat",
+            "state": "insufficient_basis",
+            "observation": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor.",
+            "facts": [
+              {
+                "id": "F1",
+                "label": "Tamamlanmış ayrı banka işlemlerinin toplamı",
+                "value": "24000.00 TRY",
+                "evidence_ids": [
+                  "P1",
+                  "P2",
+                  "I1"
+                ]
+              },
+              {
+                "id": "F2",
+                "label": "Bağlı faturanın toplamı",
+                "value": "12000.00 TRY",
+                "evidence_ids": [
+                  "I1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "P1",
+              "P2",
+              "I1"
+            ],
+            "arguments": [
+              {
+                "id": "A1:TR-5018-33",
+                "source_id": "TR-5018-33",
+                "role": "normative_condition",
+                "state": "insufficient_basis",
+                "law": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+                "article": "33",
+                "url": "https://ms.hmb.gov.tr/uploads/sites/23/2024/07/KAMU-MALI-YONETIMI-VE-KONTROL-KANUNU-1.pdf#page=20",
+                "norm_paraphrase": "Kamu bütçesinden giderin gerçekleştirilmesinde alımın usule uygunluğu, yetkili onay ve gerçekleştirme belgeleri aranır; ödeme hak sahibine yapılır.",
+                "rule_connection": "Fatura tutarı ile ayrı banka işlemlerinin toplamı arasındaki fark, gider belgeleri ve hak sahibine ödeme zincirinin incelenmesini gerektirir. Avans, mahsup ve diğer yükümlülüklere dağıtım sonucu değiştirebilir.",
+                "conditional_application": "Bu hüküm için tarih, kapsam veya somut kanıt dayanağı tamamlanmadı. Aykırılık iddiası bu kaynağa dayandırılmadı; kaynak ve somut belgeler tamamlanmadan bu hüküm uygulanamaz.",
+                "mapping_limit": "Ödeme/teslim uyumsuzluğu inceleme işaretidir. Avans, özel ödeme usulü, kısmi kabul ve kurumun kanun kapsamı ayrıca incelenir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "unverified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-12",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    },
+                    {
+                      "date": "2026-10-15",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    },
+                    {
+                      "date": "2026-10-16",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-12",
+                    "2026-10-15",
+                    "2026-10-16"
+                  ],
+                  "reasons": [
+                    "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "5018-33p1-snapshot",
+                    "document_id": "hmb-5018-2024",
+                    "text": "Madde 33- Bütçelerden bir giderin yapılabilmesi için iş, mal veya hizmetin belirlenmiş usul ve esaslara uygun olarak alındığının veya gerçekleştirildiğinin, görevlendirilmiş kişi veya komisyonlarca onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir. (Değişik son cümle: 22/12/2005-5436/10 md.) Giderlerin gerçekleştirilmesi; harcama yetkililerince belirlenen görevli tarafından düzenlenen ödeme emri belgesinin harcama yetkilisince imzalanması ve tutarın hak sahibine ödenmesiyle tamamlanır.",
+                    "text_sha256": "d679f9221e1efd58d0fcacefad2ebfbe0d4f7f8e6c349fc4b0d06bd6bccf6618",
+                    "locator": {
+                      "kind": "pdf_page_fragment",
+                      "page": 20
+                    },
+                    "verified": true,
+                    "document_sha256": "23f7454a5652b5a8acb2b9257c28942dd0d3260bc06632c216ca88e1e5149a63"
+                  }
+                ],
+                "fact_ids": [
+                  "F1",
+                  "F2"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A1:Q1",
+                "text": "Avans, iade, mahsup, diğer faturalara dağıtım ve hak sahibi doğrulaması"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A1:C1",
+                "text": "Belgeli avans veya farklı yükümlülüklere ait dağıtım olabilir; tekrar ödeme kesinleşmedi."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": null
+          },
+          {
+            "finding_id": "A2",
+            "control": "acceptance_before_payment",
+            "state": "insufficient_basis",
+            "observation": "Tam olduğu bildirilen belgelerde ödeme tarihine kadar olumlu kabul kaydı bulunmuyor.",
+            "facts": [
+              {
+                "id": "F3",
+                "label": "Kabul belgesiyle eşleştirilecek ödeme tarihi",
+                "value": "2026-10-15",
+                "evidence_ids": [
+                  "P1",
+                  "I1",
+                  "O1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "P1",
+              "I1",
+              "O1"
+            ],
+            "arguments": [
+              {
+                "id": "A2:TR-5018-33",
+                "source_id": "TR-5018-33",
+                "role": "normative_condition",
+                "state": "insufficient_basis",
+                "law": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+                "article": "33",
+                "url": "https://ms.hmb.gov.tr/uploads/sites/23/2024/07/KAMU-MALI-YONETIMI-VE-KONTROL-KANUNU-1.pdf#page=20",
+                "norm_paraphrase": "Kamu bütçesinden giderin gerçekleştirilmesinde alımın usule uygunluğu, yetkili onay ve gerçekleştirme belgeleri aranır; ödeme hak sahibine yapılır.",
+                "rule_connection": "Ödeme tarihine kadarki teslim ve kabul dayanağı, giderin gerçekleştirilmesi belgeleriyle ilişkilidir. Avans, özel ödeme usulü ve eksik aktarım olasılığı doğrulanmadan belge yokluğu ihlal sayılmaz.",
+                "conditional_application": "Bu hüküm için tarih, kapsam veya somut kanıt dayanağı tamamlanmadı. Aykırılık iddiası bu kaynağa dayandırılmadı; kaynak ve somut belgeler tamamlanmadan bu hüküm uygulanamaz.",
+                "mapping_limit": "Ödeme/teslim uyumsuzluğu inceleme işaretidir. Avans, özel ödeme usulü, kısmi kabul ve kurumun kanun kapsamı ayrıca incelenir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "unverified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-15",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-15"
+                  ],
+                  "reasons": [
+                    "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "5018-33p1-snapshot",
+                    "document_id": "hmb-5018-2024",
+                    "text": "Madde 33- Bütçelerden bir giderin yapılabilmesi için iş, mal veya hizmetin belirlenmiş usul ve esaslara uygun olarak alındığının veya gerçekleştirildiğinin, görevlendirilmiş kişi veya komisyonlarca onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir. (Değişik son cümle: 22/12/2005-5436/10 md.) Giderlerin gerçekleştirilmesi; harcama yetkililerince belirlenen görevli tarafından düzenlenen ödeme emri belgesinin harcama yetkilisince imzalanması ve tutarın hak sahibine ödenmesiyle tamamlanır.",
+                    "text_sha256": "d679f9221e1efd58d0fcacefad2ebfbe0d4f7f8e6c349fc4b0d06bd6bccf6618",
+                    "locator": {
+                      "kind": "pdf_page_fragment",
+                      "page": 20
+                    },
+                    "verified": true,
+                    "document_sha256": "23f7454a5652b5a8acb2b9257c28942dd0d3260bc06632c216ca88e1e5149a63"
+                  }
+                ],
+                "fact_ids": [
+                  "F3"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A2:Q1",
+                "text": "Ödeme usulü, tam kabul tutanağı ve yetkili onay"
+              },
+              {
+                "id": "A2:Q2",
+                "text": "Sipariş toplamına/kalemine göre kısmi kabul kapsamı"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A2:C1",
+                "text": "Özel ödeme usulü veya bildirilen veri tamlığında hata olabilir."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": null
+          },
+          {
+            "finding_id": "A3",
+            "control": "acceptance_before_payment",
+            "state": "insufficient_basis",
+            "observation": "Tam olduğu bildirilen belgelerde ödeme tarihine kadar olumlu kabul kaydı bulunmuyor.",
+            "facts": [
+              {
+                "id": "F4",
+                "label": "Kabul belgesiyle eşleştirilecek ödeme tarihi",
+                "value": "2026-10-16",
+                "evidence_ids": [
+                  "P2",
+                  "I1",
+                  "O1"
+                ]
+              }
+            ],
+            "evidence_ids": [
+              "P2",
+              "I1",
+              "O1"
+            ],
+            "arguments": [
+              {
+                "id": "A3:TR-5018-33",
+                "source_id": "TR-5018-33",
+                "role": "normative_condition",
+                "state": "insufficient_basis",
+                "law": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+                "article": "33",
+                "url": "https://ms.hmb.gov.tr/uploads/sites/23/2024/07/KAMU-MALI-YONETIMI-VE-KONTROL-KANUNU-1.pdf#page=20",
+                "norm_paraphrase": "Kamu bütçesinden giderin gerçekleştirilmesinde alımın usule uygunluğu, yetkili onay ve gerçekleştirme belgeleri aranır; ödeme hak sahibine yapılır.",
+                "rule_connection": "Ödeme tarihine kadarki teslim ve kabul dayanağı, giderin gerçekleştirilmesi belgeleriyle ilişkilidir. Avans, özel ödeme usulü ve eksik aktarım olasılığı doğrulanmadan belge yokluğu ihlal sayılmaz.",
+                "conditional_application": "Bu hüküm için tarih, kapsam veya somut kanıt dayanağı tamamlanmadı. Aykırılık iddiası bu kaynağa dayandırılmadı; kaynak ve somut belgeler tamamlanmadan bu hüküm uygulanamaz.",
+                "mapping_limit": "Ödeme/teslim uyumsuzluğu inceleme işaretidir. Avans, özel ödeme usulü, kısmi kabul ve kurumun kanun kapsamı ayrıca incelenir.",
+                "applicability": {
+                  "eligibility": "candidate",
+                  "temporal_status": "unverified",
+                  "date_resolutions": [
+                    {
+                      "date": "2026-10-16",
+                      "source_id": "TR-5018-33",
+                      "version_id": null,
+                      "status": "not_verified",
+                      "document_sha256": [],
+                      "excerpt_ids": [],
+                      "effective_from": null,
+                      "effective_to": null
+                    }
+                  ],
+                  "transaction_dates": [
+                    "2026-10-16"
+                  ],
+                  "reasons": [
+                    "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+                    "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+                  ],
+                  "legal_conclusion_allowed": false
+                },
+                "source_excerpts": [
+                  {
+                    "id": "5018-33p1-snapshot",
+                    "document_id": "hmb-5018-2024",
+                    "text": "Madde 33- Bütçelerden bir giderin yapılabilmesi için iş, mal veya hizmetin belirlenmiş usul ve esaslara uygun olarak alındığının veya gerçekleştirildiğinin, görevlendirilmiş kişi veya komisyonlarca onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir. (Değişik son cümle: 22/12/2005-5436/10 md.) Giderlerin gerçekleştirilmesi; harcama yetkililerince belirlenen görevli tarafından düzenlenen ödeme emri belgesinin harcama yetkilisince imzalanması ve tutarın hak sahibine ödenmesiyle tamamlanır.",
+                    "text_sha256": "d679f9221e1efd58d0fcacefad2ebfbe0d4f7f8e6c349fc4b0d06bd6bccf6618",
+                    "locator": {
+                      "kind": "pdf_page_fragment",
+                      "page": 20
+                    },
+                    "verified": true,
+                    "document_sha256": "23f7454a5652b5a8acb2b9257c28942dd0d3260bc06632c216ca88e1e5149a63"
+                  }
+                ],
+                "fact_ids": [
+                  "F4"
+                ],
+                "legal_verdict": "not_determined"
+              }
+            ],
+            "questions": [
+              {
+                "id": "A3:Q1",
+                "text": "Ödeme usulü, tam kabul tutanağı ve yetkili onay"
+              },
+              {
+                "id": "A3:Q2",
+                "text": "Sipariş toplamına/kalemine göre kısmi kabul kapsamı"
+              }
+            ],
+            "counterpoints": [
+              {
+                "id": "A3:C1",
+                "text": "Özel ödeme usulü veya bildirilen veri tamlığında hata olabilir."
+              }
+            ],
+            "unmapped_reason": null,
+            "legal_verdict": "not_determined",
+            "selection": null
+          }
+        ],
+        "legal_validation": false,
+        "semantic_validation": false,
+        "confirmed_violation_count": null,
+        "selection_validation": true,
+        "llm_role": "provision_and_follow_up_selection",
+        "coverage": {
+          "conditional_concern": 0,
+          "context_only": 0,
+          "insufficient_basis": 3,
+          "no_legal_basis": 0
+        },
+        "rationale_sha256": "3ae987f51d4af828fa9de8db07df659405bbe55b03bb4c6265b76b3fab8a4715"
+      },
+      "actual_posts": 0
+    }
+  ],
+  "actual_model_posts": 3,
+  "accepted_selection_cases": 3,
+  "fallback_cases": 0,
+  "no_call_cases": 1,
+  "legal_validation": false,
+  "semantic_validation": false,
+  "contract_acceptance_is_not_legal_accuracy": true
+}

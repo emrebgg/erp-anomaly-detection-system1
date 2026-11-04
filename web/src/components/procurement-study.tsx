@@ -1,0 +1,27 @@
+import { Download } from 'lucide-react'
+import type { ApiState } from '@/hooks/use-api'
+import { isProcurementStudy } from '@/lib/procurement-study'
+import { Button } from '@/components/ui/button'
+
+const number = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 })
+const predicted = (matrix: Record<string, Record<string, number>>, status: string) => Object.values(matrix).reduce((n, row) => n+row[status], 0)
+
+export function ProcurementStudy({ state }: { state: ApiState<unknown> }) {
+  const data = !state.loading && !state.error && isProcurementStudy(state.data) ? state.data : undefined
+  return <section aria-labelledby="stress-study-title" className="rounded-xl border bg-card p-5 sm:p-6" data-testid="procurement-study">
+    <h2 id="stress-study-title" className="text-base font-semibold">Genişletilmiş satın alma deneyi</h2>
+    <p className="mt-2 text-xs leading-6 text-muted-foreground">Geliştiricinin oluşturduğu sentetik stres veri seti. Bağımsız uzman sınaması veya gerçek hastane başarısı değildir.</p>
+    {!data ? <p className="mt-4 text-sm text-muted-foreground">{state.loading ? 'Deney dosyaları ve sürümü kontrol ediliyor…' : 'Bu sürümle eşleşen deney raporu doğrulanamadı.'}</p> : <div className="mt-5 space-y-5" data-testid="procurement-study-results">
+      {data.archived === true ? <p role="note" className="rounded-lg border p-3 text-sm">Arşiv motoru ve kaynaklarıyla ölçülmüş deney. Sonuçlar yeni motor veya güncellenen 5018 dayanağı için başarı ölçümü değildir.</p> : null}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-lg border p-4"><strong className="text-2xl tabular-nums">{number(data.cases)}</strong><p className="mt-1 text-xs text-muted-foreground">Sentetik vaka · {number(data.groups)} ilişkili grup</p></div>
+        <div className="rounded-lg border p-4"><strong className="text-2xl tabular-nums">{number(data.operational.passed)}/{number(data.operational.checks)}</strong><p className="mt-1 text-xs text-muted-foreground">Odak kontrolde beklenen davranış</p></div>
+        <div className="rounded-lg border p-4"><strong className="text-2xl tabular-nums">{number(data.operational.abstained)}</strong><p className="mt-1 text-xs text-muted-foreground">Değerlendirilemeyen · alarm yok sayılmadı</p></div>
+      </div>
+      <div className="overflow-x-auto rounded-lg border"><table className="w-full text-left text-xs"><caption className="sr-only">Anomali ailelerine göre sentetik senaryo sonuçları</caption><thead className="bg-muted/40"><tr><th className="p-3 font-medium">Kontrol ailesi</th><th className="p-3 font-medium">Beklenti</th><th className="p-3 font-medium">Aday</th><th className="p-3 font-medium">İşaret yok</th><th className="p-3 font-medium">Değerlendirilemedi</th></tr></thead><tbody>{data.families.map(f => <tr key={f.id} className="border-t"><th scope="row" className="p-3 font-normal">{f.title}</th><td className="p-3 tabular-nums">{f.passed}/{f.checks}</td><td className="p-3 tabular-nums">{predicted(f.confusion, 'review_candidate')}</td><td className="p-3 tabular-nums">{predicted(f.confusion, 'no_signal')}</td><td className="p-3 tabular-nums">{f.abstained}</td></tr>)}</tbody></table></div>
+      <p className="text-xs leading-6 text-muted-foreground">Kaynak/tarih/kapsam beklentisi: {data.source_policy.passed}/{data.source_policy.checks}. Kayıt sırası ve serbest metindeki talimatlara karşı davranış: {data.invariance.passed}/{data.invariance.checks}. Değerlendirilemeyen toplamı kanıt eksikliğini ve açık kapsam dışı beyanı kapsar; ayrıntı dosyada korunur. Aynı senaryonun sürümleri ilişkili gruptadır; bağımsız örnek sayısı gibi yorumlanmaz. Yanlış aday: {data.operational.false_positive}; kaçırılan aday: {data.operational.false_negative}. Bunlar yalnız önceden yazılmış sentetik beklentilere göredir.</p>
+      <div className="rounded-lg border bg-muted/20 p-4" data-testid="procurement-study-llm"><h3 className="text-sm font-semibold">Yerel LLM davranış deneyi</h3>{data.llm.executed ? <><p className="mt-2 text-sm leading-7">{data.llm.selected_cases} örnek · {data.llm.attempts} gerçek çağrı · {data.llm.accepted} atıf/biçim kontrolünden geçen taslak · {data.llm.fallback} kaynak özetine dönüş · {data.llm.not_called} çağrısız sonuç</p><p className="mt-2 text-xs leading-6 text-muted-foreground">{data.llm.model}. {data.llm.latency.median_seconds !== null && `Ortanca süre ${number(data.llm.latency.median_seconds)} saniye; model yüklemesi ve doğrulaması dahil. `}Çağrısız sonuç, açıklanacak bulgu bulunmaması veya çağrı öncesi sınır nedeniyle oluşabilir. Geçen taslak sayısı hukuki doğruluk oranı değildir; uzman puanlaması yapılmadı.</p>{Object.keys(data.llm.failures).length > 0 && <details className="mt-3 text-xs"><summary className="cursor-pointer">Dönüş nedenleri</summary><ul className="mt-2 space-y-1">{Object.entries(data.llm.failures).map(([code, n]) => <li key={code}>{code}: {n}</li>)}</ul></details>}</> : <p className="mt-2 text-xs text-muted-foreground">Bu deney paketinde gerçek LLM koşusu henüz yapılmadı.</p>}</div>
+      <div className="flex flex-wrap gap-2 print:hidden">{[['inputs', 'Veri seti'], ['answers', 'Ayrı cevap anahtarı'], ['controls', 'Kontrol raporu'], ['llm', 'LLM deneyi ve boş uzman alanları']].map(([kind, label]) => <Button key={kind} variant="outline" size="sm" asChild><a href={`/api/procurement-legal/study/files/${kind}`} download><Download />{label}</a></Button>)}</div>
+    </div>}
+  </section>
+}

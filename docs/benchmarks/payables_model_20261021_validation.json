@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-21",
+  "version": "payables_model_v1",
+  "pytest": {
+    "passed": 26,
+    "failed": 0,
+    "files": [
+      "tests/test_payables_model.py",
+      "tests/test_payables_model_service.py",
+      "tests/test_payables_pilot.py",
+      "tests/test_review_mode.py"
+    ],
+    "runtime_note": "Completed on the same workspace outside Windows sandbox because sandbox socketpair prevents TestClient startup."
+  },
+  "frontend": {
+    "typescript_and_production_build": "passed",
+    "lint": "passed_with_three_existing_fast_refresh_warnings",
+    "existing_warning_files": [
+      "web/src/components/ui/badge.tsx",
+      "web/src/components/ui/button.tsx",
+      "web/src/components/ui/tabs.tsx"
+    ]
+  },
+  "browser": {
+    "actual_edge": true,
+    "desktop": true,
+    "mobile_width": 390,
+    "mobile_overflow": false,
+    "predicted_family_filter": true,
+    "false_negative_filter": true,
+    "source_switch": true,
+    "native_multiclass_shap_verified": true,
+    "system2_packet_contains_no_answers": true,
+    "system2_not_executed": true,
+    "invalid_report_hidden": true,
+    "api_writes": 0,
+    "page_errors": [],
+    "desktop_width": 1440,
+    "script": "web/e2e/smoke-payables-model.cjs",
+    "screenshots": "output/playwright/payables-model/",
+    "visual_inspection": "desktop and mobile screenshots inspected; tables scroll within their containers"
+  },
+  "research": {
+    "fit_count": 9,
+    "training_rows": 366750,
+    "fresh_calibration_records": 204500,
+    "unique_test_records": 204500,
+    "fresh_test_worlds": 4,
+    "model_predicts_family": true,
+    "test_probabilities_locked_before_label_evaluation": true,
+    "published_metadata_and_registered_code_verified": true,
+    "all_38_published_local_artifacts_hash_verified": true,
+    "source_tables_integrity_checked_on_case_access": true,
+    "target_gate_met": false,
+    "acceptance_met": false,
+    "ap_delta_vs_hgb": -0.01433380651083041,
+    "synthetic_only": true,
+    "system2_used": false,
+    "real_data_or_expert_required_for_this_experiment": false,
+    "real_company_validated": false,
+    "legal_validation": false,
+    "promoted": false,
+    "plan_sha256": "b5327930dcffa951748830c069e98d6afaa471dd502e7e532703270802ba0f5c",
+    "freeze_sha256": "50b7d357b90ad032139246e8d7e03a88093f0a8e69192e6e102901fbfc58eba4",
+    "prediction_lock_sha256": "f06bc2dd2155f5bdcfd2c87cffc8a1b4c2d3ba52c2fad64ee40d71bfb979956f"
+  },
+  "worker": {
+    "job_id": "236c1ef0cd004a5baf941df2545d0cb0",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "status": "completed",
+    "reported_cost_usd": 0,
+    "public_sources_only": true,
+    "parent_verified": "Pinned public README confirms synthetic scope, case-scoped limits and evaluator-only answers. Numerical results from the worker were not used as project metrics."
+  },
+  "runtime_sha256": {
+    "payables_model/service.py": "b093dce400e1e1852c008969d16578d8f75c5a05e91702cf77b9ba6de6d9cc0c",
+    "payables_model/evidence.py": "93a4989f2fe6c45143522d4a4e3b62a6ba25a1e5f8718dfe663798a9139887b6",
+    "web/src/components/payables-model-results.tsx": "f073bf8b9a0e212e0086aeb7ba3ac0514077d92d9cd05577640b506cf9347d96",
+    "web/src/pages/payables-pilot.tsx": "93dc1eaa42ef7b1c452047d0e9aae0e5f0977575a1adeafbb0b0e06b0444e152",
+    "web/e2e/smoke-payables-model.cjs": "7a471a3e1c1e8903b3d8df86e06a6893f6ee6a429aaca357037780f914fd712b"
+  }
+}

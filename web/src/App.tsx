@@ -11,6 +11,12 @@ import { useApi } from '@/hooks/use-api'
 const DashboardPage = lazy(() => import('@/pages/dashboard').then((module) => ({ default: module.DashboardPage })))
 const EntryDetailPage = lazy(() => import('@/pages/entry-detail').then((module) => ({ default: module.EntryDetailPage })))
 const LegislationPage = lazy(() => import('@/pages/legislation').then((module) => ({ default: module.LegislationPage })))
+const ProcurementReviewPage = lazy(() => import('@/pages/procurement-review').then((module) => ({ default: module.ProcurementReviewPage })))
+const ProcurementSourcesPage = lazy(() => import('@/pages/procurement-sources').then((module) => ({ default: module.ProcurementSourcesPage })))
+const ResearchHubPage = lazy(() => import('@/pages/research-hub').then((module) => ({ default: module.ResearchHubPage })))
+const ProcurementDataPage = lazy(() => import('@/pages/procurement-data').then((module) => ({ default: module.ProcurementDataPage })))
+const ProcurementHomePage = lazy(() => import('@/pages/procurement-home').then((module) => ({ default: module.ProcurementHomePage })))
+const ProcurementProjectPage = lazy(() => import('@/pages/procurement-project').then((module) => ({ default: module.ProcurementProjectPage })))
 const ReportsPage = lazy(() => import('@/pages/reports').then((module) => ({ default: module.ReportsPage })))
 const ReviewQueuePage = lazy(() => import('@/pages/review-queue').then((module) => ({ default: module.ReviewQueuePage })))
 const TransactionsPage = lazy(() => import('@/pages/transactions').then((module) => ({ default: module.TransactionsPage })))
@@ -31,6 +37,16 @@ const CardPaymentsPage = lazy(() => import('@/pages/card-payments').then((module
 const IeeeCisPage = lazy(() => import('@/pages/ieee-cis').then((module) => ({ default: module.IeeeCisPage })))
 const ResearchComparisonPage = lazy(() => import('@/pages/research-comparison').then((module) => ({ default: module.ResearchComparisonPage })))
 const SalesAuditPage = lazy(() => import('@/pages/sales-audit').then((module) => ({ default: module.SalesAuditPage })))
+const PayablesPilotPage = lazy(() => import('@/pages/payables-pilot').then((module) => ({ default: module.PayablesPilotPage })))
+const LocalApplication = lazy(() => import('@/pages/local-application').then(module => ({ default: module.LocalApplication })))
+
+function ApplicationProfile() {
+  const state = useApi<{ mode: 'local' | 'research'; version: number }>('/api/client-profile')
+  if (state.loading) return <main className="mx-auto max-w-2xl p-6"><LoadingBlock rows={5} /></main>
+  if (state.error || !state.data || !['local', 'research'].includes(state.data.mode) || state.data.version !== 1) return <main className="mx-auto max-w-2xl p-6"><ErrorBlock error={state.error || new Error('Uygulama bağlantısı doğrulanamadı. Başlatma dosyasını yeniden açın.')} onRetry={state.reload} /></main>
+  const localMode = state.data.mode === 'local'
+  return <AppProvider localMode={localMode}><TooltipProvider><Suspense fallback={<main className="p-6"><LoadingBlock rows={5} /></main>}>{localMode ? <LocalApplication /> : <Pages />}</Suspense></TooltipProvider></AppProvider>
+}
 
 function Pages() {
   const { metaError, meta, reloadMeta } = useApp()
@@ -41,7 +57,7 @@ function Pages() {
     return <Navigate to="/uzman-incelemesi" replace />
   }
   // Real process/sales analyses have their own source and model artifacts.
-  if (metaError && !meta && !independentRealData) {
+  if (metaError && !meta && !independentRealData && !['/fatura-odeme', '/synb2b-sonuclar', '/mevzuat', '/satin-alma-inceleme', '/veri-kaynaklari', '/arastirma', '/arastirma/mevzuat-plani', '/proje-ozeti'].includes(location.pathname)) {
     return (
       <main className="mx-auto max-w-2xl p-6">
         <ErrorBlock error={metaError} onRetry={reloadMeta} />
@@ -52,7 +68,9 @@ function Pages() {
     <Suspense fallback={<main className="mx-auto w-full max-w-2xl p-6"><LoadingBlock rows={6} /></main>}>
       <Routes>
         <Route element={<AppShell />}>
-          <Route index element={<InvoiceOverviewPage />} />
+          <Route index element={<ProcurementHomePage />} />
+          <Route path="fatura-odeme" element={<PayablesPilotPage />} />
+          <Route path="synb2b-sonuclar" element={<InvoiceOverviewPage />} />
           <Route path="synb2b-inceleme" element={<InvoiceExplorerPage />} />
           <Route path="fatura-denemesi" element={<InvoicePlaygroundPage />} />
           <Route path="arastirma/genel-bakis" element={<DashboardPage />} />
@@ -73,7 +91,12 @@ function Pages() {
           <Route path="satis-denetimi" element={<SalesAuditPage />} />
           <Route path="inceleme" element={<ReviewQueuePage />} />
           <Route path="inceleme/:entryId" element={<EntryDetailPage />} />
-          <Route path="mevzuat" element={<LegislationPage />} />
+          <Route path="mevzuat" element={<ProcurementSourcesPage />} />
+          <Route path="arastirma/mevzuat-plani" element={<LegislationPage />} />
+          <Route path="arastirma" element={<ResearchHubPage />} />
+          <Route path="satin-alma-inceleme" element={<ProcurementReviewPage />} />
+          <Route path="veri-kaynaklari" element={<ProcurementDataPage />} />
+          <Route path="proje-ozeti" element={<ProcurementProjectPage />} />
           <Route path="raporlar" element={<ReportsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
@@ -85,11 +108,7 @@ function Pages() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppProvider>
-        <TooltipProvider>
-          <Pages />
-        </TooltipProvider>
-      </AppProvider>
+      <ApplicationProfile />
     </BrowserRouter>
   )
 }

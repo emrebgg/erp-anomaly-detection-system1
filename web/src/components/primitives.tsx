@@ -126,10 +126,10 @@ export function ErrorBlock({ error, onRetry }: { error: Error; onRetry?: () => v
   return (
     <Alert variant="destructive">
       <CircleAlert />
-      <AlertTitle>{missing ? 'Model dosyaları bu makinede yok' : 'Veri alınamadı'}</AlertTitle>
+      <AlertTitle>{missing ? 'Veri kaynağı kullanılamıyor' : 'Veri alınamadı'}</AlertTitle>
       <AlertDescription>
         <p>{error.message}</p>
-        {!missing && <p>API sunucusunun çalıştığını kontrol edin (run_web.ps1).</p>}
+        {!missing && <p>Bağlantıyı kontrol edin ve yeniden deneyin.</p>}
         {onRetry && (
           <Button variant="outline" size="sm" className="mt-2" onClick={onRetry}>
             Yeniden dene

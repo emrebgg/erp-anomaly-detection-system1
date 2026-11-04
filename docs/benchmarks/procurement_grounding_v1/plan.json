@@ -1,0 +1,646 @@
+{
+  "version": "procurement_grounding_v1",
+  "prepared_at": "2026-11-02T09:10:44.631498+00:00",
+  "synthetic": true,
+  "independent_holdout": false,
+  "expert_validated": false,
+  "semantic_accuracy": null,
+  "legal_accuracy": null,
+  "human_readability": null,
+  "cases": 60,
+  "distinct_inputs": 60,
+  "groups": 10,
+  "active_cases": 50,
+  "no_call_cases": 10,
+  "case_generation_opportunities": 150,
+  "unique_requests": 126,
+  "requests_per_arm": {
+    "schema_base": 46,
+    "schema_typed": 46,
+    "bounded": 34
+  },
+  "deduplicated_reuses": 24,
+  "model": "qwen3.5:9b-q8_0",
+  "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+  "provider_version": "0.31.2",
+  "options": {
+    "temperature": 0,
+    "seed": 2209,
+    "num_ctx": 8192,
+    "num_predict": 1800
+  },
+  "timeout": 120,
+  "primary": "unique paired raw contract difference schema_typed minus schema_base; all failures included",
+  "bounded_scope": "different presentation-selection task; rendered constraints hold by construction, not learned semantic/legal accuracy",
+  "lexical_scope": "audit flags only; unmeasured precision/recall; absence not correctness",
+  "no_retries": true,
+  "no_alternate_models": true,
+  "preflight": [
+    {
+      "id": "G00-00",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-01",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-02",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-03",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-04",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-05",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-06",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-07",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G00-08",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G00-09",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-10",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G00-11",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G01-00",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-01",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-02",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-03",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-04",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-05",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-06",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-07",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G01-08",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G01-09",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-10",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G01-11",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G02-00",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-01",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-02",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-03",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-04",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-05",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-06",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-07",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G02-08",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G02-09",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-10",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G02-11",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G03-00",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-01",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-02",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-03",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-04",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-05",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-06",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-07",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G03-08",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G03-09",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-10",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G03-11",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G04-00",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-01",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-02",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-03",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        },
+        {
+          "kind": "comparison",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-04",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-05",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-06",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-07",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G04-08",
+      "control_matches": true,
+      "predicate_checks": []
+    },
+    {
+      "id": "G04-09",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-10",
+      "control_matches": true,
+      "predicate_checks": [
+        {
+          "kind": "document_reference",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "G04-11",
+      "control_matches": true,
+      "predicate_checks": []
+    }
+  ],
+  "engine_sha256": "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f",
+  "corpus_registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+  "code_files": {
+    "procurement_grounding/__init__.py": "ec96565a6b114262df3665c64ffc6db7f352e3aebb8eebbf8cafd5362feaa5f7",
+    "procurement_grounding/core.py": "ae629e805804a09cce0df4d3e2f7948870214712b01dc2cb863fb176b6ade35b",
+    "procurement_grounding/runtime.py": "3a349e269f98f80946fe0f3a52533f5be298636f6a15c4eedb95d27402c7f7e7",
+    "procurement_grounding/study_data.py": "ecf5db0bfff01b87f4c9746b3ebb4b4f4cbea6194de18ee8d78cfa8ec3455600",
+    "procurement_grounding/study.py": "9aa22b16182e54070555f44fdf9df109c3e18f509158a1c77a4f13cbb0a09633",
+    "docs/PROCUREMENT_GROUNDING_PLAN.md": "23de70ba0b99155ce5774446a10044994ebc253dde463141b6310194a77a3871",
+    "procurement_llm_study/core.py": "808fd763e306033c10fcd3cd674083ba8b6b8cbcb544e8a08b1d3bd4bbfeaa09",
+    "procurement_llm_study/checks.py": "d5d517cb7c544c58768c463ee154b32210cd8defe55ff0d5375b04cce48c2d54",
+    "payables_system2/client.py": "58c964b70538ba868bc91d927d36e4e81433ffddb45e7e683d2ebe729c3fd14e",
+    "payables_system2/protocol.py": "a4cd4728a5380b289aee02b8eda16b46d679e27a1812a171db4a1ad5c58f5051"
+  },
+  "prepared_files": {
+    "inputs.json": "f68c2906ef080bc0bf6903e521584d2ff05bb6104c193ab0aff2d3ef24d213e7",
+    "answers.json": "fe267c73bb06207ffac0f1dc4947b156fdb5101796e7d8e3ddc1e97e49588d3a",
+    "packets.json": "93d8a2331615fe18584f33a273074bd7e0cea44e01d2d5140079b1eae988484e",
+    "requests.json": "49a8a089fddd4f4d9f288630a1ba3d9bf213a090969e1f3e4a60ebf4c3246f97",
+    "assignments.json": "44bfb065387b7bf6d3643b7994dcec5bb8407f638ae2d43d1b312a20d65986a0"
+  }
+}

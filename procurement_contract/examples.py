@@ -1,0 +1,20 @@
+def example():
+    conditions = {'unforeseen_necessity': 'met', 'within_original_project': 'met',
+                  'inseparable': 'met', 'same_contractor': 'met', 'conditions_reference': 'GEREKCE-01'}
+    return {'format': 'procurement_contract_v1', 'provider': 'template',
+            'context': {'country': 'TR', 'institution_type': 'public_hospital', 'procurement_scope': 'included',
+                        'budget_scope': 'unknown', 'scope_reference': 'SENTETIK-KAPSAM-4734',
+                        'audit_date': '2026-11-03', 'data_origin': 'synthetic_demo'},
+            'contracts': [{'id': 'ORNEK-SOZ-01', 'contract_date': '2026-09-01', 'reference': 'SOZLESME-01',
+                           'contract_scope': 'included', 'scope_reference': 'SENTETIK-KAPSAM-4735',
+                           'procurement_method': 'tender', 'subject': 'goods', 'pricing': 'unit_price',
+                           'amount': '1000000.00', 'currency': 'TRY',
+                           'amount_basis': 'original_contract_prices_excluding_vat', 'special_regime': 'none_declared',
+                           'increases_complete': True, 'transfer_documents_complete': True,
+                           'increases': [{'id': 'ARTIS-01', 'decision_date': '2026-09-15', 'amount': '120000.00',
+                                          'currency': 'TRY', 'status': 'approved', 'reference': 'ARTIS-KARAR-01', **conditions},
+                                         {'id': 'ARTIS-02', 'decision_date': '2026-10-15', 'amount': '100000.00',
+                                          'currency': 'TRY', 'status': 'approved', 'reference': 'ARTIS-KARAR-02', **conditions}],
+                           'transfers': [{'id': 'DEVIR-01', 'transfer_date': '2026-10-20', 'reference': 'DEVIR-01',
+                                          'written_permission': 'not_met', 'permission_reference': '', 'compulsory_reason': 'met',
+                                          'initial_tender_qualifications': 'met', 'conditions_reference': 'DEVIR-DOSYASI-01'}]}]}

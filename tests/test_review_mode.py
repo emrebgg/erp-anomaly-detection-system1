@@ -34,6 +34,10 @@ def test_guard_allows_health_review_api_and_reviewer_shell():
     def mode():
         return {"review_only": True}
 
+    @app.get("/api/client-profile")
+    def profile():
+        return {"mode": "research", "version": 1}
+
     @app.get("/api/expert-review/sample")
     def sample():
         return {"items": []}
@@ -52,6 +56,7 @@ def test_guard_allows_health_review_api_and_reviewer_shell():
 
     client = TestClient(ReviewOnlyGuard(app, enabled=True))
     assert client.get("/api/health").status_code == 200
+    assert client.get("/api/client-profile").json() == {"mode": "research", "version": 1}
     assert client.get("/api/expert-review/mode").json() == {"review_only": True}
     assert client.get("/api/expert-review/sample").status_code == 200
     assert client.get("/").status_code == 200

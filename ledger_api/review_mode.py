@@ -31,7 +31,7 @@ class ReviewOnlyGuard:
             return
 
         path = scope.get("path", "/")
-        if path == "/api/health" or any(path.startswith(prefix) for prefix in self._API_ALLOW):
+        if path in ("/api/health", "/api/client-profile") or any(path.startswith(prefix) for prefix in self._API_ALLOW):
             await self.app(scope, receive, send)
             return
         if path.startswith("/api/") or path == "/api":

@@ -1,4 +1,148 @@
-# Toplantı rehberi · satış faturası pilotu
+# Toplantı rehberi · ERP / hastane satın alma süreçleri
+
+## En son ek: hesaplanan olgudan kanıta bağlı açıklama
+
+Güncel dosyalar: [üç sayfalık toplantı PDF'si](output/pdf/tez-kanita-bagli-aciklama-2026-11-02.pdf), [tek indirme paketi](output/meeting/tez-kanita-bagli-aciklama-2026-11-02.zip). Önce bu eki kullanın; önceki PDF'ler kendi deney anlık görüntüleridir.
+
+Son kaynak eki: [5018 m.33 denetimi](docs/5018_SOURCE_AUDIT.md). Seçili 2005 değişiklik bağlantısı ve HMB nüshası eşleşmesi kayda alındı; bu, 2026 güncellik zincirinin tamamlandığı anlamına gelmiyor. Madde yeni dayanak olarak etkinleştirilmedi. Ham resmî dosyalar ve dört denetim testi de pakette.
+
+[Canlı incelemede](http://127.0.0.1:8775/satin-alma-inceleme) bir kayıt grubunu inceleyip sonuçlardaki “Kanıta bağlı açıklama” panelini açın. Varsayılan model çağırmadan ölçü ve belge referansı ayrımını gösterir. İstenirse model yalnız izinli sunumu seçer. Sonucu indirip hangi incelemeye ait olduğunu koruyabilirsiniz.
+
+Yeni deney: 60 farklı sentetik girdi; 126 benzersiz gerçek çağrı; 24 aynı istek tekrar kullanımı. Mevcut serbest metin paketi 43/46, tipli alanlar ekli paket 37/46 sözleşme geçişi verdi. Bu olumsuz bulgu saklanır; anlam doğruluğu yüzdesi değildir. Sunum seçiminin 34/34 sonucu farklı ve daha dar görevdir; aynı olgu içeriği model olmadan da korunur. [Plan](docs/PROCUREMENT_GROUNDING_PLAN.md), [tam sonuçlar](docs/PROCUREMENT_GROUNDING_RESULTS.md), [literatür notu](docs/research/TYPED_EXPLANATION_NOTES_2026-11-02.md).
+
+Hocaya vurgu: “Ek alanlar tek başına serbest metni düzeltmedi. Bu nedenle içeriği hesaplanan kanıtla sınırlandırdım ve modelin görevini sunum seçimiyle ayırdım. Bu sınırın maliyetini ve yararını ayrı raporluyorum; hukuk veya okunabilirlik başarısı uydurmuyorum.”
+
+## Güncel başlangıç: uzman ve kurum erişimi yok
+
+Kullanıcı erişim bulunmadığını bildirdi. Toplantıda esas alınacak güncel özet [yeni üç sayfalık PDF](output/pdf/tez-uzmansiz-deneyler-2026-11-02.pdf); çalışma yolu [bu belgede](docs/THESIS_NO_EXPERT_ROUTE.md). Aşağıdaki önceki deney ve ekran notları geçmiş sonuçları korur; uzman/kurum bulmayı mevcut geliştirmeyi durduran koşul olarak ele almayın.
+
+Yeni sonuç: 48 farklı sentetik girdi / 32 ilişkili grup / 34 farklı olgu paketinde aynı model ve talimatla 72 yerel çağrı yapıldı. JSON kolunda 28/36, şema kolunda 34/36 metin sözleşmesi geçişi; tam kimlik atfı 29/36 ve 36/36. Her kolda bulgusuz 12 vaka çağrılmadı ve başarıya eklenmedi. Kabul edilen miktar/tutar ve belge anlatımı sorunları [tam raporda](docs/PROCUREMENT_LLM_RESULTS.md) korunur. Denetim geçişi, anlam/hukuk doğruluğu değildir.
+
+Toplantı cümlesi: “Uzman ve kurum verisine erişimimiz olmadığı için mevcut çalışmayı sentetik tespit, kaynak izlenebilirliği ve açıklama denetimi olarak sınırlandırdım. Hedefe odaklanan model deneyinin olumsuz sonucunu da korudum. Aynı kanıtta şema, yapı hatalarını azaltıyor; fakat metnin anlamını garanti etmiyor. Tezin katkısını bu ayrımı ölçülebilir ve tekrar üretilebilir biçimde göstermek üzerine kuruyorum.”
+
+Danışmanla alınacak karar, erişimi beklemek yerine bu kapsamın araştırma soruları ve tez başlığıyla uyumunu netleştirmektir. [Yöntem çerçevesi](docs/THESIS_METHOD_AND_EVALUATION.md), [yeni LLM ön planı](docs/PROCUREMENT_LLM_PLAN.md), [model sonuçları](docs/REPEAT_SPECIALIST_RESULTS.md). İnsan görüşü ekranları sonraki erişim ihtimali için korunuyor; boş formlar uzman değerlendirmesi sayılmıyor.
+
+## Son ek: karşılaştırmalı öğrenme deneyi ve tez yöntemi
+
+[Proje özetinde](http://127.0.0.1:8775/proje-ozeti) artık gerçek eğitim sonucu da var. Altı yeni ikili mükerrerlik modeli, dokuz korunan model ve eşikler sabitlendikten sonra üretilen 250.000 farklı sentetik değerlendirme kaydı kullanıldı. Aynı girdilerde CatBoost AP farkı **−0,70 puan**, HGB **+2,98 puan**. Birincil hipotez desteklenmedi ve hiçbir yeni model kalibrasyonda gerekli karar şartını sağlayamadı; başarısız sonuçlar korunuyor. Bu, model değişikliğini otomatik iyileşme diye sunmamak için güçlü bir kontrollü karşılaştırmadır.
+
+İnsan incelemesi için farklı nokta: mevcut çok sınıflı CatBoost'ta en yüksek skorlu %1, tekrar hedeflerinin %99,73'ünü kapsıyor; seçilenlerde precision %29,92. Yüksek yakalama, yüksek kesinlikli otomatik karar demek değildir. Bu tablo aynı üreticide sentetik inceleme yüküdür; gerçek uzman veya Türk hastane hukuku başarısı değildir.
+
+Hocaya götürülecek ekler: [tam sonuçlar](docs/REPEAT_SPECIALIST_RESULTS.md), [deney planı](docs/REPEAT_SPECIALIST_PLAN.md), [araştırma soruları, yöntem ve bağımsız uzman protokolü](docs/THESIS_METHOD_AND_EVALUATION.md), [kaynakça dosyası](docs/research/thesis_core_sources_2026-11-02.bib). Önceki dört sayfalık PDF, model deneyi eklenmeden önceki toplantı anlık görüntüsüdür; yeni sonuçlar için bu ek ve canlı sayfa esas alınır.
+
+## 2 Kasım 2026 · toplantıda esas alınacak güncel durum
+
+Gösterimi [proje özetinden](http://127.0.0.1:8775/proje-ozeti) başlatın. [Dört sayfalık PDF](output/pdf/satinalma-toplanti-2026-11-02.pdf) problem/yöntem, veri deneyi, LLM ve toplantı kararlarını içerir. [Deney yöntemi ve açık sınırlar](docs/PROCUREMENT_STUDY_2026-11-02.md), [toplantı paketi](output/meeting/satinalma-toplanti-2026-11-02.zip).
+
+**Bir dakikalık açılış:** “Satın alma kayıtlarında önce inceleme işaretlerini buluyorum; kaynak belgeleri ve hesaplanan olguları görünür kılıyorum. Sonra işlem gününe ve kurum kapsamına göre ilgili mevzuat parçalarını seçip yerel LLM ile gerekçe taslağı hazırlıyorum. Bu aşama otomatik kesin ihlal kararı değil. Yeni 720 vakalık sentetik stres seti kontrol davranışını; gerçek yerel LLM koşusu ise açıklama üretimini ve sınırlarını gösteriyor. Hukuki gerekçe doğruluğu için bağımsız uzman değerlendirmesi gerekiyor.”
+
+Bu turdaki kanıtlar:
+
+- **720 sentetik vaka, 200 ilişkili grup, 10 kontrol ailesi.** 200 aday, 260 işaret yok, 260 değerlendirilemeyen. Son sayı 240 kanıt eksikliği ve 20 açık kapsam dışı limit vakasını içerir. Kontrol beklentileri, kaynak politikası ve tanımlı sıra/talimat sınırları ayrı ayrı 720/720 karşılandı. Bunlar geliştirme verisi; bağımsız başarı yüzdesi değildir.
+- **12 seçili örnekte 11 gerçek yerel LLM çağrısı:** 10 taslak mekanik denetimi geçti, biri kesin hüküm/atıf denetiminden döndü; bulgusuz örnekte model çağrılmadı. Ortanca çağrı 10,796 saniye. **Geçen taslaklarda da anlamsal sorun görüldü:** miktar/tutar karışması ve tek eksik belgenin iki belge gibi anlatılması. Uzman puanı uydurulmadı; tam atıf eşleşmesi anlam doğruluğu diye sunulmuyor.
+- **17 resmî dosya yeniden indirmede eşleşti; 26 seçili metin parçası korunuyor.** Kaynağın aynı olması tüm değişiklik zincirinin hukuki incelemesi değildir. 5018 m.33'ün güncel zinciri ve gerçek kurum kapsamı uzman doğrulaması bekliyor.
+- **Toplu iş optimizasyonu:** aynı 36 girdinin bütün sonuçları eşit kaldı. Ortanca süre 616,786 ms'den 4,460 ms'ye düştü; ikinci süre ilk kaynak görüntüsü kurulumunu dışarıda bırakır. Bu web veya LLM hızlanması değildir. HTTP her incelemede kaynakları yeniden doğrular.
+- **361 ilgili Python testi, 61 uzman paketi kontrolü, üç gerçek Edge akışı** geçti. Mevcut 67 senaryoda 136 kontrol ve 18 kaynak politikası beklentisi de korundu. Model ağırlıkları ve kilitli V1/V2/V3 test sonuçları bu tur yeniden eğitilmedi.
+
+**Sekiz dakikalık sıra:** araştırma sorusu (1 dk), kaynaklı inceleme örneği (2 dk), tek koşullu karşılaştırma (1 dk), 720 vakalık tablo ve gerçek LLM sonucu (2 dk), kaynaklar ve danışman kararları (2 dk).
+
+**Danışmandan üç karar:** hedef kurum/alım usulü ve ilk anomali aileleri; kimlikten arındırılmış gerçek belgeler ile iki bağımsız incelemeci; yanlış alarm, kaçırma, çekimserlik ve gerekçe doğruluğunun ayrı ölçütleri. LLM taslağını gösteren mevcut ekranı bağımsız kör uzman değerlendirmesi diye anlatmayın.
+
+**Çalıştırma:** `powershell -ExecutionPolicy Bypass -File .\run_web.ps1 -Port 8775`. Yerel model seçeneği kullanılacaksa Ollama'da `qwen3.5:9b-q8_0` açık olmalı. Kaynak özeti ve önceden kaydedilmiş deney raporu model çağrısı olmadan da gösterilir.
+
+---
+
+## 1 Kasım 2026 · önceki anlatım ve ayrıntılı soru–cevap
+
+**Önceki ana anlatım: 1 Kasım 2026.** [Proje özeti ve canlı karşılaştırmalar](http://127.0.0.1:8775/proje-ozeti). Bu bölüm önceki deney aşamasına aittir; toplantıda üstteki 2 Kasım bölümünü esas alın. Yerel gösterim portu **8775**.
+
+## Önerilen proje başlığı
+
+**ERP ve Hastane Satın Alma Süreçlerinde Anomali Tespiti ve Mevzuat Kaynaklarına Dayalı LLM Destekli İnceleme**
+
+Araştırma sorusu: “Satın alma kayıtlarındaki inceleme işaretleri, kaynak kayıt ve işlem tarihindeki düzenleme ile izlenebilir biçimde ilişkilendirilebilir mi; LLM bu kanıt sınırları içinde anlaşılır ve denetlenebilir bir gerekçe taslağı hazırlayabilir mi?”
+
+## İlk doksan saniyede anlatılacaklar
+
+Satın alma sürecine odaklanıyorum: sipariş, fatura, ödeme ve teslim/kabul kayıtlarını birlikte inceliyorum. İki giriş yolu var: mevcut sentetik deneylerdeki kilitli anomali modelinden kayıt seçmek veya ERP aktarım dosyası yüklemek. Dosya yüklemesi hesaplanan kontrollerle inceleniyor; yüklenen her dosya için yeni bir makine öğrenmesi tahmini yapıldığını iddia etmiyorum.
+
+Sistem, işaretin hangi kayda dayandığını ve hangi olgudan üretildiğini gösteriyor. Ardından düzenlemenin kaynağını, işlem tarihinde doğrulanmış sürümünü ve beyan edilen kurum kapsamını ayırıyor. Yerel LLM yalnız bu sınırlar içinde açıklama taslağı hazırlıyor. Asıl belge, alternatif açıklama ve uzman incelemesi gerekli; otomatik kesin ihlal kararı üretilmiyor.
+
+Şu anda çalışan prototip, kilitli anomali deneyleri, gerçek açık satın alma süreç verisi, tarihli resmî kaynak deposu, sabit kontrol senaryoları ve boş uzman değerlendirme paketi var. Sonraki araştırma aşaması, bağımsız vakalar üzerinde uzmanların anomali ve hukuki gerekçe değerlendirmelerini ayrı ölçmek.
+
+## Sekiz dakikalık gösterim
+
+1. **0–1 dakika · [Proje özeti](http://127.0.0.1:8775/proje-ozeti):** problemi ve kayıt → kontrol → tarih/kapsam → açıklama → uzman zincirini anlat. Model ile hesaplanan kontrolün rollerini ayır.
+2. **1–2 dakika · [Ana ekran](http://127.0.0.1:8775/):** SynB2B 500.000 sentetik fatura, FinRCA 11.250 sentetik vaka; BPI 2019 gerçek açık veri: 76.349 sipariş, 251.734 kalem, 1.595.923 olay. Bunlar farklı birimlerdir; toplam veri sayısı diye birleştirme. Mevcut kaynakların erişimi artırıldı; yeni gerçek hastane verisi toplanmış sayılmıyor.
+3. **2–4 dakika · Canlı karşılaştırmalar:** proje özetindeki dört konudan ikisini seçip “Karşılaştırmayı çalıştır”. İlkinde kabul kaydı yokluğu aynı kalır; tamlık beyanı değişince inceleme adayı / eksik kanıt ayrımı görülür. İkincisinde aynı 900.000 TRY varsayımsal alım, 31 Ocak / 1 Şubat 2026 işlem gününe göre 800.366 / 1.021.827 TRY standart sınırla karşılaştırılır. KDV hariç tutar, standart kol ve büyükşehir durumu yalnız örnek beyanıdır.
+4. **4–6 dakika · “Kayıtları ve dayanağı aç”:** örneği incelemeye al; bulgu → kayıtlar → mevzuat sekmelerini göster. Asıl kayıt ile aday/bağlantılı kayıt ayrımını ve eksik belgeleri anlat. Alternatif olarak [kamu hastanesi örneğini](http://127.0.0.1:8775/satin-alma-inceleme?example=public_signals) aç. Ekran örneği seçer; inceleme kullanıcı düğmesiyle başlar.
+5. **6–7 dakika · LLM ve uzman:** yerel LLM seçeneği isteğe bağlıdır. Yanıt kontrolü veya yerel model başarısız olursa kaynak özeti gösterilir. “Uzman değerlendirmesi için paket hazırla” bölümünde model çıktısını gizleyen ve gerekçeyi ekleyen iki dosya seçeneğini göster. Boş alanları gerçek uzman değerlendirmesi gibi sunma.
+
+   **Yeni insan görüşü akışı:** aynı bölümde “İnsan görüşü yaz / yükle” açılır. İşlem işareti, mevzuat ilişkisi ve varsa LLM gerekçesi ayrı puanlanır; kayıt/kaynak dayanağı seçilir. Dosyayı indirip aynı incelemede geri yükleyebilirsin. Gösterim notunu açıkça test notu diye belirt; dolu form uzman kimliğinin doğrulandığı anlamına gelmez. [Kullanım ve eşleştirme kuralları](docs/PROCUREMENT_HUMAN_REVIEW.md).
+6. **7–8 dakika · Açık sorular:** bağımsız vaka seçimi, uzman erişimi, hedef kurum/usul ve başarı ölçütleri için danışmanın görüşünü al. “Proje özetini indir” düğmesi o anda doğrulanmış sayılardan not üretir; yazdır/PDF görünümü çevrimdışı toplantı için kullanılabilir.
+
+Gösterimler geliştiricinin hazırladığı kontrollü sentetik örneklerdir. Her çiftte yalnız bir girdi alanı değişir. Gerçek inceleme motoru çalışır; LLM çağrılmaz. Bu dört çift bağımsız test başarısı değildir.
+
+## Sonuçları doğru ifade et
+
+| Çalışma | Mevcut sonuç | Bu sonuç neyi ölçmez? |
+|---|---|---|
+| V3 SynB2B | Precision %92,39 · recall %73,70 | Gerçek hastane / hukuki ihlal doğruluğu |
+| V3 FinRCA | Precision %92,26 · recall %99,89 | Gerçek hastane / hukuki gerekçe doğruluğu |
+| Satın alma kontrol regresyonu | 67 geliştirici senaryosu; 136/136 kontrol beklentisi | Bağımsız örneklemde gerçek precision/recall |
+| Kaynak seçimi politikaları | 18/18 kaynak, tarih ve kapsam beklentisi | Mevzuat yorumunun uzman doğruluğu |
+| Mevzuat deposu | 17 resmî dosya, 26 seçili metin parçası | Bütün Türk mevzuatının kapsanması |
+| Uzman değerlendirmesi / LLM hukuki doğruluğu | Henüz ölçülmedi | Ölçüm yapılmış gibi yüzde verilemez |
+
+V3 sayıları beş test grubu ve üç eğitim tohumu ortalamasıdır. FinRCA'da V2 modeli/eşiği korunup yeni V3 test grupları kullanıldı. V1/V2/V3 farklı test gruplarına aittir; ana ekrandaki sürümler arası tablo tek başına gelişim veya üstünlük kanıtı değildir. V3 üretime terfi ettirilmedi. [Ayrıntılı deney notları](docs/PAYABLES_MODEL_V3.md).
+
+Mevzuat kaynağı için seçili hüküm, belge özeti ve tarih kontrolü gerekir. KİK’in [29 Haziran 2026 duyurusu](https://www.kik.gov.tr/Duyuru/826/dogrudan_temin_yontemiyle_yapilacak_alimlara_iliskin_teblig_ve_ekap_uygulamalari_hakkinda_paydas_goruslerinin_alinmasi.html), Doğrudan Temin Tebliğinin 1 Şubat 2024 tarihinde yürürlüğe girdiğini ayrıca belirtir. Duyuru bir değişiklik tebliği değildir; görüş toplama duyurusunu yeni hukuk kuralı saymıyoruz.
+
+## Hocanın sorabileceği sorular
+
+**“Model mi, kural mı?”** İkisi ayrı: kilitli tablosal anomali modelleri mevcut sentetik deneylerde aday seçiyor. Açıklanabilir satın alma kontrolleri miktar/ödeme/tekrar ve belge ilişkilerini hesaplıyor. LLM bu kararları öğrenilmiş hukuki doğruluk gibi yeniden adlandırmıyor.
+
+**“Bu gerçekten RAG mi?”** Şu an serbest internet araması yapan genel bir hukuk asistanı yok. Yerel doğrulanmış resmî dosyalar, seçili metin parçaları, açık kontrol–kaynak eşlemeleri ve tarih/kapsam filtresi var. Bunu kaynak destekli sınırlı gerekçelendirme olarak anlat. Büyük ölçekli anlamsal mevzuat aramasının başarı ölçümü yapılmış sayılmaz.
+
+**“LLM halüsinasyonu nasıl kontrol ediliyor?”** Serbest ham kayıtlar ve kullanıcı açıklamaları LLM'ye gönderilmiyor. Bulgu/olgu/kaynak atıfları tam eşleştiriliyor; desteklenmeyen atıflar ve kesin hüküm ifadeleri reddediliyor. Sayılar ayrı hesaplanan alanlarda gösteriliyor; LLM cümlesi rakam içerirse kaynak özetine dönülüyor. Bunlar mekanik kontrollerdir; sayıları yazıyla yanlış anlatma, yanlış yorum veya anlamsal hata hâlâ uzman incelemesi gerektirir.
+
+**“Gerçek veri nerede?”** BPI 2019 gerçek açık satın alma süreç verisi; Türk hastanesi değil, ihlal etiketi yok. SynB2B/FinRCA sentetik. Yetkili, anonimleştirilmiş hastane verisi ve bağımsız uzman etiketi sonraki doğrulama aşamasıdır. Veri sayısının büyük olması bu boşluğu kapatmaz.
+
+**“Güncel olmayan kanunu kullanabilir mi?”** İşlem tarihi için doğrulanmış sürüm yoksa güncel sürüm geçmişe taşınmıyor. Örneğin 5018 m.33'ün güncel değişiklik zinciri tamamlanmadı; bu madde LLM'ye tarihsel hukuki dayanak olarak sunulmuyor. Kaynak bütünlüğü ile somut olayda uygulanabilirliği farklıdır.
+
+**“Özgün katkın ne?”** Savunulabilir katkı adayı: model hipotezini, ham kayıtları, hesaplanan olguları, zaman/kapsam kapılarını ve açıklama atıflarını aynı inceleme zincirinde ayırmak; eksik kanıtta çekimser kalmak; uzman değerlendirmesi için izlenebilir çıktı üretmek. Literatürde ilk olma iddiası yapılmıyor; kapsamlı literatür karşılaştırması gerekir.
+
+## Bir sonraki deney için danışmanla karar ver
+
+- Hedef kurum/usul ve birincil anomali aileleri önceden sabitlensin.
+- Geliştirme kayıtlarından ayrı vaka seçimi ve varsa kurumsal izinler belirlensin. Model alarm listesinden seçim, bağımsız örneklem sayılmasın.
+- Mümkünse iki yetkin incelemeci; asıl belge referansları, uyuşmazlık kaydı ve uzlaşma aşaması planlansın. Örneklem büyüklüğü veri/etiket erişimi ve belirsizlik hedefiyle belirlensin; rastgele bir başarı yüzdesi hedeflenmesin.
+- Anomali sınıfı için yanlış alarm/kaçırma ve çekimserlik; açıklama için olgu desteği, doğru kaynak, tarih/kapsam ve eksik belge yönetimi ayrı ölçülsün.
+- LLM açık/kapalı karşılaştırmasında aynı vakalar kullanılsın. İncelemeciye gösterilen içerik, model etkisi ve seçim yanlılığı kaydedilsin. Doldurulan uzman dosyası otomatik gerçek etiket veya başarı puanı sayılmasın.
+
+---
+
+## Tarihsel toplantı notları · önceki kapsam ve portlar
+
+**24 Ekim · toplantıda gösterilecek güncel deney V3:** [Ana ekran](http://127.0.0.1:8768/) yeni özellik grubunu, eş temel modelleri ve güçlü eski HGB kontrolünü aynı yeni testlerde birlikte gösterir. Tekrar yakalama aynı kalibrasyon kuralındaki CatBoost temelinde %40,84 → %47,40; orijinal V2 %51,60 ve güçlü HGB %53,73. Dolayısıyla V3 genel başarı artışı diye sunulmaz. Altı yeni eğitim, 511.250 yeni test kaydı, 44 kontrol ve masaüstü tarayıcı doğrulaması tamamlandı. FinRCA modeli/eşiği korundu. [Sonuç ve sınırlar](docs/PAYABLES_MODEL_V3.md), [tez deney omurgası](docs/TEZ_DENEY_OMURGASI.md). Gerçek veri/uzman erişimi sentetik deneyin önkoşulu değildir; System 2 ve mobil çalışma yapılmadı.
+
+**Güncel kapsam · 21 Ekim 2026:** muhasebe/finans bölümünde satıcı faturası ve ödeme mutabakatı. [Kapsam kararı ve hocaya sunulacak cümle](docs/TEZ_KAPSAMI_2026-10-21.md) bu rehberin esas aldığı belgedir.
+
+**Çalışan ana gösterim:** [Fatura ve ödeme kontrolü](http://127.0.0.1:8768/). V2'de 21 sabit model ve 511.250 farklı yeni sentetik test kaydı var. Aynı yeni kayıtlarda SynB2B P/R **%90,87/%65,91 → %92,11/%75,70**; doğru fatura tekrarı recall **%31,98 → %51,40**. FinRCA P/R **%97,00/%98,36 → %93,20/%99,85**: yanlış alarm bedeliyle yakalama artıyor. Kaynaklar tek yüzdeye birleştirilmez. **Kabul hedefi geçilmedi; eski HGB bazı yakalama ölçütlerinde daha iyi kalıyor.** [V2 sonuç ve sınırlar](docs/PAYABLES_MODEL_V2.md), [hata tablosu](docs/PAYABLES_MODEL_V2_ERRORS.md). Önceki modeller ana sayfanın açılır tarihsel bölümlerinde korunur; mobil çalışma yapılmadı.
+
+## Yeni ana anlatım · 5 dakika
+
+1. **Kapsam:** bir bölüm ve bir süreç; kayda alınmış satıcı faturası ve ilgili ödeme. İlk hedefler tekrarlar, ödeme geçerliliği, bakiye farkları ve hesap/eşleşme tutarsızlıklarıdır.
+2. **Veri:** SynB2B işlem geçmişi deneyini ve FinRCA mutabakat deneyini ayrı tanıtın. İkisi sentetiktir. BPI 2019 yalnız yardımcı gerçek süreç örneğidir; farklı görevlerin başarı yüzdeleri birleştirilmez.
+3. **Model ve kanıt:** SynB2B'de önce “V1'e göre türü düzeltilenler”, sonra “V1'e göre türü bozulanlar” veya kaçırılanlar filtresini açın. FinRCA'ya geçip bir kanıt paketi gösterin. Modelin tahmini, eski modelin tahmini ve yayıncı değerlendirme etiketi ayrı sütunlardadır; doğru cevap pakete verilmez. Bir normal yanlış alarmı da inceleyin. Sayısal katkılar kök neden veya hukuki gerekçe değildir.
+4. **Sınır:** FinRCA'da başlangıç kaydı verilmiş vaka sınıflandırmasını tam kayıt taramasından ayırın. %5 kapasitede 113/2.250 vaka incelenebilir; 700 hedefin en fazla %16,14'ü bulunabilir. Sentetik sonuçları gerçek işletme başarısı veya hukuki ihlal olarak sunmayın. Gerçek veri ve uzman erişimi ilk sentetik deneyin önkoşulu değildir.
+5. **System 2 ve devam:** LLM anlamlandırması, eksik kanıtı belirtme ve resmi VUK/KDV/MASAK kaynaklarıyla gerekçelendirme ikinci aşamadır; henüz çalıştırılmadı. [Aktarım sözleşmesi](docs/SYSTEM1_SYSTEM2_CONTRACT.md) hazırdır. Kaynak doğruluğu ile hukuki geçerlilik ayrı değerlendirilir. Sonraki genişleme TTK/KGK/TMS-TFRS, ardından gerekirse KVKK ve diğer süreçlerdir.
+
+Ana anlatımda satış, kart, üretim ve ihale deneylerinin tamamını açmayın. Hoca sorarsa bunları ayrı yardımcı araştırma olarak gösterin.
+
+## Önceki toplantı akışları · tarihsel kayıt
+
+Aşağıdaki “güncel ana gösterim”, “önce bu iki ekran” ve benzeri öncelikler eski toplantılara aittir; yukarıdaki yeni akışın yerine geçmez.
 
 Yeni karşılaştırma: [V3 fiyat modelleri ve uzman değerlendirme akışı](SALES_PRICE_CONTEXT_V3.md). %1 bütçede iki kat fiyat ailesi 0/80 kaldı; bu başarısızlığı ve bütçe/inceleme yükü farkını açıkça gösterin. V2 ana gösterim korunur.
 

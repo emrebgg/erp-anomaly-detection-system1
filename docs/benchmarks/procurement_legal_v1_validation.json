@@ -1,0 +1,108 @@
+{
+  "version": "procurement_legal_v1",
+  "checked_on": "2026-11-01",
+  "backend": {
+    "tests": 140,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "production_build": "passed",
+    "lint_errors": 0,
+    "pre_existing_lint_warnings": 3
+  },
+  "browser": {
+    "passed": true,
+    "browser": "msedge",
+    "api": "real_local",
+    "controls": 4,
+    "demo_findings": 5,
+    "private_scope": true,
+    "incomplete_documents": true,
+    "no_signal_comparison": true,
+    "download": true,
+    "upload": true,
+    "changed_form_clears_result": true,
+    "late_response_hidden": true,
+    "invalid_legal_claim_hidden": true,
+    "narrow_layout_width": 390,
+    "horizontal_overflow": false,
+    "page_errors": [],
+    "llm_run": false
+  },
+  "live_local_llm": {
+    "provider": "ollama",
+    "model": "qwen3.5:9b-q8_0",
+    "mode": "llm_draft",
+    "claims": 5,
+    "http_status": 200,
+    "elapsed_seconds": 6.77,
+    "synthetic_only": true,
+    "human_legal_review": false,
+    "mechanical_checks": [
+      "finding_coverage",
+      "fact_citations",
+      "source_applicability",
+      "literal_support",
+      "verdict_terms"
+    ],
+    "semantic_validation": false,
+    "legal_validation": false
+  },
+  "source_cards": [
+    {
+      "id": "TR-213-230",
+      "card_sha256": "db91c77a6dccc4dca1c9db83bd274a5fb2ba94043cff54c79ffdddc16e4977e7",
+      "document_sha256": null,
+      "temporal_validation": false
+    },
+    {
+      "id": "TR-5018-33",
+      "card_sha256": "3ae61c8f041e6bcee40cb57ea1a8b1868b7c03f9e45a1bae32b009ef67982f60",
+      "document_sha256": null,
+      "temporal_validation": false
+    },
+    {
+      "id": "TR-4734-5",
+      "card_sha256": "22f87a99329312e3f0e22a681ba2456f73740e8af2a4f1c475eb5de00b060390",
+      "document_sha256": null,
+      "temporal_validation": false
+    }
+  ],
+  "delegation": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "job_id": "8b691b2e84bc46c3973517160620c434",
+      "useful_final_report": false,
+      "reason": "Worker read files but returned only a planning sentence."
+    },
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "job_id": "4d0bd11703b44480a2363ea433190eb3",
+      "useful_final_report": true,
+      "findings_verified_and_addressed": 3
+    }
+  ],
+  "study_limits": {
+    "synthetic_examples_only": true,
+    "actual_procurement_precision": null,
+    "actual_procurement_recall": null,
+    "expert_legal_validation": false,
+    "ml_model_promoted": false
+  },
+  "code_sha256": {
+    "procurement_legal/__init__.py": "749dfcad8aeab638631e70e276a24fafa6aa25e7f00eaf7336f283b36b12e437",
+    "procurement_legal/engine.py": "4232f99a6c85e46039835706d6c4c559789bf5d4d0b115fe71687f0dd5fb2655",
+    "procurement_legal/examples.py": "d7c06d165c3085b8c76d3fad7374ca5e2a5ccaafad0c22bf95e46fc729a2cb66",
+    "procurement_legal/explanation.py": "32b0ff59e8cbdb10a08f2ef77e80afbede57d4e1e165b3a2f41ea90bc1cc2b60",
+    "procurement_legal/schemas.py": "0b92fe0255debb6c267b4341d9cd429a23c5bcb9cc974ba85ad0d1d5449a9d35",
+    "procurement_legal/service.py": "3f8c14ebd3659a76c11a5811d4c62756caafe7186d4b31a17845edc81e611020",
+    "procurement_legal/sources.py": "568c84968daa95060552105936c6da689ac969d314bac07a6a98f7fb298330fd",
+    "web/src/pages/procurement-review.tsx": "b2c488bb62e3a8880d2b8645a3b4b03cf03af9861e40f7800624134b59a4a2dd",
+    "web/src/lib/procurement-legal.ts": "bfa727b38320dd2716466ee65f2f688da63561e5bdbeee1371af3876e8d53934",
+    "tests/test_procurement_legal.py": "52565832e9acb9198d090ed7134c6bf86379aeda474e6091ff2b66eb48b95a3a",
+    "tests/test_procurement_legal_explanation_api.py": "b7aecb1db158692eed3e94cbc977bdb63665274151a5b0bc84559bbeb5837ab7",
+    "web/e2e/smoke-procurement-legal.cjs": "5304b629528d463c2d921b5fc907032ee9e8d2ea62757734f3d58be833f94694"
+  }
+}

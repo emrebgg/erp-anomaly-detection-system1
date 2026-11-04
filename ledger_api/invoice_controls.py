@@ -15,24 +15,27 @@ class InvoiceJSONLimit:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if scope.get('type') != 'http' or scope.get('method') != 'POST' or scope.get('path') != '/api/invoice-controls/analyze':
+        bounded_paths = ('/api/invoice-controls/analyze', '/api/procurement-legal/review', '/api/procurement-legal/import-preview')
+        if scope.get('type') != 'http' or scope.get('method') != 'POST' or scope.get('path') not in bounded_paths:
             return await self.app(scope, receive, send)
+        is_import = scope.get('path') == '/api/procurement-legal/import-preview'
+        limit = 1024 * 1024 + 64 * 1024 if is_import else MAX_BODY_BYTES
         try:
             declared = int(dict(scope.get('headers', [])).get(b'content-length', b'0'))
             if declared < 0:
                 raise ValueError
         except ValueError:
             return await JSONResponse({'detail': 'Geçersiz Content-Length.'}, status_code=400)(scope, receive, send)
-        if declared > MAX_BODY_BYTES:
-            return await JSONResponse({'detail': 'Canlı fatura isteği en fazla 256 KiB olabilir.'}, status_code=413)(scope, receive, send)
+        if declared > limit:
+            return await JSONResponse({'detail': 'Aktarım isteği dosya sınırını aşıyor.' if is_import else 'Kontrol isteği en fazla 256 KiB olabilir.'}, status_code=413)(scope, receive, send)
         body = bytearray()
         while True:
             message = await receive()
             if message['type'] == 'http.disconnect':
                 return
             body.extend(message.get('body', b''))
-            if len(body) > MAX_BODY_BYTES:
-                return await JSONResponse({'detail': 'Canlı fatura isteği en fazla 256 KiB olabilir.'}, status_code=413)(scope, receive, send)
+            if len(body) > limit:
+                return await JSONResponse({'detail': 'Aktarım isteği dosya sınırını aşıyor.' if is_import else 'Kontrol isteği en fazla 256 KiB olabilir.'}, status_code=413)(scope, receive, send)
             if not message.get('more_body', False):
                 break
         sent = False
@@ -49,7 +52,8 @@ class InvoiceJSONLimit:
             raise ValueError('JSON NaN/Infinity değeri içeremez.')
 
         try:
-            json.loads(body, object_pairs_hook=unique_keys, parse_constant=finite_only)
+            if not is_import:
+                json.loads(body, object_pairs_hook=unique_keys, parse_constant=finite_only)
         except (ValueError, UnicodeError) as exc:
             return await JSONResponse({'detail': 'Geçersiz JSON: ' + str(exc)}, status_code=422)(scope, receive, send)
 

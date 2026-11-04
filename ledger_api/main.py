@@ -96,6 +96,9 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
         await run_in_threadpool(jobs.close)
 
     app = FastAPI(title='ERP muhasebe fişleri · System 1', docs_url='/api/docs', openapi_url='/api/openapi.json', lifespan=lifespan)
+    @app.get('/api/client-profile')
+    def client_profile():
+        return {'mode':'research','version':1}
     from .review_mode import ReviewOnlyGuard, review_only_enabled
     from .invoice_controls import InvoiceJSONLimit, router as invoice_controls_router
     review_only = review_only_enabled()
@@ -105,6 +108,28 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     app.include_router(invoice_controls_router)
     from general_benchmark.service import router as research_router
     app.include_router(research_router(root))
+    from payables_pilot.service import router as payables_router
+    app.include_router(payables_router(root))
+    from payables_model.service import router as payables_model_router
+    app.include_router(payables_model_router(root))
+    from payables_model_v2.service import router as payables_model_v2_router
+    app.include_router(payables_model_v2_router(root))
+    from payables_model_v3.service import router as payables_model_v3_router
+    app.include_router(payables_model_v3_router(root))
+    from payables_system2.service import router as payables_system2_router
+    app.include_router(payables_system2_router(root))
+    from payables_system2_v2.service import router as payables_system2_v2_router
+    app.include_router(payables_system2_v2_router(root))
+    from payables_system2_v3.service import router as payables_system2_v3_router
+    app.include_router(payables_system2_v3_router(root))
+    from payables_system2_controlled.service import router as payables_system2_controlled_router
+    app.include_router(payables_system2_controlled_router(root))
+    from procurement_legal.service import router as procurement_legal_router
+    app.include_router(procurement_legal_router)
+    from repeat_specialist.service import router as repeat_specialist_router
+    app.include_router(repeat_specialist_router(root))
+    from procurement_grounding.service import router as procurement_grounding_router
+    app.include_router(procurement_grounding_router(root))
     app.state.workspace = workspace
     app.state.upload_jobs = jobs
     real_lock = threading.Lock()

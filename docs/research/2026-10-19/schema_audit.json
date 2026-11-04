@@ -1,0 +1,205 @@
+{
+  "brazil_license": "Creative Commons Attribution 4.0 International (CC BY 4.0)\n\nYou are free to:\n\n- Share — copy and redistribute the material in any medium or format\n- Adapt — remix, transform, and build upon the material for any purpose, even commercially\n\nUnder the following terms:\n\n- Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.\n\nFull license text: https://creativecommons.org/licenses/by/4.0/legalcode\n\n---\n\nOriginal data sources:\n- PNCP (Portal Nacional de Contratações Públicas): Brazilian open government data\n- Brazilian Federal Revenue Service: Public corporate registry\n- Transparency Portal: Administrative sanction registries\n\nAll source data is publicly available under Brazilian open data regulations (Lei de Acesso à Informação - LAI).\n",
+  "brazil_tables": [
+    {
+      "name": "labels/supplier_sanctions.csv",
+      "rows": 468,
+      "columns": [
+        "taxpayer_id",
+        "num_sanctions",
+        "sources",
+        "categories",
+        "first_sanction_date",
+        "last_sanction_date",
+        "sanctioning_bodies"
+      ],
+      "first_key_duplicates": 0,
+      "null_counts": {
+        "taxpayer_id": 0,
+        "num_sanctions": 0,
+        "sources": 0,
+        "categories": 0,
+        "first_sanction_date": 0,
+        "last_sanction_date": 7,
+        "sanctioning_bodies": 0
+      },
+      "label_values": {
+        "num_sanctions": {
+          "1": 282,
+          "2": 90,
+          "3": 34,
+          "5": 14,
+          "6": 8,
+          "4": 16,
+          "13": 2,
+          "45": 1,
+          "10": 3,
+          "7": 10,
+          "8": 4,
+          "15": 2,
+          "11": 1,
+          "9": 1
+        }
+      }
+    },
+    {
+      "name": "labels/shared_partner_pairs.csv",
+      "rows": 1894,
+      "columns": [
+        "fornecedor_a",
+        "fornecedor_b",
+        "num_shared_partners",
+        "nomes_socios"
+      ],
+      "first_key_duplicates": 759,
+      "null_counts": {
+        "fornecedor_a": 0,
+        "fornecedor_b": 0,
+        "num_shared_partners": 0,
+        "nomes_socios": 0
+      },
+      "label_values": {}
+    },
+    {
+      "name": "nodes/suppliers.csv",
+      "rows": 18788,
+      "columns": [
+        "taxpayer_id",
+        "legal_name",
+        "company_size",
+        "legal_nature",
+        "registration_status",
+        "start_date",
+        "cnae_fiscal",
+        "cnae_fiscal_descricao",
+        "state",
+        "city",
+        "zip_code",
+        "registered_capital",
+        "opcao_pelo_simples",
+        "opcao_pelo_mei"
+      ],
+      "first_key_duplicates": 0,
+      "null_counts": {
+        "taxpayer_id": 0,
+        "legal_name": 0,
+        "company_size": 1,
+        "legal_nature": 1,
+        "registration_status": 1,
+        "start_date": 1,
+        "cnae_fiscal": 1,
+        "cnae_fiscal_descricao": 1,
+        "state": 1,
+        "city": 2,
+        "zip_code": 2,
+        "registered_capital": 1,
+        "opcao_pelo_simples": 3826,
+        "opcao_pelo_mei": 3826
+      },
+      "label_values": {}
+    },
+    {
+      "name": "nodes/contracts.csv",
+      "rows": 799554,
+      "columns": [
+        "contract_id",
+        "procurement_id",
+        "fornecedor_cnpj",
+        "orgao_cnpj",
+        "signature_date",
+        "validity_start",
+        "validity_end",
+        "total_value",
+        "tipo_contrato_nome",
+        "objeto_contrato"
+      ],
+      "first_key_duplicates": 0,
+      "null_counts": {
+        "contract_id": 0,
+        "procurement_id": 0,
+        "fornecedor_cnpj": 0,
+        "orgao_cnpj": 0,
+        "signature_date": 0,
+        "validity_start": 0,
+        "validity_end": 0,
+        "total_value": 0,
+        "tipo_contrato_nome": 0,
+        "objeto_contrato": 0
+      },
+      "label_values": {}
+    },
+    {
+      "name": "nodes/procurements.csv",
+      "rows": 30849,
+      "columns": [
+        "procurement_id",
+        "orgao_cnpj",
+        "modality_id",
+        "modalidade_nome",
+        "tipo_instrumento_convocatorio_nome",
+        "modo_disputa_nome",
+        "amparo_codigo",
+        "amparo_nome",
+        "amparo_descricao",
+        "orcamento_sigiloso_descricao",
+        "valor_total_estimado",
+        "valor_total_homologado",
+        "data_abertura_proposta",
+        "data_encerramento_proposta",
+        "data_publicacao_pncp"
+      ],
+      "first_key_duplicates": 0,
+      "null_counts": {
+        "procurement_id": 0,
+        "orgao_cnpj": 0,
+        "modality_id": 0,
+        "modalidade_nome": 0,
+        "tipo_instrumento_convocatorio_nome": 0,
+        "modo_disputa_nome": 0,
+        "amparo_codigo": 0,
+        "amparo_nome": 0,
+        "amparo_descricao": 0,
+        "orcamento_sigiloso_descricao": 0,
+        "valor_total_estimado": 0,
+        "valor_total_homologado": 5992,
+        "data_abertura_proposta": 17272,
+        "data_encerramento_proposta": 17311,
+        "data_publicacao_pncp": 0
+      },
+      "label_values": {}
+    }
+  ],
+  "bps": {
+    "rows": 29338,
+    "unique_ids": 29338,
+    "unique_products": 2255,
+    "unique_buyers": 212,
+    "unique_suppliers": 866,
+    "year_values": {
+      "2025": 29338
+    },
+    "purchase_type_values": {
+      "ADMINISTRATIVA": 26845,
+      "JUDICIAL": 2493
+    }
+  },
+  "korea": {
+    "rows": 3725,
+    "unique_notice_ids": 1385,
+    "missing_by_column": {
+      "bid_notice_id": 0,
+      "estimated_price": 0,
+      "base_price": 0,
+      "num_bidders": 0,
+      "estimated_cost": 0,
+      "Minimum Bid Amount Rate (MBAR)": 0,
+      "bid_rigging_label": 0,
+      "Bid_Price_(1st_rank_Bidder)": 0,
+      "BAR_(1st_rank_Bidder)": 0,
+      "Firm_id_(1st_rank_Bidder)": 0,
+      "Bid_Price_(Competing_Bidder)": 0,
+      "BAR_(Competing_Bidder)": 0,
+      "Firm_id_(Competing_Bidder)": 0
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { BadgeCheck, ChevronDown, Database, FileChartColumn, FolderOpen, LayoutDashboard, ListOrdered, Moon, ScanSearch, Scale, SearchCheck, ShieldCheck, ShoppingCart, Sun, UserRound, FlaskConical, FileSearch, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, ChevronDown, Database, FolderOpen, Moon, Scale, SearchCheck, ShieldCheck, Sun, UserRound, FlaskConical, LayoutDashboard, Presentation, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
 
@@ -14,31 +14,14 @@ import { cn } from '@/lib/utils'
 type NavItem = { to: string; name: string; icon: LucideIcon; end?: boolean }
 
 const PRIMARY_NAVIGATION: NavItem[] = [
-  { to: '/', name: 'Sonuçlar', icon: LayoutDashboard, end: true },
-  { to: '/synb2b-inceleme', name: 'İşlem inceleme', icon: SearchCheck },
-  { to: '/fatura-denemesi', name: 'Fatura denemesi', icon: FileSearch },
-]
-
-const OTHER_NAVIGATION: NavItem[] = [
-  { to: '/satis-denetimi', name: 'Etiketli satış denetimi', icon: ShoppingCart },
-  { to: '/karsilastirmalar', name: 'Veri karşılaştırmaları', icon: FlaskConical },
-  { to: '/arastirma/genel-bakis', name: 'Genel bakış', icon: LayoutDashboard, end: true },
-  { to: '/islemler', name: 'İşlemler', icon: ListOrdered },
-  { to: '/gercek-veri', name: 'Gerçek veri', icon: Database },
-  { to: '/gercek-satis', name: 'Gerçek satış', icon: ShoppingCart },
-  { to: '/satis-faturalari', name: 'Satış faturaları', icon: FileSearch },
-  { to: '/etiketli-faturalar', name: 'Etiketli faturalar', icon: FlaskConical },
-  { to: '/uzman-incelemesi', name: 'Uzman doğrulaması', icon: BadgeCheck },
-  { to: '/inceleme', name: 'İnceleme', icon: SearchCheck },
+  { to: '/', name: 'Genel bakış', icon: LayoutDashboard, end: true },
+  { to: '/satin-alma-inceleme', name: 'İnceleme', icon: SearchCheck },
+  { to: '/veri-kaynaklari', name: 'Veri aktarımı', icon: Database },
   { to: '/mevzuat', name: 'Mevzuat', icon: Scale },
-  { to: '/raporlar', name: 'Raporlar', icon: FileChartColumn },
-  { to: '/kapsam', name: 'Anomali kapsamı', icon: ScanSearch },
-  { to: '/etiketli-erp', name: 'Etiketli SAP deneyi', icon: FlaskConical },
-  { to: '/etiketli-erpsim', name: 'Etiketli ERPsim', icon: FileSearch },
-  { to: '/hoca-demo', name: 'Toplantı demosu', icon: FileChartColumn },
-  { to: '/grup-dogrulama', name: 'Grup doğrulaması', icon: FlaskConical },
-  { to: '/kart-odemeleri', name: 'Gerçek kart testi', icon: FlaskConical },
-  { to: '/ieee-cis', name: 'IEEE · yüksek recall', icon: FlaskConical },
+  { to: '/proje-ozeti', name: 'Proje özeti', icon: Presentation },
+]
+const OTHER_NAVIGATION: NavItem[] = [
+  { to: '/arastirma', name: 'Araştırma çalışmaları', icon: FlaskConical },
 ]
 
 const NAV_ITEM_CLASS =
@@ -87,9 +70,9 @@ export function AppShell() {
   const othersOpen = disclosure.path === location.pathname ? disclosure.open : isArchivePage
 
   const isPrimaryRoute =
-    location.pathname === '/' || location.pathname.startsWith('/synb2b-inceleme') || location.pathname.startsWith('/fatura-denemesi')
+    ['/', '/mevzuat', '/satin-alma-inceleme', '/veri-kaynaklari', '/arastirma', '/fatura-odeme', '/proje-ozeti'].includes(location.pathname) || location.pathname.startsWith('/synb2b-inceleme') || location.pathname.startsWith('/fatura-denemesi')
 
-  const primaryItems = reviewOnly ? OTHER_NAVIGATION.filter((item) => item.to === '/uzman-incelemesi') : PRIMARY_NAVIGATION
+  const primaryItems = reviewOnly ? [{ to: '/uzman-incelemesi', name: 'Uzman doğrulaması', icon: BadgeCheck }] : PRIMARY_NAVIGATION
   const otherItems = reviewOnly ? [] : OTHER_NAVIGATION
 
   if (reviewOnly && location.pathname !== '/uzman-incelemesi') {
@@ -105,7 +88,7 @@ export function AppShell() {
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-semibold tracking-tight">ERP RegTech</span>
-            <span className="text-xs text-muted-foreground">System 1 · İşlem inceleme</span>
+            <span className="text-xs text-muted-foreground">Satın alma inceleme masası</span>
           </span>
         </div>
         <nav className="mt-2 flex flex-wrap items-center gap-1 md:flex-col md:items-stretch" aria-label="Ana menü">
@@ -132,7 +115,7 @@ export function AppShell() {
               >
                 <span className="flex items-center gap-2.5">
                   <FolderOpen className="size-4" aria-hidden />
-                  Diğer çalışmalar
+                  Çalışmalar
                 </span>
                 <ChevronDown className={cn('size-4 shrink-0 transition-transform', othersOpen && 'rotate-180')} aria-hidden />
               </button>
@@ -155,7 +138,7 @@ export function AppShell() {
           )}
         </nav>
         <p className="mt-auto hidden px-2 pb-1 text-xs leading-relaxed text-muted-foreground md:block">
-          Gerçek ve sentetik veri analizleri ayrıdır. Skorlar doğrulanmış hile veya hukuki ihlal kanıtı değildir.
+          Satın alma kayıtları, bulgular ve dayanak belgeler.
         </p>
       </aside>
       <div className="flex min-w-0 flex-col">

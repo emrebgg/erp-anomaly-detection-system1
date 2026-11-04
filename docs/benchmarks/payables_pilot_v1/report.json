@@ -1,0 +1,993 @@
+{
+  "analysis_id": "69e6c67cc9f887635e26395fa9d9ac3f5fd885619330bcb276c53ab99ab60a0f",
+  "contract_sha256": "772b4c3337a36575a6bd5eb16b2f608dac8e6f02aa1666fc9a284b999e7d0837",
+  "limitations": [
+    "Previously seen synthetic tests; diagnostic scope projection, no independent improvement claim.",
+    "Family names come from publisher evaluation labels; the model predicts a binary alarm, not a family.",
+    "Scoped precision excludes known out-of-scope positives and is not whole-stream operational precision.",
+    "SynB2B has no payment allocation tables; payment validity/balance are unmeasured there.",
+    "FinRCA supplies primary case routes; this report is not whole-ledger detection.",
+    "No Turkish tax, MASAK obligation or real-company compliance validation."
+  ],
+  "models": {
+    "joint_catboost": {
+      "calibration": {
+        "groups": {
+          "finrca_2026102071": {
+            "alarms": 1530,
+            "average_precision": 0.9983219311089226,
+            "both_90_targets_met": true,
+            "f1": 0.9755775577557756,
+            "fn": 22,
+            "fp": 52,
+            "positives": 1500,
+            "precision": 0.9660130718954248,
+            "recall": 0.9853333333333333,
+            "records": 2250,
+            "tn": 698,
+            "tp": 1478
+          },
+          "finrca_2026102072": {
+            "alarms": 1537,
+            "average_precision": 0.9983437030539927,
+            "both_90_targets_met": true,
+            "f1": 0.9733289430358907,
+            "fn": 22,
+            "fp": 59,
+            "positives": 1500,
+            "precision": 0.9616135328562134,
+            "recall": 0.9853333333333333,
+            "records": 2250,
+            "tn": 691,
+            "tp": 1478
+          },
+          "synb2b_2026101614": {
+            "alarms": 1504,
+            "average_precision": 0.976837279321859,
+            "both_90_targets_met": true,
+            "f1": 0.9141145139813582,
+            "fn": 127,
+            "fp": 131,
+            "positives": 1500,
+            "precision": 0.9128989361702128,
+            "recall": 0.9153333333333333,
+            "records": 100000,
+            "tn": 98369,
+            "tp": 1373
+          },
+          "synb2b_2026101615": {
+            "alarms": 1537,
+            "average_precision": 0.9766463107090952,
+            "both_90_targets_met": true,
+            "f1": 0.9114257490945011,
+            "fn": 116,
+            "fp": 153,
+            "positives": 1500,
+            "precision": 0.900455432661028,
+            "recall": 0.9226666666666666,
+            "records": 100000,
+            "tn": 98347,
+            "tp": 1384
+          }
+        },
+        "macro_ap": 0.9875373060484673,
+        "macro_f1": 0.9436116909668814,
+        "macro_precision": 0.9352452433957197,
+        "macro_recall": 0.9521666666666667,
+        "precision_gate": true
+      },
+      "filename": "joint_catboost.cbm",
+      "fit_count": 1,
+      "model_sha256": "4d48a6ff9f3e324d8e6dfb3ec8f3df1bc58159caea1bced84f3f7a4b6f97673c",
+      "threshold": 0.3519451236340923
+    },
+    "joint_hgb": {
+      "calibration": {
+        "groups": {
+          "finrca_2026102071": {
+            "alarms": 1522,
+            "average_precision": 0.9985477900302071,
+            "both_90_targets_met": true,
+            "f1": 0.9768365320979484,
+            "fn": 24,
+            "fp": 46,
+            "positives": 1500,
+            "precision": 0.9697766097240473,
+            "recall": 0.984,
+            "records": 2250,
+            "tn": 704,
+            "tp": 1476
+          },
+          "finrca_2026102072": {
+            "alarms": 1549,
+            "average_precision": 0.9980399210948862,
+            "both_90_targets_met": true,
+            "f1": 0.9714660544440801,
+            "fn": 19,
+            "fp": 68,
+            "positives": 1500,
+            "precision": 0.9561007101355713,
+            "recall": 0.9873333333333333,
+            "records": 2250,
+            "tn": 682,
+            "tp": 1481
+          },
+          "synb2b_2026101614": {
+            "alarms": 1528,
+            "average_precision": 0.9811614999359161,
+            "both_90_targets_met": true,
+            "f1": 0.9194187582562747,
+            "fn": 108,
+            "fp": 136,
+            "positives": 1500,
+            "precision": 0.9109947643979057,
+            "recall": 0.928,
+            "records": 100000,
+            "tn": 98364,
+            "tp": 1392
+          },
+          "synb2b_2026101615": {
+            "alarms": 1561,
+            "average_precision": 0.9807127342798777,
+            "both_90_targets_met": true,
+            "f1": 0.9186540346292061,
+            "fn": 94,
+            "fp": 155,
+            "positives": 1500,
+            "precision": 0.9007046764894299,
+            "recall": 0.9373333333333334,
+            "records": 100000,
+            "tn": 98345,
+            "tp": 1406
+          }
+        },
+        "macro_ap": 0.9896154863352218,
+        "macro_f1": 0.9465938448568774,
+        "macro_precision": 0.9343941901867385,
+        "macro_recall": 0.9591666666666667,
+        "precision_gate": true
+      },
+      "filename": "joint_hgb.joblib",
+      "fit_count": 1,
+      "model_sha256": "e77e4406577dcd2c7b4478cee68711cd626a94f4d308ac9fdc061154b78c827c",
+      "threshold": 0.3599485854579891
+    }
+  },
+  "new_blind_test": false,
+  "normal_cases": 297750,
+  "outside_cases": 5100,
+  "promoted": false,
+  "protocol": {
+    "capacity": "ceil(share*ALL_records)_per_cohort_sorted_score_desc_then_case_id_no_label_filter",
+    "classification_model": "binary_any_original_failure",
+    "code_sha256": {
+      "payables_pilot/__init__.py": "e844507402ff0805890cde6f4105df04c006b70874eb8c4ae4eba7b7841a5485",
+      "payables_pilot/analysis.py": "96b735f1124af8e2b045f65418f379dafa73800c42a27cd492714143e396ea2f",
+      "payables_pilot/core.py": "dd3473cf4b462fe88d3800b6a0564931948206ae7028be744bb720945836b343",
+      "payables_pilot/pipeline.py": "b8380d9f3da17d4b9a34801520831164a909399ef43750e15f9f9cb9b6a3dd5b"
+    },
+    "contract": {
+      "cohorts": {
+        "finrca": [
+          "finrca_2026102121",
+          "finrca_2026102122",
+          "finrca_2026102123"
+        ],
+        "synb2b": [
+          "synb2b_2026102131",
+          "synb2b_2026102132",
+          "synb2b_2026102133"
+        ]
+      },
+      "contract_sha256": "772b4c3337a36575a6bd5eb16b2f608dac8e6f02aa1666fc9a284b999e7d0837",
+      "department": "Muhasebe / finans",
+      "families": [
+        {
+          "exception": "Dönemsel, farklı referanslı faturalar aynı tutarda olabilir.",
+          "fields": {
+            "finrca": [
+              "invoices.invoice_id",
+              "invoices.vendor_id",
+              "invoices.invoice_number",
+              "invoices.invoice_total",
+              "invoices.currency",
+              "invoices.invoice_date"
+            ],
+            "synb2b": [
+              "invoice_id",
+              "buyer_id",
+              "supplier_id",
+              "timestamp",
+              "amount"
+            ]
+          },
+          "id": "invoice_repeat",
+          "labels": {
+            "finrca": [
+              "F01_DUPLICATE_INVOICE"
+            ],
+            "synb2b": [
+              "T2_invoice_cycling"
+            ]
+          },
+          "name": "Fatura tekrarı",
+          "question": "Aynı fatura veya yakın tutarlı bir tekrar var mı?"
+        },
+        {
+          "exception": "Planlı taksitler ve birden fazla faturanın tek ödemede kapatılması geçerli olabilir.",
+          "fields": {
+            "finrca": [
+              "payments.payment_id",
+              "payments.payment_amount",
+              "payment_allocations.payment_id",
+              "payment_allocations.invoice_id",
+              "payment_allocations.allocated_amount",
+              "invoices.status"
+            ],
+            "synb2b": []
+          },
+          "id": "payment_validity",
+          "labels": {
+            "finrca": [
+              "F05_PAYMENT_WITHOUT_VALID_INVOICE",
+              "F06_INVOICE_PAID_TWICE"
+            ],
+            "synb2b": []
+          },
+          "name": "Ödeme geçerliliği ve tekrarı",
+          "question": "Ödeme geçerli bir faturaya bağlanıyor mu; aynı fatura iki kez ödenmiş mi?"
+        },
+        {
+          "exception": "İzin verilen kısmi ödeme, iade ve kur/ücret kayıtları ayrıca incelenir.",
+          "fields": {
+            "finrca": [
+              "invoices.invoice_total",
+              "invoices.currency",
+              "invoices.status",
+              "payment_allocations.allocated_amount",
+              "payments.payment_currency",
+              "payments.settlement_status"
+            ],
+            "synb2b": []
+          },
+          "id": "payment_balance",
+          "labels": {
+            "finrca": [
+              "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE"
+            ],
+            "synb2b": []
+          },
+          "name": "Fatura–ödeme bakiyesi",
+          "question": "Kalan bakiye, ödeme dağıtımı ve fatura durumu birbiriyle tutarlı mı?"
+        },
+        {
+          "exception": "Meşru hesap değişikliği, eşleşmiş banka ücreti ve toplu ödemeler hata olmayabilir.",
+          "fields": {
+            "finrca": [
+              "vendors.bank_account_token",
+              "vendor_change_log.old_value",
+              "vendor_change_log.new_value",
+              "vendor_change_log.changed_at",
+              "payments.reference_number",
+              "bank_transactions.payment_reference",
+              "bank_transactions.counterparty_token",
+              "bank_transactions.amount"
+            ],
+            "synb2b": [
+              "supplier_id",
+              "supplier_bank_account",
+              "timestamp"
+            ]
+          },
+          "id": "account_matching",
+          "labels": {
+            "finrca": [
+              "F11_VENDOR_MASTER_CHANGE_CONFLICT",
+              "F14_BANK_ERP_AMOUNT_MISMATCH",
+              "F15_INCORRECT_PAYMENT_BANK_MATCH"
+            ],
+            "synb2b": [
+              "T5_wire_redirection"
+            ]
+          },
+          "name": "Satıcı hesabı ve ödeme eşleşmesi",
+          "question": "Ödeme hesabı, tarihsel satıcı bilgisi ve banka eşleşmesi tutarlı mı?"
+        }
+      ],
+      "family_origin": "publisher_evaluation_label_only",
+      "later": [
+        "TTK",
+        "KGK",
+        "TMS/TFRS",
+        "KVKK"
+      ],
+      "legal_validation": false,
+      "legislation": [
+        {
+          "id": "vuk",
+          "name": "VUK",
+          "needed": [
+            "Türkiye için belge türü ve taraf bilgileri",
+            "İlgili olay ve kayıt tarihleri",
+            "İşlem tarihinde geçerli madde ve istisna eşlemesi",
+            "Uzman doğrulaması"
+          ],
+          "source_url": "https://gib.gov.tr/mevzuat/arama?tur=vergi-mevzuati",
+          "status": "not_evaluated",
+          "topic": "Belge ve kayıt incelemesi"
+        },
+        {
+          "id": "kdv",
+          "name": "KDV",
+          "needed": [
+            "Matrah, vergi tutarı ve oran",
+            "Mal/hizmet türü ve işlem tarihi",
+            "İstisna, tevkifat ve taraf statüleri",
+            "Geçerli düzenleme ve uzman doğrulaması"
+          ],
+          "source_url": "https://gib.gov.tr/mevzuat/arama?tur=vergi-mevzuati",
+          "status": "not_evaluated",
+          "topic": "Vergi verisi ve hukuki dayanak"
+        },
+        {
+          "id": "masak",
+          "name": "MASAK",
+          "needed": [
+            "İşletmenin yükümlü ve sektör statüsü",
+            "Taraf/işlem amacı ve risk bağlamı",
+            "İlgili güncel sektör rehberi",
+            "Yetkili uzman değerlendirmesi"
+          ],
+          "source_url": "https://masak.hmb.gov.tr/yukumlulukler",
+          "status": "not_evaluated",
+          "topic": "Yükümlü ve işlem bağlamı"
+        }
+      ],
+      "model_predicts_family": false,
+      "operational_scope_discovery": false,
+      "outside_labels": {
+        "finrca": [
+          "F02_PO_INVOICE_AMOUNT_MISMATCH",
+          "F03_QUANTITY_MISMATCH",
+          "F04_INCORRECT_VENDOR_ASSOCIATION",
+          "F08_APPROVAL_WORKFLOW_FAILURE",
+          "F09_GL_POSTING_MISMATCH",
+          "F10_WRONG_ACCOUNTING_PERIOD",
+          "F12_ERP_PAYMENT_MISSING_FROM_BANK",
+          "F13_BANK_TRANSACTION_MISSING_FROM_ERP"
+        ],
+        "synb2b": [
+          "T1_vendor_injection",
+          "T3_payment_term_manipulation",
+          "T4_shell_supplier_ring"
+        ]
+      },
+      "process": "Satıcı faturası ve ödeme mutabakatı",
+      "scope": "retrospective_diagnostic_on_previously_seen_frozen_tests",
+      "sources": [
+        "synb2b",
+        "finrca"
+      ],
+      "version": "payables_pilot_v1"
+    },
+    "evaluation": "post_hoc_descriptive_projection_of_previously_seen_test_predictions",
+    "family_metrics": "recall_only_publisher_label_groups_not_model_predicted_types",
+    "legal_validation": false,
+    "new_blind_test": false,
+    "new_model_fit": false,
+    "next_experiment": "Register models, scope and thresholds before generating fresh tests; use this seen view only for development.",
+    "origin": "joint_finance_v2",
+    "outside_handling": "excluded_from_binary_metrics_and_reported_separately_never_relabelled_normal",
+    "source_input_sha256": {
+      "outputs/joint_finance_v2/worlds/finrca_2026102121/evaluation_labels.csv": "7aa9862cd0994b5f8ad7671d18b719430739c1b9b9da3c6343544c0103e11c67",
+      "outputs/joint_finance_v2/worlds/finrca_2026102121/generation.json": "974e51f58cbffdecfff880676185dc426998f9ce9c0e426931ccd85ba87b1768",
+      "outputs/joint_finance_v2/worlds/finrca_2026102121/predictions.json": "ae7602e3acc791180c8acd51a73231021921404e48e5ecc3df89d4b0f851b4f0",
+      "outputs/joint_finance_v2/worlds/finrca_2026102122/evaluation_labels.csv": "7aa9862cd0994b5f8ad7671d18b719430739c1b9b9da3c6343544c0103e11c67",
+      "outputs/joint_finance_v2/worlds/finrca_2026102122/generation.json": "d4289cebd39f7a31e92e75ffb5f0d5bf00e5f1d2e5be888460c4d6a942516493",
+      "outputs/joint_finance_v2/worlds/finrca_2026102122/predictions.json": "6c1aab5f60cd61c62d59fb86d416a25e96fe8b5e1df9a60bf3f2e5c51eb5d890",
+      "outputs/joint_finance_v2/worlds/finrca_2026102123/evaluation_labels.csv": "7aa9862cd0994b5f8ad7671d18b719430739c1b9b9da3c6343544c0103e11c67",
+      "outputs/joint_finance_v2/worlds/finrca_2026102123/generation.json": "2f32d849b92960ec7267de29c61ef93cf54932cc4d0bc114fda4e66541346494",
+      "outputs/joint_finance_v2/worlds/finrca_2026102123/predictions.json": "f3d4e471751bac23dc8163715f8ce9791677e996a270c71de627b070ae492e86",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102131/evaluation_labels.csv": "658af6a0d501c1aef5f196b32b752b631bc640538d71222f53aa95f019c1c143",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102131/generation.json": "a5948980f802498a24f9e04f1ce4c5c8ff4334c7fdc09d1fcb8e627c68546813",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102131/predictions.json": "5d66ca8f04b83199c1fb7893ee1cc96826adf7452a861f2013db5eed7e83c1f0",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102132/evaluation_labels.csv": "db4cac18c3e70f4a0f441d3403d3fe673834d1c16ba54116167f82b4a2039c9f",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102132/generation.json": "a4683b2d7cba695ee9319e163c49451639daac10e6b79fb7026cb8fb784c462c",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102132/predictions.json": "fcbfbb60699516744ed0eaa9edddfbaea7b768dd9edfc309dc441ca20f4a68a8",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102133/evaluation_labels.csv": "e658395b016fabd4662ba279acb022c10039fcfed8e4a3b9751bcafc27c4aa01",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102133/generation.json": "4e4c9c9a2c255b67abd9c93f0d8748d72c68b675fe57b90931b183438300c36c",
+      "outputs/joint_finance_v2/worlds/synb2b_2026102133/predictions.json": "e9e4a4588ec1aeaba2703e889c07692ec4fa507650e332a4a4d2b3fafdbb02a9"
+    },
+    "source_metadata_sha256": {
+      "freeze.json": "8a809bc99579ee7988fe63ad10bdddb8ff6cc9bfbe9ac601cf1add4b7b564a30",
+      "manifest.json": "da91e94de7e2f56736d5a82ed3806fd9a38dcd825b7b428abd983d0e4663537d",
+      "plan.json": "7d04c709763c1bf6e5c8459fca831f66260e7903512d9855c43fda5dc2d77e4f",
+      "prediction_lock.json": "e0f9eb5684c657dd64b9520dfdc0d0a685de1f244d5ea1532a4c1a1d5a7c1e5d",
+      "report.json": "b604c5c184295bd8e50e4f5de96ae23faca90456aca075d8461c615bd81fb68a"
+    },
+    "target_denominator": "selected_target_positives_plus_ALL_source_normal_cases",
+    "thresholds_changed": false,
+    "version": "payables_pilot_v1"
+  },
+  "scope": "supplier_invoice_and_payment_reconciliation_only",
+  "source_records": 306750,
+  "sources": [
+    {
+      "models": {
+        "joint_catboost": {
+          "capacities": [
+            {
+              "all_records": 300000,
+              "normal_reviewed": 1,
+              "outside_reviewed": 2077,
+              "reviewed": 3000,
+              "share": 0.01,
+              "target_detection": 0.5122222222222222,
+              "target_found": 922,
+              "target_positives": 1800
+            },
+            {
+              "all_records": 300000,
+              "normal_reviewed": 10500,
+              "outside_reviewed": 2700,
+              "reviewed": 15000,
+              "share": 0.05,
+              "target_detection": 1.0,
+              "target_found": 1800,
+              "target_positives": 1800
+            }
+          ],
+          "cohorts": [
+            {
+              "cohort": "synb2b_2026102131",
+              "metrics": {
+                "all_alarm_share": 0.01539,
+                "all_alarms": 1539,
+                "all_cases": 100000,
+                "average_precision": 0.9342747848071925,
+                "cases": 99100,
+                "false_alarms_per_10000_normal": 15.431472081218274,
+                "fn": 63,
+                "fp": 152,
+                "normal": 98500,
+                "outside_alarms": 850,
+                "outside_cases": 900,
+                "positives": 600,
+                "precision": 0.7793904208998549,
+                "recall": 0.895,
+                "tn": 98348,
+                "tp": 537
+              }
+            },
+            {
+              "cohort": "synb2b_2026102132",
+              "metrics": {
+                "all_alarm_share": 0.01516,
+                "all_alarms": 1516,
+                "all_cases": 100000,
+                "average_precision": 0.929406639777121,
+                "cases": 99100,
+                "false_alarms_per_10000_normal": 14.720812182741117,
+                "fn": 71,
+                "fp": 145,
+                "normal": 98500,
+                "outside_alarms": 842,
+                "outside_cases": 900,
+                "positives": 600,
+                "precision": 0.7848664688427299,
+                "recall": 0.8816666666666667,
+                "tn": 98355,
+                "tp": 529
+              }
+            },
+            {
+              "cohort": "synb2b_2026102133",
+              "metrics": {
+                "all_alarm_share": 0.0154,
+                "all_alarms": 1540,
+                "all_cases": 100000,
+                "average_precision": 0.9383341680976065,
+                "cases": 99100,
+                "false_alarms_per_10000_normal": 15.32994923857868,
+                "fn": 61,
+                "fp": 151,
+                "normal": 98500,
+                "outside_alarms": 850,
+                "outside_cases": 900,
+                "positives": 600,
+                "precision": 0.7811594202898551,
+                "recall": 0.8983333333333333,
+                "tn": 98349,
+                "tp": 539
+              }
+            }
+          ],
+          "families": [
+            {
+              "found": 705,
+              "id": "invoice_repeat",
+              "measured": true,
+              "missed": 195,
+              "positives": 900,
+              "recall": 0.7833333333333333
+            },
+            {
+              "found": 0,
+              "id": "payment_validity",
+              "measured": false,
+              "missed": 0,
+              "positives": 0,
+              "recall": null
+            },
+            {
+              "found": 0,
+              "id": "payment_balance",
+              "measured": false,
+              "missed": 0,
+              "positives": 0,
+              "recall": null
+            },
+            {
+              "found": 900,
+              "id": "account_matching",
+              "measured": true,
+              "missed": 0,
+              "positives": 900,
+              "recall": 1.0
+            }
+          ],
+          "metrics": {
+            "all_alarm_share": 0.015316666666666666,
+            "all_alarms": 4595,
+            "all_cases": 300000,
+            "average_precision": 0.9339279206087155,
+            "cases": 297300,
+            "false_alarms_per_10000_normal": 15.160744500846025,
+            "fn": 195,
+            "fp": 448,
+            "normal": 295500,
+            "outside_alarms": 2542,
+            "outside_cases": 2700,
+            "positives": 1800,
+            "precision": 0.7817827569410618,
+            "recall": 0.8916666666666667,
+            "tn": 295052,
+            "tp": 1605
+          }
+        },
+        "joint_hgb": {
+          "capacities": [
+            {
+              "all_records": 300000,
+              "normal_reviewed": 0,
+              "outside_reviewed": 2106,
+              "reviewed": 3000,
+              "share": 0.01,
+              "target_detection": 0.49666666666666665,
+              "target_found": 894,
+              "target_positives": 1800
+            },
+            {
+              "all_records": 300000,
+              "normal_reviewed": 10500,
+              "outside_reviewed": 2700,
+              "reviewed": 15000,
+              "share": 0.05,
+              "target_detection": 1.0,
+              "target_found": 1800,
+              "target_positives": 1800
+            }
+          ],
+          "cohorts": [
+            {
+              "cohort": "synb2b_2026102131",
+              "metrics": {
+                "all_alarm_share": 0.01551,
+                "all_alarms": 1551,
+                "all_cases": 100000,
+                "average_precision": 0.9334236905486646,
+                "cases": 99100,
+                "false_alarms_per_10000_normal": 14.822335025380712,
+                "fn": 61,
+                "fp": 146,
+                "normal": 98500,
+                "outside_alarms": 866,
+                "outside_cases": 900,
+                "positives": 600,
+                "precision": 0.7868613138686131,
+                "recall": 0.8983333333333333,
+                "tn": 98354,
+                "tp": 539
+              }
+            },
+            {
+              "cohort": "synb2b_2026102132",
+              "metrics": {
+                "all_alarm_share": 0.01544,
+                "all_alarms": 1544,
+                "all_cases": 100000,
+                "average_precision": 0.9261382456786547,
+                "cases": 99100,
+                "false_alarms_per_10000_normal": 15.634517766497462,
+                "fn": 71,
+                "fp": 154,
+                "normal": 98500,
+                "outside_alarms": 861,
+                "outside_cases": 900,
+                "positives": 600,
+                "precision": 0.7745241581259151,
+                "recall": 0.8816666666666667,
+                "tn": 98346,
+                "tp": 529
+              }
+            },
+            {
+              "cohort": "synb2b_2026102133",
+              "metrics": {
+                "all_alarm_share": 0.01553,
+                "all_alarms": 1553,
+                "all_cases": 100000,
+                "average_precision": 0.9367495270497895,
+                "cases": 99100,
+                "false_alarms_per_10000_normal": 15.228426395939087,
+                "fn": 63,
+                "fp": 150,
+                "normal": 98500,
+                "outside_alarms": 866,
+                "outside_cases": 900,
+                "positives": 600,
+                "precision": 0.7816593886462883,
+                "recall": 0.895,
+                "tn": 98350,
+                "tp": 537
+              }
+            }
+          ],
+          "families": [
+            {
+              "found": 705,
+              "id": "invoice_repeat",
+              "measured": true,
+              "missed": 195,
+              "positives": 900,
+              "recall": 0.7833333333333333
+            },
+            {
+              "found": 0,
+              "id": "payment_validity",
+              "measured": false,
+              "missed": 0,
+              "positives": 0,
+              "recall": null
+            },
+            {
+              "found": 0,
+              "id": "payment_balance",
+              "measured": false,
+              "missed": 0,
+              "positives": 0,
+              "recall": null
+            },
+            {
+              "found": 900,
+              "id": "account_matching",
+              "measured": true,
+              "missed": 0,
+              "positives": 900,
+              "recall": 1.0
+            }
+          ],
+          "metrics": {
+            "all_alarm_share": 0.015493333333333333,
+            "all_alarms": 4648,
+            "all_cases": 300000,
+            "average_precision": 0.9321642133195791,
+            "cases": 297300,
+            "false_alarms_per_10000_normal": 15.228426395939087,
+            "fn": 195,
+            "fp": 450,
+            "normal": 295500,
+            "outside_alarms": 2593,
+            "outside_cases": 2700,
+            "positives": 1800,
+            "precision": 0.781021897810219,
+            "recall": 0.8916666666666667,
+            "tn": 295050,
+            "tp": 1605
+          }
+        }
+      },
+      "source": "synb2b"
+    },
+    {
+      "models": {
+        "joint_catboost": {
+          "capacities": [
+            {
+              "all_records": 6750,
+              "normal_reviewed": 0,
+              "outside_reviewed": 44,
+              "reviewed": 69,
+              "share": 0.01,
+              "target_detection": 0.011904761904761904,
+              "target_found": 25,
+              "target_positives": 2100
+            },
+            {
+              "all_records": 6750,
+              "normal_reviewed": 0,
+              "outside_reviewed": 176,
+              "reviewed": 339,
+              "share": 0.05,
+              "target_detection": 0.07761904761904762,
+              "target_found": 163,
+              "target_positives": 2100
+            }
+          ],
+          "cohorts": [
+            {
+              "cohort": "finrca_2026102121",
+              "metrics": {
+                "all_alarm_share": 0.6822222222222222,
+                "all_alarms": 1535,
+                "all_cases": 2250,
+                "average_precision": 0.9974601381376106,
+                "cases": 1450,
+                "false_alarms_per_10000_normal": 720.0,
+                "fn": 5,
+                "fp": 54,
+                "normal": 750,
+                "outside_alarms": 786,
+                "outside_cases": 800,
+                "positives": 700,
+                "precision": 0.9279038718291055,
+                "recall": 0.9928571428571429,
+                "tn": 696,
+                "tp": 695
+              }
+            },
+            {
+              "cohort": "finrca_2026102122",
+              "metrics": {
+                "all_alarm_share": 0.6831111111111111,
+                "all_alarms": 1537,
+                "all_cases": 2250,
+                "average_precision": 0.9981965293270499,
+                "cases": 1450,
+                "false_alarms_per_10000_normal": 693.3333333333333,
+                "fn": 4,
+                "fp": 52,
+                "normal": 750,
+                "outside_alarms": 789,
+                "outside_cases": 800,
+                "positives": 700,
+                "precision": 0.93048128342246,
+                "recall": 0.9942857142857143,
+                "tn": 698,
+                "tp": 696
+              }
+            },
+            {
+              "cohort": "finrca_2026102123",
+              "metrics": {
+                "all_alarm_share": 0.6768888888888889,
+                "all_alarms": 1523,
+                "all_cases": 2250,
+                "average_precision": 0.9988965605712405,
+                "cases": 1450,
+                "false_alarms_per_10000_normal": 626.6666666666666,
+                "fn": 2,
+                "fp": 47,
+                "normal": 750,
+                "outside_alarms": 778,
+                "outside_cases": 800,
+                "positives": 700,
+                "precision": 0.9369127516778524,
+                "recall": 0.9971428571428571,
+                "tn": 703,
+                "tp": 698
+              }
+            }
+          ],
+          "families": [
+            {
+              "found": 300,
+              "id": "invoice_repeat",
+              "measured": true,
+              "missed": 0,
+              "positives": 300,
+              "recall": 1.0
+            },
+            {
+              "found": 600,
+              "id": "payment_validity",
+              "measured": true,
+              "missed": 0,
+              "positives": 600,
+              "recall": 1.0
+            },
+            {
+              "found": 300,
+              "id": "payment_balance",
+              "measured": true,
+              "missed": 0,
+              "positives": 300,
+              "recall": 1.0
+            },
+            {
+              "found": 889,
+              "id": "account_matching",
+              "measured": true,
+              "missed": 11,
+              "positives": 900,
+              "recall": 0.9877777777777778
+            }
+          ],
+          "metrics": {
+            "all_alarm_share": 0.6807407407407408,
+            "all_alarms": 4595,
+            "all_cases": 6750,
+            "average_precision": 0.9982169391176137,
+            "cases": 4350,
+            "false_alarms_per_10000_normal": 680.0,
+            "fn": 11,
+            "fp": 153,
+            "normal": 2250,
+            "outside_alarms": 2353,
+            "outside_cases": 2400,
+            "positives": 2100,
+            "precision": 0.931757359500446,
+            "recall": 0.9947619047619047,
+            "tn": 2097,
+            "tp": 2089
+          }
+        },
+        "joint_hgb": {
+          "capacities": [
+            {
+              "all_records": 6750,
+              "normal_reviewed": 0,
+              "outside_reviewed": 6,
+              "reviewed": 69,
+              "share": 0.01,
+              "target_detection": 0.03,
+              "target_found": 63,
+              "target_positives": 2100
+            },
+            {
+              "all_records": 6750,
+              "normal_reviewed": 0,
+              "outside_reviewed": 63,
+              "reviewed": 339,
+              "share": 0.05,
+              "target_detection": 0.13142857142857142,
+              "target_found": 276,
+              "target_positives": 2100
+            }
+          ],
+          "cohorts": [
+            {
+              "cohort": "finrca_2026102121",
+              "metrics": {
+                "all_alarm_share": 0.6853333333333333,
+                "all_alarms": 1542,
+                "all_cases": 2250,
+                "average_precision": 0.9966367741233707,
+                "cases": 1450,
+                "false_alarms_per_10000_normal": 826.6666666666666,
+                "fn": 5,
+                "fp": 62,
+                "normal": 750,
+                "outside_alarms": 785,
+                "outside_cases": 800,
+                "positives": 700,
+                "precision": 0.9180977542932629,
+                "recall": 0.9928571428571429,
+                "tn": 688,
+                "tp": 695
+              }
+            },
+            {
+              "cohort": "finrca_2026102122",
+              "metrics": {
+                "all_alarm_share": 0.6822222222222222,
+                "all_alarms": 1535,
+                "all_cases": 2250,
+                "average_precision": 0.9976508930751236,
+                "cases": 1450,
+                "false_alarms_per_10000_normal": 746.6666666666667,
+                "fn": 6,
+                "fp": 56,
+                "normal": 750,
+                "outside_alarms": 785,
+                "outside_cases": 800,
+                "positives": 700,
+                "precision": 0.9253333333333333,
+                "recall": 0.9914285714285714,
+                "tn": 694,
+                "tp": 694
+              }
+            },
+            {
+              "cohort": "finrca_2026102123",
+              "metrics": {
+                "all_alarm_share": 0.6746666666666666,
+                "all_alarms": 1518,
+                "all_cases": 2250,
+                "average_precision": 0.9980356064416364,
+                "cases": 1450,
+                "false_alarms_per_10000_normal": 626.6666666666666,
+                "fn": 8,
+                "fp": 47,
+                "normal": 750,
+                "outside_alarms": 779,
+                "outside_cases": 800,
+                "positives": 700,
+                "precision": 0.9364005412719891,
+                "recall": 0.9885714285714285,
+                "tn": 703,
+                "tp": 692
+              }
+            }
+          ],
+          "families": [
+            {
+              "found": 300,
+              "id": "invoice_repeat",
+              "measured": true,
+              "missed": 0,
+              "positives": 300,
+              "recall": 1.0
+            },
+            {
+              "found": 597,
+              "id": "payment_validity",
+              "measured": true,
+              "missed": 3,
+              "positives": 600,
+              "recall": 0.995
+            },
+            {
+              "found": 300,
+              "id": "payment_balance",
+              "measured": true,
+              "missed": 0,
+              "positives": 300,
+              "recall": 1.0
+            },
+            {
+              "found": 884,
+              "id": "account_matching",
+              "measured": true,
+              "missed": 16,
+              "positives": 900,
+              "recall": 0.9822222222222222
+            }
+          ],
+          "metrics": {
+            "all_alarm_share": 0.6807407407407408,
+            "all_alarms": 4595,
+            "all_cases": 6750,
+            "average_precision": 0.9974508064900608,
+            "cases": 4350,
+            "false_alarms_per_10000_normal": 733.3333333333334,
+            "fn": 19,
+            "fp": 165,
+            "normal": 2250,
+            "outside_alarms": 2349,
+            "outside_cases": 2400,
+            "positives": 2100,
+            "precision": 0.9265360641139804,
+            "recall": 0.9909523809523809,
+            "tn": 2085,
+            "tp": 2081
+          }
+        }
+      },
+      "source": "finrca"
+    }
+  ],
+  "synthetic": true,
+  "target_positives": 3900,
+  "version": "payables_pilot_v1"
+}

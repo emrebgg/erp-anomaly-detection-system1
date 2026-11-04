@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "scenario_count": 68,
+  "unique_inputs": 68,
+  "findings": 116,
+  "controls_with_findings": [
+    "acceptance_before_payment",
+    "approval_research_sequence",
+    "direct_22d_limit",
+    "direct_documents",
+    "invoice_repeat",
+    "line_acceptance",
+    "line_price",
+    "line_quantity",
+    "medical_22f_basis",
+    "payment_repeat",
+    "split_purchase"
+  ],
+  "engine_fingerprints": [
+    "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f"
+  ],
+  "registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+  "coverage": {
+    "version": "procurement_topic_scope_v1",
+    "coverage_percentage": null,
+    "detection_method": "deterministic_record_controls",
+    "learned_models": "research_application_only",
+    "supported_stages": [
+      {
+        "stage": "Alım yöntemi ve dosya dayanağı",
+        "controls": [
+          "Doğrudan temin onayı ve fiyat araştırması",
+          "Onay–araştırma tarih sırası",
+          "2025/2026 standart 22/d limitleri",
+          "Aynı ihtiyacın bölünme işareti"
+        ]
+      },
+      {
+        "stage": "Hastane tıbbi alım dayanağı",
+        "controls": [
+          "22/f ürün–gerekçe üst veri eşleşmesi"
+        ]
+      },
+      {
+        "stage": "Fatura ve sipariş",
+        "controls": [
+          "Fatura kimliği tekrarı",
+          "Kalem birim fiyatı",
+          "Net miktar ve asıl kaleme bağlı alacak notu"
+        ]
+      },
+      {
+        "stage": "Teslim, kabul ve ödeme",
+        "controls": [
+          "Ödeme öncesi kabul dayanağı",
+          "Kalem bazında net kabul",
+          "Ayrı banka işlemleri ve fatura tutarı mutabakatı"
+        ]
+      }
+    ],
+    "not_automatically_audited": [
+      "İhtiyaç planı ve yaklaşık maliyetin doğruluğu",
+      "Teknik şartnamenin rekabet koşulları",
+      "İlan, teklif verme süreleri ve teklif değerlendirmesi",
+      "İhale komisyonu kararlarının hukuki denetimi",
+      "Sözleşme değişiklikleri, fiyat farkı, cezalar ve yasaklama",
+      "Gerçek kurumda başarım ve uzman hukuk doğrulaması"
+    ],
+    "institution_policy": "Kamu/özel hastane, kamu kurumu, özel işletme ve yabancı kayıt ayrıdır; kamu mevzuatı her kayda uygulanmaz.",
+    "legal_policy": "Koşullu aykırılık şüphesi, bağlam ve eksik dayanak ayrıdır. Her anomali bir hukuk ihlali değildir.",
+    "known_source_gap": "5018 m.33 güncel değişiklik zinciri tamamlanmadı; LLM dayanağına alınmaz.",
+    "legal_validation": false,
+    "real_institution_validation": false
+  },
+  "legal_validation": false,
+  "semantic_validation": false,
+  "independent_evaluation": false,
+  "plan_sha256": "577e839039b74cb143f429da51447553cf4c66d114fb7a486e1c633fd9825fe5"
+}

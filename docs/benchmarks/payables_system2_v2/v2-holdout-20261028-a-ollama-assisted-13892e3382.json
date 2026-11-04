@@ -1,0 +1,984 @@
+{
+  "version": "payables_system2_v2",
+  "id": "v2-holdout-20261028-a-ollama-assisted-13892e3382",
+  "run_id": "v2-holdout-20261028-a",
+  "variant": "ollama-assisted-13892e3382",
+  "role": "record_holdout",
+  "provider": "ollama",
+  "model": "qwen3.5:9b-q8_0",
+  "arm": "assisted",
+  "sample_size": 100,
+  "valid_answers": 82,
+  "status": "partial",
+  "synthetic": true,
+  "new_world_test": false,
+  "population_exact_llm": false,
+  "sources": {
+    "finrca": {
+      "sample": {
+        "ml": {
+          "records": 55,
+          "weighted_records": 55.0,
+          "tp": 17.0,
+          "fp": 2.0,
+          "fn": 0.0,
+          "tn": 36.0,
+          "precision": 0.8947368421052632,
+          "recall": 1.0,
+          "f1": 0.9444444444444444,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 1.0,
+              "typed_tp": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 5.0,
+              "typed_tp": 5.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 11.0,
+              "precision": 0.8461538461538461,
+              "recall": 1.0
+            }
+          ]
+        },
+        "llm": {
+          "records": 55,
+          "weighted_records": 55.0,
+          "tp": 8.0,
+          "fp": 3.0,
+          "fn": 9.0,
+          "tn": 35.0,
+          "precision": 0.7272727272727273,
+          "recall": 0.47058823529411764,
+          "f1": 0.5714285714285714,
+          "abstentions": 12.0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 1.0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 5.0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 8.0,
+              "precision": 0.7272727272727273,
+              "recall": 0.7272727272727273
+            }
+          ]
+        },
+        "hybrid": {
+          "records": 55,
+          "weighted_records": 55.0,
+          "tp": 17.0,
+          "fp": 4.0,
+          "fn": 0.0,
+          "tn": 34.0,
+          "precision": 0.8095238095238095,
+          "recall": 1.0,
+          "f1": 0.8947368421052632,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 1.0,
+              "typed_tp": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 5.0,
+              "typed_tp": 5.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 11.0,
+              "precision": 0.7333333333333333,
+              "recall": 1.0
+            }
+          ]
+        },
+        "rescue_only": {
+          "records": 55,
+          "weighted_records": 55.0,
+          "tp": 17.0,
+          "fp": 4.0,
+          "fn": 0.0,
+          "tn": 34.0,
+          "precision": 0.8095238095238095,
+          "recall": 1.0,
+          "f1": 0.8947368421052632,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 1.0,
+              "typed_tp": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 5.0,
+              "typed_tp": 5.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 11.0,
+              "precision": 0.7333333333333333,
+              "recall": 1.0
+            }
+          ]
+        }
+      },
+      "population_estimates": {
+        "ml": {
+          "records": 55,
+          "weighted_records": 11195.0,
+          "tp": 3370.25,
+          "fp": 373.75,
+          "fn": 0.0,
+          "tn": 7451.0,
+          "precision": 0.9001736111111112,
+          "recall": 1.0,
+          "f1": 0.9474645957058018,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 188.0,
+              "typed_tp": 188.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 1060.5,
+              "typed_tp": 1060.5,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 2121.75,
+              "typed_tp": 2121.75,
+              "precision": 0.8502304147465438,
+              "recall": 1.0
+            }
+          ]
+        },
+        "llm": {
+          "records": 55,
+          "weighted_records": 11195.0,
+          "tp": 1561.25,
+          "fp": 377.1666666666667,
+          "fn": 1809.0,
+          "tn": 7447.583333333333,
+          "precision": 0.8054253901379992,
+          "recall": 0.46324456642682293,
+          "f1": 0.5881891247017457,
+          "abstentions": 1874.9166666666667,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 188.0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 1060.5,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 2121.75,
+              "typed_tp": 1561.25,
+              "precision": 0.8054253901379992,
+              "recall": 0.7358312713561919
+            }
+          ]
+        },
+        "hybrid": {
+          "records": 55,
+          "weighted_records": 11195.0,
+          "tp": 3370.25,
+          "fp": 382.6666666666667,
+          "fn": 0.0,
+          "tn": 7442.083333333333,
+          "precision": 0.8980348617741757,
+          "recall": 1.0,
+          "f1": 0.9462785746039917,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 188.0,
+              "typed_tp": 188.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 1060.5,
+              "typed_tp": 1060.5,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 2121.75,
+              "typed_tp": 2121.75,
+              "precision": 0.8472032742155525,
+              "recall": 1.0
+            }
+          ]
+        },
+        "rescue_only": {
+          "records": 55,
+          "weighted_records": 11195.0,
+          "tp": 3370.25,
+          "fp": 382.6666666666667,
+          "fn": 0.0,
+          "tn": 7442.083333333333,
+          "precision": 0.8980348617741757,
+          "recall": 1.0,
+          "f1": 0.9462785746039917,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 188.0,
+              "typed_tp": 188.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 1060.5,
+              "typed_tp": 1060.5,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 2121.75,
+              "typed_tp": 2121.75,
+              "precision": 0.8472032742155525,
+              "recall": 1.0
+            }
+          ]
+        }
+      },
+      "changes": {
+        "recovered_targets": 0,
+        "lost_targets": 0,
+        "removed_false_alarms": 0,
+        "new_false_alarms": 2
+      },
+      "sample_records": 55,
+      "explanation_quality": {
+        "valid_answers": 46,
+        "technical_failures": 9,
+        "abstentions": 3,
+        "claims": 96,
+        "fact_linked_claims": 96,
+        "referenced_records": 220,
+        "semantic_validation": false,
+        "legal_validation": false
+      }
+    },
+    "synb2b": {
+      "sample": {
+        "ml": {
+          "records": 45,
+          "weighted_records": 45.0,
+          "tp": 12.0,
+          "fp": 3.0,
+          "fn": 8.0,
+          "tn": 22.0,
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1": 0.6857142857142857,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 9.0,
+              "typed_tp": 1.0,
+              "precision": 0.25,
+              "recall": 0.1111111111111111
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 11.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          ]
+        },
+        "llm": {
+          "records": 45,
+          "weighted_records": 45.0,
+          "tp": 9.0,
+          "fp": 0.0,
+          "fn": 11.0,
+          "tn": 25.0,
+          "precision": 1.0,
+          "recall": 0.45,
+          "f1": 0.6206896551724138,
+          "abstentions": 20.0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 9.0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 9.0,
+              "precision": 1.0,
+              "recall": 0.8181818181818182
+            }
+          ]
+        },
+        "hybrid": {
+          "records": 45,
+          "weighted_records": 45.0,
+          "tp": 12.0,
+          "fp": 3.0,
+          "fn": 8.0,
+          "tn": 22.0,
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1": 0.6857142857142857,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 9.0,
+              "typed_tp": 1.0,
+              "precision": 0.25,
+              "recall": 0.1111111111111111
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 11.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          ]
+        },
+        "rescue_only": {
+          "records": 45,
+          "weighted_records": 45.0,
+          "tp": 12.0,
+          "fp": 3.0,
+          "fn": 8.0,
+          "tn": 22.0,
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1": 0.6857142857142857,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 9.0,
+              "typed_tp": 1.0,
+              "precision": 0.25,
+              "recall": 0.1111111111111111
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 11.0,
+              "typed_tp": 11.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          ]
+        }
+      },
+      "population_estimates": {
+        "ml": {
+          "records": 45,
+          "weighted_records": 499955.0,
+          "tp": 1900.0000000000002,
+          "fp": 469.0,
+          "fn": 522.0,
+          "tn": 497064.0,
+          "precision": 0.8020261713803294,
+          "recall": 0.7844756399669696,
+          "f1": 0.7931538300981007,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 682.0,
+              "typed_tp": 160.0,
+              "precision": 0.2543720190779014,
+              "recall": 0.23460410557184752
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 1740.0,
+              "typed_tp": 1740.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          ]
+        },
+        "llm": {
+          "records": 45,
+          "weighted_records": 499955.0,
+          "tp": 1418.6666666666667,
+          "fp": 0.0,
+          "fn": 1003.3333333333333,
+          "tn": 497533.0,
+          "precision": 1.0,
+          "recall": 0.5857418111753372,
+          "f1": 0.7387606318347509,
+          "abstentions": 398175.0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 682.0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 1740.0,
+              "typed_tp": 1418.6666666666667,
+              "precision": 1.0,
+              "recall": 0.8153256704980844
+            }
+          ]
+        },
+        "hybrid": {
+          "records": 45,
+          "weighted_records": 499955.0,
+          "tp": 1900.0000000000002,
+          "fp": 469.0,
+          "fn": 522.0,
+          "tn": 497064.0,
+          "precision": 0.8020261713803294,
+          "recall": 0.7844756399669696,
+          "f1": 0.7931538300981007,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 682.0,
+              "typed_tp": 160.0,
+              "precision": 0.2543720190779014,
+              "recall": 0.23460410557184752
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 1740.0,
+              "typed_tp": 1740.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          ]
+        },
+        "rescue_only": {
+          "records": 45,
+          "weighted_records": 499955.0,
+          "tp": 1900.0000000000002,
+          "fp": 469.0,
+          "fn": 522.0,
+          "tn": 497064.0,
+          "precision": 0.8020261713803294,
+          "recall": 0.7844756399669696,
+          "f1": 0.7931538300981007,
+          "abstentions": 0,
+          "families": [
+            {
+              "family": "invoice_repeat",
+              "positives": 682.0,
+              "typed_tp": 160.0,
+              "precision": 0.2543720190779014,
+              "recall": 0.23460410557184752
+            },
+            {
+              "family": "payment_validity",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "payment_balance",
+              "positives": 0,
+              "typed_tp": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "family": "account_matching",
+              "positives": 1740.0,
+              "typed_tp": 1740.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          ]
+        }
+      },
+      "changes": {
+        "recovered_targets": 0,
+        "lost_targets": 0,
+        "removed_false_alarms": 0,
+        "new_false_alarms": 0
+      },
+      "sample_records": 45,
+      "explanation_quality": {
+        "valid_answers": 36,
+        "technical_failures": 9,
+        "abstentions": 11,
+        "claims": 73,
+        "fact_linked_claims": 71,
+        "referenced_records": 138,
+        "semantic_validation": false,
+        "legal_validation": false
+      }
+    }
+  },
+  "settings": {
+    "provider": "ollama",
+    "model": "qwen3.5:9b-q8_0",
+    "max_output_tokens": 1800,
+    "temperature": 0,
+    "thinking": false,
+    "seed": 2209,
+    "context_tokens_local": 16384,
+    "free_only": true,
+    "timeout_seconds": 120.0,
+    "parallel_requests": 1
+  },
+  "model_identity": {
+    "provider": "ollama",
+    "model": "qwen3.5:9b-q8_0",
+    "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+    "price": 0,
+    "local": true
+  },
+  "record_disjoint_from_v1": true,
+  "sampling_frame_records": 511150,
+  "sampling_cells": [
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103741",
+      "stratum": "alarm",
+      "population": 743,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103741",
+      "stratum": "low",
+      "population": 1475,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103741",
+      "stratum": "review",
+      "population": 20,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103742",
+      "stratum": "alarm",
+      "population": 752,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103742",
+      "stratum": "low",
+      "population": 1473,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103742",
+      "stratum": "review",
+      "population": 13,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103743",
+      "stratum": "alarm",
+      "population": 762,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103743",
+      "stratum": "low",
+      "population": 1462,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103743",
+      "stratum": "review",
+      "population": 14,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103744",
+      "stratum": "alarm",
+      "population": 737,
+      "sample": 4
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103744",
+      "stratum": "low",
+      "population": 1486,
+      "sample": 3
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103744",
+      "stratum": "review",
+      "population": 17,
+      "sample": 3
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103745",
+      "stratum": "alarm",
+      "population": 750,
+      "sample": 3
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103745",
+      "stratum": "low",
+      "population": 1474,
+      "sample": 3
+    },
+    {
+      "source": "finrca",
+      "cohort": "finrca_2026103745",
+      "stratum": "review",
+      "population": 17,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103731",
+      "stratum": "alarm",
+      "population": 482,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103731",
+      "stratum": "low",
+      "population": 99339,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103731",
+      "stratum": "review",
+      "population": 170,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103732",
+      "stratum": "alarm",
+      "population": 464,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103732",
+      "stratum": "low",
+      "population": 99327,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103732",
+      "stratum": "review",
+      "population": 200,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103733",
+      "stratum": "alarm",
+      "population": 471,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103733",
+      "stratum": "low",
+      "population": 99323,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103733",
+      "stratum": "review",
+      "population": 197,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103734",
+      "stratum": "alarm",
+      "population": 472,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103734",
+      "stratum": "low",
+      "population": 99323,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103734",
+      "stratum": "review",
+      "population": 196,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103735",
+      "stratum": "alarm",
+      "population": 480,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103735",
+      "stratum": "low",
+      "population": 99301,
+      "sample": 3
+    },
+    {
+      "source": "synb2b",
+      "cohort": "synb2b_2026103735",
+      "stratum": "review",
+      "population": 210,
+      "sample": 3
+    }
+  ],
+  "limits": [
+    "Record holdout is from previously analyzed synthetic worlds; not a new-world or real-company test.",
+    "Weighted ratios estimate the remaining sampling frame; LLM did not process every population record.",
+    "Reference and arithmetic validation do not prove semantic explanation correctness or legal validity.",
+    "Prompt and retrieval are changed together; this run does not isolate either change alone."
+  ],
+  "semantic_validation": false,
+  "legal_validation": false,
+  "plan_sha256": "091b4d99853cbddc6c43def66d9233b05ad670fdf7f475290f5c942217a5839d",
+  "inference_lock_sha256": "5d0a62eddb42cc01c159cb32a4198520d39e25f68191e013c661a93067a80767",
+  "usage": {
+    "input_tokens": 681283,
+    "output_tokens": 57152,
+    "elapsed_seconds": 1077.128
+  }
+}

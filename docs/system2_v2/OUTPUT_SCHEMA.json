@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "classification": {
+      "type": "string",
+      "enum": ["normal", "invoice_repeat", "payment_validity", "payment_balance", "account_matching", "outside", "insufficient_evidence"]
+    },
+    "evidence_aliases": {
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^R[0-9]{3}$"}
+    },
+    "reason": {"type": "string", "minLength": 1, "maxLength": 1200},
+    "critical_missing_information": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {"type": "string", "maxLength": 200}
+    },
+    "counterevidence_verified": {"type": "boolean"},
+    "counterevidence_aliases": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^R[0-9]{3}$"}
+    },
+    "coverage_used": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {"type": "string", "maxLength": 120}
+    }
+  },
+  "required": ["classification", "evidence_aliases", "reason", "critical_missing_information", "counterevidence_verified", "counterevidence_aliases", "coverage_used"]
+}

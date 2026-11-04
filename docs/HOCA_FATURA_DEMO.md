@@ -1,6 +1,12 @@
 # Hoca görüşmesi: canlı fatura kontrolü
 
-**Güncel kısa akış:** [Sonuçlar](http://127.0.0.1:8000/) → [İşlem inceleme](http://127.0.0.1:8000/synb2b-inceleme) → [Fatura denemesi](http://127.0.0.1:8000/fatura-denemesi). Yeni V3 sonuçları 500.000 yeni sentetik kayıtta P=%90,37 / R=%93,48; T2 recall=%78,27. İşlem listesi bu beş test ağının tamamını içerir. [Tek sayfalık güncel anlatım](ANA_CALISMA.md), [V3 protokolü ve sınırlar](SYNB2B_AUGMENTATION_V3.md). Aşağıdaki uzun akış eski ayrıntılı V1/V2 sayfasının kaydıdır.
+**24 Ekim · V3 masaüstü gösterimi:** Ana ekranda iki kaynak ayrı seçilir. Mevcut ve 16 ek geçmiş göstergeli modeller aynı yeni kayıtlarda karşılaştırılır; orijinal eşikli V2 ve güçlü V1 HGB açıkça korunur. Genel kabul sağlanmadı. FinRCA seçildiğinde korunan V2 modeli görünür. Kayıt listesinde V2’ye göre yeni bulunan/kaybedilen ve türü düzeltilen/bozulan örnekler incelenir; kanıt paketi yayıncı cevapları olmadan indirilir. System 2 çalıştırılmaz. [V3 sonuçlar](PAYABLES_MODEL_V3.md), [tez deney omurgası](TEZ_DENEY_OMURGASI.md). Aşağıdaki eski adımlar kendi sürümlerine aittir.
+
+**21 Ekim kapsam notu:** bu sayfa önceki fatura demosunun kaydıdır. Güncel ana kapsam muhasebe/finans bölümünde satıcı faturası ve ödeme kontrolüdür; [yeni toplantı akışı](../HOCA_TOPLANTI_REHBERI.md) ve [tez kapsam kararı](TEZ_KAPSAMI_2026-10-21.md) esas alınır. Aşağıdaki yüzdeler ilgili eski deneylere aittir.
+
+**Yeni ana gösterim:** [Fatura ve ödeme kontrolü](http://127.0.0.1:8768/) → V2 kaynak sonuçları → V1'e göre kazanılan/kaybedilen ve türü düzeltilen/bozulanlar → bir yanlış alarm veya kaçırma → System 2 kanıt paketi. [V2 sonuç ve sınırları](PAYABLES_MODEL_V2.md), [güncel toplantı akışı](../HOCA_TOPLANTI_REHBERI.md). LLM ikinci aşamadadır; gerçek veri/uzman ilk sentetik deneyin önkoşulu değildir. Mobil çalışma yapılmadı.
+
+**Önceki V3 demo akışı:** [Eski sonuçlar](http://127.0.0.1:8768/synb2b-sonuclar) → [İşlem inceleme](http://127.0.0.1:8768/synb2b-inceleme) → [Fatura denemesi](http://127.0.0.1:8768/fatura-denemesi). V3 sonuçları kendi 500.000 sentetik kaydında P=%90,37 / R=%93,48; T2 recall=%78,27. Aşağıdaki uzun akış eski ayrıntılı V1/V2 sayfasının kaydıdır.
 
 **Süre:** 5–7 dakika · **Ekran:** [`/etiketli-faturalar`](http://127.0.0.1:8000/etiketli-faturalar)
 

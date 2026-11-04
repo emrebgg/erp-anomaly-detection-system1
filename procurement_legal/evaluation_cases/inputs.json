@@ -1,0 +1,4529 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "items": [
+    {
+      "id": "two-partial-deliveries",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "overprice",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "11",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "discount",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "9",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "overquantity",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "12",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "fractional-equal",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10.000001",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10.000001",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6.000001"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "short-delivery",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "different-currency",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "USD",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "unknown-vat",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "unknown"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "different-vat",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "including_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "missing-contract",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": ""
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "different-unit",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "kutu",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "different-product",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "other",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "dangling-order-line",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "missing",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "dangling-invoice",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "missing",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "partial-payment",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "40",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "advance",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "advance",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "unknown-payment",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "unknown",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "missing-bank-reference",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": null
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "same-day",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-05",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "order_lines_complete-missing",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": false,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "invoice_lines_complete-missing",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": false,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "receipt_lines_complete-missing",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": false,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "receipts_complete-missing",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": false,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "payments_complete-missing",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": false,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "credit-unlinked",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "kind": "credit"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "return-before",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          },
+          {
+            "id": "ret",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          },
+          {
+            "id": "retline",
+            "receipt_id": "ret",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2",
+            "event": "return"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "return-after",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          },
+          {
+            "id": "ret",
+            "order_id": "o",
+            "date": "2026-10-06",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          },
+          {
+            "id": "retline",
+            "receipt_id": "ret",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2",
+            "event": "return"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "two-bills-one-receipt-pool",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          },
+          {
+            "id": "i2",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-2",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          },
+          {
+            "id": "p2",
+            "invoice_id": "i2",
+            "date": "2026-10-06",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-2"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          },
+          {
+            "id": "il2",
+            "invoice_id": "i2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "4"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "public_signals",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: varsayımsal kurum kapsam belgesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "invoices": [
+          {
+            "id": "INV-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "invoice_no": "DEMO20260001",
+            "date": "2026-10-12",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "order_id": "ORDER-1"
+          },
+          {
+            "id": "INV-2",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "invoice_no": "DEMO20260001",
+            "date": "2026-10-12",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "order_id": "ORDER-1"
+          }
+        ],
+        "payments": [
+          {
+            "id": "PAY-1",
+            "invoice_id": "INV-1",
+            "date": "2026-10-15",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "bank_reference": "BANK-DEMO-1",
+            "kind": "settlement"
+          },
+          {
+            "id": "PAY-2",
+            "invoice_id": "INV-1",
+            "date": "2026-10-16",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "bank_reference": "BANK-DEMO-2",
+            "kind": "settlement"
+          }
+        ],
+        "orders": [
+          {
+            "id": "ORDER-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "date": "2026-10-10",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "need_id": "NEED-DEMO",
+            "method": "direct_22d",
+            "vat_basis": "excluding_vat",
+            "limit_location": "metropolitan",
+            "limit_location_reference": "DEMO: adına alım yapılan idare büyükşehir sınırında",
+            "direct_22d_branch": "monetary",
+            "special_limit_review": "standard",
+            "limit_basis_reference": "DEMO: standart limit ve KDV hariç tutar incelemesi",
+            "approval_reference": "DEMO-APPROVAL-1",
+            "market_research_reference": "DEMO-RESEARCH-1",
+            "procurement_documents_complete": true
+          },
+          {
+            "id": "ORDER-2",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "date": "2026-10-13",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "need_id": "NEED-DEMO",
+            "method": "direct_22d",
+            "vat_basis": "excluding_vat",
+            "limit_location": "metropolitan",
+            "limit_location_reference": "DEMO: adına alım yapılan idare büyükşehir sınırında",
+            "direct_22d_branch": "monetary",
+            "special_limit_review": "standard",
+            "limit_basis_reference": "DEMO: standart limit ve KDV hariç tutar incelemesi",
+            "approval_reference": "DEMO-APPROVAL-1",
+            "market_research_reference": "DEMO-RESEARCH-1",
+            "procurement_documents_complete": true
+          }
+        ],
+        "receipts": [],
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "consistent",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: varsayımsal kurum kapsam belgesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "invoices": [
+          {
+            "id": "INV-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "invoice_no": "DEMO20260001",
+            "date": "2026-10-12",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "order_id": "ORDER-1"
+          }
+        ],
+        "payments": [
+          {
+            "id": "PAY-1",
+            "invoice_id": "INV-1",
+            "date": "2026-10-15",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "bank_reference": "BANK-DEMO-1",
+            "kind": "settlement"
+          }
+        ],
+        "orders": [
+          {
+            "id": "ORDER-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "date": "2026-10-10",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "need_id": "NEED-DEMO",
+            "method": "direct_22d",
+            "vat_basis": "excluding_vat",
+            "limit_location": "metropolitan",
+            "limit_location_reference": "DEMO: adına alım yapılan idare büyükşehir sınırında",
+            "direct_22d_branch": "monetary",
+            "special_limit_review": "standard",
+            "limit_basis_reference": "DEMO: standart limit ve KDV hariç tutar incelemesi",
+            "approval_reference": "DEMO-APPROVAL-1",
+            "market_research_reference": "DEMO-RESEARCH-1",
+            "procurement_documents_complete": true
+          }
+        ],
+        "receipts": [
+          {
+            "id": "ACCEPT-1",
+            "order_id": "ORDER-1",
+            "date": "2026-10-14",
+            "accepted": true
+          }
+        ],
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "incomplete",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "unknown",
+          "budget_scope": "unknown",
+          "scope_reference": "",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "invoices": [
+          {
+            "id": "INV-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "invoice_no": "DEMO20260001",
+            "date": "2026-10-12",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "order_id": "ORDER-1"
+          }
+        ],
+        "payments": [
+          {
+            "id": "PAY-1",
+            "invoice_id": "INV-1",
+            "date": "2026-10-15",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "bank_reference": null,
+            "kind": "settlement"
+          }
+        ],
+        "orders": [
+          {
+            "id": "ORDER-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "date": "2026-10-10",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "need_id": "NEED-DEMO",
+            "method": "direct_22d",
+            "vat_basis": "excluding_vat",
+            "limit_location": "metropolitan",
+            "limit_location_reference": "DEMO: adına alım yapılan idare büyükşehir sınırında",
+            "direct_22d_branch": "monetary",
+            "special_limit_review": "standard",
+            "limit_basis_reference": "DEMO: standart limit ve KDV hariç tutar incelemesi",
+            "approval_reference": "DEMO-APPROVAL-1",
+            "market_research_reference": "DEMO-RESEARCH-1",
+            "procurement_documents_complete": true
+          }
+        ],
+        "receipts": [],
+        "receipts_complete": false,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "private",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "private_hospital",
+          "procurement_scope": "exempt",
+          "budget_scope": "exempt",
+          "scope_reference": "DEMO: özel hastane, kamu ihale kapsamı dışında varsayımı",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "invoices": [
+          {
+            "id": "INV-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "invoice_no": "DEMO20260001",
+            "date": "2026-10-12",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "order_id": "ORDER-1"
+          },
+          {
+            "id": "INV-2",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "invoice_no": "DEMO20260001",
+            "date": "2026-10-12",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "order_id": "ORDER-1"
+          }
+        ],
+        "payments": [
+          {
+            "id": "PAY-1",
+            "invoice_id": "INV-1",
+            "date": "2026-10-15",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "bank_reference": "BANK-DEMO-1",
+            "kind": "settlement"
+          },
+          {
+            "id": "PAY-2",
+            "invoice_id": "INV-1",
+            "date": "2026-10-16",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "bank_reference": "BANK-DEMO-2",
+            "kind": "settlement"
+          }
+        ],
+        "orders": [
+          {
+            "id": "ORDER-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "date": "2026-10-10",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "need_id": "NEED-DEMO",
+            "method": "direct_22d",
+            "vat_basis": "excluding_vat",
+            "limit_location": "metropolitan",
+            "limit_location_reference": "DEMO: adına alım yapılan idare büyükşehir sınırında",
+            "direct_22d_branch": "monetary",
+            "special_limit_review": "standard",
+            "limit_basis_reference": "DEMO: standart limit ve KDV hariç tutar incelemesi",
+            "approval_reference": "DEMO-APPROVAL-1",
+            "market_research_reference": "DEMO-RESEARCH-1",
+            "procurement_documents_complete": true
+          },
+          {
+            "id": "ORDER-2",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "date": "2026-10-13",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "need_id": "NEED-DEMO",
+            "method": "direct_22d",
+            "vat_basis": "excluding_vat",
+            "limit_location": "metropolitan",
+            "limit_location_reference": "DEMO: adına alım yapılan idare büyükşehir sınırında",
+            "direct_22d_branch": "monetary",
+            "special_limit_review": "standard",
+            "limit_basis_reference": "DEMO: standart limit ve KDV hariç tutar incelemesi",
+            "approval_reference": "DEMO-APPROVAL-1",
+            "market_research_reference": "DEMO-RESEARCH-1",
+            "procurement_documents_complete": true
+          }
+        ],
+        "receipts": [],
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "dated_limit",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: varsayımsal kurum kapsam belgesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "invoices": [
+          {
+            "id": "INV-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "invoice_no": "DEMO20260001",
+            "date": "2026-10-12",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "order_id": "ORDER-1"
+          }
+        ],
+        "payments": [
+          {
+            "id": "PAY-1",
+            "invoice_id": "INV-1",
+            "date": "2026-10-15",
+            "amount": "12000.00",
+            "currency": "TRY",
+            "bank_reference": "BANK-DEMO-1",
+            "kind": "settlement"
+          }
+        ],
+        "orders": [
+          {
+            "id": "ORDER-1",
+            "buyer_id": "HOSPITAL-DEMO",
+            "supplier_id": "SUPPLIER-DEMO",
+            "date": "2026-10-10",
+            "amount": "1100000.00",
+            "currency": "TRY",
+            "need_id": "NEED-DEMO",
+            "method": "direct_22d",
+            "vat_basis": "excluding_vat",
+            "limit_location": "metropolitan",
+            "limit_location_reference": "DEMO: adına alım yapılan idare büyükşehir sınırında",
+            "direct_22d_branch": "monetary",
+            "special_limit_review": "standard",
+            "limit_basis_reference": "DEMO: standart limit ve KDV hariç tutar incelemesi",
+            "approval_reference": "DEMO-APPROVAL-1",
+            "market_research_reference": "DEMO-RESEARCH-1",
+            "procurement_documents_complete": true
+          }
+        ],
+        "receipts": [
+          {
+            "id": "ACCEPT-1",
+            "order_id": "ORDER-1",
+            "date": "2026-10-14",
+            "accepted": true
+          }
+        ],
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "vuk-current",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-10",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-10",
+            "amount": "100",
+            "currency": "TRY"
+          },
+          {
+            "id": "i2",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-10",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [],
+        "receipts": [],
+        "order_lines": [],
+        "invoice_lines": [],
+        "receipt_lines": [],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "vuk-before-effective",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "1980-12-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "1980-12-31",
+            "amount": "100",
+            "currency": "TRY"
+          },
+          {
+            "id": "i2",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "1980-12-31",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [],
+        "receipts": [],
+        "order_lines": [],
+        "invoice_lines": [],
+        "receipt_lines": [],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "vuk-effective-day",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "1981-01-01",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "1981-01-01",
+            "amount": "100",
+            "currency": "TRY"
+          },
+          {
+            "id": "i2",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "1981-01-01",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [],
+        "receipts": [],
+        "order_lines": [],
+        "invoice_lines": [],
+        "receipt_lines": [],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "vuk-foreign",
+      "input": {
+        "context": {
+          "country": "foreign",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-10",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-10",
+            "amount": "100",
+            "currency": "TRY"
+          },
+          {
+            "id": "i2",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-10",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [],
+        "receipts": [],
+        "order_lines": [],
+        "invoice_lines": [],
+        "receipt_lines": [],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "vuk-unknown-country",
+      "input": {
+        "context": {
+          "country": "unknown",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-10",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-10",
+            "amount": "100",
+            "currency": "TRY"
+          },
+          {
+            "id": "i2",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-10",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [],
+        "receipts": [],
+        "order_lines": [],
+        "invoice_lines": [],
+        "receipt_lines": [],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "vuk-after-verification",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-11-02",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-11-02",
+            "amount": "100",
+            "currency": "TRY"
+          },
+          {
+            "id": "i2",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": null,
+            "invoice_no": "DEMO-1",
+            "date": "2026-11-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [],
+        "receipts": [],
+        "order_lines": [],
+        "invoice_lines": [],
+        "receipt_lines": [],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "goods-scoped",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "goods-unknown",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "unknown",
+          "acceptance_scope_reference": "",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "goods-direct",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "direct_22d"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "goods-exempt",
+      "input": {
+        "context": {
+          "country": "TR",
+          "institution_type": "public_hospital",
+          "procurement_scope": "exempt",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    },
+    {
+      "id": "goods-foreign",
+      "input": {
+        "context": {
+          "country": "foreign",
+          "institution_type": "public_hospital",
+          "procurement_scope": "included",
+          "budget_scope": "included",
+          "scope_reference": "DEMO: kamu hastanesi kapsam belgesi",
+          "acceptance_scope": "included",
+          "acceptance_scope_reference": "DEMO: ihale ve kısmi kabul sözleşmesi",
+          "audit_date": "2026-10-31",
+          "data_origin": "synthetic_demo"
+        },
+        "orders": [
+          {
+            "id": "o",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "date": "2026-10-01",
+            "amount": "100",
+            "currency": "TRY",
+            "method": "open"
+          }
+        ],
+        "invoices": [
+          {
+            "id": "i",
+            "buyer_id": "b",
+            "supplier_id": "s",
+            "order_id": "o",
+            "invoice_no": "DEMO-1",
+            "date": "2026-10-02",
+            "amount": "100",
+            "currency": "TRY"
+          }
+        ],
+        "payments": [
+          {
+            "id": "p",
+            "invoice_id": "i",
+            "date": "2026-10-05",
+            "amount": "100",
+            "currency": "TRY",
+            "kind": "settlement",
+            "bank_reference": "DEMO-BANK-1"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "r1",
+            "order_id": "o",
+            "date": "2026-10-03",
+            "accepted": true
+          },
+          {
+            "id": "r2",
+            "order_id": "o",
+            "date": "2026-10-04",
+            "accepted": true
+          }
+        ],
+        "order_lines": [
+          {
+            "id": "ol",
+            "order_id": "o",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat",
+            "agreement_reference": "DEMO-CONTRACT-1"
+          }
+        ],
+        "invoice_lines": [
+          {
+            "id": "il",
+            "invoice_id": "i",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "10",
+            "unit_price": "10",
+            "currency": "TRY",
+            "price_basis": "excluding_vat"
+          }
+        ],
+        "receipt_lines": [
+          {
+            "id": "rl1",
+            "receipt_id": "r1",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "2"
+          },
+          {
+            "id": "rl2",
+            "receipt_id": "r2",
+            "order_line_id": "ol",
+            "product_id": "DEMO-PRODUCT",
+            "unit": "adet",
+            "quantity": "6"
+          }
+        ],
+        "order_lines_complete": true,
+        "invoice_lines_complete": true,
+        "receipt_lines_complete": true,
+        "receipts_complete": true,
+        "payments_complete": true,
+        "provider": "template"
+      }
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "author": "developer",
+  "expert_validated": false,
+  "independent_holdout": false,
+  "controls": [
+    {
+      "case_id": "two-partial-deliveries",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "two-partial-deliveries",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "two-partial-deliveries",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "overprice",
+      "control": "line_price",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "overprice",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "overprice",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "discount",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "discount",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "discount",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "overquantity",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "overquantity",
+      "control": "line_quantity",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "overquantity",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "fractional-equal",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "fractional-equal",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "fractional-equal",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "short-delivery",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "short-delivery",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "short-delivery",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "different-currency",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "different-currency",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "different-currency",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "unknown-vat",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "unknown-vat",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "unknown-vat",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "different-vat",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "different-vat",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "different-vat",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "missing-contract",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "missing-contract",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "missing-contract",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "different-unit",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "different-unit",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "different-unit",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "different-product",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "different-product",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "different-product",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "dangling-order-line",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "dangling-order-line",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "dangling-order-line",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "dangling-invoice",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "dangling-invoice",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "dangling-invoice",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "partial-payment",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "partial-payment",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "partial-payment",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "advance",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "advance",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "advance",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "unknown-payment",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "unknown-payment",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "unknown-payment",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "missing-bank-reference",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "missing-bank-reference",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "missing-bank-reference",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "same-day",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "same-day",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "same-day",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "order_lines_complete-missing",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "order_lines_complete-missing",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "order_lines_complete-missing",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "invoice_lines_complete-missing",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "invoice_lines_complete-missing",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "invoice_lines_complete-missing",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "receipt_lines_complete-missing",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "receipt_lines_complete-missing",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "receipt_lines_complete-missing",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "receipts_complete-missing",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "receipts_complete-missing",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "receipts_complete-missing",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "payments_complete-missing",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "payments_complete-missing",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "payments_complete-missing",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "credit-unlinked",
+      "control": "line_price",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "credit-unlinked",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "credit-unlinked",
+      "control": "line_acceptance",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "return-before",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "return-before",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "return-before",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "return-after",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "return-after",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "return-after",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "two-bills-one-receipt-pool",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "two-bills-one-receipt-pool",
+      "control": "line_quantity",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "two-bills-one-receipt-pool",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "public_signals",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "public_signals",
+      "control": "payment_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "public_signals",
+      "control": "split_purchase",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "consistent",
+      "control": "invoice_repeat",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "consistent",
+      "control": "payment_repeat",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "consistent",
+      "control": "acceptance_before_payment",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "incomplete",
+      "control": "payment_repeat",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "incomplete",
+      "control": "acceptance_before_payment",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "private",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "private",
+      "control": "payment_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "dated_limit",
+      "control": "direct_22d_limit",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "vuk-current",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "vuk-before-effective",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "vuk-effective-day",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "vuk-foreign",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "vuk-unknown-country",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "vuk-after-verification",
+      "control": "invoice_repeat",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "goods-scoped",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "goods-unknown",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "goods-direct",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "goods-exempt",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "goods-foreign",
+      "control": "line_acceptance",
+      "expected": "review_candidate"
+    }
+  ],
+  "legal_reference_policy": [
+    {
+      "case_id": "vuk-current",
+      "control": "invoice_repeat",
+      "source_id": "TR-213-230",
+      "eligibility": "candidate",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "vuk-before-effective",
+      "control": "invoice_repeat",
+      "source_id": "TR-213-230",
+      "eligibility": "candidate",
+      "temporal_status": "unverified"
+    },
+    {
+      "case_id": "vuk-effective-day",
+      "control": "invoice_repeat",
+      "source_id": "TR-213-230",
+      "eligibility": "candidate",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "vuk-foreign",
+      "control": "invoice_repeat",
+      "source_id": "TR-213-230",
+      "eligibility": "out_of_scope",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "vuk-unknown-country",
+      "control": "invoice_repeat",
+      "source_id": "TR-213-230",
+      "eligibility": "unknown",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "vuk-after-verification",
+      "control": "invoice_repeat",
+      "source_id": "TR-213-230",
+      "eligibility": "candidate",
+      "temporal_status": "unverified"
+    },
+    {
+      "case_id": "goods-scoped",
+      "control": "line_acceptance",
+      "source_id": "TR-GOODS-ACCEPTANCE",
+      "eligibility": "candidate",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "goods-unknown",
+      "control": "line_acceptance",
+      "source_id": "TR-GOODS-ACCEPTANCE",
+      "eligibility": "unknown",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "goods-direct",
+      "control": "line_acceptance",
+      "source_id": "TR-GOODS-ACCEPTANCE",
+      "eligibility": "out_of_scope",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "goods-exempt",
+      "control": "line_acceptance",
+      "source_id": "TR-GOODS-ACCEPTANCE",
+      "eligibility": "out_of_scope",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "goods-foreign",
+      "control": "line_acceptance",
+      "source_id": "TR-GOODS-ACCEPTANCE",
+      "eligibility": "out_of_scope",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "public_signals",
+      "control": "payment_repeat",
+      "source_id": "TR-5018-33",
+      "eligibility": "candidate",
+      "temporal_status": "unverified"
+    }
+  ]
+}

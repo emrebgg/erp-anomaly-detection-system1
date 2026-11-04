@@ -1,0 +1,640 @@
+{
+  "kind": "developer_synthetic_stress",
+  "expert_validated": false,
+  "independent_holdout": false,
+  "real_hospital_performance": false,
+  "legal_accuracy": null,
+  "generated_at": "2026-11-02T06:55:06.707996+00:00",
+  "engine_sha256": "397b213392a2dcbabbaeee85c5049b6992e5e4c726207a859294328f5b30147f",
+  "registry_sha256": "88249d5e694c1257c6559f708313125711720327d0bbcbda8e1dcb0e4113dc12",
+  "study_sha256": "c5bdc3c394712fff94ff7a344d9bb880c956b42e12a57b7a78e1e13a5d7cb8b5",
+  "inputs_sha256": "dab1a84e5a6e173efc0aee44d7af006ceddd628198c15f993fe6a382d41f3c66",
+  "executed": true,
+  "model": "qwen3.5:9b-q8_0",
+  "selected_cases": 12,
+  "selection_policy": "First replica: one declared signal per family, one medical evidence gap, one no-finding control; selected before generation.",
+  "attempts": 11,
+  "accepted": 10,
+  "fallback": 1,
+  "not_called": 1,
+  "failures": {
+    "unsupported_legal_verdict_or_reference": 1
+  },
+  "model_digests": [
+    "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77"
+  ],
+  "latency": {
+    "median_seconds": 10.796,
+    "max_seconds": 36.72
+  },
+  "expert_scored": false,
+  "items": [
+    {
+      "id": "SYN-00-000-0",
+      "family": "invoice_identity",
+      "variant": "duplicate",
+      "analysis_sha256": "b5178efff0c630f4f2a61248abf3c7a94ae1496f93fbe10f3ad327d09c959bca",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Sistemde aynı yıl, taraflar ve fatura numarasına sahip birden fazla kayıt tespit edilmiştir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 36.7198,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 2394,
+          "output_tokens": 57,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "cbf529378f2a2ad09af4b73a3d60f9b21e27b906ad3a54cd4017acf07498077c"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-00-000-1",
+      "family": "invoice_identity",
+      "variant": "different_supplier",
+      "analysis_sha256": "6b9053474a0216d36bdd6bb8f5a147c66a7e243a5595f10160dea88869c2763a",
+      "findings": 0,
+      "explanation": {
+        "mode": "template_only",
+        "claims": [],
+        "model": null,
+        "attempts": 0,
+        "reason": "Açıklanacak bulgu yok; model çağrısı yapılmadı.",
+        "checks": [],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": null
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-01-000-0",
+      "family": "payment_reconciliation",
+      "variant": "overpaid",
+      "analysis_sha256": "ce41fbaeb5b1200db206c42d6e1f86b9a806b06b91edff02734831fe2bb15188",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Ödeme toplamı, ilgili faturanın tutarından farklılık göstermektedir. Bu durumun avans veya mahsup gibi alternatif açıklamalarla doğrulanması için eksik belgeler incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": []
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 7.3463,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 636,
+          "output_tokens": 69,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "1b9b20281409b44e9683dc2ca392762a5c2462c1f375d2f0e8fb94a550c29a49"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-02-000-0",
+      "family": "acceptance_timing",
+      "variant": "absent_complete",
+      "analysis_sha256": "294b1892a70e798b21921bc7e0ed29d5e90de855b39be50a7a3001caca3d55d3",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Ödeme tarihi ile eşleştirilecek kabul belgesi arasında tutarlı bir onay kaydı tespit edilemedi. Eksik olan tam kabul tutanağı ve ödeme usulü bilgileri, bu tarihin geçerliliğinin doğrulanması için gereklidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": []
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 7.2831,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 604,
+          "output_tokens": 80,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "6f4d7c73a55e117758e4e18df1d4b9495ae58168edc714bb03d23e5bd5800779"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-03-000-0",
+      "family": "dated_limit",
+      "variant": "above",
+      "analysis_sha256": "072f1eb039516b3ec345b7d4367e65330ead9743775669496f297b141d3bc978",
+      "findings": 1,
+      "explanation": {
+        "mode": "template_fallback",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Bildirilen KDV hariç tutar, işlem tarihindeki standart 22/d parasal limitini aşıyor.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14",
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel model kullanılamadı veya yanıt kontrolleri geçmedi; kaynak özeti gösteriliyor.",
+        "checks": [],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 12.1041,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 3687,
+          "output_tokens": 108,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "dd2b25b213a60cd3cc2e7f465f84012bd0ca9f33895ffbde990c500147f6dcad",
+        "failure_code": "unsupported_legal_verdict_or_reference"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-04-000-0",
+      "family": "direct_documents",
+      "variant": "absent_complete",
+      "analysis_sha256": "5278262e9661e8a34a0f320faf8e5da688409a066db865ac2274704d502d896a",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Alım dosyasında onay belgesi ve piyasa fiyat araştırması dayanakları eksik bulunmuştur. Bu durum, ilgili mevzuatın alım öncesi gerekli prosedürlerin tamamlanmasını öngördüğü hükümle çelişmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 7.6091,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 1689,
+          "output_tokens": 89,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "83e9d914e7f08b11d485f22117fd0bf41c0b0f5a6839d2f46d1c13ed2728e412"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-05-000-0",
+      "family": "medical_basis",
+      "variant": "mismatch",
+      "analysis_sha256": "b9920d8c318ffd39681fb5535539563cbe992690896cde810cb3ed83b3ba233a",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Bildirilen tıbbi cihaz grubu, doğrudan temin gerekçesinde belirtilen acil kullanım veya stoklama zorunluluğu nitelikleriyle tam olarak eşleşmemektedir. Asıl belge ve alternatif bent incelemesi ile ürünün somut kapsamının uzmanca doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-22F"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 9.2773,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 2968,
+          "output_tokens": 105,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "6e606cf30348f6acec305fb743949e1ab16ab9b0e4e21603c4d4106b97977a8f"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-05-000-2",
+      "family": "medical_basis",
+      "variant": "missing",
+      "analysis_sha256": "f83363e608f1e7edb100d9cdbe415c93e2fb88579ab1245c88744f8408c00601",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Tıbbi ürün grubu olarak belirtilen ilacın, doğrudan temin gerekçesinde öngörülen acil kullanım veya stoklama zorunluluğu nitelikleriyle eşleşip eşleşmediği belirsizdir. Kaynak metninde tanımlanan kapsam ve değişiklik notları doğrultusunda, ürünün somut özelliklerinin bu bentte yer alan şartlara tam olarak uyması için eksik referansların incelenmesi gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-22F"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 17.7132,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 2963,
+          "output_tokens": 137,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "2e0e4c93cfa6616f21d21ce1525641e7db69ba698f6a8fe92d4918442a91eb23"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-06-000-0",
+      "family": "approval_sequence",
+      "variant": "before",
+      "analysis_sha256": "5e22e820802e613df0213cdb667022e2267794cee84069b6eaa4bbd6aa641179",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Onay tarihi piyasa fiyat araştırması tarihinden sonra görülmektedir ancak mevzuat onayı önceliğini gerektiriyor.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 10.7965,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 1997,
+          "output_tokens": 69,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "c55407bd453de91572f52e9608bbeb96f12b22ac045fb7eafe5186500400023b"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-07-000-0",
+      "family": "line_price",
+      "variant": "above",
+      "analysis_sha256": "68f433e8923223e32101b6dc7c2367127eb0e2f68cb5dc8ed0265ed53fafc7f4",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Siparişe ait faturada belirtilen birim fiyat, resmi olarak belgelendirilmiş sipariş fiyatından daha yüksektir. Bu durumun nedeninin sözleşme değişikliği veya düzeltme işlemi olup olmadığını doğrulamak için ilgili ekler incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": []
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 8.4451,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 612,
+          "output_tokens": 84,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "a042987720690356a166108d208e4320d9cbe8e08ae90c25b36610aa18e4cee8"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-08-000-0",
+      "family": "line_quantity",
+      "variant": "above",
+      "analysis_sha256": "39650888fd257fce338df9dcbce9ad18142cd69802d3a3d07e72203987ac2d82",
+      "findings": 2,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Fatura üzerinde belirtilen net miktar, orijinal sipariş tutarını aşmaktadır. Sözleşme değişikliği veya düzeltme belgeleri bu farkı açıklayabilir mi kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": []
+          },
+          {
+            "finding_id": "A2",
+            "statement": "Ödenen toplam kalem miktarı, ödeme öncesi net kabul edilen tutarı geçmektedir. Mal alımı denetim yönetmeliğindeki kısmi kabul hükümleri ve sözleşme koşullarının bu durumu desteklediği doğrulanmalıdır.",
+            "fact_ids": [
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-GOODS-ACCEPTANCE"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 17.7988,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 2343,
+          "output_tokens": 151,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "701f99831d78ac488552377281c5d69a4f899430136cc9f7fdd7e09f1be57a36"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "SYN-09-000-0",
+      "family": "split_need",
+      "variant": "shared",
+      "analysis_sha256": "1db6baa2b0adbe6ee147fe2afa8c61ce2060434c5c56eda0334dcbd47b4f007c",
+      "findings": 1,
+      "explanation": {
+        "mode": "llm_draft",
+        "claims": [
+          {
+            "finding_id": "A1",
+            "statement": "Kısa aralıkta yapılan birden fazla doğrudan temin alımı, aynı ihtiyaca bağlı bölünme şüphesi yaratmaktadır. Bu durumun hukuki dayanağı ve bağımsızlık gerekçeleri ilgili mevzuatla karşılaştırılarak belgelendirilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-4734-5",
+              "TR-DT-14",
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "model": "qwen3.5:9b-q8_0",
+        "attempts": 1,
+        "reason": "Yerel LLM taslağı atıf ve sayısal destek kontrollerini geçti. Anlamsal ve hukuki doğrulama insan incelemesi gerektirir.",
+        "checks": [
+          "finding_coverage",
+          "fact_citations",
+          "source_applicability",
+          "digit_free_prose",
+          "currency_free_prose",
+          "verdict_terms"
+        ],
+        "semantic_validation": false,
+        "legal_validation": false,
+        "telemetry": {
+          "elapsed_seconds": 25.464,
+          "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+          "input_tokens": 5690,
+          "output_tokens": 124,
+          "done_reason": "stop"
+        },
+        "payload_sha256": "b1cd4d32d43b9a93871b94970abeb408120ba03c9abab65c974480f7160f4005"
+      },
+      "expert_review": {
+        "reviewer": null,
+        "fact_support": null,
+        "source_relevance": null,
+        "temporal_scope": null,
+        "reasoning_correctness": null,
+        "notes": null
+      }
+    }
+  ],
+  "limitations": [
+    "Mechanical citation/format acceptance is not semantic or legal correctness.",
+    "Single run per selected synthetic input; latency includes model verification and cold loading.",
+    "No automatic expert grades; failed generations remain in the denominator."
+  ]
+}

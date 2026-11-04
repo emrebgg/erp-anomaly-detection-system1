@@ -5,6 +5,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.local-display {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
@@ -189,5 +195,38 @@
     }
     .tabular {
         font-variant-numeric: tabular-nums;
+    }
+}
+
+@media print {
+    body:has([data-testid="procurement-project"]) {
+        --background: white;
+        --card: white;
+        --foreground: #172524;
+        --muted-foreground: #455552;
+        color-scheme: light;
+    }
+    body:has([data-testid="procurement-project"]) aside,
+    body:has([data-testid="procurement-project"]) header {
+        display: none !important;
+    }
+    body:has([data-testid="procurement-project"]) #root > div {
+        display: block;
+    }
+    [data-testid="procurement-project"] {
+        font-size: 11pt;
+        max-width: none;
+    }
+    [data-testid="procurement-project"] section,
+    [data-testid="procurement-project"] article {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+    [data-testid="procurement-project"] section:has(#method-title) ol {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    [data-testid="procurement-project"] section:has(#verification-title) > div + div,
+    [data-testid="procurement-project"] section:has(#metrics-title) > div + div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

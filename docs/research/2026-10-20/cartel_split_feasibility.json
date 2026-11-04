@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-20",
+  "kind": "read-only source feasibility audit; no model fitted",
+  "scope": "Labeled raw rows BEFORE publisher country/year/winner/consortium filters; not final model sample",
+  "cache_checks": {
+    "cartels_full.parquet": {
+      "bytes": 58491644,
+      "sha256_matches": true
+    },
+    "cartels_labeled.parquet": {
+      "bytes": 448886,
+      "sha256_matches": true
+    }
+  },
+  "rows": 18807,
+  "positive": 8045,
+  "country_counts_before_publisher_filters": [
+    {
+      "country": "BG",
+      "rows": 339,
+      "positive": 187,
+      "negative": 152
+    },
+    {
+      "country": "ES",
+      "rows": 7860,
+      "positive": 4681,
+      "negative": 3179
+    },
+    {
+      "country": "FR",
+      "rows": 1797,
+      "positive": 178,
+      "negative": 1619
+    },
+    {
+      "country": "HU",
+      "rows": 3203,
+      "positive": 1622,
+      "negative": 1581
+    },
+    {
+      "country": "LV",
+      "rows": 3308,
+      "positive": 524,
+      "negative": 2784
+    },
+    {
+      "country": "PT",
+      "rows": 512,
+      "positive": 259,
+      "negative": 253
+    },
+    {
+      "country": "SE",
+      "rows": 1788,
+      "positive": 594,
+      "negative": 1194
+    }
+  ],
+  "cartel_groups": 73,
+  "cartel_groups_both_classes": 50,
+  "cartel_groups_one_class": 23,
+  "largest_group_rows": 2779,
+  "group_size_min_median_max": [
+    1,
+    77.0,
+    2779
+  ],
+  "warning": "Individual held-out cartels may contain only one class. Compute pooled out-of-fold ranking metrics and report valid per-group metrics; unknown labels remain unknown. Publisher filtering still required."
+}

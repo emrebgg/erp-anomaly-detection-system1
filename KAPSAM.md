@@ -1,4 +1,48 @@
-# İlk aşama: etiketli satıcı fatura ve işlem anomalileri
+# Kapsam · satın alma kayıtları ve mevzuat incelemesi
+
+**4 Kasım 2026 · çalışan sürüm 1.9.3:** Ortak banka referansı kontrolünün mutabakat açıklaması, gerçekten değerlendirilen hareketlerle sınırlandırıldı. Hesaplanan durumlar ve modele verilen kanıtlar korunur; bütün satın alma aşamalarının denetimi veya kesin hukuk kararı iddia edilmez. [Güncel gereksinim–kanıt tablosu](docs/PROCUREMENT_GOAL_REQUIREMENTS_2026-11-03.md), [son düzeltme](docs/PROCUREMENT_REFERENCE_SCOPE_2026-11-04.md). Aşağıdaki sürüm notları tarihseldir.
+
+**4 Kasım 2026 · çalışan sürüm 1.9.2:** Seçili satın alma kontrolleri; ana kayıtlar, ihale bildirimi, sözleşme artışı/devir, banka dağıtımı ve yıllık alım sınırı için ayrı akışlar sunar. LLM izinli dayanak/belge önceliği seçer; kesin ihlal kararı veya bütün satın alma aşamalarının denetimi iddia edilmez. Son düzeltme eksik durumların tahmin edilmesini engeller. [Güncel gereksinim–kanıt tablosu](docs/PROCUREMENT_GOAL_REQUIREMENTS_2026-11-03.md), [son düzeltme](docs/PROCUREMENT_EXPLICIT_STATES_2026-11-04.md). Aşağıdaki tarihli notlar ilgili sürümlerin kaydıdır.
+
+## 2 Kasım 2026 — ihale sonucu bildirimi, sürüm 1.2.0
+
+Kamu ihalesinde onay–sonuç tebliği sırası ve 4734 m.41/3 için 5/10 günlük takvim alt sınırı ayrı modülde incelenir. Sınır günler, eksik kayıt ve kaynak penceresi dışında çekimser kalınır. Nihai yasal imza günü, ilan/teklif değerlendirmesi, bütün sözleşme yaptırımları ve uzman hukuk doğruluğu bu geliştirmeyle çözülmüş sayılmaz. [Kaynak delili, 114 kontrollü girdi ve kullanıcı akışı](docs/PROCUREMENT_TENDER_V1.md). Önceki kaynak ve deney kayıtları korunur.
+
+## 2 Kasım 2026 — başlık karşılama denetimi
+
+Güncel kullanıcı sürümü 1.1.0; seçili ERP/hastane satın alma kayıtlarından anomali, hesaplanan olgu, işlem tarihindeki hüküm ve koşullu mevzuat gerekçesi üretir. LLM, izinli dayanak/belge/karşı açıklama seçimiyle katkı verir; nihai hukuk kararı üretmez. İlan/teklif değerlendirmesi, bütün sözleşme yaptırımları, gerçek kurum başarısı ve uzman hukuk doğruluğu karşılanmış kapsam olarak sunulmaz. [Gereksinim–kanıt matrisi, giderilen eksikler ve ölçümler](docs/PROCUREMENT_TOPIC_COVERAGE_AUDIT.md). Aşağıdaki tarihli kayıtlar kendi sürümlerinin kapsamıdır.
+
+**2 Kasım 2026 · erişim koşuluna göre yöntem:** Bağımsız uzman ve gerçek kurum verisi erişimi bulunmadığı kullanıcı tarafından bildirildi. Mevcut tez bu erişimi beklemeden sentetik tespit deneyleri, resmî kaynakların seçili tarih/kapsam delilleri ve LLM çıktı sözleşmesiyle ilerler. Gerçek hastane ve hukuki doğruluk oranı ölçülmez. Uzman/kurum pilotu gelecek çalışmadır. [Güncel çalışma yolu](docs/THESIS_NO_EXPERT_ROUTE.md), [48 vakalık açıklama deneyi](docs/PROCUREMENT_LLM_RESULTS.md).
+
+**1 Kasım 2026 · inceleme masası:** Sade iki aşamalı arayüz, Excel/JSON dosya önizleme ve veri kaynakları sayfası eklendi. Mevcut modeller ve ölçümleri korunur; gerçek süreç verisi ile sentetik örnekler ayrıdır. [Kapsam ve kontroller](docs/PROCUREMENT_WORKSPACE_V4.md).
+
+**1 Kasım 2026 · V3:** Model alarmı belge incelemesine bağlandı; kalem fiyatı/miktarı ve kesin ödeme öncesi net kabul karşılaştırılıyor. Mevzuat ve kontrol ölçümleri ayrıdır. 44 sentetik geliştirici senaryosu gerçek hastane/uzman doğrulaması değildir. [V3 uygulama ve açık sınırlar](docs/PROCUREMENT_LEGAL_V3.md).
+
+**1 Kasım 2026 · doğrulama V2:** satın alma kapsamı korunarak resmî dosya bütünlüğü, seçili fıkraların tarih desteği, 2025/2026 standart 22/d limitleri ve onay/fiyat araştırması belgesi kontrolü eklendi. Başka idare adına alım, büyükşehir sınırı, KDV esası, temsil/ağırlama ve özel limit ayrımı zorunlu girdi koşullarıdır. Kaynak doğrulama tarihi sonraki işlemlere otomatik taşınmaz. VUK ve 5018'de tamamlanmayan tarih/güncellik doğrulamaları açık tutulur. **Güncel uygulama ve sınırlar:** [Mevzuat doğrulama V2](docs/PROCUREMENT_LEGAL_V2.md). Aşağıdaki V1 ve önceki deneyler kendi aşamalarının kaydıdır.
+
+**1 Kasım 2026 · kullanıcının yeni yönlendirmesi:** proje ERP veya hastane sistemlerinin **satın alma süreçlerinde** anomali tespiti ve LLM ile kaynaklı mevzuat gerekçelendirmesi yönünde sürdürülür. Klinik kararlar ve hasta kayıtları kapsam dışındadır. İlk çalışan genişleme, fatura–ödeme–sipariş–kabul ilişkilerini ve aynı ihtiyaca bağlı 22/d alımlarını değerlendirir. Kamu hastanesi, özel hastane, kamu kurumu, özel işletme ve yabancı kayıtların mevzuat kapsamı ayrıdır. Önceki SynB2B/FinRCA deneyleri kendi veri ve ölçümleriyle korunur; yeni kontroller bu modellerde başarı artışı olarak sunulmaz.
+
+Mevzuat eşlemesi ilk sürümde VUK 230 (fatura kimliği için bağlam), 5018 m.33 (giderin gerçekleştirilmesi) ve 4734 m.5 (bölünme işaretinin incelenmesi) kaynak kartlarıyla sınırlıdır. **Kartlar tarihsel sürüm aralığı doğrulanmış tam mevzuat külliyatı değildir.** Sistem inceleme adayı, kanıt eksikliği veya işaret bulunmadı çıktısı verir; otomatik hukuki uygunluk/ihlal sonucu üretmez. [Çalışan kapsam, sınırlamalar ve sıradaki iş paketleri](docs/PROCUREMENT_LEGAL_V1.md).
+
+## Önceki kapsam ve deney kayıtları
+
+**28 Ekim · 2209-A / System 2:** dar muhasebe/finans kapsamı korunarak yerel ve ücretsiz API LLM katmanı eklendi. V2; ilişkisel kanıt getirme, yöntem kartı RAG'i, hesaplanmış olgulara bağlı açıklama ve karşı kanıt üretir. Kör LLM ile ML hipotezini gören destekli kol ayrıdır; çalıştırılmayan kol ölçülmüş sayılmaz. ML, LLM görüşü ve birleşim kaynak bazında ölçülür. Örneklem ile ağırlıklı evren tahmini ayrıdır; önceden görülen sentetik dünyalardan ayrılan kayıtlar yeni dünya testi sayılmaz. [Başvuru taslağı](docs/tubitak2209/BASVURU_TASLAGI_2026.md), [V2 uygulaması](docs/system2_v2/UYGULAMA_VE_DOGRULAMA.md). Açıklamanın anlamsal doğruluğu, mevzuat ve gerçek işletme doğrulaması ayrıca değerlendirilir.
+
+**24 Ekim · V3:** Muhasebe/finans kapsamı korundu. Fatura tekrarları için tek ek geçmiş özellik grubu iki öğrenicide aynı kayıt/ayarlarla sınandı. Altı yeni eğitim, 511.250 benzersiz yeni sentetik test. Aynı eşik kuralındaki CatBoost tekrar recall %40,84 → %47,40; orijinal V2 %51,60 ve güçlü eski HGB %53,73 ile daha yüksek kaldı. Toplam kabul sağlanmadı. FinRCA modeli/eşiği korundu; System 2 ve mobil çalışma yapılmadı. [V3 sonuçları](docs/PAYABLES_MODEL_V3.md), [deney omurgası](docs/TEZ_DENEY_OMURGASI.md). Eski tarihli oranlar kendi testlerine aittir.
+
+**Son uygulama · System 1 V2:** [21 model ve 511.250 yeni sentetik kaydın sonuçları](docs/PAYABLES_MODEL_V2.md). Ana masaüstü ekranı V2'yi gösterir; önceki modeller açılır tarihsel bölümlerde korunur. Fatura tekrarı yakalaması yükseldi, kabul hedefi henüz geçilmedi. Mobil geliştirme kapsam dışındadır. [Tezin deney omurgası](docs/TEZ_DENEY_OMURGASI.md).
+
+**Güncel karar · 21 Ekim 2026:** hocanın önerisi doğrultusunda tek başlangıç alanı **muhasebe/finans bölümündeki satıcı faturası ve ödeme mutabakatıdır**. SynB2B ve FinRCA ana etiketli deney kaynakları; BPI 2019 yardımcı süreç gösterimidir. İlk kontrol aileleri fatura tekrarı, ödeme geçerliliği/tekrarı, fatura–ödeme bakiyesi ve satıcı hesabı/ödeme eşleşmesidir. İlişkili tablolardan kanıt alınır; bütün ERP veya bütün satın alma zinciri kapsamı iddia edilmez.
+
+İlk mevzuat kaynakları **VUK, KDV ve MASAK**; TTK, KGK ve TMS/TFRS, ardından ihtiyaç halinde KVKK sonraki genişlemedir. Mevzuat kontrolü için gerekli alanlar yoksa değerlendirme yapılamadığı belirtilir; sentetik anomali etiketi hukuki ihlal olarak sunulmaz.
+
+**Esas alınacak belge:** [21 Ekim tez kapsamı, veri rolleri ve iş paketleri](docs/TEZ_KAPSAMI_2026-10-21.md). Bu kararın ardından [kapsama özel yeni model](docs/PAYABLES_MODEL_V1.md) dokuz eğitim ve 204.500 farklı yeni sentetik test kaydında ölçüldü. System 1 tespit ve tür tahmini yapar; System 2/LLM anlamlandırması ile VUK/KDV/MASAK gerekçelendirmesi ikinci aşamadır. Gerçek veri veya uzman erişimi ilk sentetik deneyin önkoşulu değildir. Kabul hedefi geçilmedi; gerçek şirket ve hukuki doğrulama iddiası kurulmaz.
+
+## Önceki kapsam kararları ve deney kayıtları
+
+Aşağıdaki tarihli notlar önceki aşamaların kaydıdır. İçlerindeki “güncel” veya “ana pilot” ifadeleri o tarihe aittir; yeni kapsam kararının yerine geçmez.
+
+### Önceki ilk aşama: etiketli satıcı fatura ve işlem anomalileri
 
 **Güncel V3:** aynı üreticiden üç eğitim ve iki kalibrasyon ağı, yalnız orijinal ilk 60.000 eğitim kaydıyla birlikte kullanıldı. Beş ayrı yeni test ağının 500.000 kaydında P=%90,37 / R=%93,48; aynı kayıtlardaki V2'ye göre net 487 TP ve 238 FP artışı. T2 recall=%78,27; 326 T2 pozitif hâlâ kaçırılıyor. İki test ağında P %90'ın altında; gerçek şirket veya farklı üretici başarısı ölçülmedi. Ana arayüz üç sayfadır; diğer deneyler arşivde. [Tek çalışma notu](docs/ANA_CALISMA.md), [V3 yöntem ve sonuçlar](docs/SYNB2B_AUGMENTATION_V3.md).
 

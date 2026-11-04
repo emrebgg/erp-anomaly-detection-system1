@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-21",
+  "version": "payables_pilot_v1",
+  "pytest": {
+    "passed": 25,
+    "failed": 0,
+    "files": ["tests/test_payables_pilot.py", "tests/test_review_mode.py", "tests/test_joint_finance_v2.py"],
+    "runtime_note": "Windows sandbox socketpair blocked TestClient; final tests passed outside that sandbox on the same local workspace."
+  },
+  "frontend": {
+    "typescript_and_production_build": "passed",
+    "lint": "passed_with_existing_warnings",
+    "existing_warnings": ["ui/tabs.tsx react only-export-components", "ui/badge.tsx react only-export-components", "ui/button.tsx react only-export-components"]
+  },
+  "browser": {
+    "actual_edge": true,
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "mobile_overflow": false,
+    "source_cohort_family_outcome_filters": true,
+    "fp_and_fn_native_source_evidence": true,
+    "unsupported_families_visible": true,
+    "legislation_scope": true,
+    "invalid_report_hidden": true,
+    "non_get_requests": 0,
+    "page_errors": [],
+    "script": "web/e2e/smoke-payables-pilot.cjs",
+    "screenshots": "output/playwright/payables-pilot/",
+    "tooling_note": "Playwright CLI package fetch could not resolve registry.npmjs.org. Validation used the repository's already installed playwright-core with actual Edge."
+  },
+  "research": {
+    "source_records": 306750,
+    "target_positives": 3900,
+    "normal_cases": 297750,
+    "outside_cases": 5100,
+    "source_field_names_checked": true,
+    "original_frozen_bundle_verified": true,
+    "derived_publication_integrity_verified": true,
+    "source_files_modified": false,
+    "new_model_fit": false,
+    "new_blind_test": false,
+    "legal_validation": false
+  },
+  "worker": {
+    "job_id": "9704518039d34022aa522341c0d2581a",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "status": "completed",
+    "reported_cost_usd": 0,
+    "public_sources_only": true,
+    "parent_verified_taxonomy_and_fields": true
+  }
+}

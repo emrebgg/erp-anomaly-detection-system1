@@ -1,0 +1,5604 @@
+{
+  "acceptance_met": false,
+  "ap_delta_vs_hgb": -0.01433380651083041,
+  "blinding": "Old tests known. Fresh calibration before nine fits; all models/cuts frozen before new tests generated; all method probabilities locked before test label parsing. Hashing producer label bytes is integrity checking, not label parsing. Local process discipline, not OS-level blinding.",
+  "budget": "180 CatBoost multiclass trees versus90 HGB iterations; equal rows/information for full models, not equal compute or capacity. Three seeds use identical test records, not triple sample size.",
+  "candidate": "context_catboost",
+  "classes": [
+    "normal",
+    "invoice_repeat",
+    "payment_validity",
+    "payment_balance",
+    "account_matching",
+    "outside"
+  ],
+  "display_seed": 11,
+  "fit_count": 9,
+  "freeze_sha256": "50b7d357b90ad032139246e8d7e03a88093f0a8e69192e6e102901fbfc58eba4",
+  "legal_validation": false,
+  "model_predicts_family": true,
+  "plan_sha256": "b5327930dcffa951748830c069e98d6afaa471dd502e7e532703270802ba0f5c",
+  "prediction_lock_sha256": "f06bc2dd2155f5bdcfd2c87cffc8a1b4c2d3ba52c2fad64ee40d71bfb979956f",
+  "profiles": {
+    "context_catboost": {
+      "finrca": {
+        "average_precision": 0.9987555561397407,
+        "capacities": [
+          {
+            "share": 0.01,
+            "target_recall": 0.032857142857142856
+          },
+          {
+            "share": 0.05,
+            "target_recall": 0.16142857142857145
+          }
+        ],
+        "decision_coverage": 1.0,
+        "families": [
+          {
+            "id": "invoice_repeat",
+            "typed_precision": 1.0,
+            "typed_recall": 1.0
+          },
+          {
+            "id": "payment_validity",
+            "typed_precision": 0.9909361644200594,
+            "typed_recall": 1.0
+          },
+          {
+            "id": "payment_balance",
+            "typed_precision": 0.9983498349834984,
+            "typed_recall": 1.0
+          },
+          {
+            "id": "account_matching",
+            "typed_precision": 0.9270825050416039,
+            "typed_recall": 0.9605555555555555
+          }
+        ],
+        "normal_false_alarms": 19.333333333333332,
+        "outside_target_alarms": 6.166666666666667,
+        "target_precision": 0.9647830725522674,
+        "target_recall": 0.9830952380952381,
+        "typed_macro_f1": 0.9732587278246303
+      },
+      "synb2b": {
+        "average_precision": 0.9074803290082164,
+        "capacities": [
+          {
+            "share": 0.01,
+            "target_recall": 0.956111111111111
+          },
+          {
+            "share": 0.05,
+            "target_recall": 1.0
+          }
+        ],
+        "decision_coverage": 1.0,
+        "families": [
+          {
+            "id": "invoice_repeat",
+            "typed_precision": 0.7194817521819825,
+            "typed_recall": 0.33222222222222225
+          },
+          {
+            "id": "payment_validity",
+            "typed_precision": null,
+            "typed_recall": null
+          },
+          {
+            "id": "payment_balance",
+            "typed_precision": null,
+            "typed_recall": null
+          },
+          {
+            "id": "account_matching",
+            "typed_precision": 0.9939997857066324,
+            "typed_recall": 0.9977777777777778
+          }
+        ],
+        "normal_false_alarms": 39.5,
+        "outside_target_alarms": 1.8333333333333333,
+        "target_precision": 0.9067932653328881,
+        "target_recall": 0.665,
+        "typed_macro_f1": 0.8120413587759711
+      }
+    },
+    "context_hgb": {
+      "finrca": {
+        "average_precision": 0.9990406087102278,
+        "capacities": [
+          {
+            "share": 0.01,
+            "target_recall": 0.032857142857142856
+          },
+          {
+            "share": 0.05,
+            "target_recall": 0.16142857142857145
+          }
+        ],
+        "decision_coverage": 1.0,
+        "families": [
+          {
+            "id": "invoice_repeat",
+            "typed_precision": 1.0,
+            "typed_recall": 1.0
+          },
+          {
+            "id": "payment_validity",
+            "typed_precision": 1.0,
+            "typed_recall": 0.995
+          },
+          {
+            "id": "payment_balance",
+            "typed_precision": 1.0,
+            "typed_recall": 0.9950000000000001
+          },
+          {
+            "id": "account_matching",
+            "typed_precision": 0.971186163783257,
+            "typed_recall": 0.9361111111111112
+          }
+        ],
+        "normal_false_alarms": 7.5,
+        "outside_target_alarms": 0.8333333333333334,
+        "target_precision": 0.9878825772587878,
+        "target_recall": 0.9704761904761905,
+        "typed_macro_f1": 0.9770980358568903
+      },
+      "synb2b": {
+        "average_precision": 0.93586288945939,
+        "capacities": [
+          {
+            "share": 0.01,
+            "target_recall": 0.9847222222222222
+          },
+          {
+            "share": 0.05,
+            "target_recall": 1.0
+          }
+        ],
+        "decision_coverage": 1.0,
+        "families": [
+          {
+            "id": "invoice_repeat",
+            "typed_precision": 0.7527750497745349,
+            "typed_recall": 0.5327777777777778
+          },
+          {
+            "id": "payment_validity",
+            "typed_precision": null,
+            "typed_recall": null
+          },
+          {
+            "id": "payment_balance",
+            "typed_precision": null,
+            "typed_recall": null
+          },
+          {
+            "id": "account_matching",
+            "typed_precision": 1.0,
+            "typed_recall": 1.0
+          }
+        ],
+        "normal_false_alarms": 52.5,
+        "outside_target_alarms": 0.16666666666666666,
+        "target_precision": 0.8974066664917858,
+        "target_recall": 0.7663888888888889,
+        "typed_macro_f1": 0.8962211572952966
+      }
+    },
+    "local_catboost": {
+      "finrca": {
+        "average_precision": 0.400069337620756,
+        "capacities": [
+          {
+            "share": 0.01,
+            "target_recall": 0.012857142857142857
+          },
+          {
+            "share": 0.05,
+            "target_recall": 0.07785714285714286
+          }
+        ],
+        "decision_coverage": 1.0,
+        "families": [
+          {
+            "id": "invoice_repeat",
+            "typed_precision": 0.12564937757764164,
+            "typed_recall": 0.365
+          },
+          {
+            "id": "payment_validity",
+            "typed_precision": 0.10779461208423381,
+            "typed_recall": 0.15500000000000003
+          },
+          {
+            "id": "payment_balance",
+            "typed_precision": 0.11310485538961969,
+            "typed_recall": 0.30333333333333334
+          },
+          {
+            "id": "account_matching",
+            "typed_precision": 0.29146174990575535,
+            "typed_recall": 0.9938888888888889
+          }
+        ],
+        "normal_false_alarms": 635.3333333333334,
+        "outside_target_alarms": 563.5,
+        "target_precision": 0.3595688807681284,
+        "target_recall": 0.9614285714285714,
+        "typed_macro_f1": 0.26294138862489563
+      },
+      "synb2b": {
+        "average_precision": 0.009574404235521243,
+        "capacities": [
+          {
+            "share": 0.01,
+            "target_recall": 0.022222222222222227
+          },
+          {
+            "share": 0.05,
+            "target_recall": 0.11444444444444446
+          }
+        ],
+        "decision_coverage": 1.0,
+        "families": [
+          {
+            "id": "invoice_repeat",
+            "typed_precision": null,
+            "typed_recall": 0.0
+          },
+          {
+            "id": "payment_validity",
+            "typed_precision": null,
+            "typed_recall": null
+          },
+          {
+            "id": "payment_balance",
+            "typed_precision": null,
+            "typed_recall": null
+          },
+          {
+            "id": "account_matching",
+            "typed_precision": null,
+            "typed_recall": 0.0
+          }
+        ],
+        "normal_false_alarms": 0.0,
+        "outside_target_alarms": 0.0,
+        "target_precision": null,
+        "target_recall": 0.0,
+        "typed_macro_f1": 0.3396316669784581
+      }
+    }
+  },
+  "promoted": false,
+  "real_company_validated": false,
+  "real_data_or_expert_required_for_this_experiment": false,
+  "scope": "Same two synthetic producers represented in training. FinRCA primary route supplied; retrospective snapshot. No real-company, expert-validated, legal, whole-ledger or unseen-producer claim.",
+  "synthetic": true,
+  "system2_used": false,
+  "target_gate_met": false,
+  "training_rows": 366750,
+  "unique_test_records": 204500,
+  "version": "payables_model_v1",
+  "worlds": [
+    {
+      "kind": "synb2b",
+      "methods": {
+        "context_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.8965185216893876,
+          "capacities": [
+            {
+              "normal_reviewed": 369,
+              "outside_reviewed": 55,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 576,
+              "target_recall": 0.96,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 3669,
+              "outside_reviewed": 731,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98450,
+              50,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              217,
+              83,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              297,
+              0,
+              0
+            ],
+            [
+              279,
+              0,
+              0,
+              0,
+              0,
+              621,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 83,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.6240601503759399,
+              "typed_recall": 0.27666666666666667,
+              "typed_tp": 83
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 297,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 0.99,
+              "typed_tp": 297
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 50,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 430,
+          "target_fn": 220,
+          "target_positives": 600,
+          "target_precision": 0.8837209302325582,
+          "target_recall": 0.6333333333333333,
+          "target_tp": 380,
+          "typed_macro_f1": 0.7980335703401535
+        },
+        "context_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.8961846440974544,
+          "capacities": [
+            {
+              "normal_reviewed": 384,
+              "outside_reviewed": 49,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 567,
+              "target_recall": 0.945,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 3770,
+              "outside_reviewed": 630,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98444,
+              56,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              194,
+              106,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              302,
+              0,
+              0,
+              0,
+              6,
+              592,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 106,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.654320987654321,
+              "typed_recall": 0.35333333333333333,
+              "typed_tp": 106
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9803921568627451,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 56,
+          "outside_cases": 900,
+          "outside_target_alarms": 6,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 468,
+          "target_fn": 194,
+          "target_positives": 600,
+          "target_precision": 0.8675213675213675,
+          "target_recall": 0.6766666666666666,
+          "target_tp": 406,
+          "typed_macro_f1": 0.8099358415899933
+        },
+        "context_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.9015306738056055,
+          "capacities": [
+            {
+              "normal_reviewed": 371,
+              "outside_reviewed": 59,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 570,
+              "target_recall": 0.95,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 3713,
+              "outside_reviewed": 687,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98453,
+              47,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              198,
+              101,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              297,
+              0,
+              0,
+              0,
+              0,
+              603,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 101,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.6824324324324325,
+              "typed_recall": 0.33666666666666667,
+              "typed_tp": 101
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 47,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 448,
+          "target_fn": 199,
+          "target_positives": 600,
+          "target_precision": 0.8950892857142857,
+          "target_recall": 0.6683333333333333,
+          "target_tp": 401,
+          "typed_macro_f1": 0.812502383182971
+        },
+        "context_hgb_11": {
+          "abstentions": 0,
+          "average_precision": 0.9313603211626759,
+          "capacities": [
+            {
+              "normal_reviewed": 406,
+              "outside_reviewed": 3,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 591,
+              "target_recall": 0.985,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4160,
+              "outside_reviewed": 240,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98430,
+              58,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              139,
+              160,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              59,
+              0,
+              0,
+              0,
+              0,
+              841,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 160,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7339449541284404,
+              "typed_recall": 0.5333333333333333,
+              "typed_tp": 160
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 58,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 518,
+          "target_fn": 140,
+          "target_positives": 600,
+          "target_precision": 0.888030888030888,
+          "target_recall": 0.7666666666666667,
+          "target_tp": 460,
+          "typed_macro_f1": 0.8938380160568007
+        },
+        "context_hgb_22": {
+          "abstentions": 0,
+          "average_precision": 0.9315493771240115,
+          "capacities": [
+            {
+              "normal_reviewed": 409,
+              "outside_reviewed": 3,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 588,
+              "target_recall": 0.98,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4089,
+              "outside_reviewed": 311,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98425,
+              64,
+              0,
+              0,
+              0,
+              11,
+              0
+            ],
+            [
+              137,
+              162,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              60,
+              0,
+              0,
+              0,
+              0,
+              840,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 162,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7168141592920354,
+              "typed_recall": 0.54,
+              "typed_tp": 162
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 64,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 526,
+          "target_fn": 138,
+          "target_positives": 600,
+          "target_precision": 0.8783269961977186,
+          "target_recall": 0.77,
+          "target_tp": 462,
+          "typed_macro_f1": 0.893373458802096
+        },
+        "context_hgb_33": {
+          "abstentions": 0,
+          "average_precision": 0.9307837448469902,
+          "capacities": [
+            {
+              "normal_reviewed": 407,
+              "outside_reviewed": 3,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 590,
+              "target_recall": 0.9833333333333333,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4163,
+              "outside_reviewed": 237,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98431,
+              58,
+              0,
+              0,
+              0,
+              11,
+              0
+            ],
+            [
+              142,
+              157,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              60,
+              0,
+              0,
+              0,
+              0,
+              840,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 157,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7302325581395349,
+              "typed_recall": 0.5233333333333333,
+              "typed_tp": 157
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 58,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 515,
+          "target_fn": 143,
+          "target_positives": 600,
+          "target_precision": 0.887378640776699,
+          "target_recall": 0.7616666666666667,
+          "target_tp": 457,
+          "typed_macro_f1": 0.8918095352591596
+        },
+        "local_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.008889580051562353,
+          "capacities": [
+            {
+              "normal_reviewed": 688,
+              "outside_reviewed": 304,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 8,
+              "target_recall": 0.013333333333333334,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4605,
+              "outside_reviewed": 328,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 67,
+              "target_recall": 0.11166666666666666,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98500,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              729,
+              0,
+              0,
+              0,
+              0,
+              171,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 0,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 0,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 0,
+          "target_fn": 600,
+          "target_positives": 600,
+          "target_precision": null,
+          "target_recall": 0.0,
+          "target_tp": 0,
+          "typed_macro_f1": 0.3281566860870472
+        },
+        "local_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.010131865988700101,
+          "capacities": [
+            {
+              "normal_reviewed": 678,
+              "outside_reviewed": 300,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 22,
+              "target_recall": 0.03666666666666667,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4624,
+              "outside_reviewed": 305,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 71,
+              "target_recall": 0.11833333333333333,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98500,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              679,
+              0,
+              0,
+              0,
+              0,
+              221,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 0,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 0,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 0,
+          "target_fn": 600,
+          "target_positives": 600,
+          "target_precision": null,
+          "target_recall": 0.0,
+          "target_tp": 0,
+          "typed_macro_f1": 0.34696007629145675
+        },
+        "local_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.009612794546990735,
+          "capacities": [
+            {
+              "normal_reviewed": 686,
+              "outside_reviewed": 302,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 12,
+              "target_recall": 0.02,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4612,
+              "outside_reviewed": 318,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 70,
+              "target_recall": 0.11666666666666667,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98500,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              677,
+              0,
+              0,
+              0,
+              0,
+              223,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 0,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 0,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 0,
+          "target_fn": 600,
+          "target_positives": 600,
+          "target_precision": null,
+          "target_recall": 0.0,
+          "target_tp": 0,
+          "typed_macro_f1": 0.3476775012458061
+        }
+      },
+      "records": 100000,
+      "reference": {
+        "normal_false_alarms": 154,
+        "outside_target_alarms": 833,
+        "target_precision": 0.3510848126232742,
+        "target_recall": 0.89,
+        "target_tp": 534,
+        "typed_prediction_available": false
+      },
+      "seed": 2026102831
+    },
+    {
+      "kind": "synb2b",
+      "methods": {
+        "context_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.9181527088928992,
+          "capacities": [
+            {
+              "normal_reviewed": 378,
+              "outside_reviewed": 44,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 578,
+              "target_recall": 0.9633333333333334,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 3682,
+              "outside_reviewed": 718,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98475,
+              25,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              211,
+              89,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              299,
+              0,
+              0
+            ],
+            [
+              281,
+              0,
+              0,
+              0,
+              0,
+              619,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 89,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7807017543859649,
+              "typed_recall": 0.2966666666666667,
+              "typed_tp": 89
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 299,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 0.9966666666666667,
+              "typed_tp": 299
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 25,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 413,
+          "target_fn": 212,
+          "target_positives": 600,
+          "target_precision": 0.9394673123486683,
+          "target_recall": 0.6466666666666666,
+          "target_tp": 388,
+          "typed_macro_f1": 0.8101672267051578
+        },
+        "context_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.9145933005310071,
+          "capacities": [
+            {
+              "normal_reviewed": 394,
+              "outside_reviewed": 34,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 572,
+              "target_recall": 0.9533333333333334,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 3747,
+              "outside_reviewed": 653,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98472,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              197,
+              103,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              308,
+              0,
+              0,
+              0,
+              5,
+              587,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 103,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7862595419847328,
+              "typed_recall": 0.3433333333333333,
+              "typed_tp": 103
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9836065573770492,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 28,
+          "outside_cases": 900,
+          "outside_target_alarms": 5,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 436,
+          "target_fn": 197,
+          "target_positives": 600,
+          "target_precision": 0.9243119266055045,
+          "target_recall": 0.6716666666666666,
+          "target_tp": 403,
+          "typed_macro_f1": 0.8141259510085346
+        },
+        "context_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.9179021250329445,
+          "capacities": [
+            {
+              "normal_reviewed": 370,
+              "outside_reviewed": 51,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 579,
+              "target_recall": 0.965,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 3709,
+              "outside_reviewed": 691,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98469,
+              31,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              184,
+              116,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              308,
+              0,
+              0,
+              0,
+              0,
+              592,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 116,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7891156462585034,
+              "typed_recall": 0.38666666666666666,
+              "typed_tp": 116
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 31,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 447,
+          "target_fn": 184,
+          "target_positives": 600,
+          "target_precision": 0.930648769574944,
+          "target_recall": 0.6933333333333334,
+          "target_tp": 416,
+          "typed_macro_f1": 0.827483179829017
+        },
+        "context_hgb_11": {
+          "abstentions": 0,
+          "average_precision": 0.9391300605739306,
+          "capacities": [
+            {
+              "normal_reviewed": 407,
+              "outside_reviewed": 1,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 592,
+              "target_recall": 0.9866666666666667,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4193,
+              "outside_reviewed": 207,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98446,
+              44,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              144,
+              156,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              49,
+              0,
+              0,
+              0,
+              0,
+              851,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 156,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.78,
+              "typed_recall": 0.52,
+              "typed_tp": 156
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 44,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 500,
+          "target_fn": 144,
+          "target_positives": 600,
+          "target_precision": 0.912,
+          "target_recall": 0.76,
+          "target_tp": 456,
+          "typed_macro_f1": 0.8973108464627381
+        },
+        "context_hgb_22": {
+          "abstentions": 0,
+          "average_precision": 0.9429141437436764,
+          "capacities": [
+            {
+              "normal_reviewed": 405,
+              "outside_reviewed": 3,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 592,
+              "target_recall": 0.9866666666666667,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4132,
+              "outside_reviewed": 268,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98443,
+              45,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              125,
+              175,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              49,
+              0,
+              0,
+              0,
+              0,
+              851,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 175,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7954545454545454,
+              "typed_recall": 0.5833333333333334,
+              "typed_tp": 175
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 45,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 520,
+          "target_fn": 125,
+          "target_positives": 600,
+          "target_precision": 0.9134615384615384,
+          "target_recall": 0.7916666666666666,
+          "target_tp": 475,
+          "typed_macro_f1": 0.9093262291996772
+        },
+        "context_hgb_33": {
+          "abstentions": 0,
+          "average_precision": 0.9394396893050562,
+          "capacities": [
+            {
+              "normal_reviewed": 407,
+              "outside_reviewed": 1,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 592,
+              "target_recall": 0.9866666666666667,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4193,
+              "outside_reviewed": 207,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 600,
+              "target_recall": 1.0,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98442,
+              46,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              151,
+              149,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              45,
+              1,
+              0,
+              0,
+              0,
+              854,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 149,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": 0.7602040816326531,
+              "typed_recall": 0.49666666666666665,
+              "typed_tp": 149
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 46,
+          "outside_cases": 900,
+          "outside_target_alarms": 1,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 496,
+          "target_fn": 151,
+          "target_positives": 600,
+          "target_precision": 0.905241935483871,
+          "target_recall": 0.7483333333333333,
+          "target_tp": 449,
+          "typed_macro_f1": 0.8916688579913084
+        },
+        "local_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.009275818494920773,
+          "capacities": [
+            {
+              "normal_reviewed": 683,
+              "outside_reviewed": 305,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 12,
+              "target_recall": 0.02,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4612,
+              "outside_reviewed": 324,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 64,
+              "target_recall": 0.10666666666666667,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98500,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              734,
+              0,
+              0,
+              0,
+              0,
+              166,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 0,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 0,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 0,
+          "target_fn": 600,
+          "target_positives": 600,
+          "target_precision": null,
+          "target_recall": 0.0,
+          "target_tp": 0,
+          "typed_macro_f1": 0.32617965627409906
+        },
+        "local_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.009927710623262318,
+          "capacities": [
+            {
+              "normal_reviewed": 686,
+              "outside_reviewed": 301,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 13,
+              "target_recall": 0.021666666666666667,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4610,
+              "outside_reviewed": 315,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 75,
+              "target_recall": 0.125,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98500,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              694,
+              0,
+              0,
+              0,
+              0,
+              206,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 0,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 0,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 0,
+          "target_fn": 600,
+          "target_positives": 600,
+          "target_precision": null,
+          "target_recall": 0.0,
+          "target_tp": 0,
+          "typed_macro_f1": 0.3414969746184502
+        },
+        "local_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.009608655707691188,
+          "capacities": [
+            {
+              "normal_reviewed": 685,
+              "outside_reviewed": 302,
+              "reviewed": 1000,
+              "share": 0.01,
+              "target_found": 13,
+              "target_recall": 0.021666666666666667,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 4616,
+              "outside_reviewed": 319,
+              "reviewed": 5000,
+              "share": 0.05,
+              "target_found": 65,
+              "target_recall": 0.10833333333333334,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              98500,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              678,
+              0,
+              0,
+              0,
+              0,
+              222,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 0,
+              "id": "invoice_repeat",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_validity",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "payment_balance",
+              "positives": 0,
+              "typed_precision": null,
+              "typed_recall": null,
+              "typed_tp": 0
+            },
+            {
+              "detected": 0,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": null,
+              "typed_recall": 0.0,
+              "typed_tp": 0
+            }
+          ],
+          "normal_cases": 98500,
+          "normal_false_alarms": 0,
+          "outside_cases": 900,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 100000,
+          "target_alarms": 0,
+          "target_fn": 600,
+          "target_positives": 600,
+          "target_precision": null,
+          "target_recall": 0.0,
+          "target_tp": 0,
+          "typed_macro_f1": 0.34731910735388916
+        }
+      },
+      "records": 100000,
+      "reference": {
+        "normal_false_alarms": 115,
+        "outside_target_alarms": 847,
+        "target_precision": 0.35436241610738256,
+        "target_recall": 0.88,
+        "target_tp": 528,
+        "typed_prediction_available": false
+      },
+      "seed": 2026102832
+    },
+    {
+      "kind": "finrca",
+      "methods": {
+        "context_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.9990185207289606,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              723,
+              0,
+              1,
+              0,
+              10,
+              16,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              15,
+              0,
+              0,
+              0,
+              284,
+              1,
+              0
+            ],
+            [
+              44,
+              0,
+              0,
+              0,
+              1,
+              755,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 200,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.9950248756218906,
+              "typed_recall": 1.0,
+              "typed_tp": 200
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 284,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9627118644067797,
+              "typed_recall": 0.9466666666666667,
+              "typed_tp": 284
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 11,
+          "outside_cases": 800,
+          "outside_target_alarms": 1,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 696,
+          "target_fn": 16,
+          "target_positives": 700,
+          "target_precision": 0.9827586206896551,
+          "target_recall": 0.9771428571428571,
+          "target_tp": 684,
+          "typed_macro_f1": 0.9760920182260221
+        },
+        "context_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.9988560507317801,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              700,
+              0,
+              1,
+              1,
+              33,
+              15,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              296,
+              1,
+              0
+            ],
+            [
+              31,
+              0,
+              0,
+              0,
+              12,
+              757,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 200,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.9950248756218906,
+              "typed_recall": 1.0,
+              "typed_tp": 200
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 0.9900990099009901,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 296,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.8680351906158358,
+              "typed_recall": 0.9866666666666667,
+              "typed_tp": 296
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 35,
+          "outside_cases": 800,
+          "outside_target_alarms": 12,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 743,
+          "target_fn": 4,
+          "target_positives": 700,
+          "target_precision": 0.9367429340511441,
+          "target_recall": 0.9942857142857143,
+          "target_tp": 696,
+          "typed_macro_f1": 0.9703293886882975
+        },
+        "context_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.9990024398819184,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              709,
+              0,
+              1,
+              0,
+              24,
+              16,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              295,
+              0,
+              0
+            ],
+            [
+              37,
+              0,
+              0,
+              0,
+              4,
+              759,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 200,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.9950248756218906,
+              "typed_recall": 1.0,
+              "typed_tp": 200
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 295,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.913312693498452,
+              "typed_recall": 0.9833333333333333,
+              "typed_tp": 295
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 25,
+          "outside_cases": 800,
+          "outside_target_alarms": 4,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 724,
+          "target_fn": 5,
+          "target_positives": 700,
+          "target_precision": 0.9599447513812155,
+          "target_recall": 0.9928571428571429,
+          "target_tp": 695,
+          "typed_macro_f1": 0.9755082977991886
+        },
+        "context_hgb_11": {
+          "abstentions": 0,
+          "average_precision": 0.9989631790258429,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              712,
+              0,
+              0,
+              0,
+              9,
+              29,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0,
+              282,
+              4,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              0,
+              0,
+              778,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 199,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 1.0,
+              "typed_recall": 0.995,
+              "typed_tp": 199
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 282,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9690721649484536,
+              "typed_recall": 0.94,
+              "typed_tp": 282
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 9,
+          "outside_cases": 800,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 690,
+          "target_fn": 19,
+          "target_positives": 700,
+          "target_precision": 0.9869565217391304,
+          "target_recall": 0.9728571428571429,
+          "target_tp": 681,
+          "typed_macro_f1": 0.9779391356734514
+        },
+        "context_hgb_22": {
+          "abstentions": 0,
+          "average_precision": 0.9991280479143222,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              716,
+              0,
+              0,
+              0,
+              8,
+              26,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              15,
+              0,
+              0,
+              0,
+              283,
+              2,
+              0
+            ],
+            [
+              23,
+              0,
+              0,
+              0,
+              0,
+              777,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 199,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 1.0,
+              "typed_recall": 0.995,
+              "typed_tp": 199
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 283,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9725085910652921,
+              "typed_recall": 0.9433333333333334,
+              "typed_tp": 283
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 8,
+          "outside_cases": 800,
+          "outside_target_alarms": 0,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 690,
+          "target_fn": 18,
+          "target_positives": 700,
+          "target_precision": 0.9884057971014493,
+          "target_recall": 0.9742857142857143,
+          "target_tp": 682,
+          "typed_macro_f1": 0.9791519775965652
+        },
+        "context_hgb_33": {
+          "abstentions": 0,
+          "average_precision": 0.9990178693363791,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              717,
+              0,
+              0,
+              0,
+              7,
+              26,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              15,
+              0,
+              0,
+              0,
+              281,
+              4,
+              0
+            ],
+            [
+              23,
+              0,
+              0,
+              0,
+              1,
+              776,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 199,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 1.0,
+              "typed_recall": 0.995,
+              "typed_tp": 199
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 281,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.972318339100346,
+              "typed_recall": 0.9366666666666666,
+              "typed_tp": 281
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 7,
+          "outside_cases": 800,
+          "outside_target_alarms": 1,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 688,
+          "target_fn": 20,
+          "target_positives": 700,
+          "target_precision": 0.9883720930232558,
+          "target_recall": 0.9714285714285714,
+          "target_tp": 680,
+          "typed_macro_f1": 0.9783701085981789
+        },
+        "local_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.3940179459534879,
+          "capacities": [
+            {
+              "normal_reviewed": 5,
+              "outside_reviewed": 11,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 7,
+              "target_recall": 0.01,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 25,
+              "outside_reviewed": 36,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 52,
+              "target_recall": 0.07428571428571429,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              109,
+              94,
+              106,
+              102,
+              326,
+              13,
+              0
+            ],
+            [
+              10,
+              34,
+              21,
+              25,
+              0,
+              10,
+              0
+            ],
+            [
+              10,
+              34,
+              21,
+              26,
+              100,
+              9,
+              0
+            ],
+            [
+              7,
+              28,
+              31,
+              32,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              3,
+              0,
+              295,
+              0,
+              0
+            ],
+            [
+              34,
+              88,
+              83,
+              71,
+              296,
+              228,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 80,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 0.1223021582733813,
+              "typed_recall": 0.34,
+              "typed_tp": 34
+            },
+            {
+              "detected": 181,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.07924528301886792,
+              "typed_recall": 0.105,
+              "typed_tp": 21
+            },
+            {
+              "detected": 91,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 0.125,
+              "typed_recall": 0.32,
+              "typed_tp": 32
+            },
+            {
+              "detected": 298,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.29006882989183874,
+              "typed_recall": 0.9833333333333333,
+              "typed_tp": 295
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 628,
+          "outside_cases": 800,
+          "outside_target_alarms": 538,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 1816,
+          "target_fn": 50,
+          "target_positives": 700,
+          "target_precision": 0.3579295154185022,
+          "target_recall": 0.9285714285714286,
+          "target_tp": 650,
+          "typed_macro_f1": 0.26063348999292696
+        },
+        "local_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.40091035359022115,
+          "capacities": [
+            {
+              "normal_reviewed": 3,
+              "outside_reviewed": 10,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 10,
+              "target_recall": 0.014285714285714285,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 22,
+              "outside_reviewed": 35,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 56,
+              "target_recall": 0.08,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              95,
+              113,
+              110,
+              94,
+              328,
+              10,
+              0
+            ],
+            [
+              5,
+              42,
+              27,
+              23,
+              0,
+              3,
+              0
+            ],
+            [
+              5,
+              36,
+              27,
+              27,
+              100,
+              5,
+              0
+            ],
+            [
+              3,
+              28,
+              37,
+              31,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              300,
+              0,
+              0
+            ],
+            [
+              16,
+              81,
+              108,
+              85,
+              299,
+              211,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 92,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 0.14,
+              "typed_recall": 0.42,
+              "typed_tp": 42
+            },
+            {
+              "detected": 190,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.08737864077669903,
+              "typed_recall": 0.135,
+              "typed_tp": 27
+            },
+            {
+              "detected": 96,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 0.11923076923076924,
+              "typed_recall": 0.31,
+              "typed_tp": 31
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.2921129503407984,
+              "typed_recall": 1.0,
+              "typed_tp": 300
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 645,
+          "outside_cases": 800,
+          "outside_target_alarms": 573,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 1896,
+          "target_fn": 22,
+          "target_positives": 700,
+          "target_precision": 0.3575949367088608,
+          "target_recall": 0.9685714285714285,
+          "target_tp": 678,
+          "typed_macro_f1": 0.26126005654959766
+        },
+        "local_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.4024453218474705,
+          "capacities": [
+            {
+              "normal_reviewed": 5,
+              "outside_reviewed": 8,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 10,
+              "target_recall": 0.014285714285714285,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 23,
+              "outside_reviewed": 35,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 55,
+              "target_recall": 0.07857142857142857,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              90,
+              101,
+              126,
+              102,
+              328,
+              3,
+              0
+            ],
+            [
+              4,
+              37,
+              28,
+              30,
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              31,
+              31,
+              35,
+              100,
+              0,
+              0
+            ],
+            [
+              4,
+              24,
+              36,
+              36,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              299,
+              0,
+              0
+            ],
+            [
+              10,
+              85,
+              105,
+              88,
+              299,
+              213,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 95,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 0.13309352517985612,
+              "typed_recall": 0.37,
+              "typed_tp": 37
+            },
+            {
+              "detected": 197,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.09480122324159021,
+              "typed_recall": 0.155,
+              "typed_tp": 31
+            },
+            {
+              "detected": 96,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 0.12371134020618557,
+              "typed_recall": 0.36,
+              "typed_tp": 36
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.29142300194931775,
+              "typed_recall": 0.9966666666666667,
+              "typed_tp": 299
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 657,
+          "outside_cases": 800,
+          "outside_target_alarms": 577,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 1922,
+          "target_fn": 12,
+          "target_positives": 700,
+          "target_precision": 0.35796045785639957,
+          "target_recall": 0.9828571428571429,
+          "target_tp": 688,
+          "typed_macro_f1": 0.26274602645844275
+        }
+      },
+      "records": 2250,
+      "reference": {
+        "normal_false_alarms": 54,
+        "outside_target_alarms": 782,
+        "target_precision": 0.45395166557805355,
+        "target_recall": 0.9928571428571429,
+        "target_tp": 695,
+        "typed_prediction_available": false
+      },
+      "seed": 2026102841
+    },
+    {
+      "kind": "finrca",
+      "methods": {
+        "context_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.9986420662911325,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              721,
+              0,
+              2,
+              0,
+              5,
+              22,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              25,
+              0,
+              0,
+              0,
+              275,
+              0,
+              0
+            ],
+            [
+              42,
+              0,
+              0,
+              0,
+              1,
+              757,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 200,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.9900990099009901,
+              "typed_recall": 1.0,
+              "typed_tp": 200
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 275,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9786476868327402,
+              "typed_recall": 0.9166666666666666,
+              "typed_tp": 275
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 7,
+          "outside_cases": 800,
+          "outside_target_alarms": 1,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 683,
+          "target_fn": 25,
+          "target_positives": 700,
+          "target_precision": 0.9882869692532943,
+          "target_recall": 0.9642857142857143,
+          "target_tp": 675,
+          "typed_macro_f1": 0.9730140955403462
+        },
+        "context_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.9985618674515078,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              708,
+              0,
+              3,
+              0,
+              19,
+              20,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              295,
+              0,
+              0
+            ],
+            [
+              32,
+              0,
+              0,
+              0,
+              14,
+              754,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 200,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.9852216748768473,
+              "typed_recall": 1.0,
+              "typed_tp": 200
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 295,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.899390243902439,
+              "typed_recall": 0.9833333333333333,
+              "typed_tp": 295
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 22,
+          "outside_cases": 800,
+          "outside_target_alarms": 14,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 731,
+          "target_fn": 5,
+          "target_positives": 700,
+          "target_precision": 0.9507523939808481,
+          "target_recall": 0.9928571428571429,
+          "target_tp": 695,
+          "typed_macro_f1": 0.97287868045908
+        },
+        "context_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.9984523917531447,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              710,
+              0,
+              3,
+              0,
+              13,
+              24,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0,
+              284,
+              3,
+              0
+            ],
+            [
+              39,
+              0,
+              0,
+              0,
+              5,
+              756,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 200,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.9852216748768473,
+              "typed_recall": 1.0,
+              "typed_tp": 200
+            },
+            {
+              "detected": 100,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 284,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9403973509933775,
+              "typed_recall": 0.9466666666666667,
+              "typed_tp": 284
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 16,
+          "outside_cases": 800,
+          "outside_target_alarms": 5,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 705,
+          "target_fn": 16,
+          "target_positives": 700,
+          "target_precision": 0.9702127659574468,
+          "target_recall": 0.9771428571428571,
+          "target_tp": 684,
+          "typed_macro_f1": 0.971729886234847
+        },
+        "context_hgb_11": {
+          "abstentions": 0,
+          "average_precision": 0.9990434848433566,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              718,
+              0,
+              0,
+              0,
+              8,
+              24,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              99,
+              0,
+              0,
+              0
+            ],
+            [
+              16,
+              0,
+              0,
+              0,
+              279,
+              5,
+              0
+            ],
+            [
+              29,
+              0,
+              0,
+              0,
+              1,
+              770,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 199,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 1.0,
+              "typed_recall": 0.995,
+              "typed_tp": 199
+            },
+            {
+              "detected": 99,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 0.99,
+              "typed_tp": 99
+            },
+            {
+              "detected": 279,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.96875,
+              "typed_recall": 0.93,
+              "typed_tp": 279
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 8,
+          "outside_cases": 800,
+          "outside_target_alarms": 1,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 686,
+          "target_fn": 23,
+          "target_positives": 700,
+          "target_precision": 0.9868804664723032,
+          "target_recall": 0.9671428571428572,
+          "target_tp": 677,
+          "typed_macro_f1": 0.9754008207891127
+        },
+        "context_hgb_22": {
+          "abstentions": 0,
+          "average_precision": 0.9991018549946482,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              715,
+              0,
+              0,
+              0,
+              7,
+              28,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              99,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0,
+              280,
+              6,
+              0
+            ],
+            [
+              27,
+              0,
+              0,
+              0,
+              2,
+              771,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 199,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 1.0,
+              "typed_recall": 0.995,
+              "typed_tp": 199
+            },
+            {
+              "detected": 99,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 0.99,
+              "typed_tp": 99
+            },
+            {
+              "detected": 280,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.9688581314878892,
+              "typed_recall": 0.9333333333333333,
+              "typed_tp": 280
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 7,
+          "outside_cases": 800,
+          "outside_target_alarms": 2,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 687,
+          "target_fn": 22,
+          "target_positives": 700,
+          "target_precision": 0.9868995633187773,
+          "target_recall": 0.9685714285714285,
+          "target_tp": 678,
+          "typed_macro_f1": 0.975376023519873
+        },
+        "context_hgb_33": {
+          "abstentions": 0,
+          "average_precision": 0.9989892161468175,
+          "capacities": [
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 23,
+              "target_recall": 0.032857142857142856,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 0,
+              "outside_reviewed": 0,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 113,
+              "target_recall": 0.16142857142857142,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              718,
+              0,
+              0,
+              0,
+              6,
+              26,
+              0
+            ],
+            [
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              199,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              99,
+              0,
+              0,
+              0
+            ],
+            [
+              16,
+              0,
+              0,
+              0,
+              280,
+              4,
+              0
+            ],
+            [
+              28,
+              0,
+              0,
+              0,
+              1,
+              771,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 100,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 1.0,
+              "typed_tp": 100
+            },
+            {
+              "detected": 199,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 1.0,
+              "typed_recall": 0.995,
+              "typed_tp": 199
+            },
+            {
+              "detected": 99,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 1.0,
+              "typed_recall": 0.99,
+              "typed_tp": 99
+            },
+            {
+              "detected": 280,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.975609756097561,
+              "typed_recall": 0.9333333333333333,
+              "typed_tp": 280
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 6,
+          "outside_cases": 800,
+          "outside_target_alarms": 1,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 685,
+          "target_fn": 22,
+          "target_positives": 700,
+          "target_precision": 0.9897810218978103,
+          "target_recall": 0.9685714285714285,
+          "target_tp": 678,
+          "typed_macro_f1": 0.9763501489641602
+        },
+        "local_catboost_11": {
+          "abstentions": 0,
+          "average_precision": 0.3989374963159351,
+          "capacities": [
+            {
+              "normal_reviewed": 6,
+              "outside_reviewed": 7,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 10,
+              "target_recall": 0.014285714285714285,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 25,
+              "outside_reviewed": 34,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 54,
+              "target_recall": 0.07714285714285714,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              122,
+              96,
+              91,
+              95,
+              323,
+              23,
+              0
+            ],
+            [
+              2,
+              39,
+              23,
+              27,
+              0,
+              9,
+              0
+            ],
+            [
+              12,
+              29,
+              33,
+              23,
+              98,
+              5,
+              0
+            ],
+            [
+              10,
+              35,
+              20,
+              29,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              297,
+              0,
+              0
+            ],
+            [
+              35,
+              77,
+              79,
+              88,
+              299,
+              222,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 89,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 0.14130434782608695,
+              "typed_recall": 0.39,
+              "typed_tp": 39
+            },
+            {
+              "detected": 183,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.13253012048192772,
+              "typed_recall": 0.165,
+              "typed_tp": 33
+            },
+            {
+              "detected": 84,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 0.11068702290076336,
+              "typed_recall": 0.29,
+              "typed_tp": 29
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.2920353982300885,
+              "typed_recall": 0.99,
+              "typed_tp": 297
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 605,
+          "outside_cases": 800,
+          "outside_target_alarms": 543,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 1804,
+          "target_fn": 44,
+          "target_positives": 700,
+          "target_precision": 0.36363636363636365,
+          "target_recall": 0.9371428571428572,
+          "target_tp": 656,
+          "typed_macro_f1": 0.27411189462506425
+        },
+        "local_catboost_22": {
+          "abstentions": 0,
+          "average_precision": 0.40218168855184344,
+          "capacities": [
+            {
+              "normal_reviewed": 4,
+              "outside_reviewed": 10,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 9,
+              "target_recall": 0.012857142857142857,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 24,
+              "outside_reviewed": 32,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 57,
+              "target_recall": 0.08142857142857143,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              108,
+              112,
+              100,
+              92,
+              327,
+              11,
+              0
+            ],
+            [
+              2,
+              32,
+              27,
+              35,
+              0,
+              4,
+              0
+            ],
+            [
+              3,
+              37,
+              35,
+              22,
+              99,
+              4,
+              0
+            ],
+            [
+              6,
+              38,
+              28,
+              26,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              299,
+              0,
+              0
+            ],
+            [
+              16,
+              90,
+              95,
+              85,
+              300,
+              214,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 94,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 0.10355987055016182,
+              "typed_recall": 0.32,
+              "typed_tp": 32
+            },
+            {
+              "detected": 193,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.12237762237762238,
+              "typed_recall": 0.175,
+              "typed_tp": 35
+            },
+            {
+              "detected": 92,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 0.1,
+              "typed_recall": 0.26,
+              "typed_tp": 26
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.2917073170731707,
+              "typed_recall": 0.9966666666666667,
+              "typed_tp": 299
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 631,
+          "outside_cases": 800,
+          "outside_target_alarms": 570,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 1880,
+          "target_fn": 21,
+          "target_positives": 700,
+          "target_precision": 0.36117021276595745,
+          "target_recall": 0.97,
+          "target_tp": 679,
+          "typed_macro_f1": 0.25897861753908596
+        },
+        "local_catboost_33": {
+          "abstentions": 0,
+          "average_precision": 0.4019232194655782,
+          "capacities": [
+            {
+              "normal_reviewed": 4,
+              "outside_reviewed": 11,
+              "reviewed": 23,
+              "share": 0.01,
+              "target_found": 8,
+              "target_recall": 0.011428571428571429,
+              "unavailable_reviewed": 0
+            },
+            {
+              "normal_reviewed": 22,
+              "outside_reviewed": 38,
+              "reviewed": 113,
+              "share": 0.05,
+              "target_found": 53,
+              "target_recall": 0.07571428571428572,
+              "unavailable_reviewed": 0
+            }
+          ],
+          "class_order": [
+            "normal",
+            "invoice_repeat",
+            "payment_validity",
+            "payment_balance",
+            "account_matching",
+            "outside",
+            "insufficient_evidence"
+          ],
+          "confusion": [
+            [
+              97,
+              106,
+              110,
+              102,
+              328,
+              7,
+              0
+            ],
+            [
+              1,
+              35,
+              26,
+              33,
+              0,
+              5,
+              0
+            ],
+            [
+              1,
+              36,
+              39,
+              25,
+              99,
+              0,
+              0
+            ],
+            [
+              5,
+              38,
+              28,
+              28,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              299,
+              0,
+              0
+            ],
+            [
+              11,
+              93,
+              95,
+              92,
+              300,
+              209,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_coverage": 1.0,
+          "families": [
+            {
+              "detected": 94,
+              "id": "invoice_repeat",
+              "positives": 100,
+              "typed_precision": 0.11363636363636363,
+              "typed_recall": 0.35,
+              "typed_tp": 35
+            },
+            {
+              "detected": 199,
+              "id": "payment_validity",
+              "positives": 200,
+              "typed_precision": 0.13043478260869565,
+              "typed_recall": 0.195,
+              "typed_tp": 39
+            },
+            {
+              "detected": 94,
+              "id": "payment_balance",
+              "positives": 100,
+              "typed_precision": 0.1,
+              "typed_recall": 0.28,
+              "typed_tp": 28
+            },
+            {
+              "detected": 300,
+              "id": "account_matching",
+              "positives": 300,
+              "typed_precision": 0.29142300194931775,
+              "typed_recall": 0.9966666666666667,
+              "typed_tp": 299
+            }
+          ],
+          "normal_cases": 750,
+          "normal_false_alarms": 646,
+          "outside_cases": 800,
+          "outside_target_alarms": 580,
+          "positive_abstentions": 0,
+          "records": 2250,
+          "target_alarms": 1913,
+          "target_fn": 13,
+          "target_positives": 700,
+          "target_precision": 0.35912179822268686,
+          "target_recall": 0.9814285714285714,
+          "target_tp": 687,
+          "typed_macro_f1": 0.25991824658425616
+        }
+      },
+      "records": 2250,
+      "reference": {
+        "normal_false_alarms": 51,
+        "outside_target_alarms": 787,
+        "target_precision": 0.45335942596216566,
+        "target_recall": 0.9928571428571429,
+        "target_tp": 695,
+        "typed_prediction_available": false
+      },
+      "seed": 2026102842
+    }
+  ]
+}

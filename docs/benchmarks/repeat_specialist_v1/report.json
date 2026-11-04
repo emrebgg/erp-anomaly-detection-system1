@@ -1,0 +1,2097 @@
+{
+  "acceptance": {
+    "checks": {
+      "primary_ap_lower_positive": false,
+      "primary_each_world_mean_precision_at_least_90": false,
+      "primary_mean_recall_at_least_80": false,
+      "primary_recall_lower_positive": false
+    },
+    "met": false,
+    "production_promoted": false
+  },
+  "contrasts": {
+    "catboost": {
+      "average_precision": {
+        "high": -0.002959566074945452,
+        "low": -0.010957844960427548,
+        "mean": -0.0069587055176865,
+        "method": "paired percentile bootstrap of world means after averaging training seeds; conditional on one synthetic producer; five worlds; no multiplicity adjustment",
+        "worlds": 5
+      },
+      "normal_alarms_per_1000": {
+        "high": -0.012182741116751269,
+        "low": -0.04196277495769881,
+        "mean": -0.028426395939086295,
+        "method": "paired percentile bootstrap of world means after averaging training seeds; conditional on one synthetic producer; five worlds; no multiplicity adjustment",
+        "worlds": 5
+      },
+      "recall": {
+        "high": -0.08577777777777776,
+        "low": -0.11377777777777776,
+        "mean": -0.09733333333333333,
+        "method": "paired percentile bootstrap of world means after averaging training seeds; conditional on one synthetic producer; five worlds; no multiplicity adjustment",
+        "worlds": 5
+      }
+    },
+    "hgb": {
+      "average_precision": {
+        "high": 0.05421908278669425,
+        "low": 0.00948620587945032,
+        "mean": 0.02980279370050547,
+        "method": "paired percentile bootstrap of world means after averaging training seeds; conditional on one synthetic producer; five worlds; no multiplicity adjustment",
+        "worlds": 5
+      },
+      "normal_alarms_per_1000": {
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "method": "paired percentile bootstrap of world means after averaging training seeds; conditional on one synthetic producer; five worlds; no multiplicity adjustment",
+        "worlds": 5
+      },
+      "recall": {
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "method": "paired percentile bootstrap of world means after averaging training seeds; conditional on one synthetic producer; five worlds; no multiplicity adjustment",
+        "worlds": 5
+      }
+    }
+  },
+  "expert_validated": false,
+  "freeze_sha256": "d6ff633082a5b6e980be21ff4e2e15a09d3ba66e478c7529515cd35efe1ba2b1",
+  "generated_at": "2026-11-02T07:58:16.781285+00:00",
+  "legal_validation": false,
+  "plan_sha256": "0eebaef081b7ad869a286055e98634ce3abc5af2f3835af6f0b99d1529961939",
+  "prediction_lock_sha256": "62cdf576ea4f4a766cbbc653f4665751239618d5e55db8709dcb54eaf760837a",
+  "profiles": {
+    "binary_catboost": {
+      "alarm_count": 0.0,
+      "average_precision": 0.7744122000281952,
+      "capacities": [
+        {
+          "repeat_recall": 0.9991111111111111,
+          "share": 0.01
+        },
+        {
+          "repeat_recall": 1.0,
+          "share": 0.05
+        }
+      ],
+      "feasible_runs": 0,
+      "normal_alarms_per_1000": 0.0,
+      "other_anomaly_alarms": 0.0,
+      "outside_alarms": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "runs": 15
+    },
+    "binary_hgb": {
+      "alarm_count": 0.0,
+      "average_precision": 0.6874879248908061,
+      "capacities": [
+        {
+          "repeat_recall": 0.9853333333333334,
+          "share": 0.01
+        },
+        {
+          "repeat_recall": 0.9946666666666668,
+          "share": 0.05
+        }
+      ],
+      "feasible_runs": 0,
+      "normal_alarms_per_1000": 0.0,
+      "other_anomaly_alarms": 0.0,
+      "outside_alarms": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "runs": 15
+    },
+    "multiclass_catboost": {
+      "alarm_count": 16.0,
+      "average_precision": 0.781370905545882,
+      "capacities": [
+        {
+          "repeat_recall": 0.9973333333333335,
+          "share": 0.01
+        },
+        {
+          "repeat_recall": 1.0,
+          "share": 0.05
+        }
+      ],
+      "feasible_runs": 10,
+      "normal_alarms_per_1000": 0.02842639593908629,
+      "other_anomaly_alarms": 0.0,
+      "outside_alarms": 0.0,
+      "precision": null,
+      "recall": 0.09733333333333334,
+      "runs": 15
+    },
+    "multiclass_hgb": {
+      "alarm_count": 0.0,
+      "average_precision": 0.6576851311903005,
+      "capacities": [
+        {
+          "repeat_recall": 0.9693333333333334,
+          "share": 0.01
+        },
+        {
+          "repeat_recall": 0.9817777777777777,
+          "share": 0.05
+        }
+      ],
+      "feasible_runs": 0,
+      "normal_alarms_per_1000": 0.0,
+      "other_anomaly_alarms": 0.0,
+      "outside_alarms": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "runs": 15
+    },
+    "reference_v1_hgb": {
+      "alarm_count": 6.133333333333334,
+      "average_precision": 0.7600045848554694,
+      "capacities": [
+        {
+          "repeat_recall": 1.0,
+          "share": 0.01
+        },
+        {
+          "repeat_recall": 1.0,
+          "share": 0.05
+        }
+      ],
+      "feasible_runs": 5,
+      "normal_alarms_per_1000": 0.010829103214890017,
+      "other_anomaly_alarms": 0.0,
+      "outside_alarms": 0.0,
+      "precision": null,
+      "recall": 0.037333333333333336,
+      "runs": 15
+    }
+  },
+  "real_hospital_validated": false,
+  "scope": "Synthetic SynB2B repeat-versus-rest only. Fresh50000-row networks differ in size from older100000-row tests. Same producer, not real hospital, unseen producer, independent institution, legal reasoning or whole ERP validation. Existing V1/V2/V3 models, thresholds and reports remain unchanged. New procurement-control V2 dataset is not mixed into this ML task.",
+  "synthetic": true,
+  "training_rows": 360000,
+  "training_seeds": [
+    11,
+    22,
+    33
+  ],
+  "unique_repeat_cases": 750,
+  "unique_test_rows": 250000,
+  "version": "repeat_specialist_v1",
+  "worlds": [
+    {
+      "methods": {
+        "binary_catboost_11": {
+          "alarm_count": 0,
+          "average_precision": 0.8118783141374992,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_22": {
+          "alarm_count": 0,
+          "average_precision": 0.800487542720447,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.8045979590381059,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.660889518628602,
+          "capacities": [
+            {
+              "repeat_recall": 0.98,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.98,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7063322319251739,
+          "capacities": [
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.6787469448805179,
+          "capacities": [
+            {
+              "repeat_recall": 0.9666666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_catboost_11": {
+          "alarm_count": 13,
+          "average_precision": 0.8051661442473678,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 137,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.08666666666666667,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 13
+        },
+        "multiclass_catboost_22": {
+          "alarm_count": 26,
+          "average_precision": 0.8091158242652741,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 124,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.17333333333333334,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 26
+        },
+        "multiclass_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.8125903830780437,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.6715577766229962,
+          "capacities": [
+            {
+              "repeat_recall": 0.96,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.98,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.592119171849514,
+          "capacities": [
+            {
+              "repeat_recall": 0.9533333333333334,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.96,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.6674766906035803,
+          "capacities": [
+            {
+              "repeat_recall": 0.9733333333333334,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_11": {
+          "alarm_count": 15,
+          "average_precision": 0.7754730433265282,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 135,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.1,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 15
+        },
+        "reference_v1_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7787619571426732,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.766851826263911,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        }
+      },
+      "records": 50000,
+      "repeat_cases": 150,
+      "seed": 2026110231
+    },
+    {
+      "methods": {
+        "binary_catboost_11": {
+          "alarm_count": 0,
+          "average_precision": 0.7754110911923151,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7625326707714679,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7712707481849006,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.6877346064859868,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.6862377802549089,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.6621495911198659,
+          "capacities": [
+            {
+              "repeat_recall": 0.98,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.98,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_catboost_11": {
+          "alarm_count": 19,
+          "average_precision": 0.7856091798080683,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 133,
+          "fp": 2,
+          "normal_alarms_per_1000": 0.04060913705583756,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.8947368421052632,
+          "recall": 0.11333333333333333,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 17
+        },
+        "multiclass_catboost_22": {
+          "alarm_count": 24,
+          "average_precision": 0.7777479747995911,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 130,
+          "fp": 4,
+          "normal_alarms_per_1000": 0.08121827411167512,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.8333333333333334,
+          "recall": 0.13333333333333333,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 20
+        },
+        "multiclass_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7844495050681747,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.661133989522773,
+          "capacities": [
+            {
+              "repeat_recall": 0.9466666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.98,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.6674190356802209,
+          "capacities": [
+            {
+              "repeat_recall": 0.96,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9733333333333334,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7099236122440163,
+          "capacities": [
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_11": {
+          "alarm_count": 15,
+          "average_precision": 0.7478028615709259,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 136,
+          "fp": 1,
+          "normal_alarms_per_1000": 0.02030456852791878,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.9333333333333333,
+          "recall": 0.09333333333333334,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 14
+        },
+        "reference_v1_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7516767391404036,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7440561862521358,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        }
+      },
+      "records": 50000,
+      "repeat_cases": 150,
+      "seed": 2026110232
+    },
+    {
+      "methods": {
+        "binary_catboost_11": {
+          "alarm_count": 0,
+          "average_precision": 0.7737857110358071,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7687070270379509,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7789789459374963,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.6605807602293201,
+          "capacities": [
+            {
+              "repeat_recall": 0.98,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.6490651837456051,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7044403037926944,
+          "capacities": [
+            {
+              "repeat_recall": 0.96,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_catboost_11": {
+          "alarm_count": 18,
+          "average_precision": 0.7877744120829079,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 132,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.12,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 18
+        },
+        "multiclass_catboost_22": {
+          "alarm_count": 29,
+          "average_precision": 0.7845070477141409,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 124,
+          "fp": 3,
+          "normal_alarms_per_1000": 0.06091370558375635,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.896551724137931,
+          "recall": 0.17333333333333334,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 26
+        },
+        "multiclass_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.786690120582261,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.6605470731434483,
+          "capacities": [
+            {
+              "repeat_recall": 0.9666666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.6202999289154175,
+          "capacities": [
+            {
+              "repeat_recall": 0.98,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.6872097320706427,
+          "capacities": [
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_11": {
+          "alarm_count": 19,
+          "average_precision": 0.7379269861231733,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 132,
+          "fp": 1,
+          "normal_alarms_per_1000": 0.02030456852791878,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.9473684210526315,
+          "recall": 0.12,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 18
+        },
+        "reference_v1_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7466182270002572,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7540151294388397,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        }
+      },
+      "records": 50000,
+      "repeat_cases": 150,
+      "seed": 2026110233
+    },
+    {
+      "methods": {
+        "binary_catboost_11": {
+          "alarm_count": 0,
+          "average_precision": 0.7533113418173522,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_22": {
+          "alarm_count": 0,
+          "average_precision": 0.762571599546648,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7503901118930584,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.7326664728090951,
+          "capacities": [
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.681899512512396,
+          "capacities": [
+            {
+              "repeat_recall": 0.9733333333333334,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7619470371051897,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_catboost_11": {
+          "alarm_count": 14,
+          "average_precision": 0.7524695815942308,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 137,
+          "fp": 1,
+          "normal_alarms_per_1000": 0.02030456852791878,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.9285714285714286,
+          "recall": 0.08666666666666667,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 13
+        },
+        "multiclass_catboost_22": {
+          "alarm_count": 32,
+          "average_precision": 0.7628308617383619,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 122,
+          "fp": 4,
+          "normal_alarms_per_1000": 0.08121827411167512,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.875,
+          "recall": 0.18666666666666668,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 28
+        },
+        "multiclass_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7571690284839228,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.697874385521567,
+          "capacities": [
+            {
+              "repeat_recall": 0.9666666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.98,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.5820693188808237,
+          "capacities": [
+            {
+              "repeat_recall": 0.96,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.98,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.6629607030148038,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_11": {
+          "alarm_count": 19,
+          "average_precision": 0.7934737361096116,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 131,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.12666666666666668,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 19
+        },
+        "reference_v1_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7862100007998041,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.774368852087471,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        }
+      },
+      "records": 50000,
+      "repeat_cases": 150,
+      "seed": 2026110234
+    },
+    {
+      "methods": {
+        "binary_catboost_11": {
+          "alarm_count": 0,
+          "average_precision": 0.7710442430081066,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7573400633906322,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7738756307111436,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.713861682283283,
+          "capacities": [
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.682284538100955,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "binary_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.6434827094884973,
+          "capacities": [
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9933333333333333,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_catboost_11": {
+          "alarm_count": 24,
+          "average_precision": 0.7715365161143085,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 127,
+          "fp": 1,
+          "normal_alarms_per_1000": 0.02030456852791878,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.9583333333333334,
+          "recall": 0.15333333333333332,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 23
+        },
+        "multiclass_catboost_22": {
+          "alarm_count": 41,
+          "average_precision": 0.7636935041633626,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 115,
+          "fp": 6,
+          "normal_alarms_per_1000": 0.1218274111675127,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.8536585365853658,
+          "recall": 0.23333333333333334,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 35
+        },
+        "multiclass_catboost_33": {
+          "alarm_count": 0,
+          "average_precision": 0.7792134994482125,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_11": {
+          "alarm_count": 0,
+          "average_precision": 0.6526855777848339,
+          "capacities": [
+            {
+              "repeat_recall": 0.9733333333333334,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.98,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.6367257536566414,
+          "capacities": [
+            {
+              "repeat_recall": 0.9533333333333334,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9733333333333334,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "multiclass_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.69527421834323,
+          "capacities": [
+            {
+              "repeat_recall": 0.98,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 0.9866666666666667,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_11": {
+          "alarm_count": 24,
+          "average_precision": 0.7371740876351531,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 132,
+          "fp": 6,
+          "normal_alarms_per_1000": 0.1218274111675127,
+          "operating_point_available": true,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": 0.75,
+          "recall": 0.12,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 18
+        },
+        "reference_v1_hgb_22": {
+          "alarm_count": 0,
+          "average_precision": 0.7544497576033273,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        },
+        "reference_v1_hgb_33": {
+          "alarm_count": 0,
+          "average_precision": 0.751209382337826,
+          "capacities": [
+            {
+              "repeat_recall": 1.0,
+              "share": 0.01
+            },
+            {
+              "repeat_recall": 1.0,
+              "share": 0.05
+            }
+          ],
+          "fn": 150,
+          "fp": 0,
+          "normal_alarms_per_1000": 0.0,
+          "operating_point_available": false,
+          "other_anomaly_alarms": 0,
+          "outside_alarms": 0,
+          "precision": null,
+          "recall": 0.0,
+          "records": 50000,
+          "repeat_cases": 150,
+          "tp": 0
+        }
+      },
+      "records": 50000,
+      "repeat_cases": 150,
+      "seed": 2026110235
+    }
+  ]
+}

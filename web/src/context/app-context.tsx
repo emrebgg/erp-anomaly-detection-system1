@@ -23,10 +23,10 @@ function store(key: string, value: string) {
   }
 }
 
-export function AppProvider({ children }: { children: ReactNode }) {
+export function AppProvider({ children, localMode = false }: { children: ReactNode; localMode?: boolean }) {
   const { pathname } = useLocation()
   const needsLedger = ['/arastirma/genel-bakis', '/islemler', '/inceleme', '/mevzuat', '/raporlar'].some((path) => pathname === path || pathname.startsWith(`${path}/`))
-  const { data: meta, error: metaError, reload: reloadMeta } = useApi<Meta>(needsLedger ? '/api/meta' : null)
+  const { data: meta, error: metaError, reload: reloadMeta } = useApi<Meta>(needsLedger && !localMode ? '/api/meta' : null)
   const [chosen, setChosen] = useState(() => stored('ledger.dataset', EVALUATION))
   const [reviewer, setReviewerState] = useState(() => stored('ledger.reviewer', ''))
   const [theme, setTheme] = useState<Theme>(() =>

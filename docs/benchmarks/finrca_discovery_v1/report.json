@@ -1,0 +1,253 @@
+{
+  "alarms": 17545,
+  "alarms_on_annotated_legitimate_exceptions": 54,
+  "annotated_cases": 2250,
+  "annotated_legitimate_exception_cases": 750,
+  "annotated_primary_roots_covered": 2250,
+  "by_entity": {
+    "bank_transaction": {
+      "alarms": 2912,
+      "roots": 6307
+    },
+    "gl_journal": {
+      "alarms": 11119,
+      "roots": 14542
+    },
+    "invoice": {
+      "alarms": 731,
+      "roots": 8147
+    },
+    "payment": {
+      "alarms": 2783,
+      "roots": 6200
+    }
+  },
+  "by_failure_type": {
+    "F01_DUPLICATE_INVOICE": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F02_PO_INVOICE_AMOUNT_MISMATCH": {
+      "detected": 92,
+      "positive_cases": 100
+    },
+    "F03_QUANTITY_MISMATCH": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F04_INCORRECT_VENDOR_ASSOCIATION": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F05_PAYMENT_WITHOUT_VALID_INVOICE": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F06_INVOICE_PAID_TWICE": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F07_PARTIAL_PAYMENT_RESIDUAL_BALANCE": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F08_APPROVAL_WORKFLOW_FAILURE": {
+      "detected": 95,
+      "positive_cases": 100
+    },
+    "F09_GL_POSTING_MISMATCH": {
+      "detected": 94,
+      "positive_cases": 100
+    },
+    "F10_WRONG_ACCOUNTING_PERIOD": {
+      "detected": 99,
+      "positive_cases": 100
+    },
+    "F11_VENDOR_MASTER_CHANGE_CONFLICT": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F12_ERP_PAYMENT_MISSING_FROM_BANK": {
+      "detected": 99,
+      "positive_cases": 100
+    },
+    "F13_BANK_TRANSACTION_MISSING_FROM_ERP": {
+      "detected": 100,
+      "positive_cases": 100
+    },
+    "F14_BANK_ERP_AMOUNT_MISMATCH": {
+      "detected": 98,
+      "positive_cases": 100
+    },
+    "F15_INCORRECT_PAYMENT_BANK_MATCH": {
+      "detected": 97,
+      "positive_cases": 100
+    }
+  },
+  "cohort": "finrca_2026102241",
+  "evaluation": "Known benchmark primary roots matched ONLY after both discovery and jointV3 prediction locks. Other operational roots are UNLABELED, not normals. Whole-ledger precision/recall cannot be computed from this case annotation.",
+  "known_positive_case_detection": 0.9826666666666667,
+  "known_positive_cases": 1500,
+  "known_positive_cases_detected": 1474,
+  "limitations": [
+    "One new synthetic FinRCA ledger, all invoice/payment/bank/journal roots. No given-case routes for enumeration or scoring. Fixed V2 classifier/cut, no fitting/tuning.",
+    "Known benchmark primary roots matched ONLY after both discovery and jointV3 prediction locks. Other operational roots are UNLABELED, not normals. Whole-ledger precision/recall cannot be computed from this case annotation.",
+    "Case coverage is not all-error recall; unannotated roots may contain additional discrepancies.",
+    "The frozen model was trained/calibrated on supplied cases; its precision is NOT calibrated for full ledgers.",
+    "Single synthetic ledger, no real-company or causal/legal claim. No production promotion."
+  ],
+  "model_sha256": "4d48a6ff9f3e324d8e6dfb3ec8f3df1bc58159caea1bced84f3f7a4b6f97673c",
+  "operational_roots": 35196,
+  "plan_sha256": "633b23b7546576a01ebe5d1c784146a37a3e0671ab767826f72f739c5a66e279",
+  "prediction_lock_sha256": "b2c1e9c47af14867a51708eb429fd59f8c4261bd22e933b44e1fc02772d43c7c",
+  "prediction_seconds": 746.6734045000001,
+  "promoted": false,
+  "queue": [
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416205\"]",
+      "primary_entity_id": "BT_2416205",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999992006458053
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"gl_journal\",\"JE_2424205\"]",
+      "primary_entity_id": "JE_2424205",
+      "primary_entity_type": "gl_journal",
+      "score": 0.9999992006458053
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"payment\",\"PAY_2416098\"]",
+      "primary_entity_id": "PAY_2416098",
+      "primary_entity_type": "payment",
+      "score": 0.9999992006458053
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416127\"]",
+      "primary_entity_id": "BT_2416127",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999990942854727
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"gl_journal\",\"JE_2424127\"]",
+      "primary_entity_id": "JE_2424127",
+      "primary_entity_type": "gl_journal",
+      "score": 0.9999990942854727
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"payment\",\"PAY_2416020\"]",
+      "primary_entity_id": "PAY_2416020",
+      "primary_entity_type": "payment",
+      "score": 0.9999990942854727
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416173\"]",
+      "primary_entity_id": "BT_2416173",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999630092175832
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"gl_journal\",\"JE_2424173\"]",
+      "primary_entity_id": "JE_2424173",
+      "primary_entity_type": "gl_journal",
+      "score": 0.9999630092175832
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"payment\",\"PAY_2416066\"]",
+      "primary_entity_id": "PAY_2416066",
+      "primary_entity_type": "payment",
+      "score": 0.9999630092175832
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416316\"]",
+      "primary_entity_id": "BT_2416316",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999625609677245
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"invoice\",\"INV_2415894\"]",
+      "primary_entity_id": "INV_2415894",
+      "primary_entity_type": "invoice",
+      "score": 0.9999604184119774
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416326\"]",
+      "primary_entity_id": "BT_2416326",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.999955123531831
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416370\"]",
+      "primary_entity_id": "BT_2416370",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999546451475424
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416384\"]",
+      "primary_entity_id": "BT_2416384",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999540910076846
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416392\"]",
+      "primary_entity_id": "BT_2416392",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999395431661952
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416321\"]",
+      "primary_entity_id": "BT_2416321",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999318651345952
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416400\"]",
+      "primary_entity_id": "BT_2416400",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999289524910183
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416368\"]",
+      "primary_entity_id": "BT_2416368",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999210220829903
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416405\"]",
+      "primary_entity_id": "BT_2416405",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.9999210220829903
+    },
+    {
+      "alarm": true,
+      "case_id": "[\"bank_transaction\",\"BT_2416388\"]",
+      "primary_entity_id": "BT_2416388",
+      "primary_entity_type": "bank_transaction",
+      "score": 0.99992051369334
+    }
+  ],
+  "review_fraction": 0.49849414706216616,
+  "scope": "One new synthetic FinRCA ledger, all invoice/payment/bank/journal roots. No given-case routes for enumeration or scoring. Fixed V2 classifier/cut, no fitting/tuning.",
+  "threshold": 0.3519451236340923,
+  "version": "finrca_discovery_v1",
+  "whole_ledger_precision": null,
+  "whole_ledger_recall": null
+}

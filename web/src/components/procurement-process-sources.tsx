@@ -1,0 +1,13 @@
+import { useApi } from '@/hooks/use-api'
+import { Badge } from '@/components/ui/badge'
+import { Loadable } from '@/components/primitives'
+
+type ProcessSource = { law: string; teblig?: string; effective_from: string; verified_through: string; temporal_basis?: string; verification_limit?: string; limit_periods?: { effective_from: string; effective_to: string | null }[]; documents: Record<string, { url: string }>; excerpts: { id: string; text: string }[] }
+function SourceCard({ title, url, search }: { title: string; url: string; search: string }) {
+  const state = useApi<ProcessSource>(url)
+  if (!title.toLocaleLowerCase('tr-TR').includes(search.toLocaleLowerCase('tr-TR'))) return null
+  return <Loadable state={state} rows={1}>{data => <details className="rounded-xl border bg-card p-5"><summary className="flex cursor-pointer flex-wrap justify-between gap-3 text-sm font-semibold">{title}<Badge variant="outline">Seçili hükümler · ayrı kaynak paketi</Badge></summary><div className="mt-4 space-y-4 text-sm leading-7"><p>{data.law}</p>{data.teblig && <p>{data.teblig}</p>}<p className="text-xs text-muted-foreground">Seçili hükümlerin tarih aralığı: {data.effective_from} – {data.verified_through}</p>{data.temporal_basis && <p>{data.temporal_basis}</p>}{data.verification_limit && <p>{data.verification_limit}</p>}{data.limit_periods && <p className="text-xs text-muted-foreground">Hesaplamada desteklenen standart parasal limitler: {data.limit_periods.map(p => `${p.effective_from} – ${p.effective_to ?? data.verified_through}`).join(' · ')}. Daha eski giderler için limit tahmin edilmez.</p>}<p className="text-xs text-muted-foreground">Dosya bütünlüğü kontrolü ve seçili hüküm bağlantısı, bütün mevzuatın veya somut işlemin hukuken doğrulandığı anlamına gelmez.</p>{data.excerpts.map(e => <blockquote key={e.id} className="border-l-2 border-teal-700 pl-4 text-xs leading-6 text-muted-foreground">{e.text}</blockquote>)}{Object.entries(data.documents).map(([key, d]) => <a key={key} href={d.url} target="_blank" rel="noreferrer" className="block break-all text-xs underline">Resmî belge · {key}</a>)}</div></details>}</Loadable>
+}
+export function ProcurementProcessSources({ search }: { search: string }) {
+  return <div className="space-y-3"><SourceCard title="4734 · Yıllık alım sınırı, ödenek ve Kurul görüşü · m.62/ı ve Tebliğ" url="/api/operator/budgets/source" search={search} /><SourceCard title="4735 · Sözleşme uygulaması, iş artışı ve devir · m.16, m.24" url="/api/operator/contracts/source" search={search} /><SourceCard title="4734 · İhale sonucu bildirimi ve imza aralığı · m.41" url="/api/operator/tenders/source" search={search} /></div>
+}

@@ -1,0 +1,13 @@
+{
+  "version": "explanation_human_review_v1",
+  "status": "planned_not_completed",
+  "minimum_cases_per_source": 30,
+  "independent_reviewers": 2,
+  "blind_provider_and_model": true,
+  "independent_scores_before_discussion": true,
+  "rating_scale": {"0": "Yanlış veya eksik", "1": "Kısmen doğru veya yeterli", "2": "Kaynakla desteklenen ve yeterli"},
+  "ordinal_dimensions": ["factual_correctness", "relevance_to_primary_record", "counterevidence_handling", "next_action_usefulness"],
+  "binary_dimensions": ["unsupported_information_present"],
+  "required_columns": ["review_id", "source", "report_id", "sample_id", "reviewer_id", "factual_correctness", "relevance_to_primary_record", "counterevidence_handling", "next_action_usefulness", "unsupported_information_present", "notes"],
+  "notes": "Automatic citation validation is not a completed human or semantic review. Record sampling scope and unresolved reviewer disagreements. Do not replace initial independent scores with consensus."
+}

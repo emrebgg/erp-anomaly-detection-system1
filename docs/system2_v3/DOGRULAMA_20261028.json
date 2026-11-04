@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-28",
+  "source_pdf": {
+    "filename": "2209-A_Arastirma_Onerisi_Taslak.pdf",
+    "sha256": "92993a6f9204562b7509072e849c0c65615aefebd8e401a32b73efafb37b4abb",
+    "pages_read": 17,
+    "modified": false
+  },
+  "v3_protocol": "fd868fa8a4ea8695aa2b8c35ccd5e54c297a5fdaf665e7c9c75188c1a3291675",
+  "legacy_v1_v2_integrity": "passed",
+  "web_build": "passed",
+  "web_lint": {
+    "errors": 0,
+    "existing_warnings": 3
+  },
+  "development_role": "known_cases_not_new_holdout",
+  "development_smoke": {
+    "ollama": {
+      "records": 3,
+      "mechanical_pass": 3,
+      "attempts": 3,
+      "classifications": [
+        "insufficient_evidence",
+        "account_matching",
+        "payment_balance"
+      ]
+    },
+    "evren": {
+      "records": 3,
+      "mechanical_pass": 3,
+      "attempts": 3,
+      "classifications": [
+        "invoice_repeat",
+        "account_matching",
+        "payment_balance"
+      ]
+    }
+  },
+  "replay": {
+    "records": 100,
+    "template_contract_pass": 100,
+    "new_model_calls": 0,
+    "llm_additional_mechanical_pass": {
+      "ollama": 43,
+      "evren": 30
+    }
+  },
+  "new_precision_recall_claim": false,
+  "semantic_validation": false,
+  "legal_validation": false,
+  "classification_promotion": false,
+  "browser": {
+    "browser": "Chrome",
+    "template_mode": "passed_no_model_call",
+    "llm_mode": "passed",
+    "console_errors": 0,
+    "preview_port": 8775
+  },
+  "preview_restart": "original_process_restart_blocked_by_tool_policy; separate preview started safely on 8775",
+  "secret_scan": {
+    "files": 16,
+    "hits": 0
+  },
+  "free_only": true,
+  "workers": {
+    "pdf_comparison": "completed_parent_verified",
+    "template_implementation": "timed_out_parent_implemented_and_tested",
+    "paid_fallback": false
+  },
+  "python_tests": {
+    "passed": 62,
+    "failed": 0,
+    "scope": "System2 V1/V2/V3 and ML V3 model/service tests"
+  }
+}

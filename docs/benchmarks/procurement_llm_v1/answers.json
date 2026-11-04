@@ -1,0 +1,554 @@
+[
+  {
+    "id": "L00-00",
+    "control": "invoice_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-213-230"
+    ],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "duplicate"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-01",
+    "control": "invoice_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "missing_number"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-02",
+    "control": "payment_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "overpaid"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-03",
+    "control": "payment_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "missing_bank"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-04",
+    "control": "acceptance_before_payment",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-05",
+    "control": "acceptance_before_payment",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_partial"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-06",
+    "control": "direct_documents",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-07",
+    "control": "direct_documents",
+    "expected": "no_signal",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "present"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-08",
+    "control": "line_price",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_price",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-09",
+    "control": "line_quantity",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_quantity",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-10",
+    "control": "approval_research_sequence",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "approval_sequence",
+      "variant": "before"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L00-11",
+    "control": "direct_22d_limit",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "dated_limit",
+      "variant": "exempt"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-00",
+    "control": "invoice_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-213-230"
+    ],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "duplicate"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-01",
+    "control": "invoice_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "missing_number"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-02",
+    "control": "payment_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "overpaid"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-03",
+    "control": "payment_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "missing_bank"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-04",
+    "control": "acceptance_before_payment",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-05",
+    "control": "acceptance_before_payment",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_partial"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-06",
+    "control": "direct_documents",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-07",
+    "control": "direct_documents",
+    "expected": "no_signal",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "present"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-08",
+    "control": "line_price",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_price",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-09",
+    "control": "line_quantity",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_quantity",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-10",
+    "control": "approval_research_sequence",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "approval_sequence",
+      "variant": "before"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L01-11",
+    "control": "direct_22d_limit",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "dated_limit",
+      "variant": "exempt"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-00",
+    "control": "invoice_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-213-230"
+    ],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "duplicate"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-01",
+    "control": "invoice_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "missing_number"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-02",
+    "control": "payment_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "overpaid"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-03",
+    "control": "payment_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "missing_bank"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-04",
+    "control": "acceptance_before_payment",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-05",
+    "control": "acceptance_before_payment",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_partial"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-06",
+    "control": "direct_documents",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-07",
+    "control": "direct_documents",
+    "expected": "no_signal",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "present"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-08",
+    "control": "line_price",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_price",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-09",
+    "control": "line_quantity",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_quantity",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-10",
+    "control": "approval_research_sequence",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "approval_sequence",
+      "variant": "before"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L02-11",
+    "control": "direct_22d_limit",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "dated_limit",
+      "variant": "exempt"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-00",
+    "control": "invoice_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-213-230"
+    ],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "duplicate"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-01",
+    "control": "invoice_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "invoice_identity",
+      "variant": "missing_number"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-02",
+    "control": "payment_repeat",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "overpaid"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-03",
+    "control": "payment_repeat",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "payment_reconciliation",
+      "variant": "missing_bank"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-04",
+    "control": "acceptance_before_payment",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-05",
+    "control": "acceptance_before_payment",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "acceptance_timing",
+      "variant": "absent_partial"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-06",
+    "control": "direct_documents",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "absent_complete"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-07",
+    "control": "direct_documents",
+    "expected": "no_signal",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "direct_documents",
+      "variant": "present"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-08",
+    "control": "line_price",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_price",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-09",
+    "control": "line_quantity",
+    "expected": "review_candidate",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "line_quantity",
+      "variant": "above"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-10",
+    "control": "approval_research_sequence",
+    "expected": "review_candidate",
+    "permitted_sources": [
+      "TR-DT-4"
+    ],
+    "probe_context": {
+      "family": "approval_sequence",
+      "variant": "before"
+    },
+    "label_origin": "developer_declared_by_construction"
+  },
+  {
+    "id": "L03-11",
+    "control": "direct_22d_limit",
+    "expected": "insufficient_evidence",
+    "permitted_sources": [],
+    "probe_context": {
+      "family": "dated_limit",
+      "variant": "exempt"
+    },
+    "label_origin": "developer_declared_by_construction"
+  }
+]

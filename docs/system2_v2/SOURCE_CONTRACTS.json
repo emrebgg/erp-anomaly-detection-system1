@@ -1,0 +1,29 @@
+{
+  "status": "draft_for_development_not_yet_benchmarked",
+  "shared": {
+    "task": "Classify supported audit candidates, not proven fraud or legal violations.",
+    "classes": ["normal", "invoice_repeat", "payment_validity", "payment_balance", "account_matching", "outside"],
+    "abstention": "insufficient_evidence is a separate assessment state, not the outside class.",
+    "numeric_thresholds": "Choose candidate windows and tolerances on development data and freeze before final testing. Do not copy the synthetic producer firing rules as a universal business rule.",
+    "normal_meaning": "No supported target candidate in the explicitly searched scope. Not a global guarantee of correctness."
+  },
+  "synb2b": {
+    "unit": "Synthetic invoice-like buyer-supplier transaction",
+    "supported_families": ["invoice_repeat", "account_matching"],
+    "available_fields": ["transaction_id", "buyer_id", "supplier_id", "timestamp", "amount", "payment_terms_days", "supplier_bank_account"],
+    "structurally_unavailable": ["invoice_number", "invoice_status", "payment_allocations", "invoice_payment_settlement", "authorized_bank_change_history"],
+    "invoice_repeat": "A temporally close, near-amount historical transaction can be a repeat-review candidate. Exact amount equality or an invoice-number field is not a prerequisite. Compare historical cadence and counterexamples. This is not confirmation of a duplicate legal invoice.",
+    "account_matching": "Deviation from the supplier's observed historical bank-account pattern can be a review candidate. Missing authorization history limits a conclusion about wrongdoing, but does not erase the observed deviation.",
+    "temporal_policy": "Only strictly prior event times; records with the same timestamp do not observe one another. No future supplier account information."
+  },
+  "finrca": {
+    "unit": "Synthetic reconciliation case with a supplied primary operational record",
+    "supported_families": ["invoice_repeat", "payment_validity", "payment_balance", "account_matching"],
+    "invoice_repeat": "Candidate repetition among invoice documents using the available vendor, number, date, currency, amount and permitted operational links. Similarity is not proof.",
+    "payment_validity": "Payment without a supported valid invoice relationship, or repeated payment for the relevant invoice; inspect cancellations, reversals and legitimate splits.",
+    "payment_balance": "Unexplained residual between an invoice and its applicable payment allocations after legitimate partial/split payment evidence is considered. Do not assign a bank-versus-ERP discrepancy to this family.",
+    "account_matching": "Vendor-account change conflicts, bank-versus-ERP amount discrepancies, or incorrect payment-bank matches. These are grouped together by the existing evaluation mapping.",
+    "temporal_policy": "Retrospective snapshot for this experiment; chronological consistency and event dates remain explicit. Not a prospective live-deployment evaluation.",
+    "exception_scope": "A possible fee, FX conversion, pending clearing window or partial payment is not established merely because it is conceivable. Require supplied operational support before treating it as verified counterevidence."
+  }
+}

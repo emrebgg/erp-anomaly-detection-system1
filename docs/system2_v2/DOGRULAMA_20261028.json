@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-28",
+  "run_id": "v2-holdout-20261028-a",
+  "role": "record_holdout",
+  "records": 100,
+  "synthetic": true,
+  "new_world_test": false,
+  "code_input_integrity": "passed",
+  "v1_integrity": "passed",
+  "v3_integrity": "passed",
+  "record_disjointness_from_v1": "passed",
+  "published_reports": 2,
+  "tests": {
+    "passed": 49,
+    "scope": "System2 V1/V2 and V3 model/service tests"
+  },
+  "web_build": "passed",
+  "web_lint": {
+    "errors": 0,
+    "preexisting_warnings": 3
+  },
+  "independent_metric_check": {
+    "library": "sklearn.metrics",
+    "triplets_compared": 32,
+    "agreement": "passed"
+  },
+  "browser_checks": {
+    "real_browser": "Edge",
+    "provider_and_source_switch": "passed",
+    "sample_vs_ipw": "passed",
+    "changed_case_filter": "passed",
+    "fact_and_source_view": "passed",
+    "narrative_reference_mismatch_warning": "passed",
+    "manual_local_review": "passed",
+    "no_main_app_console_errors": true
+  },
+  "human_review_pack": {
+    "cases": 60,
+    "blinding": "provider/model/actual label omitted",
+    "private_mapping_outside_preview_folder": true,
+    "form_score_persistence_and_reset": "passed",
+    "human_review_completed": false,
+    "review_form_console_errors": 0
+  },
+  "secret_scan": {
+    "files": 31,
+    "literal_secret_found": false
+  },
+  "free_only": true,
+  "automatic_model_promotion": false,
+  "delegation": {
+    "protocol_worker": "completed_parent_verified",
+    "ui_worker": "timed_out_parent_completed_and_verified",
+    "broad_code_review_worker": "timed_out_no_review_credit",
+    "proposal_review_worker": "completed_three_findings_addressed",
+    "paid_fallback_used": false
+  },
+  "limits": [
+    "Metrics use 100 sampled synthetic records, not full population LLM inference.",
+    "Both V2 variants are ML-hypothesis-assisted; no blind V2 benchmark is claimed.",
+    "Structured citation checks do not establish semantic correctness.",
+    "Narrative citation mismatches: local 21/82 structurally valid, EVREN 19/75.",
+    "FinRCA sample contains no payment_balance positives.",
+    "EVREN availability failures remain in denominators."
+  ]
+}

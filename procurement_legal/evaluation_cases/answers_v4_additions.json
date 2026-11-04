@@ -1,0 +1,200 @@
+{
+  "expert_validated": false,
+  "independent_holdout": false,
+  "controls": [
+    {
+      "case_id": "22f-device-emergency",
+      "control": "medical_22f_basis",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "22f-medicine-patient",
+      "control": "medical_22f_basis",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "22f-medicine-emergency",
+      "control": "medical_22f_basis",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "22f-prosthesis-patient",
+      "control": "medical_22f_basis",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "22f-unknown-product",
+      "control": "medical_22f_basis",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "22f-missing-reference",
+      "control": "medical_22f_basis",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "22f-test-consumable",
+      "control": "medical_22f_basis",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "22f-exempt",
+      "control": "medical_22f_basis",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "22f-foreign",
+      "control": "medical_22f_basis",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "22f-unknown-scope",
+      "control": "medical_22f_basis",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "22f-before-commencement",
+      "control": "medical_22f_basis",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "sequence-reversed",
+      "control": "approval_research_sequence",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "sequence-ordered",
+      "control": "approval_research_sequence",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "sequence-same-day",
+      "control": "approval_research_sequence",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "sequence-missing-date",
+      "control": "approval_research_sequence",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "sequence-before-teblig",
+      "control": "approval_research_sequence",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "credit-net-corrected",
+      "control": "line_credit",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "credit-net-corrected",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "credit-net-still-excess",
+      "control": "line_credit",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "credit-net-still-excess",
+      "control": "line_quantity",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "credit-unknown-effect",
+      "control": "line_credit",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "credit-unknown-effect",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "credit-over-original",
+      "control": "line_credit",
+      "expected": "review_candidate"
+    },
+    {
+      "case_id": "credit-over-original",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "credit-unrelated-header",
+      "control": "line_quantity",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "credit-unrelated-header",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "credit-unrelated-header",
+      "control": "line_price",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "credit-after-payment",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    },
+    {
+      "case_id": "credit-after-payment",
+      "control": "line_quantity",
+      "expected": "insufficient_evidence"
+    },
+    {
+      "case_id": "future-orphan-receipt",
+      "control": "line_acceptance",
+      "expected": "no_signal"
+    }
+  ],
+  "legal_reference_policy": [
+    {
+      "case_id": "22f-device-emergency",
+      "control": "medical_22f_basis",
+      "source_id": "TR-4734-22F",
+      "eligibility": "candidate",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "22f-medicine-patient",
+      "control": "medical_22f_basis",
+      "source_id": "TR-4734-22F",
+      "eligibility": "candidate",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "22f-unknown-scope",
+      "control": "medical_22f_basis",
+      "source_id": "TR-4734-22F",
+      "eligibility": "unknown",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "22f-before-commencement",
+      "control": "medical_22f_basis",
+      "source_id": "TR-4734-22F",
+      "eligibility": "candidate",
+      "temporal_status": "unverified"
+    },
+    {
+      "case_id": "sequence-reversed",
+      "control": "approval_research_sequence",
+      "source_id": "TR-DT-4",
+      "eligibility": "candidate",
+      "temporal_status": "verified"
+    },
+    {
+      "case_id": "sequence-before-teblig",
+      "control": "approval_research_sequence",
+      "source_id": "TR-DT-4",
+      "eligibility": "candidate",
+      "temporal_status": "partial"
+    }
+  ]
+}

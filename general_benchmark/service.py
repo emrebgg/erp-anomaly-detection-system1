@@ -146,6 +146,8 @@ def router(root):
     api.include_router(joint_router(root))
     from joint_finance_v2.service import router as joint_v2_router
     api.include_router(joint_v2_router(root))
+    from research_upgrades import router as upgrade_router
+    api.include_router(upgrade_router(root))
 
     def serve(reader):
         try:

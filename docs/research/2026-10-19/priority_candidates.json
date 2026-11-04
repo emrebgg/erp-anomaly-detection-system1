@@ -1,0 +1,140 @@
+{
+  "research_date": "2026-10-19",
+  "model_training_performed": false,
+  "candidates": [
+    {
+      "id": "eu_cartels",
+      "name": "Public procurement cartels",
+      "source_url": "https://zenodo.org/records/17595875",
+      "priority": 1,
+      "purpose": "published_benchmark_replication",
+      "nature": "real_derived",
+      "target_unit": "awarded_contract",
+      "label_semantics": "cartel_period_vs_post_cartel_period_of_linked_firms",
+      "license": "CC-BY-NC-3.0",
+      "local_artifact_verified": true,
+      "publisher_md5_matches": true,
+      "counts_note": "approximately 3 million contracts / 73 cartels are publisher-reported, not recounted from Rdata",
+      "next_step": "recount Rdata and reproduce publisher split/baselines"
+    },
+    {
+      "id": "finrca",
+      "name": "FinRCA-Bench",
+      "source_url": "https://github.com/PratikGhawate/FinRCA-AI-Bench",
+      "priority": 2,
+      "purpose": "relational_invoice_reconciliation_and_evidence",
+      "nature": "synthetic",
+      "target_unit": "case",
+      "label_semantics": "deterministically injected failures plus legitimate exceptions",
+      "license": "MIT repository license",
+      "commit_sha": "76c93ec32536e29826e2ab9e68b58e0351410bc7",
+      "local_metadata_schema_verified": true,
+      "all_data_downloaded": false,
+      "publisher_counts": {
+        "cases": 2250,
+        "failures": 1500,
+        "no_failure": 750
+      },
+      "next_step": "independently check generator/data integrity, reproduce rules and ML with matched evidence access"
+    },
+    {
+      "id": "bps",
+      "name": "Banco de Precos em Saude",
+      "source_url": "https://dadosabertos.saude.gov.br/dataset/bps",
+      "priority": 3,
+      "purpose": "actual_health_procurement_unit_price_pilot",
+      "nature": "real_reported_purchase_records",
+      "target_unit": "purchase_record",
+      "label_semantics": null,
+      "license": "dataset license fields empty at inspection",
+      "local_artifact_verified": true,
+      "observed_counts": {
+        "year": 2025,
+        "rows": 29338,
+        "products": 2255,
+        "buyers": 212,
+        "suppliers": 866
+      },
+      "next_step": "normalize units and packs; establish historical comparable reference; resolve license before redistribution"
+    },
+    {
+      "id": "brazil_graph",
+      "name": "Brazilian Public Procurement Network",
+      "source_url": "https://zenodo.org/records/17859755",
+      "priority": 4,
+      "purpose": "supplier_relationships_positive_unlabeled_ranking",
+      "nature": "real_derived",
+      "target_unit": "supplier",
+      "label_semantics": "administrative sanctions, not proof of fraud in every contract; unlisted suppliers unlabeled",
+      "license": "CC-BY-4.0 metadata and archive license",
+      "local_artifact_verified": true,
+      "observed_counts": {
+        "contracts": 799554,
+        "procurements": 30849,
+        "suppliers": 18788,
+        "sanctioned_suppliers": 468
+      },
+      "next_step": "audit sanction dates and group/temporal split before fitting matched tabular and graph baselines"
+    },
+    {
+      "id": "dataco",
+      "name": "DataCo Smart Supply Chain V5",
+      "source_url": "https://data.mendeley.com/datasets/8gx2fvg2k6/5",
+      "priority": 5,
+      "purpose": "sales_order_suspicion_status_modeling",
+      "nature": "publisher_described_company_data; detailed provenance undisclosed",
+      "target_unit": "order",
+      "label_semantics": "SUSPECTED_FRAUD workflow status, not independently confirmed fraud",
+      "license": "CC-BY-4.0 original publisher",
+      "local_artifact_verified": true,
+      "publisher_sha256_matches": true,
+      "observed_counts": {
+        "item_rows": 180519,
+        "orders": 65752,
+        "suspected_item_rows": 4062,
+        "suspected_orders": 1488
+      },
+      "next_step": "order-group split and point-in-time feature audit; exclude target and post-outcome proxies"
+    },
+    {
+      "id": "korea_bar",
+      "name": "Korean bid-rigging BAR dataset",
+      "source_url": "https://github.com/gwiman/BAR-based-Hybrid-Deep-Learning-Framework-for-Bid-Rigging-Detection",
+      "priority": 6,
+      "purpose": "small_procurement_bid_rigging_comparison",
+      "nature": "publisher_described_real_derived",
+      "target_unit": "bid_notice",
+      "label_semantics": "publisher bid_rigging_label; case linkage not independently verified",
+      "license": "no standard license; README academic/noncommercial statement",
+      "commit_sha": "cb7bb549d8baf9f4dab542701c2b934d8aed22bb",
+      "local_artifact_verified": true,
+      "observed_counts": {
+        "rows": 3725,
+        "positive_rows": 712,
+        "notices": 1385,
+        "positive_notices": 483
+      },
+      "next_step": "resolve license and case label provenance; group all repeated notice rows"
+    },
+    {
+      "id": "mexico_pu",
+      "name": "Learning from sanctioned government suppliers",
+      "source_url": "https://www.nature.com/articles/s41598-026-48873-w",
+      "code_url": "https://github.com/mmedina-hdez/detecting_corruption_mexico",
+      "priority": 7,
+      "purpose": "positive_unlabeled_procurement_methodology",
+      "nature": "real_derived",
+      "target_unit": "contract_with_supplier_link",
+      "label_semantics": "supplier sanctions propagated to contracts; unlisted contracts unlabeled",
+      "license": "data/code license not verified; article license separate",
+      "local_artifact_verified": false,
+      "publisher_counts": {
+        "contracts": 2308908,
+        "suppliers": 259534,
+        "matched_sanctioned_suppliers": 1690
+      },
+      "access_verified": "repository data.txt links public Drive data.zip viewing page; full archive not downloaded",
+      "next_step": "verify archive/license, version and supplier-disjoint PU protocol"
+    }
+  ]
+}
