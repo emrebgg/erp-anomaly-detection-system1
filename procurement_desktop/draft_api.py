@@ -15,6 +15,7 @@ class DraftRequest(BaseModel):
     expected_model_rationales_sha256: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
     section: Literal['main', 'tender', 'contract', 'budget']
     finding_id: str = Field(min_length=1, max_length=240)
+    argument_id: str = Field(min_length=1, max_length=240)
 
 
 def register(app, sessions, lock, client_factory):
@@ -28,7 +29,7 @@ def register(app, sessions, lock, client_factory):
             raise HTTPException(409, 'Gerekçe isteği görüntülenen incelemeyle eşleşmedi.')
         try:
             validate_snapshot(snapshot)
-            drafts.packet(result, body.section, body.finding_id)
+            drafts.packet(result, body.section, body.finding_id, body.argument_id)
         except CorpusError:
             raise HTTPException(503, 'Mevzuat kaynakları doğrulanamadı. Gerekçe hazırlanmadı.') from None
         except (ValueError, KeyError, TypeError):
@@ -38,7 +39,7 @@ def register(app, sessions, lock, client_factory):
         if not lock.acquire(blocking=False):
             raise HTTPException(429, 'Yerel model başka bir gerekçe hazırlıyor. Tamamlandıktan sonra yeniden deneyin.')
         try:
-            attempt = drafts.generate(result, body.section, body.finding_id, client_factory)
+            attempt = drafts.generate(result, body.section, body.finding_id, client_factory, argument_id=body.argument_id)
             result['model_rationales'] = drafts.append(result, attempt)
             token = sessions.put(snapshot)
         finally:

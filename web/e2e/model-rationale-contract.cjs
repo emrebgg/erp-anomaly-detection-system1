@@ -22,15 +22,25 @@ async function main() {
   const generated = spawnSync(process.env.PYTHON || (fs.existsSync(venv)?venv:'python'), ['-m','research_tools.model_draft_contract_fixtures'], { cwd:root, encoding:'utf8', timeout:120000, maxBuffer:32*1024*1024 })
   assert.equal(generated.status,0,generated.error?.message || generated.stderr)
   const rows = JSON.parse(generated.stdout)
-  assert.deepEqual(rows.map(r => r.section),['main','tender','contract','budget'])
+  assert.deepEqual(rows.map(r => r.section),['main','main','tender','contract','budget','main','tender','contract','budget'])
   const check = async (name, fn) => { await fn(); checks.push(name) }
   for (const row of rows) {
     const bundle = row.result.model_rationales
     await check(row.section+' result and source bindings', async () => {
       assert.ok(isReviewResult(row.result)); assert.ok(isCaseDetail(row.case))
       assert.ok(api.isModelRationales(bundle,row.result)); assert.ok(await api.verifyDraftDigests(bundle,row.result))
-      assert.ok(api.isDraftUpdate(row.result,row.before,row.section,row.finding_id))
-      assert.equal(api.latestDrafts(bundle).length,1)
+      if (!row.legacy) {
+        assert.ok(api.isDraftUpdate(row.result,row.before,row.section,row.finding_id,row.argument_id))
+        assert.equal(api.isDraftUpdate(row.result,row.before,row.section,row.finding_id,'other:law'),false)
+        assert.ok(bundle.attempts.every(a=>a.body.argument_ids.length===1 && a.body.argument_ids[0]===a.argument_id))
+        for(const a of bundle.attempts) {
+          const packet=JSON.parse(a.request.messages[1].content), rendered=api.boundDraftText(a.body.rule_application,packet)
+          assert.ok(rendered.includes(packet.arguments[0].law+' · '+packet.arguments[0].article))
+          assert.ok(!rendered.includes('[[DAYANAK]]'))
+          assert.ok(a.body.rule_application.includes('[[DAYANAK]]'),'Raw model reference label must remain in the receipt')
+        }
+      } else assert.equal(bundle.version,'procurement_model_drafts_v1')
+      assert.equal(api.latestDrafts(bundle).length,bundle.attempts.length)
       assert.equal(bundle.semantic_validation,false); assert.equal(bundle.legal_validation,false)
       assert.equal(bundle.model_origin_authenticated,false)
     })
@@ -61,9 +71,9 @@ async function main() {
     })
     await check(row.section+' changed calculations cannot be smuggled through a draft update', () => {
       const bad=copy(row.result);bad.controls[0].evaluated+=1
-      assert.equal(api.isDraftUpdate(bad,row.before,row.section,row.finding_id),false)
+      assert.equal(api.isDraftUpdate(bad,row.before,row.section,row.finding_id,row.argument_id),false)
       bad.controls=copy(row.result.controls);bad.review_session_id=row.before.review_session_id
-      assert.equal(api.isDraftUpdate(bad,row.before,row.section,row.finding_id),false)
+      assert.equal(api.isDraftUpdate(bad,row.before,row.section,row.finding_id,row.argument_id),false)
     })
     for (const mutation of ['foreign_fact','foreign_law','raw_reply','promotion','unconditional','unknown_field']) await check(row.section+' rejects '+mutation, () => {
       const bad=copy(row.result), attempt=bad.model_rationales.attempts[0]
@@ -80,7 +90,14 @@ async function main() {
       const bad=copy(row.case);bad.snapshot.result.model_rationales.bundle_sha256='0'.repeat(64)
       await assert.rejects(()=>review.makeLocalReviewPacket(bad,'reasoning_review'))
     })
+    if (!row.legacy && row.section==='main') await check(row.section+' rejects observed semantic pattern without relying on mismatched raw text', () => {
+      const bad=copy(row.result), attempt=bad.model_rationales.attempts.at(-1)
+      if(row.example==='public_signals') attempt.body.rule_application='Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca avans ve mahsup gibi karşılıkların dışlanmadığı tespit edilirse fazla ödeme yönünden aykırılık şüphesi oluşur.'
+      else attempt.body.case_summary='Bildirilen ürünün tıbbi cihaz olarak sınıflandırılması, verilen hükümdeki tıbbi ürün listesiyle örtüşmemektedir.'
+      attempt.raw_reply=JSON.stringify(Object.fromEntries(['case_summary','rule_application','uncertainty'].map(k=>[k,attempt.body[k]])))
+      assert.equal(api.isModelRationales(bad.model_rationales,bad),false)
+    })
   }
-  console.log(`PASS ${checks.length} model-rationale contracts across ${rows.length} domains`)
+  console.log(`PASS ${checks.length} model-rationale contracts across ${rows.length} domain/version fixtures (4 domains)`)
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

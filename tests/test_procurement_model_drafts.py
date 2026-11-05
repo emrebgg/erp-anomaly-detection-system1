@@ -24,9 +24,12 @@ def base():
 
 
 def prose(context):
-    return {'case_summary': 'Bildirilen olgular, işlemin belge dayanağıyla birlikte incelenmesi gereken bir kayıt tutarsızlığı gösteriyor.',
-            'rule_application': 'Asıl belgelerle doğrulanırsa, bildirilen olguların ilgili hükümde aranan koşulla çelişmesi yönünden aykırılık şüphesi incelenebilir.',
+    value = {'case_summary': 'Bildirilen olgular, işlemin belge dayanağıyla birlikte incelenmesi gereken bir kayıt tutarsızlığı gösteriyor.',
+            'rule_application': drafts.CONDITIONAL_PREFIX + 'bildirilen olguların ilgili hükümde aranan koşulla çelişmesi yönünden aykırılık şüphesi incelenebilir.',
             'uncertainty': 'Eksik aktarım veya belge bağlantısında hata bulunması sonucu değiştirebilir; asıl belgeler ile alternatif açıklamalar birlikte incelenmelidir.'}
+    if context['section'] == 'tender':
+        value['case_summary'] = 'Bildirilen tebliğ kayıtlarının tarih sırası, asıl onay ve bildirim belgeleriyle karşılaştırılması gereken bir tutarsızlık gösteriyor.'
+    return value
 
 
 class FakeClient:
@@ -163,7 +166,8 @@ def test_new_session_save_report_backup_and_restore_include_raw_model_draft(tmp_
         r = c.post('/api/procurement-legal/review', json=body()); assert r.status_code == 200, r.text
         original = r.json()
         request = {'session_id': original['review_session_id'], 'expected_analysis_sha256': original['analysis_sha256'],
-                   'section': 'main', 'finding_id': original['findings'][0]['id']}
+                   'section': 'main', 'finding_id': original['findings'][0]['id'],
+                   'argument_id': original['legal_reasoning']['entries'][0]['arguments'][0]['id']}
         r = c.post('/api/operator/model-rationales', json=request); assert r.status_code == 200, r.text
         current = r.json(); bundle = current['model_rationales']
         assert current['review_session_id'] != original['review_session_id']
@@ -176,7 +180,9 @@ def test_new_session_save_report_backup_and_restore_include_raw_model_draft(tmp_
         case = r.json()['case']; cid = case['id']
         assert c.get('/api/operator/cases/'+cid).json()['snapshot']['result']['model_rationales'] == bundle
         report = c.get('/api/operator/cases/'+cid+'/report'); assert report.status_code == 200, report.text
-        assert bundle['attempts'][0]['body']['rule_application'] in report.text
+        context = drafts.packet(current, 'main', original['findings'][0]['id'])
+        assert drafts.render_reference(bundle['attempts'][0]['body']['rule_application'], context) in report.text
+        assert drafts.REFERENCE_TOKEN not in report.text
         assert 'metnin anlamı ve hukuki yeterliliği bağımsız doğrulanmadı' in report.text
         backup = c.get('/api/operator/backup').content
         old = c.post('/api/operator/cases', json={**saved, 'session_id': original['review_session_id']})

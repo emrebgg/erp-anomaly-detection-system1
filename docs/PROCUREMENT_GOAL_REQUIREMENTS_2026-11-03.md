@@ -1,5 +1,7 @@
 # Satın alma hedefi: güncel gereksinim–kanıt durumu
 
+**5 Kasım · 1.11.0:** Gerçek LLM metninde avans/mahsup koşulunun ters kurulması ve bozuk madde atfı görüldü. Yazılı gerekçe tek dayanağa bağlandı; kaynaklı koşullar görünür ve madde adı kayıttan doldurulur. 1.036 test, 101 arayüz sözleşme kontrolü ve son pakette karma yedek/rapor uyumu geçti. Eski kayıt korundu. Yeni biçimle tamamlanmış gerçek üretim, model zaman aşımı nedeniyle henüz doğrulanamadı. [Gerekçe V2 kapsamı](PROCUREMENT_PROVISION_DRAFTS_V2_2026-11-05.md). Anlamın bütününün ve hukuki yeterliliğin bağımsız ölçümü hâlâ eksiktir.
+
 **5 Kasım · kaynak gözlemi:** Dokuz güncel resmî belge yeniden alınıp aynı bulundu. Gözlem ve çevrimdışı denetim aracı eklendi; 17 odak test geçti. Eksik yayın/değişiklik aralığı nedeniyle hukuki tarih sınırları açılmadı; çalışan uygulama 1.10.0 kaldı. [Kanıt ve kapsam](PROCUREMENT_SOURCE_OBSERVATION_2026-11-05.md).
 
 **4 Kasım · 1.10.0:** İzinli dayanak/belge seçimine ek olarak bulguya özel yazılı LLM taslağı eklendi. Modelin olgu açıklaması, koşullu hüküm uygulaması ve belirsizlik metni; ham üretim kaydı, rapor/yedek ve ayrı insan değerlendirme alanıyla korunur. [Kapsam ve sınırlar](PROCUREMENT_MODEL_DRAFTS_2026-11-04.md). Bu ilerleme gerçek kurumda tespit başarımı veya bağımsız hukuk yeterliliği ölçümü değildir.

@@ -4,7 +4,7 @@
 async (page) => {
   const check = (value, message) => { if (!value) throw Error(message) }
   const base = 'http://127.0.0.1:8794'
-  const output = 'output/playwright/model-rationale-v110-controlled'
+  const output = 'output/playwright/model-rationale-v111-controlled'
   const errors = []
   let modelCalls = 0
   page.setDefaultTimeout(120000)
@@ -44,7 +44,12 @@ async (page) => {
     throw Error('Controlled draft was rejected: '+attempt.failure_code)
   }
   check(attempt.telemetry.model_digest === 'a'.repeat(64), 'This UI regression must use the controlled provider')
+  check(next.model_rationales.version === 'procurement_model_drafts_v2' && attempt.body.argument_ids.length === 1, 'Draft must bind one provision')
   await page.getByText(attempt.body.case_summary, { exact:true }).waitFor()
+  const originalArgument = JSON.parse(attempt.request.messages[1].content).arguments[0]
+  const originalCondition = originalArgument.conditional_application
+  await page.getByText(attempt.body.rule_application.replace('[[DAYANAK]]',originalArgument.law+' · '+originalArgument.article), { exact:true }).waitFor()
+  check((await page.getByTestId('model-rationale-conditions').textContent()).includes(originalCondition), 'Canonical conditions are not visible with the prose')
   const oldResponse = page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/api/operator/cases'))
   releaseSave()
   await oldResponse
@@ -94,8 +99,28 @@ async (page) => {
   await page.screenshot({ path:output+'/human-grade.png', fullPage:true })
   check(errors.length === 0, 'Browser errors: '+errors.join('; '))
   check(modelCalls === 1, 'Saving or exports unexpectedly called the model')
+  await page.goto(base+'/satin-alma-inceleme?example=public_signals')
+  await page.getByRole('button', { name:'İncelemeyi başlat', exact:true }).click()
+  await page.getByTestId('model-rationale-panel').waitFor()
+  let multi
+  for (const argumentId of ['A2:TR-5018-33','A2:TR-5018-71']) {
+    await page.getByRole('combobox', { name:'Gerekçelendirilecek bulgu ve mevzuat dayanağı', exact:true }).selectOption('main:A2:'+argumentId)
+    const wait = page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/operator/model-rationales'))
+    await page.getByRole('button', { name:'Kaynaklı gerekçe taslağı yaz', exact:true }).click()
+    multi=await (await wait).json()
+    await page.getByRole('button', { name:'Kaynaklı gerekçe taslağı yaz', exact:true }).waitFor()
+    await page.waitForFunction(count=>document.querySelectorAll('[data-testid="model-rationale-draft"]').length===count, multi.model_rationales.attempts.length)
+  }
+  check(await page.getByTestId('model-rationale-draft').count()===2,'Provision drafts overwrite each other')
+  const conditions=await page.getByTestId('model-rationale-conditions').allTextContents()
+  for(const a of multi.model_rationales.attempts) {
+    const condition=JSON.parse(a.request.messages[1].content).arguments[0].conditional_application
+    check(conditions.some(text=>text.includes(condition)),'A provision lost its own conditions')
+  }
+  await page.screenshot({path:output+'/two-provisions.png',fullPage:true})
+  check(modelCalls===3,'Unexpected model request count')
   return { passed:true, model_requests:modelCalls, actual_model_calls:0, provider:'controlled-test-provider', mode:attempt.mode, telemetry:attempt.telemetry,
     saved_case_id:saved.id, prior_snapshot_preserved:true, delayed_save_guard:true, typed_title_preserved:true,
     saved_reopened_reported:true, raw_receipt:true, blind_and_full_exports:true, separate_human_grade:true,
-    mobile_390_no_overflow:true, browser_errors:errors.length, independent_legal_validation:false }
+    mobile_390_no_overflow:true, single_provision_grounding:true, canonical_conditions_visible:true, two_provisions_kept_separate:true, browser_errors:errors.length, independent_legal_validation:false }
 }
