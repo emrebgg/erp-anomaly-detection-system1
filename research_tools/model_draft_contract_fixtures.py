@@ -49,10 +49,11 @@ def fixtures():
     return rows
 
 
-def legacy_fixtures():
-    """Generate v1 snapshots using the sealed original 1.10.0 implementation."""
+def legacy_fixtures(*, provision_v2=False):
+    """Generate original snapshots using a sealed implementation, without a model."""
     from procurement_desktop import history
-    raw = history.verified_archive((history.PROVISION_LEGACY_ENGINE, history.V6_CORPUS))
+    engine = history.PROVISION_V2_LEGACY_ENGINE if provision_v2 else history.PROVISION_LEGACY_ENGINE
+    raw = history.verified_archive((engine, history.V6_CORPUS))
     script = '''
 import sys,json,importlib
 sys.path.insert(0,sys.argv[1])
@@ -61,6 +62,7 @@ from fastapi.testclient import TestClient
 import procurement_desktop.app as module
 from procurement_legal.examples import examples
 from procurement_legal.schemas import ReviewRequest
+v2 = sys.argv[2] == '1'
 class Provider:
     def __init__(self,settings):pass
     def close(self):pass
@@ -70,7 +72,9 @@ class Provider:
         prose={'case_summary':'Bildirilen kayıtlar belge dayanağıyla birlikte incelenmesi gereken bir tutarsızlık gösteriyor.',
           'rule_application':'Asıl belgelerle doğrulanırsa, bildirilen olguların ilgili hükümde aranan koşulla çelişmesi yönünden aykırılık şüphesi incelenebilir.',
           'uncertainty':'Eksik aktarım ve belge bağlantısındaki hatalar sonucu değiştirebilir; asıl dosyalar ile alternatif açıklamalar ayrıca incelenmelidir.'}
-        if context['section']=='main':
+        if v2:
+            prose['rule_application']='Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bildirilen olguların ilgili hükümde aranan koşulla çelişmesi yönünden aykırılık şüphesi incelenebilir.'
+        if context['section']=='main' and not v2:
             # Preserve an old accepted semantic defect to prove v1 is an archive.
             prose['rule_application']='Asıl belgelerle doğrulanırsa, avans ve mahsup gibi karşılıkların dışlanmadığı tespit edilirse bu durum fazla ödeme yönünden aykırılık şüphesi oluşturur.'
         return {'done':True,'done_reason':'stop','message':{'content':json.dumps(prose,ensure_ascii=True)}}
@@ -86,22 +90,24 @@ with TestClient(module.create_app(folder=Path(sys.argv[1])/'data')) as client:
             endpoint='/api/operator/'+{'tender':'tenders','contract':'contracts','budget':'budgets'}[section]+'/review';field=section+'_review'
         r=client.post(endpoint,json=payload);assert r.status_code==200,r.text
         before=r.json();entry=next(e for e in before[field]['entries'] if e['state']=='conditional_concern')
-        r=client.post('/api/operator/model-rationales',json={'session_id':before['review_session_id'],'expected_analysis_sha256':before['analysis_sha256'],'section':section,'finding_id':entry['finding_id']})
+        request={'session_id':before['review_session_id'],'expected_analysis_sha256':before['analysis_sha256'],'section':section,'finding_id':entry['finding_id']}
+        if v2:request['argument_id']=next(a['id'] for a in entry['arguments'] if a['state']=='conditional_concern')
+        r=client.post('/api/operator/model-rationales',json=request)
         assert r.status_code==200,r.text
         result=r.json()
         save={'session_id':result['review_session_id'],'expected_analysis_sha256':result['analysis_sha256'],'expected_model_rationales_sha256':result['model_rationales']['bundle_sha256'],'title':'SYNTHETIC original v1100 '+section}
         if section!='main':save['expected_'+section+'_sha256']=result[field]['review_sha256']
         r=client.post('/api/operator/cases',json=save);assert r.status_code==200,r.text
-        rows.append({'section':section,'finding_id':entry['finding_id'],'before':before,'result':result,'case':r.json()['case'],'legacy':True})
+        rows.append({'section':section,'finding_id':entry['finding_id'],'before':before,'result':result,'case':r.json()['case'],'legacy':True,'legacy_version':2 if v2 else 1})
 print(json.dumps(rows,ensure_ascii=True))
 '''
     with TemporaryDirectory(prefix='original-model-draft-v1-') as directory:
         with ZipFile(BytesIO(raw)) as archive: archive.extractall(directory)
-        response = subprocess.run([sys.executable, '-I', '-c', script, directory], cwd=directory,
+        response = subprocess.run([sys.executable, '-I', '-c', script, directory, '1' if provision_v2 else '0'], cwd=directory,
             capture_output=True, encoding='utf-8', errors='replace', timeout=120)
         if response.returncode: raise RuntimeError(response.stderr)
         return json.loads(response.stdout)
 
 
 if __name__ == '__main__':
-    print(json.dumps(fixtures()+legacy_fixtures(), ensure_ascii=True, allow_nan=False))
+    print(json.dumps(fixtures()+legacy_fixtures()+legacy_fixtures(provision_v2=True), ensure_ascii=True, allow_nan=False))

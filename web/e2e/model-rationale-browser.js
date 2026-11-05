@@ -4,7 +4,7 @@
 async (page) => {
   const check = (value, message) => { if (!value) throw Error(message) }
   const base = 'http://127.0.0.1:8794'
-  const output = 'output/playwright/model-rationale-v111-controlled'
+  const output = 'output/playwright/model-rationale-v1111-controlled'
   const errors = []
   let modelCalls = 0
   page.setDefaultTimeout(120000)
@@ -14,6 +14,7 @@ async (page) => {
   await page.goto(base+'/satin-alma-inceleme?example=approval_sequence')
   await page.getByRole('button', { name:'İncelemeyi başlat', exact:true }).click()
   await page.getByTestId('model-rationale-panel').waitFor()
+  check(!await page.getByRole('checkbox', {name:'Düşük bellekle çalıştır', exact:true}).isChecked(), 'Standard execution must be the default')
   const title = 'SENTETIK eşzamanlı kayıt ve LLM taslağı'
   await page.getByRole('textbox', { name:'İnceleme adı', exact:true }).fill(title)
   let releaseSave, captureSave, oldCase
@@ -45,6 +46,7 @@ async (page) => {
   }
   check(attempt.telemetry.model_digest === 'a'.repeat(64), 'This UI regression must use the controlled provider')
   check(next.model_rationales.version === 'procurement_model_drafts_v2' && attempt.body.argument_ids.length === 1, 'Draft must bind one provision')
+  check(attempt.request.options.num_gpu === undefined, 'Standard request unexpectedly forced partial offload')
   await page.getByText(attempt.body.case_summary, { exact:true }).waitFor()
   const originalArgument = JSON.parse(attempt.request.messages[1].content).arguments[0]
   const originalCondition = originalArgument.conditional_application
@@ -66,9 +68,11 @@ async (page) => {
   await page.getByText(attempt.body.case_summary, { exact:true }).waitFor()
   const report = await page.request.get(base+'/api/operator/cases/'+saved.id+'/report')
   check(report.ok() && (await report.text()).includes('metnin anlamı ve hukuki yeterliliği bağımsız doğrulanmadı'), 'Report lost draft provenance')
+  await page.evaluate(() => window.scrollTo(0,0))
   await page.screenshot({ path:output+'/saved-desktop.png', fullPage:true })
   await page.setViewportSize({ width:390, height:844 })
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1), 'Mobile layout overflows')
+  await page.evaluate(() => window.scrollTo(0,0))
   await page.screenshot({ path:output+'/saved-mobile.png', fullPage:true })
   await page.setViewportSize({ width:1440, height:1000 })
   async function downloadJSON(button, file) {
@@ -104,12 +108,15 @@ async (page) => {
   await page.getByTestId('model-rationale-panel').waitFor()
   let multi
   for (const argumentId of ['A2:TR-5018-33','A2:TR-5018-71']) {
+    await page.getByRole('checkbox', {name:'Düşük bellekle çalıştır', exact:true}).check()
     await page.getByRole('combobox', { name:'Gerekçelendirilecek bulgu ve mevzuat dayanağı', exact:true }).selectOption('main:A2:'+argumentId)
     const wait = page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/operator/model-rationales'))
     await page.getByRole('button', { name:'Kaynaklı gerekçe taslağı yaz', exact:true }).click()
     multi=await (await wait).json()
+    check(multi.model_rationales.attempts.at(-1).request.options.num_gpu===16 && multi.model_rationales.attempts.at(-1).request.keep_alive===0,'Memory choice was not captured in the request')
     await page.getByRole('button', { name:'Kaynaklı gerekçe taslağı yaz', exact:true }).waitFor()
     await page.waitForFunction(count=>document.querySelectorAll('[data-testid="model-rationale-draft"]').length===count, multi.model_rationales.attempts.length)
+    check(await page.getByRole('checkbox', {name:'Düşük bellekle çalıştır', exact:true}).isChecked(),'Memory choice was lost after generation')
   }
   check(await page.getByTestId('model-rationale-draft').count()===2,'Provision drafts overwrite each other')
   const conditions=await page.getByTestId('model-rationale-conditions').allTextContents()
@@ -122,5 +129,5 @@ async (page) => {
   return { passed:true, model_requests:modelCalls, actual_model_calls:0, provider:'controlled-test-provider', mode:attempt.mode, telemetry:attempt.telemetry,
     saved_case_id:saved.id, prior_snapshot_preserved:true, delayed_save_guard:true, typed_title_preserved:true,
     saved_reopened_reported:true, raw_receipt:true, blind_and_full_exports:true, separate_human_grade:true,
-    mobile_390_no_overflow:true, single_provision_grounding:true, canonical_conditions_visible:true, two_provisions_kept_separate:true, browser_errors:errors.length, independent_legal_validation:false }
+    mobile_390_no_overflow:true, single_provision_grounding:true, canonical_conditions_visible:true, two_provisions_kept_separate:true, both_execution_profiles:true, browser_errors:errors.length, independent_legal_validation:false }
 }

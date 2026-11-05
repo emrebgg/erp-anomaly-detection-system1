@@ -13,6 +13,7 @@ export function ModelRationalePanel({ result, onUpdated }: { result: ReviewResul
   const last = bundle?.attempts.at(-1)
   const [selected, setSelected] = useState(last ? draftAttemptKey(last) : targets[0]?.key ?? '')
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
+  const [memorySaver, setMemorySaver] = useState(last?.request.keep_alive === 0)
   const pending = useRef<AbortController | null>(null), id = useId()
   useEffect(() => () => pending.current?.abort(), [])
   if (!targets.length && !raw) return null
@@ -26,6 +27,7 @@ export function ModelRationalePanel({ result, onUpdated }: { result: ReviewResul
       const next = await localRequest<unknown>('/api/operator/model-rationales', { ...jsonRequest('POST', {
         session_id: result.review_session_id, expected_analysis_sha256: result.analysis_sha256,
         expected_model_rationales_sha256: bundle?.bundle_sha256, section: target.section, finding_id: target.finding_id, argument_id: target.argument_id,
+        execution_profile: memorySaver ? 'memory_saver' : 'standard',
       }), signal: controller.signal })
       if (controller.signal.aborted) return
       if (!isDraftUpdate(next, result, target.section, target.finding_id, target.argument_id) || !await verifyDraftDigests(next.model_rationales, next)) throw Error('Gerekçe, görüntülenen olgular ve kaynaklarla eşleşmedi. Önceki inceleme korunuyor.')
@@ -41,7 +43,7 @@ export function ModelRationalePanel({ result, onUpdated }: { result: ReviewResul
   }
   return <section className="space-y-4 rounded-xl border bg-card p-5 sm:p-6" aria-label="LLM ile bulguya özel gerekçe" data-testid="model-rationale-panel">
     <div className="space-y-2"><h2 className="flex items-center gap-2 text-base font-semibold"><Sparkles className="size-4" aria-hidden />LLM ile bulguya özel gerekçe</h2><p className="max-w-3xl text-sm leading-7 text-muted-foreground">Yerel model, hesaplanan olguları seçili tek mevzuat dayanağıyla açıklayan bir taslak yazar. Her dayanağın koşulları kendi metniyle birlikte gösterilir. Taslak, asıl belgeler ve hukuk değerlendirmesiyle incelenmelidir.</p></div>
-    {onUpdated && result.review_session_id && target && <div className="space-y-3"><label className="block space-y-2 text-sm" htmlFor={id}><span>Gerekçelendirilecek bulgu ve mevzuat dayanağı</span><select id={id} className="w-full min-w-0 rounded-md border bg-background px-3 py-2 text-sm" value={target.key} disabled={busy} onChange={e => setSelected(e.target.value)}>{targets.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}</select></label><Button size="sm" variant="outline" onClick={generate} disabled={busy || (bundle?.attempts.length ?? 0) >= 64}>{busy ? <LoaderCircle className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />}{busy ? 'Model gerekçeyi yazıyor…' : 'Kaynaklı gerekçe taslağı yaz'}</Button><p className="text-xs leading-6 text-muted-foreground">Yeni taslağın kayıtta ve raporda bulunması için incelemeyi kaydedin. Önceki kaydedilmiş dosya kendi sonucuyla korunur.</p></div>}
+    {onUpdated && result.review_session_id && target && <div className="space-y-3"><label className="block space-y-2 text-sm" htmlFor={id}><span>Gerekçelendirilecek bulgu ve mevzuat dayanağı</span><select id={id} className="w-full min-w-0 rounded-md border bg-background px-3 py-2 text-sm" value={target.key} disabled={busy} onChange={e => setSelected(e.target.value)}>{targets.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}</select></label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={memorySaver} disabled={busy} onChange={e => setMemorySaver(e.target.checked)} />Düşük bellekle çalıştır</label><p className="text-xs leading-6 text-muted-foreground">{memorySaver ? "Diğer uygulamalar açıkken bellek kullanımını azaltır; birkaç dakika sürebilir." : "Standart çalışma, model için daha fazla boş ekran kartı belleği gerektirir."}</p><Button size="sm" variant="outline" onClick={generate} disabled={busy || (bundle?.attempts.length ?? 0) >= 64}>{busy ? <LoaderCircle className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />}{busy ? 'Model gerekçeyi yazıyor…' : 'Kaynaklı gerekçe taslağı yaz'}</Button><p className="text-xs leading-6 text-muted-foreground">Yeni taslağın kayıtta ve raporda bulunması için incelemeyi kaydedin. Önceki kaydedilmiş dosya kendi sonucuyla korunur.</p></div>}
     {raw && !bundle && <p role="alert" className="text-sm text-destructive">Model gerekçesinin kaynak bağlantıları doğrulanamadı.</p>}
     {bundle?.version === LEGACY_DRAFT_VERSION && <p className="rounded-lg border p-3 text-xs leading-6 text-muted-foreground">Önceki sürümün model taslağı özgün hâliyle gösteriliyor. Güncel incelemede her dayanak için ayrı metin hazırlanır; hukuki koşulları asıl belgelerle yeniden karşılaştırın.</p>}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

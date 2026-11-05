@@ -22,7 +22,7 @@ async function main() {
   const generated = spawnSync(process.env.PYTHON || (fs.existsSync(venv)?venv:'python'), ['-m','research_tools.model_draft_contract_fixtures'], { cwd:root, encoding:'utf8', timeout:120000, maxBuffer:32*1024*1024 })
   assert.equal(generated.status,0,generated.error?.message || generated.stderr)
   const rows = JSON.parse(generated.stdout)
-  assert.deepEqual(rows.map(r => r.section),['main','main','tender','contract','budget','main','tender','contract','budget'])
+  assert.deepEqual(rows.map(r => r.section),['main','main','tender','contract','budget','main','tender','contract','budget','main','tender','contract','budget'])
   const check = async (name, fn) => { await fn(); checks.push(name) }
   for (const row of rows) {
     const bundle = row.result.model_rationales
@@ -39,7 +39,7 @@ async function main() {
           assert.ok(!rendered.includes('[[DAYANAK]]'))
           assert.ok(a.body.rule_application.includes('[[DAYANAK]]'),'Raw model reference label must remain in the receipt')
         }
-      } else assert.equal(bundle.version,'procurement_model_drafts_v1')
+      } else assert.equal(bundle.version,row.legacy_version===2?'procurement_model_drafts_v2':'procurement_model_drafts_v1')
       assert.equal(api.latestDrafts(bundle).length,bundle.attempts.length)
       assert.equal(bundle.semantic_validation,false); assert.equal(bundle.legal_validation,false)
       assert.equal(bundle.model_origin_authenticated,false)

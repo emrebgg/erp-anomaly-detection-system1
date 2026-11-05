@@ -1,5 +1,7 @@
 # ERP ve hastane satın alma kayıtlarında anomali ve mevzuat incelemesi
 
+**5 Kasım · 1.11.1 çalıştırma düzeltmesi:** LLM çıktısının JSON sınırını aşarak not/tekrar üretmesi düzeltildi. Standart ve düşük bellek seçenekleri aynı kaynak ve yanıt denetimini kullanır; eski V2 istekleri kendi özgün motoruyla saklanır. [Gerçek üretim denemeleri, model karşılaştırması ve sınırlar](docs/PROCUREMENT_DRAFT_RUNTIME_2026-11-05.md).
+
 **5 Kasım · kullanıcı sürümü 1.11.0:** Yazılı LLM gerekçesi tek kanun/madde dayanağına bağlandı. Aynı bulgunun farklı dayanakları ayrı tutuluyor; kaynaklı koşullar metnin üstünde görünüyor, dayanak adı uygulama kaydından dolduruluyor. 1.036 Python testi ve 101 arayüz sözleşme kontrolü geçti; son pakette eski/yeni kayıt ve yedek uyumu doğrulandı. Yeni biçimle gerçek model çağrıları zaman aşımı verdi; tamamlanmış yeni üretim doğrulaması açık. [Kapsam ve kanıtlar](docs/PROCUREMENT_PROVISION_DRAFTS_V2_2026-11-05.md), [Windows paketi](output/releases/2026-11-05/final/satinalma-inceleme-windows-x64-1.11.0.zip). Bu çalışma bağımsız hukuk doğruluğu veya gerçek kurum başarısı ölçümü değildir.
 
 **5 Kasım · kaynak gözlemi:** Dokuz güncel resmî dosya yeniden karşılaştırıldı; hepsi aynı. Gözlem/çevrimdışı denetim aracı ve 17 odak test eklendi. Eksik yayın geçmişi nedeniyle hukuki tarih sınırları açılmadı; ürün sürümü 1.10.0 kaldı. [Kanıt ve yöntem](docs/PROCUREMENT_SOURCE_OBSERVATION_2026-11-05.md).

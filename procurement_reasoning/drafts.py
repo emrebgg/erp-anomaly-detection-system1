@@ -26,6 +26,11 @@ SECTIONS = {'main': 'legal_reasoning', 'tender': 'tender_review',
             'contract': 'contract_review', 'budget': 'budget_review'}
 TEXT_LIMITS = {'case_summary': (30, 600), 'rule_application': (40, 900),
                'uncertainty': (30, 600)}
+GENERATION_LIMITS = {'case_summary': 300, 'rule_application': 600, 'uncertainty': 300}
+EXECUTION_TIMEOUTS = {'standard': 90, 'memory_saver': 240}
+# Pattern decoding operates on raw JSON characters in the local runner.
+# Exclude string delimiters/escapes, and carry bounds in the pattern itself.
+GENERATION_CHAR = r'[^0-9<>"\\\x00-\x1f]'
 FAILURES = {'provider_unavailable', 'provider_error', 'response_shape',
             'response_size_limit', 'incomplete_generation', 'draft_json',
             'draft_fields', 'draft_text', 'draft_citations', 'draft_condition',
@@ -45,7 +50,8 @@ Metin alanlarında hiçbir rakam karakteri kullanma. Sayı, tutar, tarih, para b
 Yeni olay, kişi, belge, kanun, karar, hukuki uygunluk veya kesin ihlal sonucu ekleme. Belge yokluğunu fiilin ispatı sayma.
 Yanıtta yalnız case_summary, rule_application ve uncertainty alanları bulunmalı. Kimlik dizisi, atıf listesi veya ek not yazma.
 Uygulama olgu ve hüküm kimliklerini kanıt paketinden kendisi bağlar; model bunları yeniden üretmez.
-Yalnız üç metin alanını içeren şemaya uygun JSON döndür; açıklama alanlarında düz metin kullan.'''
+Yalnız üç metin alanını içeren şemaya uygun JSON döndür; açıklama alanlarında düz metin kullan.
+Her alanı tek kısa cümleyle yaz. Olgu özeti ve belirsizlik ayrı ayrı en çok üç yüz, hükme uygulama en çok altı yüz karakter olsun.'''
 
 
 def policy_hash():
@@ -102,18 +108,26 @@ def packet(result, section, finding_id, argument_id=None):
 
 
 def schema(context):
-    props = {name: {'type': 'string', 'minLength': low, 'maxLength': high, 'pattern': '^[^0-9<>]*$'}
+    props = {name: {'type': 'string', 'minLength': low, 'maxLength': GENERATION_LIMITS[name],
+                    'pattern': '^'+GENERATION_CHAR+'{'+str(low)+','+str(GENERATION_LIMITS[name])+'}$'}
              for name, (low, high) in TEXT_LIMITS.items()}
     prefix = CONDITIONAL_PREFIX if context['state'] == 'conditional_concern' else CONTEXT_PREFIX
-    props['rule_application']['pattern'] = '^'+prefix.replace('[', r'\[').replace(']', r'\]')+'[^0-9<>]+$'
+    props['rule_application']['pattern'] = ('^'+prefix.replace('[', r'\[').replace(']', r'\]')
+        +GENERATION_CHAR+'{1,'+str(GENERATION_LIMITS['rule_application']-len(prefix))+'}$')
     return {'type': 'object', 'additionalProperties': False, 'required': list(props), 'properties': props}
 
 
-def request_body(context):
-    return {'model': MODEL, 'stream': False, 'think': False, 'format': schema(context),
+def request_body(context, execution_profile='standard'):
+    if execution_profile not in EXECUTION_TIMEOUTS:
+        raise ValueError('draft_execution_profile')
+    request = {'model': MODEL, 'stream': False, 'think': False, 'format': schema(context),
             'messages': [{'role': 'system', 'content': INSTRUCTION},
                          {'role': 'user', 'content': canonical(context)}],
             'options': {'temperature': 0, 'seed': 2209, 'num_ctx': 16384, 'num_predict': 1200}}
+    if execution_profile == 'memory_saver':
+        request['options']['num_gpu'] = 16
+        request['keep_alive'] = 0
+    return request
 
 
 def validate_prose(raw, context):
@@ -185,9 +199,10 @@ def _accepted(reply, complete, truncated, context):
         return None, code if code in FAILURES else 'draft_json'
 
 
-def generate(result, section, finding_id, client_factory=Client, *, argument_id=None):
+def generate(result, section, finding_id, client_factory=Client, *, argument_id=None, execution_profile='standard'):
     context = packet(result, section, finding_id, argument_id)
-    request = request_body(context)
+    request = request_body(context, execution_profile)
+    timeout = EXECUTION_TIMEOUTS[execution_profile]
     answer = {'section': section, 'finding_id': finding_id, 'argument_id': context['argument_id'], 'packet_sha256': digest(context),
               'request': request, 'request_sha256': digest(request),
               'generated_at': datetime.now(timezone.utc).isoformat(),
@@ -196,13 +211,13 @@ def generate(result, section, finding_id, client_factory=Client, *, argument_id=
               'response_complete': False, 'telemetry': None}
     client = None
     try:
-        client = client_factory(Settings('ollama', MODEL, max_output_tokens=1200, timeout=90))
+        client = client_factory(Settings('ollama', MODEL, max_output_tokens=1200, timeout=timeout))
         identity = client.verify_free()
         if type(identity) is not dict or type(identity.get('model_digest')) is not str or not re.fullmatch('[a-f0-9]{64}', identity['model_digest']):
             raise ValueError('model_identity')
         answer['telemetry'] = {'model_digest': identity['model_digest'], 'input_tokens': None, 'output_tokens': None}
         answer['attempts'] = 1
-        response = client.request('POST', '/api/chat', json=request, timeout=90)
+        response = client.request('POST', '/api/chat', json=request, timeout=timeout)
         if type(response) is not dict:
             response = {}
         message = response.get('message') if type(response) is dict else None
@@ -274,7 +289,9 @@ def validate_bundle(bundle, result):
                 or type(attempt['argument_id']) is not str or not attempt['argument_id']):
             raise ValueError('draft_attempt')
         context = packet(result, attempt['section'], attempt['finding_id'], attempt['argument_id'])
-        request = request_body(context)
+        options = attempt['request'].get('options') if type(attempt['request']) is dict else None
+        memory_saver = type(options) is dict and type(options.get('num_gpu')) is int and options['num_gpu'] == 16
+        request = request_body(context, 'memory_saver' if memory_saver else 'standard')
         if (attempt['packet_sha256'] != digest(context) or attempt['request'] != request
                 or attempt['request_sha256'] != digest(request)):
             raise ValueError('draft_source_binding')

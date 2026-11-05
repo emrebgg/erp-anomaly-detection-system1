@@ -16,6 +16,7 @@ class DraftRequest(BaseModel):
     section: Literal['main', 'tender', 'contract', 'budget']
     finding_id: str = Field(min_length=1, max_length=240)
     argument_id: str = Field(min_length=1, max_length=240)
+    execution_profile: Literal['standard', 'memory_saver'] = 'standard'
 
 
 def register(app, sessions, lock, client_factory):
@@ -39,7 +40,8 @@ def register(app, sessions, lock, client_factory):
         if not lock.acquire(blocking=False):
             raise HTTPException(429, 'Yerel model başka bir gerekçe hazırlıyor. Tamamlandıktan sonra yeniden deneyin.')
         try:
-            attempt = drafts.generate(result, body.section, body.finding_id, client_factory, argument_id=body.argument_id)
+            attempt = drafts.generate(result, body.section, body.finding_id, client_factory,
+                                      argument_id=body.argument_id, execution_profile=body.execution_profile)
             result['model_rationales'] = drafts.append(result, attempt)
             token = sessions.put(snapshot)
         finally:

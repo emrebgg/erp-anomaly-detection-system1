@@ -1,5 +1,7 @@
 # Satın alma hedefi: güncel gereksinim–kanıt durumu
 
+**5 Kasım · 1.11.1 çalıştırma düzeltmesi:** Gerçek üretimde JSON sonrasına eklenen tekrarın ve bellek baskısındaki zaman aşımının ayrı olduğu görüldü. Çıktı örüntüsünün dize sınırı ve uzunluk kısıtları düzeltildi; standart ve düşük bellek seçenekleri eklendi. Eski V2 sonuç kendi arşiv motoruyla korunur. [Üretim denemeleri ve sınırlar](PROCUREMENT_DRAFT_RUNTIME_2026-11-05.md).
+
 **5 Kasım · 1.11.0:** Gerçek LLM metninde avans/mahsup koşulunun ters kurulması ve bozuk madde atfı görüldü. Yazılı gerekçe tek dayanağa bağlandı; kaynaklı koşullar görünür ve madde adı kayıttan doldurulur. 1.036 test, 101 arayüz sözleşme kontrolü ve son pakette karma yedek/rapor uyumu geçti. Eski kayıt korundu. Yeni biçimle tamamlanmış gerçek üretim, model zaman aşımı nedeniyle henüz doğrulanamadı. [Gerekçe V2 kapsamı](PROCUREMENT_PROVISION_DRAFTS_V2_2026-11-05.md). Anlamın bütününün ve hukuki yeterliliğin bağımsız ölçümü hâlâ eksiktir.
 
 **5 Kasım · kaynak gözlemi:** Dokuz güncel resmî belge yeniden alınıp aynı bulundu. Gözlem ve çevrimdışı denetim aracı eklendi; 17 odak test geçti. Eksik yayın/değişiklik aralığı nedeniyle hukuki tarih sınırları açılmadı; çalışan uygulama 1.10.0 kaldı. [Kanıt ve kapsam](PROCUREMENT_SOURCE_OBSERVATION_2026-11-05.md).
