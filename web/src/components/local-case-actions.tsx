@@ -1,7 +1,7 @@
 import { getPaymentReview } from '@/lib/payment-review'
 import { getContractReview } from '@/lib/contract-review'
 import { getBudgetReview } from '@/lib/budget-review'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Save, Printer } from 'lucide-react'
 import { getTenderReview } from '@/lib/tender-review'
@@ -15,14 +15,18 @@ export function LocalCaseActions({ result, title, savedId, onSaved }: { result: 
   const [name, setName] = useState(title.slice(0, 180))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const displayedSession = useRef(result.review_session_id)
+  useLayoutEffect(() => { displayedSession.current = result.review_session_id }, [result.review_session_id])
   async function save() {
     if (!name.trim() || busy) return
     setBusy(true); setError('')
     try {
-      const value = await localRequest<{ case: unknown }>('/api/operator/cases', jsonRequest('POST', { session_id: result.review_session_id, expected_analysis_sha256: result.analysis_sha256, title: name.trim(), actor: reviewer || 'Yerel kullanıcı', expected_tender_sha256: getTenderReview(result)?.review_sha256, expected_contract_sha256: getContractReview(result)?.review_sha256, expected_payment_sha256: getPaymentReview(result)?.review_sha256, expected_budget_sha256: getBudgetReview(result)?.review_sha256 }))
+      const value = await localRequest<{ case: unknown }>('/api/operator/cases', jsonRequest('POST', { session_id: result.review_session_id, expected_analysis_sha256: result.analysis_sha256, title: name.trim(), actor: reviewer || 'Yerel kullanıcı', expected_tender_sha256: getTenderReview(result)?.review_sha256, expected_contract_sha256: getContractReview(result)?.review_sha256, expected_payment_sha256: getPaymentReview(result)?.review_sha256, expected_budget_sha256: getBudgetReview(result)?.review_sha256, expected_model_rationales_sha256: result.model_rationales?.bundle_sha256 }))
+      // A draft can finish while the earlier snapshot's save response is in flight.
+      if (displayedSession.current !== result.review_session_id) return
       if (!isCaseDetail(value.case)) throw new Error('Kaydedilen dosya doğrulanamadı.')
       onSaved(value.case.id)
-    } catch (e) { setError(e instanceof Error ? e.message : 'İnceleme kaydedilemedi.') }
+    } catch (e) { if (displayedSession.current === result.review_session_id) setError(e instanceof Error ? e.message : 'İnceleme kaydedilemedi.') }
     finally { setBusy(false) }
   }
   return <section className="rounded-xl border border-teal-200 bg-teal-50/30 p-5 dark:border-teal-900 dark:bg-teal-950/20" aria-label="İncelemeyi kaydet">

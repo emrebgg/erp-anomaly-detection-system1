@@ -8,6 +8,7 @@ import { contentDigest } from '@/lib/procurement-expert-packet'
 import { parseExpertJSON, istanbulToday } from '@/lib/procurement-expert-review'
 import { isCaseDetail, uuid, type CaseDetail } from '@/lib/local-workspace'
 import { modelSelected, type GenerationValue } from '@/lib/generation'
+import { verifyDraftDigests } from '@/lib/model-rationales'
 
 type Row = Record<string, unknown>
 export type ReviewMode = 'records_only' | 'reasoning_review'
@@ -17,7 +18,7 @@ export const SIGNALS = { supported: 'Destekleniyor', not_supported: 'Desteklenmi
 export const GRADES = { correct: 'Doğru', partially_correct: 'Kısmen doğru', incorrect: 'Yanlış', not_assessed: 'Değerlendirilmedi', not_available: 'Bu çıktı yok' } as const
 export const MAX_REVIEW_BYTES = 2 * 1024 * 1024
 export type Assessment = { record_ids: string[]; source_ids: string[]; operational_signal: keyof typeof SIGNALS | null; legal_relevance: keyof typeof SIGNALS | null;
-  grounded_explanation: keyof typeof GRADES | null; model_selection: keyof typeof GRADES | null; missing_information: string[]; external_references: string[]; notes: string | null }
+  grounded_explanation: keyof typeof GRADES | null; model_selection: keyof typeof GRADES | null; model_draft?: keyof typeof GRADES | null; missing_information: string[]; external_references: string[]; notes: string | null }
 export type Target = { id: string; domain: Domain; original_id: string; title: string; status: string;
   model_selection_available: boolean; model_role: 'legal_basis_and_follow_up' | 'follow_up_only' | 'presentation_only' | 'none' }
 type Reference = { id: string; domain: Domain; title: string; material: Row }
@@ -98,6 +99,7 @@ async function protectedDigest(packet: Pick<LocalReviewPacket, 'mode' | 'evidenc
 export async function makeLocalReviewPacket(data: CaseDetail, mode: ReviewMode): Promise<LocalReviewPacket> {
   if (!isCaseDetail(data) || !['records_only', 'reasoning_review'].includes(mode)) fail('Kayıtlı inceleme doğrulanamadı.')
   const frozen = structuredClone(data); const result = frozen.snapshot.result; const inputs = submittedInputs(frozen)
+  if (result.model_rationales && !await verifyDraftDigests(result.model_rationales, result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
   const evidence: Evidence = { case_reference: { saved_case_id: frozen.id, case_sha256: result.case_sha256, analysis_sha256: result.analysis_sha256,
     engine_sha256: result.engine_sha256, snapshot_sha256: frozen.snapshot_sha256, source_app_version: frozen.snapshot.app_version }, context: asRow(result.context),
     submitted_inputs: inputs, records: records(inputs), reference_materials: references(result), data_completeness_independently_verified: false }
@@ -107,6 +109,8 @@ export async function makeLocalReviewPacket(data: CaseDetail, mode: ReviewMode):
     export_calls_llm: false, server_persisted: false, evidence, ...(analysis ? { analysis } : {}),
     integrity: { algorithm: 'SHA-256', serialization: 'ECMAScript JSON.stringify UTF-8', protected_sha256: '', authenticates_author: false },
     review: { reviewer: { name: null, qualification: null, reviewed_on: null }, case_assessment: blank(), findings: analysis ? analysis.targets.map(t => ({ target_id: t.id, ...blank() })) : [], adjudication: null } }
+  if (assessmentAvailability(packet).draft) packet.review.case_assessment.model_draft = null
+  for (const assessment of packet.review.findings) if (assessmentAvailability(packet, assessment.target_id).draft) assessment.model_draft = null
   packet.integrity.protected_sha256 = await protectedDigest(packet)
   localReviewJSON(packet) // Refuse packets this viewer cannot read; never silently truncate records.
   return packet
@@ -119,7 +123,8 @@ export function localReviewJSON(packet: LocalReviewPacket): string {
 }
 export function assessmentAvailability(packet: LocalReviewPacket, targetId = 'case') {
   const entries = targetId === 'case' ? packet.analysis?.targets ?? [] : packet.analysis?.targets.filter(t => t.id === targetId) ?? []
-  return { explanation: entries.length > 0, model: entries.some(t => t.model_selection_available), roles: [...new Set(entries.filter(t => t.model_selection_available).map(t => t.model_role))] }
+  const draft = packet.analysis?.result.model_rationales?.attempts.some(a => a.mode === 'llm_draft' && (targetId === 'case' || `${a.section}:${a.finding_id}` === targetId)) ?? false
+  return { explanation: entries.length > 0, model: entries.some(t => t.model_selection_available), draft, roles: [...new Set(entries.filter(t => t.model_selection_available).map(t => t.model_role))] }
 }
 function validInputs(value: unknown): value is Inputs {
   return object(value) && Object.keys(value).every(k => Object.hasOwn(DOMAINS, k)) && isCaseInput(value.main)
@@ -127,16 +132,19 @@ function validInputs(value: unknown): value is Inputs {
     && (!('payment' in value) || isPaymentInput(value.payment)) && (!('budget' in value) || isBudgetInput(value.budget))
 }
 function validateAssessment(value: unknown, packet: LocalReviewPacket, targetId: string) {
-  const keys = ['record_ids','source_ids','operational_signal','legal_relevance','grounded_explanation','model_selection','missing_information','external_references','notes', ...(targetId === 'case' ? [] : ['target_id'])]
+  const draftAvailable = assessmentAvailability(packet, targetId).draft
+  const keys = ['record_ids','source_ids','operational_signal','legal_relevance','grounded_explanation','model_selection','missing_information','external_references','notes', ...(targetId === 'case' ? [] : ['target_id']), ...(draftAvailable ? ['model_draft'] : [])]
   if (!object(value) || !exact(value, keys)) fail('Görüş alanları geçersiz.')
   const list = (v: unknown, allowed: Set<string>) => Array.isArray(v) && v.length <= allowed.size && new Set(v).size === v.length && v.every(id => typeof id === 'string' && allowed.has(id))
   const choice = (v: unknown, choices: object) => v === null || typeof v === 'string' && Object.hasOwn(choices, v)
   if (!list(value.record_ids, new Set(packet.evidence.records.map(r => r.id))) || !list(value.source_ids, new Set(packet.evidence.reference_materials.map(s => s.id)))
     || !choice(value.operational_signal, SIGNALS) || !choice(value.legal_relevance, SIGNALS) || !choice(value.grounded_explanation, GRADES) || !choice(value.model_selection, GRADES)
+    || draftAvailable && !choice(value.model_draft, GRADES)
     || !nullable(value.notes, 4000) || !Array.isArray(value.missing_information) || value.missing_information.length > 20 || value.missing_information.some(v => !text(v,400) || !v.trim())
     || !Array.isArray(value.external_references) || value.external_references.length > 20 || value.external_references.some(v => !text(v,500) || !v.trim())) fail('Görüş değerleri veya kayıt/kaynak atıfları geçersiz.')
   const availability = assessmentAvailability(packet, targetId)
-  for (const [key, available] of [['grounded_explanation', availability.explanation], ['model_selection', availability.model]] as const) {
+  for (const [key, available] of [['grounded_explanation', availability.explanation], ['model_selection', availability.model], ['model_draft', availability.draft]] as const) {
+    if (key === 'model_draft' && !available) continue
     if (!available && ![null, 'not_assessed', 'not_available'].includes(value[key] as null | string)) fail('Bu bölümde bulunmayan otomatik açıklama veya model seçimi puanlanamaz.')
     if (available && value[key] === 'not_available') fail('Bu bölümdeki mevcut çıktı yok olarak işaretlenemez; değerlendirilmedi seçeneğini kullanın.')
   }
@@ -162,6 +170,7 @@ export async function validateLocalReviewPacket(value: unknown, expectedCase?: C
     if (!object(a) || !exact(a,['result','result_content_sha256','targets']) || !validResult(a.result) || a.result_content_sha256 !== await contentDigest(a.result)
       || a.result.case_sha256 !== evidence.case_reference.case_sha256 || a.result.analysis_sha256 !== evidence.case_reference.analysis_sha256 || a.result.engine_sha256 !== evidence.case_reference.engine_sha256
       || !same(evidence.context,a.result.context) || !same(evidence.reference_materials,references(a.result)) || !same(a.targets,targets(a.result))) fail('Otomatik sonuç, gerekçe veya model kapsamı tutarsız.')
+    if (a.result.model_rationales && !await verifyDraftDigests(a.result.model_rationales, a.result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
     const expected = { main: evidence.submitted_inputs.main } as Inputs
     for (const [domain, v] of modules(a.result)) expected[domain] = asRow(v.input)
     if (!same(evidence.submitted_inputs,expected)) fail('Alan incelemesinin girdileri değiştirilmiş.')
@@ -199,6 +208,7 @@ export function localReviewProgress(packet: LocalReviewPacket) {
       && (!['supported','not_supported'].includes(assessment.operational_signal) || assessment.record_ids.length > 0)
       && (assessment.legal_relevance !== 'supported' || assessment.source_ids.length > 0 || assessment.external_references.length > 0)
       && (!available.explanation || assessment.grounded_explanation !== null) && (!available.model || assessment.model_selection !== null)
+      && (!available.draft || assessment.model_draft != null)
   }).length
   return { completed: complete, total: sections.length, fields_complete: complete === sections.length }
 }

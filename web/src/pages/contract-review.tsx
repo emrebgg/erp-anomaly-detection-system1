@@ -1,3 +1,4 @@
+import { ModelRationalePanel } from '@/components/model-rationale-panel'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
@@ -98,7 +99,7 @@ function Workspace({ initial, identity = 'blank' }: { initial?: ContractInput; i
       {input.contracts.map((c, i) => <section key={i} className="space-y-4 rounded-lg border p-4"><h2 className="text-lg font-semibold">Sözleşme {i + 1}</h2><ContractFields value={c} onChange={next => change({ ...input, contracts: input.contracts.map((old, index) => index === i ? next : old) })} />{input.contracts.length > 1 && <Button variant="ghost" size="sm" onClick={() => change({ ...input, contracts: input.contracts.filter((_, index) => index !== i) })}>Sözleşmeyi kaldır</Button>}</section>)}
       <Button variant="outline" size="sm" disabled={input.contracts.length >= 40} onClick={() => change({ ...input, contracts: [...input.contracts, blankContract()] })}>Sözleşme ekle</Button>
       <div className="flex flex-wrap justify-between gap-4"><label className="flex max-w-lg items-start gap-2 text-sm leading-6"><input type="checkbox" className="mt-1" checked={input.provider === 'ollama'} onChange={e => change({ ...input, provider: e.target.checked ? 'ollama' : 'template' })} />Yerel model dayanak ve belge önceliğini seçsin</label><Button disabled={busy || input.contracts.some(c => !c.id.trim() || !c.contract_date || !c.amount)} onClick={run}>{busy ? 'İnceleniyor…' : 'Sözleşmeyi incele'}</Button></div>
-    </fieldset> : <><Button variant="outline" onClick={() => setResult(undefined)}>Sözleşme verilerini düzenle</Button>{review && <ContractResults value={review} />}<LocalCaseActions result={result} title={input.contracts[0].id} savedId={savedId} onSaved={setSavedId} /></>}
+    </fieldset> : <><Button variant="outline" onClick={() => setResult(undefined)}>Sözleşme verilerini düzenle</Button>{review && <ContractResults value={review} />}<ModelRationalePanel key={`draft:${result.review_session_id ?? result.analysis_sha256}`} result={result} onUpdated={next => { setResult(next); setSavedId(undefined) }} /><LocalCaseActions result={result} title={input.contracts[0].id} savedId={savedId} onSaved={setSavedId} /></>}
     {error && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive">{error}</p>}
   </div>
 }

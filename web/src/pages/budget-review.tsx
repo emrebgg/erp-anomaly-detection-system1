@@ -1,3 +1,4 @@
+import { ModelRationalePanel } from '@/components/model-rationale-panel'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
@@ -103,6 +104,6 @@ function BudgetReviewForm({ requested }: { requested: string }) {
       <label className="flex items-start gap-2 text-sm leading-6"><input type="checkbox" checked={useModel} disabled={busy} onChange={e => setUseModel(e.target.checked)} className="mt-1" />Yerel model mevzuat dayanağını ve belge önceliğini seçsin</label><p className="text-xs leading-6 text-muted-foreground">Model kullanılamazsa kaynaklı gerekçe korunur. Her bulguda modelin kullanıldığı kapsam gösterilir.</p>
       <div className="flex flex-wrap gap-3"><Button disabled={busy || loading} onClick={start}>{busy ? 'İnceleniyor…' : 'İncelemeyi başlat'}</Button><Button variant="outline" disabled={busy} onClick={download}>Bu kayıtları JSON indir</Button></div>
     </section>}
-    {budget && result && <><BudgetResults key={budget.review_sha256} value={budget} /><LocalCaseActions key={budget.review_sha256} result={result} title={fileName || 'Yıllık alım incelemesi'} savedId={savedId} onSaved={setSavedId} /></>}
+    {budget && result && <><BudgetResults key={budget.review_sha256} value={budget} /><ModelRationalePanel key={`draft:${result.review_session_id ?? result.analysis_sha256}`} result={result} onUpdated={next => { setResult(next); setSavedId(undefined) }} /><LocalCaseActions key={budget.review_sha256} result={result} title={fileName || 'Yıllık alım incelemesi'} savedId={savedId} onSaved={setSavedId} /></>}
   </div>
 }

@@ -67,6 +67,7 @@ def printable(case):
             state='Tarih ve kapsam için seçili kaynak' if app['eligibility']=='candidate' and app['temporal_status']=='verified' else 'Tarih veya kapsam dayanağı tamamlanmadı'
             role='<br>Bu dayanağın durumu: '+esc(states[argument['state']]) if argument else ''
             body+=f'<p class="small"><b>{esc(s["law"])} · {esc(s["article"])}</b>{role}<br>{esc(state)}<br><a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["url"])}</a></p>'
+            body+='<ul class="small">'+''.join('<li>'+esc(reason)+'</li>' for reason in app['reasons'])+'</ul>'
             body+=f'<p><b>Bulgu–hüküm bağlantısı:</b> {esc(ref.get("connection","Bağlantı açıklaması kayıtta yok."))}</p>'
             if argument:
                 body+=f'<p><b>Hükmün koşulu · kaynak özeti:</b> {esc(argument["norm_paraphrase"])}</p>'
@@ -91,6 +92,9 @@ def printable(case):
     if budget:
         from procurement_budget.report import fragments
         parts+=fragments(budget)
+    if result.get('model_rationales'):
+        from procurement_reasoning.draft_report import fragments as draft_fragments
+        parts += draft_fragments(result)
     if not parts: parts=['<section><h2>İnceleme bulgusu oluşmadı</h2><p>Bu sonuç bütün işlemlerin hukuka uygun olduğunu göstermez. Kayıtların ve aktarımın tamlığı ayrıca değerlendirilmelidir.</p></section>']
     counts=[('İnceleme adayı',sum(f['status']=='review_candidate' for f in result['findings'])),('Kanıt eksik',sum(f['status']=='insufficient_evidence' for f in result['findings']))]
     if tender: counts=[(label,count+sum(e['status']==status for e in tender['entries'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]

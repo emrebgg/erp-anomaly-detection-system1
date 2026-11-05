@@ -143,6 +143,12 @@ def applicability(card, context, dates, corpus=None):
         if scope == 'exempt' or (card['scope'] == 'budget' and context.institution_type in ('private_hospital', 'private_company')):
             eligibility = 'out_of_scope'
             reasons.append('Bu düzenleme için kurum/işlem kapsamı dışında.')
+        elif card['scope'] in ('procurement', 'goods') and context.institution_type in ('private_hospital', 'private_company'):
+            # A scope checkbox and a free-text reference cannot resolve a
+            # conflicting legal status. Do not infer either public-law
+            # applicability or a blanket exemption from private legal form.
+            eligibility = 'unknown'
+            reasons.append('Kurum türü ile kamu ihale kapsamı beyanı birlikte doğrulanmalı. Özel kurum olarak bildirilen kayıtta tüzel kişilik, kamu kontrolü ve işlem rejimi açıklığa kavuşmadan bu hüküm uygulanabilir sayılmadı.')
         elif scope is not None and (scope == 'unknown' or not context.scope_reference):
             eligibility = 'unknown'
             reasons.append('Kapsam ve istisna değerlendirmesinin belge referansı eksik.')
