@@ -1,4 +1,6 @@
-# ERP ve hastane satın alma kayıtlarında anomali ve mevzuat incelemesi
+# ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi
+
+Projenin güncel kapsamı: satın alma kayıtlarını hazırlama; makine öğrenmesi, kural kontrolleri ve süreç madenciliğiyle inceleme adaylarını belirleme; kayıt ve hesaplamaları saklama; kurum, işlem türü ve tarihe göre uygun mevzuatı getirme; LLM ile kanıta dayalı açıklama hazırlama. Yetersiz bilgi açıkça belirtilir; anomali tek başına mevzuat ihlali sayılmaz. [Genel özet ve kabul ölçütleri](docs/PROJECT_SCOPE.md).
 
 **6 Kasım 2026 · çalışan sürüm 1.15.0:** Komisyon incelemesi açık ihale yanında belli istekliler arasında ihale ve pazarlık usulünü de açık beyanla kapsıyor. Ekran, Excel/JSON ve kapsam bilgisi birlikte güncellendi; yöntem değişiminde önceki belge alanları korunuyor. 156 ilgili test geçti. Paket ortamında 18 karma inceleme/rapor, temiz ZIP ve kullanıcı kaydının korunması doğrulandı. Son dört yerel taslak dahil dokuz gerçek çağrı kaydedildi; bu bağımsız hukuk doğruluğu ölçümü değildir. [Kanıtlar ve sınırlar](docs/PROCUREMENT_COMMITTEE_METHODS_2026-11-06.md), [Windows 1.15.0](output/releases/2026-11-06/methods/satinalma-inceleme-windows-x64-1.15.0.zip), [uygulama](http://127.0.0.1:8780). Hedef aktif. Aşağıdaki sürüm notları tarihsel.
 

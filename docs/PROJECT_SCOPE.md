@@ -1,0 +1,27 @@
+# ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi
+
+6 Kasım 2026. Kullanıcının son genel özeti, önceki kapsam ifadelerinin önündedir. Bu belge hedefi tanımlar; tamamlanmış özellik veya doğrulanmış başarı ilan etmez.
+
+## Genel özet
+
+Kurumsal kaynak planlama (ERP) sistemlerindeki satın alma kayıtları, olağan dışı işlemlerin incelenmesini sağlar. Ancak bu işlemleri belirlemek, nedenlerini ve nasıl önlenebileceklerini açıklamak için yeterli değildir. Bu projede, satın alma süreçleri için bir karar destek uygulaması geliştirilecektir. Uygulama, anomalileri belirleyecek ve ilgili mevzuata dayanarak açıklayacaktır.
+
+İlk aşamada satın alma kayıtları analize hazırlanacaktır. Makine öğrenmesi ve kural kontrolleriyle olağan dışı işlemler aranacaktır. Süreç madenciliğiyle işlem sıraları, tekrarlar ve bekleme süreleri incelenecektir. Belirlenen her bulgu, dayandığı kayıtlar ve hesaplamalarla birlikte saklanacaktır.
+
+Ardından kaynak getirme destekli üretim (RAG) yöntemiyle ilgili mevzuat maddeleri bulunacaktır. Bu maddelerin kuruma, işlem türüne ve işlem tarihine uygunluğu kontrol edilecektir. Büyük dil modeli (LLM), işlem kanıtlarını ve mevzuat maddelerini kullanarak açıklama hazırlayacaktır. Yeterli bilgi bulunmadığında bu durum belirtilecektir. Anomali bulunması tek başına mevzuat ihlali sayılmayacaktır.
+
+## Tamamlanmayı gösterecek kanıtlar
+
+| Gereksinim | Kabul için incelenecek kanıt |
+|---|---|
+| Kayıt hazırlama | Dosya aktarımı, alan/kimlik/para/tarih doğrulaması ve eksik veri davranışı |
+| ML ve kural kontrolleri | Ayrı model/kural kökenleri, kaynak kayıtlarına bağlı sonuç ve ölçüm sınırları |
+| Süreç madenciliği | Aynı süreç kimliği altında olay sırası, tekrar ve bekleme hesabı; eksik geçmiş ve kapsam sınırları |
+| Bulgu kanıtları | Saklanan kaynak kayıtları, hesaplamalar, sürüm kimlikleri; kayıt/yeniden açma/rapor tutarlılığı |
+| RAG | Sorguyla kaynak getirme, seçilen özgün hüküm parçaları, kaynak kimliği, kurum/işlem/tarih filtreleri; kapsam dışında çekimserlik |
+| LLM açıklaması | Gerçek model isteği/yanıtı, olgu–hüküm ilişkisi ve eksik bilgi açıklaması; model çalışmadığında açık durum |
+| Sonuç sınırı | Anomali, eksik kanıt ve hukuki ihlal kavramlarının ayrı tutulması |
+
+İş analisti onayından yazılım iyileştirme önerisi üretme, son özette yer almıyor; bu çalışma paketinin kabul koşulu değildir. Mevcut insan değerlendirmesi akışları korunur.
+
+Her tamamlanan değişiklik doğrulanıp ayrı, anlamlı bir commit ile kaydedilir. Mevcut deneylerin sonuçları ve açık doğrulama sınırları [güncel gereksinim–kanıt kaydında](PROCUREMENT_GOAL_REQUIREMENTS_2026-11-03.md) yer alır; tarihli araştırma belgeleri yeni özetin yerine geçmez.

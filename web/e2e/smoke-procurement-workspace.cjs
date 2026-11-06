@@ -18,7 +18,7 @@ async function main() {
     const knownResponse = await context.request.post(`${base}/api/procurement-legal/review`, { data: examples.find(e => e.id === 'public_signals').payload })
     assert.equal(knownResponse.status(), 200); const known = await knownResponse.json()
     await page.goto(`${base}/`)
-    await page.getByRole('heading', { name: 'Satın alma verileri ve sonuçlar', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi', exact: true }).waitFor()
     await page.getByTestId('procurement-home').waitFor()
     await page.getByRole('link', { name: 'Satın alma incelemesine geç', exact: true }).click()
     await page.getByRole('heading', { name: 'Satın alma incelemesi', exact: true }).waitFor()

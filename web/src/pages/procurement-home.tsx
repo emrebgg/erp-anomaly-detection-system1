@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useApi } from '@/hooks/use-api'
 import { isWorkspace, SOURCE_NAMES, type Workspace } from '@/lib/procurement-workspace'
+import { THESIS_TITLE } from '@/lib/thesis'
 
 const integer = (v: number) => v.toLocaleString('tr-TR')
 const percent = (v: number | null) => v === null ? 'Ölçülmedi' : `%${(v*100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -16,7 +17,7 @@ export function ProcurementHomePage() {
   const valid = state.data && isWorkspace(state.data)
   const checked = { ...state, data: valid && !state.error ? state.data : undefined, error: state.error ?? (state.data && !valid ? new Error('Veri ve deney özeti doğrulanamadı.') : undefined) }
   return <div className="mx-auto w-full max-w-6xl space-y-7">
-    <PageHeader title="Satın alma verileri ve sonuçlar" description="Veri kaynaklarını keşfedin, önceki model sonuçlarını görün ve bir kaydı incelemeye alın.">
+    <PageHeader title={THESIS_TITLE} description="Veri kaynaklarını keşfedin, önceki model sonuçlarını görün ve bir kaydı incelemeye alın.">
       <Button asChild className="bg-teal-800 text-white hover:bg-teal-900 dark:bg-teal-400 dark:text-teal-950"><Link to="/satin-alma-inceleme"><FileSearch />Satın alma incelemesine geç</Link></Button>
     </PageHeader>
     <Loadable state={checked} rows={6}>{data => {
