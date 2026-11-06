@@ -1,0 +1,61 @@
+{
+  "job_id": "0198bff644f241a794dd445815ca878f",
+  "requested_model": "gemini-3.8-flash-medium",
+  "observed_model": "gemini-3.8-flash-medium",
+  "status": "completed",
+  "result_status": "SUCCESS",
+  "exit_code": 0,
+  "findings": [
+    {
+      "id": 1,
+      "claim": "Missing inspection date causes runtime TypeError",
+      "disposition": "rejected",
+      "reason": "Earlier applicability gate rejects empty dates; actual existing test and fresh reproduction return insufficient_evidence without a crash."
+    },
+    {
+      "id": 2,
+      "claim": "Zero appointed members loses evidence",
+      "disposition": "partly rejected, wording improved",
+      "reason": "Zero is retained in facts and formation is a candidate. Attendance cannot compare a zero-member commission; insufficient_evidence remains correct. New wording distinguishes reported zero from missing."
+    },
+    {
+      "id": 3,
+      "claim": "Generic temporal gate masks missing-date/transition diagnostics",
+      "disposition": "accepted as a diagnostic improvement",
+      "reason": "Specific missing inspection date and pre-2005 notice messages added behind the institution scope gate; no extra legal permission."
+    }
+  ],
+  "fresh_reproductions": [
+    {
+      "case": "missing-inspection",
+      "states": {
+        "invoice_repeat": "insufficient_evidence",
+        "payment_repeat": "insufficient_evidence",
+        "acceptance_before_payment": "insufficient_evidence",
+        "split_purchase": "insufficient_evidence",
+        "direct_22d_limit": "insufficient_evidence",
+        "direct_documents": "insufficient_evidence",
+        "goods_committee_formation": "no_signal",
+        "goods_committee_attendance": "insufficient_evidence"
+      },
+      "crashed": false,
+      "zero_fact_preserved": false
+    },
+    {
+      "case": "zero-members",
+      "states": {
+        "invoice_repeat": "insufficient_evidence",
+        "payment_repeat": "insufficient_evidence",
+        "acceptance_before_payment": "insufficient_evidence",
+        "split_purchase": "insufficient_evidence",
+        "direct_22d_limit": "insufficient_evidence",
+        "direct_documents": "insufficient_evidence",
+        "goods_committee_formation": "review_candidate",
+        "goods_committee_attendance": "insufficient_evidence"
+      },
+      "crashed": false,
+      "zero_fact_preserved": true
+    }
+  ],
+  "additional_parent_finding": "Notice-before-appointment requirement is absent from selected norms; explicit chronology counterexample was incorrectly excluded."
+}

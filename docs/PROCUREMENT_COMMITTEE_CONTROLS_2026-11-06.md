@@ -4,6 +4,8 @@
 
 **Ek inceleme:** İlk aday pakette, görevlendirmenin duyurudan önce olması otomatik tutarsızlık sayılmıştı. Seçili hükümler bu genel sırayı koymadığı için bu ek koşul kaldırıldı. Duyuru tarihi geçiş kuralını seçmeye devam eder; bu değişiklik her önceki görevlendirmenin hukuken geçerli olduğunu söylemez. Eksik muayene tarihi, eski kurala bırakılan duyuru ve açık sıfır üye bildirimi için ayrı açıklamalar eklendi. Aşağıdaki 84 test ve iki model çağrısı ilk adayı belgeleyen tarihsel kanıttır; son adayın denetimleri ayrıca kaydedilir.
 
+**Düzeltilmiş aday:** `11cf683` düzeltmesinde 89 odak test geçti. Duyurudan önceki görevlendirme karşı örneği iki gerçek API taslağı ve son pakette bir gerçek ekran üretimiyle sınandı; üçü de atıf/biçim denetimini geçti. Önceki iki çağrıyla birlikte beş gerçek çağrı kaydı vardır; bağımsız anlam/hukuk doğruluğu puanı yoktur. Son paketin kendi Python ortamında 14 karma inceleme, iki özgün 1.13.0 ayrı tıbbi koşul vakası dahil, aynı sonuç/not/durumla geri yüklendi. Ekran kaydı ve raporu açıldı; 390 pikselde taşma görülmedi. İlk aday ve ham kanıtları korunur. [Düzeltilmiş aday kanıtları](benchmarks/committee_controls_v2/manifest.json). Geniş ilk aday testi hâlâ sürmektedir; tek temiz nihai geniş koşu iddiası kurulmaz.
+
 ## Davranış ve sınırlar
 
 Kabul miktarının ödenen miktarla eşleşmesi, muayenenin yetkili komisyonla yapılmış olduğunu göstermez. Her teslim/kabul kaydı için isteğe bağlı iki kontrol eklendi:
