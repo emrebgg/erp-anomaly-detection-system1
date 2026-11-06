@@ -1,5 +1,7 @@
 # İşlem kapsamıyla sorgudan mevzuat getirme
 
+**Aynı günün sonraki adımı:** Seçili bulgularda kaynak getirme, yerel LLM açıklamasına ve kayıt/rapor/yedeğe bağlandı. [1.16.0 geliştirme kanıtları](PROCUREMENT_RAG_RATIONALES_2026-11-06.md). Aşağıdaki “devam eden iş” bölümü ilk getirim commit'inin tarihli durumudur.
+
 6 Kasım 2026. [Güncel proje özetinin](PROJECT_SCOPE.md) kaynak getirme adımı için geliştirme kodu eklendi. Bu belge yeni Windows paketi, bütün RAG–LLM zincirinin tamamlanması veya bağımsız hukuk doğruluğu ilanı değildir.
 
 ## Davranış
