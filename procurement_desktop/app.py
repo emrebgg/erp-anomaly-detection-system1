@@ -109,6 +109,7 @@ class SaveCase(BaseModel):
     expected_payment_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
     expected_budget_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
     expected_model_rationales_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
+    expected_rag_rationales_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
 
 
 class RestoreConfirm(BaseModel):
@@ -132,6 +133,8 @@ def create_app(root=None, folder=None, stop_callback=None):
     from procurement_budget.api import register as register_budgets
     register_budgets(app,sessions,lock,local_model_client)
     from .draft_api import register as register_drafts
+    from procurement_rag.local_api import register as register_rag
+    register_rag(app,sessions,lock,local_model_client)
     register_drafts(app,sessions,lock,local_model_client)
     app.add_middleware(LocalBoundary)
     app.add_middleware(BodyLimit)
@@ -284,6 +287,9 @@ def create_app(root=None, folder=None, stop_callback=None):
         drafts = snapshot['result'].get('model_rationales')
         if (drafts['bundle_sha256'] if drafts else None) != body.expected_model_rationales_sha256:
             raise HTTPException(409,'Model gerekçesinin kimliği bu oturumla eşleşmedi.')
+        rag = snapshot['result'].get('rag_rationales')
+        if (rag['bundle_sha256'] if rag else None) != body.expected_rag_rationales_sha256:
+            raise HTTPException(409,'RAG açıklamasının kimliği bu oturumla eşleşmedi.')
         if 'tender_review' in snapshot['result'] and snapshot['result']['tender_review']['review_sha256']!=body.expected_tender_sha256:
             raise HTTPException(409,'İhale incelemesinin kimliği bu oturumla eşleşmedi.')
         if 'contract_review' in snapshot['result'] and snapshot['result']['contract_review']['review_sha256']!=body.expected_contract_sha256:

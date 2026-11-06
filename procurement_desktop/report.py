@@ -95,6 +95,9 @@ def printable(case):
     if result.get('model_rationales'):
         from procurement_reasoning.draft_report import fragments as draft_fragments
         parts += draft_fragments(result)
+    if result.get('rag_rationales'):
+        from procurement_rag.report import fragments as rag_fragments
+        parts += rag_fragments(result)
     if not parts: parts=['<section><h2>İnceleme bulgusu oluşmadı</h2><p>Bu sonuç bütün işlemlerin hukuka uygun olduğunu göstermez. Kayıtların ve aktarımın tamlığı ayrıca değerlendirilmelidir.</p></section>']
     counts=[('İnceleme adayı',sum(f['status']=='review_candidate' for f in result['findings'])),('Kanıt eksik',sum(f['status']=='insufficient_evidence' for f in result['findings']))]
     if tender: counts=[(label,count+sum(e['status']==status for e in tender['entries'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]

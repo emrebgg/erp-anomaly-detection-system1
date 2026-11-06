@@ -299,6 +299,9 @@ def validate_saved_result(result, *, modules_verified=False):
     if not modules_verified and 'model_rationales' in result:
         from procurement_reasoning.drafts import validate_bundle
         validate_bundle(result['model_rationales'], result)
+    if not modules_verified and 'rag_rationales' in result:
+        from procurement_rag.rationales import validate_bundle as validate_rag
+        validate_rag(result['rag_rationales'], result)
     def string(value):
         if not isinstance(value,str) or len(value)>20000: raise ValueError('backup_text')
     for key in ('analysis_sha256','engine_sha256'):

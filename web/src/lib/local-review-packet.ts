@@ -9,6 +9,7 @@ import { parseExpertJSON, istanbulToday } from '@/lib/procurement-expert-review'
 import { isCaseDetail, uuid, type CaseDetail } from '@/lib/local-workspace'
 import { modelSelected, type GenerationValue } from '@/lib/generation'
 import { verifyDraftDigests } from '@/lib/model-rationales'
+import { verifyRagDigests } from '@/lib/rag-rationales'
 
 type Row = Record<string, unknown>
 export type ReviewMode = 'records_only' | 'reasoning_review'
@@ -100,6 +101,7 @@ export async function makeLocalReviewPacket(data: CaseDetail, mode: ReviewMode):
   if (!isCaseDetail(data) || !['records_only', 'reasoning_review'].includes(mode)) fail('Kayıtlı inceleme doğrulanamadı.')
   const frozen = structuredClone(data); const result = frozen.snapshot.result; const inputs = submittedInputs(frozen)
   if (result.model_rationales && !await verifyDraftDigests(result.model_rationales, result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
+  if (result.rag_rationales) await verifyRagDigests(result.rag_rationales, result)
   const evidence: Evidence = { case_reference: { saved_case_id: frozen.id, case_sha256: result.case_sha256, analysis_sha256: result.analysis_sha256,
     engine_sha256: result.engine_sha256, snapshot_sha256: frozen.snapshot_sha256, source_app_version: frozen.snapshot.app_version }, context: asRow(result.context),
     submitted_inputs: inputs, records: records(inputs), reference_materials: references(result), data_completeness_independently_verified: false }
@@ -123,7 +125,8 @@ export function localReviewJSON(packet: LocalReviewPacket): string {
 }
 export function assessmentAvailability(packet: LocalReviewPacket, targetId = 'case') {
   const entries = targetId === 'case' ? packet.analysis?.targets ?? [] : packet.analysis?.targets.filter(t => t.id === targetId) ?? []
-  const draft = packet.analysis?.result.model_rationales?.attempts.some(a => a.mode === 'llm_draft' && (targetId === 'case' || `${a.section}:${a.finding_id}` === targetId)) ?? false
+  const draft = (packet.analysis?.result.model_rationales?.attempts.some(a => a.mode === 'llm_draft' && (targetId === 'case' || `${a.section}:${a.finding_id}` === targetId)) ?? false)
+    || (packet.analysis?.result.rag_rationales?.attempts.some(a => a.status === 'llm_draft' && (targetId === 'case' || `main:${a.finding_id}` === targetId)) ?? false)
   return { explanation: entries.length > 0, model: entries.some(t => t.model_selection_available), draft, roles: [...new Set(entries.filter(t => t.model_selection_available).map(t => t.model_role))] }
 }
 function validInputs(value: unknown): value is Inputs {
@@ -171,6 +174,7 @@ export async function validateLocalReviewPacket(value: unknown, expectedCase?: C
       || a.result.case_sha256 !== evidence.case_reference.case_sha256 || a.result.analysis_sha256 !== evidence.case_reference.analysis_sha256 || a.result.engine_sha256 !== evidence.case_reference.engine_sha256
       || !same(evidence.context,a.result.context) || !same(evidence.reference_materials,references(a.result)) || !same(a.targets,targets(a.result))) fail('Otomatik sonuç, gerekçe veya model kapsamı tutarsız.')
     if (a.result.model_rationales && !await verifyDraftDigests(a.result.model_rationales, a.result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
+    if (a.result.rag_rationales) await verifyRagDigests(a.result.rag_rationales, a.result)
     const expected = { main: evidence.submitted_inputs.main } as Inputs
     for (const [domain, v] of modules(a.result)) expected[domain] = asRow(v.input)
     if (!same(evidence.submitted_inputs,expected)) fail('Alan incelemesinin girdileri değiştirilmiş.')
