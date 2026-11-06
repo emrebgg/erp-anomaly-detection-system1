@@ -205,6 +205,7 @@ def test_api_save_report_backup_restore_and_foreign_finding_rejection(tmp_path, 
         assert reopened['snapshot']['result']['rag_rationales'] == current['rag_rationales']
         report = client.get('/api/operator/cases/'+case['id']+'/report')
         assert report.status_code == 200 and 'RAG ile' in report.text and 'Olgunun açıklaması' in report.text
+        assert 'Temel kural gerekçesi' in report.text and 'Ayrı RAG bölümünde 1 bulguda' in report.text
         backup = client.get('/api/operator/backup').content
     with TestClient(create_app(folder=tmp_path/'target')) as client:
         preview = client.post('/api/operator/backup/preview', files={'file': ('backup.json.gz', backup, 'application/gzip')})

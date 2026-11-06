@@ -115,7 +115,12 @@ def printable(case):
           else 'Bu kayıt önceki gerekçe sürümündendir; yeni mevzuat gerekçesi için kayıtları yeniden inceleyin.' if not dossier
           else 'Yerel model bazı bulgularda seçim yaptı; kullanılan kapsam aşağıda gösteriliyor.' if any(v and v.get('mode')=='llm_partial' for v in (dossier,tender,contract,budget))
           else 'Yerel model dayanak ve belge önceliği seçti.' if dossier['mode']=='llm_selection' or tender and tender['mode']=='llm_selection' or contract and contract['mode']=='llm_selection' or budget and budget['mode']=='llm_selection'
-          else 'Gerekçe hesaplanan olgu ve kaynaklardan LLM çağrılmadan hazırlandı; LLM seçimi doğrulanmış sayılmadı.')
+          else 'Temel kural gerekçesi hesaplanan olgu ve kaynaklardan LLM çağrılmadan hazırlandı; LLM seçimi doğrulanmış sayılmadı.')
+    if result.get('rag_rationales'):
+        from procurement_rag.rationales import latest
+        rows=result['rag_rationales']['attempts']
+        drafts=sum(row['status']=='llm_draft' for row in latest(result['rag_rationales']))
+        mode+=f" Ayrı RAG bölümünde {drafts} bulguda kabul edilmiş model taslağı gösteriliyor; kayıtlı LLM isteği denemesi: {sum(row['attempts'] for row in rows)}."
     generation_summaries=''.join(report_summary(v) for v in (dossier,tender,contract,payment,budget) if v)
     html=f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{esc(case['title'])} · Ön inceleme raporu</title><style nonce="{nonce}">
