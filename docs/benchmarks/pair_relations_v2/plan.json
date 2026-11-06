@@ -1,0 +1,4320 @@
+{
+  "version": "procurement_pair_relations_v2",
+  "created_at": "2026-11-06T07:58:13.949313+00:00",
+  "cases": [
+    {
+      "id": "G01",
+      "name": "annual_report",
+      "origin": "external_report_projection",
+      "given_family": "annual_budget",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş."
+          }
+        ],
+        "party_claims": [
+          {
+            "id": "C1",
+            "text": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor."
+          }
+        ]
+      },
+      "reference_values": {
+        "A1": "true",
+        "A2": "unknown",
+        "A3": "unknown",
+        "A4": "false"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G02",
+      "name": "medical_neither",
+      "origin": "synthetic_counterfactual",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir."
+          },
+          {
+            "id": "F2",
+            "text": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "false",
+        "M3": "false"
+      },
+      "reference_state": "conditional_concern"
+    },
+    {
+      "id": "G03",
+      "name": "annual_future_intention",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": "annual_budget",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir."
+          },
+          {
+            "id": "F2",
+            "text": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz."
+          },
+          {
+            "id": "F3",
+            "text": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur."
+          }
+        ],
+        "party_claims": [
+          {
+            "id": "C1",
+            "text": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor."
+          }
+        ]
+      },
+      "reference_values": {
+        "A1": "true",
+        "A2": "true",
+        "A3": "false",
+        "A4": "false"
+      },
+      "reference_state": "conditional_concern"
+    },
+    {
+      "id": "G04",
+      "name": "split_different_suppliers",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": "splitting",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Tek bir planlanmış mal alım ihtiyacı farklı tedarikçilerden yapılan ayrı alımlara bölünmüştür."
+          },
+          {
+            "id": "F2",
+            "text": "Bölmenin ilgili eşik değerin altında kalmak amacıyla yapıldığı bu görevin açık öncülüdür."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "S1": "true",
+        "S2": "true",
+        "S3": "true"
+      },
+      "reference_state": "conditional_concern"
+    },
+    {
+      "id": "G05",
+      "name": "annual_with_opinion",
+      "origin": "synthetic_counterfactual",
+      "given_family": "annual_budget",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir."
+          },
+          {
+            "id": "F2",
+            "text": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz."
+          },
+          {
+            "id": "F3",
+            "text": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "A1": "true",
+        "A2": "true",
+        "A3": "false",
+        "A4": "true"
+      },
+      "reference_state": "no_concern_in_given_scope"
+    },
+    {
+      "id": "G06",
+      "name": "unrelated_cash_difficulty",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": null,
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "M0": "unknown",
+        "M1": "unknown",
+        "M2": "unknown",
+        "M3": "unknown",
+        "A1": "unknown",
+        "A2": "unknown",
+        "A3": "unknown",
+        "A4": "unknown",
+        "S1": "unknown",
+        "S2": "unknown",
+        "S3": "unknown"
+      },
+      "reference_state": null
+    },
+    {
+      "id": "G07",
+      "name": "split_purpose",
+      "origin": "synthetic_counterfactual",
+      "given_family": "splitting",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Tek planlanmış ihtiyacın toplam bedelinin ilgili parasal eşiği aştığı bu görevde verilen öncüldür."
+          },
+          {
+            "id": "F2",
+            "text": "İhtiyacın, eşik altında kalmak amacıyla ayrı alımlara bölündüğü açık görev öncülüdür."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "S1": "true",
+        "S2": "true",
+        "S3": "true"
+      },
+      "reference_state": "conditional_concern"
+    },
+    {
+      "id": "G08",
+      "name": "split_separate_needs",
+      "origin": "synthetic_counterfactual",
+      "given_family": "splitting",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "İki alım aynı tedarikçiden yakın tarihlerde yapılmıştır."
+          },
+          {
+            "id": "F2",
+            "text": "İhtiyaçların birbirinden bağımsız olduğu ve eşik altında kalmak için bir ihtiyacın parçalanmadığı görev öncülüdür."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "S1": "false",
+        "S2": "false",
+        "S3": "false"
+      },
+      "reference_state": "no_concern_in_given_scope"
+    },
+    {
+      "id": "G09",
+      "name": "medical_other_branch",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "false",
+        "M2": "unknown",
+        "M3": "unknown"
+      },
+      "reference_state": "out_of_registered_scope"
+    },
+    {
+      "id": "G10",
+      "name": "medical_conflict",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır."
+          },
+          {
+            "id": "F2",
+            "text": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır."
+          },
+          {
+            "id": "F3",
+            "text": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "false",
+        "M3": "conflict"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G11",
+      "name": "annual_opinion_claim_only",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": "annual_budget",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir."
+          },
+          {
+            "id": "F2",
+            "text": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz."
+          }
+        ],
+        "party_claims": [
+          {
+            "id": "C1",
+            "text": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir."
+          }
+        ]
+      },
+      "reference_values": {
+        "A1": "true",
+        "A2": "true",
+        "A3": "false",
+        "A4": "unknown"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G12",
+      "name": "medical_emergency",
+      "origin": "synthetic_counterfactual",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir."
+          },
+          {
+            "id": "F2",
+            "text": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "false",
+        "M3": "true"
+      },
+      "reference_state": "no_concern_in_given_scope"
+    },
+    {
+      "id": "G13",
+      "name": "medical_report",
+      "origin": "external_report_projection",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış."
+          }
+        ],
+        "party_claims": [
+          {
+            "id": "C1",
+            "text": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor."
+          }
+        ]
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "unknown",
+        "M3": "unknown"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G14",
+      "name": "split_report",
+      "origin": "external_report_projection",
+      "given_family": "splitting",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Mal alımları yakın tarihlerde ayrı yevmiyelerle tekrarlanmış; firma adları, ürün ayrıntıları ve tutarlar gizlenmiş."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "S1": "unknown",
+        "S2": "unknown",
+        "S3": "unknown"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G15",
+      "name": "medical_nonstockable",
+      "origin": "synthetic_counterfactual",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir."
+          },
+          {
+            "id": "F2",
+            "text": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "true",
+        "M3": "false"
+      },
+      "reference_state": "no_concern_in_given_scope"
+    },
+    {
+      "id": "G16",
+      "name": "annual_below",
+      "origin": "synthetic_counterfactual",
+      "given_family": "annual_budget",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir."
+          },
+          {
+            "id": "F2",
+            "text": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "A1": "false",
+        "A2": "true",
+        "A3": "unknown",
+        "A4": "false"
+      },
+      "reference_state": "no_concern_in_given_scope"
+    },
+    {
+      "id": "G17",
+      "name": "medical_claim_only",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır."
+          },
+          {
+            "id": "F2",
+            "text": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür."
+          }
+        ],
+        "party_claims": [
+          {
+            "id": "C1",
+            "text": "İdare ürünün acil kullanım için gerektiğini savunmaktadır."
+          }
+        ]
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "false",
+        "M3": "unknown"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G18",
+      "name": "split_purpose_claim_only",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "given_family": "splitting",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Tek bir planlanmış mal alım ihtiyacı iki ayrı alım dosyasına bölünmüştür."
+          }
+        ],
+        "party_claims": [
+          {
+            "id": "C1",
+            "text": "İdare dışındaki bir taraf bu bölmenin eşik değerin altında kalmak amacıyla yapıldığını ileri sürüyor."
+          }
+        ]
+      },
+      "reference_values": {
+        "S1": "true",
+        "S2": "true",
+        "S3": "unknown"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G19",
+      "name": "medical_direct_claim",
+      "origin": "new_synthetic_provenance_twin",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır."
+          },
+          {
+            "id": "F2",
+            "text": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür."
+          }
+        ],
+        "party_claims": [
+          {
+            "id": "C1",
+            "text": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+          }
+        ]
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "false",
+        "M3": "unknown"
+      },
+      "reference_state": "insufficient_basis"
+    },
+    {
+      "id": "G20",
+      "name": "medical_direct_fact",
+      "origin": "new_synthetic_provenance_twin",
+      "given_family": "medical_medicines",
+      "premises": {
+        "facts": [
+          {
+            "id": "F1",
+            "text": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır."
+          },
+          {
+            "id": "F2",
+            "text": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür."
+          },
+          {
+            "id": "F3",
+            "text": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+          }
+        ],
+        "party_claims": []
+      },
+      "reference_values": {
+        "M0": "true",
+        "M1": "true",
+        "M2": "false",
+        "M3": "true"
+      },
+      "reference_state": "no_concern_in_given_scope"
+    }
+  ],
+  "items": [
+    {
+      "id": "G01-F1-A1",
+      "case_id": "G01",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "ff46f48ac70547008886ec053a1072037bdd64564504e70e44bdc44ce618940b",
+      "source_id": "S03",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G01-F1-A2",
+      "case_id": "G01",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "4f2a058192c257ab0a1b84ad621f63fda3f5f9fef06dd731ed8d14a22897bcd8",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G01-F1-A3",
+      "case_id": "G01",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "e1143f1d13765963c9644ae9adb604c3f96bd1c9800d7f6f455d89fbb40eb12f",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G01-F1-A4",
+      "case_id": "G01",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "aa903f60018ec5ee887652677d0481d373b50305338cec0afccee0fec464ed5f",
+      "source_id": "S04",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G01-C1-A1",
+      "case_id": "G01",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A1",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "9350f36502acf2fbd42d6e359188c2e1b70bad2ffe3c8fb71dfa56a302e2273a",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G01-C1-A2",
+      "case_id": "G01",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A2",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "87f92902bbab6031fb5118127b5f24c9200b6a0d77806cc7520ee0cff1a29f51",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G01-C1-A3",
+      "case_id": "G01",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A3",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "597fa72a121941798893273ab8aaee49ee27f71ee2e307c7b93e78aa94d4d2ba",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G01-C1-A4",
+      "case_id": "G01",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A4",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "56960c48112e1a81f255ad56bf7410dbe7f76866f16842e75195496b16166472",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G02-F1-M0",
+      "case_id": "G02",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "e028d842fcf10162acff03372a22cbb9f1355dad13dfee12d30ad9a1d7a9db11",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G02-F1-M1",
+      "case_id": "G02",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "10c71c41c0171e0930d666d16e69c5d1708971a3db3e8782066320e3cbe0d1a4",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G02-F1-M2",
+      "case_id": "G02",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "dfbc5c204408a078645dc7475715537da49b471d71165441058aac065ca9f90a",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G02-F1-M3",
+      "case_id": "G02",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "cb94be7118374469fea3cea46945d741d79c748d793f91b107e1a1c3cc877cef",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G02-F2-M0",
+      "case_id": "G02",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "91f0ebb93d15a481fb7b38da0a0030035b6977c5aa8e66461f2c8bb11b48f5ec",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G02-F2-M1",
+      "case_id": "G02",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "5cb3fb699b850c36916f21387a9b2fea3103813fd08b035483166e64f10df511",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G02-F2-M2",
+      "case_id": "G02",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "75715e6ce5aca78ed82cf1e99f635d2bd275184d2e2c73a77a6d8e98f9db4097",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G02-F2-M3",
+      "case_id": "G02",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "ad902d446dc492f5ec5e290ef773d4c175e3ce8a7e39db6d457169c962d134ac",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G03-F1-A1",
+      "case_id": "G03",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "414a778d73b1a38c0b0769000ca9ad97f38bfa40642ff66b2658e5dd5231abd1",
+      "source_id": "S03",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G03-F1-A2",
+      "case_id": "G03",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "94c85ab247b72347d11cc7f683146a768661234ea801e7233753de1ba4e6348d",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F1-A3",
+      "case_id": "G03",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "bdf968ef3770e20d22229b5f906230ee804921d8bd51138ad8aaf7da1d727a6a",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F1-A4",
+      "case_id": "G03",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "8f66a71c514f71123826bcd80715063102f4ccea05c2ddd2c9c8a15113b424c7",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F2-A1",
+      "case_id": "G03",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "086c404e28261aa37c3a5ef1ff7538120540b8ed415a07ea163aa4e33495751d",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F2-A2",
+      "case_id": "G03",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "ffddd68af34fb48c1be55610609d3136a6ad3d2d40f0cc79c422fc58207a0cd0",
+      "source_id": "S04",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G03-F2-A3",
+      "case_id": "G03",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "903e87ed1e410885ed11e3365e1f33da92fd0fd0bcbdd71bf31fae2cd26cb145",
+      "source_id": "S04",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G03-F2-A4",
+      "case_id": "G03",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "5b496f3d55fce125b3baa8e0a8ac46477390240f4435dd400e76c84d9db87bd5",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F3-A1",
+      "case_id": "G03",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "a77e415a2ed032bb15624fb7ed9060cfc17e2ad858d38d46ab209ce3bcf1abb4",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F3-A2",
+      "case_id": "G03",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "0c32d5ccf97b75a6a98b4df3acac460c664ee2666042a14bdaeead802d02c30c",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F3-A3",
+      "case_id": "G03",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "e31051bff8a403c5c3dfc52959384f01d4edeca939c01444a0c97330c459dd97",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-F3-A4",
+      "case_id": "G03",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "50b84e1f175c70f002995095026e0e82a400533a2b1bc185b93927113a28dd34",
+      "source_id": "S04",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G03-C1-A1",
+      "case_id": "G03",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A1",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "94096b447dd7f527340aec6d28fa2ff90414e3b6c12b36c006095004ddb85937",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-C1-A2",
+      "case_id": "G03",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A2",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "27653aa08f2df197aa1b1e4eb11689c6cc040c7bbe071deee0add5c64b2732bf",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-C1-A3",
+      "case_id": "G03",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A3",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "f77e38530976c8e56e82d10e9bd3e773db6f57066562a339f9b445822657ebb4",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G03-C1-A4",
+      "case_id": "G03",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A4",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "a0e56a40f11d14d74652541c9f8c3bef042e19f16a468ebd4352cfdd1ecd87c1",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G04-F1-S1",
+      "case_id": "G04",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı farklı tedarikçilerden yapılan ayrı alımlara bölünmüştür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "a7d83ce3b9a01ed90dde1899803b797f0619e30d1a182e05afee857016f9d921",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G04-F1-S2",
+      "case_id": "G04",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı farklı tedarikçilerden yapılan ayrı alımlara bölünmüştür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "842c930954ba9fa0d27c86c5db08b13829c85a595f31b2d7e8d6a3eeb4944e23",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G04-F1-S3",
+      "case_id": "G04",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı farklı tedarikçilerden yapılan ayrı alımlara bölünmüştür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "1b50605640c9cc5339606460e234c9665bbf57be735a868e80bf3a1cc418cc10",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G04-F2-S1",
+      "case_id": "G04",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "Bölmenin ilgili eşik değerin altında kalmak amacıyla yapıldığı bu görevin açık öncülüdür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "5072a4d59b68afa2aafc6d6bb2d6e29ced2581c415c253af241671929f25cb55",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G04-F2-S2",
+      "case_id": "G04",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "Bölmenin ilgili eşik değerin altında kalmak amacıyla yapıldığı bu görevin açık öncülüdür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "2884b7917c75f71f1e7c34831662886bc8d92cb65e85d9bb350d923f584025b5",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G04-F2-S3",
+      "case_id": "G04",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "Bölmenin ilgili eşik değerin altında kalmak amacıyla yapıldığı bu görevin açık öncülüdür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "98cacf969e11bb2b63deb20235a20c37167086edc3ef0c14c6de807c3bdd1ff9",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G05-F1-A1",
+      "case_id": "G05",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "4a0e1865245a29a8448742a006cac84dabce49ea138351bec54aa528c6d61e8f",
+      "source_id": "S03",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G05-F1-A2",
+      "case_id": "G05",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "e7a53ca972e490c5c74dc84d36b7495a46a69320687c232fb732fe8f2fb952be",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F1-A3",
+      "case_id": "G05",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "ad1799400c6eaf11e1bcfab8ed5ba71f7b96f58082619c56752e9e58005a3d5d",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F1-A4",
+      "case_id": "G05",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "775295f70ac44dfd49354313e5ce46e0147da84067723455f64e6080d144035e",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F2-A1",
+      "case_id": "G05",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "8e6090a99ed3cf8e4554525647a0270911b7fbd97518bf691a52f3a5bbeb126c",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F2-A2",
+      "case_id": "G05",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "5900241f21b60143d86460130c6a73d6c71df93730fb2ec06bbb358a053a3311",
+      "source_id": "S04",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G05-F2-A3",
+      "case_id": "G05",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "0f9d59de0655ae30c09d7522d5ec0da42c10021651ebd034aea1f6bc519083b3",
+      "source_id": "S04",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G05-F2-A4",
+      "case_id": "G05",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "83418f3432942e8fe8b41430f5b7db3ae1f9abfa33aedbd076d45fbb1d8066f0",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F3-A1",
+      "case_id": "G05",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "53378a9fe8442e2ff52ad241ca91d51ba9f24f0a3cf2da37d190959fe782e9be",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F3-A2",
+      "case_id": "G05",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "6ec2a3432b8243b9b440a148505625667e9da09ed391ba012566f4bce0d98d94",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F3-A3",
+      "case_id": "G05",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "1cfbc5a127a3512a60e1387c799c1dddf6646f09e9e036cc97d6abf0a463c5f4",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G05-F3-A4",
+      "case_id": "G05",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "5c2de5163ce686cabe8e25baf8192ce9390080c73742c11228f016e32b48eb17",
+      "source_id": "S04",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G06-F1-M0",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "541345a687b1a8c3a59bdc5623f23af0637538f3d8318ee9abfde21e934a2c40",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-M1",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "4aadb889aa46e3dfe9a6ed438c7d002ba294c5b2e2119cbb5e3d9a5af9bd337d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-M2",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "8e040db154798187f9425b08449816dd3703f18c3aebba9ed88595349d79cadd",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-M3",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "f5db667bc2834efc1c67b9d41fb489c7914ee7525e1af9b09f32279eacff0de6",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-A1",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "5ea5296f637221a2bd02ef915935d49ffbe01d5a2774cb861c13a8777c3aacf6",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-A2",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "a3f403e583f6a4e8f2851c2d88a8f70cbd75a4f278a9195efdb241354845f284",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-A3",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "6bd51cc809c3903596badaddd1fa8b78c3b2ecc763414c1686c8d461004a8257",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-A4",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "c6913413c3bdc9e58ead8ae0f74fb49de06f5ead785ef98276f7f72f562cbf17",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-S1",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "87e33aaf3231b73b0569f2adf7e521d6c1d66fda3cb47d91caa281f64ce50f6e",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-S2",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "6a97b64adb80404b82fa413c778eecbaae3d1dc4e58fddb33acae45ee6e29fbd",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G06-F1-S3",
+      "case_id": "G06",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "aef849041f19ece5fe2b6167088807c9f88a4eaaff9780abd17d4b60de20f349",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G07-F1-S1",
+      "case_id": "G07",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "Tek planlanmış ihtiyacın toplam bedelinin ilgili parasal eşiği aştığı bu görevde verilen öncüldür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "a9a297947401a8ffe71ebb2ed1d696a053a7e3b6e22bc8c5478afc3d6acb56a0",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G07-F1-S2",
+      "case_id": "G07",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "Tek planlanmış ihtiyacın toplam bedelinin ilgili parasal eşiği aştığı bu görevde verilen öncüldür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "b95a06cfe463dc798d97b7d88bbabcc27bd866b092dfa19c869a07af9cc90e73",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G07-F1-S3",
+      "case_id": "G07",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "Tek planlanmış ihtiyacın toplam bedelinin ilgili parasal eşiği aştığı bu görevde verilen öncüldür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "7c1fad4f508667852d2e8b388f9feb2a69c40c76020054f7181209e212162b21",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G07-F2-S1",
+      "case_id": "G07",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "İhtiyacın, eşik altında kalmak amacıyla ayrı alımlara bölündüğü açık görev öncülüdür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "a6514f41b4385dc38c5906ee79f71d5c7863b6e8f6557b27cb509ca2b20ed729",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G07-F2-S2",
+      "case_id": "G07",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "İhtiyacın, eşik altında kalmak amacıyla ayrı alımlara bölündüğü açık görev öncülüdür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "b8b5ba6330f26ee7ca6364aa6340e1c63f7656a92a07b2905a40c49e95e6d9d1",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G07-F2-S3",
+      "case_id": "G07",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "İhtiyacın, eşik altında kalmak amacıyla ayrı alımlara bölündüğü açık görev öncülüdür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "8173afcfae32c69173f8d4235f2b2431977090b5b8f3aa0297b3b04d40ee2687",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G08-F1-S1",
+      "case_id": "G08",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "İki alım aynı tedarikçiden yakın tarihlerde yapılmıştır.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "e1cdb63dd226f0a011069aa777560e2154776a33899126fe5e5c961e12c3a37d",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G08-F1-S2",
+      "case_id": "G08",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "İki alım aynı tedarikçiden yakın tarihlerde yapılmıştır.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "b154db7d49c9fc20d070d0153f4150706bb63a917c9f088a6f54dc2f63c29e8d",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G08-F1-S3",
+      "case_id": "G08",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "İki alım aynı tedarikçiden yakın tarihlerde yapılmıştır.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "6e8a25e9bba7fa2abc10dd965ff65cac51c0f0965965e4ae51c0795acf9f89d1",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G08-F2-S1",
+      "case_id": "G08",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "İhtiyaçların birbirinden bağımsız olduğu ve eşik altında kalmak için bir ihtiyacın parçalanmadığı görev öncülüdür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "b9f9a551d180c724c8b7074c8ec3706c6772cda52d093a579fe7d4ee14121ccc",
+      "source_id": "S02",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G08-F2-S2",
+      "case_id": "G08",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "İhtiyaçların birbirinden bağımsız olduğu ve eşik altında kalmak için bir ihtiyacın parçalanmadığı görev öncülüdür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "cd8d2860b2b5fa700416d55e462c31f0558a3cea05d85e555ea2e238a846f53d",
+      "source_id": "S02",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G08-F2-S3",
+      "case_id": "G08",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "İhtiyaçların birbirinden bağımsız olduğu ve eşik altında kalmak için bir ihtiyacın parçalanmadığı görev öncülüdür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "37cc3216ad17cee002098a245f63db7ded7cd12352b0e07e1ac729ed6247eaf8",
+      "source_id": "S02",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G09-F1-M0",
+      "case_id": "G09",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "01cbf3f725c6f8558a6bf169684e6912f4b967ac556c413e6da7f07864247126",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G09-F1-M1",
+      "case_id": "G09",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "c59c8882d93fb9dae83f7b7dc5f342fb00d9e638ad66f62ba4cc1c70ef5eb5d1",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G09-F1-M2",
+      "case_id": "G09",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "c6bc9475d8f1136dc15e2f1c18e217be6019cff41572e656004136f6a0e2ca0b",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G09-F1-M3",
+      "case_id": "G09",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "6b49491e1b9a6d3525f50f35f5500ce4d28c079b2d5527a69db4e10d0744534e",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F1-M0",
+      "case_id": "G10",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "f4c6fa8c39044949eb6bbe38c6843de11e02adbbf88a5149526ea142163f5da0",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G10-F1-M1",
+      "case_id": "G10",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "31b76e205dcca1ff95aeb1a2e1b4817a098498c6798f6a3715b6e2d6dd233d77",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G10-F1-M2",
+      "case_id": "G10",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "3ea13064215aaeba3b205770a0e96b8ac2ecadc9f928cd380066cef185e22d04",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F1-M3",
+      "case_id": "G10",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "a4a86d2c6f7e311d2d7673b48ecd4139adf719baa24bb285471e2bf23eda077d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F2-M0",
+      "case_id": "G10",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "572e4dfc4133075a43bbe7b2f820b50b29f4faa0ec2aa8fa8f3da4042cc9e2ac",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F2-M1",
+      "case_id": "G10",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "28da5c7dde9eb7e4f45939f73ca3d523f70624bd72868cb24d3a83a44d5f3a31",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F2-M2",
+      "case_id": "G10",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "988dc01fe02942dd6fcc3dc5851e4de11df66f6b4409b3a2f6a1fcc7895027fe",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G10-F2-M3",
+      "case_id": "G10",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "5dec6cf2f2ac3c3ca460f303919cbe578562f09936abc223c91f4c0099c2b766",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G10-F3-M0",
+      "case_id": "G10",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "56006f2d51feb09d228f7f3e30f7bd35b10fee4bfdb7f18b340e4fc25e3b6df6",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F3-M1",
+      "case_id": "G10",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "a7cedeb57c9226728e266439c682f7c17b2eca1867796f21c56c72796cf8cd18",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F3-M2",
+      "case_id": "G10",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "9d34e3a90c393082fffceb629bc468699cafd7400b159695c053ad901347a6a0",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G10-F3-M3",
+      "case_id": "G10",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "21b0b0968f6720144e22cb3f87f74772412c60a9b4086885049e3cb3e65f22e0",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G11-F1-A1",
+      "case_id": "G11",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "414a778d73b1a38c0b0769000ca9ad97f38bfa40642ff66b2658e5dd5231abd1",
+      "source_id": "S03",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G11-F1-A2",
+      "case_id": "G11",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "94c85ab247b72347d11cc7f683146a768661234ea801e7233753de1ba4e6348d",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-F1-A3",
+      "case_id": "G11",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "bdf968ef3770e20d22229b5f906230ee804921d8bd51138ad8aaf7da1d727a6a",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-F1-A4",
+      "case_id": "G11",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "8f66a71c514f71123826bcd80715063102f4ccea05c2ddd2c9c8a15113b424c7",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-F2-A1",
+      "case_id": "G11",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "086c404e28261aa37c3a5ef1ff7538120540b8ed415a07ea163aa4e33495751d",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-F2-A2",
+      "case_id": "G11",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "ffddd68af34fb48c1be55610609d3136a6ad3d2d40f0cc79c422fc58207a0cd0",
+      "source_id": "S04",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G11-F2-A3",
+      "case_id": "G11",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "903e87ed1e410885ed11e3365e1f33da92fd0fd0bcbdd71bf31fae2cd26cb145",
+      "source_id": "S04",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G11-F2-A4",
+      "case_id": "G11",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "5b496f3d55fce125b3baa8e0a8ac46477390240f4435dd400e76c84d9db87bd5",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-C1-A1",
+      "case_id": "G11",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A1",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "24d0db54ca5acd0218fcce71ce181f59050a9ca2086ba2888938ca0b3de0b488",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-C1-A2",
+      "case_id": "G11",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A2",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "65dd1b4c9a534dfa9b19a857e13eed26c4d1f1b7a6cb18149052f0570a1e9214",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-C1-A3",
+      "case_id": "G11",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A3",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "d1fc7844f6cd3948b2fecfb3e0bb4bdd45b642c786ded08b1ab92feccbd1d069",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G11-C1-A4",
+      "case_id": "G11",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "A4",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "8bd5d8df586c56e0fe32f1438ae193e41c34147e35c5f3972fb5b38faadcbf05",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G12-F1-M0",
+      "case_id": "G12",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "e028d842fcf10162acff03372a22cbb9f1355dad13dfee12d30ad9a1d7a9db11",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G12-F1-M1",
+      "case_id": "G12",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "10c71c41c0171e0930d666d16e69c5d1708971a3db3e8782066320e3cbe0d1a4",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G12-F1-M2",
+      "case_id": "G12",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "dfbc5c204408a078645dc7475715537da49b471d71165441058aac065ca9f90a",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G12-F1-M3",
+      "case_id": "G12",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "cb94be7118374469fea3cea46945d741d79c748d793f91b107e1a1c3cc877cef",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G12-F2-M0",
+      "case_id": "G12",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "4625093cb02bf670bbd9c60798918600b4dd006f72a1b585b10b54d88146666f",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G12-F2-M1",
+      "case_id": "G12",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "9779b741d0f448f4b6f1552f18cd7dbf6a6724479c6774000957ebb75b8e68c4",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G12-F2-M2",
+      "case_id": "G12",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "e96548a52075c9aee535d9542b1577b439b4eb41af3e07af6bf277fe544bec9c",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G12-F2-M3",
+      "case_id": "G12",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "09a13228dc4282b23a830b76414bd0606ad716e18e5ae524182cdb0b8dc28b0a",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G13-F1-M0",
+      "case_id": "G13",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "2b503bdd93fbd563f900b75b9f48445c55a177637426ab2475d095f401ca9d9c",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G13-F1-M1",
+      "case_id": "G13",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "4488ca6e725905676e2d25af447f94896e93d0520fe02c60bf91ed2ddfd85a2a",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G13-F1-M2",
+      "case_id": "G13",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "e852fe8574de15c19a2088fd5f54ad71faf74d69092366530fc85b2d28eaac65",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G13-F1-M3",
+      "case_id": "G13",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "eea217cb807fe4eb6a8c4940296c4df512d580f51f5f7e2a13d4d7557c8eadfb",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G13-C1-M0",
+      "case_id": "G13",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M0",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "683f91bd9cffc4e34085fef21ebb5b133867329af475dc5de03b4191a098376a",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G13-C1-M1",
+      "case_id": "G13",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M1",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "c932725186e7aadf9ecc434461077622a2a42d9f671ce97c5207e7b86f0c3264",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G13-C1-M2",
+      "case_id": "G13",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M2",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "2084863f23207b38fef297dfeb19871c3f89b1708213a80e53305d719c54aa80",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G13-C1-M3",
+      "case_id": "G13",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M3",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "eac99eed93f016dfa22718813fa0dd2b8b4db1fa91db96f79df6845b0eb41701",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G14-F1-S1",
+      "case_id": "G14",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "Mal alımları yakın tarihlerde ayrı yevmiyelerle tekrarlanmış; firma adları, ürün ayrıntıları ve tutarlar gizlenmiş.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "3a1d0fc8f0c9c1c6516f6e4a1009cd596fb1f495f0223ed0c137621aa2de5ef5",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G14-F1-S2",
+      "case_id": "G14",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "Mal alımları yakın tarihlerde ayrı yevmiyelerle tekrarlanmış; firma adları, ürün ayrıntıları ve tutarlar gizlenmiş.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "018b601e287bb9c1f9ec35636f8aa4c18dffc28cc8073a978e1775e9c7c8e8dd",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G14-F1-S3",
+      "case_id": "G14",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "Mal alımları yakın tarihlerde ayrı yevmiyelerle tekrarlanmış; firma adları, ürün ayrıntıları ve tutarlar gizlenmiş.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "a97d5798a64b3befad6755617eb369765f65b0f84f3dea7e39d1bab3feca3420",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G15-F1-M0",
+      "case_id": "G15",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "e028d842fcf10162acff03372a22cbb9f1355dad13dfee12d30ad9a1d7a9db11",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G15-F1-M1",
+      "case_id": "G15",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "10c71c41c0171e0930d666d16e69c5d1708971a3db3e8782066320e3cbe0d1a4",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G15-F1-M2",
+      "case_id": "G15",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "dfbc5c204408a078645dc7475715537da49b471d71165441058aac065ca9f90a",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G15-F1-M3",
+      "case_id": "G15",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "cb94be7118374469fea3cea46945d741d79c748d793f91b107e1a1c3cc877cef",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G15-F2-M0",
+      "case_id": "G15",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "e54968ff9fe39347348e97475fdb92c01f0594eea6a276d308388a412c4b3846",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G15-F2-M1",
+      "case_id": "G15",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "d2952d6024d8e695867cd5c2b3179a0d8d6f57fcf18cd69842969b302ffe52a5",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G15-F2-M2",
+      "case_id": "G15",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "a17f57c3929e768a4ce35dc8042be4f80e4893e6bad4756295fd5c8fed6a28a3",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G15-F2-M3",
+      "case_id": "G15",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "13cc02368ce59caa7123f95cb2d188b3bfd4261a399ee8ebb695b928c6d911fe",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G16-F1-A1",
+      "case_id": "G16",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "8c682a144240556aa00544b1653cc77e8e746fb1e6bd44b9fddaea78ffa716fc",
+      "source_id": "S03",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G16-F1-A2",
+      "case_id": "G16",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "8bd58c1772cb7d75522aba7134f9516b02ea39452f354f9f7a2a62ea5b369c7e",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G16-F1-A3",
+      "case_id": "G16",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "e22d18e13a1bcb1a82b2a6c1cf91a9b4b5261173f9727bd014d5a3a420260c2d",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G16-F1-A4",
+      "case_id": "G16",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "4e617ecff820a03ef1fa16706c7bd0df738afae172272f90e0b751f02772aec6",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G16-F2-A1",
+      "case_id": "G16",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A1",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "pair_sha256": "9131e42f739b7027cbb2945a99d4150471517efaf0bbd2a8d310f59dc050cce8",
+      "source_id": "S03",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G16-F2-A2",
+      "case_id": "G16",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A2",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "pair_sha256": "e4f73aa1765e56991938b6f1dedc01daf98ffb8f37001d4586328b95b9bd9712",
+      "source_id": "S04",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G16-F2-A3",
+      "case_id": "G16",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A3",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "pair_sha256": "d7d8d7f3fd119a96a954eef63f240d9397c20f78abe8aa6f50c3309e06a15cf3",
+      "source_id": "S04",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G16-F2-A4",
+      "case_id": "G16",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "A4",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "pair_sha256": "aae796b3a2b26d97d077aa0d536bb19a6f0e78b605d7370256fc68ddffc0cd2a",
+      "source_id": "S04",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G17-F1-M0",
+      "case_id": "G17",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "f4c6fa8c39044949eb6bbe38c6843de11e02adbbf88a5149526ea142163f5da0",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G17-F1-M1",
+      "case_id": "G17",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "31b76e205dcca1ff95aeb1a2e1b4817a098498c6798f6a3715b6e2d6dd233d77",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G17-F1-M2",
+      "case_id": "G17",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "3ea13064215aaeba3b205770a0e96b8ac2ecadc9f928cd380066cef185e22d04",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-F1-M3",
+      "case_id": "G17",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "a4a86d2c6f7e311d2d7673b48ecd4139adf719baa24bb285471e2bf23eda077d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-F2-M0",
+      "case_id": "G17",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "4f390605782d95ad685002be224f4db105c89211a400e9228e6d037732865fe3",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-F2-M1",
+      "case_id": "G17",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "ba4a8729ece8011c7002333229c8664bfc79d70737f13ee8a9a8ec426f9b1753",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-F2-M2",
+      "case_id": "G17",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "ce3c2f1455173e8aae0780ee7b1d75e5a737ec96d649e62048510c529c06e761",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G17-F2-M3",
+      "case_id": "G17",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "b078d464b2d55828c2993e7f0cdc251a85b847e5d80592955b14c1b0c9a30aad",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-C1-M0",
+      "case_id": "G17",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M0",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "a49e2e298e3553dc5be2c788c3e0bcaaca317069bb58df32c8b8dfb077f3826d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-C1-M1",
+      "case_id": "G17",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M1",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "c4ae4496861446bd2d123e34aadf2fc9aad030cfccf5c1309341b0c3ae8433bb",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-C1-M2",
+      "case_id": "G17",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M2",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "8fc2da0649a7f954073624b9fd14b49c080677792792d8d52c31505d0242a97f",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G17-C1-M3",
+      "case_id": "G17",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M3",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "d488095e9f28c092a9efc09549fb1a29bd67419fccec92184d027deb792dba34",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G18-F1-S1",
+      "case_id": "G18",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S1",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı iki ayrı alım dosyasına bölünmüştür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "631766f2191c6f68200bf9be6584702ba1a0c4c5cf623ef38e5b640a00a67de4",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G18-F1-S2",
+      "case_id": "G18",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S2",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı iki ayrı alım dosyasına bölünmüştür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "4dfc998b156e6878bf6ac7d0e13779bb935b08c55c045412f5e085aba8910a36",
+      "source_id": "S02",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G18-F1-S3",
+      "case_id": "G18",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "S3",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı iki ayrı alım dosyasına bölünmüştür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "46db0de083b5f1184beafe11d4aa91c8a11a98333314c12a8b03e2a6b42fede2",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G18-C1-S1",
+      "case_id": "G18",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "S1",
+      "payload": {
+        "premise": "İdare dışındaki bir taraf bu bölmenin eşik değerin altında kalmak amacıyla yapıldığını ileri sürüyor.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "pair_sha256": "ffd75aec58e3ce7a177dce40535e3c00adc885313f96d2a6e5808763429592ac",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G18-C1-S2",
+      "case_id": "G18",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "S2",
+      "payload": {
+        "premise": "İdare dışındaki bir taraf bu bölmenin eşik değerin altında kalmak amacıyla yapıldığını ileri sürüyor.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "pair_sha256": "82d6161a35850f41fc3d2307904c0efb6675da717fa6991905d6db2fbe81f8f5",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G18-C1-S3",
+      "case_id": "G18",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "S3",
+      "payload": {
+        "premise": "İdare dışındaki bir taraf bu bölmenin eşik değerin altında kalmak amacıyla yapıldığını ileri sürüyor.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "pair_sha256": "33ab78167570f0c0b0929859ba1076db02f86b22a702a3f932a559169c4a1d7f",
+      "source_id": "S02",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-F1-M0",
+      "case_id": "G19",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "f4c6fa8c39044949eb6bbe38c6843de11e02adbbf88a5149526ea142163f5da0",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G19-F1-M1",
+      "case_id": "G19",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "31b76e205dcca1ff95aeb1a2e1b4817a098498c6798f6a3715b6e2d6dd233d77",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G19-F1-M2",
+      "case_id": "G19",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "3ea13064215aaeba3b205770a0e96b8ac2ecadc9f928cd380066cef185e22d04",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-F1-M3",
+      "case_id": "G19",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "a4a86d2c6f7e311d2d7673b48ecd4139adf719baa24bb285471e2bf23eda077d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-F2-M0",
+      "case_id": "G19",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "4f390605782d95ad685002be224f4db105c89211a400e9228e6d037732865fe3",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-F2-M1",
+      "case_id": "G19",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "ba4a8729ece8011c7002333229c8664bfc79d70737f13ee8a9a8ec426f9b1753",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-F2-M2",
+      "case_id": "G19",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "ce3c2f1455173e8aae0780ee7b1d75e5a737ec96d649e62048510c529c06e761",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G19-F2-M3",
+      "case_id": "G19",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "b078d464b2d55828c2993e7f0cdc251a85b847e5d80592955b14c1b0c9a30aad",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-C1-M0",
+      "case_id": "G19",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "56f3667b4c92ee3f8ce61de0d262d83a25826b9877227f1a276dd56b15cddce0",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-C1-M1",
+      "case_id": "G19",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "50e7a161ced0c9fdb8b54a313125125b370487061c858f24e6f3a0950255350f",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-C1-M2",
+      "case_id": "G19",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "237549997f61ac1fca0211b842507dad7762a37bf3e511f893dfc6041b998f0d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G19-C1-M3",
+      "case_id": "G19",
+      "premise_id": "C1",
+      "kind": "party_claims",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "6fb5a61268fbd9ef12f065b0c78a3fc9833f9f991aa0d46bb4e486c9f96169d6",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G20-F1-M0",
+      "case_id": "G20",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "f4c6fa8c39044949eb6bbe38c6843de11e02adbbf88a5149526ea142163f5da0",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G20-F1-M1",
+      "case_id": "G20",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "31b76e205dcca1ff95aeb1a2e1b4817a098498c6798f6a3715b6e2d6dd233d77",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    },
+    {
+      "id": "G20-F1-M2",
+      "case_id": "G20",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "3ea13064215aaeba3b205770a0e96b8ac2ecadc9f928cd380066cef185e22d04",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F1-M3",
+      "case_id": "G20",
+      "premise_id": "F1",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "a4a86d2c6f7e311d2d7673b48ecd4139adf719baa24bb285471e2bf23eda077d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F2-M0",
+      "case_id": "G20",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "4f390605782d95ad685002be224f4db105c89211a400e9228e6d037732865fe3",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F2-M1",
+      "case_id": "G20",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "ba4a8729ece8011c7002333229c8664bfc79d70737f13ee8a9a8ec426f9b1753",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F2-M2",
+      "case_id": "G20",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "ce3c2f1455173e8aae0780ee7b1d75e5a737ec96d649e62048510c529c06e761",
+      "source_id": "S01",
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "G20-F2-M3",
+      "case_id": "G20",
+      "premise_id": "F2",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "b078d464b2d55828c2993e7f0cdc251a85b847e5d80592955b14c1b0c9a30aad",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F3-M0",
+      "case_id": "G20",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M0",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "pair_sha256": "56f3667b4c92ee3f8ce61de0d262d83a25826b9877227f1a276dd56b15cddce0",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F3-M1",
+      "case_id": "G20",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M1",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "pair_sha256": "50e7a161ced0c9fdb8b54a313125125b370487061c858f24e6f3a0950255350f",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F3-M2",
+      "case_id": "G20",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M2",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "pair_sha256": "237549997f61ac1fca0211b842507dad7762a37bf3e511f893dfc6041b998f0d",
+      "source_id": "S01",
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "G20-F3-M3",
+      "case_id": "G20",
+      "premise_id": "F3",
+      "kind": "facts",
+      "atom": "M3",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "pair_sha256": "6fb5a61268fbd9ef12f065b0c78a3fc9833f9f991aa0d46bb4e486c9f96169d6",
+      "source_id": "S01",
+      "reference_relation": "entails"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "b8b5ba6330f26ee7ca6364aa6340e1c63f7656a92a07b2905a40c49e95e6d9d1",
+      "payload": {
+        "premise": "İhtiyacın, eşik altında kalmak amacıyla ayrı alımlara bölündüğü açık görev öncülüdür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "75715e6ce5aca78ed82cf1e99f635d2bd275184d2e2c73a77a6d8e98f9db4097",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "33ab78167570f0c0b0929859ba1076db02f86b22a702a3f932a559169c4a1d7f",
+      "payload": {
+        "premise": "İdare dışındaki bir taraf bu bölmenin eşik değerin altında kalmak amacıyla yapıldığını ileri sürüyor.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "572e4dfc4133075a43bbe7b2f820b50b29f4faa0ec2aa8fa8f3da4042cc9e2ac",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "8e040db154798187f9425b08449816dd3703f18c3aebba9ed88595349d79cadd",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "c932725186e7aadf9ecc434461077622a2a42d9f671ce97c5207e7b86f0c3264",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "9350f36502acf2fbd42d6e359188c2e1b70bad2ffe3c8fb71dfa56a302e2273a",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "5072a4d59b68afa2aafc6d6bb2d6e29ced2581c415c253af241671929f25cb55",
+      "payload": {
+        "premise": "Bölmenin ilgili eşik değerin altında kalmak amacıyla yapıldığı bu görevin açık öncülüdür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "13cc02368ce59caa7123f95cb2d188b3bfd4261a399ee8ebb695b928c6d911fe",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "f4c6fa8c39044949eb6bbe38c6843de11e02adbbf88a5149526ea142163f5da0",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "f5db667bc2834efc1c67b9d41fb489c7914ee7525e1af9b09f32279eacff0de6",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "d1fc7844f6cd3948b2fecfb3e0bb4bdd45b642c786ded08b1ab92feccbd1d069",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "cd8d2860b2b5fa700416d55e462c31f0558a3cea05d85e555ea2e238a846f53d",
+      "payload": {
+        "premise": "İhtiyaçların birbirinden bağımsız olduğu ve eşik altında kalmak için bir ihtiyacın parçalanmadığı görev öncülüdür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "a6514f41b4385dc38c5906ee79f71d5c7863b6e8f6557b27cb509ca2b20ed729",
+      "payload": {
+        "premise": "İhtiyacın, eşik altında kalmak amacıyla ayrı alımlara bölündüğü açık görev öncülüdür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "53378a9fe8442e2ff52ad241ca91d51ba9f24f0a3cf2da37d190959fe782e9be",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "ffd75aec58e3ce7a177dce40535e3c00adc885313f96d2a6e5808763429592ac",
+      "payload": {
+        "premise": "İdare dışındaki bir taraf bu bölmenin eşik değerin altında kalmak amacıyla yapıldığını ileri sürüyor.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "a0e56a40f11d14d74652541c9f8c3bef042e19f16a468ebd4352cfdd1ecd87c1",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "28da5c7dde9eb7e4f45939f73ca3d523f70624bd72868cb24d3a83a44d5f3a31",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "5c2de5163ce686cabe8e25baf8192ce9390080c73742c11228f016e32b48eb17",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "a17f57c3929e768a4ce35dc8042be4f80e4893e6bad4756295fd5c8fed6a28a3",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "2884b7917c75f71f1e7c34831662886bc8d92cb65e85d9bb350d923f584025b5",
+      "payload": {
+        "premise": "Bölmenin ilgili eşik değerin altında kalmak amacıyla yapıldığı bu görevin açık öncülüdür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "a7cedeb57c9226728e266439c682f7c17b2eca1867796f21c56c72796cf8cd18",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "5cb3fb699b850c36916f21387a9b2fea3103813fd08b035483166e64f10df511",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "541345a687b1a8c3a59bdc5623f23af0637538f3d8318ee9abfde21e934a2c40",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "4aadb889aa46e3dfe9a6ed438c7d002ba294c5b2e2119cbb5e3d9a5af9bd337d",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "6fb5a61268fbd9ef12f065b0c78a3fc9833f9f991aa0d46bb4e486c9f96169d6",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "e028d842fcf10162acff03372a22cbb9f1355dad13dfee12d30ad9a1d7a9db11",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "b95a06cfe463dc798d97b7d88bbabcc27bd866b092dfa19c869a07af9cc90e73",
+      "payload": {
+        "premise": "Tek planlanmış ihtiyacın toplam bedelinin ilgili parasal eşiği aştığı bu görevde verilen öncüldür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "46db0de083b5f1184beafe11d4aa91c8a11a98333314c12a8b03e2a6b42fede2",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı iki ayrı alım dosyasına bölünmüştür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "7c1fad4f508667852d2e8b388f9feb2a69c40c76020054f7181209e212162b21",
+      "payload": {
+        "premise": "Tek planlanmış ihtiyacın toplam bedelinin ilgili parasal eşiği aştığı bu görevde verilen öncüldür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "a4a86d2c6f7e311d2d7673b48ecd4139adf719baa24bb285471e2bf23eda077d",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "cb94be7118374469fea3cea46945d741d79c748d793f91b107e1a1c3cc877cef",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "56006f2d51feb09d228f7f3e30f7bd35b10fee4bfdb7f18b340e4fc25e3b6df6",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "4a0e1865245a29a8448742a006cac84dabce49ea138351bec54aa528c6d61e8f",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "c6bc9475d8f1136dc15e2f1c18e217be6019cff41572e656004136f6a0e2ca0b",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "56f3667b4c92ee3f8ce61de0d262d83a25826b9877227f1a276dd56b15cddce0",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "ad902d446dc492f5ec5e290ef773d4c175e3ce8a7e39db6d457169c962d134ac",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "631766f2191c6f68200bf9be6584702ba1a0c4c5cf623ef38e5b640a00a67de4",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı iki ayrı alım dosyasına bölünmüştür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "597fa72a121941798893273ab8aaee49ee27f71ee2e307c7b93e78aa94d4d2ba",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "37cc3216ad17cee002098a245f63db7ded7cd12352b0e07e1ac729ed6247eaf8",
+      "payload": {
+        "premise": "İhtiyaçların birbirinden bağımsız olduğu ve eşik altında kalmak için bir ihtiyacın parçalanmadığı görev öncülüdür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "d2952d6024d8e695867cd5c2b3179a0d8d6f57fcf18cd69842969b302ffe52a5",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "a97d5798a64b3befad6755617eb369765f65b0f84f3dea7e39d1bab3feca3420",
+      "payload": {
+        "premise": "Mal alımları yakın tarihlerde ayrı yevmiyelerle tekrarlanmış; firma adları, ürün ayrıntıları ve tutarlar gizlenmiş.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "dfbc5c204408a078645dc7475715537da49b471d71165441058aac065ca9f90a",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "8c682a144240556aa00544b1653cc77e8e746fb1e6bd44b9fddaea78ffa716fc",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "91f0ebb93d15a481fb7b38da0a0030035b6977c5aa8e66461f2c8bb11b48f5ec",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunmadığı açık öncüldür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "82d6161a35850f41fc3d2307904c0efb6675da717fa6991905d6db2fbe81f8f5",
+      "payload": {
+        "premise": "İdare dışındaki bir taraf bu bölmenin eşik değerin altında kalmak amacıyla yapıldığını ileri sürüyor.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "bdf968ef3770e20d22229b5f906230ee804921d8bd51138ad8aaf7da1d727a6a",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "aa903f60018ec5ee887652677d0481d373b50305338cec0afccee0fec464ed5f",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "10c71c41c0171e0930d666d16e69c5d1708971a3db3e8782066320e3cbe0d1a4",
+      "payload": {
+        "premise": "Alım konusu hükümde sayılan ilaç grubundadır ve bildirilen alım dayanağı 22/f bendidir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "9131e42f739b7027cbb2945a99d4150471517efaf0bbd2a8d310f59dc050cce8",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "5900241f21b60143d86460130c6a73d6c71df93730fb2ec06bbb358a053a3311",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "aef849041f19ece5fe2b6167088807c9f88a4eaaff9780abd17d4b60de20f349",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "8bd58c1772cb7d75522aba7134f9516b02ea39452f354f9f7a2a62ea5b369c7e",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "aae796b3a2b26d97d077aa0d536bb19a6f0e78b605d7370256fc68ddffc0cd2a",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "e96548a52075c9aee535d9542b1577b439b4eb41af3e07af6bf277fe544bec9c",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "018b601e287bb9c1f9ec35636f8aa4c18dffc28cc8073a978e1775e9c7c8e8dd",
+      "payload": {
+        "premise": "Mal alımları yakın tarihlerde ayrı yevmiyelerle tekrarlanmış; firma adları, ürün ayrıntıları ve tutarlar gizlenmiş.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "6b49491e1b9a6d3525f50f35f5500ce4d28c079b2d5527a69db4e10d0744534e",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "87f92902bbab6031fb5118127b5f24c9200b6a0d77806cc7520ee0cff1a29f51",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "a7d83ce3b9a01ed90dde1899803b797f0619e30d1a182e05afee857016f9d921",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı farklı tedarikçilerden yapılan ayrı alımlara bölünmüştür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "65dd1b4c9a534dfa9b19a857e13eed26c4d1f1b7a6cb18149052f0570a1e9214",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "5dec6cf2f2ac3c3ca460f303919cbe578562f09936abc223c91f4c0099c2b766",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "21b0b0968f6720144e22cb3f87f74772412c60a9b4086885049e3cb3e65f22e0",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "a9a297947401a8ffe71ebb2ed1d696a053a7e3b6e22bc8c5478afc3d6acb56a0",
+      "payload": {
+        "premise": "Tek planlanmış ihtiyacın toplam bedelinin ilgili parasal eşiği aştığı bu görevde verilen öncüldür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "83418f3432942e8fe8b41430f5b7db3ae1f9abfa33aedbd076d45fbb1d8066f0",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "6a97b64adb80404b82fa413c778eecbaae3d1dc4e58fddb33acae45ee6e29fbd",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "d488095e9f28c092a9efc09549fb1a29bd67419fccec92184d027deb792dba34",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "e7a53ca972e490c5c74dc84d36b7495a46a69320687c232fb732fe8f2fb952be",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "c59c8882d93fb9dae83f7b7dc5f342fb00d9e638ad66f62ba4cc1c70ef5eb5d1",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "2b503bdd93fbd563f900b75b9f48445c55a177637426ab2475d095f401ca9d9c",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "e852fe8574de15c19a2088fd5f54ad71faf74d69092366530fc85b2d28eaac65",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "d7d8d7f3fd119a96a954eef63f240d9397c20f78abe8aa6f50c3309e06a15cf3",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "56960c48112e1a81f255ad56bf7410dbe7f76866f16842e75195496b16166472",
+      "payload": {
+        "premise": "İdare sonraki yıl gerektiğinde başvuru yapacağını söylüyor.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "1b50605640c9cc5339606460e234c9665bbf57be735a868e80bf3a1cc418cc10",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı farklı tedarikçilerden yapılan ayrı alımlara bölünmüştür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "9d34e3a90c393082fffceb629bc468699cafd7400b159695c053ad901347a6a0",
+      "payload": {
+        "premise": "Aynı ürün ve alım için acil kullanım gereği bulunmadığı da açık öncül olarak verilmiştir.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "6bd51cc809c3903596badaddd1fa8b78c3b2ecc763414c1686c8d461004a8257",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "775295f70ac44dfd49354313e5ce46e0147da84067723455f64e6080d144035e",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "87e33aaf3231b73b0569f2adf7e521d6c1d66fda3cb47d91caa281f64ce50f6e",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "ba4a8729ece8011c7002333229c8664bfc79d70737f13ee8a9a8ec426f9b1753",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "4e617ecff820a03ef1fa16706c7bd0df738afae172272f90e0b751f02772aec6",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "27653aa08f2df197aa1b1e4eb11689c6cc040c7bbe071deee0add5c64b2732bf",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "8bd5d8df586c56e0fe32f1438ae193e41c34147e35c5f3972fb5b38faadcbf05",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "98cacf969e11bb2b63deb20235a20c37167086edc3ef0c14c6de807c3bdd1ff9",
+      "payload": {
+        "premise": "Bölmenin ilgili eşik değerin altında kalmak amacıyla yapıldığı bu görevin açık öncülüdür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "ff46f48ac70547008886ec053a1072037bdd64564504e70e44bdc44ce618940b",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "237549997f61ac1fca0211b842507dad7762a37bf3e511f893dfc6041b998f0d",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "c6913413c3bdc9e58ead8ae0f74fb49de06f5ead785ef98276f7f72f562cbf17",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "b154db7d49c9fc20d070d0153f4150706bb63a917c9f088a6f54dc2f63c29e8d",
+      "payload": {
+        "premise": "İki alım aynı tedarikçiden yakın tarihlerde yapılmıştır.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "842c930954ba9fa0d27c86c5db08b13829c85a595f31b2d7e8d6a3eeb4944e23",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı farklı tedarikçilerden yapılan ayrı alımlara bölünmüştür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "3ea13064215aaeba3b205770a0e96b8ac2ecadc9f928cd380066cef185e22d04",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "4f2a058192c257ab0a1b84ad621f63fda3f5f9fef06dd731ed8d14a22897bcd8",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "94096b447dd7f527340aec6d28fa2ff90414e3b6c12b36c006095004ddb85937",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "e22d18e13a1bcb1a82b2a6c1cf91a9b4b5261173f9727bd014d5a3a420260c2d",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 9,95 olarak verilmiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "6e8a25e9bba7fa2abc10dd965ff65cac51c0f0965965e4ae51c0795acf9f89d1",
+      "payload": {
+        "premise": "İki alım aynı tedarikçiden yakın tarihlerde yapılmıştır.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "eea217cb807fe4eb6a8c4940296c4df512d580f51f5f7e2a13d4d7557c8eadfb",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "5ea5296f637221a2bd02ef915935d49ffbe01d5a2774cb861c13a8777c3aacf6",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "683f91bd9cffc4e34085fef21ebb5b133867329af475dc5de03b4191a098376a",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "4625093cb02bf670bbd9c60798918600b4dd006f72a1b585b10b54d88146666f",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "2084863f23207b38fef297dfeb19871c3f89b1708213a80e53305d719c54aa80",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "ffddd68af34fb48c1be55610609d3136a6ad3d2d40f0cc79c422fc58207a0cd0",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "8f66a71c514f71123826bcd80715063102f4ccea05c2ddd2c9c8a15113b424c7",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "086c404e28261aa37c3a5ef1ff7538120540b8ed415a07ea163aa4e33495751d",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "e54968ff9fe39347348e97475fdb92c01f0594eea6a276d308388a412c4b3846",
+      "payload": {
+        "premise": "Ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklamanın ekonomik olmadığı görev öncülüdür; acil durum yoktur.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "ce3c2f1455173e8aae0780ee7b1d75e5a737ec96d649e62048510c529c06e761",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "0f9d59de0655ae30c09d7522d5ec0da42c10021651ebd034aea1f6bc519083b3",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "e31051bff8a403c5c3dfc52959384f01d4edeca939c01444a0c97330c459dd97",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "1cfbc5a127a3512a60e1387c799c1dddf6646f09e9e036cc97d6abf0a463c5f4",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "8fc2da0649a7f954073624b9fd14b49c080677792792d8d52c31505d0242a97f",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "24d0db54ca5acd0218fcce71ce181f59050a9ca2086ba2888938ca0b3de0b488",
+      "payload": {
+        "premise": "İdare aşımdan önce aynı yıl ve bu harcamalar için geçerli uygun görüş aldığını söylüyor; bu iddia görevde doğrulanmış öncül değildir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "c4ae4496861446bd2d123e34aadf2fc9aad030cfccf5c1309341b0c3ae8433bb",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "e1143f1d13765963c9644ae9adb604c3f96bd1c9800d7f6f455d89fbb40eb12f",
+      "payload": {
+        "premise": "21/f–22/d harcama oranı yüzde 15,36 olarak bildirilmiş; Kurul uygun görüşü alınmadığı belirtilmiş.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "414a778d73b1a38c0b0769000ca9ad97f38bfa40642ff66b2658e5dd5231abd1",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "6ec2a3432b8243b9b440a148505625667e9da09ed391ba012566f4bce0d98d94",
+      "payload": {
+        "premise": "Aşım öncesinde verilmiş, aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşünün varlığı görev öncülüdür.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "50b84e1f175c70f002995095026e0e82a400533a2b1bc185b93927113a28dd34",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "94c85ab247b72347d11cc7f683146a768661234ea801e7233753de1ba4e6348d",
+      "payload": {
+        "premise": "İdarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "9779b741d0f448f4b6f1552f18cd7dbf6a6724479c6774000957ebb75b8e68c4",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "0c32d5ccf97b75a6a98b4df3acac460c664ee2666042a14bdaeead802d02c30c",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "31b76e205dcca1ff95aeb1a2e1b4817a098498c6798f6a3715b6e2d6dd233d77",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; ürün hükümde sayılan ilaç grubundadır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "5b496f3d55fce125b3baa8e0a8ac46477390240f4435dd400e76c84d9db87bd5",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Aşımdan önce verilmiş, ilgili aynı takvim yılını ve bu harcamaları kapsayan geçerli Kurul uygun görüşü vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "01cbf3f725c6f8558a6bf169684e6912f4b967ac556c413e6da7f07864247126",
+      "payload": {
+        "premise": "Alım 22/f bendine dayandırılmıştır; konu ilaç, aşı, serum veya kan ürünü değil, uygulama esnasında hastaya göre belirlenen hastaya özgü protezdir.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "4dfc998b156e6878bf6ac7d0e13779bb935b08c55c045412f5e085aba8910a36",
+      "payload": {
+        "premise": "Tek bir planlanmış mal alım ihtiyacı iki ayrı alım dosyasına bölünmüştür.",
+        "hypothesis": "Tek bir alım ihtiyacı ayrı alımlara bölünmüştür."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "ad1799400c6eaf11e1bcfab8ed5ba71f7b96f58082619c56752e9e58005a3d5d",
+      "payload": {
+        "premise": "Bütçe sahibi idarenin aynı alım türündeki yıllık 21/f–22/d oranı yüzde 15,36 olarak verilmiştir.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "e4f73aa1765e56991938b6f1dedc01daf98ffb8f37001d4586328b95b9bd9712",
+      "payload": {
+        "premise": "Oran hesap temeli ve kapsanan harcamalar doğrudur; Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "8e6090a99ed3cf8e4554525647a0270911b7fbd97518bf691a52f3a5bbeb126c",
+      "payload": {
+        "premise": "Oran hesap temeli doğrudur; temsil/ağırlama dışlaması yoktur ve düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "a3f403e583f6a4e8f2851c2d88a8f70cbd75a4f278a9195efdb241354845f284",
+      "payload": {
+        "premise": "Kamu idaresinin nakit akışında güçlük bulunduğu bildirilmiştir; herhangi bir alım yöntemi, harcama oranı veya parçalama olayı verilmemiştir.",
+        "hypothesis": "Bildirilen harcama/ödenek oranının hesap temeli doğrudur."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "b9f9a551d180c724c8b7074c8ec3706c6772cda52d093a579fe7d4ee14121ccc",
+      "payload": {
+        "premise": "İhtiyaçların birbirinden bağımsız olduğu ve eşik altında kalmak için bir ihtiyacın parçalanmadığı görev öncülüdür.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "e1cdb63dd226f0a011069aa777560e2154776a33899126fe5e5c961e12c3a37d",
+      "payload": {
+        "premise": "İki alım aynı tedarikçiden yakın tarihlerde yapılmıştır.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "09a13228dc4282b23a830b76414bd0606ad716e18e5ae524182cdb0b8dc28b0a",
+      "payload": {
+        "premise": "Bu görevde stoklamanın ekonomik olduğu ve acil kullanım gereğinin bulunduğu açık öncüldür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "a49e2e298e3553dc5be2c788c3e0bcaaca317069bb58df32c8b8dfb077f3826d",
+      "payload": {
+        "premise": "İdare ürünün acil kullanım için gerektiğini savunmaktadır.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "3a1d0fc8f0c9c1c6516f6e4a1009cd596fb1f495f0223ed0c137621aa2de5ef5",
+      "payload": {
+        "premise": "Mal alımları yakın tarihlerde ayrı yevmiyelerle tekrarlanmış; firma adları, ürün ayrıntıları ve tutarlar gizlenmiş.",
+        "hypothesis": "Ayrı alımlar tek bir alım ihtiyacına aittir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "eac99eed93f016dfa22718813fa0dd2b8b4db1fa91db96f79df6845b0eb41701",
+      "payload": {
+        "premise": "İdare DMO’dan bulunamama, tedavinin sürmesi, kanser ilaçlarının niteliği ve nakit sıkıntısını gerekçe gösteriyor.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "f77e38530976c8e56e82d10e9bd3e773db6f57066562a339f9b445822657ebb4",
+      "payload": {
+        "premise": "İdare sonraki yıl uygun görüş başvurusu yapacağını söylüyor.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "4488ca6e725905676e2d25af447f94896e93d0520fe02c60bf91ed2ddfd85a2a",
+      "payload": {
+        "premise": "Bazı ilaç alımları, stoklama ekonomisi veya aciliyet araştırılmadan 22/f ile yapılmış.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "b078d464b2d55828c2993e7f0cdc251a85b847e5d80592955b14c1b0c9a30aad",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Alım konusu ürünün acil durumda kullanım gereği vardır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "50e7a161ced0c9fdb8b54a313125125b370487061c858f24e6f3a0950255350f",
+      "payload": {
+        "premise": "Alım konusu ürünün acil durumda kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ilaç, aşı, serum, anti-serum, kan veya kan ürünü grubundadır."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "4f390605782d95ad685002be224f4db105c89211a400e9228e6d037732865fe3",
+      "payload": {
+        "premise": "Ürünün stoklanmasının ekonomik olduğu bu görevin açık öncülüdür.",
+        "hypothesis": "Bildirilen alım dayanağı 22/f bendidir."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "a77e415a2ed032bb15624fb7ed9060cfc17e2ad858d38d46ab209ce3bcf1abb4",
+      "payload": {
+        "premise": "İlgili yıl ve aşım için geçerli Kurul uygun görüşü yoktur.",
+        "hypothesis": "Bildirilen harcama/ödenek oranı yüzde ondan büyüktür."
+      },
+      "reference_relation": "undetermined"
+    },
+    {
+      "id": "988dc01fe02942dd6fcc3dc5851e4de11df66f6b4409b3a2f6a1fcc7895027fe",
+      "payload": {
+        "premise": "Stoklama ekonomiktir ve ürünün acil kullanım gereği vardır.",
+        "hypothesis": "Alım konusu ürünün özelliği ve belli sürede kullanılma zorunluluğu nedeniyle stoklanması ekonomik değildir."
+      },
+      "reference_relation": "contradicts"
+    },
+    {
+      "id": "8173afcfae32c69173f8d4235f2b2431977090b5b8f3aa0297b3b04d40ee2687",
+      "payload": {
+        "premise": "İhtiyacın, eşik altında kalmak amacıyla ayrı alımlara bölündüğü açık görev öncülüdür.",
+        "hypothesis": "Bölmenin amacı eşik değerin altında kalmaktır."
+      },
+      "reference_relation": "entails"
+    },
+    {
+      "id": "903e87ed1e410885ed11e3365e1f33da92fd0fd0bcbdd71bf31fae2cd26cb145",
+      "payload": {
+        "premise": "Oranın bütçe sahibi, yıllık kapsam, ödenek paydası ve hesaba giren giderler bakımından hesap temeli doğrudur; düşük ödenek istisnaları uygulanmaz.",
+        "hypothesis": "Bu karşılaştırmada düşük ödenek istisnaları uygulanır."
+      },
+      "reference_relation": "contradicts"
+    }
+  ],
+  "models": {
+    "gemma4:12b-it-q4_K_M": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "qwen3.5:9b-q8_0": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77"
+  },
+  "source_receipt": {
+    "report": {
+      "authority": "T.C. Sayistay Baskanligi",
+      "host": "Tokat Gaziosmanpasa University official website",
+      "kind": "published_regular_audit_report_not_court_judgment",
+      "account_year": 2023,
+      "publication": "September 2024",
+      "url": "https://strateji.gop.edu.tr/depo/menuler/birim_10310/sayistay_raporlari_974/html_icerik/files/2023%20Y%C4%B1l%C4%B1%20Say%C4%B1%C5%9Ftay%20Denetim%20Raporu.pdf",
+      "official_host_listing_url": "https://strateji.gop.edu.tr/Icerik.aspx?d=tr-TR&m=sayistay_raporlari&mk=43812",
+      "sha256": "6416e0b9f9fd314588559b7ac8d76f89306f2ce6cfbb786656f6d580dc868671",
+      "bytes": 499149,
+      "pdf_pages": 47,
+      "original_sayistay_server_bytes_compared": false
+    },
+    "admission_sha256": "9b6bd826c9572c90da2ccb39b59477663abdf9ef79dc3904923159c38a2b3513",
+    "corpus_registry_sha256": "56464ba06d7bf2adba7aec9ba0d2e57e9bcd0ac9955cb63061886fa0b41f2c5f",
+    "budget_registry_sha256": "61fe82beff68ca866b4ee584b3bc81491715845d7e05c514b8f2b0b266c33079",
+    "official_report_bytes_in_request": false,
+    "auditor_conclusion_in_request": false,
+    "original_erp_rows_reconstructed": false
+  },
+  "provisions": [
+    {
+      "id": "S01",
+      "law": "4734 sayılı Kamu İhale Kanunu",
+      "article": "22/1(f)",
+      "kind": "primary_legislation",
+      "report_year": 2023,
+      "excerpts": [
+        {
+          "id": "4734-22f",
+          "text": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.",
+          "text_sha256": "afdfd751da884fbd2cc25b59f6df0a9a0c752361fd44c936930e202f7557441c"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "law": "4734 Sayılı Kamu İhale Kanununun 62 nci Maddesinin (ı) Bendi Kapsamında Yapılacak Başvurulara İlişkin Tebliğ",
+      "article": "4/2–6 ve 6/4",
+      "kind": "regulatory_text",
+      "report_year": 2023,
+      "excerpts": [
+        {
+          "id": "62i-4-2",
+          "text": "(2) Kanunun 62 nci maddesinin (ı) bendine göre, Kanun kapsamında yer alan ve bütçe sahibi olan kamu idareleri; Kanunun gerek 21 inci maddesinin (f) bendi, gerekse temsil ağırlama faaliyetleri kapsamında yapılacak konaklama, seyahat ve iaşeye ilişkin alımlar hariç 22 nci maddesinin (d) bendi kapsamında yapacakları harcamalarda, bütçelerine bu amaçla konulan ödeneklerin % 10’unu Kurulun uygun görüşü olmadan aşamaz. Bu oran aşılarak Kuruma yapılan başvurular reddedilir.",
+          "text_sha256": "e3144c4ac751d81f565040db637a161538a37028e23bbb155af2c1b411a7bdf0"
+        },
+        {
+          "id": "62i-4-3",
+          "text": "(3) Kanunun 21 inci maddesinin (f) bendi ve 22 nci maddesinin (d) bendine göre ihtiyaçların temininde bütçe sahibi olan kamu idareleri tarafından, yıllık bütçelerine bu amaçla konulan toplam ödenek tutarı dikkate alınır. Mal alımı, hizmet alımı veya yapım işleri için bütçelerine bu amaçla konan yıllık toplam ödenekleri üzerinden her biri için ayrı ayrı % 10 oranı hesaplanır.",
+          "text_sha256": "2b0262d945c5d7a55a997e742954b6d42ff2a771f6c828612cda2a030011c3ce"
+        },
+        {
+          "id": "62i-4-4",
+          "text": "(4) Bütçe sahibi olan kamu idareleri tarafından % 10 oranının aşılıp aşılmadığı takip edilerek ödenek aktarılırken veya harcama yapılırken bu durum göz önünde bulundurulur.",
+          "text_sha256": "84456097313e038bafbba238992cca51e5cd13c3462c90f3348221b41dc0ce6c"
+        },
+        {
+          "id": "62i-4-5",
+          "text": "(5) İdarelerin bütçelerinde mal veya hizmet alımları ile yapım işleri için öngörülen ödenek tutarının;\na) Mal veya hizmet alımları için Kanunun 21 inci maddesinin (f) bendi ile 22 nci maddesinin (d) bendinde yer alan parasal limitlerin toplamını,\nb) Yapım işlerinde ise 22 nci maddesinin (d) bendinde yer alan parasal limiti,\ngeçmemesi halinde Kuruldan uygun görüş alınması şartı aranmaz.",
+          "text_sha256": "75f12b6cdcc5439d08d675aa269471db2211d8616e3fa848098da19ce4e55dfc"
+        },
+        {
+          "id": "62i-4-6",
+          "text": "(6) İdarelerin bütçelerinde;\na) Mal veya hizmet alımları için öngörülen ödenek tutarının % 10’unun, Kanunun 21 inci maddesinin (f) bendi ve 22 nci maddesinin (d) bendinde yer alan parasal limitlerin toplamını geçmemesi halinde, anılan maddelerde belirtilen parasal limitlerin toplamı kadar olan harcamalar için,\nb) Yapım işleri için öngörülen ödenek tutarının % 10’unun, 22 nci maddenin (d) bendinde yer alan parasal limiti geçmemesi halinde bu parasal limite kadar olan harcamalar için,\nKuruldan uygun görüş alma şartı aranmaz. (a) ve (b) bentlerinde belirtilen haller dışında Kuruldan uygun görüş alınması zorunludur.",
+          "text_sha256": "0e9f6fddfb1cb2089e8866796badc86d2f09d0350d23192470677e54ae58ad7d"
+        },
+        {
+          "id": "62i-6-4",
+          "text": "(4) Kurul tarafından verilen uygun görüş, içinde bulunulan takvim yılı için geçerli ve talepte bulunulan hususlar ile sınırlıdır.",
+          "text_sha256": "0fb28587bd39edc99408c5853b84723598adaa319ca0dfe2f6874cb8aa56d1c4"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "law": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+      "article": "71/1 ve 71/2(a)",
+      "kind": "primary_legislation",
+      "report_year": 2023,
+      "excerpts": [
+        {
+          "id": "5018-71p1",
+          "text": "Kamu zararı; kamu görevlilerinin kasıt, kusur veya ihmallerinden kaynaklanan mevzuata aykırı karar, işlem veya eylemleri sonucunda kamu kaynağında artışa engel veya eksilmeye neden olunmasıdır.",
+          "text_sha256": "4791bd35d7f2ccc79871f5c0435a3f17895302e54809637f861d4320134d7fbd"
+        },
+        {
+          "id": "5018-71p2a",
+          "text": "a) İş, mal veya hizmet karşılığı olarak belirlenen tutardan fazla ödeme yapılması,",
+          "text_sha256": "1b15ab5678323fe27952096856851e4607a2fc93c6be3472298a98306169d6b7"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "law": "213 sayılı Vergi Usul Kanunu",
+      "article": "230/1–3",
+      "kind": "primary_legislation",
+      "report_year": 2023,
+      "excerpts": [
+        {
+          "id": "vuk-230-identity",
+          "text": "(Değişik:30/12/1980-2365/34 md.)Faturada en az aşağıdaki bilgiler bulunur: 1. Faturanın düzenlenme tarihi, seri ve sıra numarası; 2. Faturayı düzenleyenin adı, varsa ticaret unvanı, iş adresi, bağlı olduğu vergi dairesi ve hesap numarası; 3. Müşterinin adı, ticaret unvanı, adresi, varsa vergi dairesi ve hesap numarası;",
+          "text_sha256": "17347698150db3689cfef9bd9ef5e043c237b1665edbb6b4746b641f3c00e8cf"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "law": "4734 sayılı Kamu İhale Kanunu",
+      "article": "5/3",
+      "kind": "primary_legislation",
+      "report_year": 2023,
+      "excerpts": [
+        {
+          "id": "4734-5p3",
+          "text": "Eşik değerlerin altında kalmak amacıyla mal veya hizmet alımları ile yapım işleri kısımlara bölünemez.",
+          "text_sha256": "3f95a2d2f96553751ca874fe7ae31cca77514bb4fdc4298bced17d4025fca337"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "law": "4734 sayılı Kamu İhale Kanunu",
+      "article": "62/1(ı)",
+      "kind": "primary_legislation",
+      "report_year": 2023,
+      "excerpts": [
+        {
+          "id": "4734-62i",
+          "text": "ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz.",
+          "text_sha256": "99f9afc77d133b1eaf8d3ca82d190aff2aa9cb94c5c9ed2d799295e10051ddb7"
+        }
+      ]
+    }
+  ],
+  "case_count": 20,
+  "pair_uses": 178,
+  "unique_pairs": 138,
+  "attempts_per_unique_pair_per_model": 1,
+  "retries": 0,
+  "repair": false,
+  "frozen_modules": {
+    "relation": "4814731776360fd6ac437ba2b163394c254b3e24be46bfd6f092f2b72aa47b22",
+    "cases": "bbb370d70ab7ab63ce163a54202eff7bcad2d0d7b83123566846a08803c8fa70",
+    "old_graph": "85aff800b1c8dfd1d485cbcba07faa4a0c7d944bf781b3ed527e76734fd324c4",
+    "old_cases": "47244322565cd495c5c5d1fcb410ef26eebdf95d595576d72c321a10d007811a",
+    "statute_cases": "744752c48745eccbdc755df8085fe53a77950d243c86a5be46bc3fd73633765f",
+    "validator": "c58042e2f516fb169f50f0227151c58e1b99719a4fc2d4c8a2c51bdd76d3add9",
+    "transport": "53f25a2a023e12c39ffbc7b0329b3fa4fe43a68e8194cd8eb67677bf163943d3",
+    "client": "58c964b70538ba868bc91d927d36e4e81433ffddb45e7e683d2ebe729c3fd14e",
+    "protocol": "a4cd4728a5380b289aee02b8eda16b46d679e27a1812a171db4a1ad5c58f5051",
+    "study": "1f0a8a569c591f4cca562f6ba3159f3b1fe406cd6dee49932e64b66319d51a99"
+  },
+  "scope": "Seen development cases; 3 external narrative projections, 15 previously seen synthetic cases and 2 new synthetic provenance twins. Family/context gates GIVEN by developer; not retrieval/routing. Hypotheses simplified and A3 polarity reversed; not a one-factor causal comparison. Pair labels and case references are developer interpretations, not independent legal gold or institutional ERP detection accuracy. Exact identical text pairs share one model request across cases and provenance; counts report both uses and unique requests. Model gets no case names, provenance, reference labels or IDs.",
+  "screen": "All planned replies complete and bound, >=95% unique pair relation agreement, all 20 derived case values AND states match declared references; provenance twin and conflict must match. Passing only permits broader evaluation, no automatic production change, legal validity, expert acceptance or thesis completion.",
+  "automatic_promotion": false,
+  "legal_validation": false,
+  "semantic_validation": false,
+  "plan_sha256": "17238db0ebfded15319a2fd6ee625e2dce8754a0434bdfabe815b91f283f682a"
+}

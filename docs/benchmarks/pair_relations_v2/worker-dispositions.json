@@ -1,0 +1,17 @@
+{
+  "started_and_collected": 4,
+  "independent_legal_validation": false,
+  "jobs": [
+    {"id":"c3fad194c2824ec59a43f8d183898ed3","status":"completed","use":"Free DeepSeek design critique. Adopted pair classification and app provenance/conflict merge. Did not add model-generated evidence IDs or double every polarity; reference agreement remains a developer screen, not gold."},
+    {"id":"fd6c13cb6e754bdd80fe3f1be70fda4d","status":"completed_matching_model","use":"Gemini design critique. Adopted simpler M1/S0 context separation and positive A3 polarity. Rejected the proposed mandatory negative other-category conjunct: positive membership does not prove an unsourced negative exclusion."},
+    {"id":"4cc71f8900a64cc5a438dd2b5bdc2c2f","status":"timed_out","use":"No completed test file and no response. Parent authored and ran the tests; worker not credited as successful implementation."},
+    {"id":"611856e3ce3d496ab2fd101426171356","status":"completed_matching_model","use":"Read-only Gemini review response retained but all four claimed label issues were unsupported when checked against code and expanded premises. It only read the two requested files, not the imported original premises; this limited context contributed to incorrect claims. No independent label approval is claimed.","findings":[
+      {"claim":"A3 incorrectly entailed by ('A2', 'A3')","check":"Tuple is (entails, contradicts), so A2 is entailed and A3 contradicted. Independent-case-value consistency tests pass; no change."},
+      {"claim":"A4 absence inferred from silence","check":"annual_below F2 explicitly says Kurul uygun görüşü yoktur; annual_report F1 explicitly says Kurul uygun görüşü alınmadığı belirtilmiş. Task premises report absence; no real document authentication inferred."},
+      {"claim":"M1 false inferred only from another category","check":"medical_other_branch F1 explicitly negates medicinal categories and identifies a patient-specific prosthesis. No blanket closed-world exclusion was added."},
+      {"claim":"S3 purpose inferred only from different suppliers","check":"split_different_suppliers F2 explicitly states the purpose was staying below the relevant threshold. Supplier identity does not supply the label."}
+    ]}
+  ],
+  "paid_fallback": false,
+  "automatic_production_change": false
+}
