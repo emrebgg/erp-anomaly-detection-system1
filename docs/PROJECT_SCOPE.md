@@ -25,3 +25,5 @@ Ardından kaynak getirme destekli üretim (RAG) yöntemiyle ilgili mevzuat madde
 İş analisti onayından yazılım iyileştirme önerisi üretme, son özette yer almıyor; bu çalışma paketinin kabul koşulu değildir. Mevcut insan değerlendirmesi akışları korunur.
 
 Her tamamlanan değişiklik doğrulanıp ayrı, anlamlı bir commit ile kaydedilir. Mevcut deneylerin sonuçları ve açık doğrulama sınırları [güncel gereksinim–kanıt kaydında](PROCUREMENT_GOAL_REQUIREMENTS_2026-11-03.md) yer alır; tarihli araştırma belgeleri yeni özetin yerine geçmez.
+
+6 Kasım geliştirme adımı: [sorgudan kapsam/tarih filtreli mevzuat getirme](PROCUREMENT_RAG_RETRIEVAL_2026-11-06.md) eklendi. LLM ile bütünleştirme ve bağımsız getirim başarımı ölçümü henüz tamamlanmadı.

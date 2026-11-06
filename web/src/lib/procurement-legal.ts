@@ -37,6 +37,7 @@ export type Source = {
   temporal_validation: boolean; document_sha256: string | null; current_source_url?: string
   source_integrity: 'verified' | 'failed'; verification_scope: string; verified_through: string
   effective_from: string | null; effective_to: string | null
+  provision_versions?: { version_id: string; effective_from: string; effective_to: string | null; verified_through: string; excerpt_ids: string[] }[]
   source_excerpts: { id: string; document_id: string; text: string; text_sha256: string; verified: boolean; document_sha256: string | null }[]
 }
 export type DateResolution = { date: string; status: string; version_id: string | null; document_sha256: string[]; excerpt_ids: string[]; document_urls?: string[]; effective_from: string | null; effective_to: string | null; verified_through?: string }

@@ -126,6 +126,8 @@ def create_app(root: Path | None = None, reviews_path: Path | None = None) -> Fa
     app.include_router(payables_system2_controlled_router(root))
     from procurement_legal.service import router as procurement_legal_router
     app.include_router(procurement_legal_router)
+    from procurement_rag.service import router as procurement_rag_router
+    app.include_router(procurement_rag_router)
     from repeat_specialist.service import router as repeat_specialist_router
     app.include_router(repeat_specialist_router(root))
     from procurement_grounding.service import router as procurement_grounding_router

@@ -226,6 +226,9 @@ def create_app(root=None, folder=None, stop_callback=None):
             corpus=Corpus(); return {'version':ENGINE_VERSION,'sources':catalog(corpus),'verification':corpus.summary(),'legal_validation':False}
         except CorpusError: raise HTTPException(503,'Mevzuat dosyaları doğrulanamadı. Kurulum dosyalarını kontrol edin.') from None
 
+    from procurement_rag.service import router as rag_router
+    app.include_router(rag_router)
+
     @app.post('/api/procurement-legal/import-preview')
     async def import_preview(file:UploadFile=File(...)):
         try: return preview(await file.read(MAX_FILE_BYTES+1),file.filename)
