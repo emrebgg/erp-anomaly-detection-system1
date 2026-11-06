@@ -103,6 +103,17 @@ def prepare():
     shutil.copytree(OLD, NEW)
     for filename, content in files.items():
         (NEW / filename).write_bytes(content)
+    readme = NEW / 'README.md'
+    readme.write_bytes((
+        '# V7 komisyon kaynakları\n\n'
+        'V6 kaynak dosyaları ve hükümleri aynen korunur. Yeni iki kart: m.6/1–2 kuruluş '
+        '(22.07.2005; önce duyurulan işler için geçiş koşulu) ve m.7(b) fiilî katılım '
+        '(01.01.2003). 2005 değişikliği, özgün 2002 nüshası ve arşiv dizini 06.11.2026 '
+        'tarihinde alındı. Güncel konsolide seçili metnin son gözlemi 01.11.2026 olarak '
+        'kalır. 25 belge / 51 seçili parça; bütün yönetmelik veya hukuk doğruluğu iddiası yok.\n\n'
+        'Aşağıdaki V6 notları önceki kartların tarihsel kapsamını açıklar; m.2/24 kartı '
+        'yeni komisyon maddelerini içerecek biçimde genişletilmemiştir.\n\n'
+    ).encode() + (OLD / 'README.md').read_bytes())
     new_raw = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode()
     (NEW / 'registry.json').write_bytes(new_raw)
     return {'registry_sha256': sha256(new_raw).hexdigest(), 'documents': len(data['documents']),

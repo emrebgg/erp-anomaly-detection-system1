@@ -1,3 +1,9 @@
+# V7 komisyon kaynakları
+
+V6 kaynak dosyaları ve hükümleri aynen korunur. Yeni iki kart: m.6/1–2 kuruluş (22.07.2005; önce duyurulan işler için geçiş koşulu) ve m.7(b) fiilî katılım (01.01.2003). 2005 değişikliği, özgün 2002 nüshası ve arşiv dizini 06.11.2026 tarihinde alındı. Güncel konsolide seçili metnin son gözlemi 01.11.2026 olarak kalır. 25 belge / 51 seçili parça; bütün yönetmelik veya hukuk doğruluğu iddiası yok.
+
+Aşağıdaki V6 notları önceki kartların tarihsel kapsamını açıklar; m.2/24 kartı yeni komisyon maddelerini içerecek biçimde genişletilmemiştir.
+
 # Sabitlenmiş resmî mevzuat kanıtları
 
 Kaynak kontrol tarihi hükme göre ayrıdır: mevcut hükümler **1 Kasım 2026**, yeni 5018 m.33/1 zinciri **3 Kasım 2026**. `registry.json` tam URL, indirilen dosyanın SHA-256 özeti, alıntı konumu, doğrulanan fıkra kapsamı ve tarih aralıklarını tutar. Sicilin özeti `../corpus.py` içinde ayrıca sabitlenmiştir. Git satır sonu dönüşümü bu klasör için kapatılmıştır.

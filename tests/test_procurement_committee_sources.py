@@ -27,7 +27,7 @@ def test_previous_source_edition_preserved(corpus):
         for key, value in original[group].items():
             assert corpus.data[group][key] == value
     for path in old.iterdir():
-        if path.name != 'registry.json':
+        if path.name not in ('registry.json', 'README.md'):
             assert (CORPUS_DIR / path.name).read_bytes() == path.read_bytes()
 
 
