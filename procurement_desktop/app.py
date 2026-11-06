@@ -192,7 +192,7 @@ def create_app(root=None, folder=None, stop_callback=None):
     @app.get('/api/operator/coverage')
     def topic_coverage():
         current=coverage()
-        current['version']='procurement_topic_scope_v5'
+        current['version']='procurement_topic_scope_v6'
         current['supported_stages'].append({'stage':'İhale sonucu ve sözleşme öncesi bildirim',
             'controls':['Onay–bildirim tarih sırası','4734 m.41/3 için 5/10 günlük takvim alt sınırı; sınır günler ve diğer imza şartları ayrıca değerlendirilir']})
         current['supported_stages'].append({'stage':'Banka/ERP ödeme mutabakatı', 'controls':[

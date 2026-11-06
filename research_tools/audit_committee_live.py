@@ -16,7 +16,9 @@ from procurement_legal.examples import examples
 from procurement_desktop.validation import validate_snapshot
 
 
-def run(folder, *, appointment_before_notice=False):
+def run(folder, *, appointment_before_notice=False, method='open'):
+    if method not in ('open', 'restricted', 'negotiated'):
+        raise ValueError('committee_audit_unknown_method')
     folder = Path(folder).resolve()
     if folder.exists():
         raise ValueError('committee_audit_requires_fresh_directory')
@@ -24,12 +26,16 @@ def run(folder, *, appointment_before_notice=False):
     def write(name, value):
         (folder / name).write_bytes((json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode())
     payload = deepcopy(next(e['payload'] for e in examples()['items'] if e['id'] == 'committee_signals'))
+    payload['orders'][0]['method'] = method
+    if method != 'open':
+        from procurement_legal.imports import ENUM_LABELS
+        payload['context']['acceptance_scope_reference'] = 'DEMO: ' + ENUM_LABELS['method'][method] + ' sonucu mal alımı sözleşmesi'
     if appointment_before_notice:
         payload['receipts'][0]['committee_appointment_date'] = '2026-09-10'
     write('input.json', payload)
     summary = {'legal_accuracy_evaluated': False, 'real_institution_data': False,
                'user_store_written': False, 'attempts': [], 'mixed_backup_restored': False,
-               'appointment_before_notice_requested': appointment_before_notice}
+               'appointment_before_notice_requested': appointment_before_notice, 'method': method}
     with TestClient(create_app(folder=folder / 'source-store')) as client:
         review = client.post('/api/procurement-legal/review', json=payload)
         if review.status_code != 200:
@@ -90,5 +96,6 @@ def run(folder, *, appointment_before_notice=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser();parser.add_argument('folder', type=Path)
     parser.add_argument('--appointment-before-notice', action='store_true')
+    parser.add_argument('--method', choices=('open', 'restricted', 'negotiated'), default='open')
     args = parser.parse_args()
-    print(json.dumps(run(args.folder, appointment_before_notice=args.appointment_before_notice)))
+    print(json.dumps(run(args.folder, appointment_before_notice=args.appointment_before_notice, method=args.method)))

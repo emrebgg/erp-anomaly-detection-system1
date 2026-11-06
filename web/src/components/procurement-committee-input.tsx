@@ -60,7 +60,7 @@ export function ProcurementCommitteeInput({ row, onChange, id }: { row: Record<s
     <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm">
       <span>
         <span className="block font-medium">Muayene ve kabul komisyonu · {String(row.id)}</span>
-        <span className="mt-1 block text-xs text-muted-foreground">Yalnız ihale sonrasında teslim edilen mallar · otomatik eşleme açık ihale</span>
+        <span className="mt-1 block text-xs text-muted-foreground">İhale sonucu teslim edilen mallar · açık ihale, belli istekliler arasında ihale veya pazarlık usulü</span>
       </span>
       <ChevronDown className="size-4 shrink-0 text-muted-foreground group-open:rotate-180" aria-hidden />
     </summary>

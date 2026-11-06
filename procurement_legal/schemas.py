@@ -75,7 +75,7 @@ class Order(Record):
     amount: Money
     currency: str = Field(pattern=r'^[A-Z]{3}$')
     need_id: Identifier | None = None
-    method: Literal['direct_22d', 'direct_22f', 'open', 'other', 'unknown'] = 'unknown'
+    method: Literal['direct_22d', 'direct_22f', 'open', 'restricted', 'negotiated', 'other', 'unknown'] = 'unknown'
     status: Literal['active', 'cancelled'] = 'active'
     vat_basis: Literal['excluding_vat', 'including_vat', 'unknown'] = 'unknown'
     limit_location: Literal['metropolitan', 'other', 'unknown'] = 'unknown'

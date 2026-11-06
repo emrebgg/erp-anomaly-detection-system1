@@ -1,5 +1,5 @@
 """Single-computer procurement review application."""
-VERSION = '1.14.0'
+VERSION = '1.15.0'
 
 
 def installation_id(root):
@@ -29,6 +29,7 @@ def build_id(root):
                     root/'procurement_desktop/history/application-1.12.0.zip',
                     root/'procurement_desktop/history/application-1.12.1.zip',
                     root/'procurement_desktop/history/application-1.13.0.zip',
+                    root/'procurement_desktop/history/application-1.14.0.zip',
                     *root.glob('procurement_budget/*.py'), root/'procurement_budget/source_registry.json',
                     *root.glob('procurement_budget/corpus/*'),
                     *root.glob('procurement_contract/*.py'), *root.glob('procurement_contract/corpus/*'), root/'procurement_contract/source_registry.json',

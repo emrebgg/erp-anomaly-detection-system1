@@ -77,7 +77,7 @@ ENUM_LABELS = {
     'data_origin': {'user_supplied': 'Kullanıcının kayıtları', 'synthetic_demo': 'Sentetik örnek'},
     'status': {'issued': 'Düzenlenmiş', 'cancelled': 'İptal', 'credit': 'Alacak notu', 'completed': 'Tamamlanmış', 'pending': 'Bekliyor', 'reversed': 'Ters kayıt', 'active': 'Aktif'},
     'kind': {'settlement': 'Kesin ödeme', 'advance': 'Avans', 'unknown': 'Bilinmiyor', 'charge': 'Fatura kalemi', 'credit': 'Alacak kalemi'},
-    'method': {'direct_22d': 'Doğrudan temin 22/d', 'direct_22f': 'Doğrudan temin 22/f', 'open': 'Açık ihale', 'other': 'Diğer', 'unknown': 'Bilinmiyor'},
+    'method': {'direct_22d': 'Doğrudan temin 22/d', 'direct_22f': 'Doğrudan temin 22/f', 'open': 'Açık ihale', 'restricted': 'Belli istekliler arasında ihale', 'negotiated': 'Pazarlık usulü', 'other': 'Diğer', 'unknown': 'Bilinmiyor'},
     'price_basis': {'excluding_vat': 'KDV hariç', 'including_vat': 'KDV dahil', 'unknown': 'Bilinmiyor'},
     'event': {'delivery': 'Teslim', 'return': 'İade'},
     'credit_effect': {'quantity_correction': 'Miktar düzeltmesi', 'price_adjustment': 'Fiyat düzeltmesi', 'unknown': 'Bilinmiyor'},

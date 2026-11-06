@@ -8,6 +8,8 @@ TITLES = {'goods_committee_formation': 'Mal muayene/kabul komisyonunun kuruluşu
 SOURCES = {'goods_committee_formation': 'TR-GOODS-COMMITTEE-6',
            'goods_committee_attendance': 'TR-GOODS-COMMITTEE-7B'}
 STATES = {'yes': 'Var olduğu bildirilmiş', 'no': 'Bulunmadığı bildirilmiş', 'unknown': 'Bilinmiyor'}
+TENDER_METHODS = {'open': 'Açık ihale', 'restricted': 'Belli istekliler arasında ihale',
+                  'negotiated': 'Pazarlık usulü'}
 ALTERNATIVES = [
     'Eksik aktarım, yanlış sayım veya belgeli yedek görevlendirmesi sonucu değiştirebilir.',
     'İmza ve kabul onayı fiilî katılımı kanıtlamaz; referansın yazılması belgenin içeriğini doğrulamaz.',
@@ -24,6 +26,8 @@ def _check(body, row, order, control, corpus, sources):
     keys = [('receipts', row.id)] + ([('orders', order.id)] if order else [])
     values = [('Görevlendirilen aktif üye sayısı', str(row.committee_appointed_count)
                if row.committee_appointed_count is not None else 'Bilinmiyor')]
+    if order and order.method in TENDER_METHODS:
+        values.append(('Bildirilen ihale usulü', TENDER_METHODS[order.method]))
     if formation:
         values += [('Başkan', STATES[row.committee_chair]), ('İşin uzmanı', STATES[row.committee_specialist]),
                    ('Yedek üyeler', STATES[row.committee_reserves]),
@@ -41,9 +45,9 @@ def _check(body, row, order, control, corpus, sources):
 
     if order and (order.status == 'cancelled' or order.method in ('direct_22d', 'direct_22f')):
         return emit('not_applicable', 'İptal veya doğrudan temin kaydı bu ihale sonucu mal alımı kontrolüne alınmadı.')
-    if not order or order.method != 'open':
+    if not order or order.method not in TENDER_METHODS:
         return emit('insufficient_evidence', 'Bağlı aktif mal ihalesi doğrulanamadı; diğer/bilinmeyen yöntem tahmin edilmedi.',
-                    ['Bağlı aktif açık ihale kaydı; diğer ihale usulleri için ayrı kapsam değerlendirmesi'])
+                    ['Bağlı aktif açık ihale, belli istekliler arasında ihale veya pazarlık usulü kaydı'])
     gate = applicability(sources[source_id], body.context, dates, corpus)
     if gate['eligibility'] == 'out_of_scope':
         return emit('not_applicable', 'Kurum veya mal kabul kapsamı bu düzenlemenin dışında.')
