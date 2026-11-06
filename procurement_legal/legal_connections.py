@@ -1,5 +1,7 @@
 """Reviewed rule-to-fact explanations; these do not determine a legal violation."""
 CONNECTIONS = {
+    ('goods_committee_formation', 'TR-GOODS-COMMITTEE-6'): 'Bildirilen aktif üye sayısı, başkan/uzman/yedek görevlendirmesi ve ara denetim personeli ayrımı m.6/1–2 ile karşılaştırılır. Geçiş hükmü için ilan/yazılı duyuru tarihi gerekir; doğrudan temine otomatik uygulanmaz.',
+    ('goods_committee_attendance', 'TR-GOODS-COMMITTEE-7B'): 'Bu muayenede görevli aktif üye sayısı ile fiilen katılan yetkili üye sayısının farkı, her muayenede hazır bulunma yükümlülüğüyle ilişkilidir. Yedek değişiklikleri ve kişi eşleşmeleri asıl kayıtla doğrulanır; imzadan katılım sonucu çıkarılmaz.',
     ('payment_repeat', 'TR-5018-71'): 'Bildirilen fatura karşılığı ile banka ödemeleri arasındaki aşım m.71/2(a) ölçütüyle ilişkilidir. Aynı borç, gerçek banka hareketi ve avans/mahsup doğrulanmalı; ayrıca m.71/1 kusur, hukuka aykırılık, nedensellik ve kamu kaynağı kaybı koşulları aranmalıdır.',
     ('acceptance_before_payment', 'TR-5018-71'): 'Ödeme karşılığında mal veya hizmetin fiilen alınmış olması m.71/2(b) ile ilişkilidir. ERP kabul kaydının eksik/geç olması teslimin yapılmadığını kanıtlamaz; avans, asıl belgeler ve m.71/1 koşulları ayrıca doğrulanmalıdır.',
     ('invoice_repeat', 'TR-213-230'): 'Tarih, tam belge numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. ERP tekrarının aynı belgenin iki aktarımı mı ayrı belge mi olduğu asıl faturayla incelenir; bu hüküm tek başına tekrar ödeme yasağı olarak yorumlanmaz.',

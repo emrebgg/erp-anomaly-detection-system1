@@ -49,10 +49,11 @@ def fixtures():
     return rows
 
 
-def legacy_fixtures(*, provision_v2=False, runtime_v2=False, gemma_v3=False, gemma_v4=False):
+def legacy_fixtures(*, provision_v2=False, runtime_v2=False, gemma_v3=False, gemma_v4=False, committee_v4=False):
     """Generate original snapshots using a sealed implementation, without a model."""
     from procurement_desktop import history
-    engine = history.CONDITION_INTAKE_LEGACY_ENGINE if gemma_v4 else history.GEMMA_LEGACY_ENGINE if gemma_v3 else history.RUNTIME_LEGACY_ENGINE if runtime_v2 else history.PROVISION_V2_LEGACY_ENGINE if provision_v2 else history.PROVISION_LEGACY_ENGINE
+    engine = history.COMMITTEE_LEGACY_ENGINE if committee_v4 else history.CONDITION_INTAKE_LEGACY_ENGINE if gemma_v4 else history.GEMMA_LEGACY_ENGINE if gemma_v3 else history.RUNTIME_LEGACY_ENGINE if runtime_v2 else history.PROVISION_V2_LEGACY_ENGINE if provision_v2 else history.PROVISION_LEGACY_ENGINE
+    gemma_v4 = gemma_v4 or committee_v4
     raw = history.verified_archive((engine, history.V6_CORPUS))
     script = '''
 import sys,json,importlib

@@ -1,5 +1,5 @@
 """Single-computer procurement review application."""
-VERSION = '1.13.0'
+VERSION = '1.14.0'
 
 
 def installation_id(root):
@@ -14,6 +14,7 @@ def build_id(root):
                     *root.glob('procurement_grounding/*.py'), *root.glob('procurement_reasoning/*.py'), *root.glob('procurement_tender/*.py'), root/'procurement_tender/source_registry.json', root/'procurement_legal/corpus/registry.json',
                     root/'procurement_legal/corpus_v5/registry.json',
                     root/'procurement_legal/corpus_v6/registry.json',
+                    root/'procurement_legal/corpus_v7/registry.json',
                     root/'procurement_desktop/history/application-1.4.3.zip', root/'procurement_desktop/history/application-1.5.0.zip',
                     root/'procurement_desktop/history/application-1.7.0.zip',
                     root/'procurement_desktop/history/application-1.7.1.zip',
@@ -27,6 +28,7 @@ def build_id(root):
                     root/'procurement_desktop/history/application-1.11.1.zip',
                     root/'procurement_desktop/history/application-1.12.0.zip',
                     root/'procurement_desktop/history/application-1.12.1.zip',
+                    root/'procurement_desktop/history/application-1.13.0.zip',
                     *root.glob('procurement_budget/*.py'), root/'procurement_budget/source_registry.json',
                     *root.glob('procurement_budget/corpus/*'),
                     *root.glob('procurement_contract/*.py'), *root.glob('procurement_contract/corpus/*'), root/'procurement_contract/source_registry.json',

@@ -10,6 +10,7 @@ from .corpus import Corpus
 from .limits import check_limit, split_pattern
 from .line_matching import evaluate_lines, control_titles
 from .medical_controls import evaluate_medical, control_titles as medical_titles
+from .committee_controls import evaluate_committees, control_titles as committee_titles
 from .analysis_identity import engine_fingerprint
 from .legal_connections import connection_for
 
@@ -35,7 +36,7 @@ def analyze(body: ReviewRequest, *, corpus=None):
     evidence = [{'id': refs[t, r.id], 'table': t, 'record': r.model_dump(mode='json')}
                 for t, rows in tables.items() for r in rows]
     findings, facts = [], []
-    titles = {**CONTROLS, **control_titles(body), **medical_titles(body)}
+    titles = {**CONTROLS, **control_titles(body), **medical_titles(body), **committee_titles(body)}
     coverage = {key: {'evaluated': 0, 'excluded': 0, 'limitations': []} for key in titles}
 
     def exclude(control, reason, count=1):
@@ -264,7 +265,7 @@ def analyze(body: ReviewRequest, *, corpus=None):
                 ['Bağımsız veya öngörülemeyen ihtiyaçlar olabilir; yakınlık tek başına hukuka aykırılık değildir.'])
             findings[-1]['threshold_pattern'] = pattern
 
-    for check in evaluate_lines(body) + evaluate_medical(body, corpus, sources):
+    for check in evaluate_lines(body) + evaluate_medical(body, corpus, sources) + evaluate_committees(body, corpus, sources):
         key = check['control']
         if check['status'] == 'not_applicable':
             exclude(key, check['observation'])

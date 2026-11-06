@@ -28,4 +28,12 @@ Object.assign(RECORD_FIELDS, {
   medical_stocking_reference: 'Stoklama koşulu dayanağı',
   medical_emergency_condition: 'Acil kullanım koşulu',
   medical_emergency_reference: 'Acil kullanım dayanağı',
+  committee_recorded: 'Komisyon kaydı', committee_appointed_count: 'Aktif komisyon üye sayısı',
+  committee_chair: 'Başkan görevlendirmesi', committee_specialist: 'İşin uzmanı görevlendirmesi',
+  committee_reserves: 'Yedek üye görevlendirmesi', committee_only_interim_inspectors: 'Tüm üyeler ara denetim personeli',
+  committee_appointment_reference: 'Komisyon görevlendirme dayanağı', committee_appointment_date: 'Komisyon görevlendirme tarihi',
+  committee_inspection_date: 'Fiilî muayene tarihi', committee_attending_count: 'Fiilen katılan yetkili üye sayısı',
+  committee_attendance_reference: 'Fiilî katılım dayanağı', committee_notice_date: 'İhale ilan veya yazılı duyuru tarihi',
+  committee_notice_reference: 'İlan veya yazılı duyuru dayanağı',
 })
+for (const key of ['committee_chair', 'committee_specialist', 'committee_reserves', 'committee_only_interim_inspectors']) ENUMS.add(key)

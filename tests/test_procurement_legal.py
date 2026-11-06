@@ -170,7 +170,7 @@ def test_source_hashes_are_stable_card_hashes_not_document_hashes():
     a = catalog(); b = catalog()
     assert a == b and all(len(c['card_sha256']) == 64 for c in a)
     assert all(len(c['document_sha256']) == 64 for c in a)
-    assert {c['id'] for c in a if c['temporal_validation']} == {'TR-213-230', 'TR-GOODS-ACCEPTANCE', 'TR-4734-5', 'TR-4734-22F', 'TR-DT-4', 'TR-DT-14', 'TR-LIMIT-22D', 'TR-5018-33', 'TR-5018-71'}
+    assert {c['id'] for c in a if c['temporal_validation']} == {'TR-213-230', 'TR-GOODS-ACCEPTANCE', 'TR-GOODS-COMMITTEE-6', 'TR-GOODS-COMMITTEE-7B', 'TR-4734-5', 'TR-4734-22F', 'TR-DT-4', 'TR-DT-14', 'TR-LIMIT-22D', 'TR-5018-33', 'TR-5018-71'}
     a[0]['summary'] = 'changed'; assert catalog() == b
 
 

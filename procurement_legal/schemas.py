@@ -19,7 +19,8 @@ class Record(BaseModel):
     def no_bool_numbers_or_timestamp_dates(cls, value, info):
         if info.field_name in ('amount',) and isinstance(value, bool):
             raise ValueError('Tutar mantıksal değer olamaz.')
-        if info.field_name in ('date', 'audit_date', 'approval_date', 'market_research_date') and value is not None:
+        if info.field_name in ('date', 'audit_date', 'approval_date', 'market_research_date',
+                                'committee_appointment_date', 'committee_inspection_date', 'committee_notice_date') and value is not None:
             if isinstance(value, datetime) or (not isinstance(value, date) and (not isinstance(value, str) or len(value) != 10)):
                 raise ValueError('Tarih YYYY-MM-DD biçiminde olmalı.')
         return value
@@ -110,6 +111,33 @@ class Receipt(Record):
     order_id: Identifier
     date: date
     accepted: StrictBool
+    committee_recorded: StrictBool = False
+    # Counts describe active commission seats for this inspection, excluding reserves.
+    # The upper bound is an intake limit, not a statutory commission-size limit.
+    committee_appointed_count: Annotated[int, Field(strict=True, ge=0, le=199)] | None = None
+    committee_chair: Literal['yes', 'no', 'unknown'] = 'unknown'
+    committee_specialist: Literal['yes', 'no', 'unknown'] = 'unknown'
+    committee_reserves: Literal['yes', 'no', 'unknown'] = 'unknown'
+    committee_only_interim_inspectors: Literal['yes', 'no', 'unknown'] = 'unknown'
+    committee_appointment_reference: str = Field(default='', max_length=240)
+    committee_appointment_date: date | None = None
+    committee_inspection_date: date | None = None
+    committee_attending_count: Annotated[int, Field(strict=True, ge=0, le=199)] | None = None
+    committee_attendance_reference: str = Field(default='', max_length=240)
+    committee_notice_date: date | None = None
+    committee_notice_reference: str = Field(default='', max_length=240)
+
+    @model_validator(mode='after')
+    def explicit_committee_record(self):
+        if not self.committee_recorded and any(
+                getattr(self, field) != definition.default
+                for field, definition in type(self).model_fields.items()
+                if field.startswith('committee_') and field != 'committee_recorded'):
+            raise ValueError('Komisyon bilgileri için komisyon kaydını etkinleştirin; bilgiler sessizce atlanmaz.')
+        if (self.committee_appointed_count is not None and self.committee_attending_count is not None
+                and self.committee_attending_count > self.committee_appointed_count):
+            raise ValueError('Katılan yetkili üye sayısı görevlendirilen aktif üye sayısını aşamaz; gözlemcileri saymayın.')
+        return self
 
 
 class ModelCase(Record):
@@ -152,6 +180,10 @@ class ReviewRequest(Record):
         for order in self.orders:
             if any(d and d > self.context.audit_date for d in (order.approval_date, order.market_research_date)):
                 raise ValueError('Onay ve araştırma belgeleri denetim tarihinden sonra olamaz.')
+        for receipt in self.receipts:
+            if any(d and d > self.context.audit_date for d in (receipt.committee_appointment_date,
+                    receipt.committee_inspection_date, receipt.committee_notice_date)):
+                raise ValueError('Komisyon belgeleri ve muayene tarihi denetim tarihinden sonra olamaz.')
         for line in self.invoice_lines:
             if line.kind != 'credit' and (line.credit_for_line_id or line.credit_effect != 'unknown'):
                 raise ValueError('Asıl kalem bağlantısı yalnız alacak kaleminde kullanılabilir.')

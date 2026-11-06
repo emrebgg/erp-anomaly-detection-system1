@@ -1,0 +1,21 @@
+F..................................................................F.... [ 34%]
+........................................................................ [ 69%]
+..............................................................           [100%]
+================================== FAILURES ===================================
+_____ test_all_pinned_files_and_selected_excerpts_match_official_snapshot _____
+tests\test_procurement_legal_corpus.py:23: in test_all_pinned_files_and_selected_excerpts_match_official_snapshot
+    assert summary['verified_documents'] == summary['total_documents'] == 22
+E   assert 25 == 22
+________ test_source_hashes_are_stable_card_hashes_not_document_hashes ________
+tests\test_procurement_legal.py:173: in test_source_hashes_are_stable_card_hashes_not_document_hashes
+    assert {c['id'] for c in a if c['temporal_validation']} == {'TR-213-230', 'TR-GOODS-ACCEPTANCE', 'TR-4734-5', 'TR-4734-22F', 'TR-DT-4', 'TR-DT-14', 'TR-LIMIT-22D', 'TR-5018-33', 'TR-5018-71'}
+E   AssertionError: assert {'TR-213-230'...R-DT-14', ...} == {'TR-213-230'...R-DT-14', ...}
+E     
+E     Extra items in the left set:
+E     'TR-GOODS-COMMITTEE-6'
+E     'TR-GOODS-COMMITTEE-7B'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_procurement_legal_corpus.py::test_all_pinned_files_and_selected_excerpts_match_official_snapshot
+FAILED tests/test_procurement_legal.py::test_source_hashes_are_stable_card_hashes_not_document_hashes
+2 failed, 204 passed in 237.18s (0:03:57)

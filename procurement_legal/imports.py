@@ -56,6 +56,18 @@ HEADERS = {'id': 'Kayıt no', 'buyer_id': 'Alıcı kodu', 'supplier_id': 'Tedari
     'medical_conditions_recorded': 'Ayrı tıbbi koşul kaydı',
     'medical_stocking_condition': 'Ekonomik olmayan stoklama koşulu', 'medical_stocking_reference': 'Stoklama koşulu dayanağı',
     'medical_emergency_condition': 'Acil kullanım koşulu', 'medical_emergency_reference': 'Acil kullanım dayanağı'}
+HEADERS.update({
+    'committee_recorded': 'Komisyon kaydı', 'committee_appointed_count': 'Aktif komisyon üye sayısı',
+    'committee_chair': 'Başkan görevlendirmesi', 'committee_specialist': 'İşin uzmanı görevlendirmesi',
+    'committee_reserves': 'Yedek üye görevlendirmesi',
+    'committee_only_interim_inspectors': 'Tüm üyeler ara denetim personeli',
+    'committee_appointment_reference': 'Komisyon görevlendirme dayanağı',
+    'committee_appointment_date': 'Komisyon görevlendirme tarihi',
+    'committee_inspection_date': 'Fiilî muayene tarihi', 'committee_attending_count': 'Fiilen katılan yetkili üye sayısı',
+    'committee_attendance_reference': 'Fiilî katılım dayanağı',
+    'committee_notice_date': 'İhale ilan veya yazılı duyuru tarihi',
+    'committee_notice_reference': 'İlan veya yazılı duyuru dayanağı',
+})
 
 
 ENUM_LABELS = {
@@ -72,6 +84,8 @@ ENUM_LABELS = {
     'medical_category': MEDICAL_CATEGORIES, 'medical_22f_reason': MEDICAL_REASONS,
     'medical_stocking_condition': MEDICAL_CONDITIONS, 'medical_emergency_condition': MEDICAL_CONDITIONS,
 }
+for _name in ('committee_chair', 'committee_specialist', 'committee_reserves', 'committee_only_interim_inspectors'):
+    ENUM_LABELS[_name] = {'yes': 'Evet', 'no': 'Hayır', 'unknown': 'Bilinmiyor'}
 
 
 class ImportErrorDetail(ValueError):
@@ -87,7 +101,8 @@ def checked_value(cell, field, sheet, row):
     v = cell.value
     if cell.data_type == 'f':
         raise ImportErrorDetail('Formül içeren hücreleri sabit değer olarak aktarın.', [issue('Formül kabul edilmez.', sheet, row, field)])
-    if field in ('date', 'audit_date', 'approval_date', 'market_research_date') and isinstance(v, datetime):
+    if field in ('date', 'audit_date', 'approval_date', 'market_research_date',
+                  'committee_appointment_date', 'committee_inspection_date', 'committee_notice_date') and isinstance(v, datetime):
         if v.time() != time(0):
             raise ImportErrorDetail('Tarih alanında saat bulunuyor.', [issue('Yalnız gün bilgisi kullanın; saat sessizce silinmez.', sheet, row, field)])
         v = v.date().isoformat()
@@ -97,7 +112,7 @@ def checked_value(cell, field, sheet, row):
         v = v.strip()
         labels = ENUM_LABELS.get('scope' if field.endswith('_scope') else field, {})
         v = {label: code for code, label in labels.items()}.get(v, v)
-    if (field.endswith('_complete') or field in ('accepted', 'medical_conditions_recorded')) and isinstance(v, str):
+    if (field.endswith('_complete') or field in ('accepted', 'medical_conditions_recorded', 'committee_recorded')) and isinstance(v, str):
         v = {'TRUE': True, 'FALSE': False, 'Evet': True, 'Hayır': False}.get(v, v)
     return v
 

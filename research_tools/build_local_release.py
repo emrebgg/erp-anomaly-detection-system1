@@ -48,6 +48,7 @@ def build(destination):
     for name in ('corpus','templates'): shutil.copytree(ROOT/'procurement_legal'/name,destination/'procurement_legal'/name,ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(ROOT/'procurement_legal/corpus_v5',destination/'procurement_legal/corpus_v5')
     shutil.copytree(ROOT/'procurement_legal/corpus_v6',destination/'procurement_legal/corpus_v6')
+    shutil.copytree(ROOT/'procurement_legal/corpus_v7',destination/'procurement_legal/corpus_v7')
     shutil.copytree(ROOT/'procurement_desktop/history',destination/'procurement_desktop/history')
     shutil.copy2(ROOT/'procurement_tender/source_registry.json',destination/'procurement_tender/source_registry.json')
     shutil.copy2(ROOT/'procurement_contract/source_registry.json',destination/'procurement_contract/source_registry.json')

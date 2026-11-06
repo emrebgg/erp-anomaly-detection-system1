@@ -1,6 +1,6 @@
 import { isModelRationales, type ModelRationales } from '@/lib/model-rationales'
 
-export const PROCUREMENT_VERSION = 'procurement_legal_v6'
+export const PROCUREMENT_VERSION = 'procurement_legal_v7'
 export type ReviewStatus = 'review_candidate' | 'insufficient_evidence' | 'no_signal'
 export type Context = {
   country: 'TR' | 'foreign' | 'unknown'
@@ -108,7 +108,7 @@ export function isReviewResult(v: unknown): v is ReviewResult {
       || !Array.isArray(m.retrieval_truncated) || !m.retrieval_truncated.every(t => object(t) && typeof t.table === 'string'
         && Number.isSafeInteger(t.available) && Number.isSafeInteger(t.returned) && Number(t.returned) >= 0 && Number(t.available) > Number(t.returned))) return false
   }
-  if (!object(v) || ![PROCUREMENT_VERSION, 'procurement_legal_v5', 'procurement_legal_v4'].includes(String(v.version)) || v.legal_validation !== false || v.semantic_validation !== false
+  if (!object(v) || ![PROCUREMENT_VERSION, 'procurement_legal_v6', 'procurement_legal_v5', 'procurement_legal_v4'].includes(String(v.version)) || v.legal_validation !== false || v.semantic_validation !== false
     || v.included_in_benchmark !== false || v.confirmed_violation_count !== null || v.real_precision !== null || v.real_recall !== null
     || !hash(v.case_sha256) || !hash(v.analysis_sha256) || !hash(v.engine_sha256) || !object(v.context)) return false
   const completeness = v.data_completeness

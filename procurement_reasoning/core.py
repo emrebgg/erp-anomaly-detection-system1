@@ -8,6 +8,8 @@ from payables_system2.protocol import digest
 from . import VERSION
 
 APPLICATIONS = {
+    'goods_committee_formation': 'İhale sonucu mal alımı kapsamı, duyuru/görevlendirme tarihleri ve asıl komisyon kayıtları doğrulanıp sayı, başkan/uzman/yedek veya tüm üyelerin ara denetim personelinden olması yönündeki bildirilen eksiklik sabit olursa m.6/1–2 bakımından aykırılık şüphesi incelenebilir. Referans ve kullanıcı beyanı belge doğrulaması değildir; ceza veya kamu zararı sonucu kurulmaz.',
+    'goods_committee_attendance': 'İlgili muayenede görevli asıl veya usulüne uygun yedek üyeler ve fiilî katılım kayıtları doğrulanıp bir üyenin dahi hazır olmadığı belirlenirse m.7(b) yönünden aykırılık şüphesi incelenebilir. İmza veya kabul onayı fiilî katılım yerine geçmez; teknik kalite, ceza veya kamu zararı sonucu kurulmaz.',
     'split_purchase': 'Alımların tek ihtiyacın parçaları olduğu ve eşik değerin altında kalma amacı asıl dosyalarla doğrulanırsa bölünme yasağı bakımından aykırılık şüphesi incelenebilir. Tarih yakınlığı ve toplam tutar, amaç unsurunu tek başına kanıtlamaz.',
     'direct_22d_limit': 'İşlem tarihindeki standart limit, adına alım yapılan idare, KDV hariç tutar ve özel limit bulunmadığı asıl dosyayla doğrulanırsa parasal sınır karşısında yöntem seçimi incelenebilir. Tutar karşılaştırması tek başına bütün usul şartlarının değerlendirilmesi değildir.',
     'direct_documents': 'Aktarımın tamlığına ek olarak asıl dosyada gerekli onay veya fiyat araştırması dayanağının bulunmadığı doğrulanırsa belge düzeni bakımından aykırılık şüphesi incelenebilir. Boş ERP referansı, belgenin gerçekte bulunmadığını tek başına kanıtlamaz.',
@@ -18,6 +20,8 @@ APPLICATIONS = {
     'acceptance_before_payment': 'Ödemenin avans veya özel usul olmadığı, asıl teslim/kabul dosyasının tamlığı ve yetkili onay/gerçekleştirme belgeleri doğrulanıp ödeme dayanağının bulunmadığı belirlenirse m.33/1 koşulları yönünden aykırılık şüphesi incelenebilir. ERP kabul referansının boş olması gerçek belgenin yokluğunu tek başına kanıtlamaz.',
 }
 PRIMARY_EXCERPTS = {
+    'TR-GOODS-COMMITTEE-6': ['goods-2', 'goods-6p1', 'goods-6p2', 'goods-2005-transition'],
+    'TR-GOODS-COMMITTEE-7B': ['goods-2', 'goods-7b'],
     'TR-5018-71': ['5018-71p1', '5018-71p2a', '5018-71p2b'],
     'TR-213-230': ['vuk-230-identity'], 'TR-5018-33': ['5018-33p1-current'],
     'TR-4734-5': ['4734-5p3'], 'TR-DT-4': ['dt-4p2'],

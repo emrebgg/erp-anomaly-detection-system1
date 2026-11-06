@@ -1,5 +1,6 @@
 """Small, visibly synthetic cases. No patient or actual supplier data."""
 from copy import deepcopy
+from .committee_examples import committee_examples
 from .scenarios import line_examples
 from .hospital_scenarios import hospital_examples
 from . import VERSION
@@ -49,4 +50,5 @@ def examples():
         {'id': 'dated_limit', 'title': '2026 standart limitini aşan 22/d alımı', 'payload': limit},
         *line_examples(),
         *hospital_examples(base),
+        *committee_examples(base),
     ]}

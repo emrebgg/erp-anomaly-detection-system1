@@ -20,8 +20,8 @@ def standard(data=None, corpus=None):
 
 def test_all_pinned_files_and_selected_excerpts_match_official_snapshot():
     c = Corpus(); summary = c.summary()
-    assert summary['verified_documents'] == summary['total_documents'] == 22
-    assert summary['verified_excerpts'] == 40
+    assert summary['verified_documents'] == summary['total_documents'] == 25
+    assert summary['verified_excerpts'] == 51
     assert c.resolve('TR-DT-14', '2024-02-01')['status'] == 'verified'
     assert c.resolve('TR-DT-4', '2024-01-31')['status'] == 'no_version_at_date'
     assert c.resolve('TR-KGT-22-REPEALED', '2026-10-10')['status'] == 'repealed'

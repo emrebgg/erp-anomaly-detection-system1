@@ -5,6 +5,28 @@ from .corpus import Corpus
 
 CARDS = [
     {
+        'id': 'TR-GOODS-COMMITTEE-6',
+        'law': 'Mal Alımları Denetim Muayene ve Kabul İşlemlerine Dair Yönetmelik',
+        'article': '2 ve 6 · birinci ve ikinci fıkra', 'title': 'Mal muayene ve kabul komisyonunun kuruluşu',
+        'authority': 'Kamu İhale Kurumu', 'document_id': 'kik-goods',
+        'url': 'https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1426',
+        'summary': 'Yetkili makam, biri başkan ve biri işin uzmanı olmak üzere en az üç ve tek sayıda kişi ile yedek üyelerden komisyon kurar. Komisyonun tamamı ara denetimi gerçekleştiren personelden oluşturulamaz.',
+        'mapping_limit': 'İhale sonucu mal alımıyla sınırlı. Doğrudan temin, hizmet ve yapım işlerine otomatik uygulanmaz. Bildirilen sayılar ve belge referansları, kişilerin yetkisini veya belgenin gerçekliğini doğrulamaz. İlan/yazılı duyuru tarihi 22.07.2005 öncesi işler bu sürümle değerlendirilmez. Bütün kuruluş şartları, ceza ve kamu zararı kapsam dışında.',
+        'edition': 'KİK güncel m.6/1–2, özgün 22.06.2005 değişiklik m.2, geçici m.1 ve m.14 ile eşleşti. Arşiv başlangıcı 22.07.2005; güncel metin gözlemi 01.11.2026. Değişiklik ve özgün nüsha 06.11.2026 tarihinde alındı.',
+        'scope': 'goods', 'accessed_on': '2026-11-06',
+    },
+    {
+        'id': 'TR-GOODS-COMMITTEE-7B',
+        'law': 'Mal Alımları Denetim Muayene ve Kabul İşlemlerine Dair Yönetmelik',
+        'article': '2 ve 7 · (b)', 'title': 'Her muayenede komisyonun fiilî katılımı',
+        'authority': 'Kamu İhale Kurumu', 'document_id': 'kik-goods',
+        'url': 'https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1426',
+        'summary': 'Komisyon üyeleri her muayenede hazır bulunmak zorundadır.',
+        'mapping_limit': 'İhale sonucu mal alımıyla sınırlı. İmza, kabul onayı veya çoğunluk oyu fiilî katılım yerine kullanılamaz. Asıl/yedek görevlendirmeleri, kişi kimlikleri ve muayene tutanağı ayrıca incelenir. Katılım sayısı eşitliği teknik kaliteyi veya kabul kararının hukuki geçerliliğini kanıtlamaz.',
+        'edition': 'Özgün 2002 KİK nüshası ve güncel dosyada m.7(b) aynı; m.30 başlangıcı 01.01.2003. Güncel metin gözlemi 01.11.2026; bütün yönetmelik zinciri doğrulanmadı.',
+        'scope': 'goods', 'accessed_on': '2026-11-06',
+    },
+    {
         'id': 'TR-4734-22F', 'law': '4734 sayılı Kamu İhale Kanunu', 'article': '22 · birinci fıkra (f)',
         'title': '22/f tıbbi alım gerekçesi', 'authority': 'Kamu İhale Kurumu / TBMM',
         'url': 'https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx', 'document_id': 'kik-4734',

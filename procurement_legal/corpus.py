@@ -17,9 +17,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 import unicodedata
 
-CORPUS_DIR = Path(__file__).parent/'corpus_v6'
+CORPUS_DIR = Path(__file__).parent/'corpus_v7'
 MAX_BYTES = 12_000_000
-TRUSTED_REGISTRY_SHA256 = '56464ba06d7bf2adba7aec9ba0d2e57e9bcd0ac9955cb63061886fa0b41f2c5f'
+TRUSTED_REGISTRY_SHA256 = 'a5877c318713fdb1ebff7fd938ea55ff5c0f8bfea551489d37283ebf292f3ea9'
 
 
 class CorpusError(ValueError):
@@ -180,6 +180,8 @@ class Corpus:
                   'document_sha256': sorted({self.excerpts[e]['document_sha256'] for e in v['excerpt_ids'] if e in self.excerpts}),
                   'document_urls': sorted({self.documents[self.excerpts[e]['document_id']]['url'] for e in v['excerpt_ids'] if e in self.excerpts})}
         multi = {'TR-213-230': {'gib-230', 'tbmm-2365'}, 'TR-GOODS-ACCEPTANCE': {'kik-goods'},
+                 'TR-GOODS-COMMITTEE-6': {'kik-goods', 'committee-2005', 'committee-index'},
+                 'TR-GOODS-COMMITTEE-7B': {'kik-goods', 'committee-original'},
                  'TR-4734-22F': {'kik-4734', 'tbmm-5812'},
                  'TR-5018-33': {'uyap-5018-2026', 'tbmm-5018-original', 'ab-5436'},
                  'TR-5018-71': {'uyap-5018-2026', 'tbmm-5018-original', 'tbmm-5628-html', 'tbmm-5628-pdf'}}
@@ -212,6 +214,20 @@ class Corpus:
                             and normalized('5018-71p2b') == normalized('5018-71-original-b')
                             and normalized('5628-6') == glyphs('MADDE 6- Bu Kanun yayımı tarihinde yürürlüğe girer.')
                             and '4.5.2007' in self.excerpts['5628-publication']['text'])
+        if source_id == 'TR-GOODS-COMMITTEE-6':
+            required = {'goods-2', 'goods-6p1', 'goods-6p2', 'goods-2005-2p1', 'goods-2005-2p2',
+                        'goods-2005-transition', 'goods-2005-14', 'goods-2005-publication', 'goods-2005-index-date'}
+            multi_ok = (multi_ok and set(v['excerpt_ids']) == required and v['effective_from'] == '2005-07-22'
+                        and self.excerpts['goods-6p1']['text'] == self.excerpts['goods-2005-2p1']['text']
+                        and self.excerpts['goods-6p2']['text'] == self.excerpts['goods-2005-2p2']['text']
+                        and 'otuzuncu gün' in self.excerpts['goods-2005-14']['text']
+                        and '22.06.2005' in self.excerpts['goods-2005-publication']['text']
+                        and self.excerpts['goods-2005-index-date']['text'] == '(Yürürlük:22.07.2005)')
+        if source_id == 'TR-GOODS-COMMITTEE-7B':
+            required = {'goods-2', 'goods-7b', 'goods-original-7b', 'goods-original-30', 'goods-30'}
+            multi_ok = (multi_ok and set(v['excerpt_ids']) == required and v['effective_from'] == '2003-01-01'
+                        and self.excerpts['goods-7b']['text'] == self.excerpts['goods-original-7b']['text']
+                        and self.excerpts['goods-original-30']['text'] == self.excerpts['goods-30']['text'])
         if not multi_ok and (not expected_document or not self.proof_for_document(v['excerpt_ids'], expected_document)):
             return {**result, 'status': 'integrity_failed'}
         if on > min(date.fromisoformat(v['verified_through']), self.checked_on):
