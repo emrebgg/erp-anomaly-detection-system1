@@ -1,4 +1,4 @@
-# Local application only. Research training dependencies are intentionally excluded.
+# Local application; no research model weights or datasets are shipped.
 fastapi==0.143.0
 uvicorn==0.54.0
 pydantic==2.14.0
@@ -10,3 +10,8 @@ defusedxml==0.7.1
 # Required by the existing shared evidence import; no model weights are shipped.
 numpy==2.5.3
 pandas==3.0.6
+# Local process model learns only from explicitly provided historical records.
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.7.0

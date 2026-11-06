@@ -39,7 +39,7 @@ def build(destination):
     subprocess.run([sys.executable,'-m','pip','install',*common,'--no-index','--find-links',str(wheel_dir),
                     '--target',str(runtime/'Lib/site-packages'),'--no-compile','-r',str(ROOT/'requirements-local.txt'),
                     '--report',str(destination/'dependencies.json')],check=True)
-    groups={'procurement_desktop':None,'procurement_rag':None,'procurement_reasoning':None,'procurement_tender':None,'procurement_contract':None,'procurement_payment':None,'procurement_budget':None,'procurement_legal':None,'procurement_grounding':['__init__.py','core.py','runtime.py'],
+    groups={'procurement_desktop':None,'procurement_process':None,'procurement_rag':None,'procurement_reasoning':None,'procurement_tender':None,'procurement_contract':None,'procurement_payment':None,'procurement_budget':None,'procurement_legal':None,'procurement_grounding':['__init__.py','core.py','runtime.py'],
             'payables_system2':['__init__.py','protocol.py','client.py'],'payables_model':['__init__.py','evidence.py']}
     for name,names in groups.items():
         target=destination/name; target.mkdir()

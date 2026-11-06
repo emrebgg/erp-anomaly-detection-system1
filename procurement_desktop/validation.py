@@ -17,7 +17,7 @@ def validate_snapshot(snapshot, corpus=None):
     if request.model_case is not None: raise ValueError('local_snapshot_model_case')
     result = snapshot['result']
     expected = analyze(request, corpus=corpus or Corpus())
-    allowed = set(expected) | {'explanation', 'legal_reasoning', 'tender_review', 'contract_review', 'payment_review', 'budget_review', 'model_rationales', 'rag_rationales'}
+    allowed = set(expected) | {'explanation', 'legal_reasoning', 'tender_review', 'contract_review', 'payment_review', 'budget_review', 'model_rationales', 'rag_rationales', 'process_review'}
     if set(result) - allowed:
         raise ValueError('snapshot_unknown_result_field')
     # Compare every deterministic field, including input/analysis identities,
@@ -71,4 +71,7 @@ def validate_snapshot(snapshot, corpus=None):
     if 'rag_rationales' in result:
         from procurement_rag.rationales import validate_bundle as validate_rag
         validate_rag(result['rag_rationales'], result, corpus)
+    if 'process_review' in result:
+        from procurement_process.core import validate_review as validate_process
+        validate_process(result['process_review'], snapshot['input'], result['analysis_sha256'])
     return snapshot

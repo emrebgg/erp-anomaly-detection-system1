@@ -110,6 +110,7 @@ class SaveCase(BaseModel):
     expected_budget_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
     expected_model_rationales_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
     expected_rag_rationales_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
+    expected_process_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
 
 
 class RestoreConfirm(BaseModel):
@@ -135,6 +136,8 @@ def create_app(root=None, folder=None, stop_callback=None):
     from .draft_api import register as register_drafts
     from procurement_rag.local_api import register as register_rag
     register_rag(app,sessions,lock,local_model_client)
+    from procurement_process.local_api import register as register_process
+    register_process(app,sessions)
     register_drafts(app,sessions,lock,local_model_client)
     app.add_middleware(LocalBoundary)
     app.add_middleware(BodyLimit)
@@ -195,7 +198,12 @@ def create_app(root=None, folder=None, stop_callback=None):
     @app.get('/api/operator/coverage')
     def topic_coverage():
         current=coverage()
-        current['version']='procurement_topic_scope_v6'
+        current['version']='procurement_topic_scope_v7'
+        current['learned_models']='optional_local_process_reference_model'
+        current['supported_stages'].append({'stage':'Bağlı ERP kayıtlarında süreç ve ML', 'controls':[
+            'Aynı gün sıra belirsizliğiyle günlük olay izleri, tekrarlar ve adımlar arası bekleme',
+            'Bildirilen iş akışı kuralları; önceki kayıtlarda ayrı öğrenme/kalibrasyonla yerel Isolation Forest',
+            'Eksik, ters veya avanslı izde ML kapsam dışılığı; belge/tarih ayrımı ve aynı alıcı/yöntem/para birimi']})
         current['supported_stages'].append({'stage':'İhale sonucu ve sözleşme öncesi bildirim',
             'controls':['Onay–bildirim tarih sırası','4734 m.41/3 için 5/10 günlük takvim alt sınırı; sınır günler ve diğer imza şartları ayrıca değerlendirilir']})
         current['supported_stages'].append({'stage':'Banka/ERP ödeme mutabakatı', 'controls':[
@@ -221,6 +229,9 @@ def create_app(root=None, folder=None, stop_callback=None):
                          'scope_reference':'','audit_date':str(date.today()),'data_origin':'user_supplied'},'provider':'template'}
         data['items'].insert(0,{'id':'local-empty','title':'Kendi dosyamı yükleyeceğim','payload':empty})
         for item in data['items']: item['payload']=ReviewRequest.model_validate(item['payload']).model_dump(mode='json',exclude_none=True)
+        from procurement_process.examples import demo as process_demo
+        data['items'].append({'id':'process_history_demo','title':'Sentetik süreç ve geçmiş örneği',
+                             'payload':ReviewRequest.model_validate(process_demo()['target']).model_dump(mode='json',exclude_none=True)})
         return data
 
     @app.get('/api/procurement-legal/catalog')
@@ -290,6 +301,9 @@ def create_app(root=None, folder=None, stop_callback=None):
         rag = snapshot['result'].get('rag_rationales')
         if (rag['bundle_sha256'] if rag else None) != body.expected_rag_rationales_sha256:
             raise HTTPException(409,'RAG açıklamasının kimliği bu oturumla eşleşmedi.')
+        process=snapshot['result'].get('process_review')
+        if (process['review_sha256'] if process else None)!=body.expected_process_sha256:
+            raise HTTPException(409,'Süreç incelemesinin kimliği bu oturumla eşleşmedi.')
         if 'tender_review' in snapshot['result'] and snapshot['result']['tender_review']['review_sha256']!=body.expected_tender_sha256:
             raise HTTPException(409,'İhale incelemesinin kimliği bu oturumla eşleşmedi.')
         if 'contract_review' in snapshot['result'] and snapshot['result']['contract_review']['review_sha256']!=body.expected_contract_sha256:

@@ -98,19 +98,24 @@ def printable(case):
     if result.get('rag_rationales'):
         from procurement_rag.report import fragments as rag_fragments
         parts += rag_fragments(result)
+    if result.get('process_review'):
+        from procurement_process.report import fragments as process_fragments
+        parts += process_fragments(result)
     if not parts: parts=['<section><h2>İnceleme bulgusu oluşmadı</h2><p>Bu sonuç bütün işlemlerin hukuka uygun olduğunu göstermez. Kayıtların ve aktarımın tamlığı ayrıca değerlendirilmelidir.</p></section>']
     counts=[('İnceleme adayı',sum(f['status']=='review_candidate' for f in result['findings'])),('Kanıt eksik',sum(f['status']=='insufficient_evidence' for f in result['findings']))]
     if tender: counts=[(label,count+sum(e['status']==status for e in tender['entries'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]
     if contract: counts=[(label,count+sum(e['status']==status for e in contract['entries'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]
     if payment: counts=[(label,count+sum(e['status']==status for e in payment['entries'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]
     if budget: counts=[(label,count+sum(e['status']==status for e in budget['entries'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]
+    if result.get('process_review'):
+        counts=[(label,count+sum(e['status']==status for e in result['process_review']['findings'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]
     origin='Örnek / sentetik veri' if result['context']['data_origin']!='user_supplied' else 'Kullanıcının yüklediği kayıtlar'
     restored='<p class="notice">Yedekten aktarılan kayıt. Bu içerik yükleme sırasında yeniden hesaplanmadı. Güncel inceleme için kayıtları yeniden inceleyin.</p>' if case['origin']=='backup' else ''
     mode=('Yerel model yalnız ödeme mutabakatında belge isteme önceliğini seçti; mevzuat hükmü seçmedi.' if payment and payment['mode'] in ('llm_selection','llm_partial')
           else 'Bu kayıt önceki gerekçe sürümündendir; yeni mevzuat gerekçesi için kayıtları yeniden inceleyin.' if not dossier
           else 'Yerel model bazı bulgularda seçim yaptı; kullanılan kapsam aşağıda gösteriliyor.' if any(v and v.get('mode')=='llm_partial' for v in (dossier,tender,contract,budget))
           else 'Yerel model dayanak ve belge önceliği seçti.' if dossier['mode']=='llm_selection' or tender and tender['mode']=='llm_selection' or contract and contract['mode']=='llm_selection' or budget and budget['mode']=='llm_selection'
-          else 'Gerekçe hesaplanan olgu ve kaynaklardan model çağrılmadan hazırlandı; model seçimi doğrulanmış sayılmadı.')
+          else 'Gerekçe hesaplanan olgu ve kaynaklardan LLM çağrılmadan hazırlandı; LLM seçimi doğrulanmış sayılmadı.')
     generation_summaries=''.join(report_summary(v) for v in (dossier,tender,contract,payment,budget) if v)
     html=f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{esc(case['title'])} · Ön inceleme raporu</title><style nonce="{nonce}">

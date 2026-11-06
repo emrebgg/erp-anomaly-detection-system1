@@ -10,6 +10,7 @@ import { isCaseDetail, uuid, type CaseDetail } from '@/lib/local-workspace'
 import { modelSelected, type GenerationValue } from '@/lib/generation'
 import { verifyDraftDigests } from '@/lib/model-rationales'
 import { verifyRagDigests } from '@/lib/rag-rationales'
+import { verifyProcessDigest } from '@/lib/process-review'
 
 type Row = Record<string, unknown>
 export type ReviewMode = 'records_only' | 'reasoning_review'
@@ -102,6 +103,7 @@ export async function makeLocalReviewPacket(data: CaseDetail, mode: ReviewMode):
   const frozen = structuredClone(data); const result = frozen.snapshot.result; const inputs = submittedInputs(frozen)
   if (result.model_rationales && !await verifyDraftDigests(result.model_rationales, result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
   if (result.rag_rationales) await verifyRagDigests(result.rag_rationales, result)
+  if (result.process_review) await verifyProcessDigest(result)
   const evidence: Evidence = { case_reference: { saved_case_id: frozen.id, case_sha256: result.case_sha256, analysis_sha256: result.analysis_sha256,
     engine_sha256: result.engine_sha256, snapshot_sha256: frozen.snapshot_sha256, source_app_version: frozen.snapshot.app_version }, context: asRow(result.context),
     submitted_inputs: inputs, records: records(inputs), reference_materials: references(result), data_completeness_independently_verified: false }
@@ -175,6 +177,7 @@ export async function validateLocalReviewPacket(value: unknown, expectedCase?: C
       || !same(evidence.context,a.result.context) || !same(evidence.reference_materials,references(a.result)) || !same(a.targets,targets(a.result))) fail('Otomatik sonuç, gerekçe veya model kapsamı tutarsız.')
     if (a.result.model_rationales && !await verifyDraftDigests(a.result.model_rationales, a.result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
     if (a.result.rag_rationales) await verifyRagDigests(a.result.rag_rationales, a.result)
+    if (a.result.process_review) await verifyProcessDigest(a.result)
     const expected = { main: evidence.submitted_inputs.main } as Inputs
     for (const [domain, v] of modules(a.result)) expected[domain] = asRow(v.input)
     if (!same(evidence.submitted_inputs,expected)) fail('Alan incelemesinin girdileri değiştirilmiş.')

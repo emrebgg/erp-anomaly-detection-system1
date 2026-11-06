@@ -1,5 +1,5 @@
 """Single-computer procurement review application."""
-VERSION = '1.16.0'
+VERSION = '1.17.0'
 
 
 def installation_id(root):
@@ -10,7 +10,7 @@ def installation_id(root):
 
 def build_id(root):
     from hashlib import sha256
-    paths = sorted([*root.glob('procurement_desktop/*.py'), *root.glob('procurement_legal/*.py'), *root.glob('procurement_rag/*.py'),
+    paths = sorted([*root.glob('procurement_desktop/*.py'), *root.glob('procurement_legal/*.py'), *root.glob('procurement_rag/*.py'), *root.glob('procurement_process/*.py'),
                     *root.glob('procurement_grounding/*.py'), *root.glob('procurement_reasoning/*.py'), *root.glob('procurement_tender/*.py'), root/'procurement_tender/source_registry.json', root/'procurement_legal/corpus/registry.json',
                     root/'procurement_legal/corpus_v5/registry.json',
                     root/'procurement_legal/corpus_v6/registry.json',
