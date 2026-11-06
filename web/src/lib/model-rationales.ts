@@ -2,9 +2,11 @@ import type { ReviewResult } from '@/lib/procurement-legal'
 
 export const DRAFT_SECTIONS = { main: 'Satın alma', tender: 'İhale bildirimi', contract: 'Sözleşme uygulaması', budget: 'Yıllık alım sınırı' } as const
 export type DraftSection = keyof typeof DRAFT_SECTIONS
-export const DRAFT_VERSION = 'procurement_model_drafts_v2' as const
+export const DRAFT_VERSION = 'procurement_model_drafts_v4' as const
+export const GEMMA_DRAFT_VERSION = 'procurement_model_drafts_v3' as const
+export const PROVISION_DRAFT_VERSION = 'procurement_model_drafts_v2' as const
 export const LEGACY_DRAFT_VERSION = 'procurement_model_drafts_v1' as const
-type DraftVersion = typeof DRAFT_VERSION | typeof LEGACY_DRAFT_VERSION
+type DraftVersion = typeof DRAFT_VERSION | typeof GEMMA_DRAFT_VERSION | typeof PROVISION_DRAFT_VERSION | typeof LEGACY_DRAFT_VERSION
 const REFERENCE_TOKEN = '[[DAYANAK]]'
 const CONDITIONAL_PREFIX = 'Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca '
 const CONTEXT_PREFIX = '[[DAYANAK]] bu bulguda yalnız kimlik/bağlam sağlar; '
@@ -89,29 +91,41 @@ function validBody(value: unknown, packet: DraftPacket, version: DraftVersion): 
   }
   const selected = packet.arguments.filter(a => (value.argument_ids as string[]).includes(a.id))
   const concern = selected.some(a => a.state === 'conditional_concern'), application = String(value.rule_application).toLocaleLowerCase('tr-TR')
-  if (version === DRAFT_VERSION) {
+  if (version !== LEGACY_DRAFT_VERSION) {
     const normalized = ['case_summary','rule_application','uncertainty'].map(key => String(value[key]).toLocaleLowerCase('tr-TR'))
     if (String(value.rule_application).split(REFERENCE_TOKEN).length !== 2 || ['case_summary','uncertainty'].some(k=>String(value[k]).includes(REFERENCE_TOKEN))) return false
     if (normalized.some(t => /(?<![\p{L}\p{N}_])m\.|\bmadde\s+(?:[ıiuü]n|nin|nın)\b/u.test(t))) return false
     if (normalized.some(t => /\b(?:kanun|yönetmelik|kararname|tüzük|yönerge|genelge)/u.test(t))) return false
     const source = selected[0]?.source_id
+    if (version === DRAFT_VERSION || version === GEMMA_DRAFT_VERSION) {
+      if (['case_summary','rule_application','uncertainty'].some(key => !/[.!?]$/.test(String(value[key])) || String(value[key]).endsWith('...'))) return false
+      if (normalized.some(t => /%|\byüzde\b/u.test(t))) return false
+      if (packet.section === 'budget' && normalized.some(t => /ortalama\s+ödenek|ödenek\s+oran/u.test(t))) return false
+      if (source === 'TR-4734-22F' && normalized.some(t => /karşılaması\s+durumundaki\s+aykır|karşılaması\s+halinde\s+aykır|alım[ıi][^.;!?]{0,60}\bmümkün\s+hale\s+gelebilir/u.test(t))) return false
+    }
+    if (version === DRAFT_VERSION) {
+      if (source === 'TR-4734-22F' && concern && packet.control === 'medical_22f_basis'
+        && /arasındaki\s+uyum\s+kayıt\s+tutarsızlı/u.test(normalized[0])) return false
+      if (source === 'TR-4735-24' && !application.includes('ayrıl')
+        && /idareye\s+külfet\s+oluşturmaması\s+(?:şart|koşul)/u.test(application)) return false
+    }
     if (['TR-5018-33','TR-5018-71'].includes(source) && ['payment_repeat','acceptance_before_payment'].includes(String(packet.control))
       && /dışlanma(?:dı|mış|yan|zsa|ma)/u.test(application)) return false
     if (source === 'TR-4734-22F' && normalized.some(t => /örtüşmemektedir|kapsam\s+dışındadır|kapsama\s+girmez|kapsamında\s+değildir/u.test(t))) return false
   }
-  return concern ? String(value.rule_application).startsWith(version === DRAFT_VERSION ? CONDITIONAL_PREFIX : 'Asıl belgelerle doğrulanırsa, ') : !/aykır|ihlal|suç|kamu zararı/iu.test(application) && (version !== DRAFT_VERSION || String(value.rule_application).startsWith(CONTEXT_PREFIX))
+  return concern ? String(value.rule_application).startsWith(version !== LEGACY_DRAFT_VERSION ? CONDITIONAL_PREFIX : 'Asıl belgelerle doğrulanırsa, ') : !/aykır|ihlal|suç|kamu zararı/iu.test(application) && (version === LEGACY_DRAFT_VERSION || String(value.rule_application).startsWith(CONTEXT_PREFIX))
 }
 
 export function isModelRationales(value: unknown, result: ReviewResult): value is ModelRationales {
   try {
     if (!object(value) || !exact(value, ['version','analysis_sha256','policy_sha256','attempts','legal_validation','semantic_validation','model_origin_authenticated','citation_validation_only','bundle_sha256'])
-      || ![DRAFT_VERSION,LEGACY_DRAFT_VERSION].includes(value.version as DraftVersion) || value.analysis_sha256 !== result.analysis_sha256 || !hash(value.policy_sha256) || !hash(value.bundle_sha256)
+      || ![DRAFT_VERSION,GEMMA_DRAFT_VERSION,PROVISION_DRAFT_VERSION,LEGACY_DRAFT_VERSION].includes(value.version as DraftVersion) || value.analysis_sha256 !== result.analysis_sha256 || !hash(value.policy_sha256) || !hash(value.bundle_sha256)
       || value.legal_validation !== false || value.semantic_validation !== false || value.model_origin_authenticated !== false || value.citation_validation_only !== true
       || !Array.isArray(value.attempts) || !value.attempts.length || value.attempts.length > 64) return false
     const version = value.version as DraftVersion, targets = draftTargets(result, version)
     return value.attempts.every(a => {
-      if (!object(a) || !exact(a, ['section','finding_id',...(version === DRAFT_VERSION ? ['argument_id'] : []),'packet_sha256','request','request_sha256','generated_at','mode','attempts','body','failure_code','raw_reply','reply_sha256','reply_truncated','response_complete','telemetry'])
-        || version === DRAFT_VERSION && !text(a.argument_id)
+      if (!object(a) || !exact(a, ['section','finding_id',...(version !== LEGACY_DRAFT_VERSION ? ['argument_id'] : []),'packet_sha256','request','request_sha256','generated_at','mode','attempts','body','failure_code','raw_reply','reply_sha256','reply_truncated','response_complete','telemetry'])
+        || version !== LEGACY_DRAFT_VERSION && !text(a.argument_id)
         || !hash(a.packet_sha256) || !hash(a.request_sha256) || !text(a.generated_at) || !Number.isFinite(Date.parse(a.generated_at)) || !/(Z|\+00:00)$/.test(a.generated_at)
         || ![0,1].includes(Number(a.attempts)) || typeof a.attempts !== 'number' || typeof a.reply_truncated !== 'boolean' || typeof a.response_complete !== 'boolean'
         || !['llm_draft','fallback'].includes(String(a.mode)) || !object(a.request) || !text(a.request.model) || !Array.isArray(a.request.messages) || a.request.messages.length !== 2) return false

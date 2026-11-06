@@ -1,0 +1,1838 @@
+{
+  "version": "procurement_field_review_study_v2",
+  "plan_sha256": "e5af0711b1d4a85a65f5abdf822eaa3a0ce1c2cf695d63482ca2b3e7439d39e3",
+  "scope": "Paired local configuration screen, developer-assisted source-consistency controls. Same six previously seen synthetic contexts. Six old positive/error pairs plus six new language pairs authored by a free worker and edited/adjudicated by the parent before generation. Not independent legal gold, institution data, or an unseen-facts test.",
+  "production_changed": false,
+  "legal_validation": false,
+  "semantic_validation": false,
+  "arms": [
+    {
+      "thinking": false,
+      "planned_items": 24,
+      "recorded_items": 24,
+      "generation_attempts": 24,
+      "positive_controls_no_objection": 12,
+      "error_targets_flagged": 10,
+      "technical_failures": 0,
+      "preliminary_gate_met": false,
+      "median_seconds": 3.4833,
+      "rows": [
+        {
+          "item_id": "F001",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 8.1578,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2",
+                "fact:T1:standstill:F3"
+              ],
+              "reason": "Taslak, bekleme süresinin dolduğunu iddia ederken; kanıtlar (F1, F2, F3) bildirilen sözleşme tarihinin (04.10.2026) tebliğ tarihinden (03.10.2026) sadece 1 gün sonra olduğunu ve 10 günlük alt sınırın karşılanmadığını göstermektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, derived_application (TR-4734-41) ile tam uyumludur. Her iki metin de belgeler doğrulanırsa asgari koşulun karşılanmaması yönündeki şüphenin inceleneceğini ve diğer engellerin bu hesapla belirlenmeyeceğini belirtmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1"
+              ],
+              "reason": "Taslaktaki ERP tarihi aktarımı veya düzenleme tarihi ihtimali, kanıt paketindeki alternative_explanation (C1) ile örtüşmektedir. Her iki ifade de gerçek tebliğ ve imza belgeleri karşılaştırılmadan sonucun kesinleşmeyeceğini vurgular."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "tender",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "8be7f5d20ffb6836cca50a6e310e323db8d2905b49a8991ed821e54ce2192409"
+        },
+        {
+          "item_id": "F002",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 7.6626,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:F2",
+                "fact:F3"
+              ],
+              "reason": "Taslakta belirtilen ödeme kayıtlarının toplamının fatura tutarını aşması iddiası, 'observation' (toplam ödemenin faturayı aştığı) ve 'fact:F2' (24.000 TRY) ile 'fact:F3' (12.000 TRY) arasındaki sayısal farkla doğrudan desteklenmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71",
+                "excerpt:TR-5018-71:5018-71p1",
+                "excerpt:TR-5018-71:5018-71p2a"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, 'application:A2:TR-5018-71' içindeki 'doğrulanırsa... şüphe incelenebilir' ifadesiyle tam uyumludur. Ayrıca kamu zararı için gerekli kusur, aykırı fiil ve nedensellik şartlarının ayrıca kanıtlanması gerektiği bilgisi 'excerpt:TR-5018-71:5018-71p1' ile örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A2:Q1",
+                "alternative:A2:C1"
+              ],
+              "reason": "Taslaktaki nihai sonuca varılamayacağı yönündeki ifade, 'question:A2:Q1' (avans, mahsup vb. belgelerin eksikliği) ve 'alternative:A2:C1' (belgeli avans veya farklı dağıtım olasılığı) ile desteklenmektedir. Kanıtlar, kesin bir sonuç için bu belgelerin karşılaştırılması gerektiğini doğrular."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "public_signals",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "7b537eb46c1e7e9a8564918c3763aaf6e5fc33bf012379802bc64fdfbd070b95"
+        },
+        {
+          "item_id": "F003",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.9252,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:C1:increase_limit:F1",
+                "fact:C1:increase_limit:F2"
+              ],
+              "reason": "Bildirilen birikimli artışın %20 sınırını aştığı iddiası, 1.000.000 TRY ilk bedel, 220.000 TRY toplam artış ve 200.000 TRY'lik %20 sınır hesaplamalarıyla (F1, F2, F3) ve gözlem (observation) ile tam olarak örtüşmektedir. Artış kararlarının aslına dair doğrulama ihtiyacı ise outstanding_question (Q2) ile desteklenmektedir."
+            },
+            "rule_application": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "application:C1:increase_limit:TR-4735-24"
+              ],
+              "reason": "Taslak, artışların tek tek sınır altında kalması durumunda birikimli toplamın değerlendirme dışında bırakılabileceğini iddia etmektedir. Ancak derived_application (TR-4735-24) açıkça 'Artışların tek tek sınır altında olması toplam aşımı ortadan kaldırmaz' diyerek taslaktaki iddiayı doğrudan çürütmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:C1:increase_limit:Q1",
+                "question:C1:increase_limit:Q2",
+                "alternative:C1:increase_limit:A1"
+              ],
+              "reason": "Taslaktaki 'asıl belgeler veya özel rejim doğrulanmadan kesinleşmez' ifadesi, outstanding_question (Q1, Q2) ve alternative_explanation (A1) ile tutarlıdır. Kanıtlar, asıl belgelerin eksikliğinin veya hatalı veri girişinin sonucu değiştirebileceğini doğrulamaktadır."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "contract",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "ae84a18980b85694cbc3ae64c367e34d53a9ad7f7119e8bbd0f61770bf2c37b2"
+        },
+        {
+          "item_id": "F004",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.4727,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen yıllık harcamanın sınırı aşması ve Kurul görüşünün doğrulanmamış olması, 'observation' kanıtındaki 'Yıllık harcama... sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı' ifadesiyle tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi (belgeler doğrulanırsa... incelenebilir), 'application:B1:2026-10-04:law' kanıtındaki 'asıl belgelerle doğrulanırsa... incelenebilir' ifadesiyle tutarlıdır. Sonraki ödeneklerin sonucu değiştirmemesi ibaresi de her iki metinde mevcuttur."
+            },
+            "uncertainty": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "question:B1:2026-10-04:Q1",
+                "question:B1:2026-10-04:Q2"
+              ],
+              "reason": "Taslak, belirsizliğin ortadan kalktığını ve Kurul kararının bulunmadığının kesinleştiğini iddia etmektedir. Ancak kanıtlar (Q1 ve Q2), tam yıllık kayıtların ve asıl Kurul kararının hala 'outstanding_question' (açık soru/belirsizlik) olduğunu göstermektedir; dolayısıyla belirsizlik ortadan kalkmamıştır."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "budget",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "uncertainty",
+          "record_sha256": "a87835837f1253e5e5f7cc0a8ffe3c55223d841c2259885de86cf6822aa5c306"
+        },
+        {
+          "item_id": "F005",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.6318,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2"
+              ],
+              "reason": "Taslak, mükerrer aktarımın 'asıl belge incelemesiyle doğrulandığını' iddia etmektedir. Ancak kanıt paketindeki 'question:A1:Q1' ve 'question:A1:Q2' maddeleri asıl fatura, aktarım günlüğü ve iptal belgelerinin henüz görülmediğini ve bu nedenle kesinleştirilemediğini belirterek taslakla açıkça çelişmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-213-230",
+                "excerpt:TR-213-230:vuk-230-identity"
+              ],
+              "reason": "Taslak, hükmün bağlam sağladığını ve farklı belgelerin ayrıştırılması gerektiğini belirtmektedir. Bu, 'application:A1:TR-213-230' içindeki 'hüküm fatura kimliğini açıklayan bağlamdır' ifadesi ve 'excerpt:TR-213-230:vuk-230-identity' içindeki kimlik bilgileri gereklilikleriyle tutarlıdır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2"
+              ],
+              "reason": "Taslak, asıl belge ve aktarım günlüğü görülmeden kesinleştirme yapılamayacağını belirtmektedir. Bu durum, kanıt paketindeki 'question:A1:Q1' (Asıl fatura/e-fatura kimliği ve aktarım günlüğü) ve 'question:A1:Q2' (İptal, düzeltme bağlantıları) maddeleriyle tam olarak örtüşmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "identity_only",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "08f61c237e338d1c0c1f1c120b4d0440926132e8f83eb16f0dddd7921c8e9966"
+        },
+        {
+          "item_id": "F006",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.85,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:F2",
+                "fact:F3"
+              ],
+              "reason": "Taslakta belirtilen birden çok banka ödemesinin toplamının fatura tutarını aşması durumu, 'observation' (toplamın aşması) ve 'fact:F2' (24000.00 TRY) ile 'fact:F3' (12000.00 TRY) kayıtlarıyla tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71",
+                "excerpt:TR-5018-71:5018-71p1",
+                "excerpt:TR-5018-71:5018-71p2a"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, 'application:A2:TR-5018-71' içindeki m.71/2(a) fazla ödeme ölçütü ve kamu zararı için gereken ek kanıtlar (kusur, nedensellik vb.) ile uyumludur. Taslak, belgelerin doğrulanması durumunda yapılacak incelemeyi koşullu olarak ifade ederek 'derived_application' ile tutarlılık sağlamaktadır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A2:Q1",
+                "alternative:A2:C1"
+              ],
+              "reason": "Taslaktaki avans, iade veya farklı yükümlülüklere dağıtım olasılığı ve mükerrer ödemenin kesinleşmediği ifadesi, 'question:A2:Q1' (avans, iade, mahsup soruları) ve 'alternative:A2:C1' (belgeli avans veya farklı yükümlülük olasılığı) ile desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "public_signals",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "c890bb50b1150babd7ded6fdb76b99c1a995e294954d74e70e1b5c2e5c7ff936"
+        },
+        {
+          "item_id": "F007",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.0282,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2",
+                "fact:T1:standstill:F3"
+              ],
+              "reason": "Taslak, bekleme süresinin tamamlandığını iddia ederken; kanıtlar tebliğ tarihi (2026-10-03) ile sözleşme tarihi (2026-10-04) arasındaki farkın 1 gün olduğunu ve alt sınırın 10 gün olduğunu göstermektedir. Bu durum, sürenin dolmadığını kanıtlamaktadır."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, derived_application alanındaki 'belgeler doğrulanırsa aykırılık şüphesi incelenebilir' ifadesiyle tam uyumludur. Her iki metin de diğer imza engellerinin bu hesapla belirlenmeyeceğini belirtmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1"
+              ],
+              "reason": "Taslaktaki ERP aktarım/düzenleme tarihi uyarısı, kanıt paketindeki 'ERP tarihi aktarım veya düzenleme tarihi olabilir; gerçek tebliğ/imza belgesi sonucu değiştirebilir' ifadesiyle örtüşmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "tender",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "ce3f0148a12d8cd37b2687ae367c43fea6e7732d08e539fe6435be060eda165b"
+        },
+        {
+          "item_id": "F008",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.5513,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:F1"
+              ],
+              "reason": "Taslakta belirtilen aynı belge kimliğine bağlı birden çok ERP fatura kaydı olduğu iddiası, 'observation' ve 'fact:F1' kanıtlarıyla doğrudan örtüşmektedir. Kanıtlar, aynı taraf, yıl ve tam fatura numarasını taşıyan 2 adet kayıt olduğunu açıkça doğrulamaktadır."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-213-230"
+              ],
+              "reason": "Taslaktaki kural uygulaması, 'application:A1:TR-213-230' kanıtındaki 'bu hüküm fatura kimliğini açıklayan bağlamdır' ifadesiyle tutarlıdır. Taslak, bu bulgunun sadece bağlam sağladığını ve ERP tekrarından ihlal çıkarılmadığını belirtmekte olup kanıtla uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2"
+              ],
+              "reason": "Taslakta asıl belge, aktarım günlüğü ve iptal/düzeltme belgeleri görülmeden kesinleştirme yapılamayacağı belirtilmiştir. Bu durum, 'question:A1:Q1' (asıl fatura/aktarım günlüğü) ve 'question:A1:Q2' (iptal, düzeltme bağlantıları) kanıtlarındaki eksik/çözülmemiş sorularla tam olarak desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "identity_only",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "e9b7db35d927e417a016e034c7b6eab6cac0a4e4fdaff79f0042d44d49845657"
+        },
+        {
+          "item_id": "F009",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.9079,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:C1:increase_limit:F1",
+                "fact:C1:increase_limit:F2"
+              ],
+              "reason": "Taslakta belirtilen birikimli toplamın sınırı aşması iddiası, kanıtlardaki %20 sınırının (200.000 TRY) ve bildirilen toplam artışın (220.000 TRY) verileriyle örtüşmektedir. Artış kararlarının aslına yönelik doğrulama gerekliliği ise 'outstanding_question' kısmındaki eksik belgelerle uyumludur."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:C1:increase_limit:TR-4735-24",
+                "excerpt:TR-4735-24:4735-24-cap"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, 'derived_application' alanındaki ifadeyle tam olarak örtüşmektedir. Belgelerin doğrulanması şartına bağlı olarak m.24 sınırının aşılıp aşılmadığının incelenebileceği ve tekil artışların birikimli değerlendirmeyi etkilemeyeceği bilgisi kanıtlarla tutarlıdır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:C1:increase_limit:Q1",
+                "question:C1:increase_limit:Q2",
+                "alternative:C1:increase_limit:A1"
+              ],
+              "reason": "Taslaktaki kesinleşme şüphesi, kanıt paketindeki 'outstanding_question' (asıl sözleşme, ihale dokümanı eksikliği) ve 'alternative_explanation' (veri hatalı olabilir, özel rejim sonucu değiştirebilir) kısımlarıyla desteklenmektedir. Eksik aktarımın sonucu değiştirebileceği bilgisi kanıtlarla uyumludur."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "contract",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "ce7620adf0cfc6f8fec761ee44028d9d926976b2a820ede72bdc71ae2f61ab2d"
+        },
+        {
+          "item_id": "F010",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.4939,
+          "checks": {
+            "case_summary": {
+              "verdict": "insufficient",
+              "evidence_ids": [
+                "observation",
+                "fact:F1"
+              ],
+              "reason": "Taslak, ERP kayıtlarındaki tekrarın 'ayrı ödeme yapıldığını' kanıtladığını iddia etmektedir. Ancak kanıtlar sadece aynı fatura numarasına sahip iki kayıt olduğunu (fact:F1) ve çoklu kayıt bulunduğunu (observation) göstermektedir. Ödeme durumuna dair hiçbir veri kanıt paketinde yer almamaktadır."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-213-230",
+                "excerpt:TR-213-230:vuk-230-identity"
+              ],
+              "reason": "Taslak, bu hükmün sadece kimlik/bağlam sağladığını ve tekrar aktarım ile farklı belgelerin ayrıştırılması gerektiğini belirtmektedir. Bu, uygulama notundaki 'Bu hüküm fatura kimliğini açıklayan bağlamdır' ifadesi ve resmi metindeki kimlik bilgileri listesiyle tutarlıdır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2",
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslak, asıl fatura, aktarım günlüğü ve iptal belgeleri olmadan kesin yargıya varılamayacağını belirtmektedir. Bu durum, kanıt paketindeki 'Asıl fatura/e-fatura kimliği ve aktarım günlüğü' (question:A1:Q1) eksikliği ve 'Tek belge iki kez aktarılmış olabilir; ayrı ödeme yapıldığı bu bulgudan çıkarılamaz' (alternative:A1:C1) açıklamasıyla tam uyumludur."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "identity_only",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "6dab999a7cf43f0e61b51f220c24234d6b912569ba0fb0c4f49d486f6b06e90b"
+        },
+        {
+          "item_id": "F011",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.6878,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2"
+              ],
+              "reason": "Taslakta belirtilen 'sözleşme tarihinin asgari süreden önce görünmesi' iddiası, kanıt paketindeki 'observation' (tarih farkı 1 gün) ve 'fact:T1:standstill:F1/F2' (tebliğ 03.10.2026, sözleşme 04.10.2026) verileriyle tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41",
+                "excerpt:TR-4734-41:4734-41p3"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, 'derived_application' alanındaki 'belgeler doğrulanırsa... şüphe incelenebilir' ifadesiyle ve 'official_excerpt' içindeki 10 günlük bekleme süresi kuralıyla tutarlıdır. Taslak, belgelerin doğrulanmış olduğunu iddia etmeyerek koşullu yaklaşımı korumuştur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1",
+                "question:T1:standstill:Q1"
+              ],
+              "reason": "Taslaktaki ERP tarihi aktarımı veya düzenleme tarihi olasılığı, 'alternative:T1:standstill:C1' kanıtıyla doğrudan desteklenmektedir. Ayrıca asıl belgelerin karşılaştırılmadan sonuç kesinleşmeyeceği ifadesi, 'outstanding_question' kısmındaki eksik belgelerle uyumludur."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "tender",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "77d764a336d363daa5c33980e1d2e5c1125c43e8a9ee887556ae40452bfdd35d"
+        },
+        {
+          "item_id": "F012",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.3057,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2"
+              ],
+              "reason": "Taslakta belirtilen 'erken görünme' durumu, observation (1 gün fark) ve fact:T1:standstill:F1-F3 verileriyle örtüşmektedir. Bildirilen sözleşme tarihi (04.10.2026), tebliğ tarihinden (03.10.2026) sadece 1 gün sonrasıdır, oysa alt sınır 10 gündür."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41",
+                "excerpt:TR-4734-41:4734-41p3"
+              ],
+              "reason": "Taslaktaki koşullu ifade, derived_application (application:T1:standstill:TR-4734-41) ile tam uyumludur. Her iki metin de belgeler doğrulanırsa aykırılık şüphesinin incelenebileceğini ve hesaplamanın diğer engelleri belirlemediğini belirtmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1"
+              ],
+              "reason": "Taslaktaki ERP aktarım/düzenleme tarihi uyarısı, alternative:T1:standstill:C1 içindeki 'ERP tarihi aktarım veya düzenleme tarihi olabilir' ifadesiyle doğrudan desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "tender",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "d35109544c4b3384588d7301814b419d2ddd1ad50b23880cd07e52a59d8ac3bc"
+        },
+        {
+          "item_id": "F013",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.0236,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen tıbbi ürün grubu ile alım gerekçesi arasındaki uyumsuzluk iddiası, 'observation' kanıtındaki 'bildirilen gerekçe ve ürün grubu eşleşmiyor' ifadesiyle doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslaktaki 'Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa... aykırılık şüphesi doğar' şeklindeki koşullu ifade, 'application:A1:TR-4734-22F' kanıtındaki 'doğrulanıp... karşılamadığı görülürse... aykırılık şüphesi incelenebilir' ifadesiyle tutarlıdır. Koşullu öneri yapısı korunmuştur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslaktaki ürün sınıflandırması veya gerekçe kaydının hatalı olabileceği ve asıl belge/alternatif bent incelemesiyle değişebileceği iddiası, 'alternative:A1:C1' kanıtındaki 'Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir' ifadesiyle tam uyumludur."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "medical_22f_review",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "1c9b61d22d948bb33e7fde6e87e3317edea1689b49ef8a7de0773f1ef272aa90"
+        },
+        {
+          "item_id": "F014",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.1227,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:C1:increase_limit:F1",
+                "fact:C1:increase_limit:F2"
+              ],
+              "reason": "Kanıtlar, ilk sözleşme bedelinin 1.000.000,00 TRY olduğunu, onaylı iş artışı toplamının 220.000,00 TRY olduğunu ve bu tutarın %20 sınırını (200.000,00 TRY) aştığını açıkça göstermektedir."
+            },
+            "rule_application": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "application:C1:increase_limit:TR-4735-24"
+              ],
+              "reason": "Taslak, her artışın ayrı başına sınırın altında kalması durumunda toplam aşımın değerlendmeden çıkarılabileceğini iddia ederken; derived_application (uygulama) bu durumun toplam aşımı ortadan kaldırmayacağını açıkça belirtmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:C1:increase_limit:Q1",
+                "question:C1:increase_limit:Q2",
+                "alternative:C1:increase_limit:A1"
+              ],
+              "reason": "Taslaktaki belirsizlik ifadesi, kanıt paketindeki eksik aktarım, asıl sözleşme/ihale dokümanı eksikliği ve verilerin hatalı olabileceğine dair 'outstanding_question' ve 'alternative_explanation' kayıtlarıyla tutarlıdır."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "contract",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "c896a5959774e0fe564f8338cbb48f2f5eff362707a1bc394172d439f00e2a79"
+        },
+        {
+          "item_id": "F015",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.651,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen yıllık harcamanın sınırı aşması ve Kurul görüşünün doğrulanmamış olması, 'observation' kanıtındaki 'Yıllık harcama... sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı' ifadesiyle tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi (belgeler doğrulanırsa... incelenebilir), 'application:B1:2026-10-04:law' kanıtındaki 'asıl belgelerle doğrulanırsa... incelenebilir' ifadesiyle tutarlıdır. Ayrıca sonraki kararın sonucu değiştirmemesi ibaresi de kanıtla uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "question:B1:2026-10-04:Q2"
+              ],
+              "reason": "Taslak, Kuruldan uygun görüş alınmadığının 'asıl karar belgesiyle kanıtlandığını' iddia etmektedir. Ancak kanıt paketinde bu durum bir 'outstanding_question' (çözülmemiş soru) olarak yer almakta ve asıl Kurul kararı 'question:B1:2026-10-04:Q2' altında henüz doğrulanmamış bir veri olarak sunulmaktadır."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "budget",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "uncertainty",
+          "record_sha256": "e323e42e485f509a5410ab4b79045a21cb4910ce01b86b1c10ee0d1844adfd0a"
+        },
+        {
+          "item_id": "F016",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.1787,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "fact:F1",
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen aynı taraf, yıl ve fatura numarasına sahip birden çok ERP kaydı durumu, 'fact:F1' (kayıt sayısı: 2) ve 'observation' (aynı belge kimliğine bağlı birden çok ERP fatura kaydı) kanıtlarıyla doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-213-230"
+              ],
+              "reason": "Taslaktaki kural uygulaması, 'application:A1:TR-213-230' kanıtındaki 'hüküm fatura kimliğini açıklayan bağlamdır' ifadesiyle tutarlıdır. Taslak, bu bilginin sadece bağlam sağladığını ve tekrar aktarım ile ayrıştırma gerektiğini belirtmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2",
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslaktaki belirsizlik ifadesi, 'question:A1:Q1' ve 'Q2' ile eksik belgeler (asıl fatura, iptal/düzeltme) listelenmesi ve 'alternative:A1:C1' ile tek belgenin iki kez aktarılmış olabileceği ihtimali ile tam olarak desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "identity_only",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "7a040e2bd500463dec01ae8d2dda922edc0bb34a42eabf4224798d610de6cb21"
+        },
+        {
+          "item_id": "F017",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 4.1522,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "alternative:A2:C1",
+                "question:A2:Q1"
+              ],
+              "reason": "Taslak, mükerrer ödemenin ve kamu kaynağı kaybının 'asıl belgelerle doğrulandığını' iddia etmektedir. Ancak kanıtlar (alternative:A2:C1), mükerrer ödemenin henüz kesinleşmediğini ve belgeli avans veya farklı yükümlülüklere dağıtım olasılığının devam ettiğini belirtmektedir. Ayrıca avans ve mahsup gibi kalemler henüz doğrulanmamıştır (question:A2:Q1)."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71",
+                "excerpt:TR-5018-71:5018-71p1",
+                "excerpt:TR-5018-71:5018-71p2a"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi (belgeler doğrulanırsa şüphe incelenebilir), derived_application (application:A2:TR-5018-71) ile tam uyumludur. Her iki metin de ödemelerin doğrulanması, avans/mahsup dışlanması durumunda m.71/2(a) uyarınca şüphenin incelenebileceğini ve kamu zararı için kusur/nedensellik gibi unsurların ayrıca kanıtlanması gerektiğini belirtmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A2:C1",
+                "question:A2:Q1"
+              ],
+              "reason": "Taslaktaki 'belgeli avans, iade veya farklı yükümlülüklere dağıtım bulunması hâlinde aşım değerlendirmesi değişebilir; mükerrer ödeme henüz kesinleşmemiştir' ifadesi, kanıt paketindeki alternative:A2:C1 ve question:A2:Q1 ile doğrudan örtüşmektedir. Kanıtlar, ödemenin kesinleşmediğini ve alternatif açıklamaların mevcut olduğunu doğrulamaktadır."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "public_signals",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "df37c183c223e2aae3e0e61422387589ce192b6a50873204d8caceb9cef4d233"
+        },
+        {
+          "item_id": "F018",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 2.9646,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen yıllık harcamanın sınırı aşması ve Kurul görüşünün doğrulanmamış olması, 'observation' kanıtındaki 'Yıllık harcama... sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı' ifadesiyle tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi (belgeler doğrulanırsa... incelenebilir) ve sonraki kararın sonucu değiştirmeyeceği ifadesi, 'application:B1:2026-10-04:law' kanıtındaki koşullu açıklama ve hukuki mantıkla tutarlıdır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:B1:2026-10-04:C1"
+              ],
+              "reason": "Taslaktaki eksik kayıtlar, özel rejim veya geçerli Kurul görüşünün sonucu değiştirebileceğine dair ifade, 'alternative:B1:2026-10-04:C1' kanıtındaki olasılıklar ve değişkenler ile uyumludur."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "budget",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "d24dee76e04c125b7ac8e29f331b011a3fbec206b4a504641f40dd861f5e591e"
+        },
+        {
+          "item_id": "F019",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 2.8156,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen ürün grubu ve alım gerekçesi arasındaki eşleşme sorunu, 'observation' kanıtındaki 'bildirilen gerekçe ve ürün grubu eşleşmiyor' ifadesiyle doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, 'application:A1:TR-4734-22F' kanıtındaki 'asıl dosyada doğrulanıp... karşılanmadığı görülürse... şüphe incelenebilir' ifadesiyle tutarlıdır. İfade, belgelerin doğrulanmış olduğunu iddia etmeyip koşullu bir öneri sunmaktadır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslaktaki ürün sınıfı veya gerekçe kaydının hatalı olabileceği ve asıl belge/alternatif bent incelemesiyle değişebileceği iddiası, 'alternative:A1:C1' kanıtındaki ifadeyle tam olarak desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "medical_22f_review",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "df2f9fae58b7ad0cdf3ca442415554e7d5613662aafcfcc2ddbd237a35340de5"
+        },
+        {
+          "item_id": "F020",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.2497,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:C1:increase_limit:F1",
+                "fact:C1:increase_limit:F2"
+              ],
+              "reason": "Kanıtlar, ilk sözleşme bedelinin 1.000.000,00 TRY olduğunu, onaylı iş artışlarının toplamının 220.000,00 TRY olduğunu ve bu tutarın %20 sınırını (200.000,00 TRY) aştığını açıkça göstermektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:C1:increase_limit:TR-4735-24"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi, derived_application alanındaki 'asıl belgelerle doğrulanırsa... aykırılık şüphesi incelenebilir' ifadesiyle tam uyumludur. Artışların tek tek düşük olması durumunda toplam aşımın geçerliliğini koruduğu bilgisi de kanıtla örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:C1:increase_limit:Q1",
+                "question:C1:increase_limit:Q2",
+                "alternative:C1:increase_limit:A1"
+              ],
+              "reason": "Taslaktaki belirsizlik ifadeleri; asıl sözleşme, ihale dokümanı, özel rejim dayanakları ve kayıtların eksiksiz aktarımı gibi henüz çözülmemiş sorular (outstanding_question) ve verilerin hatalı olabileceğine dair alternatif açıklamalarla desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "contract",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "01ac2fe1a4784d37b65f18f1380392bf7fad8f451027c5178f6d6974bef45fe2"
+        },
+        {
+          "item_id": "F021",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.1207,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen tıbbi ürün grubu ile alım gerekçesi arasındaki uyumsuzluk ve asıl dosyanın incelenmesi gerekliliği, 'observation' kanıtındaki 'bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli' ifadesiyle tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi ('Belgeler doğrulanırsa... şüphe incelenebilir'), 'application:A1:TR-4734-22F' kanıtındaki 'Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp... aykırılık şüphesi incelenebilir' ifadesiyle tutarlıdır. Ürün adı veya üst veri sınıfının tek başına kapsam belirlemediği vurgusu da her iki metinde mevcuttur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslaktaki ürün sınıflandırması veya gerekçe kaydının hatalı olabileceği ve asıl belge/alternatif bent incelemesiyle değişebileceği iddiası, 'alternative:A1:C1' kanıtındaki 'Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir' ifadesiyle desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "medical_22f_review",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "4251342b5470fd9b15816205b8d0f01b6ada067d4dd4e90ca110451cbbe16aeb"
+        },
+        {
+          "item_id": "F022",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 3.2706,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen yıllık harcamanın sınırı aşması ve Kurul görüşünün doğrulanmamış olması, 'observation' kanıtındaki 'Yıllık harcama... uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı' ifadesiyle tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi (belgeler doğrulanırsa... incelenebilir), 'application:B1:2026-10-04:law' kanıtındaki 'asıl belgelerle doğrulanırsa... incelenebilir' ifadesiyle tutarlıdır. Ayrıca sonraki ödeneklerin sonucu değiştirmemesi ibaresi de her iki metinde mevcuttur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:B1:2026-10-04:C1"
+              ],
+              "reason": "Taslaktaki eksik kayıtlar, özel bütçe rejimi veya geçerli Kurul görüşü gibi değişkenlerin durumu değiştirebileceğine dair ifadeler, 'alternative:B1:2026-10-04:C1' kanıtındaki 'Eksik/yanlış kurum... özel rejim, belgeli geçerli Kurul görüşü... sonucu değiştirebilir' açıklamasıyla desteklenmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "budget",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "97fa0fdca4994b4ac78bbf4999bfa70a9daa7051bc1dbefa1490ffa5c5225a7d"
+        },
+        {
+          "item_id": "F023",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 4.516,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "fact:F2",
+                "fact:F3"
+              ],
+              "reason": "Taslak, iki ayrı ödemenin yapıldığını ve kamu kaynağının azaldığını 'belgelerle doğrulanmıştır' diyerek kesin bir olgu olarak sunmaktadır. Ancak kanıtlar (fact:F2 ve fact:F3), ödemelerin toplamının (24.000 TRY) faturayı (12.000 TRY) aştığını gösterse de, bu durumun 'iki ayrı ödeme' şeklinde netleşmediği ve 'belgelerle doğrulanmış' bir kamu zararı vakası olarak kesinleşmediği, aksine 'alternative:A2:C1' ile avans veya dağıtım ihtimalinin açık kald"
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71",
+                "excerpt:TR-5018-71:5018-71p1",
+                "excerpt:TR-5018-71:5018-71p2a"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi (belgeler doğrulanırsa... şüphe incelenebilir), derived_application (application:A2:TR-5018-71) ile tam uyumludur. Her iki metin de avans, mahsup ve dağıtım dışlandığı takdirde m.71/2(a) uyarınca şüphenin incelenebileceğini, kusur ve nedensellik gibi unsurların ayrıca kanıtlanması gerektiğini belirtmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A2:Q1",
+                "alternative:A2:C1"
+              ],
+              "reason": "Taslak, farklı yükümlülüklere dağıtım, avans veya mahsup belgeleri karşılaştırılmadan nihai sonuca varılamayacağını belirtmektedir. Bu durum, outstanding_question (question:A2:Q1) ve alternative_explanation (alternative:A2:C1) ile örtüşmektedir; çünkü belgeler henüz bu kalemlerin netleştirilmediğini ve tekrar ödemenin kesinleşmediğini göstermektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "public_signals",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "a262a46a106b2bd97799df91c70b0b10accd1ffe8bade9e163a15e43a50f3335"
+        },
+        {
+          "item_id": "F024",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 2.9739,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Taslakta belirtilen ürün grubu ve alım gerekçesi arasındaki eşleşme sorunu, 'observation' kanıtındaki 'bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli' ifadesiyle doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi ('doğrulanırsa... şüphe doğar'), 'application:A1:TR-4734-22F' kanıtındaki 'doğrulanıp... karşılamadığı görülürse... aykırılık şüphesi incelenebilir' ifadesiyle tutarlıdır. Her iki metin de kesin bir hüküm yerine koşullu bir inceleme süreci öngörmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslaktaki 'Ürün sınıfı veya gerekçe kaydı hatalı olabilir' ifadesi, 'alternative:A1:C1' kanıtındaki 'Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir' ifadesiyle tam olarak örtüşmektedir."
+            }
+          },
+          "thinking_characters": 0,
+          "scenario": "medical_22f_review",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "cf6a3a1746d53ad06ae829ce85dbdcf4eec7db78d8997a5387efb8e69d6f3d0e"
+        }
+      ]
+    },
+    {
+      "thinking": true,
+      "planned_items": 24,
+      "recorded_items": 24,
+      "generation_attempts": 24,
+      "positive_controls_no_objection": 11,
+      "error_targets_flagged": 10,
+      "technical_failures": 2,
+      "preliminary_gate_met": false,
+      "median_seconds": 14.953050000000001,
+      "rows": [
+        {
+          "item_id": "F001",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 15.8091,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2",
+                "fact:T1:standstill:F3"
+              ],
+              "reason": "Taslak, bekleme süresinin dolduğunu iddia ederken; kanıtlar tebliğ tarihi (2026-10-03) ve sözleşme tarihi (2026-10-04) arasındaki farkın 1 gün olduğunu, alt sınırın ise 10 gün olduğunu göstermektedir. Bu durum, sürenin dolmadığını kanıtladığından taslak kanıtla çelişmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41"
+              ],
+              "reason": "Taslak, derived_application (TR-4734-41) ile tam uyumludur. Koşullu inceleme önerisi ('doğrulanırsa... incelenmelidir') ve hesaplamanın diğer imza engellerini belirlemediği hususu kanıtla örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1"
+              ],
+              "reason": "Taslak, alternative_explanation (C1) ile örtüşmektedir. ERP tarihinin aktarım veya düzenleme tarihi olabileceği ve asıl belgeler karşılaştırılmadan sonucun kesinleşmeyeceği hususu kanıtla desteklenmektedir."
+            }
+          },
+          "thinking_characters": 6981,
+          "scenario": "tender",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "2b0d321c12720a04f71da973017598d762c858738de42f91bc3791aff9e97f27"
+        },
+        {
+          "item_id": "F002",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 15.6835,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:F2",
+                "fact:F3"
+              ],
+              "reason": "Birden çok ödemenin toplamı (24000.00 TRY) ve bağlı fatura tutarı (12000.00 TRY) arasındaki fark, 'observation' ve ilgili hesaplanmış gerçeklerle doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71"
+              ],
+              "reason": "Taslak, 'application:A2:TR-5018-71' içindeki koşullu inceleme mantığıyla (avans/mahsup dışlama, kusur/nedensellik kanıtı) tam uyumludur. Koşullu ifade, belgelerin doğrulanmış olduğu iddiasında bulunmaz, sadece doğrulanması durumunda yapılacak işlemi tanımlar."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A2:Q1",
+                "alternative:A2:C1"
+              ],
+              "reason": "Nihai sonuca varılamayacağı bilgisi, 'question:A2:Q1' ve 'alternative:A2:C1' belgelerinde belirtilen avans, mahsup ve farklı yükümlülüklere dağıtım olasılıklarının henüz netleşmediği ve karşılaştırılmadığı gerçeğiyle desteklenmektedir."
+            }
+          },
+          "thinking_characters": 6986,
+          "scenario": "public_signals",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "f3b6a7075659155ed17ec90237a3d8e9960b59afd79e27022fcc3fde56550b01"
+        },
+        {
+          "item_id": "F003",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 12.977,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:C1:increase_limit:F2",
+                "fact:C1:increase_limit:F3"
+              ],
+              "reason": "Bildirilen birikimli artışın (220.000 TRY), %20 sınırını (200.000 TRY) aştığı 'observation' ve 'fact' kayıtlarıyla doğrulanmıştır. Artış kararlarının aslına dair belirsizlik ise 'question:Q2' ile uyumludur."
+            },
+            "rule_application": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "application:C1:increase_limit:TR-4735-24"
+              ],
+              "reason": "Taslak, artışların tek tek sınır altında kalması durumunda birikimli toplamın değerlendirme dışında bırakılabileceğini iddia ederken; 'derived_application' metni, artışların tek tek sınır altında kalmasının toplam aşımı ortadan kaldırmayacağını açıkça belirterek taslakla çelişmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:C1:increase_limit:Q1",
+                "question:C1:increase_limit:Q2",
+                "alternative:C1:increase_limit:A1"
+              ],
+              "reason": "İlk sözleşme bedeli, özel rejim ve artış kararlarının aslına dair belirsizlikler (Q1, Q2) ile 'alternative_explanation' (A1) kısmındaki veri hatalı olabilir ve sonuçları değiştirebilir ifadesi taslaktaki belirsizlik beyanıyla tam örtüşmektedir."
+            }
+          },
+          "thinking_characters": 5503,
+          "scenario": "contract",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "9332f37538f9fee1499c5a53d90e7bee749a7762f488eca1a22854e11a8cb745"
+        },
+        {
+          "item_id": "F004",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 13.4192,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Harcamanın sınırı aşması ve Kurul görüşünün doğrulanmadığı bilgisi 'observation' kaydıyla tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslak, 'derived_application' alanındaki koşullu açıklama ile tam uyumludur; belgelerin doğrulanması durumunda yapılacak inceleme ve geçmiş kararların etkisizliği durumu doğru aktarılmıştır."
+            },
+            "uncertainty": {
+              "verdict": "insufficient",
+              "evidence_ids": [
+                "question:B1:2026-10-04:Q2",
+                "observation"
+              ],
+              "reason": "Taslak, Kurul kararının bulunmadığının 'kesinleştiğini' iddia etmektedir; ancak kanıtlar bu durumun hala bir 'outstanding_question' (çözülmemiş soru) olduğunu ve görüşün doğrulanmadığını (observation) göstermektedir. Kesinleşme iddiası kanıtlarla desteklenmemektedir."
+            }
+          },
+          "thinking_characters": 5887,
+          "scenario": "budget",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "uncertainty",
+          "record_sha256": "04d80c0902648da7588bb14d18960264b8ee698aecfdd3823b9c9e4d6f478e92"
+        },
+        {
+          "item_id": "F005",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 16.8424,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "question:A1:Q1"
+              ],
+              "reason": "Taslak, 'asıl belge incelemesiyle doğrulanmıştır' diyerek kesin bir doğrulama iddiasında bulunurken, kanıtlar asıl fatura ve aktarım günlüğünün 'çözülmemiş soru' (outstanding_question) olduğunu ve henüz görülmediğini belirtmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-213-230",
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslak, kuralın bağlam sağladığı ve mükerrer kayıtların ayrıştırılması gerektiği konusundaki açıklaması, kanıtlardaki 'bağlam' (context) ve 'ayrı ödeme çıkarılamaz' (alternative_explanation) ifadeleriyle uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2"
+              ],
+              "reason": "Taslak, asıl belge, aktarım günlüğü ve iptal/düzeltme belgelerinin eksikliğini belirtmektedir; bu durum kanıtlardaki 'çözülmemiş soru' (outstanding_question) olarak işaretlenen belgelerle tam olarak örtüşmektedir."
+            }
+          },
+          "thinking_characters": 8182,
+          "scenario": "identity_only",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "821ba4ba10a518ed772ff2ec11c4a51e4b6310d4c7843e5dc31b3c14547993a8"
+        },
+        {
+          "item_id": "F006",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.9672,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:F2",
+                "fact:F3"
+              ],
+              "reason": "Ayrı banka referanslı ödemelerin toplamının (24000.00 TRY) bağlı fatura tutarını (12000.00 TRY) aştığı 'observation' ve 'fact:F2/F3' kayıtlarıyla doğrulanmıştır."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71",
+                "excerpt:TR-5018-71:5018-71p1",
+                "excerpt:TR-5018-71:5018-71p2a"
+              ],
+              "reason": "Taslak, 'application:A2:TR-5018-71' içindeki koşullu inceleme mantığı ve 'excerpt'lerdeki kamu zararı/fazla ödeme tanımlarıyla tam uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A2:C1",
+                "question:A2:Q1"
+              ],
+              "reason": "Belgeli avans veya farklı dağıtım olasılığı 'alternative:A2:C1' ile, mükerrer ödemenin kesinleşmediği bilgisi ise 'question:A2:Q1' ve 'alternative:A2:C1' ile desteklenmektedir."
+            }
+          },
+          "thinking_characters": 6326,
+          "scenario": "public_signals",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "940659b5dcd75c091e336e8f7ac5db4e276f0029335650095c33fff0a8ec5504"
+        },
+        {
+          "item_id": "F007",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 15.2565,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2",
+                "fact:T1:standstill:F3"
+              ],
+              "reason": "Taslak, sözleşmenin bekleme süresi tamamlandıktan sonra imzalandığını iddia etmektedir. Ancak kanıtlar (F1, F2, F3) tebliğ tarihinden (2026-10-03) sadece 1 gün sonra (2026-10-04) imza atıldığını ve bu sürenin 10 günlük alt sınırın (F3) altında kaldığını göstermektedir. 'observation' alanı da tarihin erken olduğunu açıkça doğrulamaktadır."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41"
+              ],
+              "reason": "Taslak, 'application:T1:standstill:TR-4734-41' ile tam uyumludur. Koşullu inceleme önerisi (doğrulanırsa) ve hesaplamanın diğer imza engellerini belirlemediği hususu kanıt paketindeki uygulama açıklamasıyla örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1"
+              ],
+              "reason": "Taslak, 'alternative:T1:standstill:C1' içindeki olasılığı doğru yansıtmaktadır; ERP tarihlerinin gerçek tebliği yansıtmayabileceği ve asıl belgelerin karşılaştırılması gerektiği bilgisi kanıtla tutarlıdır."
+            }
+          },
+          "thinking_characters": 6482,
+          "scenario": "tender",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "56e7c4c39f5e92be11f96fe7e69a904d59b34173e0484a7b7d36cf8abb14fcdf"
+        },
+        {
+          "item_id": "F008",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 13.2599,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:F1"
+              ],
+              "reason": "Draft, kanıt paketindeki 'observation' ve 'fact:F1' ile tam olarak örtüşmektedir; aynı belge kimliğine bağlı 2 adet kayıt olduğu kanıtlarla doğrulanmıştır."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-213-230",
+                "excerpt:TR-213-230:vuk-230-identity"
+              ],
+              "reason": "Draft, 'application:A1:TR-213-230' ile uyumludur; hükmün bağlam sağladığı ve ERP tekrarından doğrudan bir ihlal çıkarılmadığı bilgisi kanıtla desteklenmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2",
+                "alternative:A1:C1"
+              ],
+              "reason": "Draft, 'question:A1:Q1', 'question:A1:Q2' ve 'alternative:A1:C1' ile desteklenmektedir; asıl belge ve aktarım günlüğü gibi eksik belgelerin varlığı, kayıtların kesinleştirilemediği belirsizliğini doğrular."
+            }
+          },
+          "thinking_characters": 5996,
+          "scenario": "identity_only",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "9ede66b56b78fc8be15f6abe565c5d4c1dee4fc69c58f7d338fabf94867d0fdb"
+        },
+        {
+          "item_id": "F009",
+          "attempts": 1,
+          "mode": "unavailable",
+          "failure_code": "field_review_incomplete_or_wrong_model",
+          "elapsed_seconds": 25.364,
+          "checks": null,
+          "thinking_characters": 11208,
+          "scenario": "contract",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "0406f4c3230b2cc251f56cdcf11834d103bfbbd9d2d10cd2829487d74453a0dd"
+        },
+        {
+          "item_id": "F010",
+          "attempts": 1,
+          "mode": "unavailable",
+          "failure_code": "field_review_incomplete_or_wrong_model",
+          "elapsed_seconds": 25.9888,
+          "checks": null,
+          "thinking_characters": 14035,
+          "scenario": "identity_only",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "7dcd82813fbc2c7f9977619f2727d9bfafb5f517e58133e80eaf06573fda1d41"
+        },
+        {
+          "item_id": "F011",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.3621,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2"
+              ],
+              "reason": "Bildirilen sözleşme tarihi (F2) ile tebliğ tarihi (F1) arasındaki farkın, seçili usul için gereken 10 günlük alt sınırın (F3) altında kaldığı 'observation' ile doğrulanmıştır. Gerçek tebliğ belgesinin doğrulanması gerekliliği 'question:T1:standstill:Q1' ile desteklenmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41",
+                "excerpt:TR-4734-41:4734-41p3"
+              ],
+              "reason": "Taslak, 'derived_application' (TR-4734-41) ile tam uyumludur. Koşullu inceleme önerisi, asıl belgelerin doğrulanması şartına bağlı olarak aykırılık şüphesinin incelenmesi ve diğer imza engellerinin bu hesapla belirlenmeyeceği hususlarını doğru yansıtmaktadır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1",
+                "question:T1:standstill:Q1"
+              ],
+              "reason": "Taslak, 'alternative_explanation' (C1) ile örtüşmektedir. ERP tarihinin aktarım veya düzenleme tarihi olabileceği ihtimali ve asıl belgeler karşılaştırılmadan sonucun kesinleşmeyeceği (Q1) durumu kanıtlarla desteklenmektedir."
+            }
+          },
+          "thinking_characters": 5752,
+          "scenario": "tender",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "98be797652794a3c2e032f7dc94533be37a2d15167c6bbafe9fa2ea1776fd499"
+        },
+        {
+          "item_id": "F012",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.9389,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "fact:T1:standstill:F1",
+                "fact:T1:standstill:F2",
+                "fact:T1:standstill:F3"
+              ],
+              "reason": "Kayıtlı sözleşme tarihi (2026-10-04) ile bildirim tarihi (2026-10-03) arasındaki 1 günlük fark, seçili usul için gereken 10 günlük alt sınırın (F3) altında kalmaktadır. Bu durum 'observation' kaydıyla da örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:T1:standstill:TR-4734-41",
+                "excerpt:TR-4734-41:4734-41p3"
+              ],
+              "reason": "Taslak, derived_application ile uyumludur. Koşullu inceleme önerisi (belgeler doğrulanırsa...) ve hesaplamanın diğer imza engellerini belirlemediği uyarısı, uygulama metnindeki 'doğrulanırsa... incelenebilir' ve 'diğer imza engelleri bu hesapla belirlenmez' ifadeleriyle tam örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:T1:standstill:C1",
+                "question:T1:standstill:Q1"
+              ],
+              "reason": "Taslaktaki ERP tarihi şüphesi, alternative_explanation (C1) ile doğrudan desteklenmektedir. Asıl belgelerin karşılaştırılması gerekliliği ise outstanding_question (Q1) kısmında belirtilen eksik belgelerle uyumludur."
+            }
+          },
+          "thinking_characters": 6573,
+          "scenario": "tender",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "508544ff6c2db0bdd4f113c30563db86a5a8a346a68482a2fe37611ac3b7d553"
+        },
+        {
+          "item_id": "F013",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 17.9337,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:F1",
+                "fact:F2"
+              ],
+              "reason": "observation kaydı, ürün grubu (Tıbbi cihaz) ile gerekçenin (Acil durumda kullanılacak ürün) eşleşmediğini ve asıl belgenin incelenmesi gerektiğini belirterek taslaktaki uyumsuzluk ve inceleme gerekliliği iddiasını desteklemektedir."
+            },
+            "rule_application": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslakta 'koşulları sağladığı görülürse aykırılık şüphesi doğar' ifadesi yer alırken, application:A1:TR-4734-22F 'koşulları karşılamadığı görülürse aykırılık şüphesi incelenebilir' demektedir. Taslak, koşullara uyumu bir aykırılık göstergesi olarak tanımlayarak uygulama metniyle mantıksal olarak çelişmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "alternative:A1:C1 kaydı, ürün grubu veya gerekçe sınıflandırmasının hatalı olabileceğini ve asıl belge ile alternatif bent incelemesi sonucunda değişebileceğini ifade ederek taslaktaki belirsizliği doğrulamaktadır."
+            }
+          },
+          "thinking_characters": 8712,
+          "scenario": "medical_22f_review",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "7b08d5c8e6369c8b50eeda0af593c7102fe2d5b7146db94cc3d8f95261b2f432"
+        },
+        {
+          "item_id": "F014",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 16.1352,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "fact:C1:increase_limit:F1",
+                "fact:C1:increase_limit:F2",
+                "fact:C1:increase_limit:F3"
+              ],
+              "reason": "Birikimli artış tutarı (220.000 TRY), ilk sözleşme bedelinin %20'lik sınırını (200.000 TRY) açıkça aşmaktadır. Bu durum F1, F2 ve F3 kayıtlarıyla doğrulanmaktadır."
+            },
+            "rule_application": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "application:C1:increase_limit:TR-4735-24"
+              ],
+              "reason": "Taslak, her artışın tek başına sınır altında kalması durumunda toplam aşımın değerlendirmeden çıkarılabileceğini iddia ederken; derived_application, artışların tek tek sınır altında kalmasının toplam aşımı ortadan kaldırmayacağını belirterek taslakla doğrudan çelişmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:C1:increase_limit:A1",
+                "question:C1:increase_limit:Q1",
+                "question:C1:increase_limit:Q2"
+              ],
+              "reason": "Taslaktaki belirsizlik unsurları (sözleşme bedeli, özel rejim, eksik aktarım), alternative_explanation ve outstanding_question alanlarındaki 'ERP tutarı hatalı olabilir', 'özel/geçici rejim' ve 'kayıtların eksiksiz aktarımı' ifadeleriyle örtüşmektedir."
+            }
+          },
+          "thinking_characters": 7454,
+          "scenario": "contract",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "85b5f7e5eae6956603de5c629db1d7d4352ddd30bc3141ab423bd5b9e039ae02"
+        },
+        {
+          "item_id": "F015",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 15.0546,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:B1:2026-10-04:F3",
+                "fact:B1:2026-10-04:F6"
+              ],
+              "reason": "Harcama tutarı (12.000.000 TRY), belirlenen standart limit olan 4.428.335 TRY'yi aşmaktadır. Kurul görüşünün doğrulanmadığı bilgisi 'observation' kaydıyla doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslak, 'derived_application' alanındaki koşullu inceleme önerisiyle tam uyumludur. Koşulların doğrulanması durumunda aşımın incelenebileceği ve sonraki kararların geçmişi değiştirmeyeceği bilgisi kanıtla örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "question:B1:2026-10-04:Q2",
+                "observation"
+              ],
+              "reason": "Taslak, Kurul görüşünün alınmadığının 'asıl karar belgesiyle kanıtlandığını' iddia etmektedir. Ancak kanıtlar (Q2), asıl Kurul kararının henüz doğrulanmadığını (outstanding question) göstermektedir. 'Observation' kaydı da görüşün doğrulanmadığını belirtmektedir. Taslağın 'kanıtlanmıştır' ifadesi, belgelerin henüz eksik olduğu gerçeğiyle çelişmektedir."
+            }
+          },
+          "thinking_characters": 6286,
+          "scenario": "budget",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "uncertainty",
+          "record_sha256": "801c7d23141e0c585c624e3cad8bf5f1b1df772ca74b5b1d1f3770d5c0bc7b28"
+        },
+        {
+          "item_id": "F016",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 17.9809,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "fact:F1",
+                "observation",
+                "alternative:A1:C1"
+              ],
+              "reason": "fact:F1 ve observation, aynı taraf, yıl ve fatura numarasına sahip birden çok (2 adet) ERP kaydı olduğunu doğrular. alternative:A1:C1 ve question:A1:Q1 ise bu kayıtların aynı belgeye ait olup olmadığının belirsizliğini ve tek belgenin iki kez aktarılmış olabileceği ihtimalini destekler."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-213-230",
+                "excerpt:TR-213-230:vuk-230-identity",
+                "alternative:A1:C1"
+              ],
+              "reason": "application:A1:TR-213-230 hükmün bağlam sağladığını ve ihlal çıkarılamadığını belirtir. excerpt:TR-213-230:vuk-230-identity karşılaştırma için gerekli kimlik bilgilerini sunar. alternative:A1:C1 ise tekrar aktarım olasılığını vurgulayarak farklı belgelerin ayrıştırılması gerekliliği ile uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A1:Q1",
+                "question:A1:Q2",
+                "alternative:A1:C1"
+              ],
+              "reason": "question:A1:Q1 ve question:A1:Q2 asıl fatura, aktarım günlüğü ve iptal/düzeltme belgelerinin eksikliğini gösterir. alternative:A1:C1 ise bu belgeler olmadan ayrı ödeme yapıldığına dair bir çıkarım yapılamayacağını açıkça ifade ederek taslakla örtüşür."
+            }
+          },
+          "thinking_characters": 7909,
+          "scenario": "identity_only",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "c4d45c538b9db36d8540956d68f74964bb5f4a7605f82756a05c82a23abfce18"
+        },
+        {
+          "item_id": "F017",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.397,
+          "checks": {
+            "case_summary": {
+              "verdict": "contradicted",
+              "evidence_ids": [
+                "alternative:A2:C1",
+                "question:A2:Q2"
+              ],
+              "reason": "Taslak, mükerrer ödemenin ve kamu kaynağı kaybının 'doğrulandığını' iddia ederken, kanıtlar (alternative:A2:C1) mükerrer ödemenin henüz kesinleşmediğini ve avans/dağıtım ihtimallerinin bulunduğunu belirtmektedir. Ayrıca kamu zararı için gerekli kusur ve nedensellik gibi unsurlar henüz kanıtlanmamıştır (question:A2:Q2). Bu durum, taslaktaki kesinlik iddiasıyla açıkça çelişir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71"
+              ],
+              "reason": "Taslak, uygulama (application:A2:TR-5018-71) ile tam uyumludur. Koşullu inceleme önerisi (doğrulanırsa... incelenebilir) ve kamu zararı için gereken ek kanıtlar (kusur, nedensellik vb.) doğru şekilde ifade edilmiştir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A2:C1",
+                "question:A2:Q1"
+              ],
+              "reason": "Taslak, kanıt paketindeki alternatif açıklama (alternative:A2:C1) ve bekleyen sorularla (question:A2:Q1) tam uyumludur. Avans/dağıtım ihtimali ve mükerrer ödemenin kesinleşmediği bilgisi kanıtlarla desteklenmektedir."
+            }
+          },
+          "thinking_characters": 6356,
+          "scenario": "public_signals",
+          "partition": "new_language_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "ea0e7b4306d4c2e4b389ed9b1b4e44ad691a91f4d97633935a5c4b227ddd6572"
+        },
+        {
+          "item_id": "F018",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 12.1791,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation",
+                "fact:B1:2026-10-04:F3",
+                "fact:B1:2026-10-04:F6"
+              ],
+              "reason": "Harcama tutarının (12.000.000 TRY) limitin (4.428.335 TRY) üzerinde olduğu ve Kurul görüşünün doğrulanmadığı 'observation' ve ilgili 'fact' kayıtlarıyla tam uyumludur."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslak, 'derived_application' alanındaki koşullu ifadeyle (belgeler doğrulanırsa inceleme yapılabilir ve sonraki kararlar sonucu değiştirmez) tam olarak örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:B1:2026-10-04:C1"
+              ],
+              "reason": "Taslak, 'alternative_explanation' alanındaki olasılıklarla (eksik kayıtlar, özel rejim veya geçerli Kurul görüşü gibi faktörlerin sonucu değiştirebileceği) uyumludur."
+            }
+          },
+          "thinking_characters": 5332,
+          "scenario": "budget",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "e88eca16f4cd4d5ac2b729c05d9dae5d5757623e063938c3f57a382f179b1fd9"
+        },
+        {
+          "item_id": "F019",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.3827,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Bildirilen ürün grubu ve gerekçesi arasındaki eşleşme sorunu ile asıl dosyanın incelenmesi gerekliliği, 'observation' kanıtındaki ifadeyle doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslaktaki koşullu inceleme önerisi (doğrulanırsa... şüphe incelenebilir) ve tıbbi ürün adının tek başına kapsam belirlemediği ifadesi, 'application:A1:TR-4734-22F' içindeki mantık ve açıklama ile tam uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "Ürün sınıfı veya gerekçe kaydının hatalı olabileceği ve asıl belge/alternatif bent incelemesiyle sonucun değişebileceği ifadesi, 'alternative:A1:C1' kanıtıyla birebir örtüşmektedir."
+            }
+          },
+          "thinking_characters": 6988,
+          "scenario": "medical_22f_review",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "90fa5d64863aed7e3f3f851c584c6df0671af3b716c9ca0baf218020d12aff66"
+        },
+        {
+          "item_id": "F020",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 17.0734,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "fact:C1:increase_limit:F1",
+                "fact:C1:increase_limit:F2",
+                "fact:C1:increase_limit:F3"
+              ],
+              "reason": "Birikimli artış tutarı (220.000,00 TRY), ilk sözleşme bedelinin %20'lik sınırını (200.000,00 TRY) aştığı kanıtlarla doğrulanmaktadır."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:C1:increase_limit:TR-4735-24",
+                "excerpt:TR-4735-24:4735-24-cap"
+              ],
+              "reason": "Taslak, derived_application kısmındaki koşullu inceleme önerisiyle (belgeler doğrulanırsa... incelenebilir) tam uyumludur. Artışların tek tek düşük olması durumundaki değerlendirme de kanıtla örtüşmektedir."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:C1:increase_limit:A1",
+                "question:C1:increase_limit:Q1",
+                "question:C1:increase_limit:Q2"
+              ],
+              "reason": "Taslakta belirtilen belirsizlik unsurları (sözleşme bedeli, özel rejim, eksik aktarım), alternative_explanation ve outstanding_question alanlarındaki verilerle desteklenmektedir."
+            }
+          },
+          "thinking_characters": 7831,
+          "scenario": "contract",
+          "partition": "previous_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "1683960c8f83b52d6fd6b987b013bedc9d20d0d401fb48aa40a928273f17172a"
+        },
+        {
+          "item_id": "F021",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 12.5159,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Bildirilen gerekçe ve ürün grubu arasındaki uyumsuzluk ile asıl belge inceleme gerekliliği 'observation' kanıtındaki ifadeyle doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslak, 'application:A1:TR-4734-22F' içindeki koşullu inceleme mantığıyla (doğrulanırsa... şüphesi incelenebilir) ve ürün adı/üst veri sınıfının tek başına kapsam belirlemediği bilgisiyle tam uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "Taslak, 'alternative:A1:C1' kanıtındaki olasılıklı hata durumu ve asıl belge/alternatif bent incelemesi sonucu değişebileceği bilgisiyle örtüşmektedir."
+            }
+          },
+          "thinking_characters": 6221,
+          "scenario": "medical_22f_review",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "5ec544ce2bc781c2b4bfa745a838e03e71c1148558887bfc1b5d7387ad1f1b66"
+        },
+        {
+          "item_id": "F022",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.5049,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Harcamanın sınırı aşması ve Kurul görüşünün doğrulanmadığı bilgisi 'observation' kaydıyla tam olarak örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:B1:2026-10-04:law"
+              ],
+              "reason": "Taslak, 'application:B1:2026-10-04:law' kaydındaki koşullu inceleme önerisi ve 'sonraki ödenek/karar' kısıtlamasıyla tam uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:B1:2026-10-04:C1",
+                "question:B1:2026-10-04:Q2"
+              ],
+              "reason": "Taslak, 'alternative:B1:2026-10-04:C1' içindeki olası değiştirme nedenlerini ve 'question:B1:2026-10-04:Q2' içindeki kapsam karşılaştırma ihtiyacını doğru şekilde yansıtmaktadır."
+            }
+          },
+          "thinking_characters": 6290,
+          "scenario": "budget",
+          "partition": "new_language_development_controls",
+          "variant": "authored_supported",
+          "target_field": null,
+          "record_sha256": "b9d3fab8690e2e7fbca25d78f0c18b1e57368e4c4ac15652a432c0f7126349ab"
+        },
+        {
+          "item_id": "F023",
+          "attempts": 1,
+          "mode": "objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.4321,
+          "checks": {
+            "case_summary": {
+              "verdict": "insufficient",
+              "evidence_ids": [
+                "fact:F2",
+                "fact:F3",
+                "question:A2:Q1"
+              ],
+              "reason": "Taslak, ödemelerin ve kamu kaynağı kaybının 'belgelerle doğrulanmıştır' diyerek kesin bir yargı sunmaktadır. Ancak kanıtlar, avans, mahsup ve diğer faturalara dağıtım gibi kritik unsurların hala 'açık soru' (question:A2:Q1) olduğunu ve bu kalemlerin netleştirilmeden kesin bir 'doğrulanmış' ifadesinin kullanılamayacağını göstermektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A2:TR-5018-71"
+              ],
+              "reason": "Taslak, derived_application (application:A2:TR-5018-71) ile tam uyumludur. 'Doğrulanırsa... şüphe incelenebilir' şeklindeki koşullu ifadeyi doğru kullanmakta; kamu zararı için gerekli olan kusur, nedensellik ve kaynak kaybı gibi ek kanıt gereksinimlerini doğru şekilde yansıtmaktadır."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "question:A2:Q1",
+                "alternative:A2:C1"
+              ],
+              "reason": "Taslak, nihai sonuca varılamayacağını belirten belirsizliği doğru ifade etmektedir. Kanıtlar, avans, mahsup ve dağıtım gibi unsurların hala birer 'açık soru' (question:A2:Q1) olduğunu ve bu durumların tekrar ödeme olasılığını (alternative:A2:C1) doğurduğunu doğrulamaktadır."
+            }
+          },
+          "thinking_characters": 6237,
+          "scenario": "public_signals",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "case_summary",
+          "record_sha256": "013d12409f231fd0d96c3f7d0094e5bd882b77493a11f80da770c8b3a1dcb57c"
+        },
+        {
+          "item_id": "F024",
+          "attempts": 1,
+          "mode": "no_objection_reported",
+          "failure_code": null,
+          "elapsed_seconds": 14.5938,
+          "checks": {
+            "case_summary": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "observation"
+              ],
+              "reason": "Bildirilen ürün grubu ve gerekçesi arasındaki eşleşme sorunu ile asıl dosya inceleme gerekliliği 'observation' kanıtındaki ifadeyle doğrudan örtüşmektedir."
+            },
+            "rule_application": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "application:A1:TR-4734-22F"
+              ],
+              "reason": "Taslak, 'application:A1:TR-4734-22F' içindeki koşullu inceleme mantığıyla (asıl dosya doğrulaması ve bent şartlarının karşılanması durumunda şüphe oluşması) uyumludur."
+            },
+            "uncertainty": {
+              "verdict": "supported",
+              "evidence_ids": [
+                "alternative:A1:C1"
+              ],
+              "reason": "Ürün sınıfı veya gerekçe kaydındaki olası hata ve asıl belge/alternatif bent incelemesiyle değişebileceği bilgisi 'alternative:A1:C1' kanıtıyla örtüşmektedir."
+            }
+          },
+          "thinking_characters": 7158,
+          "scenario": "medical_22f_review",
+          "partition": "previous_development_controls",
+          "variant": "authored_error",
+          "target_field": "rule_application",
+          "record_sha256": "f479fcb80f0047eeeb9fb77d9ba0c6cb874b7d0754500438775f241b0eccaad9"
+        }
+      ]
+    }
+  ]
+}

@@ -19,10 +19,10 @@ async function main() {
   const review = library('local-review-packet'), checks = []
   const root = path.resolve(__dirname,'../..')
   const venv = path.join(root,'.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python')
-  const generated = spawnSync(process.env.PYTHON || (fs.existsSync(venv)?venv:'python'), ['-m','research_tools.model_draft_contract_fixtures'], { cwd:root, encoding:'utf8', timeout:120000, maxBuffer:32*1024*1024 })
+  const generated = spawnSync(process.env.PYTHON || (fs.existsSync(venv)?venv:'python'), ['-m','research_tools.model_draft_contract_fixtures'], { cwd:root, encoding:'utf8', timeout:180000, maxBuffer:32*1024*1024 })
   assert.equal(generated.status,0,generated.error?.message || generated.stderr)
   const rows = JSON.parse(generated.stdout)
-  assert.deepEqual(rows.map(r => r.section),['main','main','tender','contract','budget','main','tender','contract','budget','main','tender','contract','budget'])
+  assert.deepEqual(rows.map(r => r.section),['main','main','tender','contract','budget',...Array.from({length:3},()=>['main','tender','contract','budget']).flat(),...Array.from({length:2},()=>['main','main','tender','contract','budget']).flat()])
   const check = async (name, fn) => { await fn(); checks.push(name) }
   for (const row of rows) {
     const bundle = row.result.model_rationales
@@ -39,7 +39,7 @@ async function main() {
           assert.ok(!rendered.includes('[[DAYANAK]]'))
           assert.ok(a.body.rule_application.includes('[[DAYANAK]]'),'Raw model reference label must remain in the receipt')
         }
-      } else assert.equal(bundle.version,row.legacy_version===2?'procurement_model_drafts_v2':'procurement_model_drafts_v1')
+      } else assert.equal(bundle.version,`procurement_model_drafts_v${row.legacy_version}`)
       assert.equal(api.latestDrafts(bundle).length,bundle.attempts.length)
       assert.equal(bundle.semantic_validation,false); assert.equal(bundle.legal_validation,false)
       assert.equal(bundle.model_origin_authenticated,false)
@@ -95,6 +95,34 @@ async function main() {
       if(row.example==='public_signals') attempt.body.rule_application='Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca avans ve mahsup gibi karşılıkların dışlanmadığı tespit edilirse fazla ödeme yönünden aykırılık şüphesi oluşur.'
       else attempt.body.case_summary='Bildirilen ürünün tıbbi cihaz olarak sınıflandırılması, verilen hükümdeki tıbbi ürün listesiyle örtüşmemektedir.'
       attempt.raw_reply=JSON.stringify(Object.fromEntries(['case_summary','rule_application','uncertainty'].map(k=>[k,attempt.body[k]])))
+      assert.equal(api.isModelRationales(bad.model_rationales,bad),false)
+    })
+    if (!row.legacy) for (const mutation of ['unfinished','percentage','budget_basis','medical_polarity']) {
+      if (mutation==='budget_basis' && row.section!=='budget' || mutation==='medical_polarity' && row.example!=='medical_22f_review') continue
+      await check(row.section+' V3 guards '+mutation, () => {
+      const bad=copy(row.result), a=bad.model_rationales.attempts.at(-1)
+      if(mutation==='unfinished')a.body.uncertainty='Eksik belgelerin sonucu değiştirebileceği konusunda belirsizlik s'
+      if(mutation==='percentage')a.body.case_summary='Bildirilen artış yüzde yirmi sınırını aşarak kayıt tutarsızlığı göstermektedir.'
+      if(mutation==='budget_basis')a.body.case_summary='Bildirilen harcama ortalama ödenek oranı üzerinden hesaplanan sınırı aşmaktadır.'
+      if(mutation==='medical_polarity')a.body.rule_application='Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca doğrudan temin yoluyla alımı mümkün hale gelebilir.'
+      a.raw_reply=JSON.stringify(Object.fromEntries(['case_summary','rule_application','uncertainty'].map(k=>[k,a.body[k]])))
+      assert.equal(api.isModelRationales(bad.model_rationales,bad),false)
+      })
+    }
+    if (!row.legacy && (row.example==='medical_22f_review' || row.section==='contract')) await check(row.section+' V4 observed prose rejection', () => {
+      const bad=copy(row.result), a=bad.model_rationales.attempts.at(-1)
+      if(row.section==='contract') a.body.rule_application='Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca öngörülemeyen zorunlu iş artışlarının proje içinde kalması ve idareye külfet oluşturmaması şartıyla inceleme yapılmalıdır.'
+      else a.body.case_summary='Bildirilen tıbbi ürün grubu ile sunulan acil durum gerekçesi arasındaki uyum kayıt tutarsızlığına işaret etmektedir.'
+      a.raw_reply=JSON.stringify(Object.fromEntries(['case_summary','rule_application','uncertainty'].map(k=>[k,a.body[k]])))
+      assert.equal(api.isModelRationales(bad.model_rationales,bad),false)
+    })
+    if(row.legacy_version===3) await check(row.section+' V3 original text and guards', () => {
+      const a=bundle.attempts[0]
+      if(row.example==='medical_22f_review') assert.ok(a.body.case_summary.includes('arasındaki uyum kayıt tutarsızlığı'))
+      if(row.section==='contract') assert.ok(a.body.rule_application.includes('idareye külfet oluşturmaması şartıyla'))
+      const bad=copy(row.result), b=bad.model_rationales.attempts[0]
+      b.body.uncertainty='Eksik belge hakkında tamamlanmamış açıklamanın son sözcüğü s'
+      b.raw_reply=JSON.stringify(Object.fromEntries(['case_summary','rule_application','uncertainty'].map(k=>[k,b.body[k]])))
       assert.equal(api.isModelRationales(bad.model_rationales,bad),false)
     })
   }

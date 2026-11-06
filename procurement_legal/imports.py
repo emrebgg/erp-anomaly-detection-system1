@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from payables_system2.protocol import digest
 from .schemas import ReviewRequest, Invoice, Payment, Order, Receipt
 from .line_schemas import OrderLine, InvoiceLine, ReceiptLine
-from .medical_controls import MEDICAL_CATEGORIES, MEDICAL_REASONS
+from .medical_controls import MEDICAL_CATEGORIES, MEDICAL_REASONS, MEDICAL_CONDITIONS
 from . import VERSION
 
 MAX_FILE_BYTES = 1024 * 1024
@@ -52,7 +52,10 @@ HEADERS = {'id': 'Kayıt no', 'buyer_id': 'Alıcı kodu', 'supplier_id': 'Tedari
     'receipt_id': 'Kabul kayıt no', 'event': 'Teslim veya iade', 'credit_for_line_id': 'Asıl fatura kalem no',
     'credit_effect': 'Alacak düzeltme türü', 'approval_date': 'Onay tarihi', 'market_research_date': 'Fiyat araştırması tarihi',
     'approval_reference': 'Onay belgesi referansı', 'market_research_reference': 'Fiyat araştırması referansı',
-    'medical_category': 'Tıbbi ürün grubu', 'medical_22f_reason': '22/f gerekçesi', 'medical_reason_reference': 'Tıbbi gerekçe referansı'}
+    'medical_category': 'Tıbbi ürün grubu', 'medical_22f_reason': '22/f gerekçesi', 'medical_reason_reference': 'Tıbbi gerekçe referansı',
+    'medical_conditions_recorded': 'Ayrı tıbbi koşul kaydı',
+    'medical_stocking_condition': 'Ekonomik olmayan stoklama koşulu', 'medical_stocking_reference': 'Stoklama koşulu dayanağı',
+    'medical_emergency_condition': 'Acil kullanım koşulu', 'medical_emergency_reference': 'Acil kullanım dayanağı'}
 
 
 ENUM_LABELS = {
@@ -67,6 +70,7 @@ ENUM_LABELS = {
     'event': {'delivery': 'Teslim', 'return': 'İade'},
     'credit_effect': {'quantity_correction': 'Miktar düzeltmesi', 'price_adjustment': 'Fiyat düzeltmesi', 'unknown': 'Bilinmiyor'},
     'medical_category': MEDICAL_CATEGORIES, 'medical_22f_reason': MEDICAL_REASONS,
+    'medical_stocking_condition': MEDICAL_CONDITIONS, 'medical_emergency_condition': MEDICAL_CONDITIONS,
 }
 
 
@@ -93,7 +97,7 @@ def checked_value(cell, field, sheet, row):
         v = v.strip()
         labels = ENUM_LABELS.get('scope' if field.endswith('_scope') else field, {})
         v = {label: code for code, label in labels.items()}.get(v, v)
-    if (field.endswith('_complete') or field == 'accepted') and isinstance(v, str):
+    if (field.endswith('_complete') or field in ('accepted', 'medical_conditions_recorded')) and isinstance(v, str):
         v = {'TRUE': True, 'FALSE': False, 'Evet': True, 'Hayır': False}.get(v, v)
     return v
 

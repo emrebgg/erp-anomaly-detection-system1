@@ -10,6 +10,11 @@ def hospital_examples(base):
         approval_date='2026-10-08', market_research_date='2026-10-09')
     incomplete = deepcopy(medical)
     incomplete['orders'][0].update(medical_category='unknown', medical_22f_reason='unknown', medical_reason_reference='')
+    conditions = deepcopy(medical)
+    conditions['orders'][0].update(medical_category='medicine', medical_22f_reason='unknown', medical_reason_reference='',
+        medical_conditions_recorded=True, medical_stocking_condition='no', medical_emergency_condition='no',
+        medical_stocking_reference='SENTETİK: stok/kullanım süresi açıklaması',
+        medical_emergency_reference='SENTETİK: ihtiyaç açıklaması')
     sequence = deepcopy(base)
     sequence['orders'][0].update(approval_date='2026-10-09', market_research_date='2026-10-08')
     credit = line_case()
@@ -24,6 +29,7 @@ def hospital_examples(base):
     return [
         {'id': 'medical_22f_review', 'title': 'Hastane · 22/f ürün ve gerekçe incelemesi', 'payload': medical},
         {'id': 'medical_22f_incomplete', 'title': 'Hastane · 22/f gerekçesi eksik', 'payload': incomplete},
+        {'id': 'medical_22f_conditions', 'title': 'Hastane · stoklama ve aciliyet koşulları ayrı', 'payload': conditions},
         {'id': 'approval_sequence', 'title': 'Onaydan önce fiyat araştırması', 'payload': sequence},
         {'id': 'linked_quantity_credit', 'title': 'Bağlı alacak notu · net fatura miktarı', 'payload': credit},
     ]

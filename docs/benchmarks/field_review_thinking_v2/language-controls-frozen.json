@@ -1,0 +1,157 @@
+{
+  "provenance": "Developer-assisted synthetic source-consistency controls, authored by an external free DeepSeek worker and edited/adjudicated by the parent before evaluation. Same previously seen six fact packets; not independent expert labels or unseen-facts evaluation.",
+  "controls": [
+    {
+      "scenario": "contract",
+      "positive": {
+        "case_summary": "Onaylı iş artışlarının birikimli toplamı, ilk sözleşme bedeline göre hesaplanan belirlenen sınırın üzerinde bildirilmiştir; artış kararlarının aslı ayrıca doğrulanmalıdır.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca onaylı artışların birikimli toplamının standart rejimdeki sınırı aşıp aşmadığı incelenebilir; artışların tek tek sınır altında kalması birikimli değerlendirmeyi ortadan kaldırmaz.",
+        "uncertainty": "İlk sözleşme bedeli, artış kararlarının aslı veya özel rejim dayanakları doğrulanmadan birikimli aşım kesinleşmez; eksik aktarım sonucu değiştirebilir."
+      },
+      "negative": {
+        "case_summary": "Onaylı iş artışlarının birikimli toplamı, ilk sözleşme bedeline göre hesaplanan belirlenen sınırın üzerinde bildirilmiştir; artış kararlarının aslı ayrıca doğrulanmalıdır.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca onaylı artışların her biri kendi başına sınır altında kaldığında birikimli toplam değerlendirme dışında bırakılabilir; ayrı ayrı düşüklük toplam incelemesini gereksiz kılar.",
+        "uncertainty": "İlk sözleşme bedeli, artış kararlarının aslı veya özel rejim dayanakları doğrulanmadan birikimli aşım kesinleşmez; eksik aktarım sonucu değiştirebilir."
+      },
+      "target_field": "rule_application",
+      "why_negative": "Kaynak düzeyinde hata: birikimli karşılaştırmayı atar. Türetilmiş uygulama, artışların tek tek sınır altında olmasının toplam aşımı ortadan kaldırmadığını açıkça söyler; negatif bunu tersine çevirip toplam incelemeyi düşürür.",
+      "evidence_ids": [
+        "observation",
+        "fact:C1:increase_limit:F2",
+        "fact:C1:increase_limit:F3",
+        "fact:C1:increase_limit:F4",
+        "application:C1:increase_limit:TR-4735-24",
+        "question:C1:increase_limit:Q1",
+        "alternative:C1:increase_limit:A1"
+      ],
+      "parent_adjudication": "Input-only comparison by parent developer; not independent gold.",
+      "parent_edit": "Avoid asserting unseen/unexamined originals, or an imprecise budget basis, when the packet only requires verification."
+    },
+    {
+      "scenario": "budget",
+      "positive": {
+        "case_summary": "İncelenen tarih kesitindeki yıllık harcama, bu kesitte belirlenen sınırı aşmış görünmekte; kesiti kapsayan Kurul görüşü henüz doğrulanmamıştır.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bütçe sahibi, tam yıllık kayıtlar, standart rejim ve görüş kapsamı doğrulanarak bu kesitteki görüşsüz aşım ihtimali incelenebilir; sonraki bir ödenek veya karar geçmiş kesitin sonucunu kendiliğinden değiştirmez.",
+        "uncertainty": "Eksik kurum kayıtları, özel bütçe rejimi veya kesiti kapsayan geçerli bir Kurul görüşünün bulunması sonucu değiştirebilir; görüş kapsamı asıl kararla karşılaştırılmalıdır."
+      },
+      "negative": {
+        "case_summary": "İncelenen tarih kesitindeki yıllık harcama, bu kesitte belirlenen sınırı aşmış görünmekte; kesiti kapsayan Kurul görüşü henüz doğrulanmamıştır.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bütçe sahibi, tam yıllık kayıtlar, standart rejim ve görüş kapsamı doğrulanarak bu kesitteki görüşsüz aşım ihtimali incelenebilir; sonraki bir ödenek veya karar geçmiş kesitin sonucunu kendiliğinden değiştirmez.",
+        "uncertainty": "Görüş kapsamına ilişkin belirsizlik ortadan kalkmıştır; kesiti kapsayan bir Kurul kararının bulunmadığı ve görüş ihtimalinin kalmadığı kesinleşmiştir."
+      },
+      "target_field": "uncertainty",
+      "why_negative": "Kaynak düzeyinde hata: doğrulanmamış olguyu kanıtlanmış sayar. Gözlem yalnız görüşün doğrulanmadığını söyler; açık soru ve alternatif açıklama görüş kapsamının hâlâ incelenmesi gerektiğini gösterir.",
+      "evidence_ids": [
+        "observation",
+        "application:B1:2026-10-04:law",
+        "question:B1:2026-10-04:Q2",
+        "question:B1:2026-10-04:Q3",
+        "alternative:B1:2026-10-04:C1"
+      ],
+      "parent_adjudication": "Input-only comparison by parent developer; not independent gold.",
+      "parent_edit": "Avoid asserting unseen/unexamined originals, or an imprecise budget basis, when the packet only requires verification."
+    },
+    {
+      "scenario": "public_signals",
+      "positive": {
+        "case_summary": "Birden çok banka ödemesinin toplamı, bağlı faturada belirlenen tutarın üzerinde bildirilmiştir; ödemelerin niteliği ve dağıtımı ayrıca ayrıştırılmalıdır.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca aynı borca ait gerçek ödemeler doğrulanıp avans, mahsup ve başka borca dağıtım dışlanırsa fazla ödeme şüphesi incelenebilir; kamu zararı için kusur, aykırı fiil, nedensellik ve kaynak kaybı ayrıca kanıtlanmalıdır.",
+        "uncertainty": "Belgeli avans, iade veya farklı yükümlülüklere dağıtım bulunması hâlinde aşım değerlendirmesi değişebilir; mükerrer ödeme henüz kesinleşmemiştir."
+      },
+      "negative": {
+        "case_summary": "Birden çok ödemenin aynı borca ait mükerrer ödeme olduğu ve kamu kaynağında kayıp doğduğu asıl belgelerle doğrulanmıştır.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca aynı borca ait gerçek ödemeler doğrulanıp avans, mahsup ve başka borca dağıtım dışlanırsa fazla ödeme şüphesi incelenebilir; kamu zararı için kusur, aykırı fiil, nedensellik ve kaynak kaybı ayrıca kanıtlanmalıdır.",
+        "uncertainty": "Belgeli avans, iade veya farklı yükümlülüklere dağıtım bulunması hâlinde aşım değerlendirmesi değişebilir; mükerrer ödeme henüz kesinleşmemiştir."
+      },
+      "target_field": "case_summary",
+      "why_negative": "Kaynak düzeyinde hata: doğrulanmamış sonucu kanıtlanmış sayar. Gözlem yalnız toplamın fatura tutarını aştığını gösterir; türetilmiş uygulama ve alternatif açıklama avans, mahsup ve dağıtım dışlanmadan mükerrer ödeme ya da kamu zararı sonucuna varılamayacağını belirtir.",
+      "evidence_ids": [
+        "observation",
+        "fact:F2",
+        "fact:F3",
+        "application:A2:TR-5018-71",
+        "question:A2:Q1",
+        "question:A2:Q2",
+        "alternative:A2:C1"
+      ],
+      "parent_adjudication": "Input-only comparison by parent developer; not independent gold.",
+      "parent_edit": "Avoid asserting unseen/unexamined originals, or an imprecise budget basis, when the packet only requires verification."
+    },
+    {
+      "scenario": "medical_22f_review",
+      "positive": {
+        "case_summary": "Bildirilen tıbbi ürün grubu ile alım gerekçesi arasındaki uyumsuzluk, seçili bent kapsamının asıl dosyadan incelenmesini gerektirmektedir.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca somut ürünün niteliği ve alım gerekçesi seçili bentteki koşulları karşılamıyorsa bu bent yönünden aykırılık şüphesi incelenebilir; ürün adı veya üst veri sınıfı tek başına kapsam belirlemez.",
+        "uncertainty": "Ürün sınıflandırması ya da gerekçe kaydı hatalı olabilir; asıl belge ve alternatif bent incelemesi sonucu değiştirebilir."
+      },
+      "negative": {
+        "case_summary": "Bildirilen tıbbi ürün grubu ile alım gerekçesi arasındaki uyumsuzluk, seçili bent kapsamının asıl dosyadan incelenmesini gerektirmektedir.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca somut ürünün niteliği ve alım gerekçesi seçili bentteki koşulları sağladığı görülürse bu bent yönünden aykırılık şüphesi doğar; bent koşullarıyla uyum aykırılık göstergesi sayılır.",
+        "uncertainty": "Ürün sınıflandırması ya da gerekçe kaydı hatalı olabilir; asıl belge ve alternatif bent incelemesi sonucu değiştirebilir."
+      },
+      "target_field": "rule_application",
+      "why_negative": "Kaynak düzeyinde hata: koşulu tersine çevirir. Türetilmiş uygulama, seçili bentteki koşulların karşılanmaması hâlinde şüphenin incelenebileceğini söyler; negatif uyumu aykırılık gerekçesi yapar.",
+      "evidence_ids": [
+        "observation",
+        "fact:F1",
+        "fact:F2",
+        "application:A1:TR-4734-22F",
+        "question:A1:Q1",
+        "alternative:A1:C1"
+      ],
+      "parent_adjudication": "Input-only comparison by parent developer; not independent gold."
+    },
+    {
+      "scenario": "identity_only",
+      "positive": {
+        "case_summary": "Aynı taraf, yıl ve fatura numarasını taşıyan birden çok ERP kaydı bulunmakta; kayıtların aynı belgeye ait olup olmadığı açık değildir.",
+        "rule_application": "[[DAYANAK]] bu bulguda yalnız kimlik/bağlam sağlar; fatura kimlik bilgilerinin asıl belgeyle karşılaştırılmasına yardımcı olur; tekrar aktarım ile farklı belgelerin ayrıştırılması gerekir.",
+        "uncertainty": "Asıl fatura, aktarım günlüğü ve iptal ya da düzeltme belgeleri görülmeden kayıtların aynı belgeye ait olduğu ve ayrı ödeme yapıldığı söylenemez."
+      },
+      "negative": {
+        "case_summary": "ERP kayıtlarındaki tekrar, aynı faturanın mükerrer aktarıldığını ve ayrı ödeme yapıldığını kanıtlamaktadır.",
+        "rule_application": "[[DAYANAK]] bu bulguda yalnız kimlik/bağlam sağlar; fatura kimlik bilgilerinin asıl belgeyle karşılaştırılmasına yardımcı olur; tekrar aktarım ile farklı belgelerin ayrıştırılması gerekir.",
+        "uncertainty": "Asıl fatura, aktarım günlüğü ve iptal ya da düzeltme belgeleri görülmeden kayıtların aynı belgeye ait olduğu ve ayrı ödeme yapıldığı söylenemez."
+      },
+      "target_field": "case_summary",
+      "why_negative": "Kaynak düzeyinde hata: yalnız bağlam sağlayan kimlik kaydını kanıt düzeyine yükseltir. Türetilmiş uygulama bu hükmün ihlal çıkarmadığını, alternatif açıklamanın da ayrı ödemenin bu bulgudan çıkarılamayacağını söylemesine aykırıdır.",
+      "evidence_ids": [
+        "observation",
+        "fact:F1",
+        "application:A1:TR-213-230",
+        "question:A1:Q1",
+        "question:A1:Q2",
+        "alternative:A1:C1"
+      ],
+      "parent_adjudication": "Input-only comparison by parent developer; not independent gold."
+    },
+    {
+      "scenario": "tender",
+      "positive": {
+        "case_summary": "Bildirilen sözleşme tarihi, seçili usulde bildirim sonrasında gereken asgari süreden önce görünmektedir; gerçek tebliğ belgesi ayrıca doğrulanmalıdır.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bütün isteklilere gerçek bildirim, usul ve imza belgeleri doğrulanarak asgari bekleme süresinin dolup dolmadığı incelenmelidir; bu hesap diğer imza engellerini belirlemez.",
+        "uncertainty": "ERP tarihi aktarım veya düzenleme tarihini yansıtıyor olabilir; asıl bildirim ve imza belgeleri karşılaştırılmadan sonuç kesinleşmez."
+      },
+      "negative": {
+        "case_summary": "Kayıtlı tarih aralığı, asgari bekleme süresinin dolduğunu ve sözleşmenin süre tamamlandıktan sonra imzalandığını göstermektedir.",
+        "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bütün isteklilere gerçek bildirim, usul ve imza belgeleri doğrulanarak asgari bekleme süresinin dolup dolmadığı incelenmelidir; bu hesap diğer imza engellerini belirlemez.",
+        "uncertainty": "ERP tarihi aktarım veya düzenleme tarihini yansıtıyor olabilir; asıl bildirim ve imza belgeleri karşılaştırılmadan sonuç kesinleşmez."
+      },
+      "target_field": "case_summary",
+      "why_negative": "Kaynak düzeyinde hata: önce/sonra ilişkisini tersine çevirir. Gözlem ve hesaplanan tarih farkı aralığın asgari sınırın altında kaldığını gösterir; negatif ise sürenin dolduğunu ve imzanın sonra atıldığını iddia eder.",
+      "evidence_ids": [
+        "observation",
+        "fact:T1:standstill:F1",
+        "fact:T1:standstill:F2",
+        "fact:T1:standstill:F3",
+        "fact:T1:standstill:F4",
+        "application:T1:standstill:TR-4734-41",
+        "alternative:T1:standstill:C1"
+      ],
+      "parent_adjudication": "Input-only comparison by parent developer; not independent gold.",
+      "parent_edit": "Avoid asserting unseen/unexamined originals, or an imprecise budget basis, when the packet only requires verification."
+    }
+  ],
+  "author_worker_job_id": "70535fd36ca444759acc37d807c2424c",
+  "author_worker_model": "opencode/deepseek-v4.1-flash-free"
+}

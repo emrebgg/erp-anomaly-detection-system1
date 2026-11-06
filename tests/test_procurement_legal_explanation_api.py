@@ -155,7 +155,11 @@ def test_api_roundtrip_is_independent_of_model_artifacts(api):
     assert api.get('/api/procurement-legal/catalog').json()['legal_validation'] is False
     e = api.get('/api/procurement-legal/examples').json()
     from procurement_legal import VERSION
-    assert e['version'] == VERSION and len(e['items']) == 12
+    assert e['version'] == VERSION and len(e['items']) == 13
+    assert len({item['id'] for item in e['items']}) == 13
+    independent=next(item['payload'] for item in e['items'] if item['id']=='medical_22f_conditions')['orders'][0]
+    assert independent['medical_conditions_recorded'] is True
+    assert independent['medical_stocking_condition']==independent['medical_emergency_condition']=='no'
     response = api.post('/api/procurement-legal/review', json=case('public_signals'))
     assert response.status_code == 200 and response.json()['explanation']['mode'] == 'template_only'
     data = case(); data['context']['institution_type'] = 'private_hospital'

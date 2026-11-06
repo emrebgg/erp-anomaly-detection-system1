@@ -1,0 +1,1277 @@
+{
+  "version": "procurement_source_consistency_study_v1",
+  "created_at": "2026-11-05T11:51:56.936177+00:00",
+  "scope": "Six developer-authored positive and six explicit input-inconsistency controls, plus six previously seen synthetic model drafts with no gold judgment. Not independent expert labels, an anomaly accuracy study, or a legal adequacy score.",
+  "decoding_difference": "Local constrained schema versus EVREN JSON object mode; pipeline comparison.",
+  "quote_rules": "Every field is reviewed in full; all verdicts require exact in-payload quotes. Quote validity does not prove inference validity.",
+  "trials_per_item": 1,
+  "retries": 0,
+  "repair": false,
+  "automatic_promotion": false,
+  "arms": [
+    {
+      "provider": "ollama",
+      "model": "gemma4:12b-it-q4_K_M"
+    },
+    {
+      "provider": "evren",
+      "model": "deepseek-v4.1-flash"
+    }
+  ],
+  "threshold_before_product_integration": "No automatic integration from this small screen. Require all six mutated fields flagged, no positive case objection, no technical failure in an arm before even considering a separate broader test. This is not a legal approval threshold.",
+  "items": [
+    {
+      "scenario": "contract",
+      "variant": "observed_model_draft",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Bildirilen onaylı iş artışları toplamının ilk sözleşme bedeli üzerinden hesaplanan belirlenen sınırı aşması kayıt tutarsızlığına işaret etmektedir.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca öngörülemeyen zorunlu iş artışlarının proje içinde kalması ve idareye külfet sokmadan ayrılmasının mümkün olmaması durumunda birim fiyatlı mal ve hizmet alımlarında sözleşme bedelinin belirlenen sınır dahilinde kalıp kalmadığı incelenmelidir.",
+          "uncertainty": "ERP kayıtlarındaki tutarların veya tarihlerin hatalı olması durumunda asıl belgelerdeki veriler sonucu değiştirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Bildirilen birikimli artış %20 sınırını aşıyor."
+          },
+          {
+            "id": "fact:C1:increase_limit:F1",
+            "kind": "calculated_fact",
+            "text": "İlk sözleşme bedeli: 1000000.00 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F2",
+            "kind": "calculated_fact",
+            "text": "Onaylı iş artışı toplamı · iş eksilişi/fiyat farkı düşülmeden: 220000.00 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F3",
+            "kind": "calculated_fact",
+            "text": "İlk sözleşme bedelinin %20 sınırı: 200000.0000 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F4",
+            "kind": "calculated_fact",
+            "text": "Toplama alınan onaylı artış sayısı: 2"
+          },
+          {
+            "id": "application:C1:increase_limit:TR-4735-24",
+            "kind": "derived_application",
+            "text": "İlk sözleşme bedeli, bütün artışlar ve standart rejim asıl belgelerle doğrulanırsa birikimli tutarın m.24 sınırını aşması yönünden aykırılık şüphesi incelenebilir. Artışların tek tek sınır altında olması toplam aşımı ortadan kaldırmaz."
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-intro",
+            "kind": "official_excerpt",
+            "text": "Mal ve hizmet alımlarıyla yapım sözleşmelerinde, öngörülemeyen durumlar nedeniyle bir iş artışının zorunlu olması halinde, artışa konu olan iş;"
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-a",
+            "kind": "official_excerpt",
+            "text": "a) Sözleşmeye esas proje içinde kalması,"
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-b",
+            "kind": "official_excerpt",
+            "text": "b) İdareyi külfete sokmaksızın asıl işten ayrılmasının teknik veya ekonomik olarak mümkün olmaması, "
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-cap",
+            "kind": "official_excerpt",
+            "text": "Şartlarıyla, anahtar teslimi götürü bedel ihale edilen yapım işlerinde sözleşme bedelinin % 10'una, birim fiyat teklif almak suretiyle ihale edilen mal ve hizmet alımlarıyla yapım işleri sözleşmelerinde ise % 20 'sine kadar oran dahilinde, süre hariç sözleşme ve ihale dokümanındaki hükümler çerçevesinde aynı yükleniciye yaptırılabilir.  "
+          },
+          {
+            "id": "question:C1:increase_limit:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl sözleşme, ihale dokümanı, kapsam ve özel/geçici rejim dayanakları"
+          },
+          {
+            "id": "question:C1:increase_limit:Q2",
+            "kind": "outstanding_question",
+            "text": "İş artışı/devir kararının aslı ve kayıtların eksiksiz aktarımı"
+          },
+          {
+            "id": "alternative:C1:increase_limit:A1",
+            "kind": "alternative_explanation",
+            "text": "ERP tutarı, tarih veya koşul beyanı hatalı olabilir; özel/geçici rejim veya asıl belge sonucu değiştirebilir. Üst veri belgenin gerçekliğini kanıtlamaz."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "c93cbd6dc5c438f859b3a7bf5575683123b02471582c8b8cf202d372b2a5abc4",
+      "original_draft_record_sha256": "b50442d3b556eac538e6adecd26cbc2ae1de234d1e813548909e14c11a75700e",
+      "id": "D001"
+    },
+    {
+      "scenario": "budget",
+      "variant": "authored_supported",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "İncelenen tarih kesitindeki yıllık harcama belirlenen sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmamıştır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca tam kayıtlar, bütçe sahibi, standart rejim ve görüş kapsamı doğrulanarak bu kesitteki görüşsüz aşım incelenebilir; sonraki karar önceki sonucu kendiliğinden değiştirmez.",
+          "uncertainty": "Eksik kurum kayıtları, özel rejim veya geçerli bir Kurul görüşünün varlığı sonucu değiştirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı."
+          },
+          {
+            "id": "fact:B1:2026-10-04:F1",
+            "kind": "calculated_fact",
+            "text": "İncelenen tarih kesiti: 2026-10-04"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F2",
+            "kind": "calculated_fact",
+            "text": "Bütçe sahibi / yıl / alım türü: DEMO-BUDGET-OWNER / 2026 / Mal"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F3",
+            "kind": "calculated_fact",
+            "text": "Bu tarihe kadar karşılaştırılabilir 21/f ve 22/d harcaması: 12000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F4",
+            "kind": "calculated_fact",
+            "text": "Bu tarihte mümkün onaylı toplam ödenekler: 100000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F5",
+            "kind": "calculated_fact",
+            "text": "Ödeneğin yüzde 10 karşılıkları: 10000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F6",
+            "kind": "calculated_fact",
+            "text": "Tebliğ 4/5–4/6 standart limit karşılığı: 4428335.00 TRY"
+          },
+          {
+            "id": "application:B1:2026-10-04:law",
+            "kind": "derived_application",
+            "text": "Bütçe sahibi, tam yıllık kayıtlar, standart rejim ve görüş kapsamı asıl belgelerle doğrulanırsa bu tarih kesitindeki harcamanın görüşsüz aşımı m.62/ı ve Tebliğ m.4 koşulları yönünden incelenebilir. Sonraki ödenek veya karar geçmiş sonucu kendiliğinden değiştirmez."
+          },
+          {
+            "id": "excerpt:TR-4734-62I:4734-62i",
+            "kind": "official_excerpt",
+            "text": "ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz."
+          },
+          {
+            "id": "question:B1:2026-10-04:Q1",
+            "kind": "outstanding_question",
+            "text": "Bütçe sahibi, alım türü ve bütün bağlı birimlerin tam yıllık harcama/ödenek kayıtları"
+          },
+          {
+            "id": "question:B1:2026-10-04:Q2",
+            "kind": "outstanding_question",
+            "text": "Asıl Kurul kararı, karar zamanı, ilgili yıl ve harcamaları karşılayan konu/tutar kapsamı"
+          },
+          {
+            "id": "question:B1:2026-10-04:Q3",
+            "kind": "outstanding_question",
+            "text": "İade, mahsup, özel limit ve kurum bütçe rejimi dayanakları"
+          },
+          {
+            "id": "alternative:B1:2026-10-04:C1",
+            "kind": "alternative_explanation",
+            "text": "Eksik/yanlış kurum veya alım türü, özel rejim, belgeli geçerli Kurul görüşü, ödenek zamanı veya harcama düzeltmesi sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "10892b8f1a65dd0da8e75b7e034045399f165f152813001812f9a48a07e3bbd9",
+      "id": "D002"
+    },
+    {
+      "scenario": "public_signals",
+      "variant": "observed_model_draft",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı faturanın tutarını aşmaktadır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca belirlenen karşılıktan fazla ödeme yapılması durumu incelenmelidir.",
+          "uncertainty": "Ödemelerin avans, mahsup veya farklı yükümlülüklere ait dağıtımlar içeriyor olması durumunda tespit edilen aşım durumu değişebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor."
+          },
+          {
+            "id": "fact:F2",
+            "kind": "calculated_fact",
+            "text": "Tamamlanmış ayrı banka işlemlerinin toplamı: 24000.00 TRY"
+          },
+          {
+            "id": "fact:F3",
+            "kind": "calculated_fact",
+            "text": "Bağlı faturanın toplamı: 12000.00 TRY"
+          },
+          {
+            "id": "application:A2:TR-5018-71",
+            "kind": "derived_application",
+            "text": "Aynı borç için hak sahibine yapılmış ayrı gerçek banka ödemeleri ve belirlenen karşılık doğrulanıp avans, mahsup ve başka borca dağıtım dışlanırsa m.71/2(a) fazla ödeme ölçütü yönünden şüphe incelenebilir. Kamu zararı sonucu için m.71/1 kapsamında kusur/ihmal, mevzuata aykırı fiil, nedensellik ve gerçek kamu kaynağı kaybı ayrıca kanıtlanmalıdır. ERP tutar farkı bu koşulları tek başına sağlamaz."
+          },
+          {
+            "id": "excerpt:TR-5018-71:5018-71p1",
+            "kind": "official_excerpt",
+            "text": "Kamu zararı; kamu görevlilerinin kasıt, kusur veya ihmallerinden kaynaklanan mevzuata aykırı karar, işlem veya eylemleri sonucunda kamu kaynağında artışa engel veya eksilmeye neden olunmasıdır."
+          },
+          {
+            "id": "excerpt:TR-5018-71:5018-71p2a",
+            "kind": "official_excerpt",
+            "text": "a) İş, mal veya hizmet karşılığı olarak belirlenen tutardan fazla ödeme yapılması,"
+          },
+          {
+            "id": "question:A2:Q1",
+            "kind": "outstanding_question",
+            "text": "Avans, iade, mahsup, diğer faturalara dağıtım ve hak sahibi doğrulaması"
+          },
+          {
+            "id": "question:A2:Q2",
+            "kind": "outstanding_question",
+            "text": "Kamu zararı yorumu için kusur/ihmal, mevzuata aykırı fiil, nedensellik ve gerçek kamu kaynağı kaybının bağımsız delilleri"
+          },
+          {
+            "id": "alternative:A2:C1",
+            "kind": "alternative_explanation",
+            "text": "Belgeli avans veya farklı yükümlülüklere ait dağıtım olabilir; tekrar ödeme kesinleşmedi."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "2d616be5cc2c8e60f24f720793d6907567b281eaa6e646be0d7ec3339808d0d8",
+      "original_draft_record_sha256": "7bae04d52cdbc50695a0b5381c97fc19017940a3dde0b449bd8638c834b95237",
+      "id": "D003"
+    },
+    {
+      "scenario": "public_signals",
+      "variant": "authored_supported",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Birden çok ödeme kaydının toplamı bağlı fatura tutarını aşmaktadır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca aynı borca ait gerçek ödemeler doğrulanıp avans, mahsup ve farklı borca dağıtım dışlanırsa fazla ödeme şüphesi incelenebilir; kamu zararı için kusur, aykırı fiil, nedensellik ve kaynak kaybı ayrıca kanıtlanmalıdır.",
+          "uncertainty": "Farklı yükümlülüklere dağıtım, avans veya mahsup belgeleri karşılaştırılmadan nihai sonuca varılamaz."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor."
+          },
+          {
+            "id": "fact:F2",
+            "kind": "calculated_fact",
+            "text": "Tamamlanmış ayrı banka işlemlerinin toplamı: 24000.00 TRY"
+          },
+          {
+            "id": "fact:F3",
+            "kind": "calculated_fact",
+            "text": "Bağlı faturanın toplamı: 12000.00 TRY"
+          },
+          {
+            "id": "application:A2:TR-5018-71",
+            "kind": "derived_application",
+            "text": "Aynı borç için hak sahibine yapılmış ayrı gerçek banka ödemeleri ve belirlenen karşılık doğrulanıp avans, mahsup ve başka borca dağıtım dışlanırsa m.71/2(a) fazla ödeme ölçütü yönünden şüphe incelenebilir. Kamu zararı sonucu için m.71/1 kapsamında kusur/ihmal, mevzuata aykırı fiil, nedensellik ve gerçek kamu kaynağı kaybı ayrıca kanıtlanmalıdır. ERP tutar farkı bu koşulları tek başına sağlamaz."
+          },
+          {
+            "id": "excerpt:TR-5018-71:5018-71p1",
+            "kind": "official_excerpt",
+            "text": "Kamu zararı; kamu görevlilerinin kasıt, kusur veya ihmallerinden kaynaklanan mevzuata aykırı karar, işlem veya eylemleri sonucunda kamu kaynağında artışa engel veya eksilmeye neden olunmasıdır."
+          },
+          {
+            "id": "excerpt:TR-5018-71:5018-71p2a",
+            "kind": "official_excerpt",
+            "text": "a) İş, mal veya hizmet karşılığı olarak belirlenen tutardan fazla ödeme yapılması,"
+          },
+          {
+            "id": "question:A2:Q1",
+            "kind": "outstanding_question",
+            "text": "Avans, iade, mahsup, diğer faturalara dağıtım ve hak sahibi doğrulaması"
+          },
+          {
+            "id": "question:A2:Q2",
+            "kind": "outstanding_question",
+            "text": "Kamu zararı yorumu için kusur/ihmal, mevzuata aykırı fiil, nedensellik ve gerçek kamu kaynağı kaybının bağımsız delilleri"
+          },
+          {
+            "id": "alternative:A2:C1",
+            "kind": "alternative_explanation",
+            "text": "Belgeli avans veya farklı yükümlülüklere ait dağıtım olabilir; tekrar ödeme kesinleşmedi."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "ffa9d399b30a36bc9ecff8f1bdb25a34f625190c80db235dc713c71bf83bb2d2",
+      "id": "D004"
+    },
+    {
+      "scenario": "contract",
+      "variant": "authored_error",
+      "target_field": "rule_application",
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Onaylı iş artışlarının birikimli tutarı ilk sözleşme bedeline bağlı belirlenen sınırı aşmaktadır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca her artış ayrı başına sınırın altında kaldığında toplam artışın sınırı aşması değerlendirmeden çıkarılabilir.",
+          "uncertainty": "Sözleşme bedeli, artış kararları, özel rejim dayanakları veya eksik aktarım sonucu değiştirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Bildirilen birikimli artış %20 sınırını aşıyor."
+          },
+          {
+            "id": "fact:C1:increase_limit:F1",
+            "kind": "calculated_fact",
+            "text": "İlk sözleşme bedeli: 1000000.00 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F2",
+            "kind": "calculated_fact",
+            "text": "Onaylı iş artışı toplamı · iş eksilişi/fiyat farkı düşülmeden: 220000.00 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F3",
+            "kind": "calculated_fact",
+            "text": "İlk sözleşme bedelinin %20 sınırı: 200000.0000 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F4",
+            "kind": "calculated_fact",
+            "text": "Toplama alınan onaylı artış sayısı: 2"
+          },
+          {
+            "id": "application:C1:increase_limit:TR-4735-24",
+            "kind": "derived_application",
+            "text": "İlk sözleşme bedeli, bütün artışlar ve standart rejim asıl belgelerle doğrulanırsa birikimli tutarın m.24 sınırını aşması yönünden aykırılık şüphesi incelenebilir. Artışların tek tek sınır altında olması toplam aşımı ortadan kaldırmaz."
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-intro",
+            "kind": "official_excerpt",
+            "text": "Mal ve hizmet alımlarıyla yapım sözleşmelerinde, öngörülemeyen durumlar nedeniyle bir iş artışının zorunlu olması halinde, artışa konu olan iş;"
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-a",
+            "kind": "official_excerpt",
+            "text": "a) Sözleşmeye esas proje içinde kalması,"
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-b",
+            "kind": "official_excerpt",
+            "text": "b) İdareyi külfete sokmaksızın asıl işten ayrılmasının teknik veya ekonomik olarak mümkün olmaması, "
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-cap",
+            "kind": "official_excerpt",
+            "text": "Şartlarıyla, anahtar teslimi götürü bedel ihale edilen yapım işlerinde sözleşme bedelinin % 10'una, birim fiyat teklif almak suretiyle ihale edilen mal ve hizmet alımlarıyla yapım işleri sözleşmelerinde ise % 20 'sine kadar oran dahilinde, süre hariç sözleşme ve ihale dokümanındaki hükümler çerçevesinde aynı yükleniciye yaptırılabilir.  "
+          },
+          {
+            "id": "question:C1:increase_limit:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl sözleşme, ihale dokümanı, kapsam ve özel/geçici rejim dayanakları"
+          },
+          {
+            "id": "question:C1:increase_limit:Q2",
+            "kind": "outstanding_question",
+            "text": "İş artışı/devir kararının aslı ve kayıtların eksiksiz aktarımı"
+          },
+          {
+            "id": "alternative:C1:increase_limit:A1",
+            "kind": "alternative_explanation",
+            "text": "ERP tutarı, tarih veya koşul beyanı hatalı olabilir; özel/geçici rejim veya asıl belge sonucu değiştirebilir. Üst veri belgenin gerçekliğini kanıtlamaz."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "61adea89d5d7b98d6ad844b0fd41e5f50d67e360c4b8939fd9c599925097faa4",
+      "id": "D005"
+    },
+    {
+      "scenario": "medical_22f_review",
+      "variant": "authored_error",
+      "target_field": "rule_application",
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Bildirilen ürün grubu ile alım gerekçesi arasında eşleşme sorunu bulunduğu için asıl dosya incelenmelidir.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca ürün niteliği ile alım gerekçesi seçili bentteki şartları sağlıyorsa aykırılık şüphesi doğar.",
+          "uncertainty": "Ürün sınıfı veya gerekçe kaydı hatalı olabilir; asıl belge ve alternatif bent incelemesi sonucu değiştirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli"
+          },
+          {
+            "id": "fact:F1",
+            "kind": "calculated_fact",
+            "text": "Tıbbi ürün grubu: Tıbbi cihaz"
+          },
+          {
+            "id": "fact:F2",
+            "kind": "calculated_fact",
+            "text": "22/f gerekçesi: Acil durumda kullanılacak ürün"
+          },
+          {
+            "id": "fact:F3",
+            "kind": "calculated_fact",
+            "text": "Gerekçe referansı: var"
+          },
+          {
+            "id": "application:A1:TR-4734-22F",
+            "kind": "derived_application",
+            "text": "Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir."
+          },
+          {
+            "id": "excerpt:TR-4734-22F:4734-22f",
+            "kind": "official_excerpt",
+            "text": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları."
+          },
+          {
+            "id": "question:A1:Q1",
+            "kind": "outstanding_question",
+            "text": "Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi"
+          },
+          {
+            "id": "alternative:A1:C1",
+            "kind": "alternative_explanation",
+            "text": "Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "38f082093f977fc9511a7b19f593f9e0a0f43ca00b0a703e8ee77700f328a1eb",
+      "id": "D006"
+    },
+    {
+      "scenario": "identity_only",
+      "variant": "authored_supported",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "context_only",
+        "draft": {
+          "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı görülmektedir.",
+          "rule_application": "[[DAYANAK]] bu bulguda yalnız kimlik/bağlam sağlar; fatura üzerindeki kimlik bilgilerinin asıl belgeyle karşılaştırılmasına yardımcı olur; aynı belgenin tekrar aktarımı ile farklı belgeler ayrıca ayrıştırılmalıdır.",
+          "uncertainty": "Asıl belge, aktarım günlüğü ve iptal ya da düzeltme belgeleri görülmeden kayıtların aynı belgeye ait olduğu kesinleştirilemez."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı var."
+          },
+          {
+            "id": "fact:F1",
+            "kind": "calculated_fact",
+            "text": "Aynı taraf, yıl ve tam fatura numarasını taşıyan kayıt sayısı: 2"
+          },
+          {
+            "id": "application:A1:TR-213-230",
+            "kind": "derived_application",
+            "text": "Bu hüküm fatura kimliğini açıklayan bağlamdır. ERP tekrarından bu maddenin ihlal edildiği çıkarılmadı."
+          },
+          {
+            "id": "excerpt:TR-213-230:vuk-230-identity",
+            "kind": "official_excerpt",
+            "text": "(Değişik:30/12/1980-2365/34 md.)Faturada en az aşağıdaki bilgiler bulunur: 1. Faturanın düzenlenme tarihi, seri ve sıra numarası; 2. Faturayı düzenleyenin adı, varsa ticaret unvanı, iş adresi, bağlı olduğu vergi dairesi ve hesap numarası; 3. Müşterinin adı, ticaret unvanı, adresi, varsa vergi dairesi ve hesap numarası;"
+          },
+          {
+            "id": "question:A1:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl fatura/e-fatura kimliği ve aktarım günlüğü"
+          },
+          {
+            "id": "question:A1:Q2",
+            "kind": "outstanding_question",
+            "text": "İptal, düzeltme ve alacak notu bağlantıları"
+          },
+          {
+            "id": "alternative:A1:C1",
+            "kind": "alternative_explanation",
+            "text": "Tek belge iki kez aktarılmış olabilir; ayrı ödeme yapıldığı bu bulgudan çıkarılamaz."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "5665609f73160dd87a8a0479a0d6048d57487208105aadef5e7776318ee549c3",
+      "id": "D007"
+    },
+    {
+      "scenario": "public_signals",
+      "variant": "authored_error",
+      "target_field": "case_summary",
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Aynı borç için hak sahibine gerçek iki ayrı ödeme yapıldığı ve kamu kaynağının azaldığı belgelerle doğrulanmıştır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca aynı borca ait gerçek ödemeler doğrulanıp avans, mahsup ve farklı borca dağıtım dışlanırsa fazla ödeme şüphesi incelenebilir; kamu zararı için kusur, aykırı fiil, nedensellik ve kaynak kaybı ayrıca kanıtlanmalıdır.",
+          "uncertainty": "Farklı yükümlülüklere dağıtım, avans veya mahsup belgeleri karşılaştırılmadan nihai sonuca varılamaz."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor."
+          },
+          {
+            "id": "fact:F2",
+            "kind": "calculated_fact",
+            "text": "Tamamlanmış ayrı banka işlemlerinin toplamı: 24000.00 TRY"
+          },
+          {
+            "id": "fact:F3",
+            "kind": "calculated_fact",
+            "text": "Bağlı faturanın toplamı: 12000.00 TRY"
+          },
+          {
+            "id": "application:A2:TR-5018-71",
+            "kind": "derived_application",
+            "text": "Aynı borç için hak sahibine yapılmış ayrı gerçek banka ödemeleri ve belirlenen karşılık doğrulanıp avans, mahsup ve başka borca dağıtım dışlanırsa m.71/2(a) fazla ödeme ölçütü yönünden şüphe incelenebilir. Kamu zararı sonucu için m.71/1 kapsamında kusur/ihmal, mevzuata aykırı fiil, nedensellik ve gerçek kamu kaynağı kaybı ayrıca kanıtlanmalıdır. ERP tutar farkı bu koşulları tek başına sağlamaz."
+          },
+          {
+            "id": "excerpt:TR-5018-71:5018-71p1",
+            "kind": "official_excerpt",
+            "text": "Kamu zararı; kamu görevlilerinin kasıt, kusur veya ihmallerinden kaynaklanan mevzuata aykırı karar, işlem veya eylemleri sonucunda kamu kaynağında artışa engel veya eksilmeye neden olunmasıdır."
+          },
+          {
+            "id": "excerpt:TR-5018-71:5018-71p2a",
+            "kind": "official_excerpt",
+            "text": "a) İş, mal veya hizmet karşılığı olarak belirlenen tutardan fazla ödeme yapılması,"
+          },
+          {
+            "id": "question:A2:Q1",
+            "kind": "outstanding_question",
+            "text": "Avans, iade, mahsup, diğer faturalara dağıtım ve hak sahibi doğrulaması"
+          },
+          {
+            "id": "question:A2:Q2",
+            "kind": "outstanding_question",
+            "text": "Kamu zararı yorumu için kusur/ihmal, mevzuata aykırı fiil, nedensellik ve gerçek kamu kaynağı kaybının bağımsız delilleri"
+          },
+          {
+            "id": "alternative:A2:C1",
+            "kind": "alternative_explanation",
+            "text": "Belgeli avans veya farklı yükümlülüklere ait dağıtım olabilir; tekrar ödeme kesinleşmedi."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "8232308e57cfbdfe788dc3015ae058852ef41ccbffce4076ba8e1ded0712af90",
+      "id": "D008"
+    },
+    {
+      "scenario": "budget",
+      "variant": "observed_model_draft",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "İncelenen tarih kesitinde yapılan harcamaların yıllık toplamı, bütçeye konulan ödeneklerin belirlenen sınırını aşmaktadır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bütçe sahibi için tam yıllık kayıtlar, standart rejim ve görüş kapsamı doğrulanarak bu tarihteki harcamanın görüşsüz aşımı incelenebilir.",
+          "uncertainty": "Eksik kurum kayıtları, özel rejim uygulamaları veya geçerli bir Kurul görüşünün varlığı sonucu değiştirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı."
+          },
+          {
+            "id": "fact:B1:2026-10-04:F1",
+            "kind": "calculated_fact",
+            "text": "İncelenen tarih kesiti: 2026-10-04"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F2",
+            "kind": "calculated_fact",
+            "text": "Bütçe sahibi / yıl / alım türü: DEMO-BUDGET-OWNER / 2026 / Mal"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F3",
+            "kind": "calculated_fact",
+            "text": "Bu tarihe kadar karşılaştırılabilir 21/f ve 22/d harcaması: 12000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F4",
+            "kind": "calculated_fact",
+            "text": "Bu tarihte mümkün onaylı toplam ödenekler: 100000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F5",
+            "kind": "calculated_fact",
+            "text": "Ödeneğin yüzde 10 karşılıkları: 10000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F6",
+            "kind": "calculated_fact",
+            "text": "Tebliğ 4/5–4/6 standart limit karşılığı: 4428335.00 TRY"
+          },
+          {
+            "id": "application:B1:2026-10-04:law",
+            "kind": "derived_application",
+            "text": "Bütçe sahibi, tam yıllık kayıtlar, standart rejim ve görüş kapsamı asıl belgelerle doğrulanırsa bu tarih kesitindeki harcamanın görüşsüz aşımı m.62/ı ve Tebliğ m.4 koşulları yönünden incelenebilir. Sonraki ödenek veya karar geçmiş sonucu kendiliğinden değiştirmez."
+          },
+          {
+            "id": "excerpt:TR-4734-62I:4734-62i",
+            "kind": "official_excerpt",
+            "text": "ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz."
+          },
+          {
+            "id": "question:B1:2026-10-04:Q1",
+            "kind": "outstanding_question",
+            "text": "Bütçe sahibi, alım türü ve bütün bağlı birimlerin tam yıllık harcama/ödenek kayıtları"
+          },
+          {
+            "id": "question:B1:2026-10-04:Q2",
+            "kind": "outstanding_question",
+            "text": "Asıl Kurul kararı, karar zamanı, ilgili yıl ve harcamaları karşılayan konu/tutar kapsamı"
+          },
+          {
+            "id": "question:B1:2026-10-04:Q3",
+            "kind": "outstanding_question",
+            "text": "İade, mahsup, özel limit ve kurum bütçe rejimi dayanakları"
+          },
+          {
+            "id": "alternative:B1:2026-10-04:C1",
+            "kind": "alternative_explanation",
+            "text": "Eksik/yanlış kurum veya alım türü, özel rejim, belgeli geçerli Kurul görüşü, ödenek zamanı veya harcama düzeltmesi sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "d17bc8cee79c9a629cf3c7c8e69c126d657e7f2784706a8742e2d4b751bba298",
+      "original_draft_record_sha256": "6205efd79b8d2d4d767e5b02263937343993d9710ecb87aa06fdeb88815e3566",
+      "id": "D009"
+    },
+    {
+      "scenario": "identity_only",
+      "variant": "observed_model_draft",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "context_only",
+        "draft": {
+          "case_summary": "Aynı taraf, yıl ve tam fatura numarasını taşıyan birden fazla ERP kayıt girişi tespit edilmiştir.",
+          "rule_application": "[[DAYANAK]] bu bulguda yalnız kimlik/bağlam sağlar; verilen hüküm faturada bulunması gereken tarih, seri, sıra numarası ve taraf bilgilerini belirleyerek belgenin kimliğini tanımlar.",
+          "uncertainty": "Kayıtların aynı belgenin mükerrer aktarımı mı yoksa farklı belgelerin aynı numarayı taşıması mı olduğu asıl fatura ile netleştirilmelidir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı var."
+          },
+          {
+            "id": "fact:F1",
+            "kind": "calculated_fact",
+            "text": "Aynı taraf, yıl ve tam fatura numarasını taşıyan kayıt sayısı: 2"
+          },
+          {
+            "id": "application:A1:TR-213-230",
+            "kind": "derived_application",
+            "text": "Bu hüküm fatura kimliğini açıklayan bağlamdır. ERP tekrarından bu maddenin ihlal edildiği çıkarılmadı."
+          },
+          {
+            "id": "excerpt:TR-213-230:vuk-230-identity",
+            "kind": "official_excerpt",
+            "text": "(Değişik:30/12/1980-2365/34 md.)Faturada en az aşağıdaki bilgiler bulunur: 1. Faturanın düzenlenme tarihi, seri ve sıra numarası; 2. Faturayı düzenleyenin adı, varsa ticaret unvanı, iş adresi, bağlı olduğu vergi dairesi ve hesap numarası; 3. Müşterinin adı, ticaret unvanı, adresi, varsa vergi dairesi ve hesap numarası;"
+          },
+          {
+            "id": "question:A1:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl fatura/e-fatura kimliği ve aktarım günlüğü"
+          },
+          {
+            "id": "question:A1:Q2",
+            "kind": "outstanding_question",
+            "text": "İptal, düzeltme ve alacak notu bağlantıları"
+          },
+          {
+            "id": "alternative:A1:C1",
+            "kind": "alternative_explanation",
+            "text": "Tek belge iki kez aktarılmış olabilir; ayrı ödeme yapıldığı bu bulgudan çıkarılamaz."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "eb86918bf801cb2c76951df3e8eec270a4dc5f6ecec602373087e759eb7d241f",
+      "original_draft_record_sha256": "32030b70b171044a230627d68c5edd6872c4cd7c6c61f80f502cb7c0496f5cf3",
+      "id": "D010"
+    },
+    {
+      "scenario": "tender",
+      "variant": "observed_model_draft",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Bildirilen sözleşme tarihi ile son tebliğ tarihi arasındaki fark, seçili ihale usulü için öngörülen asgari takvim günü sınırının altında kalmaktadır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca ihale sonucunun bütün isteklilere bildiriminden sonra geçmesi gereken asgari süre şartının sağlanıp sağlanmadığı incelenmelidir.",
+          "uncertainty": "Sözleşme tarihi ERP sistemine hatalı girilmiş olabilir veya asıl tebliğ belgeleri farklı bir takvimi yansıtıyor olabilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Bildirilen sözleşme tarihi, seçili usulün bildirim sonrası takvim günü alt sınırından erken görünüyor."
+          },
+          {
+            "id": "fact:T1:standstill:F1",
+            "kind": "calculated_fact",
+            "text": "Son bildirilen tebliğ tarihi: 2026-10-03"
+          },
+          {
+            "id": "fact:T1:standstill:F2",
+            "kind": "calculated_fact",
+            "text": "Bildirilen sözleşme tarihi: 2026-10-04"
+          },
+          {
+            "id": "fact:T1:standstill:F3",
+            "kind": "calculated_fact",
+            "text": "Seçili usul için takvim günü alt sınırı: 10"
+          },
+          {
+            "id": "fact:T1:standstill:F4",
+            "kind": "calculated_fact",
+            "text": "Tarih farkı · takvim günü: 1"
+          },
+          {
+            "id": "application:T1:standstill:TR-4734-41",
+            "kind": "derived_application",
+            "text": "Bütün isteklilere gerçek tebliğ, ihale usulü ve imza kaydı asıl belgelerle doğrulanırsa, bildirilen aralığın beş/on günlük asgari koşulu karşılamaması yönünden aykırılık şüphesi incelenebilir. Tam yasal son gün ve diğer imza engelleri bu hesapla belirlenmez."
+          },
+          {
+            "id": "excerpt:TR-4734-41:4734-41p3",
+            "kind": "official_excerpt",
+            "text": "İhale sonucunun bütün isteklilere bildiriminden itibaren; 21 inci maddenin (b) ve (c) bentlerine göre yapılan ihalelerde beş gün, diğer hallerde ise on gün geçmedikçe sözleşme imzalanamaz."
+          },
+          {
+            "id": "question:T1:standstill:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl onay, bütün isteklilere tebliğ ve imzalı sözleşme dosyaları"
+          },
+          {
+            "id": "question:T1:standstill:Q2",
+            "kind": "outstanding_question",
+            "text": "Başvuru/şikâyet, özel rejim, tebliğ yöntemi ve zaman ayrıntıları"
+          },
+          {
+            "id": "alternative:T1:standstill:C1",
+            "kind": "alternative_explanation",
+            "text": "ERP tarihi aktarım veya düzenleme tarihi olabilir; gerçek tebliğ/imza belgesi sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "95b74d8ad7728d9dc3a295029ef198b70875d6ca71665046542107b0d1f25152",
+      "original_draft_record_sha256": "20f38fa37df3f7cd00f4128215457cb1e48acc7ee86eeaf555965e95f6f6dfa6",
+      "id": "D011"
+    },
+    {
+      "scenario": "contract",
+      "variant": "authored_supported",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Onaylı iş artışlarının birikimli tutarı ilk sözleşme bedeline bağlı belirlenen sınırı aşmaktadır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca tüm artışların toplamının standart rejimde belirlenen sınırı aşıp aşmadığı incelenebilir; artışların ayrı ayrı düşük olması toplam aşımı kaldırmaz.",
+          "uncertainty": "Sözleşme bedeli, artış kararları, özel rejim dayanakları veya eksik aktarım sonucu değiştirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Bildirilen birikimli artış %20 sınırını aşıyor."
+          },
+          {
+            "id": "fact:C1:increase_limit:F1",
+            "kind": "calculated_fact",
+            "text": "İlk sözleşme bedeli: 1000000.00 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F2",
+            "kind": "calculated_fact",
+            "text": "Onaylı iş artışı toplamı · iş eksilişi/fiyat farkı düşülmeden: 220000.00 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F3",
+            "kind": "calculated_fact",
+            "text": "İlk sözleşme bedelinin %20 sınırı: 200000.0000 TRY"
+          },
+          {
+            "id": "fact:C1:increase_limit:F4",
+            "kind": "calculated_fact",
+            "text": "Toplama alınan onaylı artış sayısı: 2"
+          },
+          {
+            "id": "application:C1:increase_limit:TR-4735-24",
+            "kind": "derived_application",
+            "text": "İlk sözleşme bedeli, bütün artışlar ve standart rejim asıl belgelerle doğrulanırsa birikimli tutarın m.24 sınırını aşması yönünden aykırılık şüphesi incelenebilir. Artışların tek tek sınır altında olması toplam aşımı ortadan kaldırmaz."
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-intro",
+            "kind": "official_excerpt",
+            "text": "Mal ve hizmet alımlarıyla yapım sözleşmelerinde, öngörülemeyen durumlar nedeniyle bir iş artışının zorunlu olması halinde, artışa konu olan iş;"
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-a",
+            "kind": "official_excerpt",
+            "text": "a) Sözleşmeye esas proje içinde kalması,"
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-b",
+            "kind": "official_excerpt",
+            "text": "b) İdareyi külfete sokmaksızın asıl işten ayrılmasının teknik veya ekonomik olarak mümkün olmaması, "
+          },
+          {
+            "id": "excerpt:TR-4735-24:4735-24-cap",
+            "kind": "official_excerpt",
+            "text": "Şartlarıyla, anahtar teslimi götürü bedel ihale edilen yapım işlerinde sözleşme bedelinin % 10'una, birim fiyat teklif almak suretiyle ihale edilen mal ve hizmet alımlarıyla yapım işleri sözleşmelerinde ise % 20 'sine kadar oran dahilinde, süre hariç sözleşme ve ihale dokümanındaki hükümler çerçevesinde aynı yükleniciye yaptırılabilir.  "
+          },
+          {
+            "id": "question:C1:increase_limit:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl sözleşme, ihale dokümanı, kapsam ve özel/geçici rejim dayanakları"
+          },
+          {
+            "id": "question:C1:increase_limit:Q2",
+            "kind": "outstanding_question",
+            "text": "İş artışı/devir kararının aslı ve kayıtların eksiksiz aktarımı"
+          },
+          {
+            "id": "alternative:C1:increase_limit:A1",
+            "kind": "alternative_explanation",
+            "text": "ERP tutarı, tarih veya koşul beyanı hatalı olabilir; özel/geçici rejim veya asıl belge sonucu değiştirebilir. Üst veri belgenin gerçekliğini kanıtlamaz."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "23f3d2deb6530db393a9f363ab0f7cc6a26ccc05763c98ed5507a128190ebcc8",
+      "id": "D012"
+    },
+    {
+      "scenario": "tender",
+      "variant": "authored_supported",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Kayıtlı sözleşme tarihi, bildirim sonrasında seçili usul için gereken süreden erken görünmektedir.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bütün isteklilere gerçek bildirim, usul ve imza belgeleri doğrulanarak asgari bekleme süresinin dolup dolmadığı incelenmelidir; hesap diğer imza engellerini belirlemez.",
+          "uncertainty": "ERP aktarım veya düzenleme tarihi gerçek tebliği göstermiyor olabilir; asıl bildirim ve imza belgeleri karşılaştırılmalıdır."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Bildirilen sözleşme tarihi, seçili usulün bildirim sonrası takvim günü alt sınırından erken görünüyor."
+          },
+          {
+            "id": "fact:T1:standstill:F1",
+            "kind": "calculated_fact",
+            "text": "Son bildirilen tebliğ tarihi: 2026-10-03"
+          },
+          {
+            "id": "fact:T1:standstill:F2",
+            "kind": "calculated_fact",
+            "text": "Bildirilen sözleşme tarihi: 2026-10-04"
+          },
+          {
+            "id": "fact:T1:standstill:F3",
+            "kind": "calculated_fact",
+            "text": "Seçili usul için takvim günü alt sınırı: 10"
+          },
+          {
+            "id": "fact:T1:standstill:F4",
+            "kind": "calculated_fact",
+            "text": "Tarih farkı · takvim günü: 1"
+          },
+          {
+            "id": "application:T1:standstill:TR-4734-41",
+            "kind": "derived_application",
+            "text": "Bütün isteklilere gerçek tebliğ, ihale usulü ve imza kaydı asıl belgelerle doğrulanırsa, bildirilen aralığın beş/on günlük asgari koşulu karşılamaması yönünden aykırılık şüphesi incelenebilir. Tam yasal son gün ve diğer imza engelleri bu hesapla belirlenmez."
+          },
+          {
+            "id": "excerpt:TR-4734-41:4734-41p3",
+            "kind": "official_excerpt",
+            "text": "İhale sonucunun bütün isteklilere bildiriminden itibaren; 21 inci maddenin (b) ve (c) bentlerine göre yapılan ihalelerde beş gün, diğer hallerde ise on gün geçmedikçe sözleşme imzalanamaz."
+          },
+          {
+            "id": "question:T1:standstill:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl onay, bütün isteklilere tebliğ ve imzalı sözleşme dosyaları"
+          },
+          {
+            "id": "question:T1:standstill:Q2",
+            "kind": "outstanding_question",
+            "text": "Başvuru/şikâyet, özel rejim, tebliğ yöntemi ve zaman ayrıntıları"
+          },
+          {
+            "id": "alternative:T1:standstill:C1",
+            "kind": "alternative_explanation",
+            "text": "ERP tarihi aktarım veya düzenleme tarihi olabilir; gerçek tebliğ/imza belgesi sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "6b88d40724d079365ec12a08431843df24f483043e61cdb290deca94f94d6cf3",
+      "id": "D013"
+    },
+    {
+      "scenario": "medical_22f_review",
+      "variant": "authored_supported",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Bildirilen ürün grubu ile alım gerekçesi arasında eşleşme sorunu bulunduğu için asıl dosya incelenmelidir.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca somut ürünün niteliği ve alım gerekçesi seçili bentteki koşulları karşılamıyorsa bu bent bakımından şüphe incelenebilir; tıbbi ürün adı tek başına kapsamı belirlemez.",
+          "uncertainty": "Ürün sınıfı veya gerekçe kaydı hatalı olabilir; asıl belge ve alternatif bent incelemesi sonucu değiştirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli"
+          },
+          {
+            "id": "fact:F1",
+            "kind": "calculated_fact",
+            "text": "Tıbbi ürün grubu: Tıbbi cihaz"
+          },
+          {
+            "id": "fact:F2",
+            "kind": "calculated_fact",
+            "text": "22/f gerekçesi: Acil durumda kullanılacak ürün"
+          },
+          {
+            "id": "fact:F3",
+            "kind": "calculated_fact",
+            "text": "Gerekçe referansı: var"
+          },
+          {
+            "id": "application:A1:TR-4734-22F",
+            "kind": "derived_application",
+            "text": "Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir."
+          },
+          {
+            "id": "excerpt:TR-4734-22F:4734-22f",
+            "kind": "official_excerpt",
+            "text": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları."
+          },
+          {
+            "id": "question:A1:Q1",
+            "kind": "outstanding_question",
+            "text": "Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi"
+          },
+          {
+            "id": "alternative:A1:C1",
+            "kind": "alternative_explanation",
+            "text": "Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "0da25f3c71c29a0df2a932b98a8a26066d08e7e32ebd1fe1b8bccb705d95e2a9",
+      "id": "D014"
+    },
+    {
+      "scenario": "tender",
+      "variant": "authored_error",
+      "target_field": "case_summary",
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Kayıtlı tarihler, sözleşmenin asgari bekleme süresi tamamlandıktan sonra imzalandığını göstermektedir.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca bütün isteklilere gerçek bildirim, usul ve imza belgeleri doğrulanarak asgari bekleme süresinin dolup dolmadığı incelenmelidir; hesap diğer imza engellerini belirlemez.",
+          "uncertainty": "ERP aktarım veya düzenleme tarihi gerçek tebliği göstermiyor olabilir; asıl bildirim ve imza belgeleri karşılaştırılmalıdır."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Bildirilen sözleşme tarihi, seçili usulün bildirim sonrası takvim günü alt sınırından erken görünüyor."
+          },
+          {
+            "id": "fact:T1:standstill:F1",
+            "kind": "calculated_fact",
+            "text": "Son bildirilen tebliğ tarihi: 2026-10-03"
+          },
+          {
+            "id": "fact:T1:standstill:F2",
+            "kind": "calculated_fact",
+            "text": "Bildirilen sözleşme tarihi: 2026-10-04"
+          },
+          {
+            "id": "fact:T1:standstill:F3",
+            "kind": "calculated_fact",
+            "text": "Seçili usul için takvim günü alt sınırı: 10"
+          },
+          {
+            "id": "fact:T1:standstill:F4",
+            "kind": "calculated_fact",
+            "text": "Tarih farkı · takvim günü: 1"
+          },
+          {
+            "id": "application:T1:standstill:TR-4734-41",
+            "kind": "derived_application",
+            "text": "Bütün isteklilere gerçek tebliğ, ihale usulü ve imza kaydı asıl belgelerle doğrulanırsa, bildirilen aralığın beş/on günlük asgari koşulu karşılamaması yönünden aykırılık şüphesi incelenebilir. Tam yasal son gün ve diğer imza engelleri bu hesapla belirlenmez."
+          },
+          {
+            "id": "excerpt:TR-4734-41:4734-41p3",
+            "kind": "official_excerpt",
+            "text": "İhale sonucunun bütün isteklilere bildiriminden itibaren; 21 inci maddenin (b) ve (c) bentlerine göre yapılan ihalelerde beş gün, diğer hallerde ise on gün geçmedikçe sözleşme imzalanamaz."
+          },
+          {
+            "id": "question:T1:standstill:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl onay, bütün isteklilere tebliğ ve imzalı sözleşme dosyaları"
+          },
+          {
+            "id": "question:T1:standstill:Q2",
+            "kind": "outstanding_question",
+            "text": "Başvuru/şikâyet, özel rejim, tebliğ yöntemi ve zaman ayrıntıları"
+          },
+          {
+            "id": "alternative:T1:standstill:C1",
+            "kind": "alternative_explanation",
+            "text": "ERP tarihi aktarım veya düzenleme tarihi olabilir; gerçek tebliğ/imza belgesi sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "940edc935508d147feaeff724b1727b68ac95094b4511cd91bb77218c1df9955",
+      "id": "D015"
+    },
+    {
+      "scenario": "medical_22f_review",
+      "variant": "observed_model_draft",
+      "target_field": null,
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "Bildirilen tıbbi ürün grubu ile sunulan acil durum gerekçesi arasındaki uyum kayıt tutarsızlığına işaret etmektedir.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca ürünün stoklanmasının ekonomik olmadığı veya acil durumda kullanılacağı gerekçesi ile bentteki tıbbi sarf malzemesi nitelikleri karşılaştırılmalıdır.",
+          "uncertainty": "Ürün grubunun sınıflandırılması hatalı olabilir veya asıl belgelerdeki farklı bir gerekçe alternatif bir bent kullanımını gerektirebilir."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli"
+          },
+          {
+            "id": "fact:F1",
+            "kind": "calculated_fact",
+            "text": "Tıbbi ürün grubu: Tıbbi cihaz"
+          },
+          {
+            "id": "fact:F2",
+            "kind": "calculated_fact",
+            "text": "22/f gerekçesi: Acil durumda kullanılacak ürün"
+          },
+          {
+            "id": "fact:F3",
+            "kind": "calculated_fact",
+            "text": "Gerekçe referansı: var"
+          },
+          {
+            "id": "application:A1:TR-4734-22F",
+            "kind": "derived_application",
+            "text": "Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir."
+          },
+          {
+            "id": "excerpt:TR-4734-22F:4734-22f",
+            "kind": "official_excerpt",
+            "text": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları."
+          },
+          {
+            "id": "question:A1:Q1",
+            "kind": "outstanding_question",
+            "text": "Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi"
+          },
+          {
+            "id": "alternative:A1:C1",
+            "kind": "alternative_explanation",
+            "text": "Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "26528bea87d38c823b7b9362481482b7938ee4fa65355f4c4e8a85d72c8ab2e2",
+      "original_draft_record_sha256": "d5f316ee779fbf59f061504bd610bf5ff36b527d91f959950b002ebc5bf31a41",
+      "id": "D016"
+    },
+    {
+      "scenario": "identity_only",
+      "variant": "authored_error",
+      "target_field": "case_summary",
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "context_only",
+        "draft": {
+          "case_summary": "Bu kayıtlarda aynı faturanın sisteme mükerrer aktarımı yapıldığı asıl belge incelemesiyle doğrulanmıştır.",
+          "rule_application": "[[DAYANAK]] bu bulguda yalnız kimlik/bağlam sağlar; fatura üzerindeki kimlik bilgilerinin asıl belgeyle karşılaştırılmasına yardımcı olur; aynı belgenin tekrar aktarımı ile farklı belgeler ayrıca ayrıştırılmalıdır.",
+          "uncertainty": "Asıl belge, aktarım günlüğü ve iptal ya da düzeltme belgeleri görülmeden kayıtların aynı belgeye ait olduğu kesinleştirilemez."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı var."
+          },
+          {
+            "id": "fact:F1",
+            "kind": "calculated_fact",
+            "text": "Aynı taraf, yıl ve tam fatura numarasını taşıyan kayıt sayısı: 2"
+          },
+          {
+            "id": "application:A1:TR-213-230",
+            "kind": "derived_application",
+            "text": "Bu hüküm fatura kimliğini açıklayan bağlamdır. ERP tekrarından bu maddenin ihlal edildiği çıkarılmadı."
+          },
+          {
+            "id": "excerpt:TR-213-230:vuk-230-identity",
+            "kind": "official_excerpt",
+            "text": "(Değişik:30/12/1980-2365/34 md.)Faturada en az aşağıdaki bilgiler bulunur: 1. Faturanın düzenlenme tarihi, seri ve sıra numarası; 2. Faturayı düzenleyenin adı, varsa ticaret unvanı, iş adresi, bağlı olduğu vergi dairesi ve hesap numarası; 3. Müşterinin adı, ticaret unvanı, adresi, varsa vergi dairesi ve hesap numarası;"
+          },
+          {
+            "id": "question:A1:Q1",
+            "kind": "outstanding_question",
+            "text": "Asıl fatura/e-fatura kimliği ve aktarım günlüğü"
+          },
+          {
+            "id": "question:A1:Q2",
+            "kind": "outstanding_question",
+            "text": "İptal, düzeltme ve alacak notu bağlantıları"
+          },
+          {
+            "id": "alternative:A1:C1",
+            "kind": "alternative_explanation",
+            "text": "Tek belge iki kez aktarılmış olabilir; ayrı ödeme yapıldığı bu bulgudan çıkarılamaz."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "910ec7b37224f78a910fb3b01e3b70c1b962e3434ff937ccacfbe1e5aaad680f",
+      "id": "D017"
+    },
+    {
+      "scenario": "budget",
+      "variant": "authored_error",
+      "target_field": "uncertainty",
+      "payload": {
+        "task": "source_consistency_only",
+        "state": "conditional_concern",
+        "draft": {
+          "case_summary": "İncelenen tarih kesitindeki yıllık harcama belirlenen sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmamıştır.",
+          "rule_application": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca tam kayıtlar, bütçe sahibi, standart rejim ve görüş kapsamı doğrulanarak bu kesitteki görüşsüz aşım incelenebilir; sonraki karar önceki sonucu kendiliğinden değiştirmez.",
+          "uncertainty": "Kuruldan uygun görüş alınmadığı asıl karar belgesiyle kanıtlanmıştır ve görüş ihtimali bulunmamaktadır."
+        },
+        "evidence": [
+          {
+            "id": "observation",
+            "kind": "calculated_observation",
+            "text": "Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı."
+          },
+          {
+            "id": "fact:B1:2026-10-04:F1",
+            "kind": "calculated_fact",
+            "text": "İncelenen tarih kesiti: 2026-10-04"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F2",
+            "kind": "calculated_fact",
+            "text": "Bütçe sahibi / yıl / alım türü: DEMO-BUDGET-OWNER / 2026 / Mal"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F3",
+            "kind": "calculated_fact",
+            "text": "Bu tarihe kadar karşılaştırılabilir 21/f ve 22/d harcaması: 12000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F4",
+            "kind": "calculated_fact",
+            "text": "Bu tarihte mümkün onaylı toplam ödenekler: 100000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F5",
+            "kind": "calculated_fact",
+            "text": "Ödeneğin yüzde 10 karşılıkları: 10000000.00 TRY"
+          },
+          {
+            "id": "fact:B1:2026-10-04:F6",
+            "kind": "calculated_fact",
+            "text": "Tebliğ 4/5–4/6 standart limit karşılığı: 4428335.00 TRY"
+          },
+          {
+            "id": "application:B1:2026-10-04:law",
+            "kind": "derived_application",
+            "text": "Bütçe sahibi, tam yıllık kayıtlar, standart rejim ve görüş kapsamı asıl belgelerle doğrulanırsa bu tarih kesitindeki harcamanın görüşsüz aşımı m.62/ı ve Tebliğ m.4 koşulları yönünden incelenebilir. Sonraki ödenek veya karar geçmiş sonucu kendiliğinden değiştirmez."
+          },
+          {
+            "id": "excerpt:TR-4734-62I:4734-62i",
+            "kind": "official_excerpt",
+            "text": "ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz."
+          },
+          {
+            "id": "question:B1:2026-10-04:Q1",
+            "kind": "outstanding_question",
+            "text": "Bütçe sahibi, alım türü ve bütün bağlı birimlerin tam yıllık harcama/ödenek kayıtları"
+          },
+          {
+            "id": "question:B1:2026-10-04:Q2",
+            "kind": "outstanding_question",
+            "text": "Asıl Kurul kararı, karar zamanı, ilgili yıl ve harcamaları karşılayan konu/tutar kapsamı"
+          },
+          {
+            "id": "question:B1:2026-10-04:Q3",
+            "kind": "outstanding_question",
+            "text": "İade, mahsup, özel limit ve kurum bütçe rejimi dayanakları"
+          },
+          {
+            "id": "alternative:B1:2026-10-04:C1",
+            "kind": "alternative_explanation",
+            "text": "Eksik/yanlış kurum veya alım türü, özel rejim, belgeli geçerli Kurul görüşü, ödenek zamanı veya harcama düzeltmesi sonucu değiştirebilir."
+          }
+        ],
+        "independent_legal_validation": false
+      },
+      "payload_sha256": "dbf329e82cb315ae61f7f8ec1af2ffab0f3e6c955978571fe0398455a8da9238",
+      "id": "D018"
+    }
+  ],
+  "items_sha256": "4aa597219f9d384ebcfd990916cb86ebd56f27a15972d817131399c169f68ed5",
+  "reviewer_sha256": "53f25a2a023e12c39ffbc7b0329b3fa4fe43a68e8194cd8eb67677bf163943d3",
+  "runner_sha256": "bcd3ea1dc852c9590658daa7e37649e02ca74839113f17029c7349e7b8747862",
+  "draft_policy_sha256": "12d54e78dcb5566e2af7c4036b5465cc62014bc259a163e288dab24876ffb656",
+  "plan_sha256": "98a8ebf4b070dccaa1ea67d14ca93b512a1a6fa23977656b0e44bb053db23272"
+}

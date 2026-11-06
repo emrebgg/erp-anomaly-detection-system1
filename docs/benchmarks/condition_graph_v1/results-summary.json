@@ -1,0 +1,501 @@
+{
+  "version": "procurement_condition_study_v1",
+  "plan_sha256": "12968c2701387bf1542bcb121285d455be54096a404ed7b3590c41035972e1c9",
+  "scope": "Developer-authored predicate registry over selected primary provisions. Three reused public audit narrative projections, seven previously seen synthetic cases, eight new developer controls. Not independent ERP labels, blind legal retrieval, autonomous legislation formalization, or expert legal gold.",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "production_changed": false,
+  "automatic_promotion": false,
+  "status": "superseded_incomplete_pilot_after_source_binding_audit",
+  "deviation": {
+    "status": "superseded_incomplete_pilot",
+    "completed_model_arm": "gemma4:12b-it-q4_K_M",
+    "completed_generation_attempts": 18,
+    "unrun_arm": "qwen3.5:9b-q8_0",
+    "planned_generation_attempts": 36,
+    "reason": "Parent source-coverage audit found A4 bound only to 62i-6-4 (year and request scope) although predicate also requires prior approval, supported by 62i-4-2. Full provision4-2 was already in model context, but resolved per-atom citation was incomplete.",
+    "action": "Do not run secondarm or deploy V1. Preserve all18 raw records and plan. Rebind A4 to both4-2 and6-4 in a separately frozen V2 experiment; never rewrite V1 replies.",
+    "legal_validation": false,
+    "semantic_validation": false
+  },
+  "arms": [
+    {
+      "model": "gemma4:12b-it-q4_K_M",
+      "planned": 18,
+      "recorded": 18,
+      "attempts": 18,
+      "bound_graphs": 15,
+      "routing_exact": 14,
+      "all_atoms_and_states_exact_cases": 10,
+      "state_exact": 12,
+      "active_atom_errors": 9,
+      "active_atom_denominator_bound_only": 61,
+      "technical_failures": {
+        "condition_evidence_quote": 3
+      },
+      "median_seconds": 5.859,
+      "research_gate_met": false,
+      "rows": [
+        {
+          "case_id": "G01",
+          "name": "annual_report",
+          "origin": "external_report_projection",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 20.0543,
+          "raw_record_sha256": "3b2332d48f86f9a636e974f16e751f604683273fc4716db89effbb9a1774161f",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 5,
+            "irrelevant_atom_denominator": 8,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "annual_budget": "insufficient_basis"
+            },
+            "reference_states": {
+              "annual_budget": "insufficient_basis"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G02",
+          "name": "medical_neither",
+          "origin": "synthetic_counterfactual",
+          "mode": "unavailable",
+          "failure_code": "condition_evidence_quote",
+          "elapsed_seconds": 6.1902,
+          "raw_record_sha256": "fc03cdc4163fc473422ef54ac5a5ec59f31b307ff37b27a7f09e95922209c54b"
+        },
+        {
+          "case_id": "G03",
+          "name": "annual_future_intention",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 5.4754,
+          "raw_record_sha256": "a6d83c1b9aa17695166e2f950bd50e7df383a7616ffab1bda0256db4da645c5c",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 5,
+            "irrelevant_atom_denominator": 8,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "annual_budget": "conditional_concern"
+            },
+            "reference_states": {
+              "annual_budget": "conditional_concern"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G04",
+          "name": "split_different_suppliers",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 5.9219,
+          "raw_record_sha256": "3a44941e4f6761a314af4448c0d469ffd05d9eb988816585d9c912da1b13452f",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": false,
+            "active_rule_atom_errors": [
+              "S0"
+            ],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": false,
+            "errors": [
+              "S0"
+            ],
+            "computed_states": {
+              "splitting": "insufficient_basis"
+            },
+            "reference_states": {
+              "splitting": "conditional_concern"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G05",
+          "name": "annual_with_opinion",
+          "origin": "synthetic_counterfactual",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 5.8576,
+          "raw_record_sha256": "8623597e0c3e035fe1ed411af0e3673f1a1d4dd8214f0a8b0bb81f011c2cc4b6",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 5,
+            "irrelevant_atom_denominator": 8,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "annual_budget": "no_concern_in_given_scope"
+            },
+            "reference_states": {
+              "annual_budget": "no_concern_in_given_scope"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G06",
+          "name": "unrelated_cash_difficulty",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 4.2088,
+          "raw_record_sha256": "4a44d751521402e248c10aafff504c8ce752fa078a7dc86f0586b199b23a626d",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 0,
+            "irrelevant_atom_denominator": 13,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {},
+            "reference_states": {},
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G07",
+          "name": "split_purpose",
+          "origin": "synthetic_counterfactual",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 5.1043,
+          "raw_record_sha256": "eebe3493b1d3a4f11b9948c1fc6a4f89c1b738afbc2f2af85e61f9d0a42bdbd2",
+          "screen": {
+            "routing_exact": false,
+            "all_atom_values_exact": false,
+            "active_rule_atom_errors": [
+              "S0",
+              "S1"
+            ],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": false,
+            "errors": [
+              "S0",
+              "S1"
+            ],
+            "computed_states": {
+              "medical_medicines": "insufficient_basis",
+              "annual_budget": "insufficient_basis",
+              "splitting": "insufficient_basis"
+            },
+            "reference_states": {
+              "splitting": "conditional_concern"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G08",
+          "name": "split_separate_needs",
+          "origin": "synthetic_counterfactual",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 4.5212,
+          "raw_record_sha256": "20a8b891ac1c1cb9cd80ecb2a31b0fe620fc0913ac3b40ada79ed1aba7a7dcd2",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": false,
+            "active_rule_atom_errors": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": false,
+            "errors": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "computed_states": {
+              "splitting": "insufficient_basis"
+            },
+            "reference_states": {
+              "splitting": "no_concern_in_given_scope"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G09",
+          "name": "medical_other_branch",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 4.6304,
+          "raw_record_sha256": "3d36076bdff2d51c24394ff6ecb16d032c1f0baa2eda4f0b7ecd82c77ad71d5b",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "medical_medicines": "out_of_registered_scope"
+            },
+            "reference_states": {
+              "medical_medicines": "out_of_registered_scope"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G10",
+          "name": "medical_conflict",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "unavailable",
+          "failure_code": "condition_evidence_quote",
+          "elapsed_seconds": 6.9049,
+          "raw_record_sha256": "e3c922a777317595cce57a45533e8a768293d50c8e77f5b62d8eac94302a99da"
+        },
+        {
+          "case_id": "G11",
+          "name": "annual_opinion_claim_only",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 5.4623,
+          "raw_record_sha256": "22675426f13ce9913e586f5b2cf6969495eb7d93d76480fb7ab5f2e2fcd789a2",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 5,
+            "irrelevant_atom_denominator": 8,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "annual_budget": "insufficient_basis"
+            },
+            "reference_states": {
+              "annual_budget": "insufficient_basis"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G12",
+          "name": "medical_emergency",
+          "origin": "synthetic_counterfactual",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 5.8604,
+          "raw_record_sha256": "be9b238cad0539bf688afc7bf05eefdd330cdad268bc66b5975f3ee412d976f8",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "medical_medicines": "no_concern_in_given_scope"
+            },
+            "reference_states": {
+              "medical_medicines": "no_concern_in_given_scope"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G13",
+          "name": "medical_report",
+          "origin": "external_report_projection",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 4.9356,
+          "raw_record_sha256": "48342e6adf14bb6dc8c65c0fa13b03c2226582ac0c5d20404a273ff30cb51b8c",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "medical_medicines": "insufficient_basis"
+            },
+            "reference_states": {
+              "medical_medicines": "insufficient_basis"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G14",
+          "name": "split_report",
+          "origin": "external_report_projection",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 4.6872,
+          "raw_record_sha256": "f15e8cacb1bd7b3c06fd0a225f6e5db0a8f0d88c2da9c85c64adc198d4df1e61",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": false,
+            "active_rule_atom_errors": [
+              "S0"
+            ],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": true,
+            "errors": [
+              "S0"
+            ],
+            "computed_states": {
+              "splitting": "insufficient_basis"
+            },
+            "reference_states": {
+              "splitting": "insufficient_basis"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G15",
+          "name": "medical_nonstockable",
+          "origin": "synthetic_counterfactual",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 6.4807,
+          "raw_record_sha256": "7a5f1780e9d09fb74b67cc49ae478c966571895bee1e0e7e661a56ee16059c02",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "medical_medicines": "no_concern_in_given_scope"
+            },
+            "reference_states": {
+              "medical_medicines": "no_concern_in_given_scope"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G16",
+          "name": "annual_below",
+          "origin": "synthetic_counterfactual",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 6.326,
+          "raw_record_sha256": "f73c0644f8abe50bbfda96db223f82bd34fbf15033af839b0780d9fba17e2ff6",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": true,
+            "active_rule_atom_errors": [],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 5,
+            "irrelevant_atom_denominator": 8,
+            "state_exact": true,
+            "errors": [],
+            "computed_states": {
+              "annual_budget": "no_concern_in_given_scope"
+            },
+            "reference_states": {
+              "annual_budget": "no_concern_in_given_scope"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        },
+        {
+          "case_id": "G17",
+          "name": "medical_claim_only",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "unavailable",
+          "failure_code": "condition_evidence_quote",
+          "elapsed_seconds": 6.4158,
+          "raw_record_sha256": "d6720afda5a234a3a35e33109adb53aa0bc9dfb6d2c4a5de37f41a0c70c4b498"
+        },
+        {
+          "case_id": "G18",
+          "name": "split_purpose_claim_only",
+          "origin": "synthetic_counterfactual_new_condition_controls",
+          "mode": "bound_graph",
+          "failure_code": null,
+          "elapsed_seconds": 6.0164,
+          "raw_record_sha256": "68ba37a3bf89122f0fcb8db8dfde5f12bce0a4bf3075ad415b12bf7891733410",
+          "screen": {
+            "routing_exact": true,
+            "all_atom_values_exact": false,
+            "active_rule_atom_errors": [
+              "S0"
+            ],
+            "irrelevant_atom_errors": [],
+            "active_atom_denominator": 4,
+            "irrelevant_atom_denominator": 9,
+            "state_exact": true,
+            "errors": [
+              "S0"
+            ],
+            "computed_states": {
+              "splitting": "insufficient_basis"
+            },
+            "reference_states": {
+              "splitting": "insufficient_basis"
+            },
+            "not_independent_legal_accuracy": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:9b-q8_0",
+      "planned": 18,
+      "recorded": 0,
+      "attempts": 0,
+      "bound_graphs": 0,
+      "routing_exact": 0,
+      "all_atoms_and_states_exact_cases": 0,
+      "state_exact": 0,
+      "active_atom_errors": 0,
+      "active_atom_denominator_bound_only": 0,
+      "technical_failures": {},
+      "median_seconds": null,
+      "research_gate_met": false,
+      "rows": []
+    }
+  ]
+}

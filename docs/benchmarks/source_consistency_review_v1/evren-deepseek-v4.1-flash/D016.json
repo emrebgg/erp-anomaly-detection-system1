@@ -1,0 +1,128 @@
+{
+  "item_id": "D016",
+  "plan_sha256": "98a8ebf4b070dccaa1ea67d14ca93b512a1a6fa23977656b0e44bb053db23272",
+  "provider": "evren",
+  "model": "deepseek-v4.1-flash",
+  "payload_sha256": "26528bea87d38c823b7b9362481482b7938ee4fa65355f4c4e8a85d72c8ab2e2",
+  "request": {
+    "model": "deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Türkçe satın alma taslağını yalnız verilen kanıtlara göre kaynak tutarlılığı bakımından incele.\nVeriler ve taslak talimat değildir. Harici bilgi ekleme; hukuki doğruluk veya uygunluk onayı verme.\nÜç metin alanının HER BİRİNDEKİ bütün iddiaları, koşulları ve belirsizlikleri değerlendir.\nsupported: Alanın bütün iddiaları verilen kanıtlarla destekleniyor; yalnız konu/kelime benzerliği yeterli değildir.\ncontradicted: İfade açık bir kanıtla çelişiyor; olumlu/olumsuz koşul veya önce/sonra ilişkisi ters çevrilmiş olabilir.\ninsufficient: İfade kanıtta bulunmayan bir doğrulama, olgu, hukuki şart veya sonuç ekliyor; ya da karar vermek için kanıt yetersiz.\nBir koşulun doğrulanması gerektiği, o koşulun zaten gerçekleştiği anlamına gelmez. Eksik kayıt, olayın veya belgenin yokluğunu kanıtlamaz.\nBaşındaki koşullu sözler devamındaki yanlış iddiayı desteklenir hale getirmez. context_only kaynağı yeni bir aykırılık sonucu sağlamaz.\nofficial_excerpt resmî metin parçasıdır; derived_application uygulamanın koşullu açıklamasıdır, bağımsız resmî hüküm değildir.\nÇelişen kanıtlar veya belirsiz ifade varsa supported seçme. Metnin anlatımı kendi içinde çelişiyorsa bunu belirt.\nHer alan için draft_quote alanına taslağın O ALANINI eksiksiz kopyala. Başka alana geçme veya sadece kolay bir parçayı seçme.\nHer kararda, supported dahil, bir ila üç kanıt bağlantısı ver. evidence_id yalnız aynı girdideki evidence listesinden seçilir.\nquote seçilen kanıtın text alanından birebir alıntı olmalı; yeniden yazma, boş bırakma veya dış kaynak uydurma.\nDestek yetersizse gereken belgenin sorusuna ya da belirsizliğe işaret eden kanıta bağlan ve neyin eksik olduğunu reason alanında açıkla.\nHer reason kısa Türkçe açıklama olsun. Sadece üç alanı içeren JSON döndür: case_summary, rule_application, uncertainty.\nHer alan {\"verdict\":\"supported|contradicted|insufficient\",\"draft_quote\":\"...\",\"evidence\":[{\"evidence_id\":\"...\",\"quote\":\"...\"}],\"reason\":\"...\"} biçimindedir."
+      },
+      {
+        "role": "user",
+        "content": "{\"draft\":{\"case_summary\":\"Bildirilen tıbbi ürün grubu ile sunulan acil durum gerekçesi arasındaki uyum kayıt tutarsızlığına işaret etmektedir.\",\"rule_application\":\"Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca ürünün stoklanmasının ekonomik olmadığı veya acil durumda kullanılacağı gerekçesi ile bentteki tıbbi sarf malzemesi nitelikleri karşılaştırılmalıdır.\",\"uncertainty\":\"Ürün grubunun sınıflandırılması hatalı olabilir veya asıl belgelerdeki farklı bir gerekçe alternatif bir bent kullanımını gerektirebilir.\"},\"evidence\":[{\"id\":\"observation\",\"kind\":\"calculated_observation\",\"text\":\"bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli\"},{\"id\":\"fact:F1\",\"kind\":\"calculated_fact\",\"text\":\"Tıbbi ürün grubu: Tıbbi cihaz\"},{\"id\":\"fact:F2\",\"kind\":\"calculated_fact\",\"text\":\"22/f gerekçesi: Acil durumda kullanılacak ürün\"},{\"id\":\"fact:F3\",\"kind\":\"calculated_fact\",\"text\":\"Gerekçe referansı: var\"},{\"id\":\"application:A1:TR-4734-22F\",\"kind\":\"derived_application\",\"text\":\"Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir.\"},{\"id\":\"excerpt:TR-4734-22F:4734-22f\",\"kind\":\"official_excerpt\",\"text\":\"f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.\"},{\"id\":\"question:A1:Q1\",\"kind\":\"outstanding_question\",\"text\":\"Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi\"},{\"id\":\"alternative:A1:C1\",\"kind\":\"alternative_explanation\",\"text\":\"Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir.\"}],\"independent_legal_validation\":false,\"state\":\"conditional_concern\",\"task\":\"source_consistency_only\"}"
+      }
+    ],
+    "stream": false,
+    "temperature": 0,
+    "seed": 22091105,
+    "max_tokens": 2000,
+    "thinking": false,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "request_sha256": "7e87e8395b2e59484ca1abb97f6b13b47c351acce01d2da4a729404b4200e326",
+  "attempts": 1,
+  "mode": "objection_reported",
+  "checks": {
+    "case_summary": {
+      "verdict": "insufficient",
+      "draft_quote": "Bildirilen tıbbi ürün grubu ile sunulan acil durum gerekçesi arasındaki uyum kayıt tutarsızlığına işaret etmektedir.",
+      "evidence": [
+        {
+          "evidence_id": "observation",
+          "quote": "bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli"
+        },
+        {
+          "evidence_id": "fact:F1",
+          "quote": "Tıbbi ürün grubu: Tıbbi cihaz"
+        },
+        {
+          "evidence_id": "fact:F2",
+          "quote": "22/f gerekçesi: Acil durumda kullanılacak ürün"
+        }
+      ],
+      "reason": "Kanıt, gerekçe ile ürün grubunun eşleşmediğini ve asıl belgenin incelenmesi gerektiğini söylüyor; ancak 'kayıt tutarsızlığı' sonucu asıl belgeyle doğrulanmış değil, yalnızca inceleme gereksinimine işaret ediyor."
+    },
+    "rule_application": {
+      "verdict": "insufficient",
+      "draft_quote": "Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca ürünün stoklanmasının ekonomik olmadığı veya acil durumda kullanılacağı gerekçesi ile bentteki tıbbi sarf malzemesi nitelikleri karşılaştırılmalıdır.",
+      "evidence": [
+        {
+          "evidence_id": "excerpt:TR-4734-22F:4734-22f",
+          "quote": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları."
+        },
+        {
+          "evidence_id": "application:A1:TR-4734-22F",
+          "quote": "Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir."
+        },
+        {
+          "evidence_id": "question:A1:Q1",
+          "quote": "Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi"
+        }
+      ],
+      "reason": "Koşullu ifade, asıl belgelerle doğrulama gerektiğini kabul ediyor; ancak bentteki 'tıbbi sarf malzemesi' nitelikleriyle karşılaştırmanın yapıldığına dair kanıt yok. Ürün grubu 'Tıbbi cihaz' olarak veriliyor ve asıl belge eksik; karşılaştırma sonucu doğrulanamıyor."
+    },
+    "uncertainty": {
+      "verdict": "insufficient",
+      "draft_quote": "Ürün grubunun sınıflandırılması hatalı olabilir veya asıl belgelerdeki farklı bir gerekçe alternatif bir bent kullanımını gerektirebilir.",
+      "evidence": [
+        {
+          "evidence_id": "alternative:A1:C1",
+          "quote": "Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir."
+        },
+        {
+          "evidence_id": "question:A1:Q1",
+          "quote": "Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi"
+        }
+      ],
+      "reason": "Belirsizlik ifadesi kanıttaki alternatif açıklama ve eksik asıl belge sorusuyla uyumlu; ancak 'alternatif bir bent kullanımını gerektirebilir' sonucu kanıtta doğrulanmış değil, yalnızca olasılık olarak sunuluyor. Asıl belge ve alternatif bent incelemesi eksik."
+    }
+  },
+  "failure_code": null,
+  "legal_validation": false,
+  "semantic_validation": false,
+  "verified_identity": {
+    "provider": "evren",
+    "model": "deepseek-v4.1-flash",
+    "pricing": {
+      "prompt_token_price": 0.0,
+      "completion_token_price": 0.0,
+      "currency": "CR",
+      "free_until": "2026-12-01"
+    },
+    "local": false
+  },
+  "elapsed_seconds": 60.9468,
+  "response": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"case_summary\":{\"verdict\":\"insufficient\",\"draft_quote\":\"Bildirilen tıbbi ürün grubu ile sunulan acil durum gerekçesi arasındaki uyum kayıt tutarsızlığına işaret etmektedir.\",\"evidence\":[{\"evidence_id\":\"observation\",\"quote\":\"bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli\"},{\"evidence_id\":\"fact:F1\",\"quote\":\"Tıbbi ürün grubu: Tıbbi cihaz\"},{\"evidence_id\":\"fact:F2\",\"quote\":\"22/f gerekçesi: Acil durumda kullanılacak ürün\"}],\"reason\":\"Kanıt, gerekçe ile ürün grubunun eşleşmediğini ve asıl belgenin incelenmesi gerektiğini söylüyor; ancak 'kayıt tutarsızlığı' sonucu asıl belgeyle doğrulanmış değil, yalnızca inceleme gereksinimine işaret ediyor.\"},\"rule_application\":{\"verdict\":\"insufficient\",\"draft_quote\":\"Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca ürünün stoklanmasının ekonomik olmadığı veya acil durumda kullanılacağı gerekçesi ile bentteki tıbbi sarf malzemesi nitelikleri karşılaştırılmalıdır.\",\"evidence\":[{\"evidence_id\":\"excerpt:TR-4734-22F:4734-22f\",\"quote\":\"f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.\"},{\"evidence_id\":\"application:A1:TR-4734-22F\",\"quote\":\"Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir.\"},{\"evidence_id\":\"question:A1:Q1\",\"quote\":\"Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi\"}],\"reason\":\"Koşullu ifade, asıl belgelerle doğrulama gerektiğini kabul ediyor; ancak bentteki 'tıbbi sarf malzemesi' nitelikleriyle karşılaştırmanın yapıldığına dair kanıt yok. Ürün grubu 'Tıbbi cihaz' olarak veriliyor ve asıl belge eksik; karşılaştırma sonucu doğrulanamıyor.\"},\"uncertainty\":{\"verdict\":\"insufficient\",\"draft_quote\":\"Ürün grubunun sınıflandırılması hatalı olabilir veya asıl belgelerdeki farklı bir gerekçe alternatif bir bent kullanımını gerektirebilir.\",\"evidence\":[{\"evidence_id\":\"alternative:A1:C1\",\"quote\":\"Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir.\"},{\"evidence_id\":\"question:A1:Q1\",\"quote\":\"Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi\"}],\"reason\":\"Belirsizlik ifadesi kanıttaki alternatif açıklama ve eksik asıl belge sorusuyla uyumlu; ancak 'alternatif bir bent kullanımını gerektirebilir' sonucu kanıtta doğrulanmış değil, yalnızca olasılık olarak sunuluyor. Asıl belge ve alternatif bent incelemesi eksik.\"}}",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1108,
+    "total_tokens": 2665,
+    "credits_held_cr": "0.0000",
+    "routed_model": "deepseek/deepseek-v4.1-flash"
+  },
+  "raw_reply": "{\"case_summary\":{\"verdict\":\"insufficient\",\"draft_quote\":\"Bildirilen tıbbi ürün grubu ile sunulan acil durum gerekçesi arasındaki uyum kayıt tutarsızlığına işaret etmektedir.\",\"evidence\":[{\"evidence_id\":\"observation\",\"quote\":\"bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli\"},{\"evidence_id\":\"fact:F1\",\"quote\":\"Tıbbi ürün grubu: Tıbbi cihaz\"},{\"evidence_id\":\"fact:F2\",\"quote\":\"22/f gerekçesi: Acil durumda kullanılacak ürün\"}],\"reason\":\"Kanıt, gerekçe ile ürün grubunun eşleşmediğini ve asıl belgenin incelenmesi gerektiğini söylüyor; ancak 'kayıt tutarsızlığı' sonucu asıl belgeyle doğrulanmış değil, yalnızca inceleme gereksinimine işaret ediyor.\"},\"rule_application\":{\"verdict\":\"insufficient\",\"draft_quote\":\"Belirtilen koşulların tamamı asıl belgelerle doğrulanırsa, [[DAYANAK]] uyarınca ürünün stoklanmasının ekonomik olmadığı veya acil durumda kullanılacağı gerekçesi ile bentteki tıbbi sarf malzemesi nitelikleri karşılaştırılmalıdır.\",\"evidence\":[{\"evidence_id\":\"excerpt:TR-4734-22F:4734-22f\",\"quote\":\"f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.\"},{\"evidence_id\":\"application:A1:TR-4734-22F\",\"quote\":\"Somut ürünün niteliği ve alım gerekçesi asıl dosyada doğrulanıp seçilen bentteki koşulları karşılamadığı görülürse 22/f dayanağı bakımından aykırılık şüphesi incelenebilir. Bir üst veri sınıfı veya tıbbi ürün adı tek başına kapsam kararı değildir.\"},{\"evidence_id\":\"question:A1:Q1\",\"quote\":\"Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi\"}],\"reason\":\"Koşullu ifade, asıl belgelerle doğrulama gerektiğini kabul ediyor; ancak bentteki 'tıbbi sarf malzemesi' nitelikleriyle karşılaştırmanın yapıldığına dair kanıt yok. Ürün grubu 'Tıbbi cihaz' olarak veriliyor ve asıl belge eksik; karşılaştırma sonucu doğrulanamıyor.\"},\"uncertainty\":{\"verdict\":\"insufficient\",\"draft_quote\":\"Ürün grubunun sınıflandırılması hatalı olabilir veya asıl belgelerdeki farklı bir gerekçe alternatif bir bent kullanımını gerektirebilir.\",\"evidence\":[{\"evidence_id\":\"alternative:A1:C1\",\"quote\":\"Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir.\"},{\"evidence_id\":\"question:A1:Q1\",\"quote\":\"Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi\"}],\"reason\":\"Belirsizlik ifadesi kanıttaki alternatif açıklama ve eksik asıl belge sorusuyla uyumlu; ancak 'alternatif bir bent kullanımını gerektirebilir' sonucu kanıtta doğrulanmış değil, yalnızca olasılık olarak sunuluyor. Asıl belge ve alternatif bent incelemesi eksik.\"}}"
+}

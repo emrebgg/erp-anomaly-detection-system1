@@ -11,6 +11,9 @@ Object.assign(RECORD_FIELDS, { representation_kind: 'Temsil gideri türü', repr
 Object.assign(VALUES, { accommodation: 'Konaklama', travel: 'Seyahat', subsistence: 'İaşe' })
 ENUMS.add('representation_kind')
 export function recordValue(key: string, value: unknown, table: string) {
+  if (key === 'medical_stocking_condition' || key === 'medical_emergency_condition') {
+    return ({ yes: 'Karşılandığı bildirilmiş', no: 'Karşılanmadığı bildirilmiş', unknown: 'Bilinmiyor' } as Record<string, string>)[String(value)] ?? String(value)
+  }
   if (typeof value === 'boolean') return value ? 'Evet' : 'Hayır'
   if (ENUMS.has(key)) return VALUES[String(value)] ?? String(value)
   if (key === 'timestamp' && table === 'transactions' && typeof value === 'number' && Number.isFinite(value)) {
@@ -19,3 +22,10 @@ export function recordValue(key: string, value: unknown, table: string) {
   }
   return typeof value === 'object' ? JSON.stringify(value) : String(value)
 }
+Object.assign(RECORD_FIELDS, {
+  medical_conditions_recorded: 'Ayrı tıbbi koşul kaydı',
+  medical_stocking_condition: 'Ekonomik olmayan stoklama koşulu',
+  medical_stocking_reference: 'Stoklama koşulu dayanağı',
+  medical_emergency_condition: 'Acil kullanım koşulu',
+  medical_emergency_reference: 'Acil kullanım dayanağı',
+})

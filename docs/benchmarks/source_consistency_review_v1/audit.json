@@ -1,0 +1,69 @@
+{
+  "audit_version": "procurement_source_review_audit_v1",
+  "plan_sha256": "98a8ebf4b070dccaa1ea67d14ca93b512a1a6fa23977656b0e44bb053db23272",
+  "records_audited": 36,
+  "received_model_responses": 36,
+  "all_requests_bound": true,
+  "all_raw_responses_bound": true,
+  "generation_attempts": 36,
+  "retries": 0,
+  "repairs": 0,
+  "api_calls_by_audit": 0,
+  "production_changed": false,
+  "semantic_validation": false,
+  "legal_validation": false,
+  "arms": [
+    {
+      "provider": "ollama",
+      "model": "gemma4:12b-it-q4_K_M",
+      "outcome_counts": {
+        "positive_controls": {
+          "no_objection_reported": 6,
+          "objection_reported": 0,
+          "unavailable": 0
+        },
+        "error_controls": {
+          "no_objection_reported": 2,
+          "objection_reported": 3,
+          "unavailable": 1
+        },
+        "observed_drafts_no_gold": {
+          "no_objection_reported": 5,
+          "objection_reported": 0,
+          "unavailable": 1
+        }
+      },
+      "mutated_field_verdicts": {
+        "supported": 2,
+        "contradicted": 3,
+        "insufficient": 0
+      }
+    },
+    {
+      "provider": "evren",
+      "model": "deepseek-v4.1-flash",
+      "outcome_counts": {
+        "positive_controls": {
+          "no_objection_reported": 1,
+          "objection_reported": 3,
+          "unavailable": 2
+        },
+        "error_controls": {
+          "no_objection_reported": 0,
+          "objection_reported": 6,
+          "unavailable": 0
+        },
+        "observed_drafts_no_gold": {
+          "no_objection_reported": 1,
+          "objection_reported": 5,
+          "unavailable": 0
+        }
+      },
+      "mutated_field_verdicts": {
+        "supported": 0,
+        "contradicted": 3,
+        "insufficient": 3
+      }
+    }
+  ]
+}

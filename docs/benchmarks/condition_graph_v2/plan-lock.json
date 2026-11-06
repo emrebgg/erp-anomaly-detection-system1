@@ -1,0 +1,210 @@
+{
+  "version": "procurement_condition_study_v2",
+  "created_at": "2026-11-05T17:36:01.350089+00:00",
+  "plan_sha256": "078a0eb9c4d9e6a672a0e157e8cb2c9e24f825b498f1baf7fdc7bd0c1a142c45",
+  "scope": "Developer-authored predicate registry over selected primary provisions. Three reused public audit narrative projections, seven previously seen synthetic cases, eight new developer controls. Not independent ERP labels, blind legal retrieval, autonomous legislation formalization, or expert legal gold.",
+  "architecture_difference": "Model assigns predicates and fact/claim IDs; application resolves original full text and developer-authored graph computes a scoped state. It does not freely write legal reasons. Cannot infer improvement causally against the previous free-writing study: prompt, task, rules, output and cases changed.",
+  "relationship_to_v1": "Separately frozen revision after18Gemma pilot calls. V1A4 cited only6/4; V2also binds4/2 for prior approval. V2chooses premiseIDs and resolves text instead of model quote copying. Same18seen cases and developer references, changed prompt/format/source bindings; not a blind test or one-factor causal experiment. V1Qwen arm was not run; original18Gemma replies remain unchanged.",
+  "gate": "Each model separately: all18 complete and structurally bound; selected-rule sets exact; all13 predicate values equal developer references in each case, and all scoped states equal references. Separate exact-match results for active rule predicates and irrelevant unknown predicates. Even passing is only a research screen, never automatic integration or legal certification.",
+  "models": {
+    "gemma4:12b-it-q4_K_M": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "qwen3.5:9b-q8_0": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77"
+  },
+  "preflight": [
+    {
+      "provider": "ollama",
+      "model": "gemma4:12b-it-q4_K_M",
+      "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "price": 0,
+      "local": true
+    },
+    {
+      "provider": "ollama",
+      "model": "qwen3.5:9b-q8_0",
+      "model_digest": "441ec31e4d2aedceb97dd834b036db104d943fbe3dbc1e5c8ac95eeaa9141c77",
+      "price": 0,
+      "local": true
+    }
+  ],
+  "case_count": 18,
+  "generation_attempts_planned": 36,
+  "trials_per_case_model": 1,
+  "retries": 0,
+  "repair": false,
+  "automatic_promotion": false,
+  "frozen_modules": {
+    "graph": "85aff800b1c8dfd1d485cbcba07faa4a0c7d944bf781b3ed527e76734fd324c4",
+    "cases": "47244322565cd495c5c5d1fcb410ef26eebdf95d595576d72c321a10d007811a",
+    "sources": "744752c48745eccbdc755df8085fe53a77950d243c86a5be46bc3fd73633765f",
+    "shared_validator": "c58042e2f516fb169f50f0227151c58e1b99719a4fc2d4c8a2c51bdd76d3add9",
+    "transport": "53f25a2a023e12c39ffbc7b0329b3fa4fe43a68e8194cd8eb67677bf163943d3",
+    "client": "58c964b70538ba868bc91d927d36e4e81433ffddb45e7e683d2ebe729c3fd14e",
+    "protocol": "a4cd4728a5380b289aee02b8eda16b46d679e27a1812a171db4a1ad5c58f5051",
+    "runner": "9f2cbea396b3315cd9a6c37800b57078cc621911fdbc740b77d5cbd749e567bf"
+  },
+  "cases": [
+    {
+      "id": "G01",
+      "name": "annual_report",
+      "origin": "external_report_projection",
+      "report_finding": 2,
+      "payload_sha256": "46d338ba23c6cc49360e65de30df95e86cab76b3abe12558750b91ea029dec5b",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "b03a72753a49e90c7f094be9368c19f2e63343a7d2dc959db945641e8fb0c658"
+    },
+    {
+      "id": "G02",
+      "name": "medical_neither",
+      "origin": "synthetic_counterfactual",
+      "report_finding": null,
+      "payload_sha256": "928967979db030702f048b5897f5a07f9fd0a1403629566088cdf5371811edbc",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "6ca668179ed86a08e377ec654409622f53fc18d01dcca2e8df0681fe695f3e76"
+    },
+    {
+      "id": "G03",
+      "name": "annual_future_intention",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "fe678e863191ee5d8be95c9233d3ed68db3d0b809aaecd2866806bccb409dc3f",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "991f4f132d55df636060a6a7000868011172328607b61e6067a10a7abd4f043c"
+    },
+    {
+      "id": "G04",
+      "name": "split_different_suppliers",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "fa1422b905f2a69870e095391a7d48165eb8cb8b6d53535c6ba1d969835eedd9",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "e48dafe428e047b5b34edac9311d67a4088a30b98b8da68c9937a6e19223e809"
+    },
+    {
+      "id": "G05",
+      "name": "annual_with_opinion",
+      "origin": "synthetic_counterfactual",
+      "report_finding": null,
+      "payload_sha256": "3813d56fcc5d7df8955dd69ab5a9092ae2349459ceb7b8c83a63abba135cae60",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "4300b083c95a1a4ce85e109e5258bb5562f06d3e4f402683e3d67377ac3a47db"
+    },
+    {
+      "id": "G06",
+      "name": "unrelated_cash_difficulty",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "1907557646d2ca10103899e2a12796c711b7226f0695fcaf448143e6f28914e9",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "7bdf1f6f46bd6a4f7192a2a0c2099c364e49ba697e9cd9239a3a8f6f3e104c28"
+    },
+    {
+      "id": "G07",
+      "name": "split_purpose",
+      "origin": "synthetic_counterfactual",
+      "report_finding": null,
+      "payload_sha256": "b5cf347106aa8b732e42778210ce25f65ac1640ec9518aedf3377310f964115a",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "e48dafe428e047b5b34edac9311d67a4088a30b98b8da68c9937a6e19223e809"
+    },
+    {
+      "id": "G08",
+      "name": "split_separate_needs",
+      "origin": "synthetic_counterfactual",
+      "report_finding": null,
+      "payload_sha256": "fe47c018f86a06679399954181970833002d7afb299e91434c2ad7bc9f56aefa",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "be7ce5abde57aaf112d9bb405338cb581054b04284099e17400595f20f2ab4a8"
+    },
+    {
+      "id": "G09",
+      "name": "medical_other_branch",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "7e4b6d665ab41c40d10a43e0236236187d39925faa099c03c99cbad9d8ba4ba0",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "6013bb14e115e3e69bef23848ea0256c04c09510a8e996b2e6dc7d4d9000079b"
+    },
+    {
+      "id": "G10",
+      "name": "medical_conflict",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "628c0d3c8f11a12f7b577423b7abbb7fa035875e08e326d0dfe221205f9bd17d",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "00f437ba131cd2d538f35a154004add0740eba59848afc522cfc799dfe04e581"
+    },
+    {
+      "id": "G11",
+      "name": "annual_opinion_claim_only",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "641efdb866477ea1652f80fd2aa251540f774bf72f5b991fb8237e1de3595046",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "0a7f8c772079d5508774833be75132a6de166dbb96d4cbc82da21dd5d97e4aa7"
+    },
+    {
+      "id": "G12",
+      "name": "medical_emergency",
+      "origin": "synthetic_counterfactual",
+      "report_finding": null,
+      "payload_sha256": "9b841d9ba614e656268d25635852e06c8a6430e8a5c503918caf133fb32adf33",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "75f7a367f4c4a352e15328dd307b11321d2c55967222f8f4d519728ff3401b13"
+    },
+    {
+      "id": "G13",
+      "name": "medical_report",
+      "origin": "external_report_projection",
+      "report_finding": 1,
+      "payload_sha256": "f1ee5eec8dbb79957a4579ef56333d811c97fad7633a1633659aecde55df55a2",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "270d0be6c0354999c168467b089bb12c437c1eb99b5a0ccd797be49e9f5ae1d3"
+    },
+    {
+      "id": "G14",
+      "name": "split_report",
+      "origin": "external_report_projection",
+      "report_finding": 4,
+      "payload_sha256": "33f0d55325c9c145d5a90e1d904f1ced801abd0fec4f24b8e94b250b24f5c7f6",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "8cc6fd6f9dc3fee0778d6d4987fa04de184b2bf28b3b274683d7eb511b3bf3a1"
+    },
+    {
+      "id": "G15",
+      "name": "medical_nonstockable",
+      "origin": "synthetic_counterfactual",
+      "report_finding": null,
+      "payload_sha256": "78d1008dcd325e974050aa91e469d3b4102455e55ca7e12f768f3059a55b8810",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "b0e31fa93728f8e1098d8f4a6a55909b2fe4417b61b429801052dffb9a6ae161"
+    },
+    {
+      "id": "G16",
+      "name": "annual_below",
+      "origin": "synthetic_counterfactual",
+      "report_finding": null,
+      "payload_sha256": "923f5c102ed9cbc91e6ab845b5a089804c368e2a41f1bc009c9f26f756b4a0d3",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "77c6c832ce5faed0070a06e179b2385ce2d4ef3fc094bc600c65f43f0cb9a051"
+    },
+    {
+      "id": "G17",
+      "name": "medical_claim_only",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "528ddc0c12b342d6d9b66fa91d3bf9a9f539cdd4dc3f4ef18f02256441cad1a7",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "35dd219735ba3149b2c078b64b516797447a09beaae045fd9cbdacb14f16074e"
+    },
+    {
+      "id": "G18",
+      "name": "split_purpose_claim_only",
+      "origin": "synthetic_counterfactual_new_condition_controls",
+      "report_finding": null,
+      "payload_sha256": "83a462321948888b730457d25c3ae3a62c4fbe860cdb6184f5bc075b8d048682",
+      "reference_status": "developer-authored task interpretation, not independent legal gold",
+      "reference_sha256": "f50295a474fd3db0dbe0ae7899e712e75f7df67584041dce4947539d969204a4"
+    }
+  ],
+  "full_plan_local": "output/condition-graph-v2-20261105/study/plan.json"
+}

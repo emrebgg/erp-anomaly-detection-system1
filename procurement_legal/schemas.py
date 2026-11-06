@@ -90,6 +90,19 @@ class Order(Record):
     medical_category: Literal['medicine', 'vaccine', 'serum', 'antiserum', 'blood', 'blood_product', 'orthosis', 'prosthesis', 'medical_consumable', 'test_consumable', 'device', 'non_medical', 'mixed', 'unknown'] = 'unknown'
     medical_22f_reason: Literal['non_stockable', 'emergency', 'patient_specific', 'test_consumable', 'other', 'unknown'] = 'unknown'
     medical_reason_reference: str = Field(default='', max_length=240)
+    medical_conditions_recorded: StrictBool = False
+    medical_stocking_condition: Literal['yes', 'no', 'unknown'] = 'unknown'
+    medical_stocking_reference: str = Field(default='', max_length=240)
+    medical_emergency_condition: Literal['yes', 'no', 'unknown'] = 'unknown'
+    medical_emergency_reference: str = Field(default='', max_length=240)
+
+    @model_validator(mode='after')
+    def explicit_medical_conditions(self):
+        if not self.medical_conditions_recorded and (
+                self.medical_stocking_condition != 'unknown' or self.medical_emergency_condition != 'unknown'
+                or self.medical_stocking_reference or self.medical_emergency_reference):
+            raise ValueError('Ayrı tıbbi koşul bilgileri için koşul kaydını etkinleştirin; bilgiler sessizce atlanmaz.')
+        return self
 
 
 class Receipt(Record):

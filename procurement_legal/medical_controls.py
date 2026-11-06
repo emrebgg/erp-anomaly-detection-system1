@@ -19,6 +19,7 @@ MEDICAL_REASONS = {
     'patient_specific': 'Hastaya özgü ürün', 'test_consumable': 'Test tüketim malzemesi',
     'other': 'Diğer', 'unknown': 'Bilinmiyor',
 }
+MEDICAL_CONDITIONS = {'yes': 'Karşılandığı bildirilmiş', 'no': 'Karşılanmadığı bildirilmiş', 'unknown': 'Bilinmiyor'}
 _MEDICAL_22F = {'medicine', 'vaccine', 'serum', 'antiserum', 'blood', 'blood_product'}
 _PATIENT_22F = {'orthosis', 'prosthesis', 'medical_consumable'}
 _ALT = ['Sınıflandırma, belge tarihi veya referans aktarım sırasında hatalı olabilir; asıl belgeler sonucu değiştirebilir.']
@@ -67,6 +68,8 @@ def _basis(order, context, corpus, sources):
         observation = ('Kurum veya işlem kapsamı bu düzenlemenin dışında.' if status == 'not_applicable'
                        else '22/f kaynağının kurum ve tarih kapsamı doğrulanamıyor.')
         return _emit('medical_22f_basis', status, observation, oid, values, dates, ['TR-4734-22F'], missing, _ALT)
+    if _g(order, 'medical_conditions_recorded', False):
+        return _independent_conditions(order, category, reason, oid, values, dates)
     if category == 'test_consumable' or reason == 'test_consumable':
         missing = ['Test tüketim malzemesinin 22/f kapsamına ilişkin uzman değerlendirmesi']
         if not reference:
@@ -93,6 +96,54 @@ def _basis(order, context, corpus, sources):
                  oid, values, dates, ['TR-4734-22F'],
                  ['Ürün grubu ve gerekçeyi eşleştiren asıl belge ile alternatif bent incelemesi'],
                  ['Ürün grubu veya gerekçe sınıflandırması hatalı olabilir; asıl belge ve alternatif bent sonucu değiştirebilir.'])
+
+
+def _independent_conditions(order, category, reason, oid, values, dates):
+    """Independent reported predicates; never infer the unselected OR branch."""
+    stocking = _g(order, 'medical_stocking_condition', 'unknown')
+    emergency = _g(order, 'medical_emergency_condition', 'unknown')
+    stocking_ref = (_g(order, 'medical_stocking_reference', '') or '').strip()
+    emergency_ref = (_g(order, 'medical_emergency_reference', '') or '').strip()
+    values = [*values,
+        ('Ürün özelliği ve kullanım süresi nedeniyle stoklanması ekonomik olmama koşulu', MEDICAL_CONDITIONS[stocking]),
+        ('Stoklama koşulu belge referansı', 'var' if stocking_ref else 'yok'),
+        ('Acil durumda kullanım koşulu', MEDICAL_CONDITIONS[emergency]),
+        ('Acil kullanım koşulu belge referansı', 'var' if emergency_ref else 'yok'),
+        ('Koşul bilgisinin niteliği', 'Kullanıcının kayıt/belge beyanı; asıl belgenin gerçekliği ve içeriği doğrulanmadı')]
+    alternatives = ['Koşul sınıflandırması veya belge bağlantısı hatalı olabilir; asıl belgeler ve alternatif bent incelemesi sonucu değiştirebilir.']
+    def emit(status, observation, missing):
+        return _emit('medical_22f_basis', status, observation, oid, values, dates,
+                     ['TR-4734-22F'], missing, alternatives)
+    if category not in _MEDICAL_22F:
+        return emit('insufficient_evidence',
+            'Ayrı stoklama/aciliyet değerlendirmesi için hükmün ilk ilaç ürün grubuna ilişkin kapsam belirlenemiyor.',
+            ['İlaç/aşı/serum/anti-serum/kan/kan ürünü sınıfı ve diğer 22/f kolları için somut kapsam değerlendirmesi'])
+    missing = []
+    if stocking != 'unknown' and not stocking_ref:
+        missing.append('Bildirilen stoklama koşulunun belge referansı ve asıl belgeyle karşılaştırılması')
+    if emergency != 'unknown' and not emergency_ref:
+        missing.append('Bildirilen acil kullanım koşulunun belge referansı ve asıl belgeyle karşılaştırılması')
+    if missing:
+        return emit('insufficient_evidence', 'Bildirilen ayrı tıbbi koşulların belge bağlantıları tamamlanmadı.', missing)
+    if stocking == emergency == 'no':
+        return emit('review_candidate',
+            'İlk ilaç ürün grubunda stoklamanın ekonomik olmaması ve acil kullanım koşullarının ikisinin de karşılanmadığı bildirilmiş; 22/f gerekçesi asıl belgelerle incelenmeli.',
+            ['Her iki olumsuz koşul beyanının asıl stok/kullanım süresi ve ihtiyaç belgeleriyle doğrulanması',
+             'Somut işlemde alternatif bent veya özel düzenleme bulunup bulunmadığı'])
+    # The legacy field records the invoked justification, not an exclusive fact.
+    # A contradictory explicit condition needs reconciliation, even if another
+    # OR branch could apply; do not turn that alternative into legal approval.
+    selected = {'non_stockable': stocking, 'emergency': emergency}.get(reason)
+    if selected == 'no':
+        return emit('insufficient_evidence',
+            'İşlemde seçilen tekil gerekçe ile aynı koşulun ayrı kaydı çelişiyor; alternatif gerekçe ve onay dosyası incelenmeli.',
+            ['Seçilen 22/f gerekçesi ile ayrı koşul kaydı arasındaki çelişkinin asıl belgelerle giderilmesi'])
+    if 'yes' in (stocking, emergency):
+        return emit('no_signal',
+            'İlk ilaç ürün grubunda iki alternatif koşuldan en az birinin karşılandığı bildirilmiş; yalnız kayıt tutarlılığıdır, hukuki onay değildir.', [])
+    return emit('insufficient_evidence',
+        'İlk ilaç ürün grubunda stoklama/aciliyet koşullarından en az birinin karşılandığı belirlenemiyor; bilinmeyen koşul yanlış sayılmadı.',
+        ['Bilinmeyen stoklama veya acil kullanım koşulunun somut belgeyle açıklanması'])
 
 def _sequence(order, context, corpus, sources):
     oid = _g(order, 'id')

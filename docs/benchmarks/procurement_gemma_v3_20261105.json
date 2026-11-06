@@ -1,0 +1,87 @@
+{
+  "checked_on": "2026-11-05",
+  "app_version": "1.12.0",
+  "model": "gemma4:12b-it-q4_K_M",
+  "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+  "runtime_version": "0.40.14",
+  "source_package_identity": {
+    "version": "1.12.0",
+    "engine_sha256": "65f5fa96005ad973a8eced4a0b7763df3bd823469e98981c34cdb86f671ac0b8",
+    "policy_sha256": "12d54e78dcb5566e2af7c4036b5465cc62014bc259a163e288dab24876ffb656",
+    "source_package_files_equal": 243
+  },
+  "software_checks": {
+    "python_tests": {
+      "command": "pytest tests/test_procurement*.py -q",
+      "passed": 1065,
+      "seconds": 1490.68
+    },
+    "frontend_contracts": {
+      "command": "npm run test:model-rationale",
+      "passed": 201,
+      "domain_version_fixtures": 17
+    },
+    "build_passed": true,
+    "lint_passed_with_three_existing_refresh_warnings": true,
+    "fake_test_responses_are_not_real_model_measurements": true
+  },
+  "real_standard_draft_cases": 6,
+  "real_standard_drafts_accepted": 6,
+  "real_case_backup_restored": 6,
+  "real_browser_draft": {
+    "status": 200,
+    "seconds": 3.245,
+    "analysis_unchanged": true,
+    "version": "procurement_model_drafts_v3",
+    "mode": "llm_draft",
+    "failure_code": null,
+    "model": "gemma4:12b-it-q4_K_M",
+    "telemetry": {
+      "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "input_tokens": 1465,
+      "output_tokens": 145
+    }
+  },
+  "real_memory_profile": {
+    "mode": "llm_draft",
+    "seconds_including_storage_report": 31.207,
+    "output_tokens": 139,
+    "saved_reopened_reported": true
+  },
+  "first_memory_trial": {
+    "end_to_end_failed": true,
+    "raw_reply_preserved": false,
+    "not_counted_as_success": true
+  },
+  "user_upgrade": {
+    "passed": true,
+    "app_version": "1.12.0",
+    "runtime_version": "0.40.14",
+    "sources": {
+      "ready": true,
+      "verified_documents": 30,
+      "total_documents": 30
+    },
+    "saved_cases": 1,
+    "backup_cases_unchanged": true,
+    "cases_and_events_tables_unchanged": true,
+    "existing_reports_opened": true,
+    "test_cases_in_user_store": false
+  },
+  "release": {
+    "relative_path": "output/releases/2026-11-05/gemma-package/satinalma-inceleme-windows-x64-1.12.0.zip",
+    "sha256": "be06c2c0648a1fc66dbfaa9eb4001cd22c062c49425418ca31219fc5a97405c5",
+    "files": 4803,
+    "user_database_shipped": false,
+    "weights_shipped": false
+  },
+  "independent_institution_accuracy_measured": false,
+  "independent_legal_adequacy_measured": false,
+  "semantic_validation": false,
+  "goal_complete": false,
+  "known_language_limitation": "Medical case summary uses an awkward relation between compatibility and inconsistency; free prose still needs human review.",
+  "failed_worker_reviews": [
+    "ab8d4321997641ac9fd28af817d9015a",
+    "22cbb440711d42a99ac49a828c9ba537"
+  ]
+}
