@@ -1,10 +1,12 @@
 # Mal muayene ve kabul komisyonu kontrolleri
 
-6 Kasım 2026. 1.14.0 kodu ve deneme paketi hazır. Geniş regresyon ve dağıtım kabulü sürüyor; çalışan kullanıcı uygulaması hâlâ 1.13.0. Genel proje hedefi aktiftir.
+6 Kasım 2026. **1.14.0, doğrulanmış ZIP kopyasından çalışıyor.** Kullanıcının mevcut incelemesi, notları, geçmişi ve yedeği aynı; kullanıcı deposuna test kaydı yazılmadı. Genel proje hedefi aktiftir. Aşağıdaki ilk aday notları tarihsel kanıtı korur.
 
 **Ek inceleme:** İlk aday pakette, görevlendirmenin duyurudan önce olması otomatik tutarsızlık sayılmıştı. Seçili hükümler bu genel sırayı koymadığı için bu ek koşul kaldırıldı. Duyuru tarihi geçiş kuralını seçmeye devam eder; bu değişiklik her önceki görevlendirmenin hukuken geçerli olduğunu söylemez. Eksik muayene tarihi, eski kurala bırakılan duyuru ve açık sıfır üye bildirimi için ayrı açıklamalar eklendi. Aşağıdaki 84 test ve iki model çağrısı ilk adayı belgeleyen tarihsel kanıttır; son adayın denetimleri ayrıca kaydedilir.
 
-**Düzeltilmiş aday:** `11cf683` düzeltmesinde 89 odak test geçti. Duyurudan önceki görevlendirme karşı örneği iki gerçek API taslağı ve son pakette bir gerçek ekran üretimiyle sınandı; üçü de atıf/biçim denetimini geçti. Önceki iki çağrıyla birlikte beş gerçek çağrı kaydı vardır; bağımsız anlam/hukuk doğruluğu puanı yoktur. Son paketin kendi Python ortamında 14 karma inceleme, iki özgün 1.13.0 ayrı tıbbi koşul vakası dahil, aynı sonuç/not/durumla geri yüklendi. Ekran kaydı ve raporu açıldı; 390 pikselde taşma görülmedi. İlk aday ve ham kanıtları korunur. [Düzeltilmiş aday kanıtları](benchmarks/committee_controls_v2/manifest.json). Geniş ilk aday testi hâlâ sürmektedir; tek temiz nihai geniş koşu iddiası kurulmaz.
+**Son kabul:** `11cf683` düzeltmesinde 89 odak test geçti. Duyurudan önceki görevlendirme karşı örneği iki gerçek API taslağı ve son pakette bir gerçek ekran üretimiyle sınandı; üçü de atıf/biçim denetimini geçti. Önceki iki çağrıyla birlikte beş gerçek çağrı kaydı vardır; bağımsız anlam/hukuk doğruluğu puanı yoktur. İlk adayın 1.379 testlik geniş koşusunda 1.378 test geçti; süreç başında yüklenen eski 13-örnek beklentisi başarısız oldu. Güncel 14-örnek testi nihai kaynakta ayrıca geçti. Nihai kodda tek temiz geniş koşu veya bu farklı koşuları toplayan bir başarı sayısı iddia edilmez. [Test kapsamının uzlaştırılması](benchmarks/committee_controls_v2/test-reconciliation.json).
+
+Paketin kendi Python ortamında 14 karma inceleme, iki özgün 1.13.0 ayrı tıbbi koşul vakası dahil, aynı sonuç/not/durumla geri yüklendi. Ekranda üretilen yeni kayıtla birlikte temiz ZIP kopyasında 15 karma inceleme API ve arayüzde açıldı; yedek içeriği aynı kaldı. Kaynak koşulları görünür, atıf belirteçleri bağlı; 390 pikselde taşma ve istenmeyen model çağrısı yok. Kullanıcıya geçen uygulamanın sürümü ve 33/33 belge bütünlüğü ekranda görüldü. Bu sayı bütün mevzuatın güncelliğini veya hukuk doğruluğunu ifade etmez. [Nihai dağıtım kaydı](benchmarks/committee_controls_v2/release.json).
 
 ## Davranış ve sınırlar
 
@@ -44,6 +46,10 @@ Model önceki donanım ölçümlerindeki `gemma4:12b-it-q4_K_M`; bu tur başka m
 
 ## Açık işler
 
-1.14.0 kullanıcıya geçirilmedi. Çalışan geniş test koşusu, paket doğrulaması ve son yükseltme denetimi tamamlanacak. Gerçek kurum verisi, bağımsız etiketler ve hukuk değerlendirmesi eksik; yeni test sayısı bu açıkları kapatmaz. Yapım/götürü bedel sözleşme ve diğer hastane satın alma süreçleri tam kapsam değildir.
+1.14.0 dağıtım kabulü tamamlandı. Gerçek kurum verisi, bağımsız etiketler ve hukuk değerlendirmesi eksik; yeni test sayısı bu açıkları kapatmaz. Yapım/götürü bedel sözleşme, diğer ihale usullerinin komisyon eşlemesi ve diğer hastane satın alma süreçleri tam kapsam değildir. Seçili komisyon metninin son güncel gözlemi 01.11.2026 kalır; kaynak tarihi ileri alınmadı. Genel hedefin tamamlandığı söylenmez.
+
+## Paket
+
+[Windows paketi](../output/releases/2026-11-06/committee/satinalma-inceleme-windows-x64-1.14.0.zip): 4.835 dosya, 306.905.391 bayt. SHA-256: `452b00a377871b199ad118a6e13713f05bdca889fe3e35bbfee42654d151872f`. Her dosya manifestle karşılaştırılıp yeni klasöre çıkarıldı; kullanıcı veri tabanı pakette yok. Çalışan uygulama: [yerel inceleme](http://127.0.0.1:8780).
 
 Ham yerel kanıt: `output/acceptance-committee-20261106/`. Seçili yeniden inceleme kayıtları: [kanıt manifesti](benchmarks/committee_controls_v1/manifest.json).
