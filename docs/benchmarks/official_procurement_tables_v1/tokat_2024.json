@@ -1,0 +1,43 @@
+{
+  "version": "official_procurement_report_table_v1",
+  "source": {
+    "report_year": 2024,
+    "publication_month": "2025-09",
+    "publisher": "Turkish Court of Accounts",
+    "retrieved_from": "https://strateji.gop.edu.tr/depo/menuler/birim_10310/sayistay_raporlari_974/html_icerik/files/2024%20say%C4%B1%C5%9Ftay.pdf",
+    "publication_page": "https://strateji.gop.edu.tr/Icerik.aspx?d=tr-TR&mk=43812&m=sayistay_raporlari",
+    "origin": "official_university_copy; no byte-identity claim with unreachable publisher server",
+    "sha256": "d6516dcf10a56de1e9c88632e61742d48c48ae23c7bfa03da0d890c490f109ac",
+    "bytes": 931768,
+    "pdf_pages": 56
+  },
+  "admission": {
+    "granularity": "published_contract_aggregate_table",
+    "erp_reconstruction": false,
+    "independent_transaction_gold": false,
+    "legal_validation": false,
+    "llm_evaluation_performed": false,
+    "scope": "construction, turnkey lump sum, reported in university audit finding B1",
+    "missing_operational_fields": ["original_contract_id", "contract_date", "supplier_id", "change_decision_dates", "approved_change_events", "vat_and_price_basis", "complete_document_history"],
+    "visual_review_pdf_pages": [23, 24, 25, 50, 51, 54, 55]
+  },
+  "table": {
+    "number": 5,
+    "pdf_page": 24,
+    "printed_page": 13,
+    "column_roles": ["contract_amount", "total_change_amount", "total_change_reported_percent", "increased_work_amount", "increased_work_reported_percent", "net_increase_amount", "net_increase_reported_percent"],
+    "currency": "TRY",
+    "vat_basis": "not_stated",
+    "rows": [
+      {"locator": "table5:row1", "label": "Rektörlük Binası İnşaatı", "raw_cells": ["66.747.000,00", "25.587.404,10", "38,33", "16.121.207,90", "24,15", "6.655.011,70", "9,97"]},
+      {"locator": "table5:row2", "label": "Tıp Fakültesi Amfi Binası İnşaatı", "raw_cells": ["52.222.000,00", "22.526.914,95", "43,13", "13.670.066,39", "26,17", "4.813.217,82", "9,21"]},
+      {"locator": "table5:row3", "label": "TÖMER Binası İnşaatı", "raw_cells": ["21.069.000,00", "11.094.149,07", "52,66", "6.415.625,72", "30,45", "1.737.102,36", "8,24"]},
+      {"locator": "table5:row4", "label": "TÖMER Binası Altyapı ve Çevre Düzenleme İşi", "raw_cells": ["4.497.329,71", "1.865.684,85", "41,48", "1.148.412,63", "25,54", "431.140,41", "9,59"]}
+    ]
+  },
+  "narrative_boundaries": [
+    {"id": "construction_changes", "pdf_pages": [22, 23, 24, 25], "kind": "auditor_finding_and_separate_institution_response", "reported_legal_references": ["4735:24", "4734:4", "4734:62", "works_general_specification:12/4"], "limit": "Net percentage alone is not the finding's complete basis. The reported concern includes necessity and technical justification. This fixture does not authenticate underlying decisions."},
+    {"id": "hospital_acceptance", "pdf_pages": [50, 51], "kind": "auditor_finding_and_separate_institution_response", "reported_legal_references": ["4735:11", "4735:28", "goods_acceptance_regulation:6", "goods_acceptance_regulation:7"], "limit": "Physical committee participation and delivery enforcement are separate from an ERP receipt being present. No receipt or payment events reconstructed."},
+    {"id": "dmo_procurement", "pdf_pages": [54, 55], "kind": "auditor_finding_and_separate_institution_response", "reported_legal_references": ["institution_DMO_protocol:8/4", "institution_DMO_protocol:9"], "limit": "Institution-specific 2020 protocol is reported by auditors, not acquired as an original signed instrument. It is not a general statute or permission for every later direct purchase."}
+  ]
+}
