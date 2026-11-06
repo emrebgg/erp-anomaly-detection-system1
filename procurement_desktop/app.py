@@ -111,6 +111,7 @@ class SaveCase(BaseModel):
     expected_model_rationales_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
     expected_rag_rationales_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
     expected_process_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
+    expected_process_rag_sha256: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
 
 
 class RestoreConfirm(BaseModel):
@@ -136,6 +137,8 @@ def create_app(root=None, folder=None, stop_callback=None):
     from .draft_api import register as register_drafts
     from procurement_rag.local_api import register as register_rag
     register_rag(app,sessions,lock,local_model_client)
+    from procurement_rag.process_api import register as register_process_rag
+    register_process_rag(app,sessions,lock,local_model_client)
     from procurement_process.local_api import register as register_process
     register_process(app,sessions)
     register_drafts(app,sessions,lock,local_model_client)
@@ -304,6 +307,9 @@ def create_app(root=None, folder=None, stop_callback=None):
         process=snapshot['result'].get('process_review')
         if (process['review_sha256'] if process else None)!=body.expected_process_sha256:
             raise HTTPException(409,'Süreç incelemesinin kimliği bu oturumla eşleşmedi.')
+        process_rag=snapshot['result'].get('process_rag_rationales')
+        if (process_rag['bundle_sha256'] if process_rag else None)!=body.expected_process_rag_sha256:
+            raise HTTPException(409,'Süreç açıklamasının kimliği bu oturumla eşleşmedi.')
         if 'tender_review' in snapshot['result'] and snapshot['result']['tender_review']['review_sha256']!=body.expected_tender_sha256:
             raise HTTPException(409,'İhale incelemesinin kimliği bu oturumla eşleşmedi.')
         if 'contract_review' in snapshot['result'] and snapshot['result']['contract_review']['review_sha256']!=body.expected_contract_sha256:

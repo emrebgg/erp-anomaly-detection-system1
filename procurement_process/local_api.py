@@ -48,5 +48,9 @@ def register(app, sessions):
         finally:
             process_lock.release()
         result['process_review']=review
+        # Replacing the model/process context invalidates explanations bound
+        # to its prior hash; historical immutable sessions remain available.
+        if old and old['review_sha256']!=review['review_sha256']:
+            result.pop('process_rag_rationales',None)
         token=sessions.put(snapshot)
         return {**result,'review_session_id':token}

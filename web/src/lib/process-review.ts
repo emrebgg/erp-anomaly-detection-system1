@@ -7,7 +7,7 @@ export const PROCESS_ORIGINS = { workflow_rule:'Süreç kuralı',machine_learnin
 export type ProcessEvent = { id:string;activity:string;date:string;table:string;record_id:string;date_field:string;record:Record<string,unknown> }
 export type ProcessTrace = { id:string;order_id:string;buyer_id:string;method:string;currency:string;start:string;end:string;events:ProcessEvent[];
   daily_groups:{date:string;event_ids:string[];activities:Record<string,number>}[];activity_counts:Record<string,number>;features:Record<string,number>;
-  model_eligible:boolean;model_exclusions:string[];waits:{from_activity:string;to_activity:string;days:number;from_event_ids:string[];to_event_ids:string[]}[] }
+  model_eligible:boolean;rule_eligible:boolean;model_exclusions:string[];waits:{from_activity:string;to_activity:string;days:number;from_event_ids:string[];to_event_ids:string[]}[] }
 export type ProcessFinding = { id:string;process_id:string;origin:keyof typeof PROCESS_ORIGINS;status:ReviewStatus;control:string;reason:string;title:string;event_ids:string[];calculation:Record<string,unknown>;basis:string;legal_verdict:'not_determined' }
 export type ProcessOptions = { reference:CaseInput|null;calibration_start:string|null;order_before_invoice:boolean;acceptance_before_settlement:boolean;invoice_before_settlement:boolean }
 export type ProcessReview = {version:typeof PROCESS_VERSION;analysis_sha256:string;policy_sha256:string;review_sha256:string;input:ProcessOptions;processes:ProcessTrace[];findings:ProcessFinding[];
@@ -40,7 +40,7 @@ export function getProcessReview(result:ReviewResult):ProcessReview|undefined {
   const processIds=new Set<string>(),events=new Map<string,ProcessEvent>()
   for(const row of v.processes){
     if(!object(row)||!text(row.id)||processIds.has(row.id)||!text(row.order_id)||!orderIds.includes(row.order_id)||row.id!==`process:${row.order_id}`
-      ||!Array.isArray(row.events)||!row.events.length||!Array.isArray(row.daily_groups)||!strings(row.model_exclusions)||typeof row.model_eligible!=='boolean'
+      ||!Array.isArray(row.events)||!row.events.length||!Array.isArray(row.daily_groups)||!strings(row.model_exclusions)||typeof row.model_eligible!=='boolean'||typeof row.rule_eligible!=='boolean'
       ||!object(row.features)||!Object.values(row.features).every(finite)||!object(row.activity_counts)||!Array.isArray(row.waits))return
     processIds.add(row.id)
     const order=records.get(`orders:${row.order_id}`)
@@ -89,9 +89,10 @@ export async function verifyProcessDigest(result:ReviewResult){
   return value
 }
 export function isProcessUpdate(next:ReviewResult,previous:ReviewResult){
-  const {process_review:_old,review_session_id:_oldToken,...oldBase}=previous
-  const {process_review:_next,review_session_id:_nextToken,...newBase}=next
+  const {process_review:old,process_rag_rationales:oldRag,review_session_id:_oldToken,...oldBase}=previous
+  const {process_review:updated,process_rag_rationales:newRag,review_session_id:_nextToken,...newBase}=next
   return !!getProcessReview(next)&&!!next.review_session_id&&next.review_session_id!==previous.review_session_id&&same(oldBase,newBase)
+    &&(old?.review_sha256===updated?.review_sha256?same(oldRag,newRag):newRag===undefined)
 }
 
 export type QueueFinding = {id:string;title:string;status:ReviewStatus;observation:string;method:string;recordFinding?:Finding;processFinding?:ProcessFinding}

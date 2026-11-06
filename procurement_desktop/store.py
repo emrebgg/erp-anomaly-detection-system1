@@ -308,6 +308,9 @@ def validate_saved_result(result, *, modules_verified=False):
         if not modules_verified:
             from procurement_process.core import current_input,validate_review as validate_process
             validate_process(result['process_review'],current_input(result),result['analysis_sha256'])
+    if not modules_verified and 'process_rag_rationales' in result:
+        from procurement_rag.process_rationales import validate_bundle as validate_process_rag
+        validate_process_rag(result['process_rag_rationales'],result)
     def string(value):
         if not isinstance(value,str) or len(value)>20000: raise ValueError('backup_text')
     for key in ('analysis_sha256','engine_sha256'):

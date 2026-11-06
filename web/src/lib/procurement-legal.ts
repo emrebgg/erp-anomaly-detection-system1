@@ -1,6 +1,7 @@
 import { isModelRationales, type ModelRationales } from '@/lib/model-rationales'
 import { isRagBundle, type RagBundle } from '@/lib/rag-rationales'
 import { getProcessReview, type ProcessReview } from '@/lib/process-review'
+import { getProcessRag, type ProcessRagBundle } from '@/lib/process-rag'
 
 export const PROCUREMENT_VERSION = 'procurement_legal_v7'
 export type ReviewStatus = 'review_candidate' | 'insufficient_evidence' | 'no_signal'
@@ -57,6 +58,7 @@ export type ReviewResult = {
   model_rationales?: ModelRationales
   rag_rationales?: RagBundle
   process_review?: ProcessReview
+  process_rag_rationales?: ProcessRagBundle
   model_review?: { packet_id: string; synthetic: true; model_sha256: string; prediction_lock_sha256: string; classification_promoted: false; complete_required_evidence_verified: false; record_count: number; primary_record_count: number; decision_status: ReviewStatus; source_date_policy: string; retrieval_truncated: { table: string; available: number; returned: number }[]; system1: { predicted_class: string; target_score: number; threshold: number; target_alarm: boolean } }
   version: string; case_sha256: string; context: Context
   controls: { id: string; title: string; status: ReviewStatus; evaluated: number; excluded: number; limitations: string[] }[]
@@ -180,6 +182,7 @@ export function isReviewResult(v: unknown): v is ReviewResult {
   if ('model_rationales' in v && !isModelRationales(v.model_rationales, v as unknown as ReviewResult)) return false
   if ('rag_rationales' in v && !isRagBundle(v.rag_rationales, v as unknown as ReviewResult)) return false
   if ('process_review' in v && !getProcessReview(v as unknown as ReviewResult)) return false
+  if ('process_rag_rationales' in v && !getProcessRag(v as unknown as ReviewResult)) return false
   return facts.size === v.facts.length && evidence.size === v.evidence.length && sources.size === v.sources.length
     && new Set(v.findings.map(f => f.id)).size === v.findings.length && new Set(v.controls.map(c => c.id)).size === v.controls.length
     && v.facts.every(f => f.evidence_ids.every((id: string) => evidence.has(id)))

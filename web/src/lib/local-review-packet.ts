@@ -10,12 +10,13 @@ import { isCaseDetail, uuid, type CaseDetail } from '@/lib/local-workspace'
 import { modelSelected, type GenerationValue } from '@/lib/generation'
 import { verifyDraftDigests } from '@/lib/model-rationales'
 import { verifyRagDigests } from '@/lib/rag-rationales'
-import { verifyProcessDigest } from '@/lib/process-review'
+import { getProcessReview, verifyProcessDigest } from '@/lib/process-review'
+import {verifyProcessRag} from '@/lib/process-rag'
 
 type Row = Record<string, unknown>
 export type ReviewMode = 'records_only' | 'reasoning_review'
-export type Domain = 'main' | 'tender' | 'contract' | 'payment' | 'budget'
-export const DOMAINS: Record<Domain, string> = { main: 'Satın alma kayıtları', tender: 'İhale bildirimi', contract: 'Sözleşme uygulaması', payment: 'Banka / ERP mutabakatı', budget: 'Yıllık alım sınırı' }
+export type Domain = 'main' | 'tender' | 'contract' | 'payment' | 'budget' | 'process'
+export const DOMAINS: Record<Domain, string> = { main: 'Satın alma kayıtları', tender: 'İhale bildirimi', contract: 'Sözleşme uygulaması', payment: 'Banka / ERP mutabakatı', budget: 'Yıllık alım sınırı', process:'Süreç ve ML incelemesi' }
 export const SIGNALS = { supported: 'Destekleniyor', not_supported: 'Desteklenmiyor', uncertain: 'Belirsiz', out_of_scope: 'Kapsam dışında' } as const
 export const GRADES = { correct: 'Doğru', partially_correct: 'Kısmen doğru', incorrect: 'Yanlış', not_assessed: 'Değerlendirilmedi', not_available: 'Bu çıktı yok' } as const
 export const MAX_REVIEW_BYTES = 2 * 1024 * 1024
@@ -25,7 +26,7 @@ export type Target = { id: string; domain: Domain; original_id: string; title: s
   model_selection_available: boolean; model_role: 'legal_basis_and_follow_up' | 'follow_up_only' | 'presentation_only' | 'none' }
 type Reference = { id: string; domain: Domain; title: string; material: Row }
 type RecordEntry = { id: string; domain: Domain; table: string; original_id: string; fields: Row }
-type Inputs = { main: Row; tender?: Row; contract?: Row; payment?: Row; budget?: Row }
+type Inputs = { main: Row; tender?: Row; contract?: Row; payment?: Row; budget?: Row; process?:Row }
 type Evidence = { case_reference: { saved_case_id: string; case_sha256: string; analysis_sha256: string; engine_sha256: string; snapshot_sha256: string; source_app_version: string };
   context: Row; submitted_inputs: Inputs; records: RecordEntry[]; reference_materials: Reference[]; data_completeness_independently_verified: false }
 type Analysis = { result: ReviewResult; result_content_sha256: string; targets: Target[] }
@@ -83,6 +84,7 @@ function targets(result: ReviewResult): Target[] {
     output.push({ id: `${domain}:${raw.finding_id}`, domain, original_id: String(raw.finding_id), title: String(raw.title ?? DOMAINS[domain]), status: String(raw.status),
       model_selection_available: selected, model_role: selected ? domain === 'payment' ? 'follow_up_only' : 'legal_basis_and_follow_up' : 'none' })
   }
+  for(const finding of getProcessReview(result)?.findings??[])output.push({id:`process:${finding.id}`,domain:'process',original_id:finding.id,title:finding.title,status:finding.status,model_selection_available:false,model_role:'none'})
   return output
 }
 function references(result: ReviewResult): Reference[] {
@@ -93,6 +95,8 @@ function references(result: ReviewResult): Reference[] {
 function submittedInputs(data: CaseDetail): Inputs {
   const inputs: Inputs = { main: asRow(data.snapshot.input) }
   for (const [domain, value] of modules(data.snapshot.result)) inputs[domain] = asRow(value.input)
+  const reference=getProcessReview(data.snapshot.result)?.input.reference
+  if(reference)inputs.process=asRow(reference)
   return inputs
 }
 async function protectedDigest(packet: Pick<LocalReviewPacket, 'mode' | 'evidence' | 'analysis'>) {
@@ -104,6 +108,7 @@ export async function makeLocalReviewPacket(data: CaseDetail, mode: ReviewMode):
   if (result.model_rationales && !await verifyDraftDigests(result.model_rationales, result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
   if (result.rag_rationales) await verifyRagDigests(result.rag_rationales, result)
   if (result.process_review) await verifyProcessDigest(result)
+  if (result.process_rag_rationales) await verifyProcessRag(result)
   const evidence: Evidence = { case_reference: { saved_case_id: frozen.id, case_sha256: result.case_sha256, analysis_sha256: result.analysis_sha256,
     engine_sha256: result.engine_sha256, snapshot_sha256: frozen.snapshot_sha256, source_app_version: frozen.snapshot.app_version }, context: asRow(result.context),
     submitted_inputs: inputs, records: records(inputs), reference_materials: references(result), data_completeness_independently_verified: false }
@@ -129,12 +134,14 @@ export function assessmentAvailability(packet: LocalReviewPacket, targetId = 'ca
   const entries = targetId === 'case' ? packet.analysis?.targets ?? [] : packet.analysis?.targets.filter(t => t.id === targetId) ?? []
   const draft = (packet.analysis?.result.model_rationales?.attempts.some(a => a.mode === 'llm_draft' && (targetId === 'case' || `${a.section}:${a.finding_id}` === targetId)) ?? false)
     || (packet.analysis?.result.rag_rationales?.attempts.some(a => a.status === 'llm_draft' && (targetId === 'case' || `main:${a.finding_id}` === targetId)) ?? false)
+    || (packet.analysis?.result.process_rag_rationales?.attempts.some(a => a.status === 'llm_draft' && (targetId === 'case' || `process:${a.finding_id}` === targetId)) ?? false)
   return { explanation: entries.length > 0, model: entries.some(t => t.model_selection_available), draft, roles: [...new Set(entries.filter(t => t.model_selection_available).map(t => t.model_role))] }
 }
 function validInputs(value: unknown): value is Inputs {
   return object(value) && Object.keys(value).every(k => Object.hasOwn(DOMAINS, k)) && isCaseInput(value.main)
     && (!('tender' in value) || isTenderInput(value.tender)) && (!('contract' in value) || isContractInput(value.contract))
     && (!('payment' in value) || isPaymentInput(value.payment)) && (!('budget' in value) || isBudgetInput(value.budget))
+    && (!('process' in value) || object(value.process) && isCaseInput({...value.process,model_case:value.process.model_case===null?undefined:value.process.model_case}))
 }
 function validateAssessment(value: unknown, packet: LocalReviewPacket, targetId: string) {
   const draftAvailable = assessmentAvailability(packet, targetId).draft
@@ -178,8 +185,11 @@ export async function validateLocalReviewPacket(value: unknown, expectedCase?: C
     if (a.result.model_rationales && !await verifyDraftDigests(a.result.model_rationales, a.result)) fail('Model taslağının olgu, kaynak veya yanıt kaydı tutarsız.')
     if (a.result.rag_rationales) await verifyRagDigests(a.result.rag_rationales, a.result)
     if (a.result.process_review) await verifyProcessDigest(a.result)
+    if (a.result.process_rag_rationales) await verifyProcessRag(a.result)
     const expected = { main: evidence.submitted_inputs.main } as Inputs
     for (const [domain, v] of modules(a.result)) expected[domain] = asRow(v.input)
+    const reference=getProcessReview(a.result)?.input.reference
+    if(reference)expected.process=asRow(reference)
     if (!same(evidence.submitted_inputs,expected)) fail('Alan incelemesinin girdileri değiştirilmiş.')
   }
   const integrity = value.integrity

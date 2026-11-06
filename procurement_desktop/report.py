@@ -101,6 +101,9 @@ def printable(case):
     if result.get('process_review'):
         from procurement_process.report import fragments as process_fragments
         parts += process_fragments(result)
+    if result.get('process_rag_rationales'):
+        from procurement_rag.process_report import fragments as process_rag_fragments
+        parts += process_rag_fragments(result)
     if not parts: parts=['<section><h2>İnceleme bulgusu oluşmadı</h2><p>Bu sonuç bütün işlemlerin hukuka uygun olduğunu göstermez. Kayıtların ve aktarımın tamlığı ayrıca değerlendirilmelidir.</p></section>']
     counts=[('İnceleme adayı',sum(f['status']=='review_candidate' for f in result['findings'])),('Kanıt eksik',sum(f['status']=='insufficient_evidence' for f in result['findings']))]
     if tender: counts=[(label,count+sum(e['status']==status for e in tender['entries'])) for (label,count),status in zip(counts,('review_candidate','insufficient_evidence'))]
@@ -122,6 +125,8 @@ def printable(case):
         drafts=sum(row['status']=='llm_draft' for row in latest(result['rag_rationales']))
         mode+=f" Ayrı RAG bölümünde {drafts} bulguda kabul edilmiş model taslağı gösteriliyor; kayıtlı LLM isteği denemesi: {sum(row['attempts'] for row in rows)}."
     generation_summaries=''.join(report_summary(v) for v in (dossier,tender,contract,payment,budget) if v)
+    if result.get('process_rag_rationales'):
+        mode+=' Süreç bulgularının ayrı model açıklamaları ve hukuki dayanak sınırları aşağıda gösteriliyor.'
     html=f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{esc(case['title'])} · Ön inceleme raporu</title><style nonce="{nonce}">
     *{{box-sizing:border-box}}body{{font:15px/1.6 Arial,sans-serif;color:#132b3c;max-width:920px;margin:36px auto;padding:0 24px}}h1{{font-size:29px;line-height:1.2}}h2{{font-size:18px;color:#115e59}}header{{border-bottom:3px solid #115e59;padding-bottom:20px}}section{{margin:25px 0;padding-bottom:15px;border-bottom:1px solid #dde5e7;break-inside:avoid}}table{{width:100%;border-collapse:collapse}}th,td{{padding:8px;border-bottom:1px solid #dde5e7;text-align:left;vertical-align:top}}.small{{font-size:12px;overflow-wrap:anywhere;color:#526571}}.tag{{font-size:12px;font-weight:bold}}.notice{{background:#f0f7f5;padding:15px}}button{{padding:10px 18px;background:#115e59;color:white;border:0;border-radius:6px;cursor:pointer}}pre{{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}}@media print{{body{{margin:0;max-width:none}}button{{display:none}}a{{color:inherit}}}}@page{{margin:18mm}}</style></head>

@@ -1,5 +1,5 @@
 """Single-computer procurement review application."""
-VERSION = '1.17.0'
+VERSION = '1.18.0'
 
 
 def installation_id(root):
