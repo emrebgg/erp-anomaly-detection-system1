@@ -1,0 +1,70 @@
+{
+  "input_review": {
+    "job_id": "e79ad0a28c734c2ea02995caf6faa2b5",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "status": "completed",
+    "exit_code": 0,
+    "error": null,
+    "response": "Read-only review of the four named files. No edits or commands run.\n\n## 1. Schema source of truth — `procurement_legal/schemas.py:78`\n\nExtend the `Order.method` literal to:\n\n```python\nmethod: Literal['restricted', 'negotiated', 'open', 'direct_22d', 'direct_22f', 'other', 'unknown'] = 'unknown'\n```\n\nKeep the `'unknown'` default. No validator in this file couples `method` to the 22/d or 22/f fields, so `restricted`/`negotiated` will validate with `vat_basis`, `limit_location`, `direct_22d_branch`, `approval_*`, `market_research_*` and `medical_*` left at defaults. Committee fields live on `Receipt`, not `Order`; nothing here needs changing for them.\n\n## 2. Import labels — `procurement_legal/imports.py`\n\nOnly `ENUM_LABELS['method']` (line 80) needs the two new entries:\n\n```python\n'method': {..., 'restricted': '<label>', 'negotiated': '<label>', ...}\n```\n\nThis map feeds both the Excel label→code reverse lookup in `checked_value` (lines 111–114) and validation label display. Excel will then accept either raw code or the Turkish label in the `Alım yöntemi` cell.\n\nNo other changes needed:\n- `HEADERS['method']` (line 49) already exists.\n- `SHEETS['Siparisler']` (line 24) already lists `method`.\n- `CONTEXT_ROWS` unaffected.\n- `method` is **not** in the required-state check (line 206 requires only `status`). Leave it that way: omission must keep defaulting to `unknown`, otherwise existing workbooks/JSON break.\n\nThe new label text is a product decision; I am not asserting the legal meaning of these two values beyond your premise.\n\n## 3. UI selector — `web/src/components/procurement-order-inputs.tsx`\n\nThis component currently **never writes `order.method`** — it only reads it to show/hide panels. That is the explicit-choice gap. Add a constant and a selector inside each per-order card (inside the `<div>` at line 13, before the 22/d block at line 14):\n\n```tsx\nconst METHODS = { open: 'Açık ihale', restricted: '…', negotiated: '…',\n  direct_22d: 'Doğrudan temin 22/d', direct_22f: 'Doğrudan temin 22/f',\n  other: 'Diğer', unknown: 'Bilinmiyor' }\n\n<div className=\"space-y-1\">\n  <Label htmlFor={`method-${i}`}>Alım yöntemi · {String(order.id)}</Label>\n  <select id={`method-${i}`} className={selectClass}\n    value={String(order.method ?? 'unknown')}\n    onChange={e => update(i, { method: e.target.value })}>\n    {Object.entries(METHODS).map(([v, t]) => <option key={v} value={v}>{t}</option>)}\n  </select>\n</div>\n```\n\nDecision you must make: line 20 gates the approval/market-research panel to `direct_22d`/`direct_22f` only, and line 24 gates the 22/f medical block. If `restricted`/`negotiated` orders also need those documents, extend the array at line 20; otherwise they get only the common header.\n\nSecond issue: switching from a direct method leaves `vat_basis`, `limit_location`, `direct_22d_branch`, references, dates and `medical_*` populated. They are hidden but still submitted and accepted by Pydantic (no validator rejects them). Clear method-specific fields in `onChange` when the method changes, or the review output will contain invisible data.\n\n## 4. Display mapping — `web/src/lib/procurement-records.ts`\n\nAdd `restricted` and `negotiated` to `VALUES` (line 3). `ENUMS` already includes `method` (line 4) and `RECORD_FIELDS.method` is already `'Yöntem'`, so no other change. Without these entries `recordValue` falls back to the raw code string.\n\n## Compatibility pitfalls\n\n- **Deploy order:** ship the Python schema/import change before exposing the new values in UI/Excel; older builds reject them with `literal_error`, surfaced as the generic “Desteklenen bir seçenek girin.”\n- **Label collision:** `VALUES` already has `negotiated_21f` for `procedure` (line 8). Keep the method label for `negotiated` distinct so order method and tender procedure are not visually conflated by reviewers.\n- **Unique labels:** `checked_value` builds a reverse dict, so two identical labels under one field silently collapse.\n- **No required-field change:** adding `method` to line 206-style checks would reject existing partial extracts (line 188 explicitly supports them).\n- **Hashes:** `input_sha256` changes when method values change; expected, but affects re-import comparisons.\n- **Committee premise:** no `open`-only committee gate appears in these four files, so it lives elsewhere and is out of scope. Do not assume `restricted`/`negotiated` satisfy that control or that goods-reg m2 behavior automatically follows; both need separate verification outside this bounded review.",
+    "tool_uses": [
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      }
+    ]
+  },
+  "code_review": {
+    "job_id": "9d35380704b24da9aaebb8a259471b56",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "status": "timed_out",
+    "exit_code": 1,
+    "error": "Worker exceeded timeout_sec and its process tree was stopped",
+    "response": "I'll read the specified files to review the method-joining change.",
+    "tool_uses": [
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      },
+      {
+        "tool": "read",
+        "status": "completed"
+      }
+    ]
+  },
+  "parent_disposition": {
+    "clear_fields_recommendation": "Rejected: preserve all stored fields; UI discloses method-based gating. Browser round trip verified preservation.",
+    "review_timeout": "No substantive final review; not counted as completed review."
+  }
+}

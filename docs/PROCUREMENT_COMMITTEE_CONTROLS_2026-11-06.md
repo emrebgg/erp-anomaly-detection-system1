@@ -1,5 +1,7 @@
 # Mal muayene ve kabul komisyonu kontrolleri
 
+**Güncel devam · 1.15.0:** Açık ihale eşlemesine belli istekliler arasında ihale ve pazarlık usulü eklendi. [Yeni sürüm ve kanıtları](PROCUREMENT_COMMITTEE_METHODS_2026-11-06.md). Aşağıdaki 1.14.0 kayıtları kendi tarihli uygulamasını anlatır.
+
 6 Kasım 2026. **1.14.0, doğrulanmış ZIP kopyasından çalışıyor.** Kullanıcının mevcut incelemesi, notları, geçmişi ve yedeği aynı; kullanıcı deposuna test kaydı yazılmadı. Genel proje hedefi aktiftir. Aşağıdaki ilk aday notları tarihsel kanıtı korur.
 
 **Ek inceleme:** İlk aday pakette, görevlendirmenin duyurudan önce olması otomatik tutarsızlık sayılmıştı. Seçili hükümler bu genel sırayı koymadığı için bu ek koşul kaldırıldı. Duyuru tarihi geçiş kuralını seçmeye devam eder; bu değişiklik her önceki görevlendirmenin hukuken geçerli olduğunu söylemez. Eksik muayene tarihi, eski kurala bırakılan duyuru ve açık sıfır üye bildirimi için ayrı açıklamalar eklendi. Aşağıdaki 84 test ve iki model çağrısı ilk adayı belgeleyen tarihsel kanıttır; son adayın denetimleri ayrıca kaydedilir.
