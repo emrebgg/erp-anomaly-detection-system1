@@ -47,9 +47,9 @@ def _check(body, row, order, control, corpus, sources):
     gate = applicability(sources[source_id], body.context, dates, corpus)
     if gate['eligibility'] == 'out_of_scope':
         return emit('not_applicable', 'Kurum veya mal kabul kapsamı bu düzenlemenin dışında.')
-    if gate['eligibility'] != 'candidate' or gate['temporal_status'] != 'verified':
-        return emit('insufficient_evidence', 'Kurum/mal alımı kapsamı veya ilgili tarihteki seçili hüküm doğrulanamadı.',
-                    ['Kurum ve ihale sonucu mal alımı kapsamı, belge referansları ve tarihte doğrulanmış hüküm'])
+    if gate['eligibility'] != 'candidate':
+        return emit('insufficient_evidence', 'Kurum veya ihale sonucu mal alımı kapsamı doğrulanamadı.',
+                    ['Kurum ve ihale sonucu mal alımı kapsamı ve belge referansları'])
 
     if formation:
         if (not row.committee_notice_date or not row.committee_notice_reference
@@ -59,9 +59,16 @@ def _check(body, row, order, control, corpus, sources):
         if row.committee_notice_date < date(2005, 7, 22):
             return emit('insufficient_evidence', '22.07.2005 öncesi duyurulan iş, geçiş hükmü nedeniyle bu kuruluş sürümüyle değerlendirilmedi.',
                         ['Duyuru tarihinde yürürlükteki eski kuruluş kuralı ve asıl ihale dosyası'])
-        if row.committee_notice_date > row.committee_appointment_date:
-            return emit('insufficient_evidence', 'Duyuru ve görevlendirme tarih sırası tutarsız; doğru belge sürümü belirlenemedi.',
-                        ['Duyuru/görevlendirme tarih ve belge sürümlerinin mutabakatı'])
+    elif row.committee_inspection_date is None:
+        return emit('insufficient_evidence', 'Fiilî muayene tarihi bildirilmedi; katılım için geçerli hüküm tarihi seçilemedi.',
+                    ['Bu muayenenin tarihi ve fiilî katılım dayanağı'])
+    if gate['temporal_status'] != 'verified':
+        return emit('insufficient_evidence', 'İlgili tarihteki seçili hüküm doğrulanamadı.',
+                    ['İşlem tarihinde doğrulanmış resmî hüküm ve yürürlük dayanakları'])
+
+    if formation:
+        # The notice date selects the transitional rule. The selected provisions
+        # do not impose a general notice-before-commission appointment sequence.
         missing = []
         failures = []
         count = row.committee_appointed_count
@@ -85,7 +92,10 @@ def _check(body, row, order, control, corpus, sources):
                        else 'Bildirilen kuruluş bilgileri seçili sayı/rol/yedek ve ara denetim ayrımıyla tutarlı; yetki veya hukuki uygunluk onayı değildir.')
         return emit(status, observation, missing + (['Asıl görevlendirme, kişi yetkileri ve ara denetim kayıtlarının doğrulanması'] if failures else []))
 
-    if (row.committee_appointed_count is None or row.committee_appointed_count == 0
+    if row.committee_appointed_count == 0:
+        return emit('insufficient_evidence', 'Aktif üye sayısı sıfır bildirilmiş; katılım kıyası için görevli komisyon belirlenemedi. Kuruluş koşulu ayrı incelenir.',
+                    ['Muayenede görevli aktif komisyon ve asıl/yedek görevlendirme dayanakları'])
+    if (row.committee_appointed_count is None
             or row.committee_attending_count is None or not row.committee_appointment_date
             or not row.committee_appointment_reference or not row.committee_attendance_reference):
         return emit('insufficient_evidence', 'Bu muayeneye ait aktif komisyon ve fiilî katılım bilgileri tamamlanmadı.',

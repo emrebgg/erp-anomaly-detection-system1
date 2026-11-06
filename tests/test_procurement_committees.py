@@ -100,10 +100,46 @@ def test_unknown_or_unbound_attendance_is_not_zero_or_proven_absence(patch):
 @pytest.mark.parametrize('patch', [
     {'committee_notice_date': None}, {'committee_notice_reference': ''},
     {'committee_appointment_date': None}, {'committee_appointment_reference': ''},
-    {'committee_notice_date': '2005-07-21'}, {'committee_notice_date': '2024-06-06'},
+    {'committee_notice_date': '2005-07-21'},
 ])
 def test_formation_requires_transition_and_appointment_evidence(patch):
     assert states(run(case(committee_chair='no', **patch)))['goods_committee_formation'] == 'insufficient_evidence'
+
+
+@pytest.mark.parametrize('chair,expected', [('yes', 'no_signal'), ('no', 'review_candidate'), ('unknown', 'insufficient_evidence')])
+def test_appointment_before_notice_does_not_invent_a_statutory_sequence(chair, expected):
+    value = case(committee_appointment_date='2024-04-20', committee_notice_date='2024-05-01', committee_chair=chair)
+    result = run(value)
+    assert states(result)['goods_committee_formation'] == expected
+    assert states(result)['goods_committee_attendance'] == 'no_signal'
+    if expected == 'review_candidate':
+        entry = next(e for e in floor(result) if e['control'] == 'goods_committee_formation')
+        assert entry['state'] == 'conditional_concern'
+        assert entry['arguments'][0]['applicability']['temporal_status'] == 'verified'
+
+
+def test_pre_amendment_notice_explains_transition_instead_of_requesting_today_rule():
+    result = run(case(committee_notice_date='2005-07-21', committee_chair='no'))
+    finding = next(f for f in result['findings'] if f['control'] == 'goods_committee_formation')
+    assert finding['status'] == 'insufficient_evidence'
+    assert 'geçiş hükmü' in finding['observation']
+    assert any('eski kuruluş kuralı' in text for text in finding['missing_information'])
+
+
+def test_missing_inspection_date_has_a_specific_gap_and_no_legal_concern():
+    result = run(case(committee_inspection_date=None, committee_attending_count=1))
+    finding = next(f for f in result['findings'] if f['control'] == 'goods_committee_attendance')
+    assert finding['status'] == 'insufficient_evidence'
+    assert 'muayene tarihi bildirilmedi' in finding['observation']
+    assert next(e for e in floor(result) if e['control'] == 'goods_committee_attendance')['state'] == 'insufficient_basis'
+
+
+def test_reported_zero_commission_is_not_called_missing_or_full_attendance():
+    result = run(case(committee_appointed_count=0, committee_attending_count=0))
+    finding = next(f for f in result['findings'] if f['control'] == 'goods_committee_attendance')
+    assert finding['status'] == 'insufficient_evidence' and 'sıfır bildirilmiş' in finding['observation']
+    assert states(result)['goods_committee_formation'] == 'review_candidate'
+    assert any(f['value'] == '0' for f in result['facts'] if f['label'] == 'Görevlendirilen aktif üye sayısı')
 
 
 def test_attendance_does_not_depend_on_formation_notice_or_role_completeness():

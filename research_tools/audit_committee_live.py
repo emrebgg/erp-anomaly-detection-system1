@@ -16,7 +16,7 @@ from procurement_legal.examples import examples
 from procurement_desktop.validation import validate_snapshot
 
 
-def run(folder):
+def run(folder, *, appointment_before_notice=False):
     folder = Path(folder).resolve()
     if folder.exists():
         raise ValueError('committee_audit_requires_fresh_directory')
@@ -24,9 +24,12 @@ def run(folder):
     def write(name, value):
         (folder / name).write_bytes((json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode())
     payload = deepcopy(next(e['payload'] for e in examples()['items'] if e['id'] == 'committee_signals'))
+    if appointment_before_notice:
+        payload['receipts'][0]['committee_appointment_date'] = '2026-09-10'
     write('input.json', payload)
     summary = {'legal_accuracy_evaluated': False, 'real_institution_data': False,
-               'user_store_written': False, 'attempts': [], 'mixed_backup_restored': False}
+               'user_store_written': False, 'attempts': [], 'mixed_backup_restored': False,
+               'appointment_before_notice_requested': appointment_before_notice}
     with TestClient(create_app(folder=folder / 'source-store')) as client:
         review = client.post('/api/procurement-legal/review', json=payload)
         if review.status_code != 200:
@@ -86,4 +89,6 @@ def run(folder):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser();parser.add_argument('folder', type=Path)
-    print(json.dumps(run(parser.parse_args().folder)))
+    parser.add_argument('--appointment-before-notice', action='store_true')
+    args = parser.parse_args()
+    print(json.dumps(run(args.folder, appointment_before_notice=args.appointment_before_notice)))

@@ -2,6 +2,8 @@
 
 6 Kasım 2026. 1.14.0 kodu ve deneme paketi hazır. Geniş regresyon ve dağıtım kabulü sürüyor; çalışan kullanıcı uygulaması hâlâ 1.13.0. Genel proje hedefi aktiftir.
 
+**Ek inceleme:** İlk aday pakette, görevlendirmenin duyurudan önce olması otomatik tutarsızlık sayılmıştı. Seçili hükümler bu genel sırayı koymadığı için bu ek koşul kaldırıldı. Duyuru tarihi geçiş kuralını seçmeye devam eder; bu değişiklik her önceki görevlendirmenin hukuken geçerli olduğunu söylemez. Eksik muayene tarihi, eski kurala bırakılan duyuru ve açık sıfır üye bildirimi için ayrı açıklamalar eklendi. Aşağıdaki 84 test ve iki model çağrısı ilk adayı belgeleyen tarihsel kanıttır; son adayın denetimleri ayrıca kaydedilir.
+
 ## Davranış ve sınırlar
 
 Kabul miktarının ödenen miktarla eşleşmesi, muayenenin yetkili komisyonla yapılmış olduğunu göstermez. Her teslim/kabul kaydı için isteğe bağlı iki kontrol eklendi:
