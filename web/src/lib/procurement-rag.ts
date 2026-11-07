@@ -10,6 +10,7 @@ export type RagOperation = keyof typeof RAG_OPERATIONS
 export type RagRequest = { query: string; context: Context; transaction_date: string; operation: RagOperation; limit: number }
 export const RAG_RETRIEVAL_V1 = 'procurement_rag_retrieval_v1' as const
 export const RAG_RETRIEVAL_VERSION = 'procurement_rag_retrieval_v2' as const
+const NORMALIZER_SHA256 = '28f6ac97152f46318a67dc4bc79fcce52289974d14d90b1d67fa602c668caa00'
 export type RagRetrievalVersion = typeof RAG_RETRIEVAL_V1 | typeof RAG_RETRIEVAL_VERSION
 export type RagNormalization = { library: 'snowballstemmer'; version: '3.1.1'; algorithm: 'turkish';
   aliases: { 'sınır': 'limit' }; field_weights: { title: 3; body: 1; citation: 0.3 } }
@@ -75,4 +76,11 @@ export async function verifyRetrieval(value: unknown, request: RagRequest, regis
   const { retrieval_sha256, ...body } = value
   if (await sha(canonicalDraftJSON(body)) !== retrieval_sha256) throw Error('Arama kaydı değişmiş veya eksik.')
   return value as unknown as RagResult
+}
+
+export async function verifyStandaloneRetrieval(value: unknown, request: RagRequest, registry: string, sources: Source[]) {
+  if (!object(value) || value.version !== RAG_RETRIEVAL_VERSION || value.normalizer_sha256 !== NORMALIZER_SHA256) {
+    throw Error('Kaynak aramasında kullanılan Türkçe bileşenin bütünlüğü doğrulanamadı.')
+  }
+  return verifyRetrieval(value, request, registry, sources)
 }

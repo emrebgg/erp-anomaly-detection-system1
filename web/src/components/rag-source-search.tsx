@@ -3,7 +3,7 @@ import { Download, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { jsonRequest, localRequest } from '@/lib/local-workspace'
-import { RAG_OPERATIONS, verifyRetrieval, type RagOperation, type RagRequest, type RagResult } from '@/lib/procurement-rag'
+import { RAG_OPERATIONS, verifyStandaloneRetrieval, type RagOperation, type RagRequest, type RagResult } from '@/lib/procurement-rag'
 import type { Context, Source } from '@/lib/procurement-legal'
 
 const selectClass = 'w-full min-w-0 rounded-md border bg-background px-3 py-2 text-sm'
@@ -35,7 +35,7 @@ export function RagSourceSearch({ registry, sources }: { registry: string; sourc
       operation, transaction_date: transactionDate, limit: 3 }
     try {
       const raw = await localRequest<unknown>('/api/procurement-rag/retrieve', { ...jsonRequest('POST', request), signal: controller.signal })
-      const next = await verifyRetrieval(raw, request, registry, sources)
+      const next = await verifyStandaloneRetrieval(raw, request, registry, sources)
       if (!controller.signal.aborted) setResult(next)
     } catch (e) { if (!controller.signal.aborted) setError(e instanceof Error ? e.message : 'Mevzuat araması tamamlanamadı.') }
     finally { if (!controller.signal.aborted) setBusy(false) }

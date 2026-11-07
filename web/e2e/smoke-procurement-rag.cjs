@@ -37,6 +37,7 @@ async function main() {
     const receipt = JSON.parse(fs.readFileSync(file, 'utf8'))
     assert.equal(receipt.matches[0].source_id, 'TR-4734-22F')
     assert.equal(receipt.model_called, false)
+    assert.equal(receipt.normalizer_sha256, '28f6ac97152f46318a67dc4bc79fcce52289974d14d90b1d67fa602c668caa00')
     for (const match of receipt.matches) for (const excerpt of match.excerpts) {
       assert.equal(createHash('sha256').update(excerpt.text).digest('hex'), excerpt.text_sha256)
     }
@@ -80,13 +81,25 @@ async function main() {
     await form.getByRole('button', { name: 'İşleme uygun kaynakları getir', exact: true }).click()
     await form.getByRole('alert').waitFor(); assert.equal(await results.count(), 0, 'Rehashed foreign excerpt must still be rejected')
     await page.unroute('**/api/procurement-rag/retrieve')
+    for (const identity of [null, 'a'.repeat(64)]) {
+      await page.route('**/api/procurement-rag/retrieve', async route => {
+        const response = await route.fetch(), data = await response.json()
+        if (identity === null) delete data.normalizer_sha256; else data.normalizer_sha256 = identity
+        const { retrieval_sha256: _old, ...body } = data
+        data.retrieval_sha256 = createHash('sha256').update(canonical(body)).digest('hex')
+        await route.fulfill({ response, json: data })
+      })
+      await form.getByRole('button', { name: 'İşleme uygun kaynakları getir', exact: true }).click()
+      await form.getByRole('alert').waitFor(); assert.equal(await results.count(), 0, 'Missing/changed normalizer identity must fail even after rehash')
+      await page.unroute('**/api/procurement-rag/retrieve')
+    }
     await page.setViewportSize({ width: 390, height: 844 })
     await form.getByRole('button', { name: 'İşleme uygun kaynakları getir', exact: true }).click()
     await results.waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await form.screenshot({ path: path.join(output, 'sources-mobile.png') })
     assert.deepEqual(errors, [])
-    const summary = { passed: true, version: limitReceipt.version, model_calls: 0, cases: ['retrieval', 'receipt', 'limit-paraphrase', 'context-reset', 'foreign', 'unverified-current-date', 'changed-text-rejection', 'rehashed-foreign-excerpt-rejection', 'mobile'], output }
+    const summary = { passed: true, version: limitReceipt.version, model_calls: 0, normalizer_bytes_verified: true, cases: ['retrieval', 'receipt', 'limit-paraphrase', 'context-reset', 'foreign', 'unverified-current-date', 'changed-text-rejection', 'rehashed-foreign-excerpt-rejection', 'rehashed-missing-normalizer-rejection', 'rehashed-changed-normalizer-rejection', 'mobile'], output }
     fs.writeFileSync(path.join(output, 'summary.json'), JSON.stringify(summary, null, 2)); console.log(JSON.stringify(summary))
   } finally { await context.close(); await browser.close() }
 }
