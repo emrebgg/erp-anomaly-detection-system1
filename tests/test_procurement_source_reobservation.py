@@ -66,7 +66,11 @@ def test_recomputation_rejects_tampering_before_excerpt_checks(corpus,tmp_path,m
     with pytest.raises(ValueError): checks(folder,corpus)
 
 
-def test_new_receipts_are_restricted_to_workspace_output(tmp_path):
+def test_new_receipts_are_restricted_to_workspace_output(tmp_path,monkeypatch):
+    import research_tools.reobserve_procurement_sources as observer
+    # Keep the boundary independent of pytest's --basetemp location, which may
+    # itself be inside the real workspace's allowed output directory.
+    monkeypatch.setattr(observer,'__file__',str(tmp_path/'workspace/research_tools/reobserve_procurement_sources.py'))
     with pytest.raises(ValueError,match='destination'):observe(tmp_path)
 
 
