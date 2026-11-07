@@ -17,3 +17,5 @@ Altı güncel birincil belge yeniden alındı; tam belge baytları ve 25 seçili
 ```
 
 Arşivi mevcut dağıtımdan tekrar denetlemek için `research_tools.freeze_released_calculation` kullanılır; çıktıdaki dosya listesi resmî belgelerle birlikte bağlanır. Mevcut arşiv üzerine yazılmaz. Gerçek kullanıcı deposuna işlem yapılmadı. Güncel tarih desteği ve daha geniş RAG/LLM kalite kabulü açık; hedef tamamlanmadı.
+
+İkinci tarayıcı denemesinde 7 Kasım'ın 33423 sayılı ana dizini doğrulanmış HTTPS ile alındı. Özgün yanıt ve TLS/HTTP bilgileri `gazette-browser` içindedir. 2–6 Kasım sayfaları için ilk ve sınırlı tekrar denemeleri bağlantı sıfırlanmasıyla sonuçlandı; bunlar başarılı gözlem sayılmaz. Tek günün ana dizini, bütün ara değişiklikleri veya mükerrer sayıları kanıtlamaz. Dolayısıyla tarih aralığı yine genişletilmedi. RAG v2'nin ayrı geliştirme/ayrılmış sorgu karşılaştırması `../procurement_retrieval_challenge_v1` altındadır; bu, açık kaynak güncelliği işinin kapatılması anlamına gelmez.
