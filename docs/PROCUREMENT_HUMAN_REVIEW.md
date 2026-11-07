@@ -1,5 +1,7 @@
 # Satın alma incelemesinde insan görüşü ve paket eşleştirme
 
+**7 Kasım 2026:** Yerel uygulamanın 1.19.0 sürümünde [aynı kanıtlı iki görüşü karşılaştırma](PROCUREMENT_REVIEW_COMPARISON_2026-11-07.md) eklendi. Aşağıdaki belge eski araştırma ekranının tarihli akışıdır; yerel biçimin güncel sınırı 8 MiB'dir. Karşılaştırma otomatik uzlaşma veya uzman onayı değildir.
+
 1 Kasım 2026. Bu geliştirme, boş uzman paketi hazırlama adımını insan görüşü yazma, indirme ve aynı inceleme üzerinde geri yükleme akışına tamamlar. Gerçek uzman etiketi toplanmış veya hukuki başarı ölçülmüş sayılmaz.
 
 ## Kullanım

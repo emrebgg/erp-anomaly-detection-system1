@@ -1,0 +1,617 @@
+{
+  "format": "procurement_review_comparison_v1",
+  "generated_at": "2026-11-07T08:30:53.715Z",
+  "mode": "reasoning_review",
+  "case_reference": {
+    "saved_case_id": "acf6a6f7-179a-4ae6-be18-8532a0eb87c5",
+    "case_sha256": "1145edc66f670b2ac816a1bdb0d025faaa3e811216976be0b13e818a669d73ce",
+    "analysis_sha256": "dedc5f75a4502980c5a117ff0b5540dd28ebdb7add94ec93e15a5933cb051fff",
+    "engine_sha256": "b360390fb4bcec7c421df5c5c7f4be942f198b3c0d80528a63498b0b567cd44e",
+    "snapshot_sha256": "1b3005c0d4ca4ec99ea69b3cb63dbae6a59ba392f0b02fb16875df9e3d9a118e",
+    "source_app_version": "1.18.1"
+  },
+  "protected_sha256": "933119a3cf36f8758db99b28829de22d2d5c451f0a226c9a6bd58fa9b2a90bfa",
+  "inputs": [
+    {
+      "reviewer": {
+        "name": "TEST İlk İncelemeci",
+        "qualification": "Sentetik test; uzman değil",
+        "reviewed_on": "2026-11-07"
+      },
+      "packet_sha256": "8fce88c49f7c36db997dd176637d92c40ad8335e0f5787fb1fd851a13e0d25a2",
+      "progress": {
+        "completed": 0,
+        "total": 8,
+        "fields_complete": false
+      }
+    },
+    {
+      "reviewer": {
+        "name": "TEST İkinci İncelemeci",
+        "qualification": "Sentetik test; uzman değil",
+        "reviewed_on": "2026-11-07"
+      },
+      "packet_sha256": "7481d33a6bc8c8adce2238dd930e967d012e0bec88b2f1483330203926f8351b",
+      "progress": {
+        "completed": 0,
+        "total": 8,
+        "fields_complete": false
+      }
+    }
+  ],
+  "case_assessment": {
+    "id": "case",
+    "title": "Dosyanın geneli",
+    "domain": "case",
+    "ratings": {
+      "operational_signal": {
+        "left": "supported",
+        "right": "supported",
+        "state": "agree"
+      },
+      "legal_relevance": {
+        "left": null,
+        "right": null,
+        "state": "unresolved"
+      },
+      "grounded_explanation": {
+        "left": null,
+        "right": null,
+        "state": "unresolved"
+      },
+      "model_selection": {
+        "left": null,
+        "right": null,
+        "state": "not_applicable"
+      },
+      "model_draft": {
+        "left": null,
+        "right": null,
+        "state": "unresolved"
+      }
+    },
+    "left": {
+      "record_ids": [],
+      "source_ids": [],
+      "operational_signal": "supported",
+      "legal_relevance": null,
+      "grounded_explanation": null,
+      "model_selection": null,
+      "missing_information": [],
+      "external_references": [],
+      "notes": "TEST dosyanın geneli metriklere eklenmez",
+      "model_draft": null
+    },
+    "right": {
+      "record_ids": [],
+      "source_ids": [],
+      "operational_signal": "supported",
+      "legal_relevance": null,
+      "grounded_explanation": null,
+      "model_selection": null,
+      "missing_information": [],
+      "external_references": [],
+      "notes": "TEST dosyanın geneli metriklere eklenmez",
+      "model_draft": null
+    },
+    "differing_record_ids": false,
+    "differing_source_ids": false,
+    "differing_external_references": false
+  },
+  "findings": [
+    {
+      "id": "main:A1",
+      "title": "Tekrar ödeme / fatura tutarı aşımı",
+      "domain": "main",
+      "ratings": {
+        "operational_signal": {
+          "left": "supported",
+          "right": "supported",
+          "state": "agree"
+        },
+        "legal_relevance": {
+          "left": "out_of_scope",
+          "right": "out_of_scope",
+          "state": "unresolved"
+        },
+        "grounded_explanation": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "model_selection": {
+          "left": null,
+          "right": null,
+          "state": "not_applicable"
+        },
+        "model_draft": {
+          "left": "not_assessed",
+          "right": "not_assessed",
+          "state": "unresolved"
+        }
+      },
+      "left": {
+        "target_id": "main:A1",
+        "record_ids": [
+          "main:invoices:1",
+          "main:invoices:2"
+        ],
+        "source_ids": [],
+        "operational_signal": "supported",
+        "legal_relevance": "out_of_scope",
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": "not_assessed"
+      },
+      "right": {
+        "target_id": "main:A1",
+        "record_ids": [
+          "main:invoices:2",
+          "main:invoices:1"
+        ],
+        "source_ids": [],
+        "operational_signal": "supported",
+        "legal_relevance": "out_of_scope",
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": "not_assessed"
+      },
+      "differing_record_ids": false,
+      "differing_source_ids": false,
+      "differing_external_references": false
+    },
+    {
+      "id": "main:A2",
+      "title": "Ödeme öncesi teslim ve kabul",
+      "domain": "main",
+      "ratings": {
+        "operational_signal": {
+          "left": "supported",
+          "right": "not_supported",
+          "state": "disagree"
+        },
+        "legal_relevance": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "grounded_explanation": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "model_selection": {
+          "left": null,
+          "right": null,
+          "state": "not_applicable"
+        },
+        "model_draft": {
+          "left": "correct",
+          "right": "partially_correct",
+          "state": "disagree"
+        }
+      },
+      "left": {
+        "target_id": "main:A2",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": "supported",
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": "correct"
+      },
+      "right": {
+        "target_id": "main:A2",
+        "record_ids": [],
+        "source_ids": [
+          "main:TR-GOODS-COMMITTEE-6"
+        ],
+        "operational_signal": "not_supported",
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [
+          "TEST dış dayanak; doğrulanmış kaynak değil"
+        ],
+        "notes": null,
+        "model_draft": "partially_correct"
+      },
+      "differing_record_ids": false,
+      "differing_source_ids": true,
+      "differing_external_references": true
+    },
+    {
+      "id": "main:A3",
+      "title": "Ödeme öncesi teslim ve kabul",
+      "domain": "main",
+      "ratings": {
+        "operational_signal": {
+          "left": "uncertain",
+          "right": "uncertain",
+          "state": "unresolved"
+        },
+        "legal_relevance": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "grounded_explanation": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "model_selection": {
+          "left": null,
+          "right": null,
+          "state": "not_applicable"
+        },
+        "model_draft": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        }
+      },
+      "left": {
+        "target_id": "main:A3",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": "uncertain",
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "right": {
+        "target_id": "main:A3",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": "uncertain",
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "differing_record_ids": false,
+      "differing_source_ids": false,
+      "differing_external_references": false
+    },
+    {
+      "id": "process:process:UPLOAD-LONG:acceptance_before_settlement",
+      "title": "Kabul → Kesin ödeme ilk kayıt sırası",
+      "domain": "process",
+      "ratings": {
+        "operational_signal": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "legal_relevance": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "grounded_explanation": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "model_selection": {
+          "left": null,
+          "right": null,
+          "state": "not_applicable"
+        },
+        "model_draft": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        }
+      },
+      "left": {
+        "target_id": "process:process:UPLOAD-LONG:acceptance_before_settlement",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "right": {
+        "target_id": "process:process:UPLOAD-LONG:acceptance_before_settlement",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "differing_record_ids": false,
+      "differing_source_ids": false,
+      "differing_external_references": false
+    },
+    {
+      "id": "process:process:UPLOAD-OVER:acceptance_before_settlement",
+      "title": "Kabul → Kesin ödeme ilk kayıt sırası",
+      "domain": "process",
+      "ratings": {
+        "operational_signal": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "legal_relevance": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "grounded_explanation": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "model_selection": {
+          "left": null,
+          "right": null,
+          "state": "not_applicable"
+        },
+        "model_draft": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        }
+      },
+      "left": {
+        "target_id": "process:process:UPLOAD-OVER:acceptance_before_settlement",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "right": {
+        "target_id": "process:process:UPLOAD-OVER:acceptance_before_settlement",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "differing_record_ids": false,
+      "differing_source_ids": false,
+      "differing_external_references": false
+    },
+    {
+      "id": "process:process:UPLOAD-LONG:wait:2",
+      "title": "Geçmiş kayıtlara göre uzun adımlar arası bekleme",
+      "domain": "process",
+      "ratings": {
+        "operational_signal": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "legal_relevance": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "grounded_explanation": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "model_selection": {
+          "left": null,
+          "right": null,
+          "state": "not_applicable"
+        },
+        "model_draft": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        }
+      },
+      "left": {
+        "target_id": "process:process:UPLOAD-LONG:wait:2",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "right": {
+        "target_id": "process:process:UPLOAD-LONG:wait:2",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "differing_record_ids": false,
+      "differing_source_ids": false,
+      "differing_external_references": false
+    },
+    {
+      "id": "process:process:UPLOAD-LONG:isolation_forest",
+      "title": "Geçmiş süreç örüntüsüne göre istatistiksel aday",
+      "domain": "process",
+      "ratings": {
+        "operational_signal": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "legal_relevance": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "grounded_explanation": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        },
+        "model_selection": {
+          "left": null,
+          "right": null,
+          "state": "not_applicable"
+        },
+        "model_draft": {
+          "left": null,
+          "right": null,
+          "state": "unresolved"
+        }
+      },
+      "left": {
+        "target_id": "process:process:UPLOAD-LONG:isolation_forest",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "right": {
+        "target_id": "process:process:UPLOAD-LONG:isolation_forest",
+        "record_ids": [],
+        "source_ids": [],
+        "operational_signal": null,
+        "legal_relevance": null,
+        "grounded_explanation": null,
+        "model_selection": null,
+        "missing_information": [],
+        "external_references": [],
+        "notes": null,
+        "model_draft": null
+      },
+      "differing_record_ids": false,
+      "differing_source_ids": false,
+      "differing_external_references": false
+    }
+  ],
+  "metrics": {
+    "operational_signal": {
+      "eligible": 7,
+      "paired": 2,
+      "agree": 1,
+      "disagree": 1,
+      "unresolved": 5,
+      "not_applicable": 0,
+      "observed_agreement": 0.5
+    },
+    "legal_relevance": {
+      "eligible": 7,
+      "paired": 0,
+      "agree": 0,
+      "disagree": 0,
+      "unresolved": 7,
+      "not_applicable": 0,
+      "observed_agreement": null
+    },
+    "grounded_explanation": {
+      "eligible": 7,
+      "paired": 0,
+      "agree": 0,
+      "disagree": 0,
+      "unresolved": 7,
+      "not_applicable": 0,
+      "observed_agreement": null
+    },
+    "model_selection": {
+      "eligible": 0,
+      "paired": 0,
+      "agree": 0,
+      "disagree": 0,
+      "unresolved": 0,
+      "not_applicable": 7,
+      "observed_agreement": null
+    },
+    "model_draft": {
+      "eligible": 7,
+      "paired": 1,
+      "agree": 0,
+      "disagree": 1,
+      "unresolved": 6,
+      "not_applicable": 0,
+      "observed_agreement": 0
+    }
+  },
+  "hash_algorithm": "SHA-256",
+  "hash_serialization": "ECMAScript JSON.stringify UTF-8",
+  "input_digest_scope": "complete_parsed_packet",
+  "metric_policy": {
+    "method": "unweighted_exact_agreement",
+    "signal_labels": [
+      "supported",
+      "not_supported"
+    ],
+    "grade_labels": [
+      "correct",
+      "partially_correct",
+      "incorrect"
+    ],
+    "forms_may_be_incomplete": true
+  },
+  "metric_unit": "finding",
+  "case_assessment_in_metrics": false,
+  "findings_are_independent_cases": false,
+  "adjudication": null,
+  "expert_validated": false,
+  "reviewer_identity_verified": false,
+  "selection_is_independent": false,
+  "source_authenticated": false,
+  "legal_accuracy": null,
+  "real_precision": null,
+  "real_recall": null,
+  "calls_llm": false,
+  "server_persisted": false,
+  "comparison_sha256": "084c3aad6a55384f24ee6de2ea774af22984479afe8a5f4ccb96f4b8ece425b4"
+}
