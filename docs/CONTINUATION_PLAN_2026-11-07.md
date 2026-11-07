@@ -2,6 +2,8 @@
 
 ## Kullanıcının yeni hazırlık adımı · 1.20.2
 
+**Sonraki yeniden denetim:** İkinci hedef adımında 2–7 Kasım'ın altı ana dizini yerel HTTPS bağlantı sıfırlanması verdi; 3–6 Kasım resmî tarihli yolları web aracında açılamadı. Tam sayı PDF yolu da sınandı: 3 Kasım web içerik boyutu sınırına, diğer günler zaman aşımına takıldı; doğrudan kısmi indirme de başarısız oldu. Ham PDF veya tamamlanmış mükerrer zinciri elde edilmedi. 54 kabul dosyası ve kullanıcı ZIP'i aynı. [Özgün denemeler ve ikinci adımın durumu](benchmarks/procurement_user_source_followup_v1/README.md). Engelin yeniden başlatılmış sayacı iki; çoklu ağ istekleri ayrı hedef adımı sayılmadı.
+
 Başlık son genel özetle yeniden eşlendi; kayıt hazırlama, kural/ML, süreç, kanıt saklama, kapsam/tarih filtreli RAG ve LLM aynı kullanıcı akışında görünür hale getirildi. Yeni ilk kullanım rehberi ve son tarihsel okuyucu ayrı Windows paketine alındı. Gerçek üretimde bulunan düşük bellek tercihinin her yanıttan sonra sıfırlanması giderildi; oturuma bağlı eski istek iptali korunur. Ayrı regresyon sunucusunda yedi sahte yanıt ve yeni incelemede sıfırlama geçti. Bunlar gerçek model üretimi veya bağımsız hukuk başarısı sayılmaz. [Yeni paket, kabul ve açık sınırlar](USER_READINESS_2026-11-07.md).
 
 Bu paket, kaynak tarihini genişletmeden mevcut doğrulanmış kapsam içindeki yerel kullanımı iyileştirir. 2–7 Kasım ana/mükerrer yayın zinciri halen zorunlu açık iştir; 3–6 Kasım statik ve tarihli resmî fihrist yolları yeni web denemesinde de zaman aşımı verdi. Kaynak kabulünün ardından tarih genişleten yeni dağıtımın kabulü ayrıca yapılmalıdır. Hedef bu adımda yeniden başlatıldı; önceki engelli durumun üç adımı yeni denetime aktarılmaz. Gerçek kurum verisi/uzman erişimi yeniden istenmedi veya uydurulmadı.
