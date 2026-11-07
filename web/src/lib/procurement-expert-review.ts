@@ -24,8 +24,10 @@ function calendarDay(value: string) {
  * Bounded files, depth and value counts keep uploaded JSON inexpensive to inspect.
  * Input is never evaluated as code or merged into an application object.
  */
-export function parseExpertJSON(text: string): unknown {
-  if (new TextEncoder().encode(text).byteLength > MAX_EXPERT_PACKET_BYTES) fail('Uzman dosyası en fazla 2 MiB olabilir.')
+export const MAX_LOCAL_REVIEW_BYTES = 8 * 1024 * 1024
+export function parseExpertJSON(text: string, maxBytes = MAX_EXPERT_PACKET_BYTES): unknown {
+  if (maxBytes !== MAX_EXPERT_PACKET_BYTES && maxBytes !== MAX_LOCAL_REVIEW_BYTES) fail('Dosya boyutu sınırı geçersiz.')
+  if (new TextEncoder().encode(text).byteLength > maxBytes) fail(`Uzman dosyası en fazla ${maxBytes / 1024 / 1024} MiB olabilir.`)
   const input = text.replace(/^\uFEFF/, '')
   let index = 0, values = 0
   const whitespace = () => { while (/[\x20\t\r\n]/.test(input[index] ?? '') && index < input.length) index++ }

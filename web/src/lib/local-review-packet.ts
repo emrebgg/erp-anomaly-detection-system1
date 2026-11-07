@@ -5,7 +5,7 @@ import { getContractReview, isContractInput } from '@/lib/contract-review'
 import { getPaymentReview, isPaymentInput } from '@/lib/payment-review'
 import { getBudgetReview, isBudgetInput } from '@/lib/budget-review'
 import { contentDigest } from '@/lib/procurement-expert-packet'
-import { parseExpertJSON, istanbulToday } from '@/lib/procurement-expert-review'
+import { parseExpertJSON, istanbulToday, MAX_LOCAL_REVIEW_BYTES } from '@/lib/procurement-expert-review'
 import { isCaseDetail, uuid, type CaseDetail } from '@/lib/local-workspace'
 import { modelSelected, type GenerationValue } from '@/lib/generation'
 import { verifyDraftDigests } from '@/lib/model-rationales'
@@ -19,7 +19,7 @@ export type Domain = 'main' | 'tender' | 'contract' | 'payment' | 'budget' | 'pr
 export const DOMAINS: Record<Domain, string> = { main: 'Satın alma kayıtları', tender: 'İhale bildirimi', contract: 'Sözleşme uygulaması', payment: 'Banka / ERP mutabakatı', budget: 'Yıllık alım sınırı', process:'Süreç ve ML incelemesi' }
 export const SIGNALS = { supported: 'Destekleniyor', not_supported: 'Desteklenmiyor', uncertain: 'Belirsiz', out_of_scope: 'Kapsam dışında' } as const
 export const GRADES = { correct: 'Doğru', partially_correct: 'Kısmen doğru', incorrect: 'Yanlış', not_assessed: 'Değerlendirilmedi', not_available: 'Bu çıktı yok' } as const
-export const MAX_REVIEW_BYTES = 2 * 1024 * 1024
+export const MAX_REVIEW_BYTES = MAX_LOCAL_REVIEW_BYTES
 export type Assessment = { record_ids: string[]; source_ids: string[]; operational_signal: keyof typeof SIGNALS | null; legal_relevance: keyof typeof SIGNALS | null;
   grounded_explanation: keyof typeof GRADES | null; model_selection: keyof typeof GRADES | null; model_draft?: keyof typeof GRADES | null; missing_information: string[]; external_references: string[]; notes: string | null }
 export type Target = { id: string; domain: Domain; original_id: string; title: string; status: string;
@@ -126,8 +126,8 @@ export async function makeLocalReviewPacket(data: CaseDetail, mode: ReviewMode):
 }
 export function localReviewJSON(packet: LocalReviewPacket): string {
   const result = JSON.stringify(packet, null, 2)
-  if (new TextEncoder().encode(result).byteLength > MAX_REVIEW_BYTES) fail('Değerlendirme dosyası 2 MiB sınırını aşıyor. Yalnız kayıtları içeren paketi veya tam yıllık/ilişkili grupları ayrı incelemeyi kullanın.')
-  parseExpertJSON(result) // The viewer's depth/value limits apply to exports as well.
+  if (new TextEncoder().encode(result).byteLength > MAX_REVIEW_BYTES) fail('Değerlendirme dosyası 8 MiB sınırını aşıyor. Yalnız kayıtları içeren paketi veya tam yıllık/ilişkili grupları ayrı incelemeyi kullanın.')
+  parseExpertJSON(result, MAX_REVIEW_BYTES) // The viewer's depth/value limits apply to exports as well.
   return result
 }
 export function assessmentAvailability(packet: LocalReviewPacket, targetId = 'case') {
@@ -213,8 +213,8 @@ export async function validateLocalReviewPacket(value: unknown, expectedCase?: C
   return structuredClone(packet)
 }
 export async function readLocalReviewPacket(file: File, expectedCase?: CaseDetail) {
-  if (file.size > MAX_REVIEW_BYTES) fail('Değerlendirme dosyası en fazla 2 MiB olabilir.')
-  return validateLocalReviewPacket(parseExpertJSON(await file.text()),expectedCase)
+  if (file.size > MAX_REVIEW_BYTES) fail('Değerlendirme dosyası en fazla 8 MiB olabilir.')
+  return validateLocalReviewPacket(parseExpertJSON(await file.text(), MAX_REVIEW_BYTES),expectedCase)
 }
 export function localReviewProgress(packet: LocalReviewPacket) {
   const reviewer = Object.values(packet.review.reviewer).every(v => typeof v === 'string' && !!v.trim())
