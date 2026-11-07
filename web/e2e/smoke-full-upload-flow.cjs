@@ -28,6 +28,11 @@ async function main(){
     const r=await run;assert.equal(r.status(),200,await r.text());const value=await r.json();await panel.getByTestId('process-review-output').waitFor();return value
   }
   try{
+    for(const origin of [base,restoreBase]){
+      const r=await page.request.get(origin+'/api/operator/health');assert.equal(r.status(),200)
+      const health=await r.json(),allowed=path.resolve(__dirname,'../../output/tests')+path.sep
+      assert.ok(path.resolve(health.storage_path).toLowerCase().startsWith(allowed.toLowerCase()),'Use only an isolated output/tests store')
+    }
     await page.goto(base+'/satin-alma-inceleme')
     assert.equal(await page.getByLabel('Çalışma örneği',{exact:true}).inputValue(),'local-empty')
     assert.equal(await page.getByRole('button',{name:'İncelemeyi başlat',exact:true}).isDisabled(),true)
@@ -44,36 +49,45 @@ async function main(){
     assert.equal(result.process_review.learning.models[0].train_process_ids.length,30)
     assert.equal(result.process_review.learning.models[0].calibration_process_ids.length,20)
     for(const method of ['Kayıt kuralı','ML modeli','Süreç madenciliği','Süreç kuralı'])assert.ok(await page.getByTestId('finding-list-item').filter({hasText:method}).count(),method)
-    const mainFinding=result.findings.find(f=>f.control==='payment_repeat')
-    const mainPanel=page.getByTestId('rag-rationale-panel');await mainPanel.getByLabel('RAG ile açıklanacak bulgu',{exact:true}).selectOption(mainFinding.id)
-    let pending=responseTo('/api/operator/rag-rationales');await mainPanel.getByRole('button',{name:'RAG ile bulguyu açıkla',exact:true}).click()
-    let response=await pending;assert.equal(response.status(),200,await response.text());result=await response.json()
-    let attempt=result.rag_rationales.attempts.at(-1);write('main-rag-attempt.json',attempt)
-    assert.equal(attempt.status,'llm_draft',attempt.failure_code);modelReceipts.push({method:'record_rule',status:attempt.status,attempts:attempt.attempts})
-    await mainPanel.getByTestId('rag-rationale-output').waitFor()
+    const mainPanel=page.getByTestId('rag-rationale-panel')
+    let pending,response,attempt
+    for(const mainFinding of result.findings){
+      await mainPanel.getByLabel('RAG ile açıklanacak bulgu',{exact:true}).selectOption(mainFinding.id)
+      const choice=await mainPanel.locator('option').evaluateAll(options=>options.map(o=>o.textContent))
+      assert.equal(new Set(choice).size,choice.length,'Findings must be distinguishable before generation')
+      pending=responseTo('/api/operator/rag-rationales');await mainPanel.getByRole('button',{name:'RAG ile bulguyu açıkla',exact:true}).click()
+      response=await pending;assert.equal(response.status(),200,await response.text());result=await response.json()
+      attempt=result.rag_rationales.attempts.at(-1);write('main-rag-'+mainFinding.id+'.json',attempt)
+      assert.equal(attempt.status,'llm_draft',attempt.failure_code);modelReceipts.push({method:'record_rule',finding_id:mainFinding.id,status:attempt.status,attempts:attempt.attempts})
+      await mainPanel.getByTestId('rag-rationale-output').waitFor()
+    }
     const processPanel=page.getByTestId('process-rag-panel')
-    for(const origin of ['machine_learning','process_mining','workflow_rule']){
-      const f=result.process_review.findings.find(f=>f.origin===origin&&(origin!=='workflow_rule'||f.process_id==='process:UPLOAD-OVER'))
-      assert.ok(f,origin);await processPanel.getByLabel('Açıklanacak süreç bulgusu',{exact:true}).selectOption(f.id)
+    for(const [index,f] of result.process_review.findings.entries()){
+      const origin=f.origin;await processPanel.getByLabel('Açıklanacak süreç bulgusu',{exact:true}).selectOption(f.id)
+      const choice=await processPanel.locator('option').evaluateAll(options=>options.map(o=>o.textContent))
+      assert.equal(new Set(choice).size,choice.length,'Process findings must be distinguishable')
       pending=responseTo('/api/operator/process-rag-rationales');await processPanel.getByRole('button',{name:'Süreç bulgusunu LLM ile açıkla',exact:true}).click()
       response=await pending;assert.equal(response.status(),200,await response.text());result=await response.json()
-      attempt=result.process_rag_rationales.attempts.at(-1);write(origin+'-attempt.json',attempt)
+      attempt=result.process_rag_rationales.attempts.at(-1);write('process-rag-'+index+'-'+origin+'.json',attempt)
       assert.equal(attempt.status,'llm_draft',attempt.failure_code);assert.equal(attempt.packet.reasoning_mode,origin==='workflow_rule'?'source_grounded':'evidence_only')
-      modelReceipts.push({method:origin,status:attempt.status,attempts:attempt.attempts});await processPanel.getByTestId('process-rag-output').waitFor()
+      modelReceipts.push({method:origin,finding_id:f.id,status:attempt.status,attempts:attempt.attempts});await processPanel.getByTestId('process-rag-output').waitFor()
     }
     await page.getByLabel('İnceleme adı',{exact:true}).fill('SYNTHETIC full upload acceptance')
     await page.getByRole('button',{name:'İncelemeyi kaydet',exact:true}).click();await page.getByRole('link',{name:'Dosyayı aç',exact:true}).click()
     await page.getByTestId('process-rag-output').waitFor();await page.getByTestId('rag-rationale-output').waitFor()
     const id=page.url().split('/').at(-1),savedResponse=await page.request.get(base+'/api/operator/cases/'+id);assert.equal(savedResponse.status(),200)
     const saved=await savedResponse.json();write('saved-case.json',saved)
+    const progress=await page.getByTestId('review-progress').innerText()
+    assert.ok(progress.includes('7 / 7 bulguda')&&progress.includes('5 kaynaklı, 2 yalnız olgusal'),progress)
     assert.deepEqual(saved.snapshot.result.process_rag_rationales,result.process_rag_rationales);assert.deepEqual(saved.snapshot.result.rag_rationales,result.rag_rationales)
     const report=await page.request.get(base+'/api/operator/cases/'+id+'/report');assert.equal(report.status(),200)
     const html=await report.text();assert.ok(html.includes('RAG ile kaynaklı LLM')&&html.includes('Süreç bulgusunun LLM'));fs.writeFileSync(path.join(output,'report.html'),html)
     await page.locator('summary').filter({hasText:'İnsan değerlendirmesi için dosya hazırla'}).click()
     for(const mode of ['records_only','reasoning_review']){
       await page.getByLabel('Değerlendirme dosyasının içeriği',{exact:true}).selectOption(mode)
-      const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Değerlendirme dosyasını indir',exact:true}).click()
-      const download=await pending,target=path.join(output,mode+'.json');await download.saveAs(target)
+      const pending=page.waitForEvent('download',{timeout:20000}),failure=page.getByRole('alert').waitFor({timeout:20000}).then(async()=>{throw Error(await page.getByRole('alert').innerText())})
+      await page.getByRole('button',{name:'Değerlendirme dosyasını indir',exact:true}).click()
+      const download=await Promise.race([pending,failure]),target=path.join(output,mode+'.json');await download.saveAs(target)
       const packet=JSON.parse(fs.readFileSync(target,'utf8'));assert.equal(packet.mode,mode)
       if(mode==='records_only'){assert.equal(packet.analysis,undefined);assert.ok(!JSON.stringify(packet).includes('"process_rag_rationales"'))}
       else{assert.deepEqual(packet.analysis.result,saved.snapshot.result);assert.equal(packet.analysis.targets.filter(t=>t.domain==='process').length,result.process_review.findings.length)}
@@ -81,12 +95,14 @@ async function main(){
     await page.setViewportSize({width:390,height:844});await page.getByTestId('process-rag-output').scrollIntoViewIfNeeded()
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:path.join(output,'mobile.png')})
     await page.setViewportSize({width:1440,height:1000})
+    const expectedAdded=(await (await page.request.get(base+'/api/operator/cases')).json()).total
     await page.goto(base+'/yardim');const backupWait=page.waitForEvent('download');await page.getByRole('button',{name:'Yedek indir',exact:true}).click()
     const backup=await backupWait,backupFile=path.join(output,'backup.json.gz');await backup.saveAs(backupFile)
     await page.goto(restoreBase+'/yardim');pending=responseTo('/api/operator/backup/preview')
     await page.getByLabel('İnceleme yedeği',{exact:true}).setInputFiles(backupFile);response=await pending;assert.equal(response.status(),200,await response.text())
-    assert.equal((await response.json()).new,1);pending=responseTo('/api/operator/backup/restore');await page.getByRole('button',{name:'1 yeni incelemeyi ekle',exact:true}).click()
-    response=await pending;assert.equal(response.status(),200,await response.text());assert.equal((await response.json()).added,1)
+    const preview=await response.json();assert.ok(preview.new>=1);pending=responseTo('/api/operator/backup/restore');await page.getByRole('button',{name:preview.new+' yeni incelemeyi ekle',exact:true}).click()
+    response=await pending;assert.equal(response.status(),200,await response.text());assert.equal((await response.json()).added,preview.new)
+    assert.equal(preview.new+preview.existing+preview.conflicts,expectedAdded)
     await page.goto(restoreBase+'/dosyalar/'+id);await page.getByTestId('process-rag-output').waitFor();await page.getByTestId('rag-rationale-output').waitFor()
     const restored=await (await page.request.get(restoreBase+'/api/operator/cases/'+id)).json();assert.deepEqual(restored.snapshot,saved.snapshot)
     write('restored-case.json',restored);assert.deepEqual(errors,[])
