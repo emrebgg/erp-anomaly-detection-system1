@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { assessmentAvailability, DOMAINS, getReviewSession, GRADES, keepReviewSession, localReviewJSON, localReviewProgress,
@@ -84,6 +85,7 @@ export function LocalReviewPage() {
   const packet = session?.packet, progress = packet ? localReviewProgress(packet) : undefined
   const assessment = packet ? active === 'case' ? packet.review.case_assessment : packet.review.findings.find(f => f.target_id === active) : undefined
   return <div className="mx-auto max-w-5xl space-y-6"><div><h1 className="local-display text-3xl">İnsan değerlendirmesi</h1><p className="mt-3 text-sm leading-7 text-muted-foreground">İşlem işaretini, mevzuat ilişkisini, otomatik gerekçeyi ve gerçek model seçimini ayrı değerlendirin. Girilen görüşler indirdiğiniz dosyada incelemeci beyanı olarak tutulur.</p></div>
+    <Link to="/degerlendirme/karsilastir" className="inline-block text-sm underline underline-offset-4">İki görüşü karşılaştır</Link>
     <section className="space-y-3 rounded-xl border p-5"><label className="block space-y-2 text-sm font-medium"><span>Değerlendirme dosyası aç</span><input type="file" accept=".json" className={field} disabled={busy} onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void load(file) }} /></label><p className="text-xs leading-6 text-muted-foreground">JSON · En fazla 8 MiB. Kaynak kayıtları bu bilgisayarda açılır; dosya açma veya görüş yazma model çağırmaz. Görüşleri indirmeden pencereyi kapatmayın.</p>{session?.expectedCase && <><p className="text-sm">Bu oturum yalnız seçilen özgün kayıtla eşleşen dosyayı kabul eder.</p><Button size="sm" variant="outline" onClick={independent} disabled={busy}>Başka dosya için özgün kayıt eşleştirmesini kaldır</Button></>}</section>
     {error && <p role="alert" className="rounded-lg border border-destructive/40 p-4 text-sm text-destructive">{error}</p>}{message && <p role="status" className="rounded-lg bg-muted/40 p-4 text-sm">{message}</p>}
     {packet && assessment && <fieldset disabled={busy} className="space-y-6">
