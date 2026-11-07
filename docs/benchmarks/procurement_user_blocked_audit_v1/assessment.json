@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-07T16:08:54.828140+00:00",
+  "resumed_goal_turn": 3,
+  "previous_goal_turn_classification": "no progress toward closing source gate; alternative routes tested and failed",
+  "same_blocking_condition_in_three_consecutive_resumed_goal_turns": true,
+  "turns": [
+    {
+      "turn": 1,
+      "product_progress": true,
+      "source_gate_closed": false,
+      "evidence": "procurement_user_readiness_v1/source-access.json"
+    },
+    {
+      "turn": 2,
+      "product_progress": false,
+      "source_gate_closed": false,
+      "evidence": "procurement_user_source_followup_v1/assessment.json"
+    },
+    {
+      "turn": 3,
+      "product_progress": false,
+      "source_gate_closed": false,
+      "evidence": "native-access.json"
+    }
+  ],
+  "blocking_condition": "missing_complete_official_2026_11_02_through_07_main_and_supplement_publication_chain",
+  "necessary_external_change": "reachable official content or verifiable official amendment/version history; then admit only supported dates and rerun the source-dependent clean release acceptance",
+  "blocked_audit_passed": true,
+  "recommended_goal_status": "blocked",
+  "goal_complete": false,
+  "requirements": [
+    {
+      "id": "scope1",
+      "requirement": "Record preparation and explicit missing-data behavior",
+      "status": "functional_evidence_preserved",
+      "evidence": [
+        "procurement_user_readiness_v1/browser-first-use.json",
+        "procurement_user_readiness_v1/delivery-live-flow/summary.json"
+      ]
+    },
+    {
+      "id": "scope2",
+      "requirement": "Separate ML and rule origins with source records",
+      "status": "functional_evidence_preserved_accuracy_unmeasured",
+      "evidence": [
+        "procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+      ]
+    },
+    {
+      "id": "scope3",
+      "requirement": "Process order, repetitions, waiting, and limitations",
+      "status": "functional_evidence_preserved",
+      "evidence": [
+        "procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+      ]
+    },
+    {
+      "id": "scope4",
+      "requirement": "Stored evidence, calculations, versions, report and backup",
+      "status": "functional_evidence_preserved",
+      "evidence": [
+        "procurement_user_readiness_v1/delivery-live-flow/saved-case.json",
+        "procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+        "procurement_user_readiness_v1/packaged-history-replay.json"
+      ]
+    },
+    {
+      "id": "scope5",
+      "requirement": "RAG institution/operation/date filters and abstention",
+      "status": "functional_evidence_with_date_limits",
+      "evidence": [
+        "procurement_user_readiness_v1/delivery-live-flow/main-rag-A1.json",
+        "procurement_retrieval_challenge_v1/README.md"
+      ]
+    },
+    {
+      "id": "scope6",
+      "requirement": "Real LLM requests, outputs and explicit failures",
+      "status": "functional_evidence_preserved_not_independent_legal_validation",
+      "evidence": [
+        "procurement_user_readiness_v1/live-model-assessment.json",
+        "procurement_user_readiness_v1/delivery-live-flow/summary.json"
+      ]
+    },
+    {
+      "id": "scope7",
+      "requirement": "Do not equate anomaly with violation",
+      "status": "preserved_confirmed_violation_count_null",
+      "evidence": [
+        "procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+      ]
+    },
+    {
+      "id": "plan1",
+      "requirement": "Complete 2-7 November main and supplementary official publication chain",
+      "status": "not_achieved_external_access_blocker",
+      "evidence": [
+        "native-access.json",
+        "web-observations.json",
+        "../procurement_user_source_followup_v1/README.md"
+      ]
+    },
+    {
+      "id": "plan2",
+      "requirement": "SHA-bound historical calculation/dependency preservation",
+      "status": "prior_acceptance_preserved",
+      "evidence": [
+        "procurement_rag_v2_history_v1/README.md",
+        "procurement_user_readiness_v1/packaged-history-replay.json"
+      ]
+    },
+    {
+      "id": "plan3",
+      "requirement": "Defined query variation and scope/date counterexamples with honest labels",
+      "status": "defined_experiment_accepted_not_independent_legal_gold",
+      "evidence": [
+        "procurement_retrieval_challenge_v1/README.md"
+      ]
+    },
+    {
+      "id": "plan4",
+      "requirement": "Clean release acceptance after source-date update",
+      "status": "not_achieved_depends_on_plan1",
+      "evidence": [
+        "procurement_user_readiness_v1/README.md"
+      ]
+    }
+  ],
+  "functional_package_still_available": "1.20.2",
+  "title_matches_defined_scope": true,
+  "user_package_changed": false,
+  "corpus_modified": false,
+  "legal_dates_extended": false,
+  "new_model_calls": 0,
+  "new_wide_test_runs": 0,
+  "real_institution_accuracy_and_independent_legal_quality": "unmeasured; no data or labels fabricated",
+  "network_attempts_are_not_separate_goal_turns": true
+}
