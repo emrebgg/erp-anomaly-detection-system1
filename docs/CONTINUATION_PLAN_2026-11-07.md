@@ -1,5 +1,11 @@
 # Sonraki işler ve bitirme kanıtları
 
+## Son kullanıcı talimatı · engellenmiş dış işleri atlayarak teslim
+
+Kullanıcı, engellenmiş durumlarda durmak yerine ilerlenmesini istedi. Bu nedenle resmî erişim, gerçek kurum verisi ve bağımsız uzman yokluğuna bağlı işler [güncel 1.20.3 teslim kabulünde](DELIVERY_ACCEPTANCE_2026-11-07.md) açık erteleme listesine alındı. Bu talimat, aşağıdaki eski `blocked` kararının mevcut teslimi durdurmasının önündedir. Mevzuat tarihleri veya doğrulanmamış başarı iddiaları değiştirilmez; çekimserlik ve kanıt kapıları korunur. Son incelemede bulunan yıllık alım taslağının hatalı dosya/bağlantıyla silinmesi giderildi. 1.20.2'nin başlık/işlev kabulü, 1.20.3'ün hedefli düzeltme kabulü ve [açılış rehberi](../TESLIM.md) mevcut teslimin dayanağıdır.
+
+Aşağıdaki kaynak güncelleme/bağımsız ölçüm planları ve engel denetimleri tarihsel kayıt ve gelecekteki çalışma olarak korunur. Yeni güvenilir içerik/veri/uzman erişimi sağlanırsa ilgili ayrı kabul yapılmalıdır; bu teslim için aynı başarısız erişim döngüsü yeniden başlatılmaz.
+
 ## Kullanıcının yeni hazırlık adımı · 1.20.2
 
 **Son bitirme denetimi:** Aynı resmî yayın zinciri engeli üç ardışık yeniden başlatılmış hedef adımında sürdü. Üçüncü adımda altı ana dizin yine bağlantı sıfırlanması, web aracı da eksik günlerde zaman aşımı verdi. Başlık ve paket kabulünün 60 özgün kanıt dosyası ile ZIP kimliği yeniden eşleşti; korpus/tarih aralıkları aynı. [Gereksinim tablosu, özgün denemeler ve engel denetimi](benchmarks/procurement_user_blocked_audit_v1/README.md). Zorunlu kaynak kabulü ve ardından güncel tarihli yeni temiz paket kabulü için dış kaynak durumunun değişmesi gerekiyor; genel hedef tamamlanmış değildir. Üç adımlı engel koşulu sağlandığından amaç durumu için öneri `blocked`dır; yalnız amaç yönetim aracının sonucu gerçek durumu belirler.

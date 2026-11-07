@@ -1,0 +1,13 @@
+{
+  "missing-budget-binding.txt": {
+    "successful_run": false,
+    "cause": "New test omitted required expected_budget_sha256 when saving an annual-budget session. Product correctly rejected it with HTTP 409.",
+    "resolution": "Test includes the returned budget review hash; source and packaged final runs passed."
+  },
+  "old-reanalysis-wait.txt": {
+    "successful_run": false,
+    "cause": "Older test waited for a start button still visible on the intentionally preserved old form, then asserted before validated replacement finished.",
+    "resolution": "Wait for the new validated saved-case title before asserting reset; source and packaged final runs passed."
+  },
+  "restricted_local_network_runs": "Restricted local execution did not advance local-network checks. Only normal-local final executions are acceptance results."
+}

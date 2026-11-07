@@ -1,5 +1,7 @@
 # Başlık, kapsam ve kullanıcı paketi · 1.20.2
 
+Bu belge 1.20.2'nin özgün kabulünü kaydeder. Güncel kullanıcı teslimi, yıllık alım taslağı korumasını ekleyen [1.20.3 kabul kaydıdır](DELIVERY_ACCEPTANCE_2026-11-07.md). Aşağıdaki paket kimliği ve deneyler kendi sürümlerine aittir.
+
 7 Kasım 2026. Projenin başlığı **ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi** olarak korunur. Başlık, [son genel özetteki](PROJECT_SCOPE.md) işlevleri karşılar. Önceki muhasebe, kart ve satış deneyleri araştırma arşividir; onların başarı sayıları bu kullanıcı paketinin başarısı değildir.
 
 | Başlığın gerektirdiği iş | Kullanıcının izleyeceği yol | Doğrulama sınırı |
@@ -23,4 +25,4 @@ Son ZIP'in kendi Başlat dosyası, boş deneme deposu ve Edge ile şablon, Excel
 
 Son pakette ayrıca JSON/XLSX → ayrı geçmiş/ML/süreç → **yedi gerçek yerel LLM açıklaması** → kayıt/rapor/tam-kör değerlendirme dosyası/yedekten dönüş geçti. Bu bilgisayarda kabul **düşük bellek seçeneğiyle** yapıldı ve tercih sonraki bulgularda korundu. Önceki standart profil hataları ve doğrudan zaman aşımı kaydı saklandı; başarılı yedi açıklamanın beşi kaynaklı, ikisi yalnız olgusaldır. Bu adımda toplam 11 gerçek deneme, 8 kabul ve 3 başarısızlık vardır; önceki kayıtların tekrarı ve sahte sağlayıcı kontrolü bu sayılara eklenmez.
 
-**Genel hedef tamamlandı sayılmadı.** Yeni sürüm kaynak tarihlerini genişletmez. Bu adımda 3–6 Kasım ana dizinleri ve resmî tarihli fihrist yolları web erişiminde yine zaman aşımı verdi; 2–7 Kasım ana/mükerrer yayın zinciri tamamlanmadı. Hükme göre 1–3 Kasım son doğrulama sınırları korunur. Gerçek kurum başarımı ve bağımsız hukuk yeterliliği de mevcut olmayan veri/uzman görüşüyle doldurulmaz. Yeni paket, doğrulanmış kapsam içindeki yerel inceleme içindir.
+**Son kullanıcı talimatıyla teslim:** Önceki yönergede kaynak engeli nedeniyle genel hedef tamamlanmamıştı. Kullanıcı artık engellenmiş işlerde durmak yerine ilerlemeyi istedi. [Güncel 1.20.3 teslim kabulünde](DELIVERY_ACCEPTANCE_2026-11-07.md) erişilemeyen yayın zinciri ve mevcut olmayan bağımsız veri/uzman ölçümleri açıkça ertelendi. Bu işler doğrulanmış sayılmaz. Kaynak tarihleri genişletilmez; hükme göre 1–3 Kasım son sınırları ve aralık dışında çekimserlik korunur. Önceki donmuş kabul/engel kayıtları kendi tarih ve talimat bağlamında aynen saklanır.

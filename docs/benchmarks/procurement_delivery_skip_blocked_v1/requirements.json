@@ -1,0 +1,69 @@
+[
+  {
+    "requirement": "Kayıt hazırlama",
+    "accepted": true,
+    "evidence": [
+      "first-use/result.json",
+      "../procurement_user_readiness_v1/delivery-live-flow/summary.json"
+    ],
+    "limits": "Sentetik JSON/XLSX kayıtları ve alan/kimlik doğrulaması; gerçek kurum verisi değildir."
+  },
+  {
+    "requirement": "ML ve kural kontrolleri",
+    "accepted": true,
+    "evidence": [
+      "../procurement_user_readiness_v1/delivery-live-flow/saved-case.json",
+      "source-parity.json",
+      "packaged-history.json"
+    ],
+    "limits": "30 öğrenme/20 kalibrasyon geçmişi; gerçek kurum doğruluk oranı ölçülmedi."
+  },
+  {
+    "requirement": "Süreç madenciliği",
+    "accepted": true,
+    "evidence": [
+      "../procurement_user_readiness_v1/delivery-live-flow/summary.json",
+      "packaged-history.json"
+    ],
+    "limits": "Sıra/tekrar/bekleme ve aynı gün belirsizliği; istatistik eşiği hukuki süre değildir."
+  },
+  {
+    "requirement": "Bulgu kanıtları, saklama ve rapor",
+    "accepted": true,
+    "evidence": [
+      "first-use/result.json",
+      "packaged-history.json",
+      "packaged-annual-budget/saved-report.html"
+    ],
+    "limits": "Snapshot, rapor ve yedek uyumu; gerçek kullanıcı deposuna yazılmadı."
+  },
+  {
+    "requirement": "Kurum/işlem/tarih filtreli RAG",
+    "accepted": true,
+    "evidence": [
+      "../procurement_user_readiness_v1/delivery-live-flow/saved-case.json",
+      "source-parity.json",
+      "frozen-evidence-check.json"
+    ],
+    "limits": "Korpus v7 ve hükme göre 1/3 Kasım tarih sınırları; bağımsız uzman başarısı değildir."
+  },
+  {
+    "requirement": "Gerçek LLM açıklaması ve başarısızlık görünürlüğü",
+    "accepted": true,
+    "evidence": [
+      "../procurement_user_readiness_v1/live-model-assessment.json",
+      "packaged-history.json",
+      "source-parity.json"
+    ],
+    "limits": "1.20.2 gerçek üretim kanıtı ve değişmeyen politika kullanıldı. 1.20.3 adımında sıfır yeni üretim; tekrar veya sahte yanıt gerçek çağrı sayılmaz."
+  },
+  {
+    "requirement": "Anomali/eksik kanıt/ihlal ayrımı",
+    "accepted": true,
+    "evidence": [
+      "../procurement_user_readiness_v1/delivery-live-flow/saved-case.json",
+      "packaged-annual-budget/base-response.json"
+    ],
+    "limits": "confirmed_violation_count=null, legal_validation=false; kesin hukuk/uygunluk kararı yok."
+  }
+]
