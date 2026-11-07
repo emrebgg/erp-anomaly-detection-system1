@@ -88,7 +88,10 @@ export async function verifyProcessRag(result:ReviewResult){
     if(await sha(canonicalDraftJSON(p))!==row.packet_sha256||row.request&&await sha(canonicalDraftJSON(row.request))!==row.request_sha256
       ||row.raw_reply!==null&&row.failure_code!=='response_size'&&await sha(row.raw_reply)!==row.reply_sha256)throw Error('Süreç açıklamasının istek veya yanıt kaydı değişmiş.')
     if(p.abstention_reason)continue
-    for(const [index,retrieval] of p.retrievals!.entries())await verifyRetrieval(retrieval,{query:m.query,context:result.context,transaction_date:m.dates[index],operation:m.mapped?'payment':'unknown',limit:5},result.source_verification.registry_sha256,result.sources)
+    for(const [index,retrieval] of p.retrievals!.entries()){
+      if(retrieval.version!=='procurement_rag_retrieval_v1')throw Error('Süreç açıklamasının kaynak arama sürümü değişmiş.')
+      await verifyRetrieval(retrieval,{query:m.query,context:result.context,transaction_date:m.dates[index],operation:m.mapped?'payment':'unknown',limit:5},result.source_verification.registry_sha256,result.sources)
+    }
     const common=p.retrievals![0].matches.filter(s=>m.mapped&&s.source_id==='TR-5018-33'&&p.retrievals!.every(r=>r.matches.some(t=>t.source_id===s.source_id&&t.version_id===s.version_id)))
     if(!same(p.sources!.map(s=>s.source_id),common.map(s=>s.source_id)))throw Error('Süreç için seçilen hukuki dayanak değişmiş.')
     for(const source of p.sources!)if(!same(source.transaction_dates,m.dates)||!p.retrievals!.every(r=>r.matches.some(s=>s.source_id===source.source_id&&s.version_id===source.version_id&&same(s.excerpts,source.excerpts))))throw Error('Süreç hükmü bütün olay tarihlerini kapsamıyor.')

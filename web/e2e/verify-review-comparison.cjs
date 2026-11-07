@@ -7,7 +7,7 @@ async function main(){
  const parse=library('procurement-expert-review'),read=file=>{assert.ok(fs.statSync(file).size<=parse.MAX_LOCAL_REVIEW_BYTES,'File exceeds 8 MiB');return parse.parseExpertJSON(fs.readFileSync(file,'utf8'),parse.MAX_LOCAL_REVIEW_BYTES)}
  const [first,second,stored]=process.argv.slice(2).map(read),fresh=await library('local-review-comparison').compareLocalReviews(first,second)
  assert.equal(typeof stored.generated_at,'string');assert.equal(new Date(stored.generated_at).toISOString(),stored.generated_at)
- const {comparison_sha256,...body}={...fresh,generated_at:stored.generated_at}
+ const {comparison_sha256:_oldDigest,...body}={...fresh,generated_at:stored.generated_at}
  const expected={...body,comparison_sha256:createHash('sha256').update(JSON.stringify(body)).digest('hex')}
  assert.deepEqual(stored,expected,'Comparison differs from its original packets or current comparison rules')
  console.log(JSON.stringify({passed:true,original_packets:2,findings:stored.findings.length,metrics_recomputed:true,input_digests_verified:true,comparison_digest_verified:true,model_calls:0,expert_validation:false}))

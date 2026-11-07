@@ -52,6 +52,8 @@ def preflight(folder):
     folder.mkdir(parents=True, exist_ok=True)
     # Validate the source and bounded explanation path, without creating a review file.
     corpus=Corpus()
+    from procurement_rag.retrieval_v2 import normalization_identity
+    normalization_identity()
     verify_tender_source(corpus)
     contract_source=verify_contract_source()
     assert assemble_contract(contract_example(),'0'*64,contract_source)['legal_validation'] is False

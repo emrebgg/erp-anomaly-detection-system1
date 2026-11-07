@@ -8,26 +8,40 @@ export const RAG_OPERATIONS = {
 } as const
 export type RagOperation = keyof typeof RAG_OPERATIONS
 export type RagRequest = { query: string; context: Context; transaction_date: string; operation: RagOperation; limit: number }
+export const RAG_RETRIEVAL_V1 = 'procurement_rag_retrieval_v1' as const
+export const RAG_RETRIEVAL_VERSION = 'procurement_rag_retrieval_v2' as const
+export type RagRetrievalVersion = typeof RAG_RETRIEVAL_V1 | typeof RAG_RETRIEVAL_VERSION
+export type RagNormalization = { library: 'snowballstemmer'; version: '3.1.1'; algorithm: 'turkish';
+  aliases: { 'sınır': 'limit' }; field_weights: { title: 3; body: 1; citation: 0.3 } }
+const RAG_NORMALIZATION: RagNormalization = { library: 'snowballstemmer', version: '3.1.1', algorithm: 'turkish',
+  aliases: { 'sınır': 'limit' }, field_weights: { title: 3, body: 1, citation: 0.3 } }
 export type RagMatch = { source_id: string; law: string; article: string; title: string; url: string; mapping_limit: string;
   score: number; matched_terms: string[]; version_id: string;
   applicability: { eligibility: 'candidate'; temporal_status: 'verified'; transaction_dates: string[]; legal_conclusion_allowed: false };
   excerpts: { id: string; text: string; document_id: string; text_sha256: string; document_sha256: string; locator: unknown }[] }
-export type RagResult = { version: 'procurement_rag_retrieval_v1'; request: RagRequest; registry_sha256: string;
-  status: 'retrieved' | 'abstained'; matches: RagMatch[]; eligible_sources: number; ranked_sources: number;
-  excluded: { source_id: string; reasons: string[] }[]; legal_validation: false; semantic_validation: false;
-  model_called: false; limitation: string; retrieval_sha256: string }
+type RagResultBase = { request: RagRequest; registry_sha256: string; status: 'retrieved' | 'abstained'; matches: RagMatch[];
+  eligible_sources: number; ranked_sources: number; excluded: { source_id: string; reasons: string[] }[];
+  legal_validation: false; semantic_validation: false; model_called: false; limitation: string; retrieval_sha256: string }
+export type RagResult = (RagResultBase & { version: typeof RAG_RETRIEVAL_V1; method: 'bm25_words'; normalization?: never })
+  | (RagResultBase & { version: typeof RAG_RETRIEVAL_VERSION; method: 'bm25_turkish_fields'; normalization: RagNormalization })
 
 const object = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const hash = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v)
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string')
+const same = (a: unknown, b: unknown) => canonicalDraftJSON(a) === canonicalDraftJSON(b)
 async function sha(value: string) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('')
 }
 
+function retrievalConfig(value: Record<string, unknown>) {
+  if (value.version === RAG_RETRIEVAL_V1) return value.method === 'bm25_words' && !Object.hasOwn(value, 'normalization')
+  return value.version === RAG_RETRIEVAL_VERSION && value.method === 'bm25_turkish_fields' && object(value.normalization) && same(value.normalization, RAG_NORMALIZATION)
+}
+
 export async function verifyRetrieval(value: unknown, request: RagRequest, registry: string, sources: Source[]): Promise<RagResult> {
-  if (!object(value) || value.version !== 'procurement_rag_retrieval_v1' || value.registry_sha256 !== registry
-    || value.method !== 'bm25_words' || value.legal_validation !== false || value.semantic_validation !== false || value.model_called !== false
+  if (!object(value) || !retrievalConfig(value) || value.registry_sha256 !== registry
+    || value.legal_validation !== false || value.semantic_validation !== false || value.model_called !== false
     || value.scope_basis !== 'user_declared_context_and_operation' || canonicalDraftJSON(value.request) !== canonicalDraftJSON(request)
     || !['retrieved', 'abstained'].includes(String(value.status)) || !Array.isArray(value.matches) || value.matches.length > request.limit
     || (value.status === 'retrieved') !== (value.matches.length > 0) || !Array.isArray(value.excluded)

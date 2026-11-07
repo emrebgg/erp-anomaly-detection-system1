@@ -9,7 +9,8 @@ def engine_fingerprint():
     paths = [p for p in Path(__file__).parent.glob('*.py') if p.name != 'evaluation_release.py']
     # Module calculations, source definitions and selection transports all bind a saved review.
     for package in ('procurement_reasoning', 'procurement_grounding', 'procurement_tender',
-                    'procurement_contract', 'procurement_payment', 'procurement_budget'):
+                    'procurement_contract', 'procurement_payment', 'procurement_budget',
+                    'procurement_rag', 'procurement_process'):
         paths.extend(p for p in (root/package).glob('*.py') if p.name not in ('service.py', 'study.py', 'study_data.py'))
         registry = root/package/'source_registry.json'
         if registry.is_file(): paths.append(registry)

@@ -22,6 +22,9 @@ def register(app,sessions,lock,client_factory):
     def create(body:ProcessRagRequest):
         from procurement_desktop.validation import validate_snapshot
         snapshot=sessions.get(body.session_id);result=snapshot['result'];old=result.get('process_rag_rationales')
+        from procurement_desktop.history import is_historical
+        if is_historical(result):
+            raise HTTPException(409,'Eski motorla hazırlanmış incelemeye yeni açıklama eklenmez. Kayıtları yeniden inceleyin.')
         if (result['analysis_sha256']!=body.expected_analysis_sha256
                 or result.get('process_review',{}).get('review_sha256')!=body.expected_process_sha256
                 or (old['bundle_sha256'] if old else None)!=body.expected_process_rag_sha256):

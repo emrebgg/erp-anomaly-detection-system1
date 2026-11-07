@@ -2,7 +2,9 @@ import { canonicalDraftJSON } from '@/lib/model-rationales'
 import type { ReviewResult } from '@/lib/procurement-legal'
 import { verifyRetrieval, type RagMatch, type RagResult } from '@/lib/procurement-rag'
 
-export const RAG_DRAFT_VERSION = 'procurement_rag_rationales_v1'
+export const RAG_DRAFT_VERSION = 'procurement_rag_rationales_v2' as const
+export const RAG_DRAFT_VERSIONS = ['procurement_rag_rationales_v1', RAG_DRAFT_VERSION] as const
+export type RagDraftVersion = typeof RAG_DRAFT_VERSIONS[number]
 export type RagProse = { case_summary: string; connections: { explanation: string; fact_ids: string[]; source_ids: string[] }[]; question_ids: string[] }
 export type RagPacket = { version: string; analysis_sha256: string; finding_id: string; abstention_reason: string | null;
   control?: string; operation?: string; transaction_dates?: string[]; facts?: ReviewResult['facts']; records?: ReviewResult['evidence'];
@@ -12,25 +14,28 @@ export type RagAttempt = { finding_id: string; packet: RagPacket; packet_sha256:
   generated_at: string; status: 'llm_draft' | 'abstained' | 'provider_unavailable' | 'rejected'; failure_code: string | null; attempts: number;
   model_identity: { provider: string; model: string; model_digest: string } | null;
   response: { model: string; done: boolean; done_reason: string } | null; raw_reply: string | null; reply_sha256: string | null; output: RagProse | null }
-export type RagBundle = { version: typeof RAG_DRAFT_VERSION; analysis_sha256: string; policy_sha256: string; bundle_sha256: string;
+export type RagBundle = { version: RagDraftVersion; analysis_sha256: string; policy_sha256: string; bundle_sha256: string;
   legal_validation: false; semantic_validation: false; model_origin_authenticated: false; attempts: RagAttempt[] }
 const object = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const hash = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v)
 const text = (v: unknown): v is string => typeof v === 'string' && v.length > 0
 const same = (a: unknown, b: unknown) => canonicalDraftJSON(a) === canonicalDraftJSON(b)
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(text)
+const isRagVersion = (v: unknown): v is RagDraftVersion => RAG_DRAFT_VERSIONS.includes(v as RagDraftVersion)
+const retrievalVersion = (version: RagDraftVersion) => version === RAG_DRAFT_VERSIONS[0] ? 'procurement_rag_retrieval_v1' as const : 'procurement_rag_retrieval_v2' as const
 const MODEL = 'gemma4:12b-it-q4_K_M'
 
 export function isRagBundle(v: unknown, result: ReviewResult): v is RagBundle {
-  if (!object(v) || v.version !== RAG_DRAFT_VERSION || v.analysis_sha256 !== result.analysis_sha256
+  if (!object(v) || !isRagVersion(v.version) || v.analysis_sha256 !== result.analysis_sha256
     || !hash(v.policy_sha256) || !hash(v.bundle_sha256) || v.legal_validation !== false || v.semantic_validation !== false || v.model_origin_authenticated !== false
     || !Array.isArray(v.attempts) || !v.attempts.length || v.attempts.length > 32) return false
+  const version = v.version, expectedRetrieval = retrievalVersion(version)
   for (const row of v.attempts) {
     if (!object(row) || !object(row.packet) || !hash(row.packet_sha256) || !text(row.generated_at)
       || !['standard', 'memory_saver'].includes(String(row.profile)) || !['llm_draft', 'abstained', 'provider_unavailable', 'rejected'].includes(String(row.status))) return false
     const finding = result.findings.find(f => f.id === row.finding_id)
     const packet = row.packet
-    if (!finding || packet.version !== RAG_DRAFT_VERSION || packet.finding_id !== finding.id || packet.analysis_sha256 !== result.analysis_sha256) return false
+    if (!finding || packet.version !== version || packet.finding_id !== finding.id || packet.analysis_sha256 !== result.analysis_sha256) return false
     if (row.status === 'abstained') {
       if (!text(packet.abstention_reason) || row.failure_code !== packet.abstention_reason || row.request !== null || row.output !== null || row.attempts !== 0) return false
       continue
@@ -38,6 +43,7 @@ export function isRagBundle(v: unknown, result: ReviewResult): v is RagBundle {
     if (packet.abstention_reason !== null || packet.control !== finding.control || packet.observation !== finding.observation || !same(packet.context, result.context)
       || !same(packet.facts, result.facts.filter(f => finding.fact_ids.includes(f.id)))
       || !Array.isArray(packet.records) || !Array.isArray(packet.sources) || !packet.sources.length || !Array.isArray(packet.retrievals)
+      || !packet.retrievals.every(r => object(r) && r.version === expectedRetrieval)
       || !strings(packet.transaction_dates) || !packet.transaction_dates.length || !object(row.request) || row.request.model !== MODEL
       || !hash(row.request_sha256) || !Array.isArray(row.request.messages) || row.request.messages.length !== 2) return false
     const eids = new Set(result.facts.filter(f => finding.fact_ids.includes(f.id)).flatMap(f => f.evidence_ids))
@@ -75,6 +81,7 @@ export async function verifyRagDigests(bundle: RagBundle, result: ReviewResult) 
   if (!isRagBundle(bundle, result)) throw Error('RAG açıklaması görüntülenen bulguyla eşleşmedi.')
   const { bundle_sha256, ...rest } = bundle
   if (await sha(canonicalDraftJSON(rest)) !== bundle_sha256) throw Error('RAG üretim kaydı eksik veya değişmiş.')
+  const expectedRetrieval = retrievalVersion(bundle.version)
   for (const row of bundle.attempts) {
     if (await sha(canonicalDraftJSON(row.packet)) !== row.packet_sha256) throw Error('RAG kanıt paketi değişmiş.')
     if (row.request && await sha(canonicalDraftJSON(row.request)) !== row.request_sha256) throw Error('RAG model isteği değişmiş.')
@@ -85,6 +92,7 @@ export async function verifyRagDigests(bundle: RagBundle, result: ReviewResult) 
     const dates = [...new Set(finding.legal_references.flatMap(ref => ref.applicability.transaction_dates))].sort()
     if (!same(packet.transaction_dates, dates) || packet.retrievals!.length !== dates.length) throw Error('RAG işlem tarihleri değişmiş.')
     for (const [index, retrieval] of packet.retrievals!.entries()) {
+      if (retrieval.version !== expectedRetrieval) throw Error('RAG kaynak arama sürümü açıklama paketiyle eşleşmedi.')
       if (retrieval.request.transaction_date !== dates[index] || !same(retrieval.request.context, result.context)) throw Error('RAG getirim kapsamı değişmiş.')
       await verifyRetrieval(retrieval, retrieval.request, result.source_verification.registry_sha256, result.sources)
     }
@@ -109,6 +117,7 @@ export function isRagUpdate(next: ReviewResult, previous: ReviewResult, findingI
   const { rag_rationales: _old, review_session_id: _oldSession, ...oldBase } = previous
   const { rag_rationales: bundle, review_session_id: _newSession, ...newBase } = next
   const before = previous.rag_rationales?.attempts ?? []
+  if (previous.rag_rationales && previous.rag_rationales.version !== bundle!.version) return false
   return same(oldBase, newBase) && bundle!.attempts.length === before.length + 1 && same(bundle!.attempts.slice(0, -1), before)
     && bundle!.attempts.at(-1)?.finding_id === findingId
 }

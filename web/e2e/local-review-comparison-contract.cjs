@@ -46,7 +46,7 @@ async function main(){
   const output=path.resolve(process.argv[2]);fs.mkdirSync(output,{recursive:true});for(const [name,value] of Object.entries({first:a,second:b,blind:blindB,'blind-first':blindA,foreign:other,report:r}))fs.writeFileSync(path.join(output,name+'.json'),JSON.stringify(value,null,2))
   const verify=name=>spawnSync(process.execPath,[path.join(__dirname,'verify-review-comparison.cjs'),path.join(output,'first.json'),path.join(output,'second.json'),path.join(output,name+'.json')],{encoding:'utf8',timeout:60000})
   const valid=verify('report');assert.equal(valid.status,0,valid.stderr)
-  const modified=copy(r);modified.metrics.operational_signal.agree=2;const {comparison_sha256:old,...changed}=modified;modified.comparison_sha256=await contentDigest(changed);fs.writeFileSync(path.join(output,'altered-report.json'),JSON.stringify(modified,null,2));assert.notEqual(verify('altered-report').status,0,'Rehashed wrong metrics must fail against original packets')
+  const modified=copy(r);modified.metrics.operational_signal.agree=2;const {comparison_sha256:_old,...changed}=modified;modified.comparison_sha256=await contentDigest(changed);fs.writeFileSync(path.join(output,'altered-report.json'),JSON.stringify(modified,null,2));assert.notEqual(verify('altered-report').status,0,'Rehashed wrong metrics must fail against original packets')
  }
  console.log(JSON.stringify({passed:true,findings:7,paired_signals:2,signal_agreement:0.5,unresolved:5,blind_no_finding_metrics:true,synthetic:true,expert_validated:false}))
 }

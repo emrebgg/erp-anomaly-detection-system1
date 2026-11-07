@@ -48,7 +48,7 @@ export function RagSourceSearch({ registry, sources }: { registry: string; sourc
   }
   return <details className="rounded-xl border bg-card p-5" data-testid="rag-source-search">
     <summary className="cursor-pointer font-semibold">İşleme uygun mevzuat ara</summary>
-    <p className="mt-4 text-sm leading-7 text-muted-foreground">Konuya göre resmî hüküm metinlerini arayın. Kurum, işlem türü ve tarih sınırlarını karşılamayan kaynaklar getirilmez. Kapsam bilgisi sizin beyanınızdır; asıl belge doğrulaması değildir.</p>
+    <p className="mt-4 text-sm leading-7 text-muted-foreground">Konuya göre resmî hüküm metinlerini arayın. Türkçe ek farkları ve sınır/limit karşılığı da dikkate alınır. Kurum, işlem türü ve tarih sınırlarını karşılamayan kaynaklar getirilmez. Kapsam bilgisi sizin beyanınızdır; asıl belge doğrulaması değildir.</p>
     <form className="mt-4 space-y-4" onSubmit={search} onChange={clear} aria-busy={busy}>
       <Field text="İncelenecek konu"><Input required minLength={3} maxLength={2000} value={query} onChange={e => setQuery(e.target.value)} placeholder="Örnek: ilaç stoklanması ekonomik acil" /></Field>
       <div className="grid gap-4 sm:grid-cols-2">

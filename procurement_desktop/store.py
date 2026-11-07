@@ -300,7 +300,7 @@ def validate_saved_result(result, *, modules_verified=False):
         from procurement_reasoning.drafts import validate_bundle
         validate_bundle(result['model_rationales'], result)
     if not modules_verified and 'rag_rationales' in result:
-        from procurement_rag.rationales import validate_bundle as validate_rag
+        from procurement_rag.policy import validate_bundle as validate_rag
         validate_rag(result['rag_rationales'], result)
     if 'process_review' in result:
         if result['process_review'].get('analysis_sha256')!=result['analysis_sha256']:

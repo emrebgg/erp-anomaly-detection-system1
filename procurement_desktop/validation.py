@@ -69,7 +69,7 @@ def validate_snapshot(snapshot, corpus=None):
         from procurement_reasoning.drafts import validate_bundle
         validate_bundle(result['model_rationales'], result)
     if 'rag_rationales' in result:
-        from procurement_rag.rationales import validate_bundle as validate_rag
+        from procurement_rag.policy import validate_bundle as validate_rag
         validate_rag(result['rag_rationales'], result, corpus)
     if 'process_review' in result:
         from procurement_process.core import validate_review as validate_process
