@@ -1,5 +1,11 @@
 # Sonraki işler ve bitirme kanıtları
 
+## Kullanıcının yeni hazırlık adımı · 1.20.2
+
+Başlık son genel özetle yeniden eşlendi; kayıt hazırlama, kural/ML, süreç, kanıt saklama, kapsam/tarih filtreli RAG ve LLM aynı kullanıcı akışında görünür hale getirildi. Yeni ilk kullanım rehberi ve son tarihsel okuyucu ayrı Windows paketine alındı. Gerçek üretimde bulunan düşük bellek tercihinin her yanıttan sonra sıfırlanması giderildi; oturuma bağlı eski istek iptali korunur. Ayrı regresyon sunucusunda yedi sahte yanıt ve yeni incelemede sıfırlama geçti. Bunlar gerçek model üretimi veya bağımsız hukuk başarısı sayılmaz. [Yeni paket, kabul ve açık sınırlar](USER_READINESS_2026-11-07.md).
+
+Bu paket, kaynak tarihini genişletmeden mevcut doğrulanmış kapsam içindeki yerel kullanımı iyileştirir. 2–7 Kasım ana/mükerrer yayın zinciri halen zorunlu açık iştir; 3–6 Kasım statik ve tarihli resmî fihrist yolları yeni web denemesinde de zaman aşımı verdi. Kaynak kabulünün ardından tarih genişleten yeni dağıtımın kabulü ayrıca yapılmalıdır. Hedef bu adımda yeniden başlatıldı; önceki engelli durumun üç adımı yeni denetime aktarılmaz. Gerçek kurum verisi/uzman erişimi yeniden istenmedi veya uydurulmadı.
+
 Kullanıcı 7 Kasım 2026'da, işin yeterli olduğuna karar verene kadar geliştirmeyi sürdürmeyi istedi. Bu plan aktif çalışmayı korur; bir alt adımın bitmesi bütün hedefin bittiği anlamına gelmez. Değişiklikler ayrı commitlerle kaydedilir. Gerçek kurum dosyası ve uzman erişiminin daha önce bulunmadığı biliniyor; tekrar istenmez veya sentetik veri gerçek diye gösterilmez.
 
 1. **Kaynak güncelliği:** Mevcut v7 kayıtları 1–3 Kasım son gözlemine bağlı; 7 Kasım işlemlerinin çekimserliği doğrudan yeniden üretildi. Resmî güncel belgeleri yeni makbuzlarla getir; eski baytları/değişiklik delillerini koruyan yeni sürüm hazırla. Yalnız yeniden doğrulanan seçili hükümler için tarihi genişlet. TLS doğrulamasını kapatma, başarısız indirmeyi başarı sayma.

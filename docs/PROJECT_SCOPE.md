@@ -1,8 +1,10 @@
 # ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi
 
-6 Kasım 2026. Kullanıcının son genel özeti, önceki kapsam ifadelerinin önündedir. Bu belge hedefi tanımlar; tamamlanmış özellik veya doğrulanmış başarı ilan etmez.
+7 Kasım 2026. Kullanıcının son genel özeti, önceki kapsam ifadelerinin önündedir. Bu belge hedefi tanımlar; tamamlanmış özellik veya doğrulanmış başarı ilan etmez.
 
 ## Genel özet
+
+Son kullanıcı hazırlığı: [1.20.2 başlık–kapsam tablosu, paket ve kabul sınırları](USER_READINESS_2026-11-07.md). İlk kullanım, eski kayıt uyumu ve düşük bellek tercihi düzeltildi. Kaynak sürekliliği ve bağımsız gerçek kurum/hukuk ölçümü açık kaldığından genel hedef tamamlandı sayılmaz.
 
 Kurumsal kaynak planlama (ERP) sistemlerindeki satın alma kayıtları, olağan dışı işlemlerin incelenmesini sağlar. Ancak bu işlemleri belirlemek, nedenlerini ve nasıl önlenebileceklerini açıklamak için yeterli değildir. Bu projede, satın alma süreçleri için bir karar destek uygulaması geliştirilecektir. Uygulama, anomalileri belirleyecek ve ilgili mevzuata dayanarak açıklayacaktır.
 
@@ -26,6 +28,6 @@ Ardından kaynak getirme destekli üretim (RAG) yöntemiyle ilgili mevzuat madde
 
 Her tamamlanan değişiklik doğrulanıp ayrı, anlamlı bir commit ile kaydedilir. Mevcut deneylerin sonuçları ve açık doğrulama sınırları [güncel gereksinim–kanıt kaydında](PROCUREMENT_GOAL_REQUIREMENTS_2026-11-03.md) yer alır; tarihli araştırma belgeleri yeni özetin yerine geçmez.
 
-7 Kasım son yeniden denetimde **1.18.1 işlevsel kabulü tamamlandı**. Temiz Windows paketinde gerçek dosya aktarımı, yedi bulguda yedi gerçek yerel LLM açıklaması, saklama/rapor/yedek, yeniden hesaplama ve büyük insan dosyası akışları geçti. [Son kabul ve açık ölçüm sınırları](FULL_FLOW_AUDIT_2026-11-07.md), önceki kabulün ardından bulunan sorunları ve düzeltmeleri gösterir. Gerçek kurum başarımı veya bağımsız hukuki yeterlilik ölçülmüş sayılmaz.
+Önceki işlevsel kabulde **1.18.1 işlevsel kabulü tamamlandı**. Temiz Windows paketinde gerçek dosya aktarımı, yedi bulguda yedi gerçek yerel LLM açıklaması, saklama/rapor/yedek, yeniden hesaplama ve büyük insan dosyası akışları geçti. [O tarihteki kabul ve açık ölçüm sınırları](FULL_FLOW_AUDIT_2026-11-07.md), önceki kabulün ardından bulunan sorunları ve düzeltmeleri gösterir. Gerçek kurum başarımı veya bağımsız hukuki yeterlilik ölçülmüş sayılmaz. Son 1.20.2 paket kabulü yukarıdaki kullanıcı hazırlığı kaydındadır.
 
 6 Kasım ilk geliştirme adımı: [sorgudan kapsam/tarih filtreli mevzuat getirme](PROCUREMENT_RAG_RETRIEVAL_2026-11-06.md) eklendi. Ardından 1.16.0 geliştirme kodunda [seçili kayıt bulgusu → RAG → LLM açıklaması ve kayıt/rapor/yedek](PROCUREMENT_RAG_RATIONALES_2026-11-06.md) bağlandı. 1.17.0'da [bağlı ERP süreçleri, geçmişten yerel ML ve ortak bulgu listesi](PROCUREMENT_PROCESS_REVIEW_2026-11-06.md) eklendi. 1.18.0'da [süreç bulgularının gerçek LLM açıklaması, uygun kaynakta RAG bağlantısı ve açık hukuki dayanak eksikliği](PROCUREMENT_PROCESS_RAG_2026-11-07.md) tamamlandı. [İşlevsel kabul ve açık ölçüm sınırları](PROJECT_ACCEPTANCE_2026-11-07.md), genel özetin her maddesini mevcut kanıtla eşler. Gerçek kurum başarımı ve bağımsız getirim/gerekçe yeterliliği ölçülmüş sayılmaz.
