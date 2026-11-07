@@ -8,3 +8,15 @@ Kullanıcı 7 Kasım 2026'da, işin yeterli olduğuna karar verene kadar gelişt
 4. **Son ürün kabulü:** Gerekli değişikliklerden sonra temiz Windows paketinde güncel tarih, JSON/XLSX, ayrı geçmiş/ML, RAG/LLM, kayıt/rapor/yedek ve insan değerlendirmesi zincirini doğrula. Test depoları ayrıdır. Güncel durum ve bilinen veri/uzman sınırları raporlanır; bütün kod/doküman değişiklikleri commitli olmalıdır.
 
 Gerçek kurum precision/recall veya bağımsız hukuk doğruluğu, uygun veri ve ayrı insan değerlendirmesi olmadan tamamlandı sayılmaz. Uygulamanın işlevsel yeterliliği ile bu araştırma ölçümleri ayrı tutulur. Açık kalan zorunlu işler varken hedef tamamlandı olarak işaretlenmez.
+
+## 7 Kasım · sonraki kabul durumu
+
+1.19.0'ın dağıtım manifestinden alınmış SHA bağlı hesaplama arşivi tamamlandı; 1.17–1.19 dosyaları, iki RAG makbuzu, rapor ve yedekleri özgün hesaplarla açılıyor. `procurement_source_refresh_v1` bu kanıtı ve altı yeniden alınmış resmî belgeyi saklar.
+
+24 Türkçe ifade ve geliştirme/ayrılmış grup, sonuçlardan önce sabitlendi. Geliştirmede kaçırılan 22/d limit kaynağı ayrı alan ağırlıklı Türkçe aramada geri kazanıldı; ayrılmış grupta hedef hit@3 ve MRR gerilemedi, 72 kapsam/tarih karşı örneğinde sızıntı yok. Seçim geliştirme sonuçlarından sonra, ayrılmış sonuçlardan önce yapıldı. Bunlar bağımsız hukuk etiketleri değildir. Kayıt RAG v2 ayrı donduruldu; süreç RAG v1 değişmedi.
+
+1.20.0 temiz paketinde yedi gerçek Gemma açıklaması, kayıt/rapor, JSON/XLSX, ayrı geçmiş/ML, mobil, tam/kör insan dosyası ve yedekten dönüş geçti. Dar ücretsiz kod incelemesinin bulduğu bağımsız arama makbuzundaki bileşen kimliği eksikliği 1.20.1'de giderildi. Eksik/değişmiş kimlik yeniden özetlense de reddediliyor. 1.20.1'in hesaplama ve iki RAG politika kaynakları 1.20.0 ile aynı; bu yamada yeni model üretimi yapılmadı. Kanıtlar `procurement_retrieval_challenge_v1`, `procurement_rag_v2_acceptance_v1` ve `procurement_rag_normalizer_receipt_v1` klasörlerinde. Geniş taban regresyonunda 1.559 test geçti; son yamanın 53 ilgili ve ek üç açılış/kimlik testi ayrı kaydedildi. Koşu sürerken gelen yalnız makbuz/açılış yaması nedeniyle bunlar tek nihai tam koşu diye sunulmaz. Son durum [RAG v2 kabul kaydında](PROCUREMENT_RAG_V2_2026-11-07.md).
+
+**Kaynak güncelliği işi açık.** Aynı belge baytları/25 alıntı ve 7 Kasım'ın 33423 sayılı ana dizini yeniden gözlendi. 3–6 Kasım ara yayın zinciri doğrulanamadı; iki tarayıcı denemesi ve web/PDF erişim başarısızlıkları genişletme gerekçesi sayılmadı. Korpus v7 ve 1–3 Kasım seçili hüküm sınırları korunuyor; 7 Kasım işleminde çekimserlik bekleniyor. Hedef bütünüyle tamamlandı olarak işaretlenmedi.
+
+Sonraki motor/korpus değişiminden **önce**, doğrulanmış 1.20.1 dağıtımından yeni tarihsel arşiv hazırlanmalı. RAG v2'nin bağımlı olduğu Snowballstemmer 3.1.1 saf Python dosyaları ve dağıtım metadata/lisansı da arşivlenmeli; yalnız uygulama dosyaları gelecekteki bağımlılık yükseltmesinde yeterli olmaz. Mevcut 1.20.1 ZIP'i veya dondurulmuş deneyler yeniden yazılmaz. Gerçek kurum/uzman verisi yeniden istenmez veya uydurulmaz. Kullanıcının Ollama'sı açık bırakıldı; deneme sunucuları kapatıldı.

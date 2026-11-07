@@ -1,0 +1,64 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+...............F
+================================== FAILURES ===================================
+__ test_v1140_original_and_both_new_methods_survive_mixed_backup_and_reports __
+
+tmp_path = WindowsPath('C:/Users/EMRE/AppData/Local/Temp/pytest-of-EMRE/pytest-533/test_v1140_original_and_both_n0')
+
+    def test_v1140_original_and_both_new_methods_survive_mixed_backup_and_reports(tmp_path):
+        script = '''
+    import json,sys
+    from pathlib import Path
+    sys.path.insert(0,sys.argv[1])
+    from fastapi.testclient import TestClient
+    from procurement_desktop.app import create_app
+    from procurement_legal.examples import examples
+    payload=next(e['payload'] for e in examples()['items'] if e['id']=='committee_signals')
+    with TestClient(create_app(folder=Path(sys.argv[1])/'data')) as client:
+     r=client.post('/api/procurement-legal/review',json=payload);assert r.status_code==200,r.text
+     v=r.json()
+     r=client.post('/api/operator/cases',json={'session_id':v['review_session_id'],'expected_analysis_sha256':v['analysis_sha256'],'title':'SYNTHETIC original1.14.0'})
+     assert r.status_code==200,r.text
+     print(json.dumps(r.json()['case'],ensure_ascii=True))
+    '''
+        with TemporaryDirectory(prefix='sealed-1140-') as directory:
+            with ZipFile(BytesIO(history.verified_archive((history.COMMITTEE_V1_LEGACY_ENGINE, history.V7_CORPUS)))) as z:
+                z.extractall(directory)
+            response = subprocess.run([sys.executable, '-I', '-c', script, directory], capture_output=True,
+                encoding='utf8', cwd=directory, timeout=90)
+            assert response.returncode == 0, response.stderr
+            original = json.loads(response.stdout)
+        assert original['snapshot']['app_version'] == '1.14.0'
+        assert original['snapshot']['result']['engine_sha256'] == history.COMMITTEE_V1_LEGACY_ENGINE
+        assert validate_snapshot(original['snapshot']) == original['snapshot']
+        saved = []
+        with TestClient(create_app(folder=tmp_path/'source')) as client:
+            current, _ = client.app.state.store.save(original['id'], deepcopy(original['snapshot']), original['title'])
+            assert current['snapshot'] == original['snapshot']
+            saved.append(current)
+            for method in ['restricted', 'negotiated']:
+                value = case(committee_attending_count=1)
+                value['orders'][0]['method'] = method
+                response = client.post('/api/procurement-legal/review', json=value)
+                assert response.status_code == 200, response.text
+                result = response.json()
+                response = client.post('/api/operator/cases', json={'session_id': result['review_session_id'],
+                    'expected_analysis_sha256': result['analysis_sha256'], 'title': 'SYNTHETIC '+method})
+                assert response.status_code == 200, response.text
+                saved.append(response.json()['case'])
+            backup = client.get('/api/operator/backup').content
+            coverage = client.get('/api/operator/coverage').json()
+>           assert coverage['version'] == 'procurement_topic_scope_v6'
+E           AssertionError: assert 'procurement_topic_scope_v7' == 'procurement_topic_scope_v6'
+E             
+E             - procurement_topic_scope_v6
+E             ?                          ^
+E             + procurement_topic_scope_v7
+E             ?                          ^
+
+tests\test_procurement_committee_methods.py:167: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_procurement_committee_methods.py::test_v1140_original_and_both_new_methods_survive_mixed_backup_and_reports
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 159 passed in 281.47s (0:04:41)
