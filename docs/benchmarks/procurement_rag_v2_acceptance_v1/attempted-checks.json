@@ -1,0 +1,19 @@
+{
+  "initial_comparison_health_probe": {
+    "passed": false,
+    "reason": "2-second startup probe timed out during simultaneous checks; 10-second bounded probe passed on retry",
+    "failure_artifacts": "output/playwright/rag-v2-review-comparison"
+  },
+  "initial_large_packet_invocation": {
+    "passed": false,
+    "bytes": 2087471,
+    "reason": "The seven-call packet was below 2 MiB. Existing zero-call unavailable-provider retry fixture produced a valid 2200860-byte packet; no fake extra LLM calls were created."
+  },
+  "external_review": {
+    "job_id": "7837da098b004d9c85a0b1f4fdb11c63",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "status": "failed",
+    "reason": "OpenCode exited without a text response",
+    "counted_as_review_success": false
+  }
+}
