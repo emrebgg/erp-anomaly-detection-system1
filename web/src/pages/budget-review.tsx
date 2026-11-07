@@ -19,12 +19,13 @@ export function BudgetReviewPage() {
 
 function BudgetReviewForm({ requested }: { requested: string }) {
   const remembered = getBudgetDraft()
-  const [input, setInput] = useState<BudgetInput | undefined>(requested ? undefined : remembered.input)
-  const [result, setResult] = useState<ReviewResult | undefined>(requested ? undefined : remembered.result)
-  const [fileName, setFileName] = useState(requested ? '' : remembered.fileName)
-  const [savedId, setSavedId] = useState<string | undefined>(requested ? undefined : remembered.savedId)
+  const [input, setInput] = useState<BudgetInput | undefined>(remembered.input)
+  const [result, setResult] = useState<ReviewResult | undefined>(remembered.result)
+  const [fileName, setFileName] = useState(remembered.fileName)
+  const [savedId, setSavedId] = useState<string | undefined>(remembered.savedId)
   const [useModel, setUseModel] = useState(false); const [busy, setBusy] = useState(false); const [loading, setLoading] = useState(!!requested && uuid(requested))
   const [error, setError] = useState(requested && !uuid(requested) ? 'Kayıt kimliği okunamadı.' : ''); const [issues, setIssues] = useState<ImportIssue[]>([])
+  const [notice, setNotice] = useState('')
   const request = useRef<AbortController | null>(null); const generation = useRef(0)
   useEffect(() => { keepBudgetDraft({ input, result, fileName, savedId }) }, [input,result,fileName,savedId])
   useEffect(() => () => { generation.current++; request.current?.abort() }, [])
@@ -41,25 +42,32 @@ function BudgetReviewForm({ requested }: { requested: string }) {
       if (!isCaseDetail(value)) throw new Error('Kaydedilmiş dosya doğrulanamadı.')
       const budget = getBudgetReview(value.snapshot.result)
       if (!budget) throw new Error('Bu kayıt yıllık ödenek incelemesi içermiyor.')
-      setInput({ ...budget.input, provider: 'template' }); setFileName(value.title+' · yeniden inceleme'); setUseModel(false)
+      applyReplacement({ ...budget.input, provider: 'template' }, value.title+' · yeniden inceleme', current)
     }).catch(e => { if (!controller.signal.aborted && current === generation.current) setError(e instanceof Error ? e.message : 'Kayıt okunamadı.') })
       .finally(() => { if (current === generation.current) setLoading(false) })
     return () => controller.abort()
   }, [requested])
-  function beginReplacement(name: string) {
+  function beginReplacement() {
     request.current?.abort(); const controller = new AbortController(); request.current = controller
-    const current = ++generation.current; setInput(undefined); setResult(undefined); setSavedId(undefined); setFileName(name); setError(''); setIssues([]); setUseModel(false); setLoading(true)
+    const current = ++generation.current; setError(''); setIssues([]); setNotice(''); setLoading(true)
     return { controller, current }
   }
+  function applyReplacement(next: BudgetInput, name: string, current: number) {
+    if (current !== generation.current) return
+    if (input && !savedId && !window.confirm('Kaydedilmemiş yıllık alım incelemesi yerine yeni kayıtlar açılsın mı?')) {
+      setNotice('Yeni kayıtlar uygulanmadı. Mevcut çalışma korundu.'); return
+    }
+    setInput(next); setResult(undefined); setSavedId(undefined); setFileName(name); setUseModel(false); setNotice('')
+  }
   async function load(file: File) {
-    const {controller,current} = beginReplacement(file.name)
-    try { const preview = await previewBudgetFile(file, controller.signal); if (current === generation.current) setInput(preview.input) }
+    const {controller,current} = beginReplacement()
+    try { const preview = await previewBudgetFile(file, controller.signal); if (!controller.signal.aborted) applyReplacement(preview.input, file.name, current) }
     catch (e) { if (!controller.signal.aborted && current === generation.current) { setError(e instanceof BudgetImportError ? e.message : 'Dosya okunamadı. Şablonu ve bağlantıyı kontrol edin.'); setIssues(e instanceof BudgetImportError ? e.issues : []) } }
     finally { if (current === generation.current) setLoading(false) }
   }
   async function loadExample() {
-    const {controller,current} = beginReplacement('Doldurulmuş sentetik örnek')
-    try { const value = await localRequest<unknown>('/api/operator/budgets/example', { signal: controller.signal }); if (!isBudgetInput(value)) throw new Error('Örnek doğrulanamadı.'); if (current === generation.current) setInput(value) }
+    const {controller,current} = beginReplacement()
+    try { const value = await localRequest<unknown>('/api/operator/budgets/example', { signal: controller.signal }); if (!isBudgetInput(value)) throw new Error('Örnek doğrulanamadı.'); if (!controller.signal.aborted) applyReplacement(value, 'Doldurulmuş sentetik örnek', current) }
     catch (e) { if (!controller.signal.aborted && current === generation.current) setError(e instanceof Error ? e.message : 'Örnek okunamadı.') }
     finally { if (current === generation.current) setLoading(false) }
   }
@@ -89,10 +97,11 @@ function BudgetReviewForm({ requested }: { requested: string }) {
       <details className="text-sm leading-7"><summary className="cursor-pointer font-medium">Tutarları ve kapsamı nasıl belirtmeliyim?</summary><div className="mt-3 space-y-3 text-muted-foreground"><p>Ödenek satırına artış farkını değil, o tarihte geçerli onaylı toplam ödeneği yazın. Harcamalar TRY ve KDV hariç olmalı; her satırın gerçek ERP gider anahtarı tekil olmalıdır. Bir hastanenin harcama birimi olması, bağımsız bütçe sahibi olduğunu tek başına göstermez. Bütçe sınırını ve bütün bağlı birimlerin yılbaşından tam kayıtlarını belgeyle değerlendirin.</p><p>Genel temsil/ağırlama etiketi yıllık hesaptan çıkarılmak için yeterli değildir. Yalnız temsil/ağırlama kapsamındaki konaklama, seyahat ve iaşe giderlerinde türü ve istisna dayanağını ayrıca yazın. Diğer temsil giderleri parasal hesaba dahildir; tür veya belge dayanağı eksikse çekimser kalınır. Bu istisna 21/f için uygulanmaz.</p><p>Kurul görüşünde izin verilen karşılaştırılabilir yıllık toplamı ve belge kapsamını belirtin. Görüş tutarı harcamadan düşülmez. Aynı gün karar veya ödenek değişikliği varsa öncelik ancak belgeye dayalı sırayla belirlenir. Eksik bilgi, özel rejim veya doğrulanmamış eski limitlerde hukuki sonuç üretilmez.</p><p><Link to="/mevzuat" className="underline">4734 m.62/ı, Tebliğ ve tarihli standart limitlerin resmî kaynaklarını açın.</Link></p></div></details>
       <div className="flex flex-wrap gap-3"><Button asChild variant="outline"><a href="/api/operator/budgets/templates/blank">Boş Excel şablonu</a></Button><Button asChild variant="outline"><a href="/api/operator/budgets/templates/example">Doldurulmuş Excel örneği</a></Button><Button variant="outline" disabled={busy || loading} onClick={loadExample}>Örnekle dene</Button></div>
       <label className="block space-y-2 text-sm font-medium"><span>Yıllık alım dosyası</span><input type="file" accept=".xlsx,.json" disabled={busy || loading} className={field} onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void load(file) }} /></label><p className="text-xs leading-6 text-muted-foreground">Excel veya JSON · En fazla 1 MiB. Tam yıllık grupların bütünlüğünü koruyun; eksik geçmişte aykırılık sonucu çıkarılmaz.</p>
-      {loading && <p role="status" className="text-sm">Kayıtlar okunuyor…</p>}
+      {loading && <p role="status" className="text-sm">Yeni kayıtlar doğrulanıyor. Mevcut çalışma, geçerli kayıtlar yüklenip değişimi onaylayana kadar korunur.</p>}
     </section>
+    {notice && <p role="status" className="rounded-lg border p-4 text-sm">{notice}</p>}
     {error && <div role="alert" className="space-y-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4"><p className="text-sm font-medium">{error}</p>{issues.length > 0 && <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr><th>Sayfa / kayıt</th><th>Satır</th><th>Alan</th><th>Açıklama</th></tr></thead><tbody>{issues.map((i,n) => <tr key={n}><td className="p-2">{i.sheet}</td><td>{i.row}</td><td className="break-all">{i.field}</td><td>{i.message}</td></tr>)}</tbody></table></div>}</div>}
-    {input && <section className="space-y-4 rounded-xl border p-5"><div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="font-semibold">{fileName || 'Yüklenen kayıtlar'}</h2><p className="mt-2 text-sm">{input.scopes.length} bütçe grubu · {input.scopes.reduce((n,s)=>n+s.spending.length,0)} gider hareketi · {input.scopes.reduce((n,s)=>n+s.opinions.length,0)} görüş kaydı</p></div><Badge variant="outline">{input.context.data_origin === 'user_supplied' ? 'Kullanıcının kayıtları' : 'Örnek / sentetik veri'}</Badge></div>
+    {input && <fieldset disabled={busy || loading} className="min-w-0 space-y-4 rounded-xl border p-5"><div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="font-semibold">{fileName || 'Yüklenen kayıtlar'}</h2><p className="mt-2 text-sm">{input.scopes.length} bütçe grubu · {input.scopes.reduce((n,s)=>n+s.spending.length,0)} gider hareketi · {input.scopes.reduce((n,s)=>n+s.opinions.length,0)} görüş kaydı</p></div><Badge variant="outline">{input.context.data_origin === 'user_supplied' ? 'Kullanıcının kayıtları' : 'Örnek / sentetik veri'}</Badge></div>
       <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Bütçe sahibi</th><th>Yıl</th><th>Alım türü</th><th>Gider</th><th>Ödenek kaydı</th></tr></thead><tbody>{input.scopes.map(s => <tr key={s.id} className="border-t"><td className="break-all p-2">{s.budget_owner_id}</td><td>{s.year}</td><td>{categories[s.category]}</td><td>{s.spending.length}</td><td>{s.appropriations.length}</td></tr>)}</tbody></table></div>
       <details><summary className="cursor-pointer text-sm font-medium">Kurum ve mevzuat kapsamı</summary><div className="mt-4 grid gap-4 sm:grid-cols-2">
         <label className="space-y-2 text-sm"><span>Denetim tarihi</span><input type="date" className={field} value={input.context.audit_date} disabled={busy} onChange={e => changeContext({ audit_date: e.target.value })} /></label>
@@ -103,7 +112,7 @@ function BudgetReviewForm({ requested }: { requested: string }) {
       </div></details>
       <label className="flex items-start gap-2 text-sm leading-6"><input type="checkbox" checked={useModel} disabled={busy} onChange={e => setUseModel(e.target.checked)} className="mt-1" />Yerel model mevzuat dayanağını ve belge önceliğini seçsin</label><p className="text-xs leading-6 text-muted-foreground">Model kullanılamazsa kaynaklı gerekçe korunur. Her bulguda modelin kullanıldığı kapsam gösterilir.</p>
       <div className="flex flex-wrap gap-3"><Button disabled={busy || loading} onClick={start}>{busy ? 'İnceleniyor…' : 'İncelemeyi başlat'}</Button><Button variant="outline" disabled={busy} onClick={download}>Bu kayıtları JSON indir</Button></div>
-    </section>}
-    {budget && result && <><BudgetResults key={budget.review_sha256} value={budget} /><ModelRationalePanel key={`draft:${result.review_session_id ?? result.analysis_sha256}`} result={result} onUpdated={next => { setResult(next); setSavedId(undefined) }} /><LocalCaseActions key={budget.review_sha256} result={result} title={fileName || 'Yıllık alım incelemesi'} savedId={savedId} onSaved={setSavedId} /></>}
+    </fieldset>}
+    {budget && result && <><BudgetResults key={budget.review_sha256} value={budget} />{!loading && <><ModelRationalePanel key={`draft:${result.review_session_id ?? result.analysis_sha256}`} result={result} onUpdated={next => { setResult(next); setSavedId(undefined) }} /><LocalCaseActions key={budget.review_sha256} result={result} title={fileName || 'Yıllık alım incelemesi'} savedId={savedId} onSaved={setSavedId} /></>}</>}
   </div>
 }

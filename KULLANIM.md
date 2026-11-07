@@ -1,6 +1,6 @@
 # ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi
 
-Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.2
+Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.3
 
 ## İlk kullanım: açın, inceleyin, kaydedin
 
@@ -14,6 +14,8 @@ Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.2
 **Mevzuat kapsamını kontrol edin:** Yalnız seçili hükümlerin doğrulanmış kurum/işlem/tarih aralıkları kullanılır. Kaynak ekranındaki son doğrulama tarihi, belgenin indirilme tarihinden farklıdır. Bu pakette hükme göre 1–3 Kasım 2026 son sınırları korunur; daha sonraki işlemler için güncel hukuk varsayılmaz. Gerçek işlem tarihini değiştirmeyin. Dayanak eksikse bu durum sonuçta belirtilir; süreç açıklaması yalnız olgusal olabilir. Anomali kesin ihlal, model metni hukuk onayı değildir. Gerçek kurum başarımı ve bağımsız hukuk yeterliliği henüz ölçülmedi.
 
 **1.20.2:** Başlangıç ekranı bütün inceleme adımlarını ve mevzuat sınırlarını gösterir. RAG açıklamasının düşük bellek seçimi aynı incelemedeki sonraki bulgular için korunur; süreç hesabı değişince süreç seçimi sıfırlanır. Eski incelemelerin kendi hesaplama ve Türkçe arama bileşenleriyle açılmasını koruyan son uyumluluk düzeltmesi pakete alındı. Önceki ZIP'ler değiştirilmez; yeni sürüme geçmeden çalışan uygulamayı kendi Durdur dosyasıyla kapatın. Kayıtlar uygulama klasöründen ayrı tutulur; sürüm değiştirmeden önce yedek indirin.
+
+**1.20.3:** Yıllık alım ekranında hatalı dosya, erişilemeyen/yanlış türde kayıtlı dosya ve iptal edilen değiştirme mevcut çalışmayı silmez. Yeni dosya veya örnek doğrulandıktan sonra kaydedilmemiş çalışmayı değiştirmeden önce onay istenir. Doğrulama sürerken önceki kayıtlar kendi adlarıyla görünür; düzenleme ve üretim işlemleri geçici olarak bekletilir. Yeni kayıtlara geçiş onaylanırsa yeniden inceleme gerekir. Mevzuat tarih/kapsam kapıları aynı kalır.
 
 ## Önceki sürümlerde eklenen özellikler
 

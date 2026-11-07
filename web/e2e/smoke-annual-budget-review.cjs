@@ -19,7 +19,7 @@ async function main() {
     for (const name of ['example.xlsx', 'invalid.json']) {
       await page.getByLabel('Yıllık alım dosyası', { exact: true }).setInputFiles(path.join(root, 'inputs', name))
       if (name === 'example.xlsx') await page.getByRole('button', { name: 'İncelemeyi başlat', exact: true }).waitFor()
-      else { await page.getByRole('alert').waitFor(); assert.equal(await page.getByRole('button', { name: 'İncelemeyi başlat', exact: true }).count(), 0) }
+      else { await page.getByRole('alert').waitFor(); assert.equal(await page.getByRole('button', { name: 'İncelemeyi başlat', exact: true }).count(), 1); await page.getByRole('heading', { name: 'example.xlsx', exact: true }).waitFor() }
     }
     for (const [name, expected] of [['base','review_candidate'], ['low-4-5','no_signal'], ['low-4-6','no_signal'],
       ['same-day-unknown','insufficient_evidence'], ['later-appropriation','review_candidate'], ['grant','no_signal'], ['other-owner','review_candidate']]) {
@@ -58,6 +58,7 @@ async function main() {
     assert.ok(reportText.includes('12000000.00 TRY') && reportText.includes('62/1-(ı)'))
     fs.writeFileSync(path.join(out, 'saved-report.html'), await report.content()); await report.close()
     await page.getByRole('link', { name: 'Kayıtları yeniden incele', exact: true }).click()
+    await page.getByRole('heading', { name: 'Sentetik · yıllık alım sınırı · yeniden inceleme', exact: true }).waitFor()
     await page.getByRole('button', { name: 'İncelemeyi başlat', exact: true }).waitFor()
     assert.equal(await page.getByRole('heading', { name: 'Yıllık alım sınırı sonuçları', exact: true }).count(), 0)
     assert.equal(await page.getByRole('checkbox').isChecked(), false)
@@ -69,7 +70,7 @@ async function main() {
     await page.getByRole('button', { name: 'Koyu temaya geç', exact: true }).click()
     await page.screenshot({ path: path.join(out, 'mobile-dark.png'), fullPage: true, animations: 'disabled' })
     assert.deepEqual(errors, [])
-    const evidence = { passed: true, cases: results, file_error_clears_stale_input: true, draft_survives_navigation: true,
+    const evidence = { passed: true, cases: results, invalid_file_preserves_prior_input: true, draft_survives_navigation: true,
       source_visible_before_review: true, saved_report_reopened: true, saved_id: id, reanalysis_explicit_and_model_reset: true,
       mobile_no_overflow: true, page_errors: errors, real_model_calls: 0 }
     fs.writeFileSync(path.join(out, 'result.json'), JSON.stringify(evidence, null, 2))
