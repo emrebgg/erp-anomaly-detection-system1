@@ -1,0 +1,556 @@
+{
+  "version": "procurement_rag_retrieval_v2",
+  "method": "bm25_turkish_fields",
+  "normalization": {
+    "library": "snowballstemmer",
+    "version": "3.1.1",
+    "algorithm": "turkish",
+    "aliases": {
+      "sınır": "limit"
+    },
+    "field_weights": {
+      "title": 3,
+      "body": 1,
+      "citation": 0.3
+    }
+  },
+  "request": {
+    "query": "ilaç stoklanması ekonomik acil",
+    "context": {
+      "country": "TR",
+      "institution_type": "public_hospital",
+      "procurement_scope": "included",
+      "budget_scope": "unknown",
+      "acceptance_scope": "unknown",
+      "acceptance_scope_reference": "",
+      "scope_reference": "SYNTHETIC kapsam beyanı",
+      "audit_date": "2026-11-07",
+      "data_origin": "user_supplied"
+    },
+    "transaction_date": "2026-10-30",
+    "operation": "direct_22f",
+    "limit": 3
+  },
+  "registry_sha256": "a5877c318713fdb1ebff7fd938ea55ff5c0f8bfea551489d37283ebf292f3ea9",
+  "status": "retrieved",
+  "matches": [
+    {
+      "source_id": "TR-4734-22F",
+      "law": "4734 sayılı Kamu İhale Kanunu",
+      "article": "22 · birinci fıkra (f)",
+      "title": "22/f tıbbi alım gerekçesi",
+      "url": "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx",
+      "mapping_limit": "Tıbbi ürün olmak tek başına 22/f gerekçesi değildir. Bildirilen ürün ve gerekçe eşleşmesi yalnız üst veri kontrolüdür. Asıl belge, alternatif bent, test/tetkik sarfının nitelendirilmesi ve somut kapsam uzman tarafından incelenmelidir. Yeni bir zorunlu belge türü veya hukuka aykırılık kararı üretilmez.",
+      "version_id": "4734-22f-20081205",
+      "applicability": {
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-4734-22F",
+            "version_id": "4734-22f-20081205",
+            "status": "verified",
+            "document_sha256": [
+              "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd",
+              "e77e34ac984de6ad14fde49381676eceec9e4ea797a3798a3b97619e053d57ba"
+            ],
+            "excerpt_ids": [
+              "4734-22f",
+              "5812-publication",
+              "5812-8f",
+              "5812-35"
+            ],
+            "effective_from": "2008-12-05",
+            "effective_to": null,
+            "verified_through": "2026-11-01",
+            "temporal_basis": "KİK güncel bent metni ve değişiklik notu 5812 m.8 ile karşılaştırıldı. TBMM resmî nüshası yayın tarihini 05.12.2008/27075 olarak verir; 5812 m.35(a) m.8 için yayım tarihinde yürürlük öngörür. Kabul tarihi 20.11.2008 başlangıç değildir.",
+            "document_urls": [
+              "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx",
+              "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc093/kanuntbmmc093/kanuntbmmc09305812.pdf"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      },
+      "excerpts": [
+        {
+          "id": "4734-22f",
+          "text": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.",
+          "document_id": "kik-4734",
+          "text_sha256": "afdfd751da884fbd2cc25b59f6df0a9a0c752361fd44c936930e202f7557441c",
+          "document_sha256": "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd",
+          "locator": {
+            "kind": "paragraph",
+            "index": 455
+          }
+        }
+      ],
+      "score": 3.05713014,
+      "matched_terms": [
+        "acil",
+        "ekonomik",
+        "ilaç",
+        "stoklanmas"
+      ]
+    }
+  ],
+  "eligible_sources": 3,
+  "ranked_sources": 1,
+  "excluded": [
+    {
+      "source_id": "TR-GOODS-COMMITTEE-6",
+      "reasons": [
+        "operation_not_supported",
+        "institution_unknown"
+      ],
+      "applicability": {
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-GOODS-COMMITTEE-6",
+            "version_id": "tr-goods-committee-6-20050722",
+            "status": "verified",
+            "document_sha256": [
+              "4e31b958b666e1794621a419b9b9ff48b52fa957704c3fc3f770d8ea7756e2c6",
+              "737fcdc732c0e26ac2ca69d5d27ae8ff3202bdbb6457f9e49096b41be234e2eb",
+              "ed8dcd6d930af909be719b80c9feef0a4c6f2066511a13c1bdaefbfaa98ef7ff"
+            ],
+            "excerpt_ids": [
+              "goods-2",
+              "goods-6p1",
+              "goods-6p2",
+              "goods-2005-2p1",
+              "goods-2005-2p2",
+              "goods-2005-transition",
+              "goods-2005-14",
+              "goods-2005-publication",
+              "goods-2005-index-date"
+            ],
+            "effective_from": "2005-07-22",
+            "effective_to": null,
+            "verified_through": "2026-11-01",
+            "temporal_basis": "KİK 22.06.2005/25853 değişiklik m.2 ile güncel m.6/1–2 birebir eşleşir. M.14 otuzuncu gün, KİK arşivinde 22.07.2005. Geçici m.1 önce duyurulan işleri eski kurala bırakır; kontrol bu yüzden duyuru tarihi ve referansı ister. Güncel seçili metin için son gözlem 01.11.2026.",
+            "document_urls": [
+              "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1426",
+              "https://www2.ihale.gov.tr/mevzuat/yonet/mky/m.htm",
+              "https://www2.ihale.gov.tr/mevzuat/yonet/mky/muay.kab.zip"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "Kapsam ve istisna değerlendirmesinin belge referansı eksik.",
+          "Mal alımı sözleşme rejimi ve kısmi kabul dayanağı ayrıca belgelenmeli.",
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-GOODS-COMMITTEE-7B",
+      "reasons": [
+        "operation_not_supported",
+        "institution_unknown"
+      ],
+      "applicability": {
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-GOODS-COMMITTEE-7B",
+            "version_id": "tr-goods-committee-7b-20030101",
+            "status": "verified",
+            "document_sha256": [
+              "d39a09153545f049cf02f2c0d5119583940ccb3c34786ec4610601c04256bb37",
+              "ed8dcd6d930af909be719b80c9feef0a4c6f2066511a13c1bdaefbfaa98ef7ff"
+            ],
+            "excerpt_ids": [
+              "goods-2",
+              "goods-7b",
+              "goods-original-7b",
+              "goods-original-30",
+              "goods-30"
+            ],
+            "effective_from": "2003-01-01",
+            "effective_to": null,
+            "verified_through": "2026-11-01",
+            "temporal_basis": "Özgün KİK 2002 nüshası ve 18.05.2024 değişiklik işlenmiş nüshada m.7(b) aynı. Özgün ve güncel m.30 başlangıcı 01.01.2003. Son güncel metin gözlemi 01.11.2026; bütün yönetmeliğin tarih zinciri iddia edilmez.",
+            "document_urls": [
+              "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1426",
+              "https://www2.ihale.gov.tr/mevzuat/yonet/mky/malalim_uygkab.zip"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "Kapsam ve istisna değerlendirmesinin belge referansı eksik.",
+          "Mal alımı sözleşme rejimi ve kısmi kabul dayanağı ayrıca belgelenmeli.",
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-GOODS-ACCEPTANCE",
+      "reasons": [
+        "operation_not_supported",
+        "institution_unknown"
+      ],
+      "applicability": {
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-GOODS-ACCEPTANCE",
+            "version_id": "goods-2-24-20030101",
+            "status": "verified",
+            "document_sha256": [
+              "ed8dcd6d930af909be719b80c9feef0a4c6f2066511a13c1bdaefbfaa98ef7ff"
+            ],
+            "excerpt_ids": [
+              "goods-2",
+              "goods-24",
+              "goods-30"
+            ],
+            "effective_from": "2003-01-01",
+            "effective_to": null,
+            "verified_through": "2026-11-01",
+            "temporal_basis": "KİK güncel listesinde 18.05.2024 değişiklik işlenmiş resmî dosya; seçilen m.2 ve m.24 değişikliksiz, m.30 açık başlangıç. Değişmiş m.13/25 için tarih iddiası yapılmaz.",
+            "document_urls": [
+              "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1426"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "Kapsam ve istisna değerlendirmesinin belge referansı eksik.",
+          "Mal alımı sözleşme rejimi ve kısmi kabul dayanağı ayrıca belgelenmeli.",
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-213-230",
+      "reasons": [
+        "operation_not_supported"
+      ],
+      "applicability": {
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-213-230",
+            "version_id": "vuk-230-b1-3-19810101",
+            "status": "verified",
+            "document_sha256": [
+              "3d1393a14f17877917ccb69a954fc26f33fa93ddd367ac8cafb3dcf84f0890a7",
+              "e594f5d157d46f0c3d1d19cff74d04693f6fc29ec5c699664c115c6abe41e085"
+            ],
+            "excerpt_ids": [
+              "vuk-230-identity",
+              "2365-34-identity",
+              "2365-99"
+            ],
+            "effective_from": "1981-01-01",
+            "effective_to": null,
+            "verified_through": "2026-11-01",
+            "temporal_basis": "GİB güncel bent 1-3 metni, TBMM 2365 m.34 ve m.99 diğer hükümler için açık 01.01.1981 başlangıcı; 1985 değişikliği yalnız bent 5 içinde işaretlidir.",
+            "document_urls": [
+              "https://gib.gov.tr/api/gibportal/mevzuat/madde/findById?maddeId=7130&status=2",
+              "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc064/kanunmgkc064/kanunmgkc06402365.pdf"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-5018-33",
+      "reasons": [
+        "operation_not_supported",
+        "institution_unknown"
+      ],
+      "applicability": {
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-5018-33",
+            "version_id": "5018-33p1-20060101-uyap20261103",
+            "status": "verified",
+            "document_sha256": [
+              "013e4a4a9bebef4a74d6ee4520d24de8eae3761ad0799ff4253947dcd76464b2",
+              "9a9fdc831adc1a8be619a7eb8b2963939f1a963c93f59a8909b02ef18ac2d45a",
+              "c54d1375ac87f8a39fa6bda3e0806337d43d44c7c3dfce76c6db106b16665a6d"
+            ],
+            "excerpt_ids": [
+              "5018-33p1-current",
+              "5018-original-first-sentence",
+              "5436-10a9",
+              "5436-18-f",
+              "5018-current-7592"
+            ],
+            "effective_from": "2006-01-01",
+            "effective_to": null,
+            "verified_through": "2026-11-03",
+            "temporal_basis": "5436 m.18/f seçili 10/a-9 için 01.01.2006 başlangıcı; yeniden kurulan ilk fıkra, 7592 değişiklik listesini de içeren canlı UYAP resmî konsolide metniyle eşleşir. Kaynak gözlemi 03.11.2026; tüm kanun veya somut aykırılık doğrulaması değildir.",
+            "document_urls": [
+              "https://cdn.tbmm.gov.tr/KKBSPublicFile/D22/Y2/T1/KanunMetni/e8ca123e-02ca-4e98-abaa-3c565acb3261.html",
+              "https://mevzuat.adalet.gov.tr/mevzuat/102938",
+              "https://www.ab.gov.tr/files/_files/Strateji_Gelistirme_Dairesi/Mevzuat/Kamu_Mali_Yonetimi_Mevzuati/5436_sayili_kanun.pdf"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "Kapsam ve istisna değerlendirmesinin belge referansı eksik.",
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-5018-71",
+      "reasons": [
+        "operation_not_supported",
+        "institution_unknown"
+      ],
+      "applicability": {
+        "eligibility": "unknown",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-5018-71",
+            "version_id": "5018-71p1p2ab-20070504-uyap20261103",
+            "status": "verified",
+            "document_sha256": [
+              "9a9fdc831adc1a8be619a7eb8b2963939f1a963c93f59a8909b02ef18ac2d45a",
+              "9be7fcfd98e80211017403154e5f04362acb3ace850fa94f4450643fadc9f3cc",
+              "c54d1375ac87f8a39fa6bda3e0806337d43d44c7c3dfce76c6db106b16665a6d",
+              "ec93b066d3c848269e703bca3c943b2789ec7f43f556270da90690db8922b288"
+            ],
+            "excerpt_ids": [
+              "5018-71p1",
+              "5018-71p2a",
+              "5018-71p2b",
+              "5018-71-original-a",
+              "5018-71-original-b",
+              "5628-4-first",
+              "5628-6",
+              "5628-publication",
+              "5018-71-last-paragraph-703-note",
+              "5018-current-7592"
+            ],
+            "effective_from": "2007-05-04",
+            "effective_to": null,
+            "verified_through": "2026-11-03",
+            "temporal_basis": "5628 m.4 ilk fıkra değişikliği; m.6 yayımda yürürlük, TBMM PDF 04.05.2007/26512. İkinci fıkra (a),(b) özgün 5018 ve güncel UYAP ile eşleşir. 703/213 son fıkra notu bu seçili hükümlere uygulanmaz. Diğer hükümler ve gerçek olayın hukuki sonucu doğrulanmış değildir.",
+            "document_urls": [
+              "https://cdn.tbmm.gov.tr/KKBSPublicFile/D22/Y2/T1/KanunMetni/e8ca123e-02ca-4e98-abaa-3c565acb3261.html",
+              "https://cdn.tbmm.gov.tr/KKBSPublicFile/D22/Y5/T1/KanunMetni/c3fa10a1-ecf9-4a9b-89b2-d8f88c27e4cf.html",
+              "https://mevzuat.adalet.gov.tr/mevzuat/102938",
+              "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc091/kanuntbmmc091/kanuntbmmc09105628.pdf"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "Kapsam ve istisna değerlendirmesinin belge referansı eksik.",
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-DT-14",
+      "reasons": [
+        "operation_not_supported"
+      ],
+      "applicability": {
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-DT-14",
+            "version_id": "dt-14p3-5-20240201",
+            "status": "verified",
+            "document_sha256": [
+              "7a8d1cf0b94280da951e529219bd63b0bc792f68c1a246a0a91ca3a05183b845"
+            ],
+            "excerpt_ids": [
+              "dt-14p3",
+              "dt-14p4",
+              "dt-14p5",
+              "dt-start"
+            ],
+            "effective_from": "2024-02-01",
+            "effective_to": null,
+            "verified_through": "2026-11-01",
+            "temporal_basis": "Tebliğ m.22 açık yürürlük tarihi; KİK güncel metninde bu fıkralarda değişiklik yok; değişiklik listesi 23.08.2024 yalnız m.4/1 eklemesini gösterir.",
+            "document_urls": [
+              "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1454"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-LIMIT-22D",
+      "reasons": [
+        "operation_not_supported"
+      ],
+      "applicability": {
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-LIMIT-22D",
+            "version_id": "limit-rule-2026",
+            "status": "verified",
+            "document_sha256": [
+              "3e416b2553a8a78221f65d3715e1fb489094764f867262a0cddd72c4937f3c54"
+            ],
+            "excerpt_ids": [
+              "limit-2026-22d",
+              "limit-2026-start"
+            ],
+            "effective_from": "2026-02-01",
+            "effective_to": "2027-02-01",
+            "verified_through": "2026-11-01",
+            "temporal_basis": "Kamu İhale Tebliği m.3/1(d), m.5 ve sonraki yıl tebliğinin güncellemesi.",
+            "document_urls": [
+              "https://www.kik.gov.tr/DokumanDownload.aspx?DokumanID=1541"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-KGT-22-REPEALED",
+      "reasons": [
+        "operation_not_supported",
+        "date_unverified",
+        "no_verified_primary_text"
+      ],
+      "applicability": {
+        "eligibility": "candidate",
+        "temporal_status": "unverified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-KGT-22-REPEALED",
+            "version_id": null,
+            "status": "repealed",
+            "document_sha256": [],
+            "excerpt_ids": [],
+            "effective_from": null,
+            "effective_to": null
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    },
+    {
+      "source_id": "TR-EKAP-VAT",
+      "reasons": [
+        "operation_not_supported",
+        "date_unverified",
+        "no_verified_primary_text"
+      ],
+      "applicability": {
+        "eligibility": "candidate",
+        "temporal_status": "unverified",
+        "date_resolutions": [
+          {
+            "date": "2026-10-30",
+            "source_id": "TR-EKAP-VAT",
+            "version_id": null,
+            "status": "not_verified",
+            "document_sha256": [],
+            "excerpt_ids": [],
+            "effective_from": null,
+            "effective_to": null
+          }
+        ],
+        "transaction_dates": [
+          "2026-10-30"
+        ],
+        "reasons": [
+          "Bu tarihlerdeki hüküm sürümünün tamamı doğrulanamadı; kaynak ve tarih sonuçlarını inceleyin.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      }
+    }
+  ],
+  "legal_validation": false,
+  "semantic_validation": false,
+  "scope_basis": "user_declared_context_and_operation",
+  "model_called": false,
+  "limitation": "Ek ve sözcük normalleştirmesi hukuki uygulanabilirlik veya doğruluk değildir. Normalleştirme yalnız sıralamayı etkiler; tarih ve kurum kapsamını genişletmez.",
+  "retrieval_sha256": "0933d854e521027d05186601117f38c6de75736f6eb3e77221c249e817395353",
+  "normalizer_sha256": "28f6ac97152f46318a67dc4bc79fcce52289974d14d90b1d67fa602c668caa00"
+}

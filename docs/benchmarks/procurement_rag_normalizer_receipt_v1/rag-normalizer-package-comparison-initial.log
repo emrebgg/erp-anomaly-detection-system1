@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\EMRE\Desktop\tez\research_tools\compare_rag_patch_release.py", line 32, in <module>
+    a=p.parse_args();print(json.dumps(compare(a.original,a.patched),ensure_ascii=False))
+                                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EMRE\Desktop\tez\research_tools\compare_rag_patch_release.py", line 17, in compare
+    if unexpected:raise ValueError('unexpected_patch_changes: '+','.join(unexpected))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unexpected_patch_changes: runtime/Lib/site-packages/bin/f2py.exe,runtime/Lib/site-packages/bin/fastapi.exe,runtime/Lib/site-packages/bin/httpx.exe,runtime/Lib/site-packages/bin/idna.exe,runtime/Lib/site-packages/bin/numpy-config.exe,runtime/Lib/site-packages/bin/uvicorn.exe,runtime/Lib/site-packages/fastapi-0.143.0.dist-info/RECORD,runtime/Lib/site-packages/httpx-0.28.1.dist-info/RECORD,runtime/Lib/site-packages/idna-3.20.dist-info/RECORD,runtime/Lib/site-packages/numpy-2.5.3.dist-info/RECORD,runtime/Lib/site-packages/uvicorn-0.54.0.dist-info/RECORD
