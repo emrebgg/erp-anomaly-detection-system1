@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../..'),cache=new Map()
 function library(name){if(cache.has(name))return cache.get(name);const code=ts.transpileModule(fs.readFileSync(path.join(root,'web/src/lib',name+'.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,module={exports:{}};cache.set(name,module.exports);new Function('require','module','exports',code)(id=>{assert.match(id,/^@\/lib\/[a-z-]+$/);return library(id.slice(6))},module,module.exports);return module.exports}
 const copy=v=>structuredClone(v)
 async function main(){
- const packet=JSON.parse(fs.readFileSync(path.join(root,'docs/benchmarks/procurement_full_flow_v1/reasoning_review.json'),'utf8'))
+ const packet=JSON.parse(fs.readFileSync(process.argv[3] ? path.resolve(process.argv[3]) : path.join(root,'docs/benchmarks/procurement_full_flow_v1/reasoning_review.json'),'utf8'))
  const api=library('local-review-comparison'),review=library('local-review-packet'),{contentDigest}=library('procurement-expert-packet')
  const a=copy(packet),b=copy(packet),day=library('procurement-expert-review').istanbulToday()
  a.review.reviewer={name:'TEST İlk İncelemeci',qualification:'Sentetik test; uzman değil',reviewed_on:day}
@@ -37,7 +37,7 @@ async function main(){
  const other=copy(b);other.evidence.case_reference.saved_case_id='12345678-1234-4234-8234-123456789abc';other.integrity.protected_sha256=await contentDigest({mode:other.mode,evidence:other.evidence,analysis:other.analysis});await review.validateLocalReviewPacket(other);await assert.rejects(()=>api.compareLocalReviews(a,other),/aynı kayıtlı incelemenin/)
  const damaged=copy(b);damaged.analysis.result.process_rag_rationales.attempts[0].output.case_summary='TEST changed';await assert.rejects(()=>api.compareLocalReviews(a,damaged))
  const foreign=copy(b);foreign.review.findings[0].record_ids=['foreign'];await assert.rejects(()=>api.compareLocalReviews(a,foreign),/atıfları/)
- const saved=JSON.parse(fs.readFileSync(path.join(root,'docs/benchmarks/procurement_full_flow_v1/saved-case.json'),'utf8')),blind=await review.makeLocalReviewPacket(saved,'records_only')
+ const saved=JSON.parse(fs.readFileSync(process.argv[4] ? path.resolve(process.argv[4]) : path.join(root,'docs/benchmarks/procurement_full_flow_v1/saved-case.json'),'utf8')),blind=await review.makeLocalReviewPacket(saved,'records_only')
  const blindA=copy(blind),blindB=copy(blind);blindA.review.reviewer=a.review.reviewer;blindB.review.reviewer=b.review.reviewer
  blindA.review.case_assessment.operational_signal='supported';blindB.review.case_assessment.operational_signal='not_supported'
  await assert.rejects(()=>api.compareLocalReviews(a,blindB),/görünümü aynı/)

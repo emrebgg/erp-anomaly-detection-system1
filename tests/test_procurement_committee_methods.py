@@ -164,7 +164,7 @@ with TestClient(create_app(folder=Path(sys.argv[1])/'data')) as client:
             saved.append(response.json()['case'])
         backup = client.get('/api/operator/backup').content
         coverage = client.get('/api/operator/coverage').json()
-        assert coverage['version'] == 'procurement_topic_scope_v6'
+        assert coverage['version'] == 'procurement_topic_scope_v7'
         assert any('belli istekliler' in text for stage in coverage['supported_stages'] for text in stage['controls'])
         assert coverage['legal_validation'] is False
     with TestClient(create_app(folder=tmp_path/'restore')) as client:

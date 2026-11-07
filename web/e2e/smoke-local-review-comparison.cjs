@@ -9,7 +9,7 @@ async function main(){
  const compare=()=>page.getByRole('button',{name:'Görüşleri karşılaştır',exact:true}).click()
  try{
   let health
-  for(let attempt=0;attempt<15;attempt++){try{const response=await page.request.get(base+'/api/operator/health',{timeout:2000});if(response.ok()){health=await response.json();break}}catch{}await new Promise(resolve=>setTimeout(resolve,1000))}
+  for(let attempt=0;attempt<6;attempt++){try{const response=await page.request.get(base+'/api/operator/health',{timeout:10000});if(response.ok()){health=await response.json();break}}catch{}await new Promise(resolve=>setTimeout(resolve,1000))}
   assert.ok(health,'Local application did not become ready');assert.ok(path.resolve(health.storage_path).toLowerCase().startsWith((path.resolve(__dirname,'../../output/tests')+path.sep).toLowerCase()),'Use an isolated output/tests store')
   await page.goto(base+'/degerlendirme');await page.getByLabel('Değerlendirme dosyası aç',{exact:true}).setInputFiles(path.join(fixtures,'first.json'));await page.getByLabel('İncelemeci adı',{exact:true}).fill('TEST açık taslak korunmalı')
   await page.getByRole('link',{name:'İki görüşü karşılaştır',exact:true}).click();await pick(0,'first');await pick(1,'second');await compare();await page.getByTestId('review-comparison').waitFor()

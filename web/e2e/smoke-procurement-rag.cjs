@@ -9,7 +9,7 @@ const canonical = value => Array.isArray(value) ? '[' + value.map(canonical).joi
   ? '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + canonical(value[key])).join(',') + '}' : JSON.stringify(value)
 
 async function main() {
-  const output = path.resolve(__dirname, '../../output/playwright/procurement-rag')
+  const output = process.argv[3] ? path.resolve(process.argv[3]) : path.resolve(__dirname, '../../output/playwright/procurement-rag')
   fs.mkdirSync(output, { recursive: true })
   const browser = await chromium.launch({ channel: 'msedge', headless: true })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'tr-TR' })
@@ -41,13 +41,22 @@ async function main() {
       assert.equal(createHash('sha256').update(excerpt.text).digest('hex'), excerpt.text_sha256)
     }
     await page.screenshot({ path: path.join(output, 'sources-desktop.png'), fullPage: true })
+    await form.getByLabel('İncelenecek konu', { exact: true }).fill('doğrudan teminle yapılabilecek mal alımının parasal üst sınırı hangi tutar')
+    await form.getByLabel('İşlem türü', { exact: true }).selectOption('direct_22d')
+    await form.getByRole('button', { name: 'İşleme uygun kaynakları getir', exact: true }).click()
+    await results.waitFor(); await results.getByRole('heading', { name: 'İşlem tarihindeki standart 22/d limitleri', exact: true }).waitFor()
+    const limitWait = page.waitForEvent('download')
+    await results.getByRole('button', { name: 'Arama ve kaynak kaydını indir', exact: true }).click()
+    const limitFile = path.join(output, 'limit-paraphrase.json'); await (await limitWait).saveAs(limitFile)
+    const limitReceipt = JSON.parse(fs.readFileSync(limitFile, 'utf8'))
+    assert.equal(limitReceipt.version, 'procurement_rag_retrieval_v2'); assert.ok(limitReceipt.matches.some(s => s.source_id === 'TR-LIMIT-22D'))
     await form.getByLabel('İşlemin ülke kapsamı', { exact: true }).selectOption('foreign')
     assert.equal(await results.count(), 0, 'Changed context must hide previous sources')
     await form.getByRole('button', { name: 'İşleme uygun kaynakları getir', exact: true }).click()
     await results.waitFor(); assert.equal(await results.locator('article').count(), 0)
     assert.ok((await results.innerText()).includes('getirilemedi'))
     await form.getByLabel('İşlemin ülke kapsamı', { exact: true }).selectOption('TR')
-    await form.getByLabel('İşlem tarihi', { exact: true }).fill('2026-11-04')
+    await form.getByLabel('İşlem tarihi', { exact: true }).fill('2026-11-07')
     await form.getByRole('button', { name: 'İşleme uygun kaynakları getir', exact: true }).click()
     await results.waitFor(); assert.equal(await results.locator('article').count(), 0)
     await form.getByLabel('İşlem tarihi', { exact: true }).fill('2026-10-30')
@@ -77,7 +86,8 @@ async function main() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await form.screenshot({ path: path.join(output, 'sources-mobile.png') })
     assert.deepEqual(errors, [])
-    console.log(JSON.stringify({ passed: true, cases: ['retrieval', 'receipt', 'context-reset', 'foreign', 'date-boundary', 'changed-text-rejection', 'rehashed-foreign-excerpt-rejection', 'mobile'], output }))
+    const summary = { passed: true, version: limitReceipt.version, model_calls: 0, cases: ['retrieval', 'receipt', 'limit-paraphrase', 'context-reset', 'foreign', 'unverified-current-date', 'changed-text-rejection', 'rehashed-foreign-excerpt-rejection', 'mobile'], output }
+    fs.writeFileSync(path.join(output, 'summary.json'), JSON.stringify(summary, null, 2)); console.log(JSON.stringify(summary))
   } finally { await context.close(); await browser.close() }
 }
 main().catch(error => { console.error(error); process.exitCode = 1 })
