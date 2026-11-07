@@ -68,3 +68,17 @@ def test_recomputation_rejects_tampering_before_excerpt_checks(corpus,tmp_path,m
 
 def test_new_receipts_are_restricted_to_workspace_output(tmp_path):
     with pytest.raises(ValueError,match='destination'):observe(tmp_path)
+
+
+def test_download_identifies_read_only_audit_without_changing_tls_guards(monkeypatch):
+    import httpx
+    import research_tools.observe_procurement_sources as observer
+    actual=httpx.Client
+    def client(**options):
+        assert options['trust_env'] is False and options['follow_redirects'] is False
+        assert options['headers']['User-Agent']=='ProcurementEvidenceAudit/1.0'
+        assert 'verify' not in options
+        return actual(transport=httpx.MockTransport(lambda request:httpx.Response(200,content=b'official')),**options)
+    monkeypatch.setattr(observer.httpx,'Client',client)
+    raw,metadata=observer.download({'url':'https://dosyalar.kik.gov.tr/document.docx'})
+    assert raw==b'official' and metadata['certificate_verification'] is True

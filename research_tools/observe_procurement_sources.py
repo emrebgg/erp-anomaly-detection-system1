@@ -78,7 +78,7 @@ def download(source):
     request_url = official_url(transport['url'] if transport else source['url'])
     try:
         with httpx.Client(timeout=httpx.Timeout(35, connect=12), trust_env=False,
-                          follow_redirects=False) as client:
+                          follow_redirects=False, headers={'User-Agent': 'ProcurementEvidenceAudit/1.0'}) as client:
             kwargs = {'json': transport['body']} if transport else {}
             with client.stream('POST' if transport else 'GET', request_url, **kwargs) as response:
                 if response.status_code != 200:
