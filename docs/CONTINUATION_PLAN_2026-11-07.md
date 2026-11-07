@@ -1,0 +1,10 @@
+# Sonraki işler ve bitirme kanıtları
+
+Kullanıcı 7 Kasım 2026'da, işin yeterli olduğuna karar verene kadar geliştirmeyi sürdürmeyi istedi. Bu plan aktif çalışmayı korur; bir alt adımın bitmesi bütün hedefin bittiği anlamına gelmez. Değişiklikler ayrı commitlerle kaydedilir. Gerçek kurum dosyası ve uzman erişiminin daha önce bulunmadığı biliniyor; tekrar istenmez veya sentetik veri gerçek diye gösterilmez.
+
+1. **Kaynak güncelliği:** Mevcut v7 kayıtları 1–3 Kasım son gözlemine bağlı; 7 Kasım işlemlerinin çekimserliği doğrudan yeniden üretildi. Resmî güncel belgeleri yeni makbuzlarla getir; eski baytları/değişiklik delillerini koruyan yeni sürüm hazırla. Yalnız yeniden doğrulanan seçili hükümler için tarihi genişlet. TLS doğrulamasını kapatma, başarısız indirmeyi başarı sayma.
+2. **Eski dosya ve kanıtlar:** Güncel motor/korpus değişmeden önce 1.19.0 hesaplama kodunu ayrı SHA-256 bağlı arşive al. 1.17–1.19 snapshot, RAG makbuzu, rapor ve yedeklerin eski sürümleriyle açıldığını doğrula. Yeni güncel tarihli analizler ayrı kimlik taşımalı; eski çıktılar yeniden yazılmamalı.
+3. **Getirim ve açıklama kalitesi:** Özgün metni tekrar eden sorguların ötesinde ek/sözcük/soru çeşitliliği ve yanlış kapsam/tarih karşı örneklerini sabitle. Beklentilerin geliştirici üretimi olduğunu açık tut; bağımsız hukuk etiketi sayma. Ölçümde ortaya çıkan kusurları, eski dondurulmuş RAG politikalarını bozmadan gider. Gerçek yerel model istek/yanıtlarını ve başarısızlıklarını koru.
+4. **Son ürün kabulü:** Gerekli değişikliklerden sonra temiz Windows paketinde güncel tarih, JSON/XLSX, ayrı geçmiş/ML, RAG/LLM, kayıt/rapor/yedek ve insan değerlendirmesi zincirini doğrula. Test depoları ayrıdır. Güncel durum ve bilinen veri/uzman sınırları raporlanır; bütün kod/doküman değişiklikleri commitli olmalıdır.
+
+Gerçek kurum precision/recall veya bağımsız hukuk doğruluğu, uygun veri ve ayrı insan değerlendirmesi olmadan tamamlandı sayılmaz. Uygulamanın işlevsel yeterliliği ile bu araştırma ölçümleri ayrı tutulur. Açık kalan zorunlu işler varken hedef tamamlandı olarak işaretlenmez.
