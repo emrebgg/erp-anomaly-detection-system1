@@ -44,6 +44,7 @@ with TemporaryDirectory(prefix='large-local-review-') as folder:
   assert.throws(()=>parse('1e999',api.MAX_REVIEW_BYTES),/sonlu/)
   assert.throws(()=>parse('['.repeat(50)+'0'+']'.repeat(50),api.MAX_REVIEW_BYTES),/sınırı/)
   assert.throws(()=>parse('{}',64*1024*1024),/sınırı geçersiz/)
+  if(process.argv[3]){const output=path.resolve(process.argv[3]);fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'review-packet.json'),text)}
   console.log(JSON.stringify({passed:true,full_packet_bytes:Buffer.byteLength(text),accepted_drafts:7,failed_retry_preserved:true,new_model_calls:0}))
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
