@@ -8,6 +8,7 @@ import { getTenderReview } from '@/lib/tender-review'
 
 export const CASE_STATUS = { open: 'Açık', in_review: 'İnceleniyor', awaiting_documents: 'Belge bekleniyor', closed: 'Kapatıldı' } as const
 export type CaseStatus = keyof typeof CASE_STATUS
+export type ExecutionPreference = { memorySaver: boolean; onChange: (value: boolean) => void }
 export type LocalCase = { id: string; title: string; status: CaseStatus; notes: string; actor: string; revision: number; created_at: string; updated_at: string; snapshot_sha256: string; origin: 'local' | 'backup' }
 export type CaseDetail = LocalCase & { snapshot: { input: CaseInput; result: ReviewResult; app_version: string }; history: { revision: number; kind: string; actor: string; at: string; details: Record<string, unknown> }[]; current_compatible?: boolean }
 export type CaseList = { items: LocalCase[]; total: number; counts: Record<CaseStatus, number> }

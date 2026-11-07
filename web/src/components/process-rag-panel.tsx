@@ -1,15 +1,16 @@
 import {useEffect,useId,useRef,useState} from 'react'
 import {Download,Sparkles} from 'lucide-react'
 import {Button} from '@/components/ui/button'
-import {jsonRequest,localRequest} from '@/lib/local-workspace'
+import {jsonRequest,localRequest,type ExecutionPreference} from '@/lib/local-workspace'
 import {isReviewResult,type ReviewResult} from '@/lib/procurement-legal'
 import {getProcessReview,PROCESS_ORIGINS} from '@/lib/process-review'
 import {getProcessRag,isProcessRagUpdate,latestProcessRag,verifyProcessRag,type ProcessRagBundle} from '@/lib/process-rag'
 
-export function ProcessRagPanel({result,onUpdated}:{result:ReviewResult;onUpdated?:(next:ReviewResult)=>void}){
+export function ProcessRagPanel({result,onUpdated,executionPreference}:{result:ReviewResult;onUpdated?:(next:ReviewResult)=>void;executionPreference?:ExecutionPreference}){
   const review=getProcessReview(result),bundle=getProcessRag(result)
   const [selected,setSelected]=useState(bundle?.attempts.at(-1)?.finding_id??review?.findings.find(f=>f.status==='review_candidate')?.id??review?.findings[0]?.id??'')
-  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[memorySaver,setMemorySaver]=useState(false)
+  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[localMemorySaver,setLocalMemorySaver]=useState(false)
+  const memorySaver=executionPreference?.memorySaver??localMemorySaver,setMemorySaver=executionPreference?.onChange??setLocalMemorySaver
   const [verified,setVerified]=useState<ProcessRagBundle>(),pending=useRef<AbortController|null>(null),id=useId()
   useEffect(()=>()=>pending.current?.abort(),[])
   useEffect(()=>{let alive=true;if(bundle)void verifyProcessRag(result).then(v=>{if(alive)setVerified(v)}).catch(e=>{if(alive)setError(e instanceof Error?e.message:'Süreç açıklaması doğrulanamadı.')});return()=>{alive=false}},[bundle,result])

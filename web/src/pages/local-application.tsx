@@ -11,7 +11,7 @@ import { PaymentReviewPage } from '@/pages/payment-review'
 import { PaymentResults } from '@/components/payment-results'
 import { getPaymentReview } from '@/lib/payment-review'
 import { lazy, Suspense, useDeferredValue, useEffect, useRef, useState } from 'react'
-import { Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArchiveRestore, ArrowRight, Download, FilePlus2, FileSearch, FolderOpen, HelpCircle, Home, Moon, Printer, Scale, Sun, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -61,6 +61,16 @@ function LocalHome() {
   return <div className="mx-auto max-w-5xl space-y-8" data-testid="local-home">
     <section className="rounded-2xl border bg-card p-6 sm:p-8"><p className="text-xs font-semibold tracking-widest text-teal-800 uppercase dark:text-teal-300">{THESIS_TITLE}</p><h1 className="local-display mt-4 max-w-2xl text-3xl leading-tight sm:text-4xl">Kayıtları yükleyin.<br />Bulguları belgeleriyle inceleyin.</h1><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">Sipariş, fatura, ödeme ve kabul kayıtlarını birlikte kontrol edin. İncelemeyi kaydedin, eksik belgeleri ve sonraki adımları tek dosyada takip edin.</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="bg-teal-800 text-white hover:bg-teal-900"><Link to="/satin-alma-inceleme"><FileSearch />{draft ? 'İncelemeye devam et' : 'Dosyamı incele'}</Link></Button><Button asChild variant="outline"><Link to="/satin-alma-inceleme?example=line_signals" onClick={e => { if (!clearLocalDraft()) e.preventDefault() }}>Örnekle dene</Link></Button></div><div className="mt-7 grid gap-3 border-t pt-5 text-sm sm:grid-cols-3">{['Dosyanızı hazırlayın', 'Bulguları ve dayanakları görün', 'Kaydedip takibe alın'].map((s, i) => <div key={s} className="flex items-center gap-2"><span className="flex size-6 items-center justify-center rounded-full border text-xs text-teal-800 dark:text-teal-300">{i+1}</span>{s}</div>)}</div></section>
     {health.data?.sources.ready === false && <div role="alert" className="rounded-xl border border-amber-300 p-4 text-sm">Mevzuat dosyaları doğrulanamadı. İnceleme yapmadan önce <Link to="/yardim" className="underline">kurulum durumunu kontrol edin.</Link></div>}
+    <section aria-labelledby="first-review-title" className="space-y-4 rounded-xl border p-5 sm:p-6" data-testid="first-review-guide">
+      <h2 id="first-review-title" className="text-lg font-semibold">İlk incelemeniz için</h2>
+      <ol className="list-decimal space-y-3 pl-5 text-sm leading-7">
+        <li><a href="/api/procurement-legal/templates/blank" className="font-medium underline underline-offset-4">Boş Excel şablonunu indirin</a>. ERP kayıtlarını ve aralarındaki kimlik bağlantılarını aktarın; kurum kapsamını ve gerçek işlem tarihlerini belirtin.</li>
+        <li><Link to="/satin-alma-inceleme" className="font-medium underline underline-offset-4">Dosyanızı yükleyip incelemeyi başlatın</Link>. Kural bulgularını görün. Süreç ve ML incelemesinde sıraları, tekrarları ve beklemeleri inceleyin; ML için ayrı geçmiş dosyası ve kalibrasyon başlangıcı gerekir.</li>
+        <li>Bulguya ait kaynaklı LLM açıklamasını isteyin. İlgili mevzuat kurum, işlem ve tarih koşullarıyla getirilir. Yazılı açıklama için <Link to="/yardim#yerel-model" className="font-medium underline underline-offset-4">yerel modelin kurulu ve açık olması</Link> gerekir; kayıt ve süreç hesapları modelsiz çalışır.</li>
+        <li>İncelemeyi kaydedin. Kayıtlı dosyadan rapor alın; <Link to="/yardim" className="font-medium underline underline-offset-4">Yardım ve yedek</Link> bölümünden yedeğinizi indirin. Kaydedilmemiş çalışma sayfa yenilendiğinde kaybolur.</li>
+      </ol>
+      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground">Mevzuat yalnız doğrulanmış seçili hükümler ve tarih aralıklarıyla kullanılır. Kaynak dosyasının okunabilmesi güncellik onayı değildir. İşlem tarihi doğrulanmış aralığın dışındaysa hukuki dayanak tamamlanmış sayılmaz. <Link to="/mevzuat" className="font-medium underline underline-offset-4">Hükümlerin tarih ve kapsam sınırlarını görün.</Link> Bulgular inceleme adayıdır; anomali tek başına mevzuat ihlali sayılmaz.</p>
+    </section>
     <section><div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-semibold">Son incelemeler</h2><Link to="/dosyalar" className="text-sm underline underline-offset-4">Tümünü gör</Link></div><Loadable state={checked} rows={3}>{data => data.items.length ? <CaseRows data={data} /> : <div className="rounded-xl border border-dashed p-7 text-sm text-muted-foreground">Henüz kaydedilmiş inceleme yok. Bir dosyayı inceledikten sonra “İncelemeyi kaydet” düğmesini kullanın.</div>}</Loadable></section>
     <p className="max-w-3xl text-xs leading-6 text-muted-foreground">Bu uygulama inceleme adaylarını ve eksik kanıtları gösterir; kesin hukuki karar vermez. Dosyalar yalnız kaydettiğinizde bu bilgisayarda saklanır. Yerel model isteğe bağlıdır.</p>
   </div>
@@ -106,6 +116,10 @@ function LocalCasePage() {
 
 function LocalHelp() {
   const state = useApi<LocalHealth>('/api/operator/health'); const { reviewer, setReviewer } = useApp()
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#yerel-model') document.getElementById('yerel-model')?.scrollIntoView({ block: 'center' })
+  }, [hash])
   const file = useRef<HTMLInputElement | null>(null)
   const [preview, setPreview] = useState<{ preview_id: string; new: number; existing: number; conflicts: number; total: number }>()
   const [busy, setBusy] = useState(false); const [message, setMessage] = useState(''); const [error, setError] = useState('')

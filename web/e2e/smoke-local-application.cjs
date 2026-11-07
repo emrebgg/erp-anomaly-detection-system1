@@ -21,6 +21,23 @@ async function main() {
     assert.equal((await (await context.request.get(base+'/api/operator/cases')).json()).total, 0, 'Test store must start empty')
     await page.goto(base)
     await page.getByTestId('local-home').waitFor()
+    const guide = page.getByTestId('first-review-guide')
+    const templateEvent = page.waitForEvent('download')
+    await guide.getByRole('link', { name: 'Boş Excel şablonunu indirin', exact: true }).click()
+    const template = await templateEvent
+    assert.equal(await template.failure(), null)
+    await template.saveAs(path.join(out, 'blank-template.xlsx'))
+    await guide.getByRole('link', { name: 'Hükümlerin tarih ve kapsam sınırlarını görün.', exact: true }).click()
+    await page.getByRole('heading', { name: 'Mevzuat kütüphanesi', exact: true }).waitFor()
+    await page.getByRole('link', { name: 'Başlangıç', exact: true }).click()
+    await guide.getByRole('link', { name: 'yerel modelin kurulu ve açık olması', exact: true }).click()
+    await page.getByTestId('local-model-status').waitFor()
+    assert.equal(new URL(page.url()).hash, '#yerel-model')
+    await page.waitForFunction(() => {
+      const bounds = document.getElementById('yerel-model').getBoundingClientRect()
+      return bounds.top >= 64 && bounds.top < innerHeight
+    })
+    await page.getByRole('link', { name: 'Başlangıç', exact: true }).click()
     await page.screenshot({ path: path.join(out, 'home.png'), fullPage: true })
     await page.getByRole('link', { name: 'Dosyamı incele', exact: true }).click()
     const run = page.getByRole('button', { name: 'İncelemeyi başlat', exact: true })
@@ -98,7 +115,7 @@ async function main() {
     assert.deepEqual(errors, []); assert.deepEqual(external, [])
     assert.equal(requests.includes('/api/meta'), false)
     assert.equal(requests.some(p => /repeat-specialist|grounding\/study|llm-study|model-transfer/.test(p)), false)
-    fs.writeFileSync(path.join(out, 'result.json'), JSON.stringify({ passed: true, requests: [...new Set(requests)], no_external_requests: true, persisted_id: id }, null, 2))
+    fs.writeFileSync(path.join(out, 'result.json'), JSON.stringify({ passed: true, first_use_template_download: true, source_scope_navigation: true, model_setup_navigation: true, requests: [...new Set(requests)], no_external_requests: true, persisted_id: id }, null, 2))
     console.log('PASS: empty start, real Excel import, bounded review, explicit save, draft navigation, durable notes, print report, backup preview/merge, corruption error, mobile, offline resources.')
   } finally { await browser.close() }
 }

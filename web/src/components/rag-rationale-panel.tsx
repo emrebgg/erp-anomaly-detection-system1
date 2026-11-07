@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Download, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { jsonRequest, localRequest } from '@/lib/local-workspace'
+import { jsonRequest, localRequest, type ExecutionPreference } from '@/lib/local-workspace'
 import { isReviewResult, type ReviewResult } from '@/lib/procurement-legal'
 import { isRagBundle, isRagUpdate, latestRag, verifyRagDigests, type RagBundle } from '@/lib/rag-rationales'
 import {findingChoiceLabel,findingRecordIds} from '@/lib/finding-context'
@@ -10,10 +10,12 @@ const reasons: Record<string, string> = { no_verified_retrieval: 'Bu tarih ve ka
   missing_transaction_dates: 'Bulgunun kaynak kayıtlarından işlem tarihi belirlenemedi.', mixed_source_versions: 'Bulgu birden fazla hüküm dönemini kapsıyor; tek sürümle açıklama hazırlanmadı.', packet_limit: 'Bulgunun kanıtları modelin bu istek için ayrılan sınırını aşıyor.',
   provider_unavailable: 'Yerel modele erişilemedi.', provider_error: 'Yerel model isteği tamamlanamadı.', incomplete_generation: 'Model yanıtı tamamlanmadı.', model_mismatch: 'Yanıt beklenen yerel modelle eşleşmedi.' }
 
-export function RagRationalePanel({ result, onUpdated }: { result: ReviewResult; onUpdated?: (next: ReviewResult) => void }) {
+export function RagRationalePanel({ result, onUpdated, executionPreference }: { result: ReviewResult; onUpdated?: (next: ReviewResult) => void; executionPreference?: ExecutionPreference }) {
   const bundle = isRagBundle(result.rag_rationales, result) ? result.rag_rationales : undefined
   const [selected, setSelected] = useState(bundle?.attempts.at(-1)?.finding_id ?? result.findings[0]?.id ?? '')
-  const [busy, setBusy] = useState(false), [error, setError] = useState(''), [memorySaver, setMemorySaver] = useState(false)
+  const [busy, setBusy] = useState(false), [error, setError] = useState(''), [localMemorySaver, setLocalMemorySaver] = useState(false)
+  const memorySaver = executionPreference?.memorySaver ?? localMemorySaver
+  const setMemorySaver = executionPreference?.onChange ?? setLocalMemorySaver
   const [verifiedBundle, setVerifiedBundle] = useState<RagBundle>()
   const verified = !!bundle && verifiedBundle === bundle
   const pending = useRef<AbortController | null>(null), id = useId()

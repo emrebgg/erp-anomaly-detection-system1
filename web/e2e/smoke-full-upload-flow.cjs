@@ -3,10 +3,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright-core')
 const base=(process.argv[2]||'http://127.0.0.1:8797').replace(/\/$/,''),restoreBase=(process.argv[3]||'http://127.0.0.1:8798').replace(/\/$/,'')
 const fixtures=path.resolve(process.argv[4]||path.join(__dirname,'../../output/tests/full-flow-upload-fixtures'))
+const memorySaver=process.env.PROCUREMENT_E2E_PROFILE==='memory_saver'
+const providerFixture=process.env.PROCUREMENT_E2E_PROVIDER==='fixture'
 async function main(){
   const output=path.resolve(process.argv[5]||path.join(__dirname,'../../output/playwright/full-upload/run-'+Date.now()));fs.mkdirSync(output,{recursive:true})
   const browser=await chromium.launch({channel:'msedge',headless:true}),context=await browser.newContext({viewport:{width:1440,height:1000},locale:'tr-TR'})
-  const page=await context.newPage();page.setDefaultTimeout(180000);page.on('dialog',d=>d.accept())
+  const page=await context.newPage();page.setDefaultTimeout(memorySaver?300000:180000);page.on('dialog',d=>d.accept())
   const errors=[];page.on('pageerror',e=>errors.push(e.message));const modelReceipts=[]
   const write=(name,value)=>fs.writeFileSync(path.join(output,name),JSON.stringify(value,null,2))
   const responseTo=(suffix)=>page.waitForResponse(r=>r.url().endsWith(suffix)&&r.request().method()==='POST')
@@ -50,25 +52,31 @@ async function main(){
     assert.equal(result.process_review.learning.models[0].calibration_process_ids.length,20)
     for(const method of ['Kayıt kuralı','ML modeli','Süreç madenciliği','Süreç kuralı'])assert.ok(await page.getByTestId('finding-list-item').filter({hasText:method}).count(),method)
     const mainPanel=page.getByTestId('rag-rationale-panel')
+    if(memorySaver)await mainPanel.getByLabel('RAG açıklamasını düşük bellekle çalıştır',{exact:true}).check()
     let pending,response,attempt
     for(const mainFinding of result.findings){
       await mainPanel.getByLabel('RAG ile açıklanacak bulgu',{exact:true}).selectOption(mainFinding.id)
       const choice=await mainPanel.locator('option').evaluateAll(options=>options.map(o=>o.textContent))
       assert.equal(new Set(choice).size,choice.length,'Findings must be distinguishable before generation')
+      if(memorySaver)assert.equal(await mainPanel.getByLabel('RAG açıklamasını düşük bellekle çalıştır',{exact:true}).isChecked(),true,'Keep low-memory choice after each response')
       pending=responseTo('/api/operator/rag-rationales');await mainPanel.getByRole('button',{name:'RAG ile bulguyu açıkla',exact:true}).click()
       response=await pending;assert.equal(response.status(),200,await response.text());result=await response.json()
       attempt=result.rag_rationales.attempts.at(-1);write('main-rag-'+mainFinding.id+'.json',attempt)
+      assert.equal(attempt.profile,memorySaver?'memory_saver':'standard')
       assert.equal(attempt.status,'llm_draft',attempt.failure_code);modelReceipts.push({method:'record_rule',finding_id:mainFinding.id,status:attempt.status,attempts:attempt.attempts})
       await mainPanel.getByTestId('rag-rationale-output').waitFor()
     }
     const processPanel=page.getByTestId('process-rag-panel')
+    if(memorySaver)await processPanel.getByLabel('Süreç açıklamasını düşük bellekle çalıştır',{exact:true}).check()
     for(const [index,f] of result.process_review.findings.entries()){
       const origin=f.origin;await processPanel.getByLabel('Açıklanacak süreç bulgusu',{exact:true}).selectOption(f.id)
       const choice=await processPanel.locator('option').evaluateAll(options=>options.map(o=>o.textContent))
       assert.equal(new Set(choice).size,choice.length,'Process findings must be distinguishable')
+      if(memorySaver)assert.equal(await processPanel.getByLabel('Süreç açıklamasını düşük bellekle çalıştır',{exact:true}).isChecked(),true,'Keep process low-memory choice after each response')
       pending=responseTo('/api/operator/process-rag-rationales');await processPanel.getByRole('button',{name:'Süreç bulgusunu LLM ile açıkla',exact:true}).click()
       response=await pending;assert.equal(response.status(),200,await response.text());result=await response.json()
       attempt=result.process_rag_rationales.attempts.at(-1);write('process-rag-'+index+'-'+origin+'.json',attempt)
+      assert.equal(attempt.profile,memorySaver?'memory_saver':'standard')
       assert.equal(attempt.status,'llm_draft',attempt.failure_code);assert.equal(attempt.packet.reasoning_mode,origin==='workflow_rule'?'source_grounded':'evidence_only')
       modelReceipts.push({method:origin,finding_id:f.id,status:attempt.status,attempts:attempt.attempts});await processPanel.getByTestId('process-rag-output').waitFor()
     }
@@ -105,8 +113,19 @@ async function main(){
     assert.equal(preview.new+preview.existing+preview.conflicts,expectedAdded)
     await page.goto(restoreBase+'/dosyalar/'+id);await page.getByTestId('process-rag-output').waitFor();await page.getByTestId('rag-rationale-output').waitFor()
     const restored=await (await page.request.get(restoreBase+'/api/operator/cases/'+id)).json();assert.deepEqual(restored.snapshot,saved.snapshot)
-    write('restored-case.json',restored);assert.deepEqual(errors,[])
-    const summary={passed:true,synthetic:true,origin_field_exercised:'user_supplied',current_uploads:['json','xlsx'],history_uploads:['json','xlsx'],invalid_status_rejected:true,
+    write('restored-case.json',restored)
+    if(providerFixture&&memorySaver){
+      await page.goto(base+'/dosyalar/'+id)
+      await page.getByRole('link',{name:'Kayıtları yeniden incele',exact:true}).click()
+      await review()
+      assert.equal(await mainPanel.getByLabel('RAG açıklamasını düşük bellekle çalıştır',{exact:true}).isChecked(),false)
+      const process=responseTo('/api/operator/process-review')
+      await page.getByTestId('process-review-panel').getByRole('button',{name:'Süreç ve modeli incele',exact:true}).click()
+      assert.equal((await process).status(),200)
+      assert.equal(await processPanel.getByLabel('Süreç açıklamasını düşük bellekle çalıştır',{exact:true}).isChecked(),false)
+    }
+    assert.deepEqual(errors,[])
+    const summary={passed:true,synthetic:true,provider_fixture:providerFixture,new_real_model_calls:providerFixture?0:modelReceipts.length,execution_profile:memorySaver?'memory_saver':'standard',origin_field_exercised:'user_supplied',current_uploads:['json','xlsx'],history_uploads:['json','xlsx'],invalid_status_rejected:true,
       current_records:{orders:3,invoices:7,payments:13,receipts:7},history:{train:30,calibration:20},model_receipts:modelReceipts,backup_restored_unchanged:true,
       full_and_blind_export:true,mobile_no_overflow:true,output}
     write('summary.json',summary);console.log(JSON.stringify(summary))

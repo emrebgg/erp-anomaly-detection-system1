@@ -46,6 +46,8 @@ function Workspace({ examples, initialId, operatorMode = false, initialProcessOp
   const [fileName, setFileName] = useState(draft?.fileName ?? '')
   const [result, setResult] = useState<ReviewResult | undefined>(draft?.result)
   const [savedId, setSavedId] = useState<string | undefined>(draft?.savedId)
+  const [ragMemorySaver, setRagMemorySaver] = useState(false)
+  const [processMemorySaver, setProcessMemorySaver] = useState<{ review: string; enabled: boolean }>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [importing, setImporting] = useState(false)
@@ -69,6 +71,7 @@ function Workspace({ examples, initialId, operatorMode = false, initialProcessOp
   useEffect(() => () => { generation.current++; request.current?.abort() }, [])
   useEffect(() => { if (result) resultsHeading.current?.focus() }, [result])
   function replace(next: CaseInput,keepHistory=true) {
+    setRagMemorySaver(false); setProcessMemorySaver(undefined)
     if(!keepHistory)setProcessSeed(undefined)
     else if(result){const review=getProcessReview(result);const options=getProcessDraft(result.analysis_sha256,review?.review_sha256)?.options??review?.input;if(options)setProcessSeed(options)}
     setSavedId(undefined)
@@ -84,6 +87,7 @@ function Workspace({ examples, initialId, operatorMode = false, initialProcessOp
     if(operatorMode)navigate('/satin-alma-inceleme')
   }
   async function run() {
+    setRagMemorySaver(false); setProcessMemorySaver(undefined)
     clearProcessDrafts()
     setSavedId(undefined)
     request.current?.abort(); const controller = new AbortController(); request.current = controller
@@ -97,6 +101,7 @@ function Workspace({ examples, initialId, operatorMode = false, initialProcessOp
   async function upload(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]; event.target.value = ''; if (!file) return
     if (!mayDiscard()) return
+    setRagMemorySaver(false); setProcessMemorySaver(undefined)
     setSavedId(undefined)
     const current = ++generation.current; request.current?.abort(); const controller = new AbortController(); request.current = controller
     setBusy(false); setImporting(true); setImportPreview(undefined); setImportIssues([]); setResult(undefined); setError('')
@@ -138,8 +143,8 @@ function Workspace({ examples, initialId, operatorMode = false, initialProcessOp
       {operatorMode&&<ReviewProgress result={result} saved={!!savedId} />}
       {commonFindings(result).length ? <div className="grid items-start gap-5 lg:grid-cols-[300px_minmax(0,1fr)]"><section aria-label="Bulgu listesi" className="overflow-hidden rounded-xl border bg-card"><div className="border-b p-4"><h3 className="text-sm font-semibold">Bulgular</h3><div className="mt-3 flex flex-wrap gap-1">{[['all', 'Tümü'], ['review_candidate', 'Adaylar'], ['insufficient_evidence', 'Eksik kanıt']].map(([id, name]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={cn('rounded-md px-2 py-1.5 text-xs hover:bg-muted', filter === id ? 'bg-muted font-semibold' : 'text-muted-foreground')}>{name}</button>)}</div></div><div className="max-h-[560px] overflow-y-auto p-2">{findings.map(f => <button key={f.id} type="button" data-testid="finding-list-item" aria-pressed={active?.id === f.id} onClick={() => setFindingId(f.id)} className={cn('mb-1 w-full rounded-lg border-l-2 border-l-transparent p-3 text-left hover:bg-muted/60', active?.id === f.id && 'border-l-teal-700 bg-teal-50/60 dark:border-l-teal-400 dark:bg-teal-950/25')}><span className="block text-sm font-medium leading-snug">{f.title}</span><span className="mt-1 block text-xs text-muted-foreground">{f.method}</span>{(findingRecords.get(f.id)?.length ?? 0) > 0 && <span className="mt-1 line-clamp-2 block break-all text-xs text-muted-foreground">Kayıt: {findingRecords.get(f.id)!.slice(0, 3).join(', ')}{findingRecords.get(f.id)!.length > 3 && ` · +${findingRecords.get(f.id)!.length - 3} kayıt`}</span>}<span className="mt-2 block"><ReviewStatusBadge status={f.status} /></span><span className="mt-2 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">{f.observation}</span></button>)}{!findings.length && <p className="p-3 text-sm text-muted-foreground">Bu filtrede bulgu yok.</p>}</div></section><div className="min-w-0">{active ? active.recordFinding ? <ProcurementFinding key={active.id} finding={active.recordFinding} result={result} /> : <ProcessFindingDetail finding={active.processFinding!} review={getProcessReview(result)!} /> : <p className="rounded-xl border border-dashed p-8 text-sm text-muted-foreground">Başka bir filtre seçin.</p>}</div></div> : <div className="flex items-start gap-4 rounded-xl border border-teal-200 bg-teal-50/50 p-6 dark:border-teal-900 dark:bg-teal-950/20"><CheckCircle2 className="size-6 shrink-0 text-teal-700" aria-hidden /><div><h3 className="font-semibold">Temel kayıt kontrollerinde bulgu üretilmedi</h3><p className="mt-2 text-sm text-muted-foreground">Bu sonuç hukuki uygunluk onayı değildir. Değerlendirilemeyen kontrolleri aşağıdan görebilirsiniz.</p></div></div>}
       {operatorMode && <ProcessReviewPanel key={`process:${result.review_session_id ?? result.analysis_sha256}`} result={result} initialOptions={processSeed} onUpdated={next => { setResult(current => current?.review_session_id === result.review_session_id ? next : current); setSavedId(undefined) }} />}
-      {operatorMode && <ProcessRagPanel key={`process-rag:${result.review_session_id ?? result.analysis_sha256}`} result={result} onUpdated={next => { setResult(current => current?.review_session_id === result.review_session_id ? next : current); setSavedId(undefined) }} />}
-      {operatorMode && <RagRationalePanel key={`rag:${result.review_session_id ?? result.analysis_sha256}`} result={result} onUpdated={next => { setResult(current => current?.review_session_id === result.review_session_id ? next : current); setSavedId(undefined) }} />}
+      {operatorMode && <ProcessRagPanel key={`process-rag:${result.review_session_id ?? result.analysis_sha256}`} result={result} executionPreference={{ memorySaver: processMemorySaver?.review === result.process_review?.review_sha256 && processMemorySaver?.enabled === true, onChange: enabled => setProcessMemorySaver({ review: result.process_review?.review_sha256 ?? '', enabled }) }} onUpdated={next => { setResult(current => current?.review_session_id === result.review_session_id ? next : current); setSavedId(undefined) }} />}
+      {operatorMode && <RagRationalePanel key={`rag:${result.review_session_id ?? result.analysis_sha256}`} result={result} executionPreference={{ memorySaver: ragMemorySaver, onChange: setRagMemorySaver }} onUpdated={next => { setResult(current => current?.review_session_id === result.review_session_id ? next : current); setSavedId(undefined) }} />}
       {operatorMode && <ModelRationalePanel key={`draft:${result.review_session_id ?? result.analysis_sha256}`} result={result} onUpdated={next => { setResult(current => current?.review_session_id === result.review_session_id ? next : current); setSavedId(undefined) }} />}
       {operatorMode && result.review_session_id && <LocalCaseActions key={`save:${result.analysis_sha256}`} result={result} title={title} savedId={savedId} onSaved={setSavedId} />}
       {!operatorMode && !input.model_case && <ProcurementGroundedExplanation key={`grounded:${result.analysis_sha256}`} input={input} result={result} />}

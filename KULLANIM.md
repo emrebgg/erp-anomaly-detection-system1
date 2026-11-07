@@ -1,4 +1,21 @@
-# Satın alma incelemesi — Tek bilgisayar sürümü
+# ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi
+
+Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.2
+
+## İlk kullanım: açın, inceleyin, kaydedin
+
+1. ZIP paketinin tamamını bir klasöre çıkarın ve **Baslat.cmd** dosyasını açın. Ekran tarayıcıda açılır. Kayıt ve süreç hesapları için Python, Node veya model kurulumu gerekmez.
+2. Başlangıç ekranından **Boş Excel şablonunu indirin**. ERP sipariş, fatura, ödeme ve kabul kayıtlarını ilgili sayfalara aktarın. Kimlik bağlantılarını koruyun; bilinmeyen bilgileri tahmin etmeyin. Excel/JSON dosyası en fazla 1 MB olabilir.
+3. **İnceleme → Dosya yükle → İncelemeyi başlat** yolunu izleyin. Kurum kapsamını ve gerçek işlem tarihlerini belirtin. Kural bulgularının kayıtlarını ve hesaplarını kontrol edin.
+4. **Süreç ve ML incelemesi** bölümünde sıra, tekrar ve beklemeleri inceleyin. ML için ayrı geçmiş dosyası, kalibrasyon başlangıcı, en az 20 öğrenme ve 10 kalibrasyon süreci gerekir. Geçmiş yoksa ML çalıştırılmaz; süreç/kural incelemesi kullanılabilir.
+5. Yazılı açıklama için **Yardım ve yedek → yerel model** bölümündeki bağlantıyı kontrol edin. Ollama ve `gemma4:12b-it-q4_K_M` ayrıca kurulmalıdır; ZIP'e dahil değildir. İlgili bulguda RAG/LLM açıklamasını isteyin. Model kullanılamıyorsa hesaplanan bulgularla çalışabilirsiniz.
+6. İncelemeye ad verip **İncelemeyi kaydet** düğmesine basın. Kayıtlı dosyadan rapor alın; **Yardım ve yedek → Yedek indir** ile yedeğinizi saklayın. Kaydedilmemiş çalışma sayfa yenilenince veya uygulama kapanınca kaybolur. İşiniz bitince **Durdur.cmd** dosyasını açın.
+
+**Mevzuat kapsamını kontrol edin:** Yalnız seçili hükümlerin doğrulanmış kurum/işlem/tarih aralıkları kullanılır. Kaynak ekranındaki son doğrulama tarihi, belgenin indirilme tarihinden farklıdır. Bu pakette hükme göre 1–3 Kasım 2026 son sınırları korunur; daha sonraki işlemler için güncel hukuk varsayılmaz. Gerçek işlem tarihini değiştirmeyin. Dayanak eksikse bu durum sonuçta belirtilir; süreç açıklaması yalnız olgusal olabilir. Anomali kesin ihlal, model metni hukuk onayı değildir. Gerçek kurum başarımı ve bağımsız hukuk yeterliliği henüz ölçülmedi.
+
+**1.20.2:** Başlangıç ekranı bütün inceleme adımlarını ve mevzuat sınırlarını gösterir. RAG açıklamasının düşük bellek seçimi aynı incelemedeki sonraki bulgular için korunur; süreç hesabı değişince süreç seçimi sıfırlanır. Eski incelemelerin kendi hesaplama ve Türkçe arama bileşenleriyle açılmasını koruyan son uyumluluk düzeltmesi pakete alındı. Önceki ZIP'ler değiştirilmez; yeni sürüme geçmeden çalışan uygulamayı kendi Durdur dosyasıyla kapatın. Kayıtlar uygulama klasöründen ayrı tutulur; sürüm değiştirmeden önce yedek indirin.
+
+## Önceki sürümlerde eklenen özellikler
 
 **1.20.1:** Mevzuat araması Türkçe ek farklarını ve sınır/limit karşılığını dikkate alır. Özgün hüküm metni değiştirilmez. İndirilen arama kaydında kullanılan Türkçe bileşenin bütünlük bilgisi de saklanır; doğrulanamadığında kaynak araması durur. Kayıtların hesaplanan bulguları kullanılabilir. Yeni kaynaklı kayıt açıklamaları ayrı v2 makbuzu taşır; eski dosyalar kendi sürümleriyle korunur. Belgenin yeniden indirilmesi, hükmün doğrulanmış işlem tarihi aralığını otomatik genişletmez. Son doğrulama tarihi dışındaki işlemlerde uygun mevzuat bulunamadığı açıkça belirtilir.
 
