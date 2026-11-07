@@ -17,10 +17,10 @@ export function ProcessFindingDetail({finding,review}:{finding:ProcessFinding;re
   return <section className="space-y-4 rounded-xl border bg-card p-5" data-testid="process-finding-detail"><h3 className="font-semibold">{finding.title}</h3><p className="text-xs text-muted-foreground">{PROCESS_ORIGINS[finding.origin]} · Sipariş {process.order_id}</p><p className="text-sm leading-7">{processObservation(finding)}</p><p className="rounded-lg bg-muted/40 p-3 text-xs leading-6">Süreç veya ML işareti, tek başına mevzuat ihlali veya nedenin kanıtı değildir. Bekleme eşiği geçmiş kayıtlardan gelir; hukuki süre sayılmaz.</p><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Tarih</th><th className="p-2">Olay</th><th className="p-2">Kaynak</th></tr></thead><tbody>{events.map(e=><tr key={e.id} className="border-t"><td className="p-2 whitespace-nowrap">{e.date}</td><td className="p-2">{ACTIVITY_NAMES[e.activity]}</td><td className="break-words p-2">{e.table} / {e.record_id}</td></tr>)}</tbody></table></div></section>
 }
 
-export function ProcessReviewPanel({result,onUpdated}:{result:ReviewResult;onUpdated?:(next:ReviewResult)=>void}){
+export function ProcessReviewPanel({result,onUpdated,initialOptions}:{result:ReviewResult;onUpdated?:(next:ReviewResult)=>void;initialOptions?:ProcessOptions}){
   const review=getProcessReview(result)
   const draft=onUpdated?getProcessDraft(result.analysis_sha256,review?.review_sha256):undefined
-  const [options,setOptions]=useState<ProcessOptions>(draft?.options??review?.input??defaults)
+  const [options,setOptions]=useState<ProcessOptions>(draft?.options??review?.input??initialOptions??defaults)
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[fileName,setFileName]=useState(draft?.fileName??'')
   const [verifiedReview,setVerifiedReview]=useState<ProcessReview>()
   const [selected,setSelected]=useState(review?.findings.find(f=>f.status==='review_candidate')?.process_id??review?.processes[0]?.id??'')

@@ -21,6 +21,7 @@ const hash=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v
 const finite=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v)
 const same=(a:unknown,b:unknown)=>canonicalDraftJSON(a)===canonicalDraftJSON(b)
 const drafts=new Map<string,{sourceHash:string|undefined;options:ProcessOptions;fileName:string}>()
+export function clearProcessDrafts(){drafts.clear()}
 export function getProcessDraft(analysis:string,sourceHash?:string){const value=drafts.get(analysis);return value?.sourceHash===sourceHash?value:undefined}
 export function keepProcessDraft(analysis:string,sourceHash:string|undefined,options:ProcessOptions,fileName:string){
   drafts.delete(analysis);drafts.set(analysis,{sourceHash,options,fileName})

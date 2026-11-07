@@ -50,7 +50,7 @@ export async function localRequest<T>(url: string, init?: RequestInit): Promise<
 export const jsonRequest = (method: string, value: unknown): RequestInit => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) })
 
 // Unsaved work survives in-app navigation, but never writes records to browser storage.
-export type LocalDraft = { key: string; input: CaseInput; result?: ReviewResult; selected: string; fileName: string; savedId?: string }
+export type LocalDraft = { key: string; input: CaseInput; result?: ReviewResult; selected: string; fileName: string; savedId?: string; processInput?:import('@/lib/process-review').ProcessOptions }
 let draft: LocalDraft | undefined
 export const getLocalDraft = () => draft
 export const keepLocalDraft = (value: LocalDraft) => { draft = value }

@@ -349,6 +349,7 @@ def create_app(root=None, folder=None, stop_callback=None):
     def saved_input(identity:UUID):
         case=store.get(str(identity))
         return {'version':ENGINE_VERSION,'input':case['snapshot']['input'],'title':case['title'],
+                **({'process_input':case['snapshot']['result']['process_review']['input']} if 'process_review' in case['snapshot']['result'] else {}),
                 **({'tender_input':case['snapshot']['result']['tender_review']['input']} if 'tender_review' in case['snapshot']['result'] else {}),
                 **({'contract_input':case['snapshot']['result']['contract_review']['input']} if 'contract_review' in case['snapshot']['result'] else {}),
                 **({'payment_input':case['snapshot']['result']['payment_review']['input']} if 'payment_review' in case['snapshot']['result'] else {})}
