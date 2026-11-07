@@ -21,6 +21,7 @@ POLICIES={'numeric-failure':'31c92a2fc7addb85459d37bae97165272365bec1e6e530b3bfc
           'final':'65ec8281dc6e9393ab9717846e98fec1a31fa1c86db671fffce57fbb661685e7'}
 RECORD_POLICY='1e7ff1260f9fa86f418f73d88c4a019a2612c9cc831582d64212d5f815dd1774'
 PROCESS_POLICY='fe6802404fa78bb1140f05215dbd0fc62821dac711348e7870af8b21024193e5'
+ENGINE='b360390fb4bcec7c421df5c5c7f4be942f198b3c0d80528a63498b0b567cd44e'
 
 
 def load_policy(path,expected):
@@ -35,6 +36,10 @@ def load_policy(path,expected):
 
 
 def verify(folder):
+    from procurement_legal.analysis_identity import engine_fingerprint
+    if engine_fingerprint()!=ENGINE:
+        from research_tools.released_replay import replay_v119
+        return replay_v119('research_tools.verify_procurement_process_rag',folder)
     folder=Path(folder).resolve();manifest=json.loads((folder/'manifest.json').read_text(encoding='utf8'))['files']
     for name,expected in manifest.items():
         path=(folder/name).resolve()

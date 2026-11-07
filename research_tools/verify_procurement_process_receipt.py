@@ -16,6 +16,10 @@ ENGINE = 'b360390fb4bcec7c421df5c5c7f4be942f198b3c0d80528a63498b0b567cd44e'
 
 
 def verify(folder):
+    from procurement_legal.analysis_identity import engine_fingerprint
+    if engine_fingerprint()!=ENGINE:
+        from research_tools.released_replay import replay_v119
+        return replay_v119('research_tools.verify_procurement_process_receipt',folder)
     folder=Path(folder).resolve()
     files=json.loads((folder/'manifest.json').read_text(encoding='utf8'))['files']
     for name, expected in files.items():

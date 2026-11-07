@@ -1,0 +1,272 @@
+{
+  "format": "procurement_retrieval_challenge_inputs_v1",
+  "source": "free_worker_authored_from_selected_provisions_before_retrieval_scores",
+  "worker_model": "opencode/deepseek-v4.1-flash-free",
+  "worker_job": "b62b88e4747441748a4705db6783d0ed",
+  "expert_validated": false,
+  "independent_legal_gold": false,
+  "exhaustive_relevance_labels": false,
+  "real_precision": null,
+  "real_recall": null,
+  "items": [
+    {
+      "id": "rc-213-230-01",
+      "query": "faturada tarih ve fatura numarası dışında hangi bilgilerin bulunması gerekir",
+      "expected_source_ids": [
+        "TR-213-230"
+      ],
+      "operation": "invoice",
+      "why": "Fatura üzerinde yer alması gereken kimlik alanlarını ve zorunlu içeriği arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-213-230-02",
+      "query": "satıcının ticaret unvanı, iş adresi ve bağlı olduğu vergi dairesi faturada görünmeli mi",
+      "expected_source_ids": [
+        "TR-213-230"
+      ],
+      "operation": "invoice",
+      "why": "Faturayı düzenleyen tarafın kimlik bilgilerine ilişkin düzenlemeyi hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-213-230-03",
+      "query": "alıcı firmanın adı adresi ve vergi hesap numarası fatura üzerinde yazılı olmalı mı",
+      "expected_source_ids": [
+        "TR-213-230"
+      ],
+      "operation": "invoice",
+      "why": "Müşteri bilgilerinin faturada bulunması şartını düzenleyen metni bulur.",
+      "partition": "reserved"
+    },
+    {
+      "id": "rc-5018-33-01",
+      "query": "bir ödemenin yapılabilmesi için işin usulüne uygun yapıldığını kim onaylar",
+      "expected_source_ids": [
+        "TR-5018-33"
+      ],
+      "operation": "payment",
+      "why": "Giderin gerçekleştirilmesinde görevli kişi veya komisyon onayını arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-5018-33-02",
+      "query": "gider belgeleri tamamlanmadan ödeme emri düzenlenebilir mi",
+      "expected_source_ids": [
+        "TR-5018-33"
+      ],
+      "operation": "payment",
+      "why": "Gerçekleştirme belgelerinin düzenlenmiş olması koşulunu hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-5018-33-03",
+      "query": "harcama yetkilisinin imzası ve hak sahibine ödeme yapılması gideri ne zaman tamamlar",
+      "expected_source_ids": [
+        "TR-5018-33"
+      ],
+      "operation": "payment",
+      "why": "Ödeme emri belgesinin imzalanması ve tutarın ödenmesiyle giderin tamamlanmasını arar.",
+      "partition": "reserved"
+    },
+    {
+      "id": "rc-5018-71-01",
+      "query": "kamu kaynağında azalmaya yol açan işlemler hangi tanım içinde ele alınır",
+      "expected_source_ids": [
+        "TR-5018-71"
+      ],
+      "operation": "payment",
+      "why": "Kamu kaynağında artışa engel olma veya eksilme tanımını içeren maddeyi hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-5018-71-02",
+      "query": "hak edilen tutardan daha yüksek ödeme yapılması hangi hükümde düzenlenir",
+      "expected_source_ids": [
+        "TR-5018-71"
+      ],
+      "operation": "payment",
+      "why": "Belirlenen tutardan fazla ödeme yapılmasına ilişkin bendi arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-5018-71-03",
+      "query": "mal teslim alınmadan yapılan ödemenin değerlendirildiği madde hangisi",
+      "expected_source_ids": [
+        "TR-5018-71"
+      ],
+      "operation": "payment",
+      "why": "Mal alınmadan veya iş yapılmadan ödeme yapılmasını düzenleyen bendi bulur.",
+      "partition": "reserved"
+    },
+    {
+      "id": "rc-4734-22f-01",
+      "query": "acil hallerde kullanılacak aşı ve serum alımı hangi doğrudan temin gerekçesine girer",
+      "expected_source_ids": [
+        "TR-4734-22F"
+      ],
+      "operation": "direct_22f",
+      "why": "Acil durumlarda kullanılan ilaç ve aşı alımlarına ilişkin 22/f bendini hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-4734-22f-02",
+      "query": "hastaya özel protez, ortez ve tıbbi sarf alımı için özel bent hangisi",
+      "expected_source_ids": [
+        "TR-4734-22F"
+      ],
+      "operation": "direct_22f",
+      "why": "Uygulama sırasında hastaya göre belirlenen tıbbi malzeme alımlarını arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-4734-22f-03",
+      "query": "kan ve kan ürünleriyle tetkik sarfının alımı hangi bentte sayılıyor",
+      "expected_source_ids": [
+        "TR-4734-22F"
+      ],
+      "operation": "direct_22f",
+      "why": "Kan ürünleri ve test sarf malzemesi alımlarını kapsayan hükmü bulur.",
+      "partition": "reserved"
+    },
+    {
+      "id": "rc-dt-14-01",
+      "query": "fiyat araştırması sonucu piyasa fiyatı limiti geçecekse alım ihale ile mi yapılır",
+      "expected_source_ids": [
+        "TR-DT-14"
+      ],
+      "operation": "direct_22d",
+      "why": "Parasal limitin aşılacağının tespiti halinde ihale yoluna gidilmesini düzenleyen fıkrayı arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-dt-14-02",
+      "query": "aynı ihtiyacı adet ve gruplara ayırıp parasal sınırın altında kalma yolu kapalı mı",
+      "expected_source_ids": [
+        "TR-DT-14"
+      ],
+      "operation": "direct_22d",
+      "why": "İhtiyaçların limit altında kalacak şekilde bölünmesine ilişkin fıkrayı hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-dt-14-03",
+      "query": "başka bir idare adına yapılan alımda hangi idarenin parasal limiti esas alınır",
+      "expected_source_ids": [
+        "TR-DT-14"
+      ],
+      "operation": "direct_22d",
+      "why": "Adına alım yapılan idare için belirlenen limitin uygulanmasını düzenleyen fıkrayı bulur.",
+      "partition": "reserved"
+    },
+    {
+      "id": "rc-goods-committee-6-01",
+      "query": "mal kabul komisyonu en az kaç kişiden kurulur ve başkanı kim olur",
+      "expected_source_ids": [
+        "TR-GOODS-COMMITTEE-6"
+      ],
+      "operation": "goods_tender",
+      "why": "Muayene ve kabul komisyonunun üye sayısı ile başkanlık düzenini arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-goods-committee-6-02",
+      "query": "komisyon üye sayısı neden tek sayı olmalı ve yedekler nasıl belirlenir",
+      "expected_source_ids": [
+        "TR-GOODS-COMMITTEE-6"
+      ],
+      "operation": "goods_tender",
+      "why": "Tek sayıda üye ve yedek üye oluşumuna ilişkin kuruluş hükmünü hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-goods-committee-6-03",
+      "query": "denetim yapan personel aynı işin muayene komisyonunda görev alabilir mi",
+      "expected_source_ids": [
+        "TR-GOODS-COMMITTEE-6"
+      ],
+      "operation": "goods_tender",
+      "why": "Ara denetim personelinin komisyonda görevlendirilmesine dair sınırı arar.",
+      "partition": "reserved"
+    },
+    {
+      "id": "rc-goods-committee-7b-01",
+      "query": "kabul komisyonu üyelerinin her muayeneye bizzat gelmesi gerekiyor mu",
+      "expected_source_ids": [
+        "TR-GOODS-COMMITTEE-7B"
+      ],
+      "operation": "goods_tender",
+      "why": "Üyelerin her muayenede hazır bulunma zorunluluğunu düzenleyen hükmü hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-goods-committee-7b-02",
+      "query": "toplantıya katılmadan imza atmak komisyon üyeliği için yeterli mi",
+      "expected_source_ids": [
+        "TR-GOODS-COMMITTEE-7B"
+      ],
+      "operation": "goods_tender",
+      "why": "Fiilî katılım yerine imzanın kullanılamayacağını gösteren kaynak metni arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-goods-committee-7b-03",
+      "query": "muayene anında üyelerin hazır bulunma zorunluluğu nerede yazıyor",
+      "expected_source_ids": [
+        "TR-GOODS-COMMITTEE-7B"
+      ],
+      "operation": "goods_tender",
+      "why": "Komisyon üyelerinin muayenede hazır bulunması kuralını bulur.",
+      "partition": "reserved"
+    },
+    {
+      "id": "rc-limit-22d-01",
+      "query": "işlem tarihinde geçerli 22/d alım sınırı kaç lira",
+      "expected_source_ids": [
+        "TR-LIMIT-22D"
+      ],
+      "operation": "direct_22d",
+      "why": "İşlem tarihine göre uygulanacak standart 22/d tutarını arar.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-limit-22d-02",
+      "query": "doğrudan teminle yapılabilecek mal alımının parasal üst sınırı hangi tutar",
+      "expected_source_ids": [
+        "TR-LIMIT-22D"
+      ],
+      "operation": "direct_22d",
+      "why": "22/d bendindeki parasal limit değerlerini içeren metni hedefler.",
+      "partition": "development"
+    },
+    {
+      "id": "rc-limit-22d-03",
+      "query": "22/d bendi için belirlenen güncel limit nereden kontrol edilir",
+      "expected_source_ids": [
+        "TR-LIMIT-22D"
+      ],
+      "operation": "direct_22d",
+      "why": "İşlem tarihindeki standart 22/d limitlerini listeleyen kaynağı bulur.",
+      "partition": "reserved"
+    }
+  ],
+  "source_materials_sha256": "15aeb40486a68bbaea2dde03cb9209b3449ced8556839fdccc4d739ff3738826",
+  "preregistered_registry_sha256": "a5877c318713fdb1ebff7fd938ea55ff5c0f8bfea551489d37283ebf292f3ea9",
+  "positive_transaction_date": "2026-10-30",
+  "audit_date": "2026-11-07",
+  "gate_variants": [
+    "foreign_country",
+    "unknown_operation",
+    "unverified_future_date"
+  ],
+  "future_transaction_date": "2027-03-01",
+  "future_audit_date": "2027-03-02",
+  "metrics": [
+    "target_hit_at_1",
+    "target_hit_at_3",
+    "target_reciprocal_rank",
+    "gate_leak_count"
+  ],
+  "target_lists_are_exhaustive": false,
+  "combined_accuracy_forbidden": true
+}

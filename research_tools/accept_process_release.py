@@ -5,6 +5,16 @@ from pathlib import Path
 import tempfile
 
 
+def verify_rebound_process(current,recorded,analysis_sha256):
+    from payables_system2.protocol import digest
+    for value in (current,recorded):
+        if digest({k:v for k,v in value.items() if k!='review_sha256'})!=value['review_sha256']:
+            raise ValueError('process_digest_changed')
+    if current['analysis_sha256']!=analysis_sha256:raise ValueError('current_analysis_binding_changed')
+    def calculations(value):return {k:v for k,v in value.items() if k not in ('analysis_sha256','review_sha256')}
+    if calculations(current)!=calculations(recorded):raise ValueError('recorded_process_calculations_changed')
+
+
 def check(release,receipt_folder,old_receipt,output):
     from fastapi.testclient import TestClient
     import procurement_desktop.app as app
@@ -27,7 +37,7 @@ def check(release,receipt_folder,old_receipt,output):
             response=c.post('/api/operator/process-review',json=original['process_review']['input']|{
                 'session_id':before['review_session_id'],'expected_analysis_sha256':before['analysis_sha256']})
             assert response.status_code==200,response.text
-            assert response.json()['process_review']==original['process_review'],'Packaged model differs from recorded model'
+            verify_rebound_process(response.json()['process_review'],original['process_review'],before['analysis_sha256'])
             preview=c.post('/api/operator/backup/preview',files={'file':('backup.json.gz',backup,'application/gzip')})
             assert preview.status_code==200,preview.text
             restore=c.post('/api/operator/backup/restore',json={'preview_id':preview.json()['preview_id']})
