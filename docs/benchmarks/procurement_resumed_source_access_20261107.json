@@ -1,0 +1,167 @@
+{
+  "observed_at": "2026-11-07T14:41:29.849162+00:00",
+  "purpose": "Resumed source-access audit; read-only network diagnosis",
+  "observations": {
+    "public_dns": {
+      "observation_sha256": "65d1a1e6523a343eff1179c9845321eeb2e5c4b1477b25213476f3b51bef35d1",
+      "observation": {
+        "observed_at": "2026-11-07T14:38:58.201436+00:00",
+        "purpose": "read-only public DNS comparison; no local network settings changed",
+        "queries": [
+          {
+            "resolver": "google",
+            "url": "https://dns.google/resolve?name=www.resmigazete.gov.tr&type=A",
+            "http_status": 200,
+            "tls_verification_disabled": false,
+            "data": {
+              "Status": 0,
+              "TC": false,
+              "RD": true,
+              "RA": true,
+              "AD": false,
+              "CD": false,
+              "Question": [
+                {
+                  "name": "www.resmigazete.gov.tr.",
+                  "type": 1
+                }
+              ],
+              "Answer": [
+                {
+                  "name": "www.resmigazete.gov.tr.",
+                  "type": 1,
+                  "TTL": 13468,
+                  "data": "212.174.186.1"
+                }
+              ]
+            }
+          },
+          {
+            "resolver": "cloudflare",
+            "url": "https://cloudflare-dns.com/dns-query?name=www.resmigazete.gov.tr&type=A",
+            "http_status": 200,
+            "tls_verification_disabled": false,
+            "data": {
+              "Status": 0,
+              "TC": false,
+              "RD": true,
+              "RA": true,
+              "AD": false,
+              "CD": false,
+              "Question": [
+                {
+                  "name": "www.resmigazete.gov.tr",
+                  "type": 1
+                }
+              ],
+              "Answer": [
+                {
+                  "name": "www.resmigazete.gov.tr",
+                  "type": 1,
+                  "TTL": 70879,
+                  "data": "212.174.186.1"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ipv4": {
+      "observation_sha256": "a44b17edcbd8e4f17219eca43ee3360074a9b88b8187d35f3f0f86723c23092b",
+      "observation": {
+        "ipv4_forced": true,
+        "rows": [
+          {
+            "url": "https://www.resmigazete.gov.tr/rss.html",
+            "exit_code": 35,
+            "http_code": 0,
+            "remote_ip": "",
+            "proxy_used": 0,
+            "tls_checked": true,
+            "tls_verification_disabled": false,
+            "error": "curl: (35) Recv failure: Connection was reset",
+            "response_bytes": null
+          },
+          {
+            "url": "https://www.resmigazete.gov.tr/j.html",
+            "exit_code": 35,
+            "http_code": 0,
+            "remote_ip": "",
+            "proxy_used": 0,
+            "tls_checked": true,
+            "tls_verification_disabled": false,
+            "error": "curl: (35) Recv failure: Connection was reset",
+            "response_bytes": null
+          },
+          {
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261105.htm",
+            "exit_code": 35,
+            "http_code": 0,
+            "remote_ip": "",
+            "proxy_used": 0,
+            "tls_checked": true,
+            "tls_verification_disabled": false,
+            "error": "curl: (35) Recv failure: Connection was reset",
+            "response_bytes": null
+          }
+        ],
+        "temporal_extension_authorized": false
+      }
+    },
+    "transport": {
+      "observation_sha256": "363abd1d144ab122111e1c99a0a6e29bb6bbfc47c7c12208899f27d7138f74f6",
+      "observation": {
+        "observed_at": "2026-11-07T14:40:04.320939+00:00",
+        "rows": [
+          {
+            "kind": "tls12_exact",
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261104.htm",
+            "exit_code": 35,
+            "http_status": 0,
+            "redirect_location": [],
+            "tls_verification_disabled": false,
+            "exact_tls12_requested": true,
+            "negotiated_tls_version": null,
+            "error": "curl: (35) Recv failure: Connection was reset",
+            "response_bytes": null,
+            "legal_basis_admitted": false
+          },
+          {
+            "kind": "http_redirect_discovery",
+            "url": "http://www.resmigazete.gov.tr/default.aspx",
+            "exit_code": 0,
+            "http_status": 302,
+            "redirect_location": [
+              "https://www.resmigazete.gov.tr/default.aspx"
+            ],
+            "tls_verification_disabled": false,
+            "exact_tls12_requested": false,
+            "negotiated_tls_version": null,
+            "error": "",
+            "response_bytes": 0,
+            "legal_basis_admitted": false
+          }
+        ],
+        "temporal_extension_authorized": false,
+        "network_settings_changed": false,
+        "note": "--tlsv1.2 sets a minimum; this exact-version probe also sets --tls-max 1.2. No negotiated TLS version is asserted after failed handshakes. HTTP probe is redirect discovery only."
+      }
+    }
+  },
+  "certificate_verification_disabled": false,
+  "network_settings_changed": false,
+  "legal_basis_admitted": false,
+  "source_history_complete": false,
+  "temporal_extension_authorized": false,
+  "runtime_corpus_modified": false,
+  "new_model_calls": 0,
+  "interpretation": {
+    "public_resolvers_agree_with_previously_observed_local_A_record": true,
+    "dns_agreement_does_not_prove_other_network_causes_absent": true,
+    "http_redirect_is_discovery_only_not_legal_evidence": true,
+    "tlsv1_2_option_sets_minimum_not_exact_version": true,
+    "previous_tls12_labels_do_not_prove_negotiated_protocol": "Earlier probes configured --tlsv1.2 but failed before any verified successful handshake. The new exact-version probe also used --tls-max 1.2 and failed. tls_checked in earlier diagnostic output means certificate checking was enabled, not that a handshake or certificate was successfully verified.",
+    "safe_next_action": "A verifiable official publication/amendment/version chain is still required. No date extension can be authorized from these transport results."
+  }
+}
