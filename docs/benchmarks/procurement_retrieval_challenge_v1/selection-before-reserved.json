@@ -1,0 +1,45 @@
+{
+  "format": "procurement_retrieval_candidate_selection_v1",
+  "selection_stage": "development_only_before_reserved_scores",
+  "inputs_commit": "4258663",
+  "inputs_sha256": "4f717148ed0b15a1bcba470ab12f729b88f18d4571a4fe4bd69177923be05c94",
+  "selected_method": "bm25_turkish_fields",
+  "candidate_sha256": "9f893c9b7eb2cb10c605065e048af9d528aae8d870c6ca4c41cc790b6532a557",
+  "normalizer": "snowballstemmer 3.1.1 pure Python TurkishStemmer",
+  "wheel_sha256": "7e207fa178741da09cdee59d3ecec3827ad5f92b1fc5c9ff3755b639f71f5752",
+  "field_weights": {
+    "title": 3.0,
+    "body": 1.0,
+    "citation": 0.3
+  },
+  "aliases": {
+    "sınır": "limit"
+  },
+  "development_results": {
+    "baseline": {
+      "hit_at_3": 15,
+      "queries": 16,
+      "mrr_at_3": 0.875
+    },
+    "stem_only_rejected": {
+      "hit_at_3": 15,
+      "queries": 16,
+      "mrr_at_3": 0.90625
+    },
+    "selected": {
+      "hit_at_3": 16,
+      "queries": 16,
+      "mrr_at_3": 0.8958333333333334
+    }
+  },
+  "reserved_gate": {
+    "target_hit_at_3": "not_lower_than_baseline",
+    "target_mrr_at_3": "not_lower_than_baseline",
+    "gate_leaks": 0
+  },
+  "reserved_queries": 8,
+  "reserved_results_observed": false,
+  "expert_validated": false,
+  "independent_legal_gold": false,
+  "runtime_default_changed": false
+}
