@@ -68,10 +68,19 @@ RAG_PROCESS_V119_ENGINE = 'b360390fb4bcec7c421df5c5c7f4be942f198b3c0d80528a63498
 RAG_PROCESS_V119_ARCHIVE = Path(__file__).with_name('history') / 'application-1.19.0.zip'
 RAG_PROCESS_V119_ARCHIVE_SHA256 = '1f0612e20c94a65a383dda7cfc171a44748f6fc58fa32da60010093ec261f5c2'
 IDENTITIES.add((RAG_PROCESS_V119_ENGINE, V7_CORPUS))
+RAG_V1201_ENGINE = 'aeb257964b9801d67ec1f3941b67f85cab4d297c9c5386034bb24943c9ec26f6'
+RAG_V1201_ARCHIVE = Path(__file__).with_name('history') / 'application-1.20.1.zip'
+RAG_V1201_ARCHIVE_SHA256 = 'cc6c7ea4531aaf1b03edfac604d8ef021dce56f632b064fbb856437a1ead0921'
+IDENTITIES.add((RAG_V1201_ENGINE, V7_CORPUS))
 
 RUNNER = '''
 import json, sys
+from pathlib import Path
 sys.path.insert(0, sys.argv[1])
+if (Path(sys.argv[1])/'snowballstemmer').is_dir():
+    # Its initializer opportunistically imports an external C accelerator.
+    # Historical v2 always uses the archived pure-Python Turkish class.
+    sys.modules['Stemmer']=None
 request = json.load(sys.stdin)
 try:
     if request['action'] in ('validate', 'validate_many'):
@@ -235,6 +244,8 @@ def verified_archive(identity=None):
         path, checksum = COMMITTEE_V1_LEGACY_ARCHIVE, COMMITTEE_V1_LEGACY_ARCHIVE_SHA256
     elif identity == (RAG_PROCESS_V119_ENGINE, V7_CORPUS):
         path, checksum = RAG_PROCESS_V119_ARCHIVE, RAG_PROCESS_V119_ARCHIVE_SHA256
+    elif identity == (RAG_V1201_ENGINE, V7_CORPUS):
+        path, checksum = RAG_V1201_ARCHIVE, RAG_V1201_ARCHIVE_SHA256
     else:
         raise ValueError('unsupported_historical_identity')
     try:
