@@ -174,6 +174,11 @@ def create_app(root=None, folder=None, stop_callback=None):
         background.add_task(stop_callback)
         return {'stopping':True}
 
+    @app.get('/api/operator/model-status')
+    def model_status():
+        from .model_status import inspect
+        return inspect(local_model_client)
+
     @app.get('/api/operator/health')
     def health():
         try:

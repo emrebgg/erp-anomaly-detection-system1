@@ -164,6 +164,7 @@ def test_api_immutable_sessions_save_report_backup_restore_and_recalculation(tmp
         assert c.get('/api/operator/cases/'+cid).json()['snapshot']['result']['process_rag_rationales']==bundle
         report=c.get('/api/operator/cases/'+cid+'/report')
         assert report.status_code==200 and 'Süreç bulgusunun LLM açıklaması' in report.text
+        assert 'Çalışan adımların kapsamı' in report.text and 'bulguda henüz yok' in report.text
         backup=c.get('/api/operator/backup').content
         changed=c.post('/api/operator/process-review',json=options|{'acceptance_before_settlement':False,'session_id':current['review_session_id'],
             'expected_analysis_sha256':current['analysis_sha256'],'expected_process_sha256':current['process_review']['review_sha256']})

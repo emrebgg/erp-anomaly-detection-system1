@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 import procurement_desktop.app as app
 from tests.test_procurement_process_rag import FakeClient,target,select
 from procurement_process.examples import demo
+from procurement_desktop.progress import summary
 app.local_model_client=FakeClient
 with TemporaryDirectory(prefix='process-rag-contract-') as folder:
  with TestClient(app.create_app(folder=Path(folder))) as c:
@@ -27,12 +28,21 @@ with TemporaryDirectory(prefix='process-rag-contract-') as folder:
   assert saved.status_code==200,saved.text
   changed=c.post('/api/operator/process-review',json=demo()['options']|{'acceptance_before_settlement':False,'session_id':current['review_session_id'],'expected_analysis_sha256':current['analysis_sha256'],'expected_process_sha256':current['process_review']['review_sha256']})
   assert changed.status_code==200,changed.text
-  print(json.dumps({'before':before,'next':current,'case':saved.json()['case'],'recalculated':changed.json()}))
+  no_history=c.post('/api/operator/process-review',json={'reference':None,'calibration_start':None,'session_id':initial['review_session_id'],'expected_analysis_sha256':initial['analysis_sha256']})
+  assert no_history.status_code==200,no_history.text
+  print(json.dumps({'initial':initial,'before':before,'next':current,'case':saved.json()['case'],'recalculated':changed.json(),'no_history':no_history.json(),'server_progress':summary(current)}))
 `})
   assert.equal(generated.status,0,generated.stderr||generated.error?.message)
   const fixture=JSON.parse(generated.stdout),api=library('process-rag'),legal=library('procurement-legal'),review=library('local-review-packet')
   assert.ok(legal.isReviewResult(fixture.next));assert.ok(library('local-workspace').isCaseDetail(fixture.case))
   const bundle=await api.verifyProcessRag(fixture.next)
+  const progress=library('review-progress')
+  assert.deepEqual(progress.reviewProgress(fixture.next),fixture.server_progress)
+  assert.equal(progress.reviewProgress(fixture.initial).mlState,'process_not_run')
+  assert.equal(progress.reviewProgress(fixture.no_history).mlState,'history_not_supplied')
+  assert.equal(progress.reviewProgress(fixture.next).drafted,2)
+  assert.equal(progress.reviewProgress(fixture.next).sourceGrounded,1)
+  assert.equal(progress.reviewProgress(fixture.next).factualOnly,1)
   assert.deepEqual(bundle.attempts.map(a=>a.packet.reasoning_mode),['evidence_only','source_grounded'])
   assert.ok(library('process-review').isProcessUpdate(fixture.recalculated,fixture.next))
   const one=copy(fixture.next);one.process_rag_rationales.attempts.pop();one.process_rag_rationales.bundle_sha256=hash(Object.fromEntries(Object.entries(one.process_rag_rationales).filter(([k])=>k!=='bundle_sha256')))
@@ -43,7 +53,7 @@ with TemporaryDirectory(prefix='process-rag-contract-') as folder:
   assert.ok(packet.evidence.records.some(r=>r.domain==='process'&&r.original_id.startsWith('TRAIN')))
   const blind=await review.makeLocalReviewPacket(fixture.case,'records_only');await review.validateLocalReviewPacket(blind)
   const blindJSON=JSON.stringify(blind);for(const field of ['process_review','process_rag_rationales','calibration_scores','tree_sha256'])assert.ok(!blindJSON.includes('"'+field+'"'),field)
-  let checks=12
+  let checks=18
   for(const mutation of ['event','facts','mode','date','process_hash','source','output','null-source','null-connection','null-message']){
     const changed=copy(fixture.next),row=changed.process_rag_rationales.attempts[1]
     if(mutation==='event')row.packet.events[0].record.id='foreign'

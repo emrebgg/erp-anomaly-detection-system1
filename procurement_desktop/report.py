@@ -125,6 +125,9 @@ def printable(case):
         drafts=sum(row['status']=='llm_draft' for row in latest(result['rag_rationales']))
         mode+=f" Ayrı RAG bölümünde {drafts} bulguda kabul edilmiş model taslağı gösteriliyor; kayıtlı LLM isteği denemesi: {sum(row['attempts'] for row in rows)}."
     generation_summaries=''.join(report_summary(v) for v in (dossier,tender,contract,payment,budget) if v)
+    if result.get('process_review') or not any((tender,contract,payment,budget)):
+        from .progress import report_notice
+        generation_summaries+=report_notice(result)
     if result.get('process_rag_rationales'):
         mode+=' Süreç bulgularının ayrı model açıklamaları ve hukuki dayanak sınırları aşağıda gösteriliyor.'
     html=f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
