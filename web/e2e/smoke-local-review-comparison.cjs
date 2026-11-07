@@ -8,6 +8,9 @@ async function main(){
  const pick=async(side,name)=>{await page.getByLabel(side===0?'İlk incelemecinin dosyası':'İkinci incelemecinin dosyası',{exact:true}).setInputFiles(path.join(fixtures,name+'.json'));await page.getByTestId('comparison-input-'+side).getByText(name+'.json',{exact:true}).waitFor();await page.getByRole('button',{name:'Görüşleri karşılaştır',exact:true}).waitFor()}
  const compare=()=>page.getByRole('button',{name:'Görüşleri karşılaştır',exact:true}).click()
  try{
+  let health
+  for(let attempt=0;attempt<15;attempt++){try{const response=await page.request.get(base+'/api/operator/health',{timeout:2000});if(response.ok()){health=await response.json();break}}catch{}await new Promise(resolve=>setTimeout(resolve,1000))}
+  assert.ok(health,'Local application did not become ready');assert.ok(path.resolve(health.storage_path).toLowerCase().startsWith((path.resolve(__dirname,'../../output/tests')+path.sep).toLowerCase()),'Use an isolated output/tests store')
   await page.goto(base+'/degerlendirme');await page.getByLabel('Değerlendirme dosyası aç',{exact:true}).setInputFiles(path.join(fixtures,'first.json'));await page.getByLabel('İncelemeci adı',{exact:true}).fill('TEST açık taslak korunmalı')
   await page.getByRole('link',{name:'İki görüşü karşılaştır',exact:true}).click();await pick(0,'first');await pick(1,'second');await compare();await page.getByTestId('review-comparison').waitFor()
   const metrics=page.getByTestId('comparison-metrics').getByRole('row').filter({hasText:'İşlem işareti'});assert.deepEqual(await metrics.locator('td').allTextContents(),['2 / 7','1','1','5','0'])
@@ -27,7 +30,7 @@ async function main(){
   await pick(0,'blind-first');await pick(1,'blind');await compare();await page.getByText('Yalnız kayıtlar paketinde otomatik bulgu listesi yok; bulgu uyumu hesaplanmadı.',{exact:true}).waitFor();assert.equal(await page.getByTestId('comparison-section').count(),1)
   await page.getByRole('link',{name:'İnsan değerlendirmesine dön',exact:true}).click();assert.equal(await page.getByLabel('İncelemeci adı',{exact:true}).inputValue(),'TEST açık taslak korunmalı')
   assert.deepEqual(posts,[]);assert.deepEqual(errors,[])
-  const summary={passed:true,same_evidence_two_reviews:true,separate_dimensions:true,uncertain_excluded_from_agreement:true,case_not_pooled:true,filters:true,report_download_verified:true,mismatches_rejected:true,invalid_file_preserves_report:true,existing_draft_preserved:true,mobile_no_overflow:true,post_requests:0,expert_validation:false,synthetic:true,output}
+  const summary={passed:true,app_version:health.version,same_evidence_two_reviews:true,separate_dimensions:true,uncertain_excluded_from_agreement:true,case_not_pooled:true,filters:true,report_download_verified:true,mismatches_rejected:true,invalid_file_preserves_report:true,existing_draft_preserved:true,mobile_no_overflow:true,post_requests:0,expert_validation:false,synthetic:true,output}
   fs.writeFileSync(path.join(output,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary))
  }catch(e){fs.writeFileSync(path.join(output,'failure.txt'),String(e)+'\n'+await page.locator('body').innerText());await page.screenshot({path:path.join(output,'failure.png')});throw e}
  finally{await browser.close()}

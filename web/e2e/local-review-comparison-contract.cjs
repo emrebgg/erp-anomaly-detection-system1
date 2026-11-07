@@ -1,5 +1,5 @@
 // Synthetic annotations test comparison arithmetic, never expert/legal accuracy.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),ts=require('typescript')
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),ts=require('typescript'),{spawnSync}=require('node:child_process')
 const root=path.resolve(__dirname,'../..'),cache=new Map()
 function library(name){if(cache.has(name))return cache.get(name);const code=ts.transpileModule(fs.readFileSync(path.join(root,'web/src/lib',name+'.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,module={exports:{}};cache.set(name,module.exports);new Function('require','module','exports',code)(id=>{assert.match(id,/^@\/lib\/[a-z-]+$/);return library(id.slice(6))},module,module.exports);return module.exports}
 const copy=v=>structuredClone(v)
@@ -42,7 +42,12 @@ async function main(){
  blindA.review.case_assessment.operational_signal='supported';blindB.review.case_assessment.operational_signal='not_supported'
  await assert.rejects(()=>api.compareLocalReviews(a,blindB),/görünümü aynı/)
  const blindResult=await api.compareLocalReviews(blindA,blindB);assert.equal(blindResult.findings.length,0);assert.equal(blindResult.case_assessment.ratings.operational_signal.state,'disagree');assert.equal(blindResult.metrics.operational_signal.paired,0)
- if(process.argv[2]){const output=path.resolve(process.argv[2]);fs.mkdirSync(output,{recursive:true});for(const [name,value] of Object.entries({first:a,second:b,blind:blindB,'blind-first':blindA,foreign:other,report:r}))fs.writeFileSync(path.join(output,name+'.json'),JSON.stringify(value,null,2))}
+ if(process.argv[2]){
+  const output=path.resolve(process.argv[2]);fs.mkdirSync(output,{recursive:true});for(const [name,value] of Object.entries({first:a,second:b,blind:blindB,'blind-first':blindA,foreign:other,report:r}))fs.writeFileSync(path.join(output,name+'.json'),JSON.stringify(value,null,2))
+  const verify=name=>spawnSync(process.execPath,[path.join(__dirname,'verify-review-comparison.cjs'),path.join(output,'first.json'),path.join(output,'second.json'),path.join(output,name+'.json')],{encoding:'utf8',timeout:60000})
+  const valid=verify('report');assert.equal(valid.status,0,valid.stderr)
+  const modified=copy(r);modified.metrics.operational_signal.agree=2;const {comparison_sha256:old,...changed}=modified;modified.comparison_sha256=await contentDigest(changed);fs.writeFileSync(path.join(output,'altered-report.json'),JSON.stringify(modified,null,2));assert.notEqual(verify('altered-report').status,0,'Rehashed wrong metrics must fail against original packets')
+ }
  console.log(JSON.stringify({passed:true,findings:7,paired_signals:2,signal_agreement:0.5,unresolved:5,blind_no_finding_metrics:true,synthetic:true,expert_validated:false}))
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
