@@ -124,7 +124,7 @@ Görüşleri **Görüş dosyasını indir** ile saklayın; eksik form taslak ola
 
 Özgün kayıttan açılan oturum, yüklenen paketin kaynak ve sonucunu o kayıtla karşılaştırır. Yalnız dosya özetini yeniden hesaplamak değiştirilmiş paketi kabul ettirmez. Ayrı dosya açma oturumu ise yalnız dosyanın kendi iç tutarlılığını denetler; kaynak veya incelemeci kimliğini doğrulamaz. Bağımsız değerlendirme için incelemecinin otomatik sonuçlara ve diğer kişinin görüşlerine erişimi ayrıca düzenlenmelidir.
 
-Dosya sınırı 2 MiB JSON'dur; yinelenen alanlar, aşırı iç içe yapı, geçersiz tarih ve bilinmeyen atıflar reddedilir. Hatalı dosya açık taslağın üzerine yazmaz. Yeni yerel değerlendirme biçimi, araştırma ekranındaki eski uzman paketi biçiminden ayrıdır. Kaynak uygulama sürümü pakette gösterilir.
+Yerel değerlendirme dosyası sınırı 8 MiB JSON'dur; yinelenen alanlar, aşırı iç içe yapı, geçersiz tarih ve bilinmeyen atıflar reddedilir. Hatalı dosya açık taslağın üzerine yazmaz. Araştırma ekranındaki eski uzman paketi biçiminin 2 MiB sınırı korunur. Kaynak uygulama sürümü pakette gösterilir.
 
 Formun dolması uzman doğrulaması, kesin hukuki karar veya gerçek başarı oranı oluşturmaz. Bu akış bağımsız insan görüşü toplamaya hazırlıktır; henüz gerçek kurum verisi veya uzman görüşü toplanmadı.
 
