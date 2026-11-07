@@ -1,0 +1,110 @@
+Satın alma incelemesi
+Tek bilgisayarda yerel kullanım
+Başlangıç
+İnceleme
+İhale süreci
+Sözleşme uygulaması
+Banka / ERP mutabakatı
+Yıllık alım sınırı
+Kayıtlı dosyalar
+İnsan değerlendirmesi
+Mevzuat kaynakları
+Yardım ve yedek
+Satın alma incelemesi
+
+Kayıtları seçin. Bulguyu inceleyin. Dayanağını doğrulayın.
+
+1 · Kayıtları hazırla
+2 · Bulguları incele
+İnceleme sonuçları
+
+Sentetik süreç ve geçmiş örneği · Kamu hastanesi
+
+Verileri düzenle
+
+2
+
+İnceleme adayı
+
+1
+
+Kanıtı eksik bulgu
+
+3
+
+İşaret bulunmayan kontrol
+
+Ön inceleme · Hukuki sonuç belirlenmedi. Kaynak, kurum kapsamı ve asıl belgeler birlikte değerlendirilmelidir.
+
+Bulgular
+Tümü
+Adaylar
+Eksik kanıt
+Kabul → Kesin ödeme ilk kayıt sırası
+Süreç kuralı
+Kanıt eksik
+Birden fazla kabul veya ödeme var; yalnız ilk olay sırası, bütün belge bağlantılarını doğrulamaz.
+Geçmiş kayıtlara göre uzun adımlar arası bekleme
+Süreç madenciliği
+İnceleme adayı
+20 gün gözlendi; geçmiş örneklerdeki inceleme eşiği 3 gün. Bu eşik hukuki süre değildir.
+Geçmiş süreç örüntüsüne göre istatistiksel aday
+ML modeli
+İnceleme adayı
+Geçmiş kayıtlarda kalibre edilen inceleme eşiği aşıldı: skor 0.5733, eşik 0.5702.
+Geçmiş kayıtlara göre uzun adımlar arası bekleme
+
+Süreç madenciliği · Sipariş CURRENT-SLOW-REPEAT
+
+20 gün gözlendi; geçmiş örneklerdeki inceleme eşiği 3 gün. Bu eşik hukuki süre değildir.
+
+Süreç veya ML işareti, tek başına mevzuat ihlali veya nedenin kanıtı değildir. Bekleme eşiği geçmiş kayıtlardan gelir; hukuki süre sayılmaz.
+
+Tarih	Olay	Kaynak
+2026-10-03	Kabul	receipts / CURRENT-SLOW-REPEAT-R-1
+2026-10-03	Kabul	receipts / CURRENT-SLOW-REPEAT-R-3
+2026-10-23	Fatura	invoices / CURRENT-SLOW-REPEAT-INV-0
+2026-10-23	Fatura	invoices / CURRENT-SLOW-REPEAT-INV-1
+2026-10-23	Fatura	invoices / CURRENT-SLOW-REPEAT-INV-2
+2026-10-23	Fatura	invoices / CURRENT-SLOW-REPEAT-INV-3
+2026-10-23	Fatura	invoices / CURRENT-SLOW-REPEAT-INV-4
+Süreç ve ML incelemesi
+
+Siparişe açıkça bağlı onay, fatura, kabul ve ödeme kayıtları gün bazında izlenir. Tekrarlar ve beklemeler görünür; aynı gün içindeki sıra varsayılmaz. İstatistiksel inceleme için daha önce tamamlanmış geçmiş kayıtlar gerekir.
+
+Bildirilen iş akışı · mevzuat hükmü değildir
+Sipariş, fatura girişinden önce bekleniyor
+Kesin ödemeden önce kabul bekleniyor
+Kesin ödemeden önce fatura bekleniyor
+
+Geçmiş kayıtlar · isteğe bağlı
+
+Öğrenme ve kalibrasyon ayrı dönemlerdir. İncelenen kayıtlar model eğitimine girmez. Aynı alıcı, alım yöntemi ve para biriminde en az yirmi öğrenme, on kalibrasyon süreci gerekir; bu sayı doğruluk garantisi değildir.
+
+Geçmiş dosyası yükle
+Bu örneğin geçmişini kullan
+Geçmişi kaldır
+
+Kayıtlı referans · 50 sipariş
+
+Kalibrasyon başlangıcı
+Süreç ve modeli incele
+Süreç bulgusunun LLM açıklaması
+
+Model, süreç kayıtlarını ve hesaplanan ölçüleri açıklar. RAG ile getirilen hüküm bu bulguya, kuruma ve bütün olay tarihlerine uygunsa koşullu bağlantı kurulabilir. Hukuki dayanak bulunamazsa yalnız işlem kanıtları açıklanır; bu sınır ayrıca gösterilir. Model, gözlemin nedenini veya ihlal olduğunu kanıtlamaz.
+
+Açıklanacak süreç bulgusu
+Süreç kuralı · Kabul → Kesin ödeme ilk kayıt sırası
+Süreç madenciliği · Geçmiş kayıtlara göre uzun adımlar arası bekleme
+ML modeli · Geçmiş süreç örüntüsüne göre istatistiksel aday
+Süreç açıklamasını düşük bellekle çalıştır
+Süreç bulgusunu LLM ile açıkla
+İnceleme adı
+İncelemeyi kaydet
+
+Kayıtlar ve bulgular yalnız kaydettiğinizde bu bilgisayarda saklanır. Daha sonra durum ve not ekleyebilirsiniz.
+
+Kaynak kayıtları · 25
+Yapılan kontroller, kaynaklar ve sınırlar
+Yeni inceleme
+2 inceleme adayı, 1 kanıtı eksik bulgu hazır.
