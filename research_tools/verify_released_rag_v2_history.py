@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from research_tools.freeze_released_calculation import member_name, MAX_BYTES
+from research_tools.freeze_released_calculation import member_name, MAX_BYTES, normalizer_description
 
 ROOT=Path(__file__).resolve().parents[1]
 ARCHIVE=ROOT/'procurement_desktop/history/application-1.20.1.zip'
@@ -23,6 +23,7 @@ root=Path(sys.argv[1]).resolve();future=Path(sys.argv[2]).resolve();stores=Path(
 sys.path.insert(0,str(root));sys.path.insert(1,str(future))
 sys.modules['Stemmer']=None
 from importlib.metadata import version,distribution
+from html import unescape
 from fastapi.testclient import TestClient
 import procurement_desktop.app as app
 from procurement_desktop.validation import validate_snapshot
@@ -53,7 +54,7 @@ with TestClient(app.create_app(root=root,folder=stores/'original')) as client:
     reopened=client.get('/api/operator/cases/'+saved['id']);assert reopened.status_code==200 and reopened.json()['snapshot']==snapshot
     report=client.get('/api/operator/cases/'+saved['id']+'/report');assert report.status_code==200
     for attempt in result['rag_rationales']['attempts']+result['process_rag_rationales']['attempts']:
-        assert attempt['output']['case_summary'] in report.text
+        assert attempt['output']['case_summary'] in unescape(report.text)
     before=client.post('/api/procurement-legal/review',json=snapshot['input']);assert before.status_code==200,before.text
     fresh=before.json();assert 'rag_rationales' not in fresh and 'process_rag_rationales' not in fresh
     base={k:v for k,v in result.items() if k not in ('rag_rationales','process_review','process_rag_rationales')}
@@ -108,5 +109,30 @@ def verify(case_path):
     return report
 
 
+def verify_evidence(folder,case_path):
+    folder=Path(folder).resolve();manifest=json.loads((folder/'manifest.json').read_text(encoding='utf8'))['files']
+    for name,expected in manifest.items():
+        path=(folder/name).resolve()
+        if not path.is_relative_to(folder) or sha256(path.read_bytes()).hexdigest()!=expected:raise ValueError('history_evidence_changed: '+name)
+    assets=json.loads((folder/'released-assets.json').read_text(encoding='utf8'))
+    raw=ARCHIVE.read_bytes()
+    if sha256(raw).hexdigest()!=ARCHIVE_SHA256 or assets['archive_sha256']!=ARCHIVE_SHA256:raise ValueError('history_archive_changed')
+    with ZipFile(BytesIO(raw)) as z:
+        if set(z.namelist())!=set(assets['files']):raise ValueError('history_asset_set_changed')
+        files={name:z.read(name) for name in z.namelist()}
+    if any(sha256(body).hexdigest()!=assets['files'][name] for name,body in files.items()):raise ValueError('history_asset_changed')
+    for name,source in assets['source_files'].items():
+        member_name(source)
+        expected='runtime/Lib/site-packages/'+name if name.startswith(('snowballstemmer/','snowballstemmer-3.1.1.dist-info/')) else name
+        if source!=expected:raise ValueError('history_source_mapping_changed')
+    if set(assets['source_files'])!=set(files):raise ValueError('history_source_mapping_missing')
+    normalizer=normalizer_description(files,NORMALIZER)
+    if normalizer['vendored_files_sha256']!=assets['normalizer']['vendored_files_sha256']:raise ValueError('history_vendor_changed')
+    result=verify(case_path)
+    return result|{'evidence_files_verified':len(manifest),'archive_members_verified':len(files),'asset_source_mapping_verified':True}
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('case',type=Path);print(json.dumps(verify(p.parse_args().case),ensure_ascii=False))
+    p=argparse.ArgumentParser();p.add_argument('case',type=Path);p.add_argument('--evidence',type=Path)
+    args=p.parse_args();result=verify_evidence(args.evidence,args.case) if args.evidence else verify(args.case)
+    print(json.dumps(result,ensure_ascii=False))

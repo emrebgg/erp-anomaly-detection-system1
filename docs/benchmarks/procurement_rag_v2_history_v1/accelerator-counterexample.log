@@ -1,0 +1,77 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_registered_history_routes_after_a_future_engine_change_without_host_normalizer _
+
+tmp_path = WindowsPath('C:/Users/EMRE/AppData/Local/Temp/pytest-of-EMRE/pytest-540/test_registered_history_routes0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B61715EB10>
+
+    def test_registered_history_routes_after_a_future_engine_change_without_host_normalizer(tmp_path,monkeypatch):
+        from html import unescape
+        from procurement_desktop import history
+        from procurement_desktop.validation import validate_snapshot
+        from procurement_desktop.report import printable
+        from procurement_legal import analysis_identity
+        from procurement_rag import retrieval_v2
+        case=json.loads((ROOT/'docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json').read_text(encoding='utf8'))
+        monkeypatch.setattr(analysis_identity,'engine_fingerprint',lambda:'f'*64)
+        monkeypatch.setattr(retrieval_v2,'TurkishStemmer',None)
+        future=tmp_path/'future-optional';future.mkdir()
+        (future/'Stemmer.py').write_text("raise RuntimeError('host_accelerator_must_not_load')\n",encoding='utf8')
+        real_run=history.subprocess.run
+        def run_with_future_accelerator(arguments,**kwargs):
+            arguments=list(arguments);code=arguments.index('-c')+1
+            arguments[code]='import sys;sys.path.insert(0,'+repr(str(future))+')\n'+arguments[code]
+            return real_run(arguments,**kwargs)
+        monkeypatch.setattr(history.subprocess,'run',run_with_future_accelerator)
+        assert history.is_historical(case['snapshot']['result'])
+>       assert validate_snapshot(case['snapshot'])==case['snapshot']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_freeze_released_calculation.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+procurement_desktop\validation.py:14: in validate_snapshot
+    run_historical('validate', snapshot)
+procurement_desktop\history.py:147: in run_historical
+    return _execute(action, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+action = 'validate'
+value = {'app_version': '1.20.0', 'created_at': '2026-11-07', 'explainer_version': 'procurement_grounding_v1', 'input': {'cont...ek kurum kayd� veya ba��ms�z ba�ar� �l��m� de�ildir.', 'invoice_lines': [], 'invoice_lines_complete': False, ...}, ...}
+
+    def _execute(action, value):
+        if action.startswith('research_'):
+            identity = (LEGACY_ENGINE, LEGACY_CORPUS)
+        elif action == 'validate_many':
+            identity = _identity(value[0]['result'])
+            if any(_identity(s['result']) != identity for s in value):
+                raise ValueError('historical_batch_identity')
+        else:
+            snapshot = value if action == 'validate' else value['snapshot']
+            identity = _identity(snapshot['result'])
+        raw = verified_archive() if identity == (LEGACY_ENGINE, LEGACY_CORPUS) else verified_archive(identity)
+        with TemporaryDirectory(prefix='procurement-history-') as temporary:
+            root = Path(temporary).resolve()
+            with ZipFile(BytesIO(raw)) as archive:
+                members = archive.infolist()
+                if len({m.filename for m in members}) != len(members) or sum(m.file_size for m in members) > 32 * 1024 * 1024:
+                    raise ValueError('historical_archive_shape')
+                if any(not (root / m.filename).resolve().is_relative_to(root) for m in members):
+                    raise ValueError('historical_archive_path')
+                archive.extractall(root)
+            try:
+                response = subprocess.run([sys.executable, '-I', '-c', RUNNER, str(root)],
+                                          input=json.dumps({'action': action, 'value': value}, ensure_ascii=True, allow_nan=False),
+                                          capture_output=True, encoding='ascii', cwd=root, timeout=45,
+                                          creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+                decoded = json.loads(response.stdout)
+            except (subprocess.TimeoutExpired, UnicodeError, ValueError) as exc:
+                raise ValueError('historical_verifier_unavailable') from exc
+            if response.returncode or decoded.get('ok') is not True:
+>               raise ValueError('historical_snapshot_invalid')
+E               ValueError: historical_snapshot_invalid
+
+procurement_desktop\history.py:203: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_freeze_released_calculation.py::test_registered_history_routes_after_a_future_engine_change_without_host_normalizer
+1 failed in 5.46s
