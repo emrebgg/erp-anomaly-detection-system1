@@ -1,4 +1,3 @@
-/** Turkish descriptions of all147 registered FinRCA inputs; no target labels. */
 export const finrcaFeatureLabels: Record<string, string> = {
   primary_entity_type: 'İncelenen başlangıç kayıt türü',
   invoice_currency: 'Fatura para birimi', invoice_status: 'Fatura durumu', invoice_payment_terms: 'Fatura ödeme koşulu',
