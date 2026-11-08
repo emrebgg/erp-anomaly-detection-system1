@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { get as idbGet, set as idbSet } from 'idb-keyval'
+import { get as idbGet, set as idbSet, del as idbDel } from 'idb-keyval'
 import { GitCompare, FileUp, Download, FileSpreadsheet, ShieldAlert } from 'lucide-react'
-import { GRADES, SIGNALS, readPacket, type Assessment, type Packet } from '@/lib/reviewPacket'
+import { inspectPacket, readPacket, type Packet } from '@/lib/reviewPacket'
+import { ASSESSMENT_FIELDS as FIELDS, comparePackets } from '@/lib/reviewComparison'
 import { saveJson } from '@/lib/download'
 import { fmt } from '@/lib/format'
 import { cn } from '@/lib/cn'
@@ -15,13 +16,6 @@ import { Segmented } from '@/components/ui/overlay'
 
 const KEY = 'masa.compare.current'
 type Filter = 'all' | 'diff' | 'missing' | 'basis'
-const FIELDS: { key: keyof Assessment; label: string; dict: Record<string, string> }[] = [
-  { key: 'operational_signal', label: 'İşlem işareti', dict: SIGNALS },
-  { key: 'legal_relevance', label: 'Mevzuat ilişkisi', dict: SIGNALS },
-  { key: 'grounded_explanation', label: 'Otomatik gerekçe', dict: GRADES },
-  { key: 'model_selection', label: 'Model seçimi', dict: GRADES },
-]
-const CLEAR = new Set(['supported', 'not_supported', 'correct', 'partially_correct', 'incorrect'])
 
 function Slot({ label, p, onFile }: { label: string; p: { packet: Packet; verified: boolean; name: string } | null; onFile: (f: File) => void }) {
   return (
@@ -50,7 +44,14 @@ export default function ComparisonPage() {
   const [filter, setFilter] = useState<Filter>('all')
 
   useEffect(() => {
-    idbGet(KEY).then((v: any) => { if (v) { setA(v.a); setB(v.b) } }).catch(() => {})
+    let live = true
+    idbGet(KEY).then(async (v: any) => {
+      if (!v) return
+      const restore = async (slot: any) => slot?.packet ? { ...await inspectPacket(slot.packet), name: slot.name } : null
+      const [first, second] = await Promise.all([restore(v.a), restore(v.b)])
+      if (live) { setA(first); setB(second) }
+    }).catch(() => { idbDel(KEY) })
+    return () => { live = false }
   }, [])
   useEffect(() => { if (a || b) idbSet(KEY, { a, b }).catch(() => {}) }, [a, b])
 
@@ -63,38 +64,8 @@ export default function ComparisonPage() {
     }
   }
 
-  const sameCase = a && b && a.packet.evidence.case_reference.analysis_sha256 === b.packet.evidence.case_reference.analysis_sha256
-  const rows = useMemo(() => {
-    if (!a || !b) return []
-    const titles = new Map((a.packet.analysis?.targets ?? b.packet.analysis?.targets ?? []).map((t) => [t.id, t.title]))
-    const map = (p: Packet) => new Map<string, Assessment>([['case', p.review.case_assessment], ...p.review.findings.map((f) => [f.target_id!, f] as [string, Assessment])])
-    const ma = map(a.packet)
-    const mb = map(b.packet)
-    const ids = [...new Set([...ma.keys(), ...mb.keys()])]
-    return ids.map((id) => {
-      const x = ma.get(id)
-      const y = mb.get(id)
-      const diff = FIELDS.some((f) => (x?.[f.key] ?? null) !== (y?.[f.key] ?? null))
-      const missing = FIELDS.slice(0, 2).some((f) => !x?.[f.key] || !y?.[f.key] || x?.[f.key] === 'uncertain' || y?.[f.key] === 'uncertain')
-      const basis = JSON.stringify([...(x?.source_ids ?? [])].sort()) !== JSON.stringify([...(y?.source_ids ?? [])].sort())
-      return { id, title: id === 'case' ? 'İncelemenin bütünü' : (titles.get(id) ?? id), x, y, diff, missing, basis }
-    })
-  }, [a, b])
+  const { sameCase, sameMode, rows, agreement } = useMemo(() => comparePackets(a?.packet, b?.packet, !!a?.verified, !!b?.verified), [a, b])
   const shown = rows.filter((r) => filter === 'all' || (filter === 'diff' && r.diff) || (filter === 'missing' && r.missing) || (filter === 'basis' && r.basis))
-  const agreement = useMemo(() => {
-    let n = 0
-    let same = 0
-    for (const r of rows)
-      for (const f of FIELDS) {
-        const x = r.x?.[f.key] as string | null
-        const y = r.y?.[f.key] as string | null
-        if (x && y && CLEAR.has(x) && CLEAR.has(y)) {
-          n++
-          if (x === y) same++
-        }
-      }
-    return { n, same, pct: n ? Math.round((same / n) * 100) : null }
-  }, [rows])
 
   const download = () => {
     saveJson(
@@ -138,12 +109,14 @@ export default function ComparisonPage() {
       </div>
       {a && b && !sameCase && (
         <Notice tone="warning" title="Dosyalar aynı incelemeye ait değil" className="mt-4">
-          <ShieldAlert className="hidden" />Analiz kimlikleri farklı. Karşılaştırma yalnız bölüm kimliği eşleşen alanlar için anlamlıdır.
+          <ShieldAlert className="hidden" />Görüşler aynı kayıtlı incelemenin aynı sürümünden hazırlanmalıdır. Bu dosyalardan uyum oranı hesaplanmadı.
         </Notice>
       )}
+      {a && b && sameCase && !sameMode && <Notice tone="warning" title="Değerlendirme kapsamları farklı" className="mt-4">Sonuçları gizli ilk görüş ile otomatik sonuçların gösterildiği görüş aynı karşılaştırmada puanlanmaz. Aynı türde hazırlanmış iki görüş seçin.</Notice>}
+      {a && b && sameCase && sameMode && (!a.verified || !b.verified) && <Notice tone="warning" title="Dosya bütünlüğü doğrulanamadı" className="mt-4">Bütünlüğü doğrulanmayan bir dosyadan karşılaştırma veya uyum oranı üretilmez.</Notice>}
       {!rows.length ? (
         <Card className="mt-6">
-          <EmptyState icon={<GitCompare />} title="İki görüş dosyası seçin" description="Seçimleriniz bu tarayıcıda hatırlanır; sayfadan ayrılsanız da yeniden seçmeniz gerekmez." />
+          <EmptyState icon={<GitCompare />} title={a && b ? 'Karşılaştırma yapılamıyor' : 'İki görüş dosyası seçin'} description="Aynı kayıtlı incelemenin aynı sürümünden hazırlanmış iki görüş seçin. Seçimleriniz bu tarayıcıda hatırlanır." />
         </Card>
       ) : (
         <>

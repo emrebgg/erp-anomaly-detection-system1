@@ -1,4 +1,5 @@
 import type { AnalysisResult, CaseFull, Row } from './api/types'
+import { findingViews, latestModelRationale, latestRag, rationaleText } from './findings'
 
 export const PACKET_FORMAT = 'procurement_local_review_packet_v1'
 export const MAX_PACKET = 8 * 1024 * 1024
@@ -265,16 +266,132 @@ export function packetJson(p: Packet) {
 
 export async function readPacket(file: File): Promise<{ packet: Packet; verified: boolean }> {
   if (file.size > MAX_PACKET) throw new Error('Değerlendirme dosyası en fazla 8 MiB olabilir.')
-  let p: Packet
+  let p: unknown
   try {
     p = JSON.parse(await file.text())
   } catch {
     throw new Error('Dosya okunamadı: geçerli bir JSON değil.')
   }
-  if (!p || p.format !== PACKET_FORMAT || !['records_only', 'reasoning_review'].includes(p.mode) || !p.evidence || !p.review)
-    throw new Error('Dosya bu değerlendirme biçiminde değil.')
+  return inspectPacket(p)
+}
+
+const object = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v)
+const text = (v: unknown, max = 4000): v is string => typeof v === 'string' && v.length <= max
+const hash = (v: unknown) => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v)
+const strings = (v: unknown, max = 1000) => Array.isArray(v) && v.every(x => text(x, max))
+const calendarDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v + 'T00:00:00Z').toISOString().slice(0, 10) === v
+
+/** Validate the browser file format, not the legal or semantic correctness of its contents. */
+export async function inspectPacket(raw: unknown): Promise<{ packet: Packet; verified: boolean }> {
+  try { return await inspectPacketFields(raw) }
+  catch { throw new Error('Değerlendirme dosyasının alanları eksik veya geçersiz. Kayıtlı incelemeden yeniden dosya hazırlayın.') }
+}
+
+async function inspectPacketFields(raw: unknown): Promise<{ packet: Packet; verified: boolean }> {
+  const fail = (): never => { throw new Error('Değerlendirme dosyasının alanları eksik veya geçersiz. Kayıtlı incelemeden yeniden dosya hazırlayın.') }
+  if (!object(raw) || raw.format !== PACKET_FORMAT || !['records_only', 'reasoning_review'].includes(raw.mode)) fail()
+  const p = raw as unknown as Packet
+  if (!text(p.generated_at, 60) || !Number.isFinite(Date.parse(p.generated_at)) || p.model_outputs_hidden !== (p.mode === 'records_only')) fail()
+  for (const k of ['expert_validated', 'reviewer_identity_verified', 'selection_is_independent', 'source_authenticated', 'export_calls_llm', 'server_persisted'] as const) if (p[k] !== false) fail()
+  if (p.legal_accuracy !== null || p.real_precision !== null || p.real_recall !== null) fail()
+  const e = p.evidence
+  if (!object(e) || !object(e.case_reference) || !object(e.context) || !object(e.submitted_inputs) || e.data_completeness_independently_verified !== false) fail()
+  const ref = e.case_reference
+  if (!text(ref.saved_case_id, 100) || !ref.saved_case_id || !text(ref.source_app_version, 60) || !['case_sha256', 'analysis_sha256', 'snapshot_sha256'].every(k => hash(ref[k as keyof typeof ref]))) fail()
+  if (ref.engine_sha256 !== '' && !hash(ref.engine_sha256)) fail()
+  if (!Array.isArray(e.records) || !Array.isArray(e.reference_materials) || e.records.length > 10000 || e.reference_materials.length > 1000) fail()
+  const ids = new Set<string>(), sources = new Set<string>()
+  for (const r of e.records) {
+    if (!object(r) || !(['id', 'domain', 'table', 'original_id'] as const).every(k => text(r[k], 1000) && r[k]) || !object(r.fields) || ids.has(r.id)) fail()
+    ids.add(r.id)
+  }
+  for (const s of e.reference_materials) {
+    if (!object(s) || !text(s.id, 1000) || !s.id || !text(s.domain, 100) || !text(s.title, 2000) || !object(s.material) || sources.has(s.id)) fail()
+    sources.add(s.id)
+  }
+  if (p.mode === 'records_only' && p.analysis !== undefined) fail()
+  const targets = new Set<string>()
+  if (p.mode === 'reasoning_review') {
+    const a = p.analysis
+    if (!object(a) || !object(a.result) || !object(a.result.context) || !hash(a.result_content_sha256) || !Array.isArray(a.targets) || a.targets.length > 5000) fail()
+    for (const t of a!.targets) {
+      if (!object(t) || !(['id', 'domain', 'original_id', 'title', 'status', 'model_role'] as const).every(k => text(t[k], 2000)) || !t.id || typeof t.model_selection_available !== 'boolean' || targets.has(t.id)) fail()
+      targets.add(t.id)
+    }
+  }
+  const rv = p.review
+  if (!object(rv) || !object(rv.reviewer) || !object(rv.case_assessment) || !Array.isArray(rv.findings) || rv.adjudication !== null) fail()
+  const reviewer = rv.reviewer
+  if (![reviewer.name, reviewer.qualification, reviewer.reviewed_on].every(v => v === null || text(v, 400))) fail()
+  if (reviewer.reviewed_on !== null && !calendarDate(reviewer.reviewed_on)) fail()
+  const seen = new Set<string>()
+  const assessments: [string, Assessment][] = [['case', rv.case_assessment]]
+  for (const a of rv.findings) {
+    if (!object(a) || !text(a.target_id, 1000) || !targets.has(a.target_id) || seen.has(a.target_id)) fail()
+    seen.add(a.target_id!)
+    assessments.push([a.target_id!, a])
+  }
+  if (seen.size !== targets.size) fail()
+  for (const [id, a] of assessments) {
+    if (!object(a) || !strings(a.record_ids) || !strings(a.source_ids) || a.record_ids.some(v => !ids.has(v)) || a.source_ids.some(v => !sources.has(v)) || new Set(a.record_ids).size !== a.record_ids.length || new Set(a.source_ids).size !== a.source_ids.length) fail()
+    if (![a.operational_signal, a.legal_relevance].every(v => v === null || Object.hasOwn(SIGNALS, v))) fail()
+    if (![a.grounded_explanation, a.model_selection].every(v => v === null || Object.hasOwn(GRADES, v))) fail()
+    if (a.model_draft !== undefined && a.model_draft !== null && !Object.hasOwn(GRADES, a.model_draft)) fail()
+    if (!strings(a.missing_information, 400) || a.missing_information.length > 20 || !strings(a.external_references, 500) || a.external_references.length > 20 || !(a.notes === null || text(a.notes))) fail()
+    const available = availability(p, id)
+    for (const [field, enabled] of [['grounded_explanation', available.explanation], ['model_selection', available.model], ['model_draft', available.draft]] as const) {
+      const grade = a[field]
+      if (!enabled && grade != null && !['not_assessed', 'not_available'].includes(grade)) fail()
+    }
+  }
+  if (!object(p.integrity) || p.integrity.algorithm !== 'SHA-256' || p.integrity.serialization !== 'ECMAScript JSON.stringify UTF-8' || !hash(p.integrity.protected_sha256) || p.integrity.authenticates_author !== false) fail()
+  // Exercise the same display conversion before putting uploaded content into UI state.
+  try { assessmentTexts(p) } catch { fail() }
   const expected = await sha256({ mode: p.mode, evidence: p.evidence, ...(p.analysis ? { analysis: p.analysis } : {}) })
-  return { packet: p, verified: p.integrity?.protected_sha256 === expected }
+  const resultMatches = !p.analysis || p.analysis.result_content_sha256 === await sha256(p.analysis.result)
+  return { packet: p, verified: p.integrity.protected_sha256 === expected && resultMatches }
+}
+
+/** Human-readable material for every domain, including the accepted draft being rated. */
+export function assessmentTexts(p: Packet): Map<string, string> {
+  const out = new Map<string, string>()
+  const r = p.analysis?.result
+  if (!r) return out
+  for (const module of ['procurement', 'tender', 'contract', 'payment', 'budget'] as const) {
+    for (const f of findingViews(r, module)) {
+      const lines = [f.statement ?? f.observation]
+      for (const fact of f.facts) lines.push(`${fact.label}: ${fact.value}`)
+      const selection = f.section === 'main' ? r.legal_reasoning?.entries.find(e => e.finding_id === f.id)?.selection : (f.raw as Record<string, any>)?.selection
+      const target = p.analysis?.targets.find(t => t.id === `${f.section}:${f.id}`)
+      if (selection && target?.model_selection_available && target.model_role !== 'presentation_only') {
+        for (const [key, label, options] of [
+          ['argument_ids', 'Modelin seçtiği dayanaklar', f.arguments.map(a => ({ id: a.id, text: `${a.law} · ${a.article}` }))],
+          ['question_ids', 'Modelin önceliklendirdiği sorular', f.questions],
+          ['counterpoint_ids', 'Modelin seçtiği karşı açıklamalar', f.counterpoints],
+        ] as const) {
+          if (selection[key] === undefined) continue
+          if (!strings(selection[key])) throw new Error('Invalid selection list')
+          const chosen = selection[key].map((id: string) => { const choice = options.find(o => o.id === id); if (!choice) throw new Error('Unknown selection'); return choice.text })
+          lines.push(label, chosen.length ? chosen.join('\n') : 'Seçim yok.')
+        }
+      }
+      for (const a of f.arguments) {
+        lines.push(`${a.law} · ${a.article}`, a.norm_paraphrase ?? '', a.conditional_application ?? '')
+        for (const excerpt of a.source_excerpts ?? []) if (typeof excerpt.text === 'string') lines.push(excerpt.text)
+        const draft = rationaleText(latestModelRationale(r, f.section, f.id, a.id), a)
+        if (draft) lines.push('Model gerekçe taslağı', draft)
+      }
+      if (f.section === 'main') {
+        const rag = rationaleText(latestRag(r, f.id))
+        if (rag) lines.push('RAG açıklaması', rag)
+      }
+      out.set(`${f.section}:${f.id}`, lines.filter(Boolean).join('\n\n'))
+    }
+  }
+  for (const f of r.process_review?.findings ?? []) {
+    out.set(`process:${f.id}`, [f.reason ?? f.title, rationaleText(latestRag(r, f.id, true))].filter(Boolean).join('\n\n'))
+  }
+  return out
 }
 
 export function progress(p: Packet) {

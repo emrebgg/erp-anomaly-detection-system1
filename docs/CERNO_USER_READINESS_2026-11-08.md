@@ -1,5 +1,7 @@
 # Cerno 2.0 · Son kullanıcı kabulü · 8 Kasım 2026
 
+Toplantı provası ve ek testler: [20 dakikalık gösterim rehberi](CERNO_TOPLANTI_20_DAKIKA.md), [ek kabul raporu](CERNO_MEETING_TESTS_2026-11-08.md). Aşağıdaki bölüm `03901fa` sürümünün kabul kaydıdır; sonraki görüş dosyası, kaynak konumu ve PDF düzeltmeleri ek raporda izlenir.
+
 Başlangıç: `develop` dalındaki `544c1db` (`feat(ui): redesign local review workspace as Cerno`) çekildi. Aşağıdaki yerel düzeltmeler ve kabul testleri bu sürümün üzerine uygulandı. İnceleme motoru/yerel sunucu 1.20.3 olarak kaldı; mevzuat politikaları gevşetilmedi.
 
 ## Son kullanıcı paketi

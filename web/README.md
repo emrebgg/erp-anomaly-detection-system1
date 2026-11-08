@@ -28,6 +28,8 @@ Yalnız geliştirme sunucusunda `/_ui` adresinde bileşen vitrini açılır.
 | `npm run e2e:layout` | 12 sayfayı 320/390/768/1440 piksel genişliklerde kontrol eder |
 | `npm run e2e:contracts` | 19 örneğin tabloya alınıp yeniden gönderilmesinde sunucudaki girdi özetlerini karşılaştırır |
 | `npm run e2e:scale` | Büyük kayıtları yeniden açar, beş alanda gerçek aktarım/inceleme ve 15 raporu sınar; `SCALE_DATA` kabul kanıt klasörüdür |
+| `npm run e2e:evaluation` | Ayrı depoda iki bütçe kaydı oluşturur; görüş dosyası sınırlarını, taslak kurtarmayı ve doğru dosyaların karşılaştırılmasını sınar |
+| `npm run e2e:meeting` | Ayrı toplantı deposunda gerçek Ollama seçimi/taslağı/RAG, kayıt, rapor ve süreç öğrenmesiyle sunum provasını çalıştırır |
 | `npm run licenses` | `licenses/web` lisanslarını ve `manifest.json` içindeki `web/`, `licenses/web/` özetlerini yeniler |
 
 Yeni derlemeden sonra `index.html` değiştiği için uygulamanın `build_id` değeri de değişir: önce `Durdur.cmd`, sonra `Baslat.cmd`.
@@ -42,6 +44,10 @@ $env:TEST_STORAGE_PATH = 'C:\uygulama-test-kayitlari'
 $env:OUTPUT = 'C:\uygulama-test-sonuclari'
 npm run e2e:readiness
 ```
+
+Görüş dosyası testi için aynı `BASE` ve `TEST_STORAGE_PATH` koruması kullanılır; `OUTPUT` zorunludur. `EVALUATION_CASES` verilmezse iki sentetik kayıt testte hazırlanır. Toplantı provası da `BASE`, `TEST_STORAGE_PATH`, `OUTPUT` ister ve gerçek Ollama gerektirir. İlk açılış ekranını, üç miktar/fiyat bulgusunu, modelin hesapları korumasını, kaynak ayrıntısını, açıklama üretimini, raporları ve ayrı öğrenme/kalibrasyon akışını kontrol eder. 8780 adresine yazma yapmaz. Örnekler sentetiktir; görüş puanları uzman doğruluğu ölçümü sayılmaz.
+
+`e2e:meeting` için `RESUME_MODEL_CASE`, daha önce gerçek modelle kaydedilmiş `CaseFull` JSON dosyasını gösterirse model çağrıları tekrarlanmaz; raporda bu devam koşusu ayrıca belirtilir. `e2e:meeting-reopen`, `BACKUP` ile verilen üç sentetik toplantı kaydını boş ve ayrı bir kuruluma arayüzden geri yükler; PDF üretiminden sonra ekran/paket verisinin değişmediğini ve kayıttaki geçmişle süreç incelemesinin tekrar çalıştığını doğrular. Aynı `BASE`, `TEST_STORAGE_PATH`, `OUTPUT` zorunludur.
 
 Büyük sentetik veri kabulünü depo kökünden çalıştırın. `research_tools/stress_local_release.py --base http://127.0.0.1:8784 --test-store C:\uygulama-test-kayitlari --output C:\uygulama-olcek-sonuclari` komutu 120 bağımsız dosyada 100 binin üzerinde kaydı, veri sınırlarını, eşzamanlı istekleri, 500 kayıtlık doğrulanmış yedek geri yüklemeyi ve gerçek Ollama toplu seçimini sınar. 500 kayıt saklama hacmi için aynı doğrulanmış sentetik incelemeyi farklı kayıt kimlikleriyle kullanır; 500 bağımsız anomali senaryosu değildir. Ardından `SCALE_DATA` değerini bu sonuç klasörüne ayarlayarak `npm run e2e:scale` çalıştırın. Bütün yazmalar ayrı test deposundadır; 8780 adresi reddedilir.
 

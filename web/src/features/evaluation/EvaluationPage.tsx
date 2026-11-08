@@ -3,8 +3,7 @@ import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { get as idbGet, set as idbSet, del as idbDel } from 'idb-keyval'
 import { ClipboardCheck, Download, GitCompare, FileUp, Database, X, Plus, ShieldAlert, Search } from 'lucide-react'
-import { DOMAINS, GRADES, SIGNALS, availability, packetJson, progress, readPacket, type Assessment, type Packet } from '@/lib/reviewPacket'
-import { findingViews } from '@/lib/findings'
+import { DOMAINS, GRADES, SIGNALS, assessmentTexts, availability, inspectPacket, packetJson, progress, readPacket, type Assessment, type Packet } from '@/lib/reviewPacket'
 import { findingStatus } from '@/lib/labels'
 import { saveText } from '@/lib/download'
 import { fmt } from '@/lib/format'
@@ -91,7 +90,7 @@ function AssessmentForm({ p, id, a, onChange, title, subtitle, auto }: { p: Pack
         actions={filled ? <Badge tone="good" dot>Dolduruldu</Badge> : <Badge dot>Eksik</Badge>}
       />
       <div className="space-y-5 p-5">
-        {auto && <p className="rounded-md border-l-2 border-brass bg-surface-2/60 px-3 py-2 text-sm text-ink-2">{auto}</p>}
+        {auto && <details className="rounded-md border-l-2 border-brass bg-surface-2/60 px-3 py-2 text-sm text-ink-2"><summary className="cursor-pointer font-semibold">Otomatik bulgu, dayanaklar ve model metni</summary><p className="mt-3 whitespace-pre-wrap break-words leading-relaxed">{auto}</p></details>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="İşlem işareti" htmlFor={`${id}-op`} hint="Kayıtlar, işlemin incelemeye değer olduğunu destekliyor mu?">
             <NativeSelect id={`${id}-op`} value={a.operational_signal ?? ''} placeholder="Seçin…" onChange={(v) => set('operational_signal', v || null)} options={sig} />
@@ -134,13 +133,17 @@ export default function EvaluationPage() {
   const [over, setOver] = useState(false)
 
   useEffect(() => {
-    idbGet(KEY).then((v: any) => {
+    let live = true
+    idbGet(KEY).then(async (v: any) => {
       if (v?.packet) {
-        setP(v.packet)
-        setVerified(v.verified)
+        const restored = await inspectPacket(v.packet)
+        if (!live) return
+        setP(restored.packet)
+        setVerified(restored.verified)
         setName(v.name)
       }
-    }).catch(() => {})
+    }).catch(() => { idbDel(KEY) })
+    return () => { live = false }
   }, [])
   useEffect(() => {
     if (!p) return
@@ -163,11 +166,7 @@ export default function EvaluationPage() {
   }
 
   const prog = p ? progress(p) : null
-  const autoText = useMemo(() => {
-    const m = new Map<string, string>()
-    if (p?.analysis) for (const v of findingViews(p.analysis.result, 'procurement')) m.set(`main:${v.id}`, v.statement ?? v.observation)
-    return m
-  }, [p])
+  const autoText = useMemo(() => p ? assessmentTexts(p) : new Map<string, string>(), [p])
 
   const download = (draft: boolean) => {
     if (!p) return

@@ -165,6 +165,8 @@ function cover(m: ReportModel, subtitle: string): Content[] {
 }
 
 export async function renderPdf(m: ReportModel, template: TemplateId, sections: Set<string>): Promise<Blob> {
+  // pdfmake replaces list entries with layout nodes. Keep API/cache arrays intact.
+  m = structuredClone(m)
   const pm = await pdfMake()
   const content: Content[] = []
   if (template === 'full') {

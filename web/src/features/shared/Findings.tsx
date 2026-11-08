@@ -175,7 +175,7 @@ function ArgumentCard({
                 {a.source_excerpts?.map((x) => (
                   <blockquote key={x.id} className="border-l-2 border-brass/60 pl-3 italic text-ink-2">
                     {x.text}
-                    {x.locator && <span className="not-italic text-muted"> — {x.locator}</span>}
+                    {x.locator && <span className="not-italic text-muted"> — {fmt.sourceLocator(x.locator)}</span>}
                   </blockquote>
                 ))}
               </div>

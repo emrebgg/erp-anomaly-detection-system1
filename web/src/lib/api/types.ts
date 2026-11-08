@@ -169,7 +169,7 @@ export interface Argument {
   conditional_application?: string
   mapping_limit?: string
   applicability?: Applicability
-  source_excerpts?: { id: string; text: string; locator?: string }[]
+  source_excerpts?: { id: string; text: string; locator?: string | Record<string, unknown> | null }[]
   fact_ids?: string[]
 }
 
@@ -430,7 +430,7 @@ export interface RetrieveMatch {
   url?: string
   mapping_limit?: string
   applicability?: Applicability
-  excerpts: { id: string; text: string; locator?: string }[]
+  excerpts: { id: string; text: string; locator?: string | Record<string, unknown> | null }[]
   score: number
   matched_terms?: string[]
 }

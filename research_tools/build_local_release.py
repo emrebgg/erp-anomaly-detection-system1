@@ -56,7 +56,7 @@ def build(destination):
     shutil.copy2(ROOT/'procurement_budget/source_registry.json',destination/'procurement_budget/source_registry.json')
     shutil.copytree(ROOT/'procurement_budget/corpus',destination/'procurement_budget/corpus')
     shutil.copytree(ROOT/'web/dist',destination/'web/dist')
-    for name in ('Baslat.cmd','Durdur.cmd','KULLANIM.md','requirements-local.txt'): shutil.copy2(ROOT/name,destination/name)
+    for name in ('Baslat.cmd','Durdur.cmd','Toplanti_Baslat.cmd','Toplanti_Durdur.cmd','KULLANIM.md','requirements-local.txt'): shutil.copy2(ROOT/name,destination/name)
     licenses=destination/'licenses'; licenses.mkdir()
     # Dependencies retain their wheel dist-info/licenses. Include bundled UI notices.
     modules=ROOT/'web/node_modules'

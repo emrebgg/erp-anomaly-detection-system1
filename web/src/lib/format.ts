@@ -18,6 +18,20 @@ function toDate(v: string | number | Date) {
 }
 
 export const fmt = {
+  sourceLocator: (value: unknown): string | null => {
+    if (typeof value === 'string') return value || null
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+    const locator = value as Record<string, unknown>
+    const labels: Record<string, string> = {
+      legacy_word_fragment: 'Word metin parçası', html_text_fragment: 'HTML metin parçası',
+      paragraph: 'Paragraf kaydı', pdf_page_fragment: 'PDF metin parçası',
+      pdf_page_glyph_fragment: 'PDF metin parçası', gib_fragment: 'GİB metin parçası',
+    }
+    const label = typeof locator.kind === 'string' ? labels[locator.kind] ?? 'Kaynak metin parçası' : 'Kaynak metin parçası'
+    if (Number.isInteger(locator.page) && Number(locator.page) > 0) return `${label} · sayfa ${locator.page}`
+    if (locator.kind === 'paragraph' && Number.isInteger(locator.index) && Number(locator.index) >= 0) return `${label} ${locator.index}`
+    return label
+  },
   date: (v?: string | null) => (v ? dateFmt.format(toDate(v)) : '—'),
   dateLong: (v?: string | Date | null) => (v ? dateLong.format(toDate(v)) : '—'),
   dateTime: (v?: string | null) => (v ? dateTimeFmt.format(toDate(v)) : '—'),

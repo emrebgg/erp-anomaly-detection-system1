@@ -5,6 +5,7 @@ import type { AnalysisResult } from './api/types'
 import { latestModelRationale, latestRag, rationaleText } from './findings'
 import { buildModel, inputTables } from '@/features/export/model'
 import { MODULES } from './modules'
+import { fmt } from './format'
 
 describe('import warning display', () => {
   it('keeps the location and message from structured server warnings', () => {
@@ -17,6 +18,22 @@ describe('import warning display', () => {
       }),
     ).toBe('invoices · 2 · order_id: Bağlı kayıt bu aktarımda yok.')
     expect(formatImportIssue('Kapsam kontrol edilmeli.')).toBe('Kapsam kontrol edilmeli.')
+  })
+})
+
+describe('source excerpt locations from the real API', () => {
+  it('renders structured HTML and Word fragment locations without exposing objects', () => {
+    expect(fmt.sourceLocator({ kind: 'html_text_fragment' })).toBe('HTML metin parçası')
+    expect(fmt.sourceLocator({ kind: 'legacy_word_fragment', review: 'conversion metadata' })).toBe('Word metin parçası')
+  })
+  it('preserves actual PDF page and paragraph record numbers', () => {
+    expect(fmt.sourceLocator({ kind: 'pdf_page_fragment', page: 6 })).toBe('PDF metin parçası · sayfa 6')
+    expect(fmt.sourceLocator({ kind: 'paragraph', index: 455 })).toBe('Paragraf kaydı 455')
+  })
+  it('accepts legacy text and degrades unknown metadata to a readable label', () => {
+    expect(fmt.sourceLocator('Bölüm 2')).toBe('Bölüm 2')
+    expect(fmt.sourceLocator({ kind: 'other' })).toBe('Kaynak metin parçası')
+    expect(fmt.sourceLocator(null)).toBeNull()
   })
 })
 
