@@ -1,6 +1,10 @@
 import { chromium } from 'playwright'
+import { mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8780'
+const output = process.env.OUTPUT
+if (output) await mkdir(output, { recursive: true })
 const results = []
 const check = async (name, fn) => {
   try {
@@ -11,7 +15,11 @@ const check = async (name, fn) => {
   }
 }
 
-const browser = await chromium.launch({ headless: !process.env.HEADED, slowMo: Number(process.env.SLOWMO || 0) })
+const browser = await chromium.launch({
+  channel: process.env.PLAYWRIGHT_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined),
+  headless: !process.env.HEADED,
+  slowMo: Number(process.env.SLOWMO || 0),
+})
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true })
 await ctx.addInitScript(() => localStorage.setItem('masa.prefs', JSON.stringify({ state: { whatsNewSeen: '2.0', tourDone: true }, version: 1 })))
 const page = await ctx.newPage()
@@ -37,6 +45,7 @@ for (const [label, ext] of [['PDF', '.pdf'], ['Word', '.docx'], ['Excel', '.xlsx
     await page.getByRole('toolbar', { name: 'İnceleme işlemleri' }).getByRole('button', { name: label, exact: true }).click()
     const d = await dl
     if (!d.suggestedFilename().endsWith(ext)) throw new Error(d.suggestedFilename())
+    if (output) await d.saveAs(join(output, `report${ext}`))
   })
 }
 let caseUrl = ''

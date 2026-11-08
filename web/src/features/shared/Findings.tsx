@@ -119,7 +119,7 @@ function ArgumentCard({
   const tmp = a.applicability ? temporal[a.applicability.temporal_status] : null
   const busy = handlers.busyKey === `model:${f.id}:${a.id}`
   const attempt = latestModelRationale(result, f.section, f.id, a.id)
-  const text = attempt?.mode === 'llm_draft' ? rationaleText(attempt) : null
+  const text = attempt?.mode === 'llm_draft' ? rationaleText(attempt, a) : null
   return (
     <article className="rounded-lg border border-line bg-surface">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3">
@@ -183,7 +183,7 @@ function ArgumentCard({
           </div>
         )}
       </dl>
-      {handlers.model && (
+      {(handlers.model || attempt) && (
         <footer className="border-t border-line px-4 py-3">
           {busy && handlers.startedAt ? (
             <LongTaskBar startedAt={handlers.startedAt} label="Kaynaklı gerekçe taslağı yazılıyor…" onCancel={handlers.cancel} />
@@ -200,13 +200,13 @@ function ArgumentCard({
               <p className="text-xs text-muted">
                 {attempt?.mode === 'fallback' ? `Model yanıtı kabul edilmedi (${attempt.failure_code ?? 'hata'}); kaynaklı gerekçe kullanılıyor.` : 'LLM ile bulguya özel gerekçe'}
               </p>
-              <Tip content={handlers.modelAvailable === false ? 'Yerel model hazır değil. Yardım → Yerel model.' : undefined}>
+              {handlers.model && <Tip content={handlers.modelAvailable === false ? 'Yerel model hazır değil. Yardım → Yerel model.' : undefined}>
                 <span>
                   <Button size="sm" icon={<Sparkles />} onClick={() => handlers.model!(f, a)} disabled={!!handlers.busyKey || handlers.modelAvailable === false}>
                     Kaynaklı gerekçe taslağı yaz
                   </Button>
                 </span>
-              </Tip>
+              </Tip>}
             </div>
           )}
         </footer>
@@ -320,7 +320,7 @@ export function FindingDetail({
         )}
       </Section>
 
-      {f.section === 'main' && handlers.rag && (
+      {f.section === 'main' && (handlers.rag || rag) && (
         <Section icon={<Sparkles />} title="RAG ile kaynaklı LLM açıklaması">
           {ragBusy && handlers.startedAt ? (
             <LongTaskBar startedAt={handlers.startedAt} label="Kaynaklar getiriliyor ve açıklama yazılıyor…" onCancel={handlers.cancel} />
@@ -334,9 +334,9 @@ export function FindingDetail({
               <p className="text-sm text-muted">
                 {rag ? `Son deneme: ${rag.status === 'abstained' ? 'model çekimser kaldı' : rag.status === 'provider_unavailable' ? 'model kullanılamadı' : 'yanıt reddedildi'}.` : 'Yerel model, ilgili mevzuat parçalarını getirip olguya bağlı bir açıklama yazar.'}
               </p>
-              <Button size="sm" icon={<Sparkles />} onClick={() => handlers.rag!(f)} disabled={!!handlers.busyKey || handlers.modelAvailable === false}>
+              {handlers.rag && <Button size="sm" icon={<Sparkles />} onClick={() => handlers.rag!(f)} disabled={!!handlers.busyKey || handlers.modelAvailable === false}>
                 Açıklama yaz
-              </Button>
+              </Button>}
             </div>
           )}
         </Section>

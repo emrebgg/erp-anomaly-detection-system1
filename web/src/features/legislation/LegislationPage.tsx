@@ -194,7 +194,7 @@ export default function LegislationPage() {
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
               <Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Kanun, madde veya konu…" className="pl-9" aria-label="Kaynaklarda ara" />
             </div>
-            <NativeSelect value={law} onChange={setLaw} options={[['', 'Tüm kaynaklar'], ...laws.map((l) => [l, l] as [string, string])]} className="w-auto max-w-sm" aria-label="Kaynak türü" />
+            <NativeSelect value={law} onChange={setLaw} options={[['', 'Tüm kaynaklar'], ...laws.map((l) => [l, l] as [string, string])]} className="max-w-full sm:w-auto sm:max-w-sm" aria-label="Kaynak türü" />
           </div>
           <Card className="overflow-hidden">
             {catalog.isLoading ? (

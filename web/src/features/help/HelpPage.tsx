@@ -204,7 +204,7 @@ export default function HelpPage() {
                 </div>
                 <div>
                   <p className="eyebrow mb-2">Otomatik incelenmeyenler</p>
-                  <ul className="flex flex-wrap gap-1.5">{coverage.data.not_automatically_audited.map((n) => <li key={n}><Badge>{n}</Badge></li>)}</ul>
+                  <ul className="flex flex-wrap gap-1.5">{coverage.data.not_automatically_audited.map((n) => <li key={n} className="max-w-full"><Badge className="h-auto whitespace-normal py-1 leading-relaxed">{n}</Badge></li>)}</ul>
                 </div>
                 {[coverage.data.institution_policy, coverage.data.legal_policy, coverage.data.known_source_gap].filter(Boolean).map((t, i) => <p key={i} className="text-sm text-muted">{t}</p>)}
               </div>
@@ -213,13 +213,13 @@ export default function HelpPage() {
 
           <Section id="uygulama" icon={<HardDrive />} title="Bu bilgisayardaki uygulama" description="Sürüm, kayıtlar ve veri klasörü">
             {health.data ? (
-              <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[12rem_1fr]">
+              <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-[12rem_minmax(0,1fr)]">
                 <dt className="text-muted">Sürüm</dt><dd className="font-semibold">{health.data.version}{profile.data && <span className="ml-2 font-mono text-xs text-muted">{profile.data.build_id.slice(0, 12)}</span>}</dd>
                 <dt className="text-muted">Kayıtlı inceleme</dt><dd className="tnum font-semibold">{health.data.saved_cases}</dd>
                 <dt className="text-muted">Mevzuat belgeleri</dt><dd>{health.data.sources.verified_documents} / {health.data.sources.total_documents} doğrulandı</dd>
                 <dt className="text-muted">Veri klasörü</dt>
-                <dd className="flex items-center gap-2 break-all font-mono text-xs">{health.data.storage_path}<button onClick={() => copyText(health.data!.storage_path).then(() => toast('Yol kopyalandı'))} className="text-muted hover:text-ink" aria-label="Yolu kopyala"><Copy className="size-3.5" /></button></dd>
-                <dt className="text-muted">Hata kayıtları</dt><dd className="font-mono text-xs">{health.data.storage_path}\logs</dd>
+                <dd className="flex min-w-0 items-center gap-2 font-mono text-xs"><span className="min-w-0 break-all">{health.data.storage_path}</span><button onClick={() => copyText(health.data!.storage_path).then(() => toast('Yol kopyalandı'))} className="shrink-0 text-muted hover:text-ink" aria-label="Yolu kopyala"><Copy className="size-3.5" /></button></dd>
+                <dt className="text-muted">Hata kayıtları</dt><dd className="min-w-0 break-all font-mono text-xs">{health.data.storage_path}\logs</dd>
               </dl>
             ) : <Skeleton className="h-28" />}
           </Section>

@@ -52,7 +52,7 @@ export async function runExport(target: ExportTarget, module: ModuleKey, o: Expo
         'text/csv;charset=utf-8',
       )
     case 'json':
-      return saveJson(o.recordsOnly ? { title: m.title, input: m.input } : { title: m.title, module, generated_at: m.generatedAt, result: target.result, input: target.input }, `${fileBase(m, 'inceleme')}.json`)
+      return saveJson(o.recordsOnly ? { title: m.title, input: m.input } : { title: m.title, module, generated_at: m.generatedAt, result: target.result, input: m.input }, `${fileBase(m, 'inceleme')}.json`)
     case 'md':
       return saveText(findingsAsMarkdown(m.title, m.findings), `${fileBase(m, 'bulgular')}.md`, 'text/markdown;charset=utf-8')
   }

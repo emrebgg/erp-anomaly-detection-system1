@@ -66,7 +66,7 @@ function Swimlane({ p, flagged }: { p: ProcessTrace; flagged: boolean }) {
   )
 }
 
-export function ProcessPanel({ result }: { result: AnalysisResult }) {
+export function ProcessPanel({ result, readOnly = false }: { result: AnalysisResult; readOnly?: boolean }) {
   const st = useWorkspace((s) => s.modules.procurement)
   const patch = useWorkspace((s) => s.patch)
   const [busy, setBusy] = useState<{ key: string; at: number; ctrl: AbortController } | null>(null)
@@ -92,9 +92,11 @@ export function ProcessPanel({ result }: { result: AnalysisResult }) {
         },
         { signal: ctrl.signal },
       )
+      if (useWorkspace.getState().modules.procurement.result !== result) return
       patch('procurement', { result: r, savedCaseId: null })
       toast.success('Süreç incelemesi tamamlandı', { description: `${r.process_review?.findings.length ?? 0} süreç bulgusu` })
     } catch (e) {
+      if (useWorkspace.getState().modules.procurement.result !== result) return
       if (!(e instanceof ApiError && e.kind === 'aborted')) toast.error('Süreç incelemesi çalışmadı', { description: errorMessage(e) })
     } finally {
       setBusy(null)
@@ -137,8 +139,10 @@ export function ProcessPanel({ result }: { result: AnalysisResult }) {
         },
         { signal: ctrl.signal },
       )
+      if (useWorkspace.getState().modules.procurement.result !== result) return
       patch('procurement', { result: r, savedCaseId: null })
     } catch (e) {
+      if (useWorkspace.getState().modules.procurement.result !== result) return
       if (!(e instanceof ApiError && e.kind === 'aborted')) toast.error('Açıklama yazılamadı', { description: errorMessage(e) })
     } finally {
       setBusy(null)
@@ -153,13 +157,13 @@ export function ProcessPanel({ result }: { result: AnalysisResult }) {
         eyebrow="Süreç ve ML incelemesi"
         title="Sıra, bekleme ve geçmişe göre sapma"
         description="Bağlı sipariş, onay, fatura, kabul ve ödeme olayları gün bazında sıralanır. Aynı gün içindeki sıra bilinmez."
-        actions={
+        actions={!readOnly &&
           <Button variant="primary" size="sm" icon={<Play />} onClick={run} loading={busy?.key === 'process'} disabled={!!busy}>
             {pr ? 'Süreci yeniden incele' : 'Süreci incele'}
           </Button>
         }
       />
-      <div className="grid gap-6 border-b border-line px-5 py-5 lg:grid-cols-2">
+      {!readOnly && <div className="grid gap-6 border-b border-line px-5 py-5 lg:grid-cols-2">
         <div className="space-y-1">
           <p className="eyebrow mb-2">Kurumun beyan ettiği iş akışı</p>
           <Switch checked={opts.order_before_invoice} onChange={(v) => setOpt({ order_before_invoice: v })} label="Sipariş → Fatura" description="Fatura, siparişten önce kaydedilmemeli." />
@@ -196,7 +200,7 @@ export function ProcessPanel({ result }: { result: AnalysisResult }) {
             <Input id="calib" type="date" value={opts.calibration_start ?? ''} disabled={!opts.reference} onChange={(e) => setOpt({ calibration_start: e.target.value || null })} />
           </Field>
         </div>
-      </div>
+      </div>}
 
       {busy?.key === 'process' && (
         <div className="px-5 py-4">
@@ -243,13 +247,14 @@ export function ProcessPanel({ result }: { result: AnalysisResult }) {
                         </div>
                         <div className="flex items-center gap-2">
                           <Badge tone={s?.tone ?? 'neutral'} dot>{s?.label ?? f.status}</Badge>
-                          <Button size="sm" variant="ghost" icon={<Sparkles />} onClick={() => rag(f)} disabled={!!busy}>
+                          {!readOnly && <Button size="sm" variant="ghost" icon={<Sparkles />} onClick={() => rag(f)} disabled={!!busy}>
                             LLM açıklaması
-                          </Button>
+                          </Button>}
                         </div>
                       </div>
                       {busy?.key === `prag:${f.id}` && <div className="mt-3"><LongTaskBar startedAt={busy.at} label="Süreç bulgusu açıklanıyor…" onCancel={() => busy.ctrl.abort()} /></div>}
                       {txt && <p className="mt-3 whitespace-pre-wrap rounded-md bg-brass-soft/40 p-3 text-sm text-ink-2">{txt}</p>}
+                      {txt && r?.packet?.reasoning_mode === 'evidence_only' && <p className="mt-2 text-xs text-muted">Yalnız süreç olguları açıklanır; hukuki dayanak eşleştirilmedi.</p>}
                       {r && !txt && <p className="mt-2 text-xs text-muted">Son deneme: {r.status === 'abstained' ? 'hukuki dayanak tamamlanmadı; olgusal açıklama' : r.status}</p>}
                     </li>
                   )

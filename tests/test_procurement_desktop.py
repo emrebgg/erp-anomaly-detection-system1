@@ -218,3 +218,27 @@ def test_memory_sessions_expire_and_future_storage_version_is_not_downgraded(tmp
     with sqlite3.connect(folder/'incelemeler.sqlite3') as db: db.execute('PRAGMA user_version=99')
     with pytest.raises(ValueError,match='storage_version_unsupported'): Store(folder)
     with sqlite3.connect(folder/'incelemeler.sqlite3') as db: assert db.execute('PRAGMA user_version').fetchone()[0]==99
+
+
+def test_backup_validation_keeps_other_requests_responsive(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    app=create_app(folder=tmp_path/'responsive-backup')
+    entered, release=Event(), Event()
+    def slow_validation(raw):
+        assert raw==b'fixture'
+        entered.set()
+        assert release.wait(10)
+        return {'data':{'cases':[]},'summary':{'new':0,'existing':0,'conflicts':0,'total':0}}
+    monkeypatch.setattr(app.state.store,'preview_restore',slow_validation)
+    with TestClient(app) as c, ThreadPoolExecutor(max_workers=2) as pool:
+        pending=pool.submit(c.post,'/api/operator/backup/preview',files={'file':('fixture.gz',b'fixture')})
+        try:
+            assert entered.wait(5)
+            profile=pool.submit(c.get,'/api/client-profile')
+            assert profile.result(timeout=3).status_code==200
+            assert not pending.done()
+        finally:
+            release.set()
+        assert pending.result(timeout=5).status_code==200

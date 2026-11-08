@@ -70,7 +70,7 @@ export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & 
     <div
       ref={ref}
       className={cn(
-        'surface print-plain',
+        'surface print-plain min-w-0',
         interactive &&
           'transition-[border-color,box-shadow,transform] duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-soft',
         className,

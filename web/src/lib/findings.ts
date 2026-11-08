@@ -167,32 +167,47 @@ export function sourceById(r: AnalysisResult | null, id: string): SourceCard | u
 
 export function latestModelRationale(r: AnalysisResult | null, section: string, findingId: string, argumentId: string) {
   const list = r?.model_rationales?.attempts ?? []
+  let latest: Record<string, any> | null = null
   for (let i = list.length - 1; i >= 0; i--) {
     const a = list[i]
-    if (a.section === section && a.finding_id === findingId && a.argument_id === argumentId) return a
+    if (a.section === section && a.finding_id === findingId && a.argument_id === argumentId) {
+      latest ??= a
+      if (a.mode === 'llm_draft') return a
+    }
   }
-  return null
+  return latest
 }
 
 export function latestRag(r: AnalysisResult | null, findingId: string, process = false) {
   const list = (process ? r?.process_rag_rationales : r?.rag_rationales)?.attempts ?? []
-  for (let i = list.length - 1; i >= 0; i--) if (list[i].finding_id === findingId) return list[i]
-  return null
+  let latest: Record<string, any> | null = null
+  for (let i = list.length - 1; i >= 0; i--) if (list[i].finding_id === findingId) {
+    latest ??= list[i]
+    if (list[i].status === 'llm_draft') return list[i]
+  }
+  return latest
 }
 
-export function rationaleText(a: Record<string, any> | null): string | null {
+export function rationaleText(a: Record<string, any> | null, argument?: { law: string; article: string }): string | null {
   if (!a) return null
-  const o = a.output ?? a.body ?? a.response
+  if ((a.mode && a.mode !== 'llm_draft') || (a.status && a.status !== 'llm_draft')) return null
+  const o = a.output ?? a.body
   if (typeof o === 'string') return o
   if (o && typeof o === 'object') {
     const parts: string[] = []
-    for (const k of ['summary', 'rationale', 'explanation', 'text', 'body', 'statement', 'factual_explanation', 'legal_explanation']) {
+    for (const k of ['case_summary', 'rule_application', 'uncertainty', 'summary', 'rationale', 'explanation', 'text', 'body', 'statement', 'factual_explanation', 'legal_explanation']) {
       if (typeof o[k] === 'string') parts.push(o[k])
     }
     if (Array.isArray(o.paragraphs)) parts.push(...o.paragraphs.filter((p: unknown) => typeof p === 'string'))
     if (Array.isArray(o.claims)) parts.push(...o.claims.map((c: any) => c?.text ?? c?.statement).filter(Boolean))
-    if (parts.length) return parts.join('\n\n')
-    return JSON.stringify(o, null, 2)
+    if (Array.isArray(o.connections)) {
+      parts.push(...o.connections.map((c: any) => c?.explanation).filter((text: unknown) => typeof text === 'string'))
+      const used = new Set(o.connections.flatMap((c: any) => c?.source_ids ?? []))
+      const sources = (a.packet?.sources ?? []).filter((s: any) => used.has(s.source_id))
+      if (sources.length) parts.push('Kaynaklar: ' + sources.map((s: any) => [s.law || s.title || s.source_id, s.article, s.url].filter(Boolean).join(' · ')).join('\n'))
+    }
+    if (parts.length) return parts.join('\n\n').replaceAll('[[DAYANAK]]', argument ? `${argument.law} · ${argument.article}` : 'seçili mevzuat dayanağı')
+    return null
   }
   return null
 }

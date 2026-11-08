@@ -1,5 +1,11 @@
 export type ApiIssue = { field?: string; sheet?: string; row?: number | string; message: string }
 
+export function formatImportIssue(issue: ApiIssue | string): string {
+  if (typeof issue === 'string') return issue
+  const location = [issue.sheet, issue.row, issue.field].filter((value) => value !== undefined && value !== null && value !== '').join(' · ')
+  return location ? `${location}: ${issue.message}` : issue.message
+}
+
 export class ApiError extends Error {
   status: number
   issues: ApiIssue[]

@@ -1,5 +1,7 @@
 # Yerel inceleme masası · 8 Kasım 2026
 
+Bu dosya önceki arayüzün tarihsel kaydıdır. Güncel Cerno 2.0 kabulü: [Cerno son kullanıcı raporu](CERNO_USER_READINESS_2026-11-08.md).
+
 Son kullanıcı girişi: depo kökünde `Baslat.cmd` → http://127.0.0.1:8780/. Kapatma: `Durdur.cmd`. `run_web.ps1` ayrı araştırma arayüzünü açar.
 
 ## Arayüz

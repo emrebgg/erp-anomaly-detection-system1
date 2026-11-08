@@ -85,7 +85,7 @@ export async function renderDocx(m: ReportModel, template: TemplateId, sections:
       out.push(eyebrow('Mevzuat dayanağı'))
       for (const a of f.arguments) {
         const draft = latestModelRationale(m.result, f.section, f.id, a.id)
-        const dt = draft?.mode === 'llm_draft' ? rationaleText(draft) : null
+        const dt = draft?.mode === 'llm_draft' ? rationaleText(draft, a) : null
         out.push(
           new Paragraph({
             children: [
@@ -159,6 +159,17 @@ export async function renderDocx(m: ReportModel, template: TemplateId, sections:
       children.push(h1('Bulgular', true))
       if (!m.findings.length) children.push(p('Seçili kontrollerde inceleme adayı oluşmadı.', { color: MUTED }))
       m.findings.forEach((f) => children.push(...findingParas(f, false)))
+    }
+    if (sections.has('findings') && m.result.process_review) {
+      const process = m.result.process_review
+      children.push(h1('Süreç ve ML incelemesi', true), p(`${process.processes.length} süreç · ${process.findings.length} süreç bulgusu`))
+      for (const finding of process.findings) {
+        const attempt = latestRag(m.result, finding.id, true)
+        const text = attempt?.status === 'llm_draft' ? rationaleText(attempt) : null
+        children.push(p(finding.title, { bold: true }), p(`${finding.process_id} · ${findingStatus[finding.status]?.label ?? finding.status}`, { color: MUTED }))
+        if (text && !m.recordsOnly) children.push(p(text))
+        if (attempt?.packet?.reasoning_mode === 'evidence_only') children.push(p('Yalnız süreç olguları açıklanır; hukuki dayanak eşleştirilmedi.', { color: MUTED }))
+      }
     }
     if (sections.has('notes') && (m.notes || m.history?.length)) {
       children.push(h1('Notlar ve işlem geçmişi', true))

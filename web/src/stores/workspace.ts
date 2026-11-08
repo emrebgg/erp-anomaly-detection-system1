@@ -153,7 +153,7 @@ export function patchResult(m: ModuleKey, r: AnalysisResult) {
 }
 
 export function hasUnsaved(m: ModuleState) {
-  return (!!m.result && !m.savedCaseId) || (m.dirty && Object.values(m.tables).some((t) => t.length))
+  return (!!m.result && !m.savedCaseId) || ((m.dirty || !m.result) && Object.values(m.tables).some((t) => t.length))
 }
 
 export function anyUnsaved() {
@@ -169,6 +169,8 @@ export interface Draft {
   flags: Record<string, boolean>
   note: string
   rowCount: number
+  process?: ModuleState['process']
+  provider?: ModuleState['provider']
 }
 
 const draftKey = (m: ModuleKey) => `masa.draft.${m}`
@@ -183,7 +185,7 @@ export async function readDraft(m: ModuleKey): Promise<Draft | null> {
 
 export async function writeDraft(m: ModuleKey, s: ModuleState) {
   const rowCount = Object.values(s.tables).reduce((n, t) => n + t.length, 0)
-  if (!rowCount) return
+  if (!rowCount) return clearDraft(m)
   const d: Draft = {
     module: m,
     savedAt: Date.now(),
@@ -193,6 +195,8 @@ export async function writeDraft(m: ModuleKey, s: ModuleState) {
     flags: s.flags,
     note: s.note,
     rowCount,
+    process: s.process,
+    provider: s.provider,
   }
   try {
     await idbSet(draftKey(m), d)

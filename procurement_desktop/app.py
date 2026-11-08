@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.concurrency import run_in_threadpool
 
 from procurement_legal import VERSION as ENGINE_VERSION
 from procurement_legal.analysis_identity import engine_fingerprint
@@ -362,7 +363,7 @@ def create_app(root=None, folder=None, stop_callback=None):
 
     @app.post('/api/operator/backup/preview')
     async def restore_preview(file:UploadFile=File(...)):
-        try: parsed=store.preview_restore(await file.read(MAX_BACKUP_BYTES+1))
+        try: parsed=await run_in_threadpool(store.preview_restore, await file.read(MAX_BACKUP_BYTES+1))
         except ValueError: raise HTTPException(422,'Yedek dosyası okunamadı veya bütünlük denetimini geçmedi.') from None
         finally: await file.close()
         return {'preview_id':restores.put(parsed['data']),**parsed['summary'],'overwrites_existing':False}

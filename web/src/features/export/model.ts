@@ -61,6 +61,7 @@ export function buildModel(target: ExportTarget, module: ModuleKey, opts: { reco
   const p = usePrefs.getState()
   const c = r.context
   const usedSources = new Set(all.flatMap((f) => f.arguments.map((a) => a.source_id)))
+  const reviewKey = MODULES[module].reviewKey
   return {
     title: target.title,
     moduleTitle: MODULES[module].title,
@@ -96,7 +97,7 @@ export function buildModel(target: ExportTarget, module: ModuleKey, opts: { reco
       ['Vaka', r.case_sha256],
       ...(r.engine_sha256 ? ([['Motor', r.engine_sha256]] as [string, string][]) : []),
     ],
-    input: target.input,
+    input: (reviewKey ? r[reviewKey]?.input : undefined) ?? target.input,
     result: r,
     module,
     disclaimer: DISCLAIMER,

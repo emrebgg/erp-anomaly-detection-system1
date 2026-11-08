@@ -28,7 +28,7 @@ import {
 } from 'lucide-react'
 import type { AnalysisResult, Argument, ModuleKey, Row } from '@/lib/api/types'
 import { endpoints, hashesOf } from '@/lib/api/endpoints'
-import { ApiError, errorMessage, type ApiIssue } from '@/lib/api/client'
+import { ApiError, errorMessage, formatImportIssue, type ApiIssue } from '@/lib/api/client'
 import { MODULES } from '@/lib/modules'
 import { MODULE_ICON } from '@/lib/nav'
 import { validateTables, type CellIssue } from '@/lib/validate'
@@ -131,6 +131,25 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
   const [now, setNow] = useState(Date.now())
   const resultsRef = useRef<HTMLDivElement>(null)
   const inputsRef = useRef<HTMLDivElement>(null)
+  const reviewSequence = useRef(0)
+  const activeReview = useRef<AbortController | null>(null)
+  const activeRationale = useRef<AbortController | null>(null)
+  const draftGeneration = useRef(0)
+
+  const cancelReview = useCallback(() => {
+    reviewSequence.current++
+    activeReview.current?.abort()
+    activeReview.current = null
+    setRunning(null)
+  }, [])
+
+  useEffect(() => () => {
+    reviewSequence.current++
+    activeReview.current?.abort()
+    const rationale = activeRationale.current
+    activeRationale.current = null
+    rationale?.abort()
+  }, [])
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30_000)
@@ -148,6 +167,10 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
 
   const loadInput = useCallback(
     (input: any, source: NonNullable<typeof st.source>, extra: Partial<typeof st> = {}) => {
+      cancelReview()
+      activeRationale.current?.abort()
+      draftGeneration.current++
+      setDraft(null)
       const loaded = cfg.load(input)
       useWorkspace.getState().patch(module, {
         ...emptyModule(),
@@ -155,7 +178,6 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
         provider: 'template',
         source,
         title: extra.title ?? source.label,
-        process: useWorkspace.getState().modules[module].process,
         ...extra,
       })
       setServerIssues([])
@@ -163,7 +185,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
       setInputsOpen(true)
       setTab(cfg.tables.find((t) => (loaded.tables[t.key] ?? []).length)?.key ?? cfg.tables[0].key)
     },
-    [cfg, module],
+    [cfg, module, cancelReview],
   )
 
   const loadExample = useCallback(
@@ -202,11 +224,19 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
         return
       }
       const ctrl = new AbortController()
+      activeReview.current?.abort()
+      activeReview.current = ctrl
+      const sequence = ++reviewSequence.current
       setRunning({ at: Date.now(), ctrl })
       setServerIssues([])
       try {
         const body = cfg.build(cur)
         const r = module === 'procurement' ? await endpoints.review(body as any, { signal: ctrl.signal }) : await endpoints.module.review(cfg.moduleId!, body, { signal: ctrl.signal })
+        if (sequence !== reviewSequence.current) return
+        if (JSON.stringify(cfg.build(useWorkspace.getState().modules[module])) !== JSON.stringify(body)) {
+          toast('Kayıtlar inceleme sırasında değişti', { description: 'Güncel kayıtlarla incelemeyi yeniden başlatın.' })
+          return
+        }
         setResult(module, r)
         setInputsOpen(false)
         setResultsTab('findings')
@@ -216,6 +246,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
           new Notification('İnceleme tamamlandı', { body: `${cfg.title} · ${n} bulgu` })
         setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
       } catch (e) {
+        if (sequence !== reviewSequence.current) return
         if (e instanceof ApiError && e.kind === 'aborted') return
         if (e instanceof ApiError && e.issues.length) {
           const mapped = mapServerIssues(e.issues, cfg.tables.map((t) => t.key))
@@ -225,7 +256,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
         }
         toast.error('İnceleme çalışmadı', { description: errorMessage(e) })
       } finally {
-        setRunning(null)
+        if (sequence === reviewSequence.current) { activeReview.current = null; setRunning(null) }
       }
     },
     [cfg, module, notifyOnFinish, setResult],
@@ -240,7 +271,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
         try {
           const prev = module === 'procurement' ? await endpoints.importPreview(f) : await endpoints.module.importPreview(cfg.moduleId!, f)
           loadInput(prev.input, { kind: 'file', label: f.name }, { title: f.name.replace(/\.(xlsx|json)$/i, '') })
-          setImportWarnings([...(prev.warnings ?? []), ...(prev.notices ?? [])])
+          setImportWarnings([...(prev.warnings ?? []), ...(prev.notices ?? [])].map(formatImportIssue))
           const total = prev.counts ? Object.values(prev.counts).reduce((a, b) => a + b, 0) : undefined
           toast.success('Dosya okundu', {
             description: `${f.name}${total !== undefined ? ` · ${total} kayıt` : ''}. Kontrol edip incelemeyi başlatın.`,
@@ -266,6 +297,10 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
     ;['example', 'new', 'upload', 'saved'].forEach((k) => p.delete(k))
     setParams(p, { replace: true })
     if (isNew) guard(() => {
+      cancelReview()
+      activeRationale.current?.abort()
+      draftGeneration.current++
+      setDraft(null)
       reset(module)
       clearDraft(module)
       setInputsOpen(true)
@@ -296,7 +331,13 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
   useEffect(() => {
     const cur = useWorkspace.getState().modules[module]
     if (cur.result || Object.values(cur.tables).some((t) => t.length)) return
-    readDraft(module).then((d) => d && setDraft(d))
+    const generation = draftGeneration.current
+    let live = true
+    readDraft(module).then((d) => {
+      const current = useWorkspace.getState().modules[module]
+      if (live && generation === draftGeneration.current && !current.result && !Object.values(current.tables).some((t) => t.length)) setDraft(d)
+    })
+    return () => { live = false }
   }, [module])
   useEffect(() => {
     const t = setTimeout(() => {
@@ -372,6 +413,12 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
         actor,
         ...hashesOf(st.result),
       })
+      if (useWorkspace.getState().modules[module].result !== st.result) {
+        invalidateCases()
+        announceCasesChanged(r.case.id)
+        toast.success('Önceki inceleme kaydedildi.', { action: { label: 'Kaydı aç', onClick: () => nav(`/dosyalar/${r.case.id}`) } })
+        return
+      }
       patch(module, { savedCaseId: r.case.id, savedAt: Date.now(), title })
       clearDraft(module)
       touchRecent({ id: r.case.id, title })
@@ -401,21 +448,28 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
 
   const callRationale = async (key: string, fn: (signal: AbortSignal) => Promise<AnalysisResult>, label: string) => {
     const ctrl = new AbortController()
+    activeRationale.current?.abort()
+    activeRationale.current = ctrl
     setBusyRationale({ key, at: Date.now(), ctrl })
     const prevTitle = document.title
     document.title = `⏳ ${label} · Cerno`
     try {
       const r = await fn(ctrl.signal)
+      if (activeRationale.current !== ctrl || useWorkspace.getState().modules[module].result !== st.result) return
       patchResult(module, r)
       if (document.hidden && notifyOnFinish && 'Notification' in window && Notification.permission === 'granted') new Notification(label, { body: 'Taslak hazır.' })
     } catch (e) {
+      if (activeRationale.current !== ctrl || useWorkspace.getState().modules[module].result !== st.result) return
       if (e instanceof ApiError && e.kind === 'aborted') toast('İşlem bu ekranda iptal edildi')
       else if (e instanceof ApiError && e.kind === 'busy') toast.error('Model meşgul', { description: 'Başka bir istek işleniyor. Birkaç saniye sonra yeniden deneyin.' })
       else if (e instanceof ApiError && e.kind === 'too_large') toast.error('Bu inceleme için model bütçesi doldu', { description: 'Kalan bulgular kaynaklı gerekçeyle gösterilir.' })
       else toast.error('Açıklama yazılamadı', { description: errorMessage(e) })
     } finally {
-      document.title = prevTitle
-      setBusyRationale(null)
+      if (activeRationale.current === ctrl) {
+        activeRationale.current = null
+        document.title = prevTitle
+        setBusyRationale(null)
+      }
     }
   }
   const handlers: RationaleHandlers = {
@@ -611,7 +665,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
                   variant="primary"
                   icon={<History />}
                   onClick={() => {
-                    patch(module, { tables: draft.tables, context: draft.context, flags: draft.flags, note: draft.note, title: draft.title, source: { kind: 'draft', label: fmt.dateTime(new Date(draft.savedAt).toISOString()) }, dirty: true })
+                    patch(module, { tables: draft.tables, context: draft.context, flags: draft.flags, note: draft.note, title: draft.title, provider: draft.provider ?? 'template', process: { ...emptyModule().process, ...draft.process }, source: { kind: 'draft', label: fmt.dateTime(new Date(draft.savedAt).toISOString()) }, dirty: true })
                     setDraft(null)
                     toast.success('Taslak geri yüklendi', { action: { label: 'İncelemeyi başlat', onClick: () => runReview() } })
                   }}
@@ -887,7 +941,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
         open={!!confirmReplace}
         onOpenChange={(o) => !o && setConfirmReplace(null)}
         title="Kaydedilmemiş çalışma var"
-        description="Yeni kaynak açılırsa mevcut çalışma bu ekrandan kalkar. Taslak olarak saklanmaya devam eder."
+        description="Yeni kaynak açılırsa mevcut çalışma bu ekrandan kaldırılır. Korumak için önce inceleyip kaydedin veya girdileri JSON olarak indirin."
         size="sm"
         footer={
           <>

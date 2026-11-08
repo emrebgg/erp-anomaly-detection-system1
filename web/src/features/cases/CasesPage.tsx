@@ -302,7 +302,7 @@ export default function CasesPage() {
             options={[{ value: 'all', label: 'Tümü', count: totalAll }, ...caseStatusOrder.map((s) => ({ value: s, label: caseStatus[s], count: counts?.[s] }))]}
           />
         )}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex min-w-0 flex-wrap items-center gap-2">
           <Menu>
             <MenuTrigger asChild>
               <Button size="sm" variant="ghost" icon={<Bookmark />}>Görünümler</Button>

@@ -130,11 +130,11 @@ function WeeklyTrend() {
       <div className="px-5 pb-5 pt-6">
         <div className="flex h-28 items-end gap-2" role="img" aria-label="Haftalık kayıt hareketi grafiği">
           {weeks.map((w, i) => (
-            <div key={i} className="group flex flex-1 flex-col items-center gap-1.5">
-              <div className="relative flex w-full flex-1 flex-col justify-end">
+            <div key={i} className="group flex h-full min-w-0 flex-1 flex-col items-center gap-1.5" title={`${w.saved} yeni · ${w.updated} güncelleme`}>
+              <div className="relative flex min-h-0 w-full flex-1 flex-col justify-end">
                 <div className="w-full rounded-t-[3px] bg-brass/30 transition-all duration-500" style={{ height: `${(w.updated / max) * 100}%` }} />
                 <div className="w-full rounded-t-[3px] bg-brass transition-all duration-500" style={{ height: `${(w.saved / max) * 100}%` }} />
-                <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-1.5 py-0.5 text-[0.625rem] font-semibold text-bg opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="sr-only">
                   {w.saved} yeni · {w.updated} güncelleme
                 </span>
               </div>

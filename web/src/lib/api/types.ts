@@ -1,3 +1,5 @@
+import type { ApiIssue } from './client'
+
 export type Scope = 'included' | 'exempt' | 'unknown'
 export type InstitutionType = 'public_hospital' | 'private_hospital' | 'public_entity' | 'private_company' | 'unknown'
 export type DataOrigin = 'synthetic_demo' | 'synthetic_model_evidence' | 'user_supplied'
@@ -407,7 +409,7 @@ export interface ImportPreview<T = ReviewRequest> {
   input: T
   input_sha256?: string
   counts?: Record<string, number>
-  warnings?: string[]
+  warnings?: (string | ApiIssue)[]
   warning_count?: number
   notices?: string[]
 }

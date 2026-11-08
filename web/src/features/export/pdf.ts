@@ -67,17 +67,18 @@ function kvTable(rows: [string, string][], widths: any = [150, '*']): Content {
 function findingBlock(m: ReportModel, f: ReportModel['findings'][number], i: number, cards: boolean): Content[] {
   const st = findingStatus[f.status]
   const ls = f.legalState ? legalState[f.legalState] : null
-  const out: Content[] = [
-    {
+  const out: Content[] = [{
+    unbreakable: true,
+    pageBreak: cards && i > 0 ? 'before' : undefined,
+    stack: [{
       text: `${f.id} · ${f.title}`,
       style: 'h2',
       tocItem: !cards,
-      pageBreak: cards && i > 0 ? 'before' : undefined,
       id: `f-${i}`,
     } as Content,
     { text: [pill(st?.label ?? labelFor.status(f.status), st?.tone ?? 'neutral'), ls ? '   ' : '', ls ? pill(ls.label, ls.tone) : ''] as any, margin: [0, 0, 0, 6] },
-    { text: f.statement ?? f.observation, margin: [0, 0, 0, 8], lineHeight: 1.35 },
-  ]
+    { text: f.statement ?? f.observation, margin: [0, 0, 0, 8], lineHeight: 1.35 }],
+  }]
   if (m.recordsOnly) return out
   if (f.facts.length)
     out.push(eyebrow('Hesaplanan olgular'), {
@@ -97,7 +98,7 @@ function findingBlock(m: ReportModel, f: ReportModel['findings'][number], i: num
     for (const a of f.arguments) {
       const lsA = legalState[a.state]
       const draft = latestModelRationale(m.result, f.section, f.id, a.id)
-      const draftText = draft?.mode === 'llm_draft' ? rationaleText(draft) : null
+      const draftText = draft?.mode === 'llm_draft' ? rationaleText(draft, a) : null
       out.push({
         table: {
           widths: ['*'],
@@ -187,6 +188,21 @@ export async function renderPdf(m: ReportModel, template: TemplateId, sections: 
       content.push({ text: 'Bulgular', style: 'h1', tocItem: true, pageBreak: 'before' } as Content)
       if (!m.findings.length) content.push({ text: 'Seçili kontrollerde inceleme adayı oluşmadı.', color: C.muted })
       m.findings.forEach((f, i) => content.push(...findingBlock(m, f, i, false)))
+    }
+    if (sections.has('findings') && m.result.process_review) {
+      const process = m.result.process_review
+      content.push({ text: 'Süreç ve ML incelemesi', style: 'h1', tocItem: true, pageBreak: 'before' } as Content,
+        { text: `${process.processes.length} süreç · ${process.findings.length} süreç bulgusu`, margin: [0, 0, 0, 10] })
+      for (const finding of process.findings) {
+        const attempt = latestRag(m.result, finding.id, true)
+        const text = attempt?.status === 'llm_draft' ? rationaleText(attempt) : null
+        content.push({ unbreakable: true, stack: [
+          { text: finding.title, style: 'h2' },
+          { text: `${finding.process_id} · ${findingStatus[finding.status]?.label ?? finding.status}`, color: C.muted, fontSize: 8 },
+          ...(text && !m.recordsOnly ? [{ text, margin: [0, 5, 0, 10] } as Content] : []),
+          ...(attempt?.packet?.reasoning_mode === 'evidence_only' ? [{ text: 'Yalnız süreç olguları açıklanır; hukuki dayanak eşleştirilmedi.', color: C.muted, fontSize: 8 } as Content] : []),
+        ] })
+      }
     }
     if (sections.has('notes') && (m.notes || m.history?.length)) {
       content.push({ text: 'Notlar ve işlem geçmişi', style: 'h1', tocItem: true, pageBreak: 'before' } as Content)

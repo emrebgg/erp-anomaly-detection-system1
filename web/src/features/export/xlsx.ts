@@ -2,6 +2,7 @@ import type { ReportModel } from './model'
 import { inputTables } from './model'
 import { findingStatus, legalState, tableLabel } from '@/lib/labels'
 import { fmt } from '@/lib/format'
+import { rationaleText } from '@/lib/findings'
 
 const FILL: Record<string, string> = { critical: 'FFFCEBE9', serious: 'FFFDEFE4', warning: 'FFFBF3D9', good: 'FFE5F3EA', info: 'FFE7EEF6', neutral: 'FFF1EFEA', brass: 'FFF3ECDF' }
 
@@ -141,6 +142,39 @@ export async function renderXlsx(m: ReportModel): Promise<Blob> {
     ws.columns = keys.map((key) => ({ header: key, key, width: Math.min(40, Math.max(12, key.length + 4)) }))
     t.rows.forEach((r) => ws.addRow(Object.fromEntries(keys.map((key) => [key, typeof r[key] === 'object' && r[key] !== null ? JSON.stringify(r[key]) : (r[key] as any)]))))
     styleHeader(ws)
+  }
+
+  if (m.result.process_review) {
+    const ws = wb.addWorksheet('Süreç bulguları')
+    ws.columns = [{ header: 'Süreç', key: 'process', width: 24 }, { header: 'Bulgu', key: 'finding', width: 24 }, { header: 'Başlık', key: 'title', width: 50 }, { header: 'Durum', key: 'status', width: 24 }]
+    for (const finding of m.result.process_review.findings) ws.addRow({ process: finding.process_id, finding: finding.id, title: finding.title, status: findingStatus[finding.status]?.label ?? finding.status }).alignment = { wrapText: true, vertical: 'top' }
+    styleHeader(ws)
+  }
+  if (!m.recordsOnly) {
+    const groups: [string, Record<string, any>[]][] = [
+      ['Model gerekçesi', m.result.model_rationales?.attempts ?? []],
+      ['RAG açıklaması', m.result.rag_rationales?.attempts ?? []],
+      ['Süreç açıklaması', m.result.process_rag_rationales?.attempts ?? []],
+    ]
+    if (groups.some(([, attempts]) => attempts.length)) {
+      const ws = wb.addWorksheet('Açıklamalar')
+      ws.columns = [
+        { header: 'Tür', key: 'type', width: 22 }, { header: 'Alan', key: 'section', width: 16 },
+        { header: 'Bulgu', key: 'finding', width: 22 }, { header: 'Dayanak', key: 'argument', width: 24 },
+        { header: 'Durum', key: 'status', width: 30 }, { header: 'Açıklama', key: 'text', width: 100 },
+        { header: 'Tanılama', key: 'failure', width: 28 }, { header: 'Oluşturma', key: 'at', width: 24 },
+      ]
+      for (const [type, attempts] of groups) for (const attempt of attempts) {
+        const finding = m.findings.find(f => f.id === attempt.finding_id && (!attempt.section || f.section === attempt.section))
+        const argument = finding?.arguments.find(a => a.id === attempt.argument_id)
+        const state = attempt.mode ?? attempt.status
+        ws.addRow({ type, section: attempt.section ?? (type === 'Süreç açıklaması' ? 'process' : 'main'), finding: attempt.finding_id,
+          argument: attempt.argument_id ?? '', status: state === 'llm_draft' ? 'Model taslağı' : state === 'fallback' ? 'Kaynaklı gerekçe korundu' : state === 'rejected' ? 'Model yanıtı reddedildi' : state === 'abstained' ? 'Model çekimser kaldı' : 'Model kullanılamadı',
+          text: rationaleText(attempt, argument) ?? '', failure: attempt.failure_code ?? '', at: attempt.generated_at ?? '',
+        }).alignment = { wrapText: true, vertical: 'top' }
+      }
+      styleHeader(ws)
+    }
   }
 
   const buf = await wb.xlsx.writeBuffer()

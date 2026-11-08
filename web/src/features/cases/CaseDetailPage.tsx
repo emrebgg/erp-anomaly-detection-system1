@@ -49,6 +49,7 @@ import { Badge, Card, CardHeader, Disclaimer, EmptyState, Notice, Stat, Textarea
 import { Button } from '@/components/ui/button'
 import { Dialog, Menu, MenuContent, MenuItem, MenuLabel, MenuSep, MenuTrigger, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/overlay'
 import { ChecksTable, FindingsWorkspace } from '@/features/shared/Findings'
+import { ProcessPanel } from '@/features/review/ProcessPanel'
 
 type SaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'error'
 
@@ -407,6 +408,7 @@ export default function CaseDetailPage() {
                 </div>
               </Tabs>
             </Card>
+            {c.snapshot.result.process_review && <ProcessPanel result={c.snapshot.result} readOnly />}
             <Disclaimer />
           </div>
           <aside className="space-y-6">

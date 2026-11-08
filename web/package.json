@@ -12,6 +12,10 @@
     "test": "vitest run",
     "format": "prettier --write src",
     "e2e": "node scripts/smoke.mjs",
+    "e2e:readiness": "node scripts/readiness.mjs",
+    "e2e:layout": "node scripts/readiness.mjs --layout",
+    "e2e:contracts": "node scripts/contracts.mjs",
+    "e2e:scale": "node scripts/scale.mjs",
     "licenses": "node scripts/release.mjs"
   },
   "dependencies": {
@@ -66,5 +70,10 @@
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6",
     "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
   }
 }
