@@ -1,8 +1,18 @@
 # Web arayüzü
 
+## Son kullanıcı uygulamasını açma
+
+Depo kökündeki **Baslat.cmd** dosyasını açın. Satın alma inceleme masası tarayıcıda **http://127.0.0.1:8780/** adresinde açılır. Giriş hesabı veya şifre gerekmez; bu sürüm aynı bilgisayarda kullanılır. Kapatmak için **Durdur.cmd** dosyasını kullanın. Tarayıcıyı kapatmak uygulamayı durdurmaz.
+
+İlk kullanımda **Örnekle dene** ile akışı görün veya **Dosyamı incele** ile Excel/JSON dosyanızı yükleyin. Sonuç ekranındaki **İncelemeyi kaydet** düğmesiyle dosyayı saklayın. Notlar ve raporlar **Kayıtlı dosyalar**, yedekleme ise **Yardım ve yedek** bölümündedir. Yazılı LLM açıklamaları ayrıca yerel Ollama modeli gerektirir; dosya kontrolü ve kayıt işlemleri modelsiz çalışır.
+
+Kaynak koddan geliştirme yapıyorsanız arayüzü `web/` içinde `npm run build` ile derleyin, ardından uygulamayı yeniden başlatın. `Baslat.cmd`, Windows paketinde `runtime/python.exe`, bu depoda `.venv/Scripts/python.exe` kullanır.
+
+## Araştırma arayüzü
+
 Muhasebe fişleri, gerçek satın alma logu ve ayrı gerçek satış siparişi analizi için React arayüzü. Veriyi depo kökündeki `ledger_api/` FastAPI katmanından alır. Mimari, tasarım kararları ve açık işler: [../GELISTIRICI_NOTLARI.md](../GELISTIRICI_NOTLARI.md).
 
-## Çalıştırma
+### Çalıştırma
 
 Tek süreç (derlenmiş arayüz + API), depo kökünden:
 

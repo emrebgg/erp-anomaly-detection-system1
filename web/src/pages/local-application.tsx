@@ -5,14 +5,16 @@ import { ReviewProgress } from '@/components/review-progress'
 import { commonFindings, getProcessReview } from '@/lib/process-review'
 import { ModelRationalePanel } from '@/components/model-rationale-panel'
 import { RagRationalePanel } from '@/components/rag-rationale-panel'
-import { THESIS_TITLE } from '@/lib/thesis'
+import { LocalShell } from '@/components/layout/local-shell'
+import { LocalHome } from '@/pages/local-home'
+import { CaseRows } from '@/components/local-case-list'
 import { LEGACY_STATE_NOTICE, mayHaveDefaultedStates } from '@/lib/local-state-origin'
 import { PaymentReviewPage } from '@/pages/payment-review'
 import { PaymentResults } from '@/components/payment-results'
 import { getPaymentReview } from '@/lib/payment-review'
 import { lazy, Suspense, useDeferredValue, useEffect, useRef, useState } from 'react'
-import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArchiveRestore, ArrowRight, Download, FilePlus2, FileSearch, FolderOpen, HelpCircle, Home, Moon, Printer, Scale, Sun, Trash2 } from 'lucide-react'
+import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ArchiveRestore, Download, FilePlus2, Printer, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Loadable } from '@/components/primitives'
@@ -32,50 +34,14 @@ import { BudgetReviewPage } from '@/pages/budget-review'
 import { LocalReviewExport } from '@/components/local-review-export'
 import { BudgetResults } from '@/components/budget-results'
 import { getBudgetReview } from '@/lib/budget-review'
-import { CASE_STATUS, clearLocalDraft, forgetDeletedDraft, getLocalDraft, isCaseDetail, isCaseList, jsonRequest, localRequest, uuid, type CaseDetail, type CaseList, type CaseStatus, type LocalHealth } from '@/lib/local-workspace'
+import { CASE_STATUS, clearLocalDraft, forgetDeletedDraft, isCaseDetail, isCaseList, jsonRequest, localRequest, uuid, type CaseDetail, type CaseStatus, type LocalHealth } from '@/lib/local-workspace'
 
 const LocalReviewPage = lazy(() => import('@/pages/local-review').then(m => ({ default: m.LocalReviewPage })))
 const LocalReviewComparisonPage = lazy(() => import('@/pages/local-review-comparison').then(m => ({ default: m.LocalReviewComparisonPage })))
 
 const dateText = (value: string) => new Date(value).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })
-const nav = [{ to: '/', text: 'Başlangıç', Icon: Home }, { to: '/satin-alma-inceleme', text: 'İnceleme', Icon: FileSearch }, { to: '/ihale-inceleme', text: 'İhale süreci', Icon: FileSearch }, { to: '/sozlesme-inceleme', text: 'Sözleşme uygulaması', Icon: FileSearch }, { to: '/odeme-mutabakat', text: 'Banka / ERP mutabakatı', Icon: FileSearch }, { to: '/yillik-alim-siniri', text: 'Yıllık alım sınırı', Icon: FileSearch }, { to: '/dosyalar', text: 'Kayıtlı dosyalar', Icon: FolderOpen }, { to: '/degerlendirme', text: 'İnsan değerlendirmesi', Icon: FileSearch }, { to: '/mevzuat', text: 'Mevzuat kaynakları', Icon: Scale }, { to: '/yardim', text: 'Yardım ve yedek', Icon: HelpCircle }]
 function Status({ value }: { value: CaseStatus }) { return <Badge variant="outline" className={value === 'awaiting_documents' ? 'border-amber-300 text-amber-800 dark:text-amber-300' : value === 'closed' ? 'text-muted-foreground' : ''}>{CASE_STATUS[value]}</Badge> }
 function NewLink({ children = 'Yeni inceleme' }: { children?: string }) { return <Link to="/satin-alma-inceleme" onClick={e => { if (!clearLocalDraft()) e.preventDefault() }}><FilePlus2 />{children}</Link> }
-function LocalShell() {
-  const { theme, toggleTheme } = useApp()
-  useEffect(() => { document.title = THESIS_TITLE }, [])
-  return <div className="local-shell min-h-screen bg-background text-foreground">
-    <header className="sticky top-0 z-30 border-b bg-background/95 px-4 backdrop-blur sm:px-7"><div className="mx-auto flex h-16 max-w-[1480px] items-center justify-between gap-3"><Link to="/" className="flex items-center gap-3 font-semibold tracking-tight"><span className="rounded-lg bg-teal-900 p-2 text-white"><FileSearch className="size-5" /></span>Satın alma incelemesi</Link><div className="flex items-center gap-3"><span className="hidden text-xs text-muted-foreground sm:block">Tek bilgisayarda yerel kullanım</span><Button variant="ghost" size="icon" aria-label={theme === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'} onClick={toggleTheme}>{theme === 'dark' ? <Sun /> : <Moon />}</Button></div></div></header>
-    <div className="mx-auto grid max-w-[1480px] md:grid-cols-[220px_minmax(0,1fr)]"><aside className="min-w-0 border-b p-3 md:min-h-[calc(100vh-64px)] md:border-r md:border-b-0 md:p-5"><nav aria-label="Ana menü" className="flex gap-1 overflow-x-auto md:sticky md:top-24 md:flex-col">{nav.map(({ to, text, Icon }) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm ${isActive ? 'bg-teal-50 font-semibold text-teal-950 dark:bg-teal-950 dark:text-teal-100' : 'text-muted-foreground hover:bg-muted'}`}><Icon className="size-4" />{text}</NavLink>)}</nav></aside><main id="main-content" className="min-w-0 p-4 pb-12 sm:p-7 lg:p-9"><Outlet /></main></div>
-  </div>
-}
-
-function CaseRows({ data }: { data: CaseList }) {
-  return <div className="divide-y rounded-xl border bg-card">{data.items.map(c => <Link key={c.id} to={`/dosyalar/${c.id}`} className="flex flex-wrap items-center justify-between gap-3 p-4 transition-colors hover:bg-muted/40 sm:p-5"><div className="min-w-0"><p className="break-words font-medium">{c.title}</p><p className="mt-1 text-xs text-muted-foreground">{dateText(c.updated_at)}{c.origin === 'backup' ? ' · Yedekten aktarıldı' : ''}</p></div><div className="flex items-center gap-3"><Status value={c.status} /><ArrowRight className="size-4 text-muted-foreground" /></div></Link>)}</div>
-}
-function LocalHome() {
-  const state = useApi<unknown>('/api/operator/cases?limit=5')
-  const health = useApi<LocalHealth>('/api/operator/health')
-  const checked = { ...state, data: isCaseList(state.data) ? state.data : undefined, error: state.error ?? (state.data && !isCaseList(state.data) ? new Error('Dosya listesi okunamadı.') : undefined) }
-  const draft = getLocalDraft()
-  return <div className="mx-auto max-w-5xl space-y-8" data-testid="local-home">
-    <section className="rounded-2xl border bg-card p-6 sm:p-8"><p className="text-xs font-semibold tracking-widest text-teal-800 uppercase dark:text-teal-300">{THESIS_TITLE}</p><h1 className="local-display mt-4 max-w-2xl text-3xl leading-tight sm:text-4xl">Kayıtları yükleyin.<br />Bulguları belgeleriyle inceleyin.</h1><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">Sipariş, fatura, ödeme ve kabul kayıtlarını birlikte kontrol edin. İncelemeyi kaydedin, eksik belgeleri ve sonraki adımları tek dosyada takip edin.</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="bg-teal-800 text-white hover:bg-teal-900"><Link to="/satin-alma-inceleme"><FileSearch />{draft ? 'İncelemeye devam et' : 'Dosyamı incele'}</Link></Button><Button asChild variant="outline"><Link to="/satin-alma-inceleme?example=line_signals" onClick={e => { if (!clearLocalDraft()) e.preventDefault() }}>Örnekle dene</Link></Button></div><div className="mt-7 grid gap-3 border-t pt-5 text-sm sm:grid-cols-3">{['Dosyanızı hazırlayın', 'Bulguları ve dayanakları görün', 'Kaydedip takibe alın'].map((s, i) => <div key={s} className="flex items-center gap-2"><span className="flex size-6 items-center justify-center rounded-full border text-xs text-teal-800 dark:text-teal-300">{i+1}</span>{s}</div>)}</div></section>
-    {health.data?.sources.ready === false && <div role="alert" className="rounded-xl border border-amber-300 p-4 text-sm">Mevzuat dosyaları doğrulanamadı. İnceleme yapmadan önce <Link to="/yardim" className="underline">kurulum durumunu kontrol edin.</Link></div>}
-    <section aria-labelledby="first-review-title" className="space-y-4 rounded-xl border p-5 sm:p-6" data-testid="first-review-guide">
-      <h2 id="first-review-title" className="text-lg font-semibold">İlk incelemeniz için</h2>
-      <ol className="list-decimal space-y-3 pl-5 text-sm leading-7">
-        <li><a href="/api/procurement-legal/templates/blank" className="font-medium underline underline-offset-4">Boş Excel şablonunu indirin</a>. ERP kayıtlarını ve aralarındaki kimlik bağlantılarını aktarın; kurum kapsamını ve gerçek işlem tarihlerini belirtin.</li>
-        <li><Link to="/satin-alma-inceleme" className="font-medium underline underline-offset-4">Dosyanızı yükleyip incelemeyi başlatın</Link>. Kural bulgularını görün. Süreç ve ML incelemesinde sıraları, tekrarları ve beklemeleri inceleyin; ML için ayrı geçmiş dosyası ve kalibrasyon başlangıcı gerekir.</li>
-        <li>Bulguya ait kaynaklı LLM açıklamasını isteyin. İlgili mevzuat kurum, işlem ve tarih koşullarıyla getirilir. Yazılı açıklama için <Link to="/yardim#yerel-model" className="font-medium underline underline-offset-4">yerel modelin kurulu ve açık olması</Link> gerekir; kayıt ve süreç hesapları modelsiz çalışır.</li>
-        <li>İncelemeyi kaydedin. Kayıtlı dosyadan rapor alın; <Link to="/yardim" className="font-medium underline underline-offset-4">Yardım ve yedek</Link> bölümünden yedeğinizi indirin. Kaydedilmemiş çalışma sayfa yenilendiğinde kaybolur.</li>
-      </ol>
-      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground">Mevzuat yalnız doğrulanmış seçili hükümler ve tarih aralıklarıyla kullanılır. Kaynak dosyasının okunabilmesi güncellik onayı değildir. İşlem tarihi doğrulanmış aralığın dışındaysa hukuki dayanak tamamlanmış sayılmaz. <Link to="/mevzuat" className="font-medium underline underline-offset-4">Hükümlerin tarih ve kapsam sınırlarını görün.</Link> Bulgular inceleme adayıdır; anomali tek başına mevzuat ihlali sayılmaz.</p>
-    </section>
-    <section><div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-semibold">Son incelemeler</h2><Link to="/dosyalar" className="text-sm underline underline-offset-4">Tümünü gör</Link></div><Loadable state={checked} rows={3}>{data => data.items.length ? <CaseRows data={data} /> : <div className="rounded-xl border border-dashed p-7 text-sm text-muted-foreground">Henüz kaydedilmiş inceleme yok. Bir dosyayı inceledikten sonra “İncelemeyi kaydet” düğmesini kullanın.</div>}</Loadable></section>
-    <p className="max-w-3xl text-xs leading-6 text-muted-foreground">Bu uygulama inceleme adaylarını ve eksik kanıtları gösterir; kesin hukuki karar vermez. Dosyalar yalnız kaydettiğinizde bu bilgisayarda saklanır. Yerel model isteğe bağlıdır.</p>
-  </div>
-}
-
 function LocalCases() {
   const [query, setQuery] = useState(''); const q = useDeferredValue(query)
   const [status, setStatus] = useState(''); const [offset, setOffset] = useState(0)
