@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import shutil
+from tempfile import TemporaryDirectory
 from typing import Callable
 
 import joblib
 import numpy as np
 import pandas as pd
 import pyarrow.dataset as ds
+
+from anomaly_recognition.integrity import inside, sha256
 
 from .broad_pipeline import score_packet, verify_run
 
@@ -35,6 +39,48 @@ class BroadCaseNotFound(LookupError):
     pass
 
 
+def verify_workspace_run(root: Path, output: Path) -> dict:
+    """Verify a frozen run with the repository's outputs folder on another volume."""
+    root = root.resolve()
+    outputs = (root / "outputs").resolve()
+    if outputs.is_relative_to(root):
+        return verify_run(root, output)
+
+    output = output.resolve()
+    if not output.is_relative_to(outputs):
+        raise ValueError("Recognition run is outside the configured outputs directory")
+    manifest_path = inside(output, "manifest.json")
+    if inside(output, "manifest.sha256").read_text(encoding="utf-8").strip() != sha256(manifest_path):
+        raise ValueError("Recognition manifest hash differs")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    freeze_path = inside(output, "freeze.json")
+    if manifest.get("freeze_sha256") != sha256(freeze_path):
+        raise ValueError("Recognition freeze differs")
+    freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+
+    # Reuse the frozen verifier against regular copies of its declared inputs.
+    # The alternate location is trusted only for data under the outputs root.
+    with TemporaryDirectory(prefix="cerno-recognition-") as temporary:
+        verification_root = Path(temporary)
+        for section in ("code_sha256", "source_sha256"):
+            bindings = freeze.get(section)
+            if not isinstance(bindings, dict) or not bindings:
+                raise ValueError(f"Recognition freeze lacks {section}")
+            for name in bindings:
+                relative = PurePosixPath(name)
+                if (not relative.parts or relative.is_absolute() or relative.as_posix() != name
+                        or ".." in relative.parts or "\\" in name or ":" in name):
+                    raise ValueError("Invalid recognition input path")
+                if section == "source_sha256" and relative.parts[0] == "outputs":
+                    source = inside(outputs, relative.relative_to("outputs").as_posix())
+                else:
+                    source = inside(root, name)
+                target = verification_root.joinpath(*relative.parts)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+        return verify_run(verification_root, output)
+
+
 class BroadReview:
     def __init__(self, root: Path, source_provider: Callable):
         self.root = Path(root)
@@ -44,7 +90,7 @@ class BroadReview:
         self.source_provider = source_provider
         source = source_provider()
         source.assert_unchanged()
-        self.report = verify_run(self.root, self.output)
+        self.report = verify_workspace_run(self.root, self.output)
         self.analysis_manifest = {"analysis_id": self.report["analysis_id"]}
         self.normalized_dir = source.normalized_dir
         if self.report["source_analysis_id"] != source.analysis_manifest["analysis_id"]:

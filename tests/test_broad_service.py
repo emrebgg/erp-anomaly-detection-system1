@@ -1,5 +1,7 @@
+import hashlib
 import json
-from pathlib import Path
+import os
+import subprocess
 from types import SimpleNamespace
 
 import joblib
@@ -7,10 +9,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from anomaly_recognition.integrity import sha256
+from anomaly_recognition.integrity import begin_bundle, bind_files, finish_bundle, sha256
 from procurement.analysis import AFTER, CI, GR, IR, PO
 from procurement.broad_pipeline import LocalPatterns, ReviewCalibration, scored_rows, verify_run, run
-from procurement.broad_service import BroadReview, BroadCaseNotFound
+from procurement.broad_service import BroadReview, BroadCaseNotFound, verify_workspace_run
 
 
 def test_declared_model_digest_is_checked_even_after_output_manifest(tmp_path, monkeypatch):
@@ -33,6 +35,41 @@ def test_partial_run_is_preserved_before_any_fit(tmp_path):
     with pytest.raises(ValueError, match="Preserve incomplete"):
         run(tmp_path, output)
     assert (output / "freeze.json").read_text() == "keep"
+
+
+def test_frozen_run_verifies_relocated_outputs_and_still_checks_source_bytes(tmp_path):
+    root = tmp_path / "workspace"
+    outputs = root / "outputs"
+    outputs.mkdir(parents=True)
+    (root / "inputs.py").write_bytes(b"frozen code")
+    (outputs / "input-data").write_bytes(b"frozen source")
+    run_folder = outputs / "run"
+    model = b"frozen model"
+    freeze = {
+        "version": "test",
+        "code_sha256": bind_files(root, ["inputs.py"]),
+        "source_sha256": bind_files(root, ["outputs/input-data"]),
+        "model_sha256": hashlib.sha256(model).hexdigest(),
+    }
+    begin_bundle(root, run_folder, freeze)
+    (run_folder / "models.joblib").write_bytes(model)
+    expected = finish_bundle(root, run_folder, {
+        "version": "test", "evaluation_kind": "controlled_record_interventions",
+    }, ["models.joblib"])
+
+    relocated = tmp_path / "relocated-outputs"
+    outputs.rename(relocated)
+    if os.name == "nt":
+        subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(outputs), str(relocated)], check=True, capture_output=True)
+    else:
+        outputs.symlink_to(relocated, target_is_directory=True)
+
+    assert verify_workspace_run(root, run_folder) == expected
+    with pytest.raises(ValueError, match="escapes its trusted directory"):
+        verify_run(root, run_folder)
+    (relocated / "input-data").write_bytes(b"changed source")
+    with pytest.raises(ValueError, match="source_sha256 changed"):
+        verify_workspace_run(root, run_folder)
 
 
 def test_full_trace_evaluated_before_preview_and_blind_packet_no_model(tmp_path, monkeypatch):
