@@ -310,7 +310,8 @@ def test_library_api_live_job_download_export_case_and_no_user_records(corpus,tm
     assert client.post('/api/operator/dataset-library/runs',json={'dataset_ids':['test','test']}).status_code==422
 
 
-def test_completed_analysis_and_actual_response_survive_a_new_app_without_generation(corpus,tmp_path,monkeypatch):
+@pytest.mark.parametrize('archived', [False, True], ids=['latest', 'archive'])
+def test_completed_analysis_and_actual_response_survive_a_new_app_without_generation(corpus,tmp_path,monkeypatch,archived):
     import procurement_desktop.app as app_module
     from payables_system2.client import ProviderError
     calls=[]
@@ -331,15 +332,24 @@ def test_completed_analysis_and_actual_response_survive_a_new_app_without_genera
             return {'done':True,'model':explanations.MODEL,'message':{'content':json.dumps({'drafts':[d]})}}
     monkeypatch.setattr(app_module,'local_model_client',Fake)
     folder=tmp_path/'reviews'
-    with TestClient(create_app(folder=folder)) as first:
-        started=first.post('/api/operator/dataset-library/runs',json={'dataset_ids':['test']}).json();identity=started['run_id']
-        prefix='/api/operator/dataset-library/runs/'+identity
-        deadline=time.monotonic()+20
-        while time.monotonic()<deadline:
-            job=first.get(prefix).json()
-            if job['status']!='running':break
+    library = '/api/operator/dataset-library'
+
+    def run(client):
+        response = client.post(library + '/runs', json={'dataset_ids': ['test']})
+        assert response.status_code == 202
+        run_id = response.json()['run_id']
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            job = client.get(library + '/runs/' + run_id).json()
+            if job['status'] != 'running':
+                break
             time.sleep(.03)
-        assert job['status']=='completed' and job['persistence']['state']=='saved'
+        assert job['status'] == 'completed' and job['persistence']['state'] == 'saved'
+        return run_id
+
+    with TestClient(create_app(folder=folder)) as first:
+        identity = run(first)
+        prefix = library + '/runs/' + identity
         report=first.get(prefix+'/datasets/test',params={'status':'review_candidate'}).json();case=report['rows'][0]['case_id']
         receipt=first.post(prefix+'/datasets/test/explain',json={'case_id':case,'analysis_sha256':report['analysis_sha256']}).json()
         assert receipt['state']=='accepted' and len(calls)==1
@@ -348,9 +358,28 @@ def test_completed_analysis_and_actual_response_survive_a_new_app_without_genera
             'case_id':case, 'analysis_sha256':report['analysis_sha256'],
         }).json()
         assert failed['state'] == 'failed' and failed['failure_code'] == 'ConnectError'
+        if archived:
+            damaged_id = run(first)
+            (folder / 'dataset-library' / f'{damaged_id}.json.gz').write_bytes(b'invalid snapshot')
+        current_id = run(first) if archived else identity
     with TestClient(create_app(folder=folder)) as reopened:
-        catalog=reopened.get('/api/operator/dataset-library').json()
-        assert catalog['current_run_id']==identity and catalog['persistence']['state']=='restored'
+        catalog = reopened.get(library).json()
+        assert catalog['current_run_id'] == current_id and catalog['persistence']['state'] == 'restored'
+        if archived:
+            history = reopened.get(library + '/history', params={'offset': 1, 'limit': 2}).json()
+            assert history['total'] == 3 and [item['run_id'] for item in history['runs']] == [damaged_id, identity]
+            assert reopened.get(prefix).status_code == 404
+            assert reopened.post(library + f'/history/{current_id}/open').status_code == 409
+            assert reopened.post(library + f'/history/{identity}/open').json() == {'run_id': identity}
+            assert reopened.get(prefix).json()['archived'] is True
+            assert reopened.get(prefix).json()['datasets'][0]['coverage']['llm']['accepted'] == 1
+            assert reopened.post(library + f'/history/{damaged_id}/open').status_code == 422
+            assert reopened.post(prefix + '/cancel').status_code == 404
+            assert reopened.post(prefix + '/datasets/test/explain', json={
+                'case_id': case, 'analysis_sha256': report['analysis_sha256'],
+            }).status_code == 409
+            assert reopened.get(library).json()['current_run_id'] == current_id
+            assert reopened.get(library + '/performance').json()['run_id'] == current_id
         restored=reopened.get(prefix+'/datasets/test/case',params={'case_id':case}).json()
         assert restored['analysis_sha256']==report['analysis_sha256'] and restored['explanation']==receipt
         assert restored['explanation_current'] is True

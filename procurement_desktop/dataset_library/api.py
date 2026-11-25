@@ -27,6 +27,8 @@ class Runs:
     def __init__(self,storage=None):
         self.lock=threading.Lock(); self.job=None; self.reports={}; self.cancelled=threading.Event(); self.attempts={}
         self.previous_completed = None
+        self.archive = None
+        self.archive_lock = threading.Lock()
         self.cache=None
         self.storage_requested=storage is not None
         self.persistence={'state':'not_saved','reason':'Henüz saklanmış tamamlanmış analiz yok.'}
@@ -105,10 +107,11 @@ class Runs:
 
     def get(self,identity):
         with self.lock:
-            if not self.job or self.job['run_id']!=str(identity): raise HTTPException(404,'Bu çalışma bulunamadı. Yeni analiz başlatın.')
+            job,_,receipts,persistence = self._view_locked(identity)
+            archived = job is not self.job
             datasets=[]
-            for report in self.job['datasets']:
-                attempts=self.attempts.get((str(identity),report['dataset_id']),[])
+            for report in job['datasets']:
+                attempts=receipts.get((str(identity),report['dataset_id']),[])
                 coverage=dict(report['coverage'])
                 if attempts:
                     accepted=sum(a['state']=='accepted' for a in attempts)
@@ -117,9 +120,35 @@ class Runs:
                                      'calls':calls,'accepted':accepted,
                                      'reason':f'{calls} gerçek model çağrısı; {accepted} kaynağa bağlı yazılı taslak. Bütün veri setinin LLM değerlendirmesi değildir.'}
                 datasets.append({**report,'coverage':coverage})
-            previous_id = self.previous_completed[0]['run_id'] if self.previous_completed else None
-            return {**self.job,'datasets':datasets,'persistence':dict(self.persistence),
-                    'previous_completed_run_id':previous_id}
+            previous_id = self.previous_completed[0]['run_id'] if self.previous_completed and not archived else None
+            return {**job,'datasets':datasets,'persistence':dict(persistence),
+                    'previous_completed_run_id':previous_id,'archived':archived}
+
+    def _view_locked(self, identity):
+        if self.job and self.job['run_id'] == str(identity):
+            return self.job, self.reports, self.attempts, self.persistence
+        if self.archive and self.archive[0]['run_id'] == str(identity):
+            return self.archive
+        raise HTTPException(404, 'Bu çalışma bulunamadı. Kayıtlı analizlerden yeniden açabilirsiniz.')
+
+    def open_archive(self, identity):
+        if self.cache is None:
+            raise HTTPException(404, 'Kayıtlı analiz bulunamadı.')
+        # Only one archived run is held in memory, independently of the live job.
+        with self.archive_lock:
+            try:
+                payload = self.cache.read(str(identity))
+                if payload is None:
+                    raise HTTPException(404, 'Kayıtlı analiz bulunamadı.')
+                job, reports, attempts = validate_snapshot(payload)
+            except (OSError, ValueError, KeyError, TypeError, RuntimeError):
+                raise HTTPException(422, 'Kayıtlı analiz mevcut kaynaklar ve motorla doğrulanamadı.') from None
+            with self.lock:
+                if self.job and self.job['run_id'] == job['run_id']:
+                    raise HTTPException(409, 'Bu çalışma güncel analiz olarak açık.')
+                self.archive = (job, reports, attempts, {'state':'archived',
+                    'reason':'Kaydedilmiş bulgular ve yanıtlar görüntüleniyor. Güncel çalışma ayrı olarak korunur.'})
+        return {'run_id': job['run_id']}
 
     def restore_previous(self, identity):
         with self.lock:
@@ -131,14 +160,17 @@ class Runs:
             self.previous_completed = None
             return {'run_id': self.job['run_id']}
 
-    def report(self,identity,dataset):
+    def dataset_snapshot(self,identity,dataset,*,active_only=False):
         with self.lock:
-            if not self.job or self.job['run_id']!=str(identity): raise HTTPException(404,'Bu çalışma bulunamadı.')
-            if self.job['status']!='completed': raise HTTPException(409,'Çalışmanın tamamı bitmeden kısmi sonuç kullanılmaz.')
-            expected_engine=self.job['engine_sha256']; report=self.reports.get(dataset)
+            job,reports,receipts,_ = self._view_locked(identity)
+            if active_only and job is not self.job:
+                raise HTTPException(409, 'Arşivdeki bir analizde yeni model açıklaması yazılamaz.')
+            if job['status']!='completed': raise HTTPException(409,'Çalışmanın tamamı bitmeden kısmi sonuç kullanılmaz.')
+            expected_engine=job['engine_sha256']; report=reports.get(dataset)
+            attempts = list(receipts.get((str(identity),dataset),[]))
         if analysis.identity()!=expected_engine: raise HTTPException(409,'Analiz motoru değişti. Kaynakları yeniden analiz edin.')
         if report is None: raise HTTPException(404,'Bu veri seti çalışmada yok.')
-        return report
+        return report, attempts
 
 
 def validate_snapshot(payload):
@@ -207,6 +239,19 @@ def register(app, model_lock, client_factory,storage=None):
         try: return {**registry.catalog(),'current_run_id':runs.job['run_id'] if runs.job else None,'persistence':dict(runs.persistence)}
         except (OSError,ValueError) as exc: raise HTTPException(503,str(exc)) from None
 
+    @router.get('/history')
+    def history(offset: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=50)):
+        if runs.cache is None:
+            return {'runs': [], 'total': 0, 'offset': offset}
+        try:
+            return runs.cache.history(offset, limit)
+        except (OSError, ValueError, OverflowError):
+            raise HTTPException(503, 'Kayıtlı analizlerin listesi okunamadı.') from None
+
+    @router.post('/history/{identity}/open')
+    def open_history(identity: UUID):
+        return runs.open_archive(identity)
+
     @router.get('/performance')
     def model_performance():
         try:
@@ -215,7 +260,7 @@ def register(app, model_lock, client_factory,storage=None):
                 identity = runs.job['run_id'] if runs.job else None
             job = runs.get(identity) if identity else None
             if job and job['status'] == 'completed':
-                runs.report(identity, job['dataset_ids'][0])  # Current engine guard, no rescoring.
+                runs.dataset_snapshot(identity, job['dataset_ids'][0])  # Current engine guard, no rescoring.
             with runs.lock:
                 if (runs.job['run_id'] if runs.job else None) != identity:
                     raise HTTPException(409, 'Çalışma değişti. Başarım ekranını yenileyin.')
@@ -247,7 +292,7 @@ def register(app, model_lock, client_factory,storage=None):
     @router.get('/performance/cases')
     def performance_cases(run_id: UUID, dataset: str, outcome: Literal['tp','fp','tn','fn'],
                           offset: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=100)):
-        report = runs.report(run_id, dataset)
+        report, _ = runs.dataset_snapshot(run_id, dataset)
         entry = registry.spec(dataset)
         if not report.get('evaluation') or not entry or not entry.get('labels_available'):
             raise HTTPException(422, 'Bu kaynak için etiketli ML değerlendirmesi yok.')
@@ -274,7 +319,7 @@ def register(app, model_lock, client_factory,storage=None):
     def cancel(identity:UUID):
         runs.get(identity)
         with runs.lock:
-            if runs.job['run_id']!=str(identity): raise HTTPException(404,'Çalışma değişti.')
+            if not runs.job or runs.job['run_id']!=str(identity): raise HTTPException(404,'Çalışma değişti.')
             if runs.job['status']=='running': runs.cancelled.set(); runs.job['stage']='cancelling'
         return runs.get(identity)
 
@@ -284,19 +329,19 @@ def register(app, model_lock, client_factory,storage=None):
 
     @router.get('/runs/{identity}/datasets/{dataset}')
     def report(identity:UUID,dataset:str,status:str='all',offset:int=Query(0,ge=0),limit:int=Query(80,ge=1,le=200),q:str=Query('',max_length=120)):
-        result=runs.report(identity,dataset)
+        result,_=runs.dataset_snapshot(identity,dataset)
         rows=[r for r in result['rows'] if (status=='all' or r['status']==status) and
               q.casefold() in (r['case_id']+' '+' '.join(f['title'] for f in r['findings'])).casefold()]
         return {**result,'rows':rows[offset:offset+limit],'total_filtered':len(rows),'offset':offset}
 
     @router.get('/runs/{identity}/datasets/{dataset}/export')
     def export(identity:UUID,dataset:str):
-        result=runs.report(identity,dataset)
-        with runs.lock: attempts=list(runs.attempts.get((str(identity),dataset),[]))
+        result,attempts=runs.dataset_snapshot(identity,dataset)
         return {'analysis':result,'source':registry.spec(dataset),'explanations':attempts}
 
-    def selected(identity,dataset,case_id):
-        report=runs.report(identity,dataset); entry=registry.spec(dataset)
+    def selected(identity,dataset,case_id,*,active_only=False):
+        report,attempts=runs.dataset_snapshot(identity,dataset,active_only=active_only)
+        entry=registry.spec(dataset)
         try:
             cases=registry.load(entry)['cases']
             case=next(c for c in cases if c['id']==case_id)
@@ -312,14 +357,13 @@ def register(app, model_lock, client_factory,storage=None):
             context=[r for c in cases for r in c.get('records',[]) if r['id'] in wanted]
             if {r['id'] for r in context}!=wanted:raise HTTPException(422,'Model bağlamının kaynak kayıtları eksik.')
             case['learning_context_records']=context
-        return report,case,row
+        return report,case,row,attempts
 
     @router.get('/runs/{identity}/datasets/{dataset}/case')
     def detail(identity:UUID,dataset:str,case_id:str=Query(min_length=1,max_length=512)):
-        report,case,row=selected(identity,dataset,case_id)
+        report,case,row,attempts=selected(identity,dataset,case_id)
         value=native.review(case) if case.get('module') else None
-        with runs.lock:
-            attempts=[a for a in runs.attempts.get((str(identity),dataset),[]) if a['case_id']==case_id and a['analysis_sha256']==report['analysis_sha256']]
+        attempts=[a for a in attempts if a['case_id']==case_id and a['analysis_sha256']==report['analysis_sha256']]
         latest = attempts[-1] if attempts else None
         explanation = next((a for a in reversed(attempts) if a['state'] == 'accepted'), latest)
         return {'case':case,'row':row,'analysis_sha256':report['analysis_sha256'],
@@ -329,7 +373,7 @@ def register(app, model_lock, client_factory,storage=None):
 
     @router.post('/runs/{identity}/datasets/{dataset}/explain')
     def explain(identity:UUID,dataset:str,body:ExplanationRequest):
-        report,case,row=selected(identity,dataset,body.case_id)
+        report,case,row,_=selected(identity,dataset,body.case_id,active_only=True)
         if report['analysis_sha256']!=body.analysis_sha256: raise HTTPException(409,'Görüntülenen analiz değişti.')
         if not model_lock.acquire(blocking=False): raise HTTPException(429,'Yerel model başka bir açıklama hazırlıyor.')
         try:

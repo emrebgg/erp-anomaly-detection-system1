@@ -210,6 +210,10 @@ export interface LibraryJob {
   persistence?: { state: string; reason: string }
   previous_completed_run_id?: string | null
 }
+export interface LibraryHistory {
+  runs: { run_id: string; saved_at: string }[]
+  total: number
+}
 export interface LibraryDetail {
   explanation_current?: boolean | null
   explanation?: LibraryExplanation | null
@@ -281,6 +285,9 @@ export const libraryApi = {
       signal,
     }),
   start: (ids: string[]) => api.post<LibraryJob>(`${root}/runs`, { dataset_ids: ids }),
+  history: (offset: number, limit: number, signal?: AbortSignal) =>
+    api.get<LibraryHistory>(`${root}/history`, { query: { offset, limit }, signal }),
+  openHistory: (id: string) => api.post<{ run_id: string }>(`${root}/history/${id}/open`, {}),
   job: (id: string, signal?: AbortSignal) => api.get<LibraryJob>(`${root}/runs/${id}`, { signal }),
   cancel: (id: string) => api.post<LibraryJob>(`${root}/runs/${id}/cancel`, {}),
   restorePrevious: (id: string) => api.post<{ run_id: string }>(`${root}/runs/${id}/restore-previous`, {}),

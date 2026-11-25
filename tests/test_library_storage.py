@@ -32,7 +32,26 @@ def test_changed_payload_with_recomputed_public_digest_is_not_authenticated(tmp_
     envelope['payload']['value']='forged';envelope['payload_sha256']=registry.digest(envelope['payload'])
     latest.write_bytes(gzip.compress(json.dumps(envelope).encode()))
     with pytest.raises(ValueError):cache.read()
+    assert cache.read(first['job']['run_id']) == first
     assert first_path.exists() and latest.exists()  # No fallback or deletion.
+
+
+def test_history_paginates_file_metadata_and_ignores_non_snapshots(tmp_path, monkeypatch):
+    cache = storage.Cache(tmp_path)
+    older, newer = payload('older'), payload('newer')
+    for value, tick in ((older, 1), (newer, 2)):
+        cache.write(value)
+        path = tmp_path / (value['job']['run_id'] + '.json.gz')
+        os.utime(path, ns=(tick * 10**9, tick * 10**9))
+    (tmp_path / (str(uuid4()) + '.json.gz')).mkdir()
+    (tmp_path / 'unrelated.json.gz').write_bytes(b'invalid')
+    monkeypatch.setattr(cache, '_decode', lambda *args: pytest.fail('History must not read archive payloads'))
+    assert cache.history(0, 1) == {
+        'total': 2, 'offset': 0,
+        'runs': [{'run_id': newer['job']['run_id'], 'saved_at': '1970-01-01T00:00:02+00:00'}],
+    }
+    assert cache.history(1, 1)['runs'][0]['run_id'] == older['job']['run_id']
+    assert cache.history(2, 1)['runs'] == []
 
 
 def test_missing_or_wrong_owner_key_cannot_reopen_the_snapshot(tmp_path):
@@ -61,6 +80,8 @@ def test_oversized_saved_content_is_refused_before_json_use(tmp_path,monkeypatch
 def test_invalid_run_id_does_not_escape_the_cache_folder(tmp_path):
     cache=storage.Cache(tmp_path/'saved')
     with pytest.raises(ValueError):cache.write({'job':{'run_id':'../../elsewhere'}})
+    with pytest.raises(ValueError):cache.read('../../elsewhere')
+    assert cache.read(str(uuid4())) is None
     assert not list(tmp_path.rglob('*.json.gz'))
 
 

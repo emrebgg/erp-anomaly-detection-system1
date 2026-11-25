@@ -1,5 +1,6 @@
 """Authenticated, durable local cache for completed dataset-library runs."""
 import gzip
+from datetime import datetime, timezone
 from hashlib import sha256
 import hmac
 from io import BytesIO
@@ -52,9 +53,9 @@ class Cache:
         except Exception:
             raise ValueError('cache write failed') from None
 
-    def read(self) -> dict | None:
+    def read(self, identity: str | None = None) -> dict | None:
         try:
-            return self._read()
+            return self._read(identity)
         except ValueError:
             raise
         except Exception:
@@ -92,12 +93,23 @@ class Cache:
                 except OSError:
                     pass
 
-    def _read(self):
-        latest = self._latest()
-        if latest is None:
+    def _read(self, identity):
+        if identity is None:
+            snapshot = self._latest()
+        else:
+            if SNAPSHOT_NAME.fullmatch(f'{identity}.json.gz') is None:
+                raise ValueError('cache snapshot identity invalid')
+            if not self._folder_exists():
+                return None
+            snapshot = self.folder / f'{identity}.json.gz'
+            try:
+                snapshot.lstat()
+            except FileNotFoundError:
+                return None
+        if snapshot is None:
             return None
         key = self._key(create=False)
-        path, info = self._regular(latest, 'cache snapshot invalid')
+        path, info = self._regular(snapshot, 'cache snapshot invalid')
         if info.st_size > MAX_COMPRESSED_BYTES:
             raise ValueError('cache snapshot too large')
         try:
@@ -108,7 +120,7 @@ class Cache:
         if len(packed) > MAX_COMPRESSED_BYTES:
             raise ValueError('cache snapshot too large')
         payload=self._decode(packed,key)
-        if latest.name!=self._identity(payload)+'.json.gz':
+        if snapshot.name!=self._identity(payload)+'.json.gz':
             raise ValueError('cache snapshot identity mismatch')
         return payload
 
@@ -217,9 +229,9 @@ class Cache:
             raise ValueError('cache folder invalid')
         return True
 
-    def _latest(self):
+    def _snapshots(self):
         if not self._folder_exists():
-            return None
+            return []
         try:
             candidates = []
             with os.scandir(self.folder) as entries:
@@ -227,17 +239,34 @@ class Cache:
                     if SNAPSHOT_NAME.fullmatch(entry.name) is None:
                         continue
                     try:
-                        modified = entry.stat(follow_symlinks=False).st_mtime_ns
+                        info = entry.stat(follow_symlinks=False)
+                    except FileNotFoundError:
+                        continue
                     except OSError:
                         raise ValueError('cache read failed') from None
-                    candidates.append((modified, entry.name))
+                    candidates.append((entry.name, info))
         except FileNotFoundError:
-            return None
+            return []
         except OSError:
             raise ValueError('cache read failed') from None
+        return candidates
+
+    def _latest(self):
+        candidates = self._snapshots()
         if not candidates:
             return None
-        return self.folder / max(candidates)[1]
+        name, _ = max(candidates, key=lambda item: (item[1].st_mtime_ns, item[0]))
+        return self.folder / name
+
+    def history(self, offset, limit):
+        # List file metadata only. Read and verify the signed payload on open.
+        rows = [(name, info) for name, info in self._snapshots() if stat.S_ISREG(info.st_mode)]
+        rows.sort(key=lambda item: (item[1].st_mtime_ns, item[0]), reverse=True)
+        return {'total': len(rows), 'offset': offset, 'runs': [
+            {'run_id': name.removesuffix('.json.gz'),
+             'saved_at': datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat()}
+            for name, info in rows[offset:offset + limit]
+        ]}
 
     def _key(self, create):
         path = self.folder / KEY_NAME

@@ -118,6 +118,12 @@ adayın sayısal karşılaştırmasını ve kaynak kimliklerini inceleyin. Kayna
 kaydı, alan değerleri ve tam girdi de açılabilir. **Bulguları aç** sizi sonuca
 götürür; kaynak tablosunda diğer satırlar için kaydırın.
 
+**Kayıtlı analizler** bölümünde, daha önce tamamlanan çalışmaları son kaydetme
+zamanına göre bulabilir ve **Arşivi aç** ile kaynak kanıtlarını, saklanan model
+gerekçelerini ve ham yanıtları inceleyebilirsiniz. Arşiv, açılırken kaynak
+ve analiz bütünlüğü açısından doğrulanır. **Güncel analize dön** ile
+güncel çalışmanın durumuna ve bulgularına dönersiniz.
+
 Yeni OCEL kaynağında olay geçişleri, yeni NAO kaynağında gerçek tedarikçi
 ödemeleri vardır. Türkiye kontrol girdilerinde mevcut mevzuat kapıları ve
 ayrı geçmişli süreç modeli gösterilir. Yabancı veriye Türk kanunu uygulanmaz.

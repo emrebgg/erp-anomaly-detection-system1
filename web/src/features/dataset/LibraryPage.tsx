@@ -58,7 +58,9 @@ const readable = (value: unknown): string =>
 const percent = (value: string | null | undefined) =>
   value == null ? '—' : `%${fmt.num(Number(value) * 100)}`
 
-function Quality({ report }: { report: LibraryReport }) {
+const historyPageSize = 5
+
+function Quality({ report, archived }: { report: LibraryReport; archived: boolean }) {
   const value = report.evaluation
   if (!value) return null
   const baseline = report.model.baseline?.evaluation
@@ -140,11 +142,13 @@ function Quality({ report }: { report: LibraryReport }) {
             'SAP senaryo klonları ve ortak iş kayıtları birlikte tutuldu.'}
         </p>
       )}
-      <Button asChild size="sm" variant="ghost" className="h-auto min-h-8 max-w-full whitespace-normal py-1.5 text-left">
-        <Link to={`/model-basarimi?kaynak=${encodeURIComponent(report.dataset_id)}`}>
-          Doğruluk, hatalı kararlar ve tüm modeller <ArrowRight />
-        </Link>
-      </Button>
+      {!archived && (
+        <Button asChild size="sm" variant="ghost" className="h-auto min-h-8 max-w-full whitespace-normal py-1.5 text-left">
+          <Link to={`/model-basarimi?kaynak=${encodeURIComponent(report.dataset_id)}`}>
+            Doğruluk, hatalı kararlar ve tüm modeller <ArrowRight />
+          </Link>
+        </Button>
+      )}
     </section>
   )
 }
@@ -204,10 +208,12 @@ function Evidence({
   detail,
   onExplain,
   busy,
+  archived,
 }: {
   detail: LibraryDetail
   onExplain: () => void
   busy: boolean
+  archived: boolean
 }) {
   const candidates = detail.row.findings.filter((f) => f.status === 'review_candidate')
   const explanation = detail.explanation
@@ -329,20 +335,23 @@ function Evidence({
               Model gözlemi, koşullu mevzuat ilişkisini ve incelenecek belgeleri yazar. Hesaplanan kanıtlar ayrıca korunur.
             </p>
           </div>
-          <Button
-            size="sm"
-            icon={<Sparkles />}
-            loading={busy}
-            disabled={!candidates.length || busy}
-            onClick={onExplain}
-          >
-            Yerel modelle açıkla
-          </Button>
+          {!archived && (
+            <Button
+              size="sm"
+              icon={<Sparkles />}
+              loading={busy}
+              disabled={!candidates.length || busy}
+              onClick={onExplain}
+            >
+              Yerel modelle açıkla
+            </Button>
+          )}
         </div>
         {!explanation && (
           <p className="mt-3 text-xs text-muted">
-            Henüz model çağrısı yapılmadı. Yukarıdaki gerekçeler kural ve hesap çıktısıdır. Yerel Ollama
-            gerekir.
+            {archived
+              ? 'Bu kayıt için saklanmış model gerekçesi yok.'
+              : 'Henüz model çağrısı yapılmadı. Yukarıdaki gerekçeler kural ve hesap çıktısıdır. Yerel Ollama gerekir.'}
           </p>
         )}
         {failure && (
@@ -352,7 +361,8 @@ function Evidence({
         )}
         {detail.explanation_current === false && explanation?.state === 'accepted' && (
           <Notice className="mt-3" tone="warning" title="Önceki yazım sürümünden kalan taslak">
-            Bu gerçek yanıt geçmiş kanıttır; güncel yazım ve dayanak denetimleriyle yeniden üretilmedi. Güncel taslak için yerel modelle tekrar açıklayın.
+            Bu gerçek yanıt geçmiş kanıttır; güncel yazım ve dayanak denetimleriyle yeniden üretilmedi.
+            {!archived && ' Güncel taslak için yerel modelle tekrar açıklayın.'}
           </Notice>
         )}
         {explanation?.state === 'accepted' && (
@@ -435,20 +445,33 @@ export default function LibraryPage() {
   const [filter, setFilter] = useState(params.has('kayit') ? 'all' : 'review_candidate')
   const [offset, setOffset] = useState(0)
   const [search, setSearch] = useState(params.get('kayit') ?? '')
+  const [archiveId, setArchiveId] = useState<string | null>(null)
+  const [historyOffset, setHistoryOffset] = useState(0)
+  const archived = archiveId !== null
   const deferredSearch = useDeferredValue(search)
+  const resetRecord = () => {
+    setDataset('')
+    setActive('')
+    setOffset(0)
+    setSearch('')
+  }
+  const history = useQuery({
+    queryKey: ['library-history', historyOffset],
+    queryFn: ({ signal }) => libraryApi.history(historyOffset, historyPageSize, signal),
+    enabled: info.isSuccess,
+    retry: 0,
+  })
   const start = useMutation({
     mutationFn: libraryApi.start,
     onSuccess: (job) => {
       client.setQueryData(['library-run', job.run_id], job)
       void client.invalidateQueries({ queryKey: ['dataset-library'] })
       void client.invalidateQueries({ queryKey: ['library-performance'] })
-      setDataset('')
-      setActive('')
-      setOffset(0)
-      setSearch('')
+      resetRecord()
     },
   })
-  const runId = start.isPending ? null : (start.data?.run_id ?? info.data?.current_run_id)
+  const liveRunId = start.isPending ? null : (start.data?.run_id ?? info.data?.current_run_id)
+  const runId = archiveId ?? liveRunId
   const job = useQuery({
     queryKey: ['library-run', runId],
     queryFn: ({ signal }) => libraryApi.job(runId!, signal),
@@ -469,14 +492,24 @@ export default function LibraryPage() {
       )
       start.reset()
       setSelection(null)
-      setDataset('')
-      setActive('')
-      setOffset(0)
-      setSearch('')
+      resetRecord()
       setFilter('review_candidate')
       void client.invalidateQueries({ queryKey: ['dataset-library'] })
       void client.invalidateQueries({ queryKey: ['library-run', run_id] })
       void client.invalidateQueries({ queryKey: ['library-performance'] })
+    },
+  })
+  const openHistory = useMutation({
+    mutationFn: libraryApi.openHistory,
+    onSuccess: ({ run_id }) => {
+      void client.invalidateQueries({ queryKey: ['library-run', run_id] })
+      void client.invalidateQueries({ queryKey: ['library-report', run_id] })
+      void client.invalidateQueries({ queryKey: ['library-case', run_id] })
+      setArchiveId(run_id)
+      if (archiveId !== run_id) {
+        resetRecord()
+        setFilter('review_candidate')
+      }
     },
   })
   const entries = info.data?.datasets ?? []
@@ -484,11 +517,16 @@ export default function LibraryPage() {
     () => entries.filter((e) => e.available && e.input_file).map((e) => e.id),
     [entries],
   )
-  const selected = selection ?? job.data?.dataset_ids ?? defaults
-  const running = start.isPending || (!job.isError && job.data?.status === 'running')
-  const matching = !selection || JSON.stringify(selection) === JSON.stringify(job.data?.dataset_ids)
+  const selected = (archived ? job.data?.dataset_ids : (selection ?? job.data?.dataset_ids)) ?? defaults
+  const running = !archived && (start.isPending || (!job.isError && job.data?.status === 'running'))
+  const matching = archived || !selection || JSON.stringify(selection) === JSON.stringify(job.data?.dataset_ids)
   const completed =
-    !start.isPending && !start.isError && !job.isError && matching && job.data?.status === 'completed'
+    (archived || (!start.isPending && !start.isError)) && !job.isError && matching && job.data?.status === 'completed'
+  useEffect(() => {
+    if (runId && runId === liveRunId && job.data?.status === 'completed') {
+      void client.invalidateQueries({ queryKey: ['library-history'] })
+    }
+  }, [client, runId, liveRunId, job.data?.status])
   const datasetId = job.data?.datasets.some((d) => d.dataset_id === dataset) ? dataset : job.data?.datasets[0]?.dataset_id || ''
   const report = useQuery({
     queryKey: ['library-report', runId, datasetId, filter, offset, deferredSearch],
@@ -510,6 +548,7 @@ export default function LibraryPage() {
       client.invalidateQueries({ queryKey: ['library-run', target.runId] }),
       client.invalidateQueries({ queryKey: ['library-case', target.runId, target.datasetId, target.caseId] }),
       client.invalidateQueries({ queryKey: ['library-performance'] }),
+      client.invalidateQueries({ queryKey: ['library-history'] }),
     ]),
   })
   const download = useMutation({
@@ -528,6 +567,13 @@ export default function LibraryPage() {
   }
   const explanationForCurrent = explanation.variables?.runId === runId &&
     explanation.variables?.datasetId === datasetId && explanation.variables?.caseId === current?.case_id
+  const returnToLive = () => {
+    setArchiveId(null)
+    setSelection(null)
+    resetRecord()
+    setFilter('review_candidate')
+    openHistory.reset()
+  }
   return (
     <Page wide>
       <PageHeader
@@ -548,6 +594,9 @@ export default function LibraryPage() {
               >
                 Bulguları aç <ArrowRight />
               </Button>
+            )}
+            {archived && (
+              <Button size="sm" onClick={returnToLive} disabled={openHistory.isPending}>Güncel analize dön</Button>
             )}
             <Button asChild variant="ghost">
               <Link to="/tam-veri-analizi">
@@ -573,8 +622,58 @@ export default function LibraryPage() {
             const saved = job.data?.persistence ?? info.data.persistence
             if (!saved || saved.state === 'not_saved') return null
             const warning = ['failed', 'unavailable'].includes(saved.state)
-            return <Notice tone={warning ? 'warning' : 'info'} title={saved.state === 'restored' ? 'Saklanan analiz yeniden açıldı' : saved.state === 'saved' ? 'Analiz bu bilgisayarda saklandı' : 'Analizin saklanma durumu'}>{saved.reason}</Notice>
+            const title = saved.state === 'restored' ? 'Saklanan analiz yeniden açıldı'
+              : saved.state === 'saved' ? 'Analiz bu bilgisayarda saklandı'
+              : saved.state === 'archived' ? 'Arşivdeki analiz açıldı' : 'Analizin saklanma durumu'
+            return <Notice tone={warning ? 'warning' : 'info'} title={title}>{saved.reason}</Notice>
           })()}
+          <Card className="space-y-3 p-4 sm:p-5" role="region" aria-label="Kayıtlı analizler">
+            <div>
+              <h2 className="text-base font-bold text-ink">Kayıtlı analizler</h2>
+              <p className="mt-1 text-xs text-muted">Son kaydetme zamanı. Bir arşivi açınca kaynakları ve kayıtlı kanıtları doğrulanır.</p>
+            </div>
+            {history.isPending && <Skeleton className="h-12" />}
+            {history.isError && (
+              <Notice tone="warning" title="Analiz geçmişi alınamadı"
+                action={<Button size="sm" onClick={() => history.refetch()}>Yeniden dene</Button>}>
+                {errorMessage(history.error)}
+              </Notice>
+            )}
+            {history.data?.total === 0 && <p className="text-sm text-muted">Henüz kayıtlı analiz yok.</p>}
+            {!!history.data?.runs.length && (
+              <ul className="divide-y divide-line border-y border-line">
+                {history.data.runs.map((item) => (
+                  <li key={item.run_id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <time dateTime={item.saved_at} className="text-sm font-semibold text-ink">{fmt.dateTime(item.saved_at)}</time>
+                      <code title={item.run_id} className="font-mono text-xs text-muted">{item.run_id.slice(0, 8)}</code>
+                    </div>
+                    {item.run_id === liveRunId ? (
+                      <Badge>Güncel analiz</Badge>
+                    ) : (
+                      <Button size="sm" aria-label={`${item.run_id === archiveId ? 'Açık arşivi yenile' : 'Arşivi aç'} ${item.run_id.slice(0, 8)}`}
+                        loading={openHistory.isPending && openHistory.variables === item.run_id}
+                        disabled={running || explanation.isPending || restorePrevious.isPending || openHistory.isPending}
+                        onClick={() => openHistory.mutate(item.run_id)}>
+                        {item.run_id === archiveId ? 'Açık arşivi yenile' : 'Arşivi aç'}
+                      </Button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(historyOffset > 0 || (history.data?.total ?? 0) > historyPageSize) && (
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" disabled={historyOffset === 0}
+                  onClick={() => setHistoryOffset(historyOffset - historyPageSize)}>Daha yeni</Button>
+                <Button size="sm" disabled={historyOffset + historyPageSize >= (history.data?.total ?? 0)}
+                  onClick={() => setHistoryOffset(historyOffset + historyPageSize)}>Daha eski</Button>
+              </div>
+            )}
+            {openHistory.isError && (
+              <Notice tone="warning" title="Arşiv açılamadı">{errorMessage(openHistory.error)}</Notice>
+            )}
+          </Card>
           <div className="grid gap-3 sm:grid-cols-3">
             <Card className="p-5">
               <p className="eyebrow">Analiz kaynakları</p>
@@ -608,10 +707,10 @@ export default function LibraryPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" disabled={running} onClick={() => choose(defaults)}>
+                <Button size="sm" disabled={running || archived || openHistory.isPending} onClick={() => choose(defaults)}>
                   Hazır kaynakları seç
                 </Button>
-                <Button size="sm" disabled={running} onClick={() => choose([])}>
+                <Button size="sm" disabled={running || archived || openHistory.isPending} onClick={() => choose([])}>
                   Seçimi temizle
                 </Button>
                 <Button
@@ -619,7 +718,7 @@ export default function LibraryPage() {
                   size="sm"
                   icon={<Play />}
                   loading={start.isPending}
-                  disabled={running || restorePrevious.isPending || explanation.isPending || !selected.length}
+                  disabled={running || archived || openHistory.isPending || restorePrevious.isPending || explanation.isPending || !selected.length}
                   onClick={() => {
                     explanation.reset()
                     start.mutate(selected)
@@ -660,7 +759,7 @@ export default function LibraryPage() {
                               type="checkbox"
                               className="mt-1 accent-brass"
                               checked={selected.includes(source.id)}
-                              disabled={running || !source.available || !source.input_file}
+                              disabled={running || archived || openHistory.isPending || !source.available || !source.input_file}
                               aria-label={`${source.name} seç`}
                               onChange={(e) =>
                                 choose(
@@ -737,7 +836,7 @@ export default function LibraryPage() {
               </table>
             </div>
           </Card>
-          {start.isError && (
+          {!archived && start.isError && (
             <Notice tone="critical" title="Analiz başlatılamadı">
               {errorMessage(start.error)}
             </Notice>
@@ -747,9 +846,15 @@ export default function LibraryPage() {
               tone="critical"
               title="Çalışma durumu alınamadı"
               action={
-                <Button size="sm" onClick={() => job.refetch()}>
-                  Yeniden dene
-                </Button>
+                archiveId ? (
+                  <Button size="sm" loading={openHistory.isPending} onClick={() => openHistory.mutate(archiveId)}>
+                    Arşivi yeniden aç
+                  </Button>
+                ) : (
+                  <Button size="sm" onClick={() => job.refetch()}>
+                    Yeniden dene
+                  </Button>
+                )
               }
             >
               {errorMessage(job.error)}
@@ -813,7 +918,7 @@ export default function LibraryPage() {
               Son tamamlanan analizi aç
             </Button>
           )}
-          {restorePrevious.isError && (
+          {!archived && restorePrevious.isError && (
             <Notice tone="critical" title="Önceki analiz açılamadı">
               {errorMessage(restorePrevious.error)}
             </Notice>
@@ -829,7 +934,7 @@ export default function LibraryPage() {
                 <div>
                   <p className="eyebrow">Tamamlanan kaynaklar · {job.data?.datasets.length}</p>
                   <h2 id="library-results" className="mt-2 text-2xl font-bold text-ink">
-                    Çoklu analiz tamamlandı
+                    {archived ? 'Arşivdeki analiz bulguları' : 'Çoklu analiz tamamlandı'}
                   </h2>
                   <p className="mt-2 text-xs text-muted">
                     Kaynağı değiştirin; her sonuç kendi kayıtları, modeli ve kapsamıyla açılır.
@@ -932,7 +1037,7 @@ export default function LibraryPage() {
                         {report.data.model.supervised_attempt.reason} Etiketsiz sonuç ayrı gösterilir.
                       </Notice>
                     )}
-                    <Quality report={report.data} />
+                    <Quality report={report.data} archived={archived} />
                     <SourceFlow value={report.data.coverage.process} />
                   </Card>
                   <Card className="overflow-hidden">
@@ -1006,7 +1111,8 @@ export default function LibraryPage() {
                           !detail.isError && (
                             <Evidence
                               detail={detail.data}
-                              busy={explanation.isPending}
+                              busy={explanation.isPending || openHistory.isPending}
+                              archived={archived}
                               onExplain={() => {
                                 if (runId && report.data) explanation.mutate({
                                   runId, datasetId, caseId: current.case_id, hash: report.data.analysis_sha256,
@@ -1014,7 +1120,7 @@ export default function LibraryPage() {
                               }}
                             />
                           )}
-                        {explanation.isError && explanationForCurrent && (
+                        {!archived && explanation.isError && explanationForCurrent && (
                           <Notice className="m-4" tone="warning" title="Model çağrısı tamamlanamadı">
                             {errorMessage(explanation.error)}
                           </Notice>
