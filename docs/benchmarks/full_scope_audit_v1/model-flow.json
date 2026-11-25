@@ -1,0 +1,614 @@
+{
+  "run_id": "6326a51c-6fe1-432f-a524-8f4cab48d21d",
+  "status": "completed",
+  "transport": "actual_local_application_http_api",
+  "datasets": [
+    {
+      "analysis_sha256": "2da45da5e9179a56f80b3bc8b94489688d5baa2f21cfed87d9a8b713028dc21c",
+      "counts": {
+        "cases": 18807,
+        "no_signal": 17560,
+        "origin:machine_learning": 1244,
+        "origin:rule": 3,
+        "review_candidate": 1247,
+        "source_records": 18807
+      },
+      "coverage": {
+        "llm": {
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir.",
+          "state": "not_requested"
+        },
+        "ml": {
+          "reason": "Denetimli: öğrenme etiketleri hedef, ayrı doğrulama model/eşik seçimi; değerlendirme etiketi seçime katılmaz.",
+          "state": "trained"
+        },
+        "preparation": {
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı.",
+          "state": "completed"
+        },
+        "process": {
+          "calibrated_edges": 0,
+          "observation_unit": "source_row_not_unique_tender",
+          "precision": "calendar_day_partial_order",
+          "reason": "Olaylar var; karşılaştırılabilir ayrı geçmiş geçişleri yetersiz.",
+          "source_events": 32460,
+          "state": "described_only",
+          "strata": [
+            "country"
+          ],
+          "threshold_is_legal_deadline": false,
+          "transitions": [
+            {
+              "calibration_groups": 0,
+              "from": "İhale çağrısı yayını",
+              "max_days": 666,
+              "min_days": 57,
+              "source_rows": 292,
+              "stratum": [
+                "unknown",
+                "BG"
+              ],
+              "to": "İhale sonuç ilanı"
+            },
+            {
+              "calibration_groups": 0,
+              "from": "İhale çağrısı yayını",
+              "max_days": 1939,
+              "min_days": 5,
+              "source_rows": 4752,
+              "stratum": [
+                "unknown",
+                "ES"
+              ],
+              "to": "İhale sonuç ilanı"
+            },
+            {
+              "calibration_groups": 0,
+              "from": "İhale sonuç ilanı",
+              "max_days": 2,
+              "min_days": 2,
+              "source_rows": 3,
+              "stratum": [
+                "unknown",
+                "FR"
+              ],
+              "to": "İhale çağrısı yayını"
+            },
+            {
+              "calibration_groups": 1,
+              "from": "İhale çağrısı yayını",
+              "max_days": 2359,
+              "min_days": 10,
+              "source_rows": 1265,
+              "stratum": [
+                "unknown",
+                "FR"
+              ],
+              "to": "İhale sonuç ilanı"
+            },
+            {
+              "calibration_groups": 0,
+              "from": "İhale çağrısı yayını",
+              "max_days": 13,
+              "min_days": 1,
+              "source_rows": 3203,
+              "stratum": [
+                "unknown",
+                "HU"
+              ],
+              "to": "İhale sonuç ilanı"
+            },
+            {
+              "calibration_groups": 1,
+              "from": "İhale çağrısı yayını",
+              "max_days": 893,
+              "min_days": 7,
+              "source_rows": 3038,
+              "stratum": [
+                "unknown",
+                "LV"
+              ],
+              "to": "İhale sonuç ilanı"
+            },
+            {
+              "calibration_groups": 0,
+              "from": "İhale çağrısı yayını",
+              "max_days": 1260,
+              "min_days": 22,
+              "source_rows": 420,
+              "stratum": [
+                "unknown",
+                "PT"
+              ],
+              "to": "İhale sonuç ilanı"
+            }
+          ]
+        },
+        "rag": {
+          "reason": "Doğrulanan ülke/yıl için AB rekabet hukuku koşullu bağlamı; işlem tarihindeki uygulanabilirlik ve ihlal ispatı değildir.",
+          "state": "available_on_selected_case"
+        },
+        "rules": {
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller.",
+          "state": "completed"
+        }
+      },
+      "dataset_id": "eu_cartels",
+      "engine_sha256": "429bd757efa6013ca5ca80d33ce2e42ec68506665d6de9d211a31c38aab1ff91",
+      "evaluation": {
+        "average_precision": "0.472170881477",
+        "decision_scope": "machine_learning_only_not_all_rule_and_process_candidates",
+        "f1": "0.57223476298",
+        "false_positive_rate": "0.264917325665",
+        "fn": 21,
+        "fp": 737,
+        "independent_blind_test": false,
+        "labeled_scored_cases": 3310,
+        "negative_support": 2782,
+        "positive_prevalence": "0.159516616314",
+        "positive_support": 528,
+        "precision": "0.407556270096",
+        "predicted_positive": 1244,
+        "recall": "0.960227272727",
+        "scope": "exploratory_source_group_holdout",
+        "target_precision_recall_80_met": false,
+        "tn": 2045,
+        "tp": 507,
+        "turkish_legal_accuracy": null,
+        "unknown_labels_excluded": 0
+      },
+      "input_sha256": "3c7a7cd8f3bff40f25e22f21c6f023ad6bc2028a739f6f9ae1e9d8f3365b9e3b",
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "model": {
+        "baseline": {
+          "calibration_groups_used": 3,
+          "calibration_used": 1793,
+          "cross_dataset_holdout_verified": false,
+          "evaluation": {
+            "average_precision": "0.175870753988",
+            "decision_scope": "machine_learning_only_not_all_rule_and_process_candidates",
+            "f1": "0.246622791825",
+            "false_positive_rate": "0.719985621855",
+            "fn": 172,
+            "fp": 2003,
+            "independent_blind_test": false,
+            "labeled_scored_cases": 3310,
+            "negative_support": 2782,
+            "positive_prevalence": "0.159516616314",
+            "positive_support": 528,
+            "precision": "0.150911403137",
+            "predicted_positive": 2359,
+            "recall": "0.674242424242",
+            "scope": "exploratory_source_group_holdout",
+            "target_precision_recall_80_met": false,
+            "tn": 779,
+            "tp": 356,
+            "turkish_legal_accuracy": null,
+            "unknown_labels_excluded": 0
+          },
+          "feature_names": [
+            "log_abs:lot_bidscount",
+            "missing:lot_bidscount",
+            "log_abs:bid_price",
+            "missing:bid_price",
+            "log_abs:lot_estimatedprice",
+            "missing:lot_estimatedprice",
+            "log_abs:tender_estimatedprice",
+            "missing:tender_estimatedprice",
+            "log_abs:tender_finalprice",
+            "missing:tender_finalprice",
+            "training_frequency:country"
+          ],
+          "group_counts": {
+            "calibration": 3,
+            "evaluation": 2,
+            "train": 6
+          },
+          "labels_used_for_threshold": false,
+          "labels_used_for_training": false,
+          "method": "IsolationForest",
+          "parameters": {
+            "contamination": "auto",
+            "max_samples": 256,
+            "n_estimators": 96,
+            "n_jobs": 1,
+            "random_state": 2209
+          },
+          "partition_group_counts": {
+            "calibration": 3,
+            "evaluation": 2,
+            "train": 6
+          },
+          "raw_training_baselines": {
+            "bid_price": {
+              "median": "346914",
+              "observations": 9395,
+              "p05": "4800",
+              "p95": "58809837"
+            },
+            "lot_bidscount": {
+              "median": "4",
+              "observations": 10286,
+              "p05": "1",
+              "p95": "23"
+            },
+            "lot_estimatedprice": {
+              "median": "34735382.5",
+              "observations": 902,
+              "p05": "14229",
+              "p95": "621718421.2"
+            },
+            "tender_estimatedprice": {
+              "median": "820000",
+              "observations": 6220,
+              "p05": "26415.5",
+              "p95": "22335245.5"
+            },
+            "tender_finalprice": {
+              "median": "919789",
+              "observations": 6717,
+              "p05": "69935",
+              "p95": "25635859"
+            }
+          },
+          "scored_cases": 3310,
+          "source_group_overlap": 0,
+          "split": "connected_buyer_cartel_hash_60_20_20",
+          "split_counts": {
+            "calibration": 1793,
+            "evaluation": 3310,
+            "train": 13704
+          },
+          "split_ids_sha256": "0553be8c7652c1cde132f018ae1e7eb2db65a349d54deaad80d696e032e10ef1",
+          "state": "trained",
+          "temporal_generalization_measured": false,
+          "threshold": "0.516618576466",
+          "train_groups_used": 6,
+          "train_used": 13704,
+          "training_medians": [
+            "1.60943791243",
+            "0",
+            "12.7568350721",
+            "0",
+            "17.3632690935",
+            "1",
+            "13.6170608388",
+            "1",
+            "13.7319006621",
+            "1",
+            "0.573555166375"
+          ],
+          "training_selection": "case_id_hash_bounded_reference",
+          "tree_sha256": "5c746991bf4985642e17583b77bf25099f0bb22056934f4bafb6b5c6adec358a"
+        },
+        "calibration_groups_used": 3,
+        "calibration_used": 1793,
+        "candidate_model_sha256": {
+          "ExtraTrees": "e52e7498fff929a1584482bd7d19d7f01302df3571170f36d431f1dd29e857b2",
+          "HistGradientBoosting": "5824066192a2891188ced4a1efa61e27049d6da5be6200d15ba93add7aec8f6f",
+          "MeanEnsemble": "2e3fa69316813913b6e6d00fbd3100a9cd978c66302f2f507eaf3625f6c492d6",
+          "NormalOnlyIsolationForest": "9511a87fce12e903b2f5a47454cbbddc6ad4a99a5c944a376dcd6e8effc248fd"
+        },
+        "candidates": {
+          "ExtraTrees": {
+            "average_precision": "0.478127011008",
+            "f1": "0.577821011673",
+            "precision": "0.406292749658",
+            "recall": "1",
+            "target_80_met": false,
+            "threshold": "0.27794561041"
+          },
+          "HistGradientBoosting": {
+            "average_precision": "0.480187695558",
+            "f1": "0.643015521064",
+            "precision": "0.479338842975",
+            "recall": "0.976430976431",
+            "target_80_met": false,
+            "threshold": "0.45944089776"
+          },
+          "MeanEnsemble": {
+            "average_precision": "0.515414369575",
+            "f1": "0.629424778761",
+            "precision": "0.468698517298",
+            "recall": "0.957912457912",
+            "target_80_met": false,
+            "threshold": "0.418403352996"
+          },
+          "NormalOnlyIsolationForest": {
+            "average_precision": "0.248292941645",
+            "f1": "0.497695852535",
+            "precision": "0.331288343558",
+            "recall": "1",
+            "target_80_met": false,
+            "threshold": "0.407360271104"
+          }
+        },
+        "cross_dataset_holdout_verified": false,
+        "development_class_counts": {
+          "calibration": {
+            "negative": 1199,
+            "positive": 594
+          },
+          "train": {
+            "negative": 6781,
+            "positive": 6923
+          }
+        },
+        "evaluation_labels_used_for_selection": false,
+        "feature_names": [
+          "bid_price",
+          "bid_to_estimate",
+          "country=BG",
+          "country=ES",
+          "country=FR",
+          "country=HU",
+          "country=PT",
+          "final_to_estimate",
+          "lot_bidscount",
+          "lot_estimatedprice",
+          "reference_count:bidder_id",
+          "reference_count:buyer_id",
+          "relative_amount:bidder_id",
+          "relative_amount:buyer_id",
+          "single_bid",
+          "tender_estimatedprice",
+          "tender_finalprice",
+          "tender_year",
+          "missingindicator_bid_price",
+          "missingindicator_bid_to_estimate",
+          "missingindicator_final_to_estimate",
+          "missingindicator_lot_bidscount",
+          "missingindicator_lot_estimatedprice",
+          "missingindicator_relative_amount:bidder_id",
+          "missingindicator_relative_amount:buyer_id",
+          "missingindicator_tender_estimatedprice",
+          "missingindicator_tender_finalprice"
+        ],
+        "group_counts": {
+          "calibration": 3,
+          "evaluation": 2,
+          "train": 6
+        },
+        "labels_used_for_threshold": true,
+        "labels_used_for_training": true,
+        "method": "HistGradientBoosting",
+        "parameters": {
+          "class_weight": "balanced",
+          "early_stopping": false,
+          "l2_regularization": "3",
+          "learning_rate": "0.06",
+          "max_iter": 160,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 15,
+          "random_state": 2209
+        },
+        "partition_group_counts": {
+          "calibration": 3,
+          "evaluation": 2,
+          "train": 6
+        },
+        "protocol": "validation_joint80_then_F1_AP_v2",
+        "raw_training_baselines": {
+          "bid_price": {
+            "median": "346914",
+            "observations": 9395,
+            "p05": "4800",
+            "p95": "58809837"
+          },
+          "lot_bidscount": {
+            "median": "4",
+            "observations": 10286,
+            "p05": "1",
+            "p95": "23"
+          },
+          "lot_estimatedprice": {
+            "median": "34735382.5",
+            "observations": 902,
+            "p05": "14229",
+            "p95": "621718421.2"
+          },
+          "tender_estimatedprice": {
+            "median": "820000",
+            "observations": 6220,
+            "p05": "26415.5",
+            "p95": "22335245.5"
+          },
+          "tender_finalprice": {
+            "median": "919789",
+            "observations": 6717,
+            "p05": "69935",
+            "p95": "25635859"
+          }
+        },
+        "reference_scope": "training_only_retrospective_not_temporal_prediction",
+        "reference_sha256": "fa8bffa10aa99acd00f88b3f7dfe02af5287dbeaeca53ac58d71ff59b4a6ee55",
+        "score_kind": "uncalibrated_ranking_score",
+        "scored_cases": 3310,
+        "selection": {
+          "average_precision": "0.480187695558",
+          "f1": "0.643015521064",
+          "precision": "0.479338842975",
+          "recall": "0.976430976431",
+          "target_80_met": false,
+          "threshold": "0.45944089776"
+        },
+        "source_group_overlap": 0,
+        "split": "connected_buyer_cartel_hash_60_20_20",
+        "split_counts": {
+          "calibration": 1793,
+          "evaluation": 3310,
+          "train": 13704
+        },
+        "split_ids_sha256": "0553be8c7652c1cde132f018ae1e7eb2db65a349d54deaad80d696e032e10ef1",
+        "state": "trained",
+        "temporal_generalization_measured": false,
+        "threshold": "0.45944089776",
+        "threshold_operator": ">=",
+        "train_groups_used": 6,
+        "train_used": 13704,
+        "training_medians": [
+          "1.60943791243",
+          "0",
+          "12.7568350721",
+          "0",
+          "17.3632690935",
+          "1",
+          "13.6170608388",
+          "1",
+          "13.7319006621",
+          "1",
+          "0.573555166375"
+        ],
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "f32fb4023e31286e330a1275360a32a6204631d02d99da3bd2f2a009f43c8044"
+      }
+    },
+    {
+      "analysis_sha256": "227a8ee1e05d11df50ba63886a499044e6fa2cad70dc54d80187d7d88498cd3c",
+      "counts": {
+        "cases": 12,
+        "insufficient_evidence": 6,
+        "no_signal": 5,
+        "origin:rule": 32,
+        "review_candidate": 1,
+        "source_records": 12
+      },
+      "coverage": {
+        "llm": {
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir.",
+          "state": "not_requested"
+        },
+        "ml": {
+          "reason": "Etiketsiz: etiketler öğrenme/eşikte kullanılmaz; gerçek model kimliği rapordadır.",
+          "state": "native_process_only"
+        },
+        "preparation": {
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı.",
+          "state": "completed"
+        },
+        "process": {
+          "reason": "Bu modülde bağlı ERP olay akışı bulunmuyor; tarih/finansal kuralları ayrı uygulanır.",
+          "state": "not_applicable"
+        },
+        "rag": {
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır.",
+          "state": "available_on_selected_case"
+        },
+        "rules": {
+          "reason": "Mevcut kapsam motoru.",
+          "state": "completed"
+        }
+      },
+      "dataset_id": "tr_budget",
+      "engine_sha256": "429bd757efa6013ca5ca80d33ce2e42ec68506665d6de9d211a31c38aab1ff91",
+      "evaluation": null,
+      "input_sha256": "09ddcf606ebb16ce41ca9d47e6afe736590b150045012669b3d706f37b54dd1c",
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "model": {
+        "labels_used_for_training": false,
+        "state": "native_process_only"
+      }
+    },
+    {
+      "analysis_sha256": "66d0c5cb33ee157569d8a65ca0b38287fc7422f714399f8a80f0e7acd1e3061a",
+      "counts": {
+        "cases": 12,
+        "insufficient_evidence": 1,
+        "no_signal": 1,
+        "origin:rule": 11,
+        "review_candidate": 10,
+        "source_records": 12
+      },
+      "coverage": {
+        "llm": {
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir.",
+          "state": "not_requested"
+        },
+        "ml": {
+          "reason": "Etiketsiz: etiketler öğrenme/eşikte kullanılmaz; gerçek model kimliği rapordadır.",
+          "state": "native_process_only"
+        },
+        "preparation": {
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı.",
+          "state": "completed"
+        },
+        "process": {
+          "reason": "Bu modülde bağlı ERP olay akışı bulunmuyor; tarih/finansal kuralları ayrı uygulanır.",
+          "state": "not_applicable"
+        },
+        "rag": {
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır.",
+          "state": "available_on_selected_case"
+        },
+        "rules": {
+          "reason": "Mevcut kapsam motoru.",
+          "state": "completed"
+        }
+      },
+      "dataset_id": "tr_tender",
+      "engine_sha256": "429bd757efa6013ca5ca80d33ce2e42ec68506665d6de9d211a31c38aab1ff91",
+      "evaluation": null,
+      "input_sha256": "8bcfead86835a12f7164ef9ecbba7267c1fa78aadb8466bb1f02b472c77dedac",
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "model": {
+        "labels_used_for_training": false,
+        "state": "native_process_only"
+      }
+    }
+  ],
+  "model_calls": [
+    {
+      "dataset": "eu_cartels",
+      "case_id": "2167774",
+      "file": "eu_cartels-first-model.json",
+      "explanation_sha256": "478dacd8ec46601d5d54565119147ab961f943bb403df0e4f232f455003d1cf0",
+      "generation_method": "grounded_written_draft_v2",
+      "actual_post_attempts": 1,
+      "quantitative_restatement_allowed": true
+    },
+    {
+      "dataset": "eu_cartels",
+      "case_id": "2951732",
+      "file": "eu_cartels-real-ml-law-model.json",
+      "explanation_sha256": "8011615d9d9cd67f52fcfd9d03028a6da2141b2116ed985ce8999fe45b6fbb2b",
+      "generation_method": "grounded_written_draft_v2",
+      "actual_post_attempts": 1,
+      "quantitative_restatement_allowed": true
+    },
+    {
+      "dataset": "tr_budget",
+      "case_id": "budget:5",
+      "file": "tr_budget-first-model.json",
+      "explanation_sha256": "ff693b49c413b3d748e475b829fd09fc02b47e42575fd9a52f56cb46a7ea035d",
+      "generation_method": "grounded_written_draft_v2",
+      "actual_post_attempts": 1,
+      "quantitative_restatement_allowed": false
+    },
+    {
+      "dataset": "tr_tender",
+      "case_id": "tender:0",
+      "file": "tr_tender-first-model.json",
+      "explanation_sha256": "0b737058719e4a7557d78fa4b768ccdede80e590315e3deab97636c9ee20a443",
+      "generation_method": "grounded_written_draft_v2",
+      "actual_post_attempts": 1,
+      "quantitative_restatement_allowed": true
+    }
+  ],
+  "saved_review_count_before": 4,
+  "saved_review_count_after": 4,
+  "legal_validation": false,
+  "semantic_validation": false,
+  "browser_checks": "separately recorded by browser acceptance"
+}

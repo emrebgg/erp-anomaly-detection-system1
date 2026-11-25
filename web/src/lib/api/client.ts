@@ -62,6 +62,7 @@ const FALLBACK: Record<number, string> = {
   410: 'İnceleme oturumunun süresi doldu. İncelemeyi yeniden çalıştırın.',
   413: 'Dosya veya istek boyutu sınırı aşıldı.',
   429: 'Yerel model şu anda başka bir isteği işliyor. Biraz sonra yeniden deneyin.',
+  500: 'İşlem tamamlanamadı. Kayıtlı çalışmanızı koruyarak yeniden deneyin.',
   503: 'Yerel kayıt deposu veya kaynaklar şu anda kullanılamıyor.',
 }
 
@@ -79,6 +80,16 @@ async function toError(res: Response, endpoint: string, method: string): Promise
     const body = await res.json()
     const detail = body?.detail
     if (typeof detail === 'string') message = detail
+    else if (Array.isArray(detail)) {
+      issues = detail.flatMap((issue: unknown) => {
+        if (!issue || typeof issue !== 'object') return []
+        const value = issue as { loc?: unknown; msg?: unknown }
+        if (typeof value.msg !== 'string') return []
+        const field = Array.isArray(value.loc) ? value.loc.filter((p) => p !== 'body').join('.') : undefined
+        return [{ field, message: value.msg }]
+      })
+      message = 'Veri alanları geçersiz. Belirtilen alanları kontrol edin.'
+    }
     else if (detail && typeof detail === 'object') {
       if (typeof detail.message === 'string') message = detail.message
       issues = parseIssues(detail.issues)
@@ -87,6 +98,17 @@ async function toError(res: Response, endpoint: string, method: string): Promise
   } catch {
   }
   return new ApiError(res.status, message, endpoint, method, issues)
+}
+
+export function downloadFilename(disposition: string): string | null {
+  const extended = /(?:^|;)\s*filename\*=UTF-8'[^']*'([^;]+)/i.exec(disposition)
+  const regular = /(?:^|;)\s*filename=(?:"((?:[^"\\]|\\.)*)"|([^;]+))/i.exec(disposition)
+  const fallback = regular ? (regular[1] ?? regular[2]).trim().replace(/\\(["\\])/g, '$1') : null
+  if (extended) {
+    try { return decodeURIComponent(extended[1].trim().replace(/^"|"$/g, '')) }
+    catch { /* An invalid optional filename must not discard the downloaded file. */ }
+  }
+  return fallback
 }
 
 export type RequestOptions = { signal?: AbortSignal; query?: Record<string, string | number | undefined | null> }
@@ -137,8 +159,7 @@ export const api = {
   async blob(path: string, opts?: RequestOptions): Promise<{ blob: Blob; filename: string | null }> {
     const res = await send('GET', path, null, undefined, opts)
     const cd = res.headers.get('Content-Disposition') ?? ''
-    const m = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(cd)
-    return { blob: await res.blob(), filename: m ? decodeURIComponent(m[1]) : null }
+    return { blob: await res.blob(), filename: downloadFilename(cd) }
   },
 }
 

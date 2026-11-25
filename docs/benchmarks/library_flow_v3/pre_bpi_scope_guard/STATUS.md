@@ -1,0 +1,1 @@
+İlk gerçek BPI denemesi. Kimlik kontrolü geçti ancak model fatura kayıt sırasını mal kabul sırasıyla karıştırdı. Kaynakta mal kabulü kapatmadan öncedir. Bu çıktı anlam doğruluğu kabulü değildir; hata kanıtı olarak korunur. Sonraki sürüm model girdisini hesaplanan bulgu ve kendi dayanak olaylarına daraltır.

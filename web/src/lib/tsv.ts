@@ -47,7 +47,10 @@ export function matchHeader(header: string[], cols: { key: string; label: string
 
 export function toCsv(rows: (string | number | boolean | null | undefined)[][]): string {
   const esc = (v: unknown) => {
-    const s = v === null || v === undefined ? '' : String(v)
+    let s = v === null || v === undefined ? '' : String(v)
+    // Spreadsheet applications must read source text as text, never execute
+    // a formula from a user-entered title, identifier or imported record.
+    if (typeof v === 'string' && /^\s*[=+@-]/.test(s) && !/^[+-]?\d+(?:[.,]\d+)?(?:[eE][+-]?\d+)?$/.test(s)) s = "'" + s
     return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
   }
   return '\uFEFF' + rows.map((r) => r.map(esc).join(';')).join('\r\n')

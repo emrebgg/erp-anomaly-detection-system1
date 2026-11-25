@@ -1,0 +1,174 @@
+{
+  "case_id": "contract:0",
+  "analysis_sha256": "3a332bc667719fe1ac7c548dab29fd9cb62f1e1630e0010977f46e15d7cfbe1f",
+  "executed_at": "2026-11-10T09:15:06.997517+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "C1:transfer_conditions:DEVIR-01"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"3a332bc667719fe1ac7c548dab29fd9cb62f1e1630e0010977f46e15d7cfbe1f\", \"case_id\": \"contract:0\", \"findings\": [{\"id\": \"C1:transfer_conditions:DEVIR-01\", \"control\": \"transfer_conditions\", \"origin\": \"rule\", \"status\": \"review_candidate\", \"title\": \"Sözleşme devrinin izin ve yeterlik koşulları\", \"observation\": \"Devir koşullarında inceleme işareti: İhale yetkilisinin yazılı izni\", \"facts\": [{\"id\": \"C1:transfer_conditions:DEVIR-01:F1\", \"label\": \"Devir kayıt kimliği\", \"value\": \"DEVIR-01\", \"evidence_ids\": [\"C1\", \"C1:T:DEVIR-01\"]}, {\"id\": \"C1:transfer_conditions:DEVIR-01:F2\", \"label\": \"Bildirilen devir tarihi\", \"value\": \"2026-10-20\", \"evidence_ids\": [\"C1\", \"C1:T:DEVIR-01\"]}, {\"id\": \"C1:transfer_conditions:DEVIR-01:F3\", \"label\": \"Yazılı izin tarihi\", \"value\": \"Eksik\", \"evidence_ids\": [\"C1\", \"C1:T:DEVIR-01\"]}, {\"id\": \"C1:transfer_conditions:DEVIR-01:F4\", \"label\": \"Bildirilen karşılanmayan koşullar\", \"value\": \"İhale yetkilisinin yazılı izni\", \"evidence_ids\": [\"C1\", \"C1:T:DEVIR-01\"]}], \"calculation\": null, \"evidence_ids\": [\"C1\", \"C1:T:DEVIR-01\"], \"source_ids\": [\"TR-4735-16\"], \"explanation\": \"Devir koşullarında inceleme işareti: İhale yetkilisinin yazılı izni\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"retrieved\", \"matches\": [{\"source_id\": \"TR-4735-16\", \"search_text\": \"Madde 16- Sözleşme, zorunlu hallerde ihale yetkilisinin yazılı izni ile başkasına devredilebilir. Ancak, devir alacaklarda ilk ihaledeki şartların aranması zorunludur. Ayrıca, isim ve statü değişikliği gereği yapılan devirler hariç olmak üzere, bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde aynı yüklenici tarafından başka bir sözleşme devredilemez veya devir alınamaz. İzinsiz devredilen veya devir alınan veya bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde devredilen veya devir alınan sözleşmeler feshedilerek, devreden ve devir alanlar hakkında 20, 22 ve 26 ncı madde hükümleri uygulanır.\", \"excerpt\": {\"id\": \"4735-16\", \"paragraph_index\": 138, \"text\": \"Madde 16- Sözleşme, zorunlu hallerde ihale yetkilisinin yazılı izni ile başkasına devredilebilir. Ancak, devir alacaklarda ilk ihaledeki şartların aranması zorunludur. Ayrıca, isim ve statü değişikliği gereği yapılan devirler hariç olmak üzere, bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde aynı yüklenici tarafından başka bir sözleşme devredilemez veya devir alınamaz. İzinsiz devredilen veya devir alınan veya bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde devredilen veya devir alınan sözleşmeler feshedilerek, devreden ve devir alanlar hakkında 20, 22 ve 26 ncı madde hükümleri uygulanır.\", \"text_sha256\": \"a2b6ef18c2189894dfbae21e83c9a5bf8284c3d4cd5aaabaefe8761eb80671e0\", \"verified\": true}, \"law\": \"4735 sayılı Kamu İhale Sözleşmeleri Kanunu\", \"article\": \"16\", \"scope_state\": \"conditional_concern\", \"score\": \"2.11493743374\", \"matched_terms\": [\"devir\", \"ihale\", \"izni\", \"sözleşme\", \"yazılı\", \"yetkilisinin\"]}], \"queries\": [\"Sözleşme devrinin izin ve yeterlik koşulları Devir koşullarında inceleme işareti: İhale yetkilisinin yazılı izni\"], \"method\": \"scoped_query_retrieval\", \"reason\": null, \"legal_verdict_allowed\": false, \"packet_sha256\": \"34eb60c583846f25e7a710d74f9598b4b14f94ac5173fcfdb6df378422df4034\"}, \"allowed_finding_ids\": [\"C1:transfer_conditions:DEVIR-01\"], \"allowed_source_ids\": [\"0\"], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "857bfc8ffbc0a5cee7a73048d502088062b6225e329506cfd38c332dd9e82d9d",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:16:05.2241865Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"C1:transfer_conditions:DEVIR-01\"], \"source_ids\": [\"0\"]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 58178027600,
+    "load_duration": 6097300,
+    "prompt_eval_count": 1307,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 41250638000,
+    "eval_count": 30,
+    "eval_duration": 16229293000
+  },
+  "selection": {
+    "finding_ids": [
+      "C1:transfer_conditions:DEVIR-01"
+    ],
+    "source_ids": [
+      "0"
+    ]
+  },
+  "draft": [
+    {
+      "title": "Sözleşme devrinin izin ve yeterlik koşulları",
+      "text": "Devir koşullarında inceleme işareti: İhale yetkilisinin yazılı izni",
+      "facts": [
+        {
+          "id": "C1:transfer_conditions:DEVIR-01:F1",
+          "label": "Devir kayıt kimliği",
+          "value": "DEVIR-01",
+          "evidence_ids": [
+            "C1",
+            "C1:T:DEVIR-01"
+          ]
+        },
+        {
+          "id": "C1:transfer_conditions:DEVIR-01:F2",
+          "label": "Bildirilen devir tarihi",
+          "value": "2026-10-20",
+          "evidence_ids": [
+            "C1",
+            "C1:T:DEVIR-01"
+          ]
+        },
+        {
+          "id": "C1:transfer_conditions:DEVIR-01:F3",
+          "label": "Yazılı izin tarihi",
+          "value": "Eksik",
+          "evidence_ids": [
+            "C1",
+            "C1:T:DEVIR-01"
+          ]
+        },
+        {
+          "id": "C1:transfer_conditions:DEVIR-01:F4",
+          "label": "Bildirilen karşılanmayan koşullar",
+          "value": "İhale yetkilisinin yazılı izni",
+          "evidence_ids": [
+            "C1",
+            "C1:T:DEVIR-01"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "C1",
+        "C1:T:DEVIR-01"
+      ]
+    }
+  ],
+  "legal_sources": [
+    {
+      "source_id": "TR-4735-16",
+      "search_text": "Madde 16- Sözleşme, zorunlu hallerde ihale yetkilisinin yazılı izni ile başkasına devredilebilir. Ancak, devir alacaklarda ilk ihaledeki şartların aranması zorunludur. Ayrıca, isim ve statü değişikliği gereği yapılan devirler hariç olmak üzere, bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde aynı yüklenici tarafından başka bir sözleşme devredilemez veya devir alınamaz. İzinsiz devredilen veya devir alınan veya bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde devredilen veya devir alınan sözleşmeler feshedilerek, devreden ve devir alanlar hakkında 20, 22 ve 26 ncı madde hükümleri uygulanır.",
+      "excerpt": {
+        "id": "4735-16",
+        "paragraph_index": 138,
+        "text": "Madde 16- Sözleşme, zorunlu hallerde ihale yetkilisinin yazılı izni ile başkasına devredilebilir. Ancak, devir alacaklarda ilk ihaledeki şartların aranması zorunludur. Ayrıca, isim ve statü değişikliği gereği yapılan devirler hariç olmak üzere, bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde aynı yüklenici tarafından başka bir sözleşme devredilemez veya devir alınamaz. İzinsiz devredilen veya devir alınan veya bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde devredilen veya devir alınan sözleşmeler feshedilerek, devreden ve devir alanlar hakkında 20, 22 ve 26 ncı madde hükümleri uygulanır.",
+        "text_sha256": "a2b6ef18c2189894dfbae21e83c9a5bf8284c3d4cd5aaabaefe8761eb80671e0",
+        "verified": true
+      },
+      "law": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+      "article": "16",
+      "scope_state": "conditional_concern",
+      "score": "2.11493743374",
+      "matched_terms": [
+        "devir",
+        "ihale",
+        "izni",
+        "sözleşme",
+        "yazılı",
+        "yetkilisinin"
+      ]
+    }
+  ],
+  "legal_scope": "retrieved",
+  "missing_information": null,
+  "elapsed_seconds": "58.2283942",
+  "explanation_sha256": "9b5a9b54f518e89f40e684caf5474e9cc9f56cb86315f9a0473191e926085385"
+}

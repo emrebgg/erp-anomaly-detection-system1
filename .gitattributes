@@ -1,4 +1,15 @@
 # Preserve the bytes bound into the new immutable SAP experiment.
+research_tools/fresh_network_validation_v5.py -text
+docs/RESEARCH_DESK_PROTOCOL_V5.md -text
+docs/benchmarks/research_desk_v5/** -text
+research_tools/benchmark_library_models_v4.py -text
+docs/LIBRARY_MODEL_TRIAL_PROTOCOL_V4.md -text
+docs/benchmarks/library_model_trial_v4/** -text
+procurement_desktop/dataset_library/*.py text eol=lf
+procurement_desktop/datasets/library/*.json -text
+procurement_desktop/datasets/library/law/*.json -text
+research_tools/prepare_dataset_library.py text eol=lf
+research_tools/acquire_additional_datasets.py text eol=lf
 labeled_erp/ingest.py text eol=lf
 labeled_erp/features.py text eol=lf
 labeled_erp/pipeline.py text eol=lf
@@ -171,6 +182,13 @@ docs/benchmarks/pair_relations_v1/** -text whitespace=cr-at-eol
 docs/benchmarks/pair_relations_v2/** -text whitespace=cr-at-eol
 docs/benchmarks/official_procurement_tables_v1/** -text whitespace=cr-at-eol
 tests/test_procurement_report_table.py -text whitespace=cr-at-eol
+procurement_desktop/datasets/live-invoices/** -text whitespace=cr-at-eol
+tests/fixtures/live_invoice_parity.json -text whitespace=cr-at-eol
+docs/benchmarks/live_invoices_v1/** -text whitespace=cr-at-eol
+docs/benchmarks/invoice_workflow_v1/** -text whitespace=cr-at-eol
+docs/RESEARCHER_EVALUATION_PROTOCOL_V1.md -text whitespace=cr-at-eol
+procurement_desktop/invoice_evaluation*.py text eol=lf
+docs/benchmarks/researcher_evaluation_v1/** -text whitespace=cr-at-eol
 docs/benchmarks/committee_controls_v1/** -text whitespace=cr-at-eol
 docs/benchmarks/committee_controls_v2/** -text whitespace=cr-at-eol
 docs/benchmarks/committee_methods_v1/** -text whitespace=cr-at-eol
@@ -178,3 +196,6 @@ docs/benchmarks/rag_rationales_v1/** -text whitespace=cr-at-eol
 docs/benchmarks/procurement_user_readiness_v1/** -text whitespace=cr-at-eol
 docs/benchmarks/procurement_user_source_followup_v1/** -text whitespace=cr-at-eol
 docs/benchmarks/procurement_user_blocked_audit_v1/** -text whitespace=cr-at-eol
+
+# Keep audit proof hashes identical in working copies and Git exports.
+docs/benchmarks/erp_comprehensive_audit_v1/** -text whitespace=cr-at-eol

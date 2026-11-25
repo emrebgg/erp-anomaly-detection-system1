@@ -1,0 +1,177 @@
+{
+  "case": {
+    "id": "2951732",
+    "group_id": "buyer:Buyer_89663",
+    "values": {
+      "row_id": 2951732,
+      "country": "LV",
+      "tender_year": 2014,
+      "buyer_id": "Buyer_89665",
+      "bidder_id": "Bidder_520299",
+      "lot_bidscount": 15,
+      "bid_price": 234026,
+      "lot_estimatedprice": 234026,
+      "tender_estimatedprice": null,
+      "tender_finalprice": 352817
+    },
+    "records": [
+      {
+        "id": "bids:2951732",
+        "table": "bids",
+        "values": {
+          "row_id": 2951732,
+          "country": "LV",
+          "tender_year": 2014,
+          "buyer_id": "Buyer_89665",
+          "bidder_id": "Bidder_520299",
+          "lot_bidscount": 15,
+          "bid_price": 234026,
+          "lot_estimatedprice": 234026,
+          "tender_estimatedprice": null,
+          "tender_finalprice": 352817,
+          "tender_publications_firstcallfortenderdate": null,
+          "tender_publications_firstdcontractawarddate": 16457,
+          "tender_publications_firstdcontractawarddate_iso": "2015-01-22"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "2951732:tender_publications_firstdcontractawarddate",
+        "activity": "İhale sonuç ilanı",
+        "timestamp": "2015-01-22",
+        "record_id": "bids:2951732"
+      }
+    ],
+    "_dataset_id": "eu_cartels"
+  },
+  "row": {
+    "case_id": "2951732",
+    "status": "review_candidate",
+    "findings": [
+      {
+        "id": "supervised_classifier",
+        "origin": "machine_learning",
+        "control": "supervised_classifier",
+        "title": "Öğrenilmiş modelde inceleme adayı",
+        "status": "review_candidate",
+        "expected": "Ayrı doğrulama bölümünde seçilen karar eşiği: 0.459441.",
+        "observation": "HistGradientBoosting model skoru 0.823057; eşik 0.459441. Öğrenme etiketleri hedef/normal referans olarak, doğrulama etiketleri eşik seçiminde kullanıldı. Bu kaydın etiketi model/eşik seçiminde kullanılmadı. Skor kalibre edilmiş olasılık değildir.",
+        "facts": [
+          {
+            "label": "Model skoru",
+            "value": "0.823057"
+          },
+          {
+            "label": "Kalibrasyon eşiği",
+            "value": "0.459441"
+          }
+        ],
+        "evidence_ids": [
+          "bids:2951732"
+        ],
+        "explanation": "HistGradientBoosting model skoru 0.823057; eşik 0.459441. Öğrenme etiketleri hedef/normal referans olarak, doğrulama etiketleri eşik seçiminde kullanıldı. Bu kaydın etiketi model/eşik seçiminde kullanılmadı. Skor kalibre edilmiş olasılık değildir. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.",
+        "alternative": "Belge eksikliği, geçerli süreç istisnası veya farklı muhasebe esası ayrıca kontrol edilmelidir.",
+        "legal_verdict": "not_determined"
+      }
+    ],
+    "model_scored": true
+  },
+  "analysis_sha256": "c3e05928013cc313ebc57feb40b8cf14db1986dd99f68847a83797e982502176",
+  "native_result": null,
+  "rag": {
+    "state": "conditional_context",
+    "matches": [
+      {
+        "source_id": "EU-TFEU-101-1",
+        "law": "AB İşleyişi Hakkında Antlaşma (TFEU)",
+        "article": "101(1)",
+        "source_url": "https://publications.europa.eu/resource/cellar/ccccda77-8ac2-4a25-8e66-a5827ecd3459.0034.01/DOC_1",
+        "canonical_url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:12012E101",
+        "document_sha256": "c73c0c09eb9f0e53cbd14363577dce6fce8fef7bd303e514cda7c57b0b540682",
+        "edition": "Official Journal C 326, 26/10/2012, 2012/C 326/01",
+        "scope_state": "conditional_context",
+        "historical_applicability_verified": false,
+        "search_text": "1. The following shall be prohibited as incompatible with the internal market: all agreements between undertakings, decisions by associations of undertakings and concerted practices which may affect trade between Member States and which have as their object or effect the prevention, restriction or distortion of competition within the internal market, and in particular those which: (a) directly or indirectly fix purchase or selling prices or any other trading conditions; (b) limit or control production, markets, technical development, or investment; (c) share markets or sources of supply; (d) apply dissimilar conditions to equivalent transactions with other trading parties, thereby placing them at a competitive disadvantage; (e) make the conclusion of contracts subject to acceptance by the other parties of supplementary obligations which, by their nature or according to commercial usage, have no connection with the subject of such contracts.",
+        "excerpt": {
+          "text": "1. The following shall be prohibited as incompatible with the internal market: all agreements between undertakings, decisions by associations of undertakings and concerted practices which may affect trade between Member States and which have as their object or effect the prevention, restriction or distortion of competition within the internal market, and in particular those which: (a) directly or indirectly fix purchase or selling prices or any other trading conditions; (b) limit or control production, markets, technical development, or investment; (c) share markets or sources of supply; (d) apply dissimilar conditions to equivalent transactions with other trading parties, thereby placing them at a competitive disadvantage; (e) make the conclusion of contracts subject to acceptance by the other parties of supplementary obligations which, by their nature or according to commercial usage, have no connection with the subject of such contracts.",
+          "verified": true,
+          "locator": "Article 101 paragraph 1"
+        },
+        "score": "1.2514805753",
+        "matched_terms": [
+          "agreements",
+          "competition",
+          "prices"
+        ],
+        "retrieval_role": "ranked_context"
+      },
+      {
+        "source_id": "EU-TFEU-101-3",
+        "law": "AB İşleyişi Hakkında Antlaşma (TFEU)",
+        "article": "101(3)",
+        "source_url": "https://publications.europa.eu/resource/cellar/ccccda77-8ac2-4a25-8e66-a5827ecd3459.0034.01/DOC_1",
+        "canonical_url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:12012E101",
+        "document_sha256": "c73c0c09eb9f0e53cbd14363577dce6fce8fef7bd303e514cda7c57b0b540682",
+        "edition": "Official Journal C 326, 26/10/2012, 2012/C 326/01",
+        "scope_state": "conditional_context",
+        "historical_applicability_verified": false,
+        "search_text": "3. The provisions of paragraph 1 may, however, be declared inapplicable in the case of: - any agreement or category of agreements between undertakings, - any decision or category of decisions by associations of undertakings, - any concerted practice or category of concerted practices, which contributes to improving the production or distribution of goods or to promoting technical or economic progress, while allowing consumers a fair share of the resulting benefit, and which does not: (a) impose on the undertakings concerned restrictions which are not indispensable to the attainment of these objectives; (b) afford such undertakings the possibility of eliminating competition in respect of a substantial part of the products in question.",
+        "excerpt": {
+          "text": "3. The provisions of paragraph 1 may, however, be declared inapplicable in the case of: - any agreement or category of agreements between undertakings, - any decision or category of decisions by associations of undertakings, - any concerted practice or category of concerted practices, which contributes to improving the production or distribution of goods or to promoting technical or economic progress, while allowing consumers a fair share of the resulting benefit, and which does not: (a) impose on the undertakings concerned restrictions which are not indispensable to the attainment of these objectives; (b) afford such undertakings the possibility of eliminating competition in respect of a substantial part of the products in question.",
+          "verified": true,
+          "locator": "Article 101 paragraph 3"
+        },
+        "score": "0.542281376508",
+        "matched_terms": [
+          "agreements",
+          "competition"
+        ],
+        "retrieval_role": "required_statutory_context"
+      },
+      {
+        "source_id": "EU-TFEU-101-2",
+        "law": "AB İşleyişi Hakkında Antlaşma (TFEU)",
+        "article": "101(2)",
+        "source_url": "https://publications.europa.eu/resource/cellar/ccccda77-8ac2-4a25-8e66-a5827ecd3459.0034.01/DOC_1",
+        "canonical_url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:12012E101",
+        "document_sha256": "c73c0c09eb9f0e53cbd14363577dce6fce8fef7bd303e514cda7c57b0b540682",
+        "edition": "Official Journal C 326, 26/10/2012, 2012/C 326/01",
+        "scope_state": "conditional_context",
+        "historical_applicability_verified": false,
+        "search_text": "2. Any agreements or decisions prohibited pursuant to this Article shall be automatically void.",
+        "excerpt": {
+          "text": "2. Any agreements or decisions prohibited pursuant to this Article shall be automatically void.",
+          "verified": true,
+          "locator": "Article 101 paragraph 2"
+        },
+        "score": "0.215008174565",
+        "matched_terms": [
+          "agreements"
+        ],
+        "retrieval_role": "required_statutory_context"
+      }
+    ],
+    "queries": [
+      "public procurement bid competition agreements prices LV 2014"
+    ],
+    "method": "scoped_bm25_with_required_statutory_context",
+    "legal_verdict_allowed": false,
+    "applicability_proven": false,
+    "missing_predicates": [
+      "Teşebbüsler arası anlaşma veya uyumlu eylem ve rekabeti kısıtlayan amaç/etki kanıtı.",
+      "Üye devletler arasındaki ticaretin etkilenebileceğine ilişkin somut inceleme.",
+      "101(3) koşulları ve muafiyetlerin değerlendirilmesi.",
+      "Özgün ihale dosyası, işlem tarihleri ve o tarihte uygulanabilir hukuk sürümü."
+    ],
+    "scope_basis": {
+      "country": "LV",
+      "source_tender_year": 2014,
+      "exact_transaction_date_known": false,
+      "historical_applicability_verified": false
+    },
+    "reason": "AB rekabet hukuku için koşullu bağlam getirildi. Ülke ve yıl tek başına 101. madde ihlalini veya uygulanabilirliğini kanıtlamaz. 2012 kaynak baskısı, işlem tarihindeki hukuk sürümü doğrulamasının yerine geçmez. Anlaşma, ticaret etkisi ve muafiyetler incelenmelidir.",
+    "packet_sha256": "376f683b20d1a8dd66a17d62584442ff54840057724f491bf4d713317eb7407b"
+  },
+  "explanation": null
+}

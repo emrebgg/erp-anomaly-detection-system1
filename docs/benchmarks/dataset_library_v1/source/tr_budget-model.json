@@ -1,0 +1,375 @@
+{
+  "case_id": "budget:5",
+  "analysis_sha256": "6542af6ba0aaee46f794366f011c385c8dfe35b04806f7ed3a6ca4448a7e3f40",
+  "executed_at": "2026-11-10T09:17:07.882196+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "B1:2026-10-04",
+              "B1:2026-11-03"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"6542af6ba0aaee46f794366f011c385c8dfe35b04806f7ed3a6ca4448a7e3f40\", \"case_id\": \"budget:5\", \"findings\": [{\"id\": \"B1:2026-10-04\", \"control\": \"annual_budget_cap\", \"origin\": \"rule\", \"status\": \"review_candidate\", \"title\": \"Yıllık 21/f ve 22/d harcamaları · ödenek ve uygun görüş\", \"observation\": \"Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.\", \"facts\": [{\"id\": \"B1:2026-10-04:F1\", \"label\": \"İncelenen tarih kesiti\", \"value\": \"2026-10-04\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-10-04:F2\", \"label\": \"Bütçe sahibi / yıl / alım türü\", \"value\": \"DEMO-BUDGET-OWNER / 2026 / Mal\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-10-04:F3\", \"label\": \"Bu tarihe kadar karşılaştırılabilir 21/f ve 22/d harcaması\", \"value\": \"12000000.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-10-04:F4\", \"label\": \"Bu tarihte mümkün onaylı toplam ödenekler\", \"value\": \"100000000.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-10-04:F5\", \"label\": \"Ödeneğin yüzde 10 karşılıkları\", \"value\": \"10000000.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-10-04:F6\", \"label\": \"Tebliğ 4/5–4/6 standart limit karşılığı\", \"value\": \"4428335.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}], \"calculation\": null, \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"], \"source_ids\": [\"TR-4734-62I\", \"TR-62I-TEBLIG\"], \"explanation\": \"Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.\", \"legal_verdict\": \"not_determined\"}, {\"id\": \"B1:2026-11-03\", \"control\": \"annual_budget_cap\", \"origin\": \"rule\", \"status\": \"review_candidate\", \"title\": \"Yıllık 21/f ve 22/d harcamaları · ödenek ve uygun görüş\", \"observation\": \"Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.\", \"facts\": [{\"id\": \"B1:2026-11-03:F1\", \"label\": \"İncelenen tarih kesiti\", \"value\": \"2026-11-03\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-11-03:F2\", \"label\": \"Bütçe sahibi / yıl / alım türü\", \"value\": \"DEMO-BUDGET-OWNER / 2026 / Mal\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-11-03:F3\", \"label\": \"Bu tarihe kadar karşılaştırılabilir 21/f ve 22/d harcaması\", \"value\": \"12000000.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-11-03:F4\", \"label\": \"Bu tarihte mümkün onaylı toplam ödenekler\", \"value\": \"100000000.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-11-03:F5\", \"label\": \"Ödeneğin yüzde 10 karşılıkları\", \"value\": \"10000000.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}, {\"id\": \"B1:2026-11-03:F6\", \"label\": \"Tebliğ 4/5–4/6 standart limit karşılığı\", \"value\": \"4428335.00 TRY\", \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"]}], \"calculation\": null, \"evidence_ids\": [\"B1\", \"B1:spending:SPEND-1\", \"B1:spending:SPEND-2\", \"B1:spending:SPEND-3\", \"B1:spending:SPEND-4\", \"B1:appropriations:OPENING\"], \"source_ids\": [\"TR-4734-62I\", \"TR-62I-TEBLIG\"], \"explanation\": \"Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"retrieved\", \"matches\": [{\"source_id\": \"TR-62I-TEBLIG\", \"search_text\": \"(6) İdarelerin bütçelerinde;\\na) Mal veya hizmet alımları için öngörülen ödenek tutarının % 10’unun, Kanunun 21 inci maddesinin (f) bendi ve 22 nci maddesinin (d) bendinde yer alan parasal limitlerin toplamını geçmemesi halinde, anılan maddelerde belirtilen parasal limitlerin toplamı kadar olan harcamalar için,\\nb) Yapım işleri için öngörülen ödenek tutarının % 10’unun, 22 nci maddenin (d) bendinde yer alan parasal limiti geçmemesi halinde bu parasal limite kadar olan harcamalar için,\\nKuruldan uygun görüş alma şartı aranmaz. (a) ve (b) bentlerinde belirtilen haller dışında Kuruldan uygun görüş alınması zorunludur.\", \"excerpt\": {\"id\": \"62i-4-6\", \"document_id\": \"teblig\", \"paragraph_indices\": [34, 35, 36, 37], \"article\": \"4/6\", \"text\": \"(6) İdarelerin bütçelerinde;\\na) Mal veya hizmet alımları için öngörülen ödenek tutarının % 10’unun, Kanunun 21 inci maddesinin (f) bendi ve 22 nci maddesinin (d) bendinde yer alan parasal limitlerin toplamını geçmemesi halinde, anılan maddelerde belirtilen parasal limitlerin toplamı kadar olan harcamalar için,\\nb) Yapım işleri için öngörülen ödenek tutarının % 10’unun, 22 nci maddenin (d) bendinde yer alan parasal limiti geçmemesi halinde bu parasal limite kadar olan harcamalar için,\\nKuruldan uygun görüş alma şartı aranmaz. (a) ve (b) bentlerinde belirtilen haller dışında Kuruldan uygun görüş alınması zorunludur.\", \"text_sha256\": \"0e9f6fddfb1cb2089e8866796badc86d2f09d0350d23192470677e54ae58ad7d\", \"verified\": true}, \"law\": \"4734 Sayılı Kamu İhale Kanununun 62 nci Maddesinin (ı) Bendi Kapsamında Yapılacak Başvurulara İlişkin Tebliğ\", \"article\": \"4/2–6, 5/3 ve 7–8, 6/4\", \"scope_state\": \"conditional_concern\", \"score\": \"5.68724135217\", \"matched_terms\": [\"21\", \"22\", \"görüş\", \"kadar\", \"uygun\", \"ödenek\"]}, {\"source_id\": \"TR-4734-62I\", \"search_text\": \"ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz.\", \"excerpt\": {\"id\": \"4734-62i\", \"document_id\": \"law\", \"paragraph_indices\": [1065], \"article\": \"62/1-(ı)\", \"text\": \"ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz.\", \"text_sha256\": \"99f9afc77d133b1eaf8d3ca82d190aff2aa9cb94c5c9ed2d799295e10051ddb7\", \"verified\": true}, \"law\": \"4734 sayılı Kamu İhale Kanunu\", \"article\": \"62/1-(ı)\", \"scope_state\": \"conditional_concern\", \"score\": \"5.10955011795\", \"matched_terms\": [\"21\", \"22\", \"görüşü\", \"uygun\", \"yıllık\"]}, {\"source_id\": \"TR-62I-TEBLIG\", \"search_text\": \"(4) Kurul tarafından verilen uygun görüş, içinde bulunulan takvim yılı için geçerli ve talepte bulunulan hususlar ile sınırlıdır.\", \"excerpt\": {\"id\": \"62i-6-4\", \"document_id\": \"teblig\", \"paragraph_indices\": [61], \"article\": \"6/4\", \"text\": \"(4) Kurul tarafından verilen uygun görüş, içinde bulunulan takvim yılı için geçerli ve talepte bulunulan hususlar ile sınırlıdır.\", \"text_sha256\": \"0fb28587bd39edc99408c5853b84723598adaa319ca0dfe2f6874cb8aa56d1c4\", \"verified\": true}, \"law\": \"4734 Sayılı Kamu İhale Kanununun 62 nci Maddesinin (ı) Bendi Kapsamında Yapılacak Başvurulara İlişkin Tebliğ\", \"article\": \"4/2–6, 5/3 ve 7–8, 6/4\", \"scope_state\": \"conditional_concern\", \"score\": \"4.96234382569\", \"matched_terms\": [\"görüş\", \"kurul\", \"uygun\"]}], \"queries\": [\"Yıllık 21/f ve 22/d harcamaları · ödenek ve uygun görüş Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.\", \"Yıllık 21/f ve 22/d harcamaları · ödenek ve uygun görüş Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.\"], \"method\": \"scoped_query_retrieval\", \"reason\": null, \"legal_verdict_allowed\": false, \"packet_sha256\": \"1da2ebe30e84f385ecc6924bb1710fe999d4b5ac7534558d58e73d484bf6398c\"}, \"allowed_finding_ids\": [\"B1:2026-10-04\", \"B1:2026-11-03\"], \"allowed_source_ids\": [\"0\", \"1\", \"2\"], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "afb6a5c08562688cf0ff80a5ed927cf9f5bc543139d9e6d85a85e01c61e8f0a4",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:18:12.9291149Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"finding_ids\": [\n    \"B1:2026-11-03\",\n    \"B1:2026-10-04\"\n  ],\n  \"source_ids\": [\n    \"0\",\n    \"1\",\n    \"2\"\n  ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 64968645000,
+    "load_duration": 14315100,
+    "prompt_eval_count": 3848,
+    "prompt_eval_cached_count": 29,
+    "prompt_eval_duration": 63876550000,
+    "eval_count": 78,
+    "eval_duration": 675239000
+  },
+  "selection": {
+    "finding_ids": [
+      "B1:2026-11-03",
+      "B1:2026-10-04"
+    ],
+    "source_ids": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "draft": [
+    {
+      "title": "Yıllık 21/f ve 22/d harcamaları · ödenek ve uygun görüş",
+      "text": "Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.",
+      "facts": [
+        {
+          "id": "B1:2026-11-03:F1",
+          "label": "İncelenen tarih kesiti",
+          "value": "2026-11-03",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-11-03:F2",
+          "label": "Bütçe sahibi / yıl / alım türü",
+          "value": "DEMO-BUDGET-OWNER / 2026 / Mal",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-11-03:F3",
+          "label": "Bu tarihe kadar karşılaştırılabilir 21/f ve 22/d harcaması",
+          "value": "12000000.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-11-03:F4",
+          "label": "Bu tarihte mümkün onaylı toplam ödenekler",
+          "value": "100000000.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-11-03:F5",
+          "label": "Ödeneğin yüzde 10 karşılıkları",
+          "value": "10000000.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-11-03:F6",
+          "label": "Tebliğ 4/5–4/6 standart limit karşılığı",
+          "value": "4428335.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "B1",
+        "B1:spending:SPEND-1",
+        "B1:spending:SPEND-2",
+        "B1:spending:SPEND-3",
+        "B1:spending:SPEND-4",
+        "B1:appropriations:OPENING"
+      ]
+    },
+    {
+      "title": "Yıllık 21/f ve 22/d harcamaları · ödenek ve uygun görüş",
+      "text": "Yıllık harcama, düşük ödenek istisnaları da uygulandıktan sonra uygun görüş gerektiren sınırı aşıyor; bu tarihe kadar kapsayan Kurul görüşü doğrulanmadı.",
+      "facts": [
+        {
+          "id": "B1:2026-10-04:F1",
+          "label": "İncelenen tarih kesiti",
+          "value": "2026-10-04",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-10-04:F2",
+          "label": "Bütçe sahibi / yıl / alım türü",
+          "value": "DEMO-BUDGET-OWNER / 2026 / Mal",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-10-04:F3",
+          "label": "Bu tarihe kadar karşılaştırılabilir 21/f ve 22/d harcaması",
+          "value": "12000000.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-10-04:F4",
+          "label": "Bu tarihte mümkün onaylı toplam ödenekler",
+          "value": "100000000.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-10-04:F5",
+          "label": "Ödeneğin yüzde 10 karşılıkları",
+          "value": "10000000.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        },
+        {
+          "id": "B1:2026-10-04:F6",
+          "label": "Tebliğ 4/5–4/6 standart limit karşılığı",
+          "value": "4428335.00 TRY",
+          "evidence_ids": [
+            "B1",
+            "B1:spending:SPEND-1",
+            "B1:spending:SPEND-2",
+            "B1:spending:SPEND-3",
+            "B1:spending:SPEND-4",
+            "B1:appropriations:OPENING"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "B1",
+        "B1:spending:SPEND-1",
+        "B1:spending:SPEND-2",
+        "B1:spending:SPEND-3",
+        "B1:spending:SPEND-4",
+        "B1:appropriations:OPENING"
+      ]
+    }
+  ],
+  "legal_sources": [
+    {
+      "source_id": "TR-62I-TEBLIG",
+      "search_text": "(6) İdarelerin bütçelerinde;\na) Mal veya hizmet alımları için öngörülen ödenek tutarının % 10’unun, Kanunun 21 inci maddesinin (f) bendi ve 22 nci maddesinin (d) bendinde yer alan parasal limitlerin toplamını geçmemesi halinde, anılan maddelerde belirtilen parasal limitlerin toplamı kadar olan harcamalar için,\nb) Yapım işleri için öngörülen ödenek tutarının % 10’unun, 22 nci maddenin (d) bendinde yer alan parasal limiti geçmemesi halinde bu parasal limite kadar olan harcamalar için,\nKuruldan uygun görüş alma şartı aranmaz. (a) ve (b) bentlerinde belirtilen haller dışında Kuruldan uygun görüş alınması zorunludur.",
+      "excerpt": {
+        "id": "62i-4-6",
+        "document_id": "teblig",
+        "paragraph_indices": [
+          34,
+          35,
+          36,
+          37
+        ],
+        "article": "4/6",
+        "text": "(6) İdarelerin bütçelerinde;\na) Mal veya hizmet alımları için öngörülen ödenek tutarının % 10’unun, Kanunun 21 inci maddesinin (f) bendi ve 22 nci maddesinin (d) bendinde yer alan parasal limitlerin toplamını geçmemesi halinde, anılan maddelerde belirtilen parasal limitlerin toplamı kadar olan harcamalar için,\nb) Yapım işleri için öngörülen ödenek tutarının % 10’unun, 22 nci maddenin (d) bendinde yer alan parasal limiti geçmemesi halinde bu parasal limite kadar olan harcamalar için,\nKuruldan uygun görüş alma şartı aranmaz. (a) ve (b) bentlerinde belirtilen haller dışında Kuruldan uygun görüş alınması zorunludur.",
+        "text_sha256": "0e9f6fddfb1cb2089e8866796badc86d2f09d0350d23192470677e54ae58ad7d",
+        "verified": true
+      },
+      "law": "4734 Sayılı Kamu İhale Kanununun 62 nci Maddesinin (ı) Bendi Kapsamında Yapılacak Başvurulara İlişkin Tebliğ",
+      "article": "4/2–6, 5/3 ve 7–8, 6/4",
+      "scope_state": "conditional_concern",
+      "score": "5.68724135217",
+      "matched_terms": [
+        "21",
+        "22",
+        "görüş",
+        "kadar",
+        "uygun",
+        "ödenek"
+      ]
+    },
+    {
+      "source_id": "TR-4734-62I",
+      "search_text": "ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz.",
+      "excerpt": {
+        "id": "4734-62i",
+        "document_id": "law",
+        "paragraph_indices": [
+          1065
+        ],
+        "article": "62/1-(ı)",
+        "text": "ı) (Ek: 30/7/2003-4964/38 md.) Bu Kanunun 21 ve 22 nci maddelerindeki parasal limitler dahilinde yapılacak harcamaların yıllık toplamı, idarelerin bütçelerine bu amaçla konulacak ödeneklerin %10'unu Kamu İhale Kurulunun uygun görüşü olmadıkça aşamaz.",
+        "text_sha256": "99f9afc77d133b1eaf8d3ca82d190aff2aa9cb94c5c9ed2d799295e10051ddb7",
+        "verified": true
+      },
+      "law": "4734 sayılı Kamu İhale Kanunu",
+      "article": "62/1-(ı)",
+      "scope_state": "conditional_concern",
+      "score": "5.10955011795",
+      "matched_terms": [
+        "21",
+        "22",
+        "görüşü",
+        "uygun",
+        "yıllık"
+      ]
+    },
+    {
+      "source_id": "TR-62I-TEBLIG",
+      "search_text": "(4) Kurul tarafından verilen uygun görüş, içinde bulunulan takvim yılı için geçerli ve talepte bulunulan hususlar ile sınırlıdır.",
+      "excerpt": {
+        "id": "62i-6-4",
+        "document_id": "teblig",
+        "paragraph_indices": [
+          61
+        ],
+        "article": "6/4",
+        "text": "(4) Kurul tarafından verilen uygun görüş, içinde bulunulan takvim yılı için geçerli ve talepte bulunulan hususlar ile sınırlıdır.",
+        "text_sha256": "0fb28587bd39edc99408c5853b84723598adaa319ca0dfe2f6874cb8aa56d1c4",
+        "verified": true
+      },
+      "law": "4734 Sayılı Kamu İhale Kanununun 62 nci Maddesinin (ı) Bendi Kapsamında Yapılacak Başvurulara İlişkin Tebliğ",
+      "article": "4/2–6, 5/3 ve 7–8, 6/4",
+      "scope_state": "conditional_concern",
+      "score": "4.96234382569",
+      "matched_terms": [
+        "görüş",
+        "kurul",
+        "uygun"
+      ]
+    }
+  ],
+  "legal_scope": "retrieved",
+  "missing_information": null,
+  "elapsed_seconds": "65.0481824",
+  "explanation_sha256": "a8fac40dacb54d5958bc9f0fd4573ce8df684e35addbc63ec841175c4c4ff999"
+}

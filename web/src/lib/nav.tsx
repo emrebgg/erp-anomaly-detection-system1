@@ -1,5 +1,6 @@
 import {
   House,
+  Database,
   FolderOpen,
   SearchCheck,
   Landmark,
@@ -10,6 +11,7 @@ import {
   BookOpen,
   LifeBuoy,
   SlidersHorizontal,
+  Gauge,
   type LucideIcon,
 } from 'lucide-react'
 import type { ModuleKey } from './api/types'
@@ -28,7 +30,15 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: 'Çalışma alanı',
     items: [
       { to: '/', label: 'Başlangıç', icon: House, hotkey: 'g b' },
+      { to: '/veri-kutuphanesi', label: 'Veri kütüphanesi', icon: Database, description: 'Çok kaynak · kapsam matrisi · ML ve kanıt' },
+      { to: '/model-basarimi', label: 'Model başarımı', icon: Gauge, description: 'Doğruluk · yakalama · yanlış alarm · kaçırılan kayıtlar' },
+      { to: '/canli-fatura-analizi', label: 'Canlı fatura analizi', icon: SearchCheck, description: 'Donmuş model · yeni veri · geçmiş kanıtı' },
+      { to: '/arastirma-masasi', label: 'Doğrulama ve sunum', icon: ClipboardCheck, description: 'Hatalar · yeni ağlar · uzman formu · hoca gösterimi' },
+      { to: '/veri-analizi', label: 'Veri seti ve bulgular', icon: Database, description: 'Gerçek veri · canlı analiz · olay kanıtı' },
+      { to: '/tam-veri-analizi', label: 'Tam veri taraması', icon: SearchCheck, description: 'BPI 2019 · bütün kaynak · ilerleme ve kanıt' },
       { to: '/dosyalar', label: 'Kayıtlı dosyalar', icon: FolderOpen, hotkey: 'g d' },
+      { to: '/fatura-dosyalari', label: 'Fatura inceleme dosyaları', icon: FileCheck2, description: 'Saklanan kanıt · yerel model · insan incelemesi · rapor' },
+      { to: '/arastirmaci-kontrolu', label: 'Araştırmacı kontrolü', icon: ClipboardCheck, description: '40 sabit örnek · gerçek gerekçe · otomatik tutarlılık' },
     ],
   },
   {

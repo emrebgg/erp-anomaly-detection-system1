@@ -72,6 +72,14 @@ RAG_V1201_ENGINE = 'aeb257964b9801d67ec1f3941b67f85cab4d297c9c5386034bb24943c9ec
 RAG_V1201_ARCHIVE = Path(__file__).with_name('history') / 'application-1.20.1.zip'
 RAG_V1201_ARCHIVE_SHA256 = 'cc6c7ea4531aaf1b03edfac604d8ef021dce56f632b064fbb856437a1ead0921'
 IDENTITIES.add((RAG_V1201_ENGINE, V7_CORPUS))
+RAG_V3_AUDIT_ENGINE = 'eeadaa4614def142a5b71f569136db80bc6dc3876399a55195015f9751664331'
+RAG_V3_AUDIT_ARCHIVE = Path(__file__).with_name('history') / 'application-1.20.3-rag-v3.zip'
+RAG_V3_AUDIT_ARCHIVE_SHA256 = '3ae5c1cafbd7e3d5a8900dbaa178de49785ca59ca771ba61a35f6b97700df140'
+IDENTITIES.add((RAG_V3_AUDIT_ENGINE, V7_CORPUS))
+PROCESS_GUARD_LEGACY_ENGINE = 'a7158c8d19422916c201308b35b25084fd162c4ee2a34d01052eb89fb1a1ee45'
+PROCESS_GUARD_LEGACY_ARCHIVE = Path(__file__).with_name('history') / 'application-1.20.3-before-process-guard.zip'
+PROCESS_GUARD_LEGACY_ARCHIVE_SHA256 = '9ee3e3eb558551ddeaf1ea285a8538c953a294929145b14f4b2da4ce11ad737f'
+IDENTITIES.add((PROCESS_GUARD_LEGACY_ENGINE, V7_CORPUS))
 
 RUNNER = '''
 import json, sys
@@ -246,6 +254,10 @@ def verified_archive(identity=None):
         path, checksum = RAG_PROCESS_V119_ARCHIVE, RAG_PROCESS_V119_ARCHIVE_SHA256
     elif identity == (RAG_V1201_ENGINE, V7_CORPUS):
         path, checksum = RAG_V1201_ARCHIVE, RAG_V1201_ARCHIVE_SHA256
+    elif identity == (RAG_V3_AUDIT_ENGINE, V7_CORPUS):
+        path, checksum = RAG_V3_AUDIT_ARCHIVE, RAG_V3_AUDIT_ARCHIVE_SHA256
+    elif identity == (PROCESS_GUARD_LEGACY_ENGINE, V7_CORPUS):
+        path, checksum = PROCESS_GUARD_LEGACY_ARCHIVE, PROCESS_GUARD_LEGACY_ARCHIVE_SHA256
     else:
         raise ValueError('unsupported_historical_identity')
     try:

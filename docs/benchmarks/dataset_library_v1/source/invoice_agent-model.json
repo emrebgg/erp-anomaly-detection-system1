@@ -1,0 +1,116 @@
+{
+  "case_id": "026_k04",
+  "analysis_sha256": "2df3cc3b048587393d3030d65daf4b1f78cdab096df275253846ccb3d0e5d94a",
+  "executed_at": "2026-11-10T09:11:06.169060+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "invoice_arithmetic"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"2df3cc3b048587393d3030d65daf4b1f78cdab096df275253846ccb3d0e5d94a\", \"case_id\": \"026_k04\", \"findings\": [{\"id\": \"invoice_arithmetic\", \"origin\": \"rule\", \"control\": \"invoice_arithmetic\", \"title\": \"Fatura toplamı bileşenlerle eşleşmiyor\", \"status\": \"review_candidate\", \"expected\": \"Toplam = ara toplam + vergi + sevkiyat − indirim; 0,01 tolerans.\", \"observation\": \"Kayıt toplamı 139.00; bileşen hesabı 129.00; fark 10.00.\", \"facts\": [{\"label\": \"Kayıt toplamı\", \"value\": \"139.00\"}, {\"label\": \"Hesaplanan toplam\", \"value\": \"129.00\"}], \"evidence_ids\": [\"invoices:026_k04\"], \"explanation\": \"Kayıt toplamı 139.00; bileşen hesabı 129.00; fark 10.00. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.\", \"alternative\": \"Belge eksikliği, geçerli süreç istisnası veya farklı muhasebe esası ayrıca kontrol edilmelidir.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"scope_abstention\", \"matches\": [], \"reason\": \"Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.\", \"legal_verdict_allowed\": false}, \"allowed_finding_ids\": [\"invoice_arithmetic\"], \"allowed_source_ids\": [], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "58cd0d0f1606c07c7b5c3d662d8e083ceb7f52cb583f91bd2eaaa9f816c1ef75",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:11:37.7926601Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"invoice_arithmetic\"], \"source_ids\": []}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 31565599600,
+    "load_duration": 7291300,
+    "prompt_eval_count": 492,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 13146075000,
+    "eval_count": 24,
+    "eval_duration": 18183824000
+  },
+  "selection": {
+    "finding_ids": [
+      "invoice_arithmetic"
+    ],
+    "source_ids": []
+  },
+  "draft": [
+    {
+      "title": "Fatura toplamı bileşenlerle eşleşmiyor",
+      "text": "Kayıt toplamı 139.00; bileşen hesabı 129.00; fark 10.00. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.",
+      "facts": [
+        {
+          "label": "Kayıt toplamı",
+          "value": "139.00"
+        },
+        {
+          "label": "Hesaplanan toplam",
+          "value": "129.00"
+        }
+      ],
+      "evidence_ids": [
+        "invoices:026_k04"
+      ]
+    }
+  ],
+  "legal_sources": [],
+  "legal_scope": "scope_abstention",
+  "missing_information": "Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.",
+  "elapsed_seconds": "31.73657",
+  "explanation_sha256": "f13c57412677e14f6669c6e0d8280dfde0736fe2a4efd25850179defa09e4861"
+}

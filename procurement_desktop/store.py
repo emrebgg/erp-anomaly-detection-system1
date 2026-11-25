@@ -156,9 +156,20 @@ class Store:
             if digest(snapshot)!=row['snapshot_sha256']: raise ValueError('saved_snapshot_changed')
             from .validation import validate_snapshot
             validate_snapshot(snapshot)
-        except (ValueError,TypeError,KeyError) as exc: raise CorruptRecord('saved_snapshot_changed') from exc
-        return {**self.metadata(row),'snapshot':snapshot,'history':[
-            {'revision':e['revision'],'kind':e['kind'],'actor':e['actor'],'at':e['at'],'details':json.loads(e['details'])} for e in events]}
+            if len(events)!=row['revision']: raise ValueError('saved_history_changed')
+            history=[]
+            for revision,event in enumerate(events,1):
+                if (event['revision']!=revision or event['kind'] not in ('saved','updated','restored')
+                        or not isinstance(event['actor'],str) or len(event['actor'])>120):
+                    raise ValueError('saved_history_changed')
+                datetime.fromisoformat(event['at'])
+                details=json.loads(event['details'])
+                if type(details) is not dict or len(event['details'])>20000:
+                    raise ValueError('saved_history_changed')
+                history.append({'revision':event['revision'],'kind':event['kind'],'actor':event['actor'],
+                                'at':event['at'],'details':details})
+        except (ValueError,TypeError,KeyError,RecursionError) as exc: raise CorruptRecord('saved_record_changed') from exc
+        return {**self.metadata(row),'snapshot':snapshot,'history':history}
 
     def update(self, identity, change: CaseUpdate):
         stamp=now()
@@ -200,12 +211,18 @@ class Store:
 
     def preview_restore(self, raw):
         data=validate_backup(raw)
-        existing={row['id']:row for row in self.list(limit=10000)['items']}
+        # Match the same two unique keys used by restore, across the full store.
+        with self.connection() as db:
+            rows=db.execute('SELECT id,session_id,title,actor,snapshot_sha256,revision,notes,status FROM cases').fetchall()
+        existing={row['id']:row for row in rows}
+        sessions={row['session_id']:row for row in rows}
         new=[]; same=[]; conflicts=[]
         for item in data['cases']:
             c=item['case']; old=existing.get(c['id'])
+            if old is None and c['session_id'] in sessions:
+                conflicts.append(c['id']); continue
             if not old: new.append(c['id'])
-            elif old['snapshot_sha256']==c['snapshot_sha256'] and old['revision']==c['revision'] and old['notes']==c['notes'] and old['status']==c['status']: same.append(c['id'])
+            elif all(old[k]==c[k] for k in ('session_id','snapshot_sha256','revision','notes','status','title','actor')): same.append(c['id'])
             else: conflicts.append(c['id'])
         return {'data':data,'summary':{'new':len(new),'existing':len(same),'conflicts':len(conflicts),'total':len(data['cases'])}}
 
@@ -275,7 +292,7 @@ def validate_backup(raw):
                 if type(details) is not dict or len(event['details'])>20000: raise ValueError('backup_details')
         validate_historical_batch(historical)
         return data
-    except (OSError, EOFError, zlib.error, AttributeError, KeyError, TypeError, UnicodeError, ValueError) as exc:
+    except (OSError, EOFError, zlib.error, AttributeError, KeyError, TypeError, UnicodeError, ValueError, RecursionError) as exc:
         raise ValueError('invalid_backup') from exc
 
 

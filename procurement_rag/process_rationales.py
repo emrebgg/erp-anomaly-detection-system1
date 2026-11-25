@@ -11,7 +11,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-import unicodedata
 
 from payables_system2.client import Client, ProviderError, Settings
 from payables_system2.protocol import canonical, digest
@@ -19,6 +18,7 @@ from procurement_legal.corpus import Corpus
 from procurement_legal.explanation import MODEL
 from procurement_process.core import policy_hash as process_policy_hash
 from . import rationales as record_policy
+from .prose_checks import definite_verdict, hidden_formatting
 from .retrieval import RetrievalRequest, retrieve
 
 VERSION = 'procurement_process_rag_v1'
@@ -41,7 +41,9 @@ LABELS = {'score':'ML sıra dışılık puanı; olasılık değildir', 'threshol
 
 
 def policy_hash():
+    root=Path(__file__).parent
     return digest({'process_rationales.py':sha256(Path(__file__).read_bytes()).hexdigest(),
+                   'prose_checks.py':sha256((root/'prose_checks.py').read_bytes()).hexdigest(),
                    'record_rationale_policy':record_policy.policy_hash(), 'process_policy':process_policy_hash()})
 
 
@@ -155,13 +157,12 @@ def validate_prose(raw, context):
     allowed_numbers = numbers(canonical({k: v for k, v in context.items() if k != 'retrievals'}))
     def text(text, low, high):
         if (type(text) is not str or not low <= len(text) <= high or text != text.strip()
-                or any(unicodedata.category(c) == 'Cc' or c in '<>' for c in text)
+                or hidden_formatting(text) or any(c in '<>' for c in text)
                 or re.search(r'https?://|www\.', text, re.I) or not text.endswith(('.', '!', '?'))):
             raise ValueError('prose_text')
         if not numbers(text) <= allowed_numbers:
             raise ValueError('prose_number')
-        if re.search(r'(?:mevzuata|hukuka|kanuna)\s+(?:aykırıdır|uygundur)|kamu\s+zararı\s+oluşmuştur|'
-                     r'ihlal\s+(?:edilmiştir|kesinleşmiştir)|suçludur', text, re.I):
+        if definite_verdict(text):
             raise ValueError('prose_verdict')
     text(value['case_summary'], 30, 500)
     questions = value['question_ids']

@@ -1,0 +1,113 @@
+{
+  "checks": {
+    "method": true,
+    "threshold": true,
+    "split_ids_sha256": true,
+    "feature_names": true,
+    "tree_sha256": true,
+    "reference_sha256": true,
+    "evaluation": true,
+    "baseline_evaluation": true
+  },
+  "process": {
+    "state": "described_only",
+    "calibrated_edges": 0,
+    "precision": "calendar_day_partial_order",
+    "threshold_is_legal_deadline": false,
+    "strata": [
+      "country"
+    ],
+    "observation_unit": "source_row_not_unique_tender",
+    "source_events": 32460,
+    "transitions": [
+      {
+        "stratum": [
+          "unknown",
+          "BG"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 292,
+        "min_days": 57,
+        "max_days": 666,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "ES"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 4752,
+        "min_days": 5,
+        "max_days": 1939,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "FR"
+        ],
+        "from": "İhale sonuç ilanı",
+        "to": "İhale çağrısı yayını",
+        "source_rows": 3,
+        "min_days": 2,
+        "max_days": 2,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "FR"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 1265,
+        "min_days": 10,
+        "max_days": 2359,
+        "calibration_groups": 1
+      },
+      {
+        "stratum": [
+          "unknown",
+          "HU"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 3203,
+        "min_days": 1,
+        "max_days": 13,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "LV"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 3038,
+        "min_days": 7,
+        "max_days": 893,
+        "calibration_groups": 1
+      },
+      {
+        "stratum": [
+          "unknown",
+          "PT"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 420,
+        "min_days": 22,
+        "max_days": 1260,
+        "calibration_groups": 0
+      }
+    ],
+    "reason": "Olaylar var; karşılaştırılabilir ayrı geçmiş geçişleri yetersiz."
+  },
+  "input_sha256": "3c7a7cd8f3bff40f25e22f21c6f023ad6bc2028a739f6f9ae1e9d8f3365b9e3b",
+  "engine_sha256": "3ded1d6624929da12d2e4adca0240bdf4ee98dd78e72ef063178dbeaed159d97",
+  "rules": 3
+}

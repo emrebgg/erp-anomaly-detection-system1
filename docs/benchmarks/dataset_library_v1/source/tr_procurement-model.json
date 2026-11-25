@@ -1,0 +1,206 @@
+{
+  "case_id": "DQ2-00126b93bed0385c64e89307",
+  "analysis_sha256": "cb25e54f8e739e6244c3b9b17e4f49c311f143d417a56d6cdea46e88aeec168a",
+  "executed_at": "2026-11-10T09:11:41.673787+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A1"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"cb25e54f8e739e6244c3b9b17e4f49c311f143d417a56d6cdea46e88aeec168a\", \"case_id\": \"DQ2-00126b93bed0385c64e89307\", \"findings\": [{\"id\": \"A1\", \"control\": \"medical_22f_basis\", \"origin\": \"rule\", \"status\": \"review_candidate\", \"title\": \"22/f tıbbi alım gerekçesi ve ürün grubu\", \"observation\": \"bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli\", \"facts\": [{\"id\": \"F1\", \"label\": \"Tıbbi ürün grubu\", \"value\": \"Tıbbi cihaz\", \"evidence_ids\": [\"O1\"]}, {\"id\": \"F2\", \"label\": \"22/f gerekçesi\", \"value\": \"Acil durumda kullanılacak ürün\", \"evidence_ids\": [\"O1\"]}, {\"id\": \"F3\", \"label\": \"Gerekçe referansı\", \"value\": \"var\", \"evidence_ids\": [\"O1\"]}], \"calculation\": null, \"evidence_ids\": [], \"source_ids\": [\"TR-4734-22F\"], \"explanation\": \"bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"retrieved\", \"matches\": [{\"source_id\": \"TR-4734-22F\", \"law\": \"4734 sayılı Kamu İhale Kanunu\", \"article\": \"22 · birinci fıkra (f)\", \"title\": \"22/f tıbbi alım gerekçesi\", \"url\": \"https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx\", \"mapping_limit\": \"Tıbbi ürün olmak tek başına 22/f gerekçesi değildir. Bildirilen ürün ve gerekçe eşleşmesi yalnız üst veri kontrolüdür. Asıl belge, alternatif bent, test/tetkik sarfının nitelendirilmesi ve somut kapsam uzman tarafından incelenmelidir. Yeni bir zorunlu belge türü veya hukuka aykırılık kararı üretilmez.\", \"version_id\": \"4734-22f-20081205\", \"applicability\": {\"eligibility\": \"candidate\", \"temporal_status\": \"verified\", \"date_resolutions\": [{\"date\": \"2026-03-23\", \"source_id\": \"TR-4734-22F\", \"version_id\": \"4734-22f-20081205\", \"status\": \"verified\", \"document_sha256\": [\"6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd\", \"e77e34ac984de6ad14fde49381676eceec9e4ea797a3798a3b97619e053d57ba\"], \"excerpt_ids\": [\"4734-22f\", \"5812-publication\", \"5812-8f\", \"5812-35\"], \"effective_from\": \"2008-12-05\", \"effective_to\": null, \"verified_through\": \"2026-11-01\", \"temporal_basis\": \"KİK güncel bent metni ve değişiklik notu 5812 m.8 ile karşılaştırıldı. TBMM resmî nüshası yayın tarihini 05.12.2008/27075 olarak verir; 5812 m.35(a) m.8 için yayım tarihinde yürürlük öngörür. Kabul tarihi 20.11.2008 başlangıç değildir.\", \"document_urls\": [\"https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx\", \"https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc093/kanuntbmmc093/kanuntbmmc09305812.pdf\"]}], \"transaction_dates\": [\"2026-03-23\"], \"reasons\": [\"İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.\", \"Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir.\"], \"legal_conclusion_allowed\": false}, \"excerpts\": [{\"id\": \"4734-22f\", \"text\": \"f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.\", \"document_id\": \"kik-4734\", \"text_sha256\": \"afdfd751da884fbd2cc25b59f6df0a9a0c752361fd44c936930e202f7557441c\", \"document_sha256\": \"6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd\", \"locator\": {\"kind\": \"paragraph\", \"index\": 455}}], \"score\": \"3.6574611\", \"matched_terms\": [\"22\", \"alım\", \"gerekçesi\", \"tıbbi\"], \"transaction_dates\": [\"2026-03-23\"]}], \"queries\": [\"A1\"], \"method\": \"scoped_query_retrieval\", \"reason\": null, \"legal_verdict_allowed\": false, \"packet_sha256\": \"3586deb102f03a111eb71e1b20938c005df9ce1b98656411f7426158dd09668b\"}, \"allowed_finding_ids\": [\"A1\"], \"allowed_source_ids\": [\"0\"], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "945be4c1ee4a0d3eb9af17ef64ea7206fddb87b876a66be25035b13b21c94433",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:13:08.3668088Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"A1\"], \"source_ids\": [\"0\"]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 86624071400,
+    "load_duration": 8586700,
+    "prompt_eval_count": 1726,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 72414237000,
+    "eval_count": 20,
+    "eval_duration": 14029941000
+  },
+  "selection": {
+    "finding_ids": [
+      "A1"
+    ],
+    "source_ids": [
+      "0"
+    ]
+  },
+  "draft": [
+    {
+      "title": "22/f tıbbi alım gerekçesi ve ürün grubu",
+      "text": "bildirilen gerekçe ve ürün grubu eşleşmiyor; alternatif bent ve asıl belge incelenmeli",
+      "facts": [
+        {
+          "id": "F1",
+          "label": "Tıbbi ürün grubu",
+          "value": "Tıbbi cihaz",
+          "evidence_ids": [
+            "O1"
+          ]
+        },
+        {
+          "id": "F2",
+          "label": "22/f gerekçesi",
+          "value": "Acil durumda kullanılacak ürün",
+          "evidence_ids": [
+            "O1"
+          ]
+        },
+        {
+          "id": "F3",
+          "label": "Gerekçe referansı",
+          "value": "var",
+          "evidence_ids": [
+            "O1"
+          ]
+        }
+      ],
+      "evidence_ids": []
+    }
+  ],
+  "legal_sources": [
+    {
+      "source_id": "TR-4734-22F",
+      "law": "4734 sayılı Kamu İhale Kanunu",
+      "article": "22 · birinci fıkra (f)",
+      "title": "22/f tıbbi alım gerekçesi",
+      "url": "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx",
+      "mapping_limit": "Tıbbi ürün olmak tek başına 22/f gerekçesi değildir. Bildirilen ürün ve gerekçe eşleşmesi yalnız üst veri kontrolüdür. Asıl belge, alternatif bent, test/tetkik sarfının nitelendirilmesi ve somut kapsam uzman tarafından incelenmelidir. Yeni bir zorunlu belge türü veya hukuka aykırılık kararı üretilmez.",
+      "version_id": "4734-22f-20081205",
+      "applicability": {
+        "eligibility": "candidate",
+        "temporal_status": "verified",
+        "date_resolutions": [
+          {
+            "date": "2026-03-23",
+            "source_id": "TR-4734-22F",
+            "version_id": "4734-22f-20081205",
+            "status": "verified",
+            "document_sha256": [
+              "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd",
+              "e77e34ac984de6ad14fde49381676eceec9e4ea797a3798a3b97619e053d57ba"
+            ],
+            "excerpt_ids": [
+              "4734-22f",
+              "5812-publication",
+              "5812-8f",
+              "5812-35"
+            ],
+            "effective_from": "2008-12-05",
+            "effective_to": null,
+            "verified_through": "2026-11-01",
+            "temporal_basis": "KİK güncel bent metni ve değişiklik notu 5812 m.8 ile karşılaştırıldı. TBMM resmî nüshası yayın tarihini 05.12.2008/27075 olarak verir; 5812 m.35(a) m.8 için yayım tarihinde yürürlük öngörür. Kabul tarihi 20.11.2008 başlangıç değildir.",
+            "document_urls": [
+              "https://dosyalar.kik.gov.tr/genel/IhaleGovTr/Kanunlar/4734.docx",
+              "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc093/kanuntbmmc093/kanuntbmmc09305812.pdf"
+            ]
+          }
+        ],
+        "transaction_dates": [
+          "2026-03-23"
+        ],
+        "reasons": [
+          "İşlem tarihlerindeki belirtilen fıkra sürümü resmî metin ve yürürlük deliliyle eşleşti.",
+          "Kurum kapsamı beyanı, özel hükümler ve somut işlem belgeleri ayrıca incelenmelidir."
+        ],
+        "legal_conclusion_allowed": false
+      },
+      "excerpts": [
+        {
+          "id": "4734-22f",
+          "text": "f) (Değişik: 20/11/2008-5812/8 md.) Özelliğinden ve belli süre içinde kullanılma zorunluluğundan dolayı stoklanması ekonomik olmayan veya acil durumlarda kullanılacak olan ilaç, aşı, serum, anti-serum, kan ve kan ürünleri ile ortez, protez gibi uygulama esnasında hastaya göre belirlenebilen ve hastaya özgü tıbbî sarf malzemeleri, test ve tetkik sarf malzemeleri alımları.",
+          "document_id": "kik-4734",
+          "text_sha256": "afdfd751da884fbd2cc25b59f6df0a9a0c752361fd44c936930e202f7557441c",
+          "document_sha256": "6c7a46ce12674732c00a50c0171ba75641328462b7d2ce578364e6bb297e5cbd",
+          "locator": {
+            "kind": "paragraph",
+            "index": 455
+          }
+        }
+      ],
+      "score": "3.6574611",
+      "matched_terms": [
+        "22",
+        "alım",
+        "gerekçesi",
+        "tıbbi"
+      ],
+      "transaction_dates": [
+        "2026-03-23"
+      ]
+    }
+  ],
+  "legal_scope": "retrieved",
+  "missing_information": null,
+  "elapsed_seconds": "86.6946479",
+  "explanation_sha256": "3b16114950d4e9b46c14080f0a49661ea37b67b93c70eebe52bfa1dc17bef2dd"
+}

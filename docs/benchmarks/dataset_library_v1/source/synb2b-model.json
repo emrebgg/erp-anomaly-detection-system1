@@ -1,0 +1,120 @@
+{
+  "case_id": "TX00000008",
+  "analysis_sha256": "ec9aa2aa9c0caa252c30818413d4c1310b36de2462a2b14b3b82c7c06fe4db92",
+  "executed_at": "2026-11-10T09:05:53.430869+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "isolation_forest"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"ec9aa2aa9c0caa252c30818413d4c1310b36de2462a2b14b3b82c7c06fe4db92\", \"case_id\": \"TX00000008\", \"findings\": [{\"id\": \"isolation_forest\", \"origin\": \"machine_learning\", \"control\": \"isolation_forest\", \"title\": \"Öğrenilmiş modelde olağandışı kayıt\", \"status\": \"review_candidate\", \"expected\": \"Ayrı kalibrasyon grubunun %95 skor sınırı: 0.580799.\", \"observation\": \"Bu kaydın Isolation Forest skoru 0.626287; eşik 0.580799. Etiket öğrenmede ve eşikte kullanılmadı.\", \"facts\": [{\"label\": \"Model skoru\", \"value\": \"0.626287\"}, {\"label\": \"Kalibrasyon eşiği\", \"value\": \"0.580799\"}, {\"label\": \"supplier_age_days · gözlenen / öğrenme medyanı / %5–%95 aralığı\", \"value\": \"0 / 197.215 / [9.817, 420.274]\"}], \"evidence_ids\": [\"transactions:TX00000008\"], \"explanation\": \"Bu kaydın Isolation Forest skoru 0.626287; eşik 0.580799. Etiket öğrenmede ve eşikte kullanılmadı. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.\", \"alternative\": \"Belge eksikliği, geçerli süreç istisnası veya farklı muhasebe esası ayrıca kontrol edilmelidir.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"scope_abstention\", \"matches\": [], \"reason\": \"Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.\", \"legal_verdict_allowed\": false}, \"allowed_finding_ids\": [\"isolation_forest\"], \"allowed_source_ids\": [], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "9d92cb5c2c7eba865469a67e1fdff2785f503bb9980ccffa4894f2140143a0be",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:06:32.4265136Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"isolation_forest\"], \"source_ids\": []}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 38943879800,
+    "load_duration": 5987300,
+    "prompt_eval_count": 575,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 15174543000,
+    "eval_count": 25,
+    "eval_duration": 23442833000
+  },
+  "selection": {
+    "finding_ids": [
+      "isolation_forest"
+    ],
+    "source_ids": []
+  },
+  "draft": [
+    {
+      "title": "Öğrenilmiş modelde olağandışı kayıt",
+      "text": "Bu kaydın Isolation Forest skoru 0.626287; eşik 0.580799. Etiket öğrenmede ve eşikte kullanılmadı. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.",
+      "facts": [
+        {
+          "label": "Model skoru",
+          "value": "0.626287"
+        },
+        {
+          "label": "Kalibrasyon eşiği",
+          "value": "0.580799"
+        },
+        {
+          "label": "supplier_age_days · gözlenen / öğrenme medyanı / %5–%95 aralığı",
+          "value": "0 / 197.215 / [9.817, 420.274]"
+        }
+      ],
+      "evidence_ids": [
+        "transactions:TX00000008"
+      ]
+    }
+  ],
+  "legal_sources": [],
+  "legal_scope": "scope_abstention",
+  "missing_information": "Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.",
+  "elapsed_seconds": "38.9999821",
+  "explanation_sha256": "a3fe5aaa655bc9550d943b35650011a5f11e4b731b2926f4dfdeb3c79d8b6301"
+}

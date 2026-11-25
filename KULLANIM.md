@@ -1,6 +1,184 @@
 # ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi
 
-Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.3
+Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.6
+
+## 1.20.6 ile analize geri dönme
+
+Yeni bir kütüphane analizi durdurulur veya hata verirse **Son tamamlanan analizi aç** ile önceki bulguları ve gerekçeleri tekrar açabilirsiniz. Kütüphane ve BPI ekranında başarısız model denemesi bildirilir ve önceki kabul edilen taslak görünür kalır. **Süreç ve ML** ekranında bulguya ait özgün olayları, modelin kullandığı mevzuat alıntılarını ve incelenecek belgeleri açabilirsiniz.
+
+## 1.20.5 ile veri koruma
+
+`Baslat.cmd` uygulamayı aynı bilgisayarda açar. Aynı veri klasörünü kullanan ikinci sunucu farklı portta da başlatılamaz. Başlatıcı sürüm değişikliğinde önce açık uygulamayı kapatmanızı ister.
+
+Kaydın işlem geçmişi bozulmuş veya eksilmişse uygulama bütünlük hatası gösterir; sağlam dosyalar açılmaya devam eder. Yedek önizlemesi, aynı dosya kimliğinin farklı inceleme oturumuna ait olduğu durumu çakışma olarak gösterir. Geri yükleme mevcut kaydın üzerine yazmaz.
+
+Yardım ekranındaki **Yedek indir**, Kayıtlı dosyalar bölümündeki satın alma dosyalarını, notlarını ve geçmişini kapsar. Fatura inceleme dosyaları ve veri kütüphanesi analizleri bu dosyaya dahil değildir. **Tüm çalışmaların yedeği için `Durdur.cmd` ile uygulamayı kapatın ve Yardım ekranında gösterilen veri klasörünün tamamını başka bir konuma kopyalayın.** Taşıma sırasında klasör içeriğini eksiltmeyin. Güncelleme için bu klasörü silmeyin.
+
+Bu sürümün güncel doğrulaması ve açık kabul işleri: [14 Kasım kullanıcı hazırlığı](docs/USER_READINESS_2026-11-14.md).
+
+## Yeni modeli gerçekten çalıştırma
+
+**Araştırmacı kontrolü**: uzman olmadığında kullanılacak ayrı ekran.
+40 sabit örneğin 40'ında gerçek yerel model gerekçesi hazırdır. 1.571 dosya
+ve toplam 43 gerçek metin denetlendi; 17 sayı/gösterim işareti elle bakılmak
+üzere gösterilir. Araştırmacı formu boştur; uzman onayı veya hukuk/anlam
+doğruluğu yüzdesi üretilmez. [Gösterim ve sınırlar](docs/RESEARCHER_EVALUATION_V1.md).
+
+Canlı sonucun ardından **Adayların inceleme dosyalarını hazırla** düğmesiyle
+kanıt ve kapsam paketlerini saklayın. **Fatura inceleme dosyaları** ekranından
+yerel modele tek kayıt veya sıra halinde gerekçe yazdırabilir, insan formunu
+kaydedebilir ve yazdırılabilir rapor açabilirsiniz. Her aşamanın gerçek sayacı
+ayrıdır. İlk 3 gerçek model yanıtına araştırmacı örneklerinin 40 yanıtı eklendi;
+mevcut inceleme klasöründe toplam 43 yanıt saklıdır. İnsan incelemesi bekliyor.
+Mevzuat kapsamı olmayan kontroller eksik
+alanlarıyla gösterilir. [Uçtan uca gösterim](docs/INVOICE_WORKFLOW_V1.md).
+Yazılı gerekçe için Ollama ve `gemma4:12b-it-q4_K_M` ayrıca gerekir; fatura
+sınıflandırması, kanıt ve kapsam hesabı bu servise bağlı değildir.
+
+**Canlı fatura analizi → 100 bin işlemi şimdi analiz et**. Donmuş çok ağlı
+CatBoost modeli, araştırmada ölçülmüş ilk yeni sentetik ağın **tüm satırlarını
+yeniden puanlar**. Hazır sonuç göstermez; yeni eğitim veya eşik seçimi yapmaz.
+Ollama/CatBoost kurulumu gerekmez. Ekranda ilerleme, alarm isabeti, hedef yakalama,
+F1, doğruluk ve dört hata grubu görünür. Hiç alarm vermeyen karşılaştırma da vardır.
+
+Doğrulanan gösterim: **1.400 bulunan hedef, 151 yanlış alarm, 100 kaçırılan hedef**.
+Alarm isabeti **%90,26**, yakalama **%93,33**, F1 **%91,77**. Bu sonuç aynı
+üreticinin sentetik ağına aittir; bağımsız gerçek şirket başarısı değildir.
+Yeni model B2B fatura akışındadır; diğer kaynakların kendi ölçümleri
+**Model başarımı** ekranında bulunur.
+
+**Kaçırılan hedefler / Yanlış alarmlar** filtresinden işlem seçin: kaynak kaydı,
+74 model girdisi, gerçekten daha eski eş işlemler ve altı tek-girdi karşılaştırması
+açılır. Karşılaştırma SHAP veya nedensellik değildir; hukuki hüküm üretmez.
+**İşlem kanıtını indir**, model/girdi kimliklerini de içerir.
+
+Kendi veriniz için **JSON şablonunu indir**, geçmişi doldurup dosyayı yükleyin,
+**Yüklediğim veriyi analiz et** düğmesine basın. Etiketsiz veriye başarı yüzdesi
+verilmez. Sonuç geçicidir; yeni analiz öncekini değiştirir. Kapatmadan **Tüm
+sonuçları ve girdiyi indir** bağlantısını kullanın. Aynı açılışta sayfa yenilemek
+adresteki çalışma kimliğiyle sonucu geri getirir.
+[Canlı gösterim, veri biçimi ve doğrulama](docs/LIVE_INVOICES_V1.md).
+
+## Modellerin başarımını görme
+
+Ana sayfada **Model başarımını gör** veya sol menüde **Model başarımı**.
+Tamamlanmış analizin etiketli değerlendirme sonuçları kaynak bazında karşılaştırılır:
+genel/dengeli doğruluk, kesinlik, yakalama, F1, sıralama başarımı ve hata oranları.
+Bir kaynak adına, ardından **Bulunan hedef / Kaçırılan hedef / Yanlış alarm /
+Doğru ayrılan normal** kutusuna basın. **Kaydı aç** özgün kaydı ve gerekçesini açar;
+kaçırılan kayıtlarda modelin işaretlemediği de açıkça görünür.
+
+**Denenen modeller** tablosu model seçimi için kullanılan doğrulama bölümüdür;
+ayrı değerlendirme sonucu gibi okunmaz. Etiketsiz taban aynı değerlendirme
+kayıtlarında karşılaştırılır. Genel doğruluk, hiç alarm vermeyen karşılaştırmayla
+birlikte gösterilir. Bütün kaynakların ölçülememe nedenleri, altı kapsam adımı,
+gerçek LLM çağrıları ve JSON/CSV indirme bu ekrandadır. Anlam/hukuk doğruluğu
+ölçülmüş sayılmaz. [Ölçüm yöntemi ve güncel kanıt](docs/MODEL_PERFORMANCE_2026-11-11.md).
+
+**Yeni modelleri karşılaştır** düğmesi, beş kaynakta 70 aday/tarif
+karşılaştırması yapılan ayrı geliştirme deneyini açar. Önceki/yeni kesinlik,
+yakalama, F1 ve hatalar birlikte görünür. İki kaynakta F1 yükseldi,
+ikisinde geriledi, birinde aynı kaldı; canlı model değiştirilmedi.
+Deney kaydedilmiş kanıttır, ekranı açmak eğitim başlatmaz.
+[Deney yöntemi ve sonuçlar](docs/LIBRARY_MODEL_TRIAL_V4.md).
+
+## Çok veri setiyle gösterim
+
+**Doğrulama ve sunum** menüsü dört bölümü birleştirir: kaynak bazında hata
+analizi, üç yeni sentetik ağın değerlendirmesi, 19 kayıtlık gerekçe/uzman
+inceleme paketi ve hoca gösterimi. Yeni ağlarda aynı kayıtlar üzerindeki
+karşılaştırmada kesinlik %85,39 → %89,77; yakalama %79,36 → %93,44.
+300.000 kayıt / 4.500 enjekte hedef; bağımsız gerçek şirket başarısı değildir.
+
+Yeni bulunan ve yanlış işaretlenen birer örnekte 74 alanın model skoruna
+katkısı ölçülür; önceki işlem referansları açılır. Katkı nedensellik veya
+hukuk hükmü değildir. Uzman formu boş ve bekliyor başlar; girilen notlar
+**Formu tarayıcıda sakla** ile bu tarayıcıda korunur, JSON indirilebilir.
+Kişinin uzmanlığı uygulama tarafından doğrulanmaz ve doğruluk yüzdesi üretilmez.
+Kanıt ekranı gerçek tamamlanmış çalışmaların arşividir; açmak yeni eğitim
+veya üretim başlatmaz. Canlı veri kütüphanesi ve aktif sonuçlar ayrıca korunur.
+[Gösterim akışı](docs/HOCA_GOSTERIM_V5.md) · [Yöntem ve sonuç](docs/RESEARCH_DESK_V5.md).
+
+Ana sayfada **Veri setlerini analiz et** veya sol menüde **Veri kütüphanesi**.
+17 paket / 11 kaynak ailesi görünür. Bu bilgisayarda 16 paket canlı analiz
+edilir; BPI'nin bütün kaynağı **BPI tam taraması** bağlantısıyla ayrıca çalışır.
+Lisansı belirsiz ERPsim ve Invoice Agent girdileri taşınabilir ZIP'e alınmaz;
+bu iki kaynak katalogda nedenleriyle görünür. ZIP'te 14 paket hazırdır.
+
+**Seçili kaynakları analiz et** ile başlayın. Öğrenme ve doğrulama grupları
+ayrıdır. Etiketli kaynakta öğrenme etiketi hedef/normal referansı, doğrulama
+etiketi model/eşik seçimi içindir; değerlendirme etiketi seçime katılmaz.
+Kimlik/etiket özellik değildir. Etiketsiz taban karşılaştırması korunur.
+Precision, recall, F1, yanlış pozitif ve gerçek destek birlikte görünür.
+**Modelin işlem bağlamı** ile hesapların kaynaklarını açın.
+[Güncel V3 ölçümleri ve sınırlar](docs/LIBRARY_REFERENCE_V3_2026-11-11.md).
+Bitince aday / işaret yok /
+kanıt yetersiz kartları ve kayıt listesi açılır. Veri setini değiştirin,
+adayın sayısal karşılaştırmasını ve kaynak kimliklerini inceleyin. Kaynak
+kaydı, alan değerleri ve tam girdi de açılabilir. **Bulguları aç** sizi sonuca
+götürür; kaynak tablosunda diğer satırlar için kaydırın.
+
+Yeni OCEL kaynağında olay geçişleri, yeni NAO kaynağında gerçek tedarikçi
+ödemeleri vardır. Türkiye kontrol girdilerinde mevcut mevzuat kapıları ve
+ayrı geçmişli süreç modeli gösterilir. Yabancı veriye Türk kanunu uygulanmaz.
+Her satırda veri / kural / ML / süreç / RAG / LLM durumu ayrı gösterilir.
+
+**Yerel modelle açıkla**, seçili kayıtta gerçekten Ollama çağırır. Veri
+kütüphanesinde model artık gözlemin önemini, alternatif açıklamayı, koşullu
+mevzuat ilişkisini ve incelenecek belgeleri kendisi yazar. Hesaplanmış olgular
+ayrıca korunur. Kaynak kimlikleri denetlenir; metnin anlam/hukuk doğruluğu
+otomatik onaylanmaz. Ham istek ve yanıt indirilen kanıt dosyasındadır.
+`gemma4:12b-it-q4_K_M` bu bilgisayarda kuruludur; Ollama servisinin açık olması
+gerekir. İlk yükleme uzun sürebilir. Model pakete dahil değildir.
+
+Tamamlanan çoklu analiz ve model yanıtları bu bilgisayarın veri klasöründe
+otomatik saklanır. Uygulama kapanıp açılınca aynı sonuç ve yanıtlar geri
+gelir; yeni hesap veya model çağrısı yapılmış gibi gösterilmez. Kaynak ya da
+hesaplama sürümü değişmişse eski sonuç kullanılmaz ve yeni analiz istenir.
+Saklama hatası ekranda belirtilir. Ayrıca **Bu analizi kanıtlarıyla indir**
+ile JSON kopyasını alın. Genel yedek, kayıtlı inceleme dosyalarının ayrı
+akışıdır; çoklu analizin JSON kopyasını ayrıca koruyun.
+
+Avrupa ihale kaynağında **32.460 gerçek ilan olayı** ve ülkelere göre geçiş
+özeti vardır. Üç ters ilan sırası, kaynak eşlemesi/belge kontrolü adayıdır.
+Ayrı kalibrasyon grubu yetersiz olduğunda uzun bekleme eşiği uydurulmaz.
+ML bulgularında, doğrulanan ülke/yıl güzergâhında resmî TFEU 101 metni
+koşullu bağlam olarak getirilir. 2012 kaynak baskısı işlem tarihindeki hukuk
+sürümü doğrulamasının yerine geçmez; anlaşma, ticaret etkisi ve muafiyetler
+ayrıca incelenir. Yalnız tarih sırası bulgusuna rekabet hükmü bağlanmaz.
+[Uçtan uca çalışma ve sınırlar](docs/LIBRARY_FLOW_V3_2026-11-10.md).
+**Bu analizi kanıtlarıyla indir**, bütün kayıtları, ölçümleri ve gerçek
+model istek/yanıtlarını korur. Açıklama sayfa yenilendiğinde ve uygulama yeniden
+açıldığında aynı kaydedilmiş çalışmadan geri görünür. JSON ayrıca taşınabilir
+kanıt kopyasıdır.
+
+Yayıncı etiketli kaynakların precision/recall değerleri kendi içinde
+gösterilir. Bazı keşif modelleri zayıftır; kaynak sayısı başarı oranı değildir.
+Türkiye varyasyonları geliştirici kontrolüdür. Bağımsız hukuk/kurum doğruluğu
+ölçümü değildir. [Gösterim ve bütün kanıtlar](docs/MULTI_DATASET_2026-11-10.md).
+
+## BPI tam özgün kaynakla gösterim
+
+**BPI tam taraması** veya **Tam veri taraması** menüsü, özgün BPI 2019
+dosyasındaki **251.734 kalem / 1.595.923 olayı** baştan okur. Tam kaynak içeren
+pakette internet, Python kurulumu ve Ollama gerekmez. İlerleme gerçek işlenen
+kalem/olay sayısını gösterir; sayfa yenilense de çalışan taramaya dönülür.
+Kaynak kimliği doğrulandıktan sonra **79 aday, 210.125 işaretsiz, 41.530 kapsam dışı**
+sonucu görünür. Sonuç kartları ve altı kontrol tıklanabilir; her adayın bütün
+olaylarını, sayısal gerekçesini ve beklenen/gözlenen süreci açar. **Tam taramayı
+kanıtlarıyla indir**, bütün adayları ve tam geçmişlerini içeren JSON verir.
+İşaretsiz/kapsam dışı kalemlerden yalnız ilk 12 örnek gösterilir; toplamlar bütün
+kaynaktan hesaplanır. Tarama durdurulursa veya doğrulanamazsa kısmi sonuç kullanılmaz.
+Tam kaynak bulunmayan eski paketlerde aşağıdaki hızlı gösterim kullanılabilir.
+
+**Gerçek veriyle analiz** düğmesi veya **Veri seti ve bulgular** menüsüyle başlayın.
+BPI 2019'un özgün kaynağından alınmış 87 kalem / 2.082 olaylık amaçlı örneklem
+pakete dahildir. **Veri setini analiz et** altı süreç kontrolünü canlı hesaplar;
+27 inceleme adayı, 48 işaretsiz ve 12 kapsam dışı kalem çıkar. Her bulguda
+beklenen/gözlenen süreç, sayısal fark, doğrudan dayanak olayları ve tam geçmiş
+birlikte gösterilir. Kaynak ve kanıtlı analiz indirilebilir; Ollama gerekmez.
+Örneklem oranı tam veri setine genellenmez; adaylar doğrulanmış hile veya mevzuat
+ihlali değildir. Bu ekrandaki gerekçeler olay/kural hesabından hazırlanır.
 
 ## İlk kullanım: açın, inceleyin, kaydedin
 
@@ -9,6 +187,8 @@ Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.3
 3. **İnceleme → Dosya yükle → İncelemeyi başlat** yolunu izleyin. Kurum kapsamını ve gerçek işlem tarihlerini belirtin. Kural bulgularının kayıtlarını ve hesaplarını kontrol edin.
 4. **Süreç ve ML incelemesi** bölümünde sıra, tekrar ve beklemeleri inceleyin. ML için ayrı geçmiş dosyası, kalibrasyon başlangıcı, en az 20 öğrenme ve 10 kalibrasyon süreci gerekir. Geçmiş yoksa ML çalıştırılmaz; süreç/kural incelemesi kullanılabilir.
 5. Yazılı açıklama için **Yardım ve yedek → yerel model** bölümündeki bağlantıyı kontrol edin. Ollama ve `gemma4:12b-it-q4_K_M` ayrıca kurulmalıdır; ZIP'e dahil değildir. İlgili bulguda RAG/LLM açıklamasını isteyin. Model kullanılamıyorsa hesaplanan bulgularla çalışabilirsiniz.
+
+Ollama varsayılan olarak `127.0.0.1:11434` üzerinden kullanılır. Ollama aynı bilgisayarda farklı bir portta çalışıyorsa uygulamayı başlatmadan önce `PROCUREMENT_LOCAL_OLLAMA_PORT` ortam değişkenine bu port numarasını verin.
 6. İncelemeye ad verip **İncelemeyi kaydet** düğmesine basın. Kayıtlı dosyadan rapor alın; **Yardım ve yedek → Yedek indir** ile yedeğinizi saklayın. Kaydedilmemiş sonuçlar sayfa yenilenince veya uygulama kapanınca kaybolur; girdiğiniz kayıtlar bu tarayıcıda taslak olarak saklanır ve yeniden açıldığında **Taslağı geri yükle** ile geri getirilebilir. İşiniz bitince **Durdur.cmd** dosyasını veya **Yardım ve yedek → Uygulamayı durdur** düğmesini kullanın.
 
 **Mevzuat kapsamını kontrol edin:** Yalnız seçili hükümlerin doğrulanmış kurum/işlem/tarih aralıkları kullanılır. Kaynak ekranındaki son doğrulama tarihi, belgenin indirilme tarihinden farklıdır. Bu pakette hükme göre 1–3 Kasım 2026 son sınırları korunur; daha sonraki işlemler için güncel hukuk varsayılmaz. Gerçek işlem tarihini değiştirmeyin. Dayanak eksikse bu durum sonuçta belirtilir; süreç açıklaması yalnız olgusal olabilir. Anomali kesin ihlal, model metni hukuk onayı değildir. Gerçek kurum başarımı ve bağımsız hukuk yeterliliği henüz ölçülmedi.
@@ -166,6 +346,14 @@ Yerel değerlendirme dosyası sınırı 8 MiB JSON'dur; yinelenen alanlar, aşı
 Formun dolması uzman doğrulaması, kesin hukuki karar veya gerçek başarı oranı oluşturmaz. Bu akış bağımsız insan görüşü toplamaya hazırlıktır; henüz gerçek kurum verisi veya uzman görüşü toplanmadı.
 
 ## Saklama ve yedek
+
+**Dışa aktar → Yalnız kayıtlar** seçeneği, PDF/Word/Excel/CSV/Markdown/JSON dosyasına yalnız kaynak girdisini koyar. Otomatik bulgular, hesaplanan sonuçlar, model metinleri ve takip notları bu dosyaya eklenmez. Tam rapor için bu seçeneği kapatın. CSV'de formül gibi başlayan metinler, Excel'in bunları çalıştırmasını önleyecek biçimde yazılır; özgün girdi JSON dosyasında aynen korunur.
+
+Not kaydı sürerken yazmaya devam edebilirsiniz; en yeni metin önceki kaydın yanıtıyla silinmez. Eski yazım sürümündeki gerçek model yanıtları geçmiş kanıt olarak korunur ve ekranda belirtilir. Güncel denetimlerle yeni taslak için model açıklamasını yeniden yazın.
+
+**Tam veri analizi** ekranında özgün BPI kaynağı bütünüyle taranır. Bir inceleme adayı seçip **Model açıklaması yaz** düğmesine basın. Gerçek yerel model olay dayanaklarıyla inceleme gerekçesi, hukuk kapsamı ve eksik belgeleri yazar. Kurum/uygulanacak hukuk bilinmediğinde madde atanmaz. Bu tarama deterministik süreç kontrolleridir; öğrenilmiş modelin sonuçları ayrıca **Veri kütüphanesi** ekranındadır.
+
+Tam BPI taraması ve gerçek model yanıtları aynı kayıt klasöründe saklanıp kaynak/sürüm doğrulamasıyla yeniden açılır. Tarama raporu ile **Model yanıtlarını indir** dosyası ayrı kanıtlardır; analiz kimliği birbirlerine bağlar. Genel inceleme yedeği bu araştırma önbelleğini içermez. Kalıcı kayıt uyarısı görülürse kapatmadan iki kanıtı da indirin.
 
 Kayıtlar varsayılan olarak Windows kullanıcı klasörünüzdeki `%USERPROFILE%\SatinalmaInceleme` klasöründe tutulur. Gerçek klasör **Yardım ve yedek** bölümünde gösterilir. Uygulama ZIP klasörünü değiştirmek kayıtları silmez.
 

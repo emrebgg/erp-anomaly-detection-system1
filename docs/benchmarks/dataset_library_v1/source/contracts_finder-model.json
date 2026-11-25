@@ -1,0 +1,124 @@
+{
+  "case_id": "ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73:ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73-1",
+  "analysis_sha256": "fa5e9d4ec855866787470755b7ee0064f201d441a20bc2fa9712795e1cd476ca",
+  "executed_at": "2026-11-10T09:09:19.353028+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "isolation_forest"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"fa5e9d4ec855866787470755b7ee0064f201d441a20bc2fa9712795e1cd476ca\", \"case_id\": \"ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73:ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73-1\", \"findings\": [{\"id\": \"isolation_forest\", \"origin\": \"machine_learning\", \"control\": \"isolation_forest\", \"title\": \"Öğrenilmiş modelde olağandışı kayıt\", \"status\": \"review_candidate\", \"expected\": \"Ayrı kalibrasyon grubunun %95 skor sınırı: 0.569657.\", \"observation\": \"Bu kaydın Isolation Forest skoru 0.613763; eşik 0.569657. Etiket öğrenmede ve eşikte kullanılmadı.\", \"facts\": [{\"label\": \"Model skoru\", \"value\": \"0.613763\"}, {\"label\": \"Kalibrasyon eşiği\", \"value\": \"0.569657\"}, {\"label\": \"amount · gözlenen / öğrenme medyanı / %5–%95 aralığı\", \"value\": \"4400 / 84847 / [5757.92, 9.92738e+06]\"}, {\"label\": \"supplier_count · gözlenen / öğrenme medyanı / %5–%95 aralığı\", \"value\": \"5 / 1 / [1, 1]\"}], \"evidence_ids\": [\"awards:ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73:ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73-1\"], \"explanation\": \"Bu kaydın Isolation Forest skoru 0.613763; eşik 0.569657. Etiket öğrenmede ve eşikte kullanılmadı. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.\", \"alternative\": \"Belge eksikliği, geçerli süreç istisnası veya farklı muhasebe esası ayrıca kontrol edilmelidir.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"scope_abstention\", \"matches\": [], \"reason\": \"Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.\", \"legal_verdict_allowed\": false}, \"allowed_finding_ids\": [\"isolation_forest\"], \"allowed_source_ids\": [], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "c4e00796077b5621396d4892479fe03ee9bf6146673799019abfb53a372eb8e9",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:10:22.7282456Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"isolation_forest\"], \"source_ids\": []}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 63324870700,
+    "load_duration": 6619600,
+    "prompt_eval_count": 766,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 34786510000,
+    "eval_count": 23,
+    "eval_duration": 28314084000
+  },
+  "selection": {
+    "finding_ids": [
+      "isolation_forest"
+    ],
+    "source_ids": []
+  },
+  "draft": [
+    {
+      "title": "Öğrenilmiş modelde olağandışı kayıt",
+      "text": "Bu kaydın Isolation Forest skoru 0.613763; eşik 0.569657. Etiket öğrenmede ve eşikte kullanılmadı. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.",
+      "facts": [
+        {
+          "label": "Model skoru",
+          "value": "0.613763"
+        },
+        {
+          "label": "Kalibrasyon eşiği",
+          "value": "0.569657"
+        },
+        {
+          "label": "amount · gözlenen / öğrenme medyanı / %5–%95 aralığı",
+          "value": "4400 / 84847 / [5757.92, 9.92738e+06]"
+        },
+        {
+          "label": "supplier_count · gözlenen / öğrenme medyanı / %5–%95 aralığı",
+          "value": "5 / 1 / [1, 1]"
+        }
+      ],
+      "evidence_ids": [
+        "awards:ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73:ocds-b5fd17-bfacf804-cfab-4f5f-8224-91c6bf882b73-1"
+      ]
+    }
+  ],
+  "legal_sources": [],
+  "legal_scope": "scope_abstention",
+  "missing_information": "Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.",
+  "elapsed_seconds": "63.3786653",
+  "explanation_sha256": "c4c278ce9dbc0e3efb6ad49eb516075013a961a856bf73e8fe095eb772025c78"
+}

@@ -4,6 +4,14 @@ import { Layout } from '@/components/shell/Layout'
 import { RouteError } from './RouteError'
 
 const Home = lazy(() => import('@/features/home/HomePage'))
+const Dataset = lazy(() => import('@/features/dataset/DatasetPage'))
+const FullDataset = lazy(() => import('@/features/dataset/FullDatasetPage'))
+const Library = lazy(() => import('@/features/dataset/LibraryPage'))
+const Performance = lazy(() => import('@/features/dataset/PerformancePage'))
+const Research = lazy(() => import('@/features/dataset/ResearchDesk'))
+const LiveInvoices = lazy(() => import('@/features/dataset/LiveInvoicesPage'))
+const InvoiceDossiers = lazy(() => import('@/features/invoiceWorkflow/InvoiceDossiersPage'))
+const Researcher = lazy(() => import('@/features/researcherEvaluation/ResearcherPage'))
 const Review = lazy(() => import('@/features/review/ReviewPage'))
 const Cases = lazy(() => import('@/features/cases/CasesPage'))
 const CaseDetail = lazy(() => import('@/features/cases/CaseDetailPage'))
@@ -21,6 +29,14 @@ export const router = createBrowserRouter([
     errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
+      { path: 'veri-analizi', element: <Dataset /> },
+      { path: 'tam-veri-analizi', element: <FullDataset /> },
+      { path: 'veri-kutuphanesi', element: <Library /> },
+      { path: 'model-basarimi', element: <Performance /> },
+      { path: 'arastirma-masasi', element: <Research /> },
+      { path: 'canli-fatura-analizi', element: <LiveInvoices /> },
+      { path: 'fatura-dosyalari', element: <InvoiceDossiers /> },
+      { path: 'arastirmaci-kontrolu', element: <Researcher /> },
       { path: 'satin-alma-inceleme', element: <Review key="procurement" module="procurement" /> },
       { path: 'ihale-inceleme', element: <Review key="tender" module="tender" /> },
       { path: 'sozlesme-inceleme', element: <Review key="contract" module="contract" /> },

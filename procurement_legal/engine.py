@@ -64,8 +64,11 @@ def analyze(body: ReviewRequest, *, corpus=None):
     # Invoice identity is supplier + buyer + full invoice number + year, not just amount.
     invoices = {r.id: r for r in body.invoices}
     orders = {r.id: r for r in body.orders}
-    reversed_refs = {(r.invoice_id, r.bank_reference) for r in body.payments if r.status == 'reversed' and r.bank_reference}
-    reversed_invoices = {r.invoice_id for r in body.payments if r.status == 'reversed'}
+    reversals = defaultdict(list)
+    for row in body.payments:
+        if row.status == 'reversed':
+            reversals[row.invoice_id].append(row)
+    reversed_invoices = set(reversals)
     reference_invoices = defaultdict(set)
     for row in body.payments:
         inv = invoices.get(row.invoice_id)
@@ -149,8 +152,12 @@ def analyze(body: ReviewRequest, *, corpus=None):
             missing.append('Asıl fatura ve sipariş bağlantısı')
         elif invoice.order_id not in orders or orders[invoice.order_id].status != 'active':
             missing.append('Bağlı aktif sipariş kaydı')
-        if (payment.invoice_id, payment.bank_reference) in reversed_refs:
-            missing.append('Ödemenin ters kayıt sonrası net durumu')
+        if payment.invoice_id in reversed_invoices:
+            # A reversal can have its own (or no) bank reference. Without an
+            # explicit reversal/allocation link, its amount cannot be netted or
+            # ignored when treating this invoice as a completed settlement.
+            missing.append('Tamamlanmış ve ters kayıtların asıl banka hareketiyle net mutabakatı; banka referansı farklı olsa da ters kayıt açıklanmalı')
+            links.extend(refs['payments', row.id] for row in reversals[payment.invoice_id])
         if invoice:
             links.append(refs['invoices', invoice.id])
             if invoice.status != 'issued':

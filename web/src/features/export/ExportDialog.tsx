@@ -99,7 +99,7 @@ export function ExportDialog() {
           </div>
         </section>
 
-        {available.length > 1 && (
+        {!recordsOnly && available.length > 1 && (
           <section>
             <p className="eyebrow mb-2">Şablon</p>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -120,7 +120,7 @@ export function ExportDialog() {
           </section>
         )}
 
-        {structured && template === 'full' && (
+        {!recordsOnly && structured && template === 'full' && (
           <section>
             <p className="eyebrow mb-2">İçerik</p>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">
@@ -144,23 +144,21 @@ export function ExportDialog() {
           </section>
         )}
 
-        {(structured || format === 'json') && (
-          <Switch
+        <Switch
             id="records-only"
             checked={recordsOnly}
             onChange={setRecordsOnly}
             label="Yalnız kayıtlar (otomatik sonuç hariç)"
-            description="İnsan değerlendirmesi veya dış paylaşım için hesaplanan olgu ve model metinlerini çıkarır."
-          />
-        )}
+            description="Yalnız kaynak girdisini aktarır; otomatik bulgu, olgu, mevzuat sonucu, not ve model metni eklemez."
+        />
 
-        <div className="flex flex-wrap gap-2 rounded-lg bg-surface-2/60 p-3">
+        {!recordsOnly && <div className="flex flex-wrap gap-2 rounded-lg bg-surface-2/60 p-3">
           <span className="w-full text-xs font-semibold text-muted">Tek tıkla:</span>
           <Button size="sm" onClick={() => quickExport(target, module, 'pdf', 'summary')}>Yönetici özeti · PDF</Button>
           <Button size="sm" onClick={() => quickExport(target, module, 'docx', 'request')}>Belge talep yazısı · Word</Button>
           <Button size="sm" onClick={() => quickExport(target, module, 'pdf', 'cards')}>Bulgu kartları · PDF</Button>
           <Button size="sm" onClick={() => quickExport(target, module, 'xlsx', 'full')}>Çalışma kitabı · Excel</Button>
-        </div>
+        </div>}
       </div>
     </Dialog>
   )

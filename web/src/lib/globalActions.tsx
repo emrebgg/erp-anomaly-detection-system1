@@ -47,7 +47,7 @@ export async function downloadBackup() {
     const { blob, filename } = await endpoints.backup.download()
     saveBlob(blob, filename ?? `satinalma-yedek-${fmt.today()}.json.gz`)
     usePrefs.getState().set({ lastBackupAt: new Date().toISOString() })
-    toast.success('Yedek indirildi', { id: t, description: 'Kayıtlar, notlar ve geçmiş dahil. Dosya şifrelenmemiştir.' })
+    toast.success('Yedek indirildi', { id: t, description: 'Satın alma dosyaları, notları ve geçmişi dahil. Dosya şifrelenmemiştir.' })
   } catch (e) {
     toast.error('Yedek indirilemedi', { id: t, description: errorMessage(e) })
   }

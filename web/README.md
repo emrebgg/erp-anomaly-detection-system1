@@ -2,6 +2,16 @@
 
 React 19 + TypeScript + Vite + Tailwind CSS v4. Derleme çıktısı `web/dist` klasörüne yazılır ve yerel FastAPI sunucusu (`procurement_desktop/app.py`) tarafından sunulur.
 
+`/veri-kutuphanesi`: 17 paket / 11 kaynak ailesi; canlı çoklu analiz,
+kaynak × adım matrisi, grup ayrımlı model ölçümü, kayıt kanıtı, kapsamlı RAG,
+gerçek yerel model çağrısı ve tam JSON dışa aktarım. BPI'nin bütün kaynağı
+ayrı `/tam-veri-analizi` yolundadır. Kaynak türleri ve veri eksikleri görünür.
+
+Gerçek tarayıcı kabulü: izole sunucu açıkken `BASE`, `TEST_STORAGE_PATH` ve
+`OUTPUT` ortam değişkenlerini tanımlayıp `npm run e2e:library` çalıştırın.
+Bu akış gerçek model çağırır; kurulu Ollama/Gemma gerekir. Kullanıcı sunucusu
+8780/8786 üzerinde çalışmayı reddeder. [Yöntem ve sonuçlar](../docs/MULTI_DATASET_2026-11-10.md).
+
 ## Geliştirme
 
 ```bash
@@ -30,6 +40,8 @@ Yalnız geliştirme sunucusunda `/_ui` adresinde bileşen vitrini açılır.
 | `npm run e2e:scale` | Büyük kayıtları yeniden açar, beş alanda gerçek aktarım/inceleme ve 15 raporu sınar; `SCALE_DATA` kabul kanıt klasörüdür |
 | `npm run e2e:evaluation` | Ayrı depoda iki bütçe kaydı oluşturur; görüş dosyası sınırlarını, taslak kurtarmayı ve doğru dosyaların karşılaştırılmasını sınar |
 | `npm run e2e:meeting` | Ayrı toplantı deposunda gerçek Ollama seçimi/taslağı/RAG, kayıt, rapor ve süreç öğrenmesiyle sunum provasını çalıştırır |
+| `npm run e2e:dataset` | Ayrı sunucuda gerçek BPI örneklemi, canlı analiz, sayısal gerekçe, kaynak olayları, indirme, hata ve mobil akışını sınar; Ollama istemez |
+| `npm run e2e:dataset-full` | Tam özgün XES'te ilerleme, yeniden bağlanma, bütün adayların kanıtı, indirme, filtreler, iptal/hata/yeniden deneme ve mobil kabulünü sınar; tam kaynak ister |
 | `npm run licenses` | `licenses/web` lisanslarını ve `manifest.json` içindeki `web/`, `licenses/web/` özetlerini yeniler |
 
 Yeni derlemeden sonra `index.html` değiştiği için uygulamanın `build_id` değeri de değişir: önce `Durdur.cmd`, sonra `Baslat.cmd`.

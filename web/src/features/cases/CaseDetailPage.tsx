@@ -76,35 +76,52 @@ function NotesEditor({ c }: { c: CaseFull }) {
   const [state, setState] = useState<SaveState>('idle')
   const [savedAt, setSavedAt] = useState<string | null>(null)
   const [conflict, setConflict] = useState<{ mine: string; theirs: CaseFull } | null>(null)
+  const [saveRound, setSaveRound] = useState(0)
+  const pending = useRef(false)
+  const editVersion = useRef(0)
+  const draft = useRef(c.notes)
   const snippets = usePrefs((s) => s.noteSnippets)
   const ref = useRef<HTMLTextAreaElement>(null)
   const latest = useRef(c)
   latest.current = c
 
   useEffect(() => {
-    if (state === 'idle' || state === 'saved') setText(c.notes)
+    if (state === 'idle' || state === 'saved') {
+      draft.current = c.notes
+      setText(c.notes)
+    }
   }, [c.notes])
 
-  const save = async (value = text) => {
+  const save = async (value = draft.current) => {
+    if (pending.current) return
     if (value === latest.current.notes) return setState('saved')
+    const version = editVersion.current
+    pending.current = true
     setState('saving')
     try {
-      await updateCase(latest.current, { notes: value })
-      setState('saved')
+      latest.current = await updateCase(latest.current, { notes: value })
+      setState(editVersion.current === version ? 'saved' : 'dirty')
       setSavedAt(new Date().toISOString())
     } catch (e) {
       setState('error')
       if (e instanceof ApiError && e.kind === 'conflict') {
-        const theirs = await endpoints.cases.get(latest.current.id)
-        setConflict({ mine: value, theirs })
+        try {
+          const theirs = await endpoints.cases.get(latest.current.id)
+          setConflict({ mine: draft.current, theirs })
+        } catch {
+          /* Keep the local draft and visible save error. */
+        }
       }
+    } finally {
+      pending.current = false
+      setSaveRound((n) => n + 1)
     }
   }
   useEffect(() => {
-    if (state !== 'dirty') return
+    if (state !== 'dirty' || conflict) return
     const t = setTimeout(() => save(), 1400)
     return () => clearTimeout(t)
-  }, [text, state])
+  }, [text, state, saveRound, conflict])
 
   useHotkeys({ 'mod+s': () => save() }, [text])
 
@@ -113,6 +130,8 @@ function NotesEditor({ c }: { c: CaseFull }) {
     const pos = el?.selectionStart ?? text.length
     const before = text.slice(0, pos).replace(/\/$/, '')
     const next = `${before}${before && !before.endsWith('\n') ? '\n' : ''}• ${s}\n${text.slice(pos)}`
+    editVersion.current += 1
+    draft.current = next.slice(0, 4000)
     setText(next.slice(0, 4000))
     setState('dirty')
     setTimeout(() => el?.focus(), 10)
@@ -125,8 +144,16 @@ function NotesEditor({ c }: { c: CaseFull }) {
         title="Notlar ve izlenecek adımlar"
         actions={
           <span className="flex items-center gap-1.5 text-xs text-muted" aria-live="polite">
-            {state === 'saving' && <><LoaderCircle className="size-3.5 animate-spin" /> Kaydediliyor…</>}
-            {state === 'saved' && <><Check className="size-3.5 text-good" /> Kaydedildi{savedAt ? ` · ${fmt.time(savedAt)}` : ''}</>}
+            {state === 'saving' && (
+              <>
+                <LoaderCircle className="size-3.5 animate-spin" /> Kaydediliyor…
+              </>
+            )}
+            {state === 'saved' && (
+              <>
+                <Check className="size-3.5 text-good" /> Kaydedildi{savedAt ? ` · ${fmt.time(savedAt)}` : ''}
+              </>
+            )}
             {state === 'dirty' && 'Değişiklik var'}
             {state === 'error' && <span className="text-critical">Kaydedilemedi</span>}
           </span>
@@ -139,6 +166,8 @@ function NotesEditor({ c }: { c: CaseFull }) {
           maxLength={4000}
           rows={7}
           onChange={(e) => {
+            editVersion.current += 1
+            draft.current = e.target.value
             setText(e.target.value)
             setState('dirty')
           }}
@@ -149,11 +178,17 @@ function NotesEditor({ c }: { c: CaseFull }) {
         <div className="flex flex-wrap items-center gap-2">
           <Menu>
             <MenuTrigger asChild>
-              <Button size="sm" variant="ghost" icon={<MessageSquareText />}>Hazır not ekle</Button>
+              <Button size="sm" variant="ghost" icon={<MessageSquareText />}>
+                Hazır not ekle
+              </Button>
             </MenuTrigger>
             <MenuContent className="max-w-sm">
               <MenuLabel>Not şablonları</MenuLabel>
-              {snippets.map((s) => <MenuItem key={s} onSelect={() => insert(s)}>{s}</MenuItem>)}
+              {snippets.map((s) => (
+                <MenuItem key={s} onSelect={() => insert(s)}>
+                  {s}
+                </MenuItem>
+              ))}
             </MenuContent>
           </Menu>
           <span className="tnum ml-auto text-xs text-muted">{text.length} / 4000 · Ctrl S</span>
@@ -168,8 +203,28 @@ function NotesEditor({ c }: { c: CaseFull }) {
         footer={
           conflict && (
             <>
-              <Button variant="ghost" onClick={() => { setText(conflict.theirs.notes); setState('saved'); setConflict(null) }}>Diğer sürümü kullan</Button>
-              <Button variant="primary" onClick={async () => { const mine = conflict.mine; setConflict(null); latest.current = conflict.theirs; await save(mine) }}>Benim sürümümü kaydet</Button>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  draft.current = conflict.theirs.notes
+                  setText(conflict.theirs.notes)
+                  setState('saved')
+                  setConflict(null)
+                }}
+              >
+                Diğer sürümü kullan
+              </Button>
+              <Button
+                variant="primary"
+                onClick={async () => {
+                  const mine = conflict.mine
+                  setConflict(null)
+                  latest.current = conflict.theirs
+                  await save(mine)
+                }}
+              >
+                Benim sürümümü kaydet
+              </Button>
             </>
           )
         }
@@ -178,11 +233,17 @@ function NotesEditor({ c }: { c: CaseFull }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <p className="eyebrow mb-2">Benim sürümüm</p>
-              <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface-2 p-3 font-sans text-sm">{conflict.mine || '—'}</pre>
+              <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface-2 p-3 font-sans text-sm">
+                {conflict.mine || '—'}
+              </pre>
             </div>
             <div>
-              <p className="eyebrow mb-2">Diğer pencere · {conflict.theirs.actor} · {fmt.time(conflict.theirs.updated_at)}</p>
-              <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface-2 p-3 font-sans text-sm">{conflict.theirs.notes || '—'}</pre>
+              <p className="eyebrow mb-2">
+                Diğer pencere · {conflict.theirs.actor} · {fmt.time(conflict.theirs.updated_at)}
+              </p>
+              <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface-2 p-3 font-sans text-sm">
+                {conflict.theirs.notes || '—'}
+              </pre>
             </div>
           </div>
         )}
@@ -231,8 +292,10 @@ export default function CaseDetailPage() {
   const quick = async (status: CaseStatus, note?: string) => {
     if (!c) return
     const notes = note ? `${c.notes}${c.notes && !c.notes.endsWith('\n') ? '\n' : ''}• ${note}`.slice(0, 4000) : c.notes
-    await updateCase(c, { status, notes }).catch(() => {})
-    toast.success(`Durum: ${caseStatus[status]}`)
+    try {
+      await updateCase(c, { status, notes })
+      toast.success(`Durum: ${caseStatus[status]}`)
+    } catch { /* updateCase already reports the failure. */ }
   }
   const packet = async (mode: 'records_only' | 'reasoning_review') => {
     if (!c) return
@@ -412,7 +475,7 @@ export default function CaseDetailPage() {
             <Disclaimer />
           </div>
           <aside className="space-y-6">
-            <NotesEditor c={c} />
+            <NotesEditor key={c.id} c={c} />
             <Card>
               <CardHeader eyebrow="Geçmiş" title="İşlem geçmişi" />
               <ol className="relative space-y-0 px-5 py-4">

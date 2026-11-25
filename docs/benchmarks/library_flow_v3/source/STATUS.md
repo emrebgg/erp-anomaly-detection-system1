@@ -1,0 +1,1 @@
+Historical full 16-source browser run before budget numeric guard. ID/shape checks passed; budget prose later showed a material threshold mix-up. See source_final_changed_flow and final_main for current validation. Not legal/semantic accuracy.

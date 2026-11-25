@@ -1,0 +1,120 @@
+{
+  "case_id": "TX00000293",
+  "analysis_sha256": "c7810a49f5ca95a7b98717691b1774f6fb3f0812e358471c6f7c8971fcef7e24",
+  "executed_at": "2026-11-10T14:27:18.441049+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "supervised_classifier"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"c7810a49f5ca95a7b98717691b1774f6fb3f0812e358471c6f7c8971fcef7e24\", \"case_id\": \"TX00000293\", \"findings\": [{\"id\": \"supervised_classifier\", \"origin\": \"machine_learning\", \"control\": \"supervised_classifier\", \"title\": \"Öğrenilmiş modelde inceleme adayı\", \"status\": \"review_candidate\", \"expected\": \"Ayrı doğrulama bölümünde seçilen karar eşiği: 0.758520.\", \"observation\": \"MeanEnsemble model skoru 0.877235; eşik 0.758520. Öğrenme etiketleri hedef/normal referans olarak, doğrulama etiketleri eşik seçiminde kullanıldı. Bu kaydın etiketi model/eşik seçiminde kullanılmadı. Skor kalibre edilmiş olasılık değildir.\", \"facts\": [{\"label\": \"Model skoru\", \"value\": \"0.877235\"}, {\"label\": \"Kalibrasyon eşiği\", \"value\": \"0.758520\"}, {\"label\": \"supplier_age_days · gözlenen / öğrenme medyanı / %5–%95 aralığı\", \"value\": \"0 / 197.215 / [9.817, 420.274]\"}], \"evidence_ids\": [\"transactions:TX00000293\"], \"explanation\": \"MeanEnsemble model skoru 0.877235; eşik 0.758520. Öğrenme etiketleri hedef/normal referans olarak, doğrulama etiketleri eşik seçiminde kullanıldı. Bu kaydın etiketi model/eşik seçiminde kullanılmadı. Skor kalibre edilmiş olasılık değildir. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.\", \"alternative\": \"Belge eksikliği, geçerli süreç istisnası veya farklı muhasebe esası ayrıca kontrol edilmelidir.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"scope_abstention\", \"matches\": [], \"reason\": \"Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.\", \"legal_verdict_allowed\": false}, \"allowed_finding_ids\": [\"supervised_classifier\"], \"allowed_source_ids\": [], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "3cdc9462e25f66df63b24a9826b923cab186f866108da1ba3bd4996cf71c1279",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T14:27:19.4410762Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"supervised_classifier\"], \"source_ids\": []}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 964517400,
+    "load_duration": 4173300,
+    "prompt_eval_count": 652,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 309067000,
+    "eval_count": 22,
+    "eval_duration": 477898000
+  },
+  "selection": {
+    "finding_ids": [
+      "supervised_classifier"
+    ],
+    "source_ids": []
+  },
+  "draft": [
+    {
+      "title": "Öğrenilmiş modelde inceleme adayı",
+      "text": "MeanEnsemble model skoru 0.877235; eşik 0.758520. Öğrenme etiketleri hedef/normal referans olarak, doğrulama etiketleri eşik seçiminde kullanıldı. Bu kaydın etiketi model/eşik seçiminde kullanılmadı. Skor kalibre edilmiş olasılık değildir. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.",
+      "facts": [
+        {
+          "label": "Model skoru",
+          "value": "0.877235"
+        },
+        {
+          "label": "Kalibrasyon eşiği",
+          "value": "0.758520"
+        },
+        {
+          "label": "supplier_age_days · gözlenen / öğrenme medyanı / %5–%95 aralığı",
+          "value": "0 / 197.215 / [9.817, 420.274]"
+        }
+      ],
+      "evidence_ids": [
+        "transactions:TX00000293"
+      ]
+    }
+  ],
+  "legal_sources": [],
+  "legal_scope": "scope_abstention",
+  "missing_information": "Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.",
+  "elapsed_seconds": "1.0015248",
+  "explanation_sha256": "6d6fdb4e0a126e7fafbd9607a366e789ca47edf1b0a06322e872496e7e69e9c4"
+}

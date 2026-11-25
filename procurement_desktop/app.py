@@ -1,4 +1,4 @@
-"""Small local application: no research datasets or learned model files needed."""
+"""Local review application with an explicitly invoked frozen invoice model."""
 from datetime import date
 from hashlib import sha256
 import json
@@ -7,7 +7,6 @@ from pathlib import Path
 import sqlite3
 import threading
 from typing import Literal
-from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 import httpx
 
@@ -16,7 +15,6 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.concurrency import run_in_threadpool
 
@@ -36,6 +34,7 @@ from payables_system2.client import Client
 from . import VERSION, build_id, installation_id
 from .report import printable
 from .store import CaseUpdate, Conflict, CorruptRecord, Expired, MAX_BACKUP_BYTES, MemoryVault, NotFound, Store
+from .http_boundary import BodyLimit, LocalBoundary
 
 ROOT=Path(__file__).resolve().parents[1]
 APP_ID='satinalma-local'
@@ -43,10 +42,14 @@ APP_ID='satinalma-local'
 
 def local_model_client(settings):
     if settings.provider!='ollama': raise ValueError('Only local Ollama is available')
+    port = int(os.environ.get('PROCUREMENT_LOCAL_OLLAMA_PORT', '11434'))
+    if not 1 <= port <= 65535:
+        raise ValueError('Ollama port must be between 1 and 65535')
     client=Client(settings)
     client.http.close()
     # Never forward procurement evidence through an environment-configured proxy.
-    client.http=httpx.Client(base_url='http://127.0.0.1:11434',timeout=settings.timeout,
+    client.base=f'http://127.0.0.1:{port}'
+    client.http=httpx.Client(base_url=client.base,timeout=settings.timeout,
                              follow_redirects=False,trust_env=False)
     return client
 
@@ -58,45 +61,6 @@ def data_folder():
     # AppData itself can also be redirected by Windows packaged-app hosting.
     base=Path.home() if os.name=='nt' else Path.home()/'.local/share'
     return base/'SatinalmaInceleme'
-
-
-class LocalBoundary(BaseHTTPMiddleware):
-    async def dispatch(self, request, call_next):
-        if request.client and request.client.host not in ('127.0.0.1','::1','testclient'):
-            return JSONResponse({'detail':'Bu sürüm yalnız aynı bilgisayarda kullanılabilir.'},status_code=403)
-        origin=request.headers.get('origin')
-        if request.method not in ('GET','HEAD','OPTIONS') and origin:
-            parsed=urlsplit(origin)
-            if parsed.scheme not in ('http','https') or parsed.netloc!=request.headers.get('host'):
-                return JSONResponse({'detail':'Bu işlem uygulamanın kendi penceresinden yapılmalıdır.'},status_code=403)
-        response=await call_next(request)
-        response.headers['X-Content-Type-Options']='nosniff'
-        response.headers['Referrer-Policy']='no-referrer'
-        response.headers['Cross-Origin-Resource-Policy']='same-origin'
-        if request.url.path.startswith('/api/'): response.headers['Cache-Control']='no-store'
-        return response
-
-
-class BodyLimit:
-    def __init__(self,app): self.app=app
-    async def __call__(self,scope,receive,send):
-        if scope['type']!='http' or scope.get('method') not in ('POST','PATCH','PUT'):
-            return await self.app(scope,receive,send)
-        path=scope.get('path','')
-        limit=(MAX_BACKUP_BYTES+1024*1024 if path=='/api/operator/backup/preview'
-               else 2*1024*1024 if path.endswith('/import-preview') else 512*1024)
-        headers=dict(scope.get('headers',[]))
-        try: declared=int(headers.get(b'content-length',b'0'))
-        except ValueError: declared=-1
-        if declared<0 or declared>limit:
-            return await JSONResponse({'detail':'İstek dosya boyutu sınırını aşıyor.'},status_code=413)(scope,receive,send)
-        size=0
-        async def bounded_receive():
-            nonlocal size
-            message=await receive(); size+=len(message.get('body',b''))
-            if size>limit: raise HTTPException(413,'İstek dosya boyutu sınırını aşıyor.')
-            return message
-        return await self.app(scope,bounded_receive,send)
 
 
 class SaveCase(BaseModel):
@@ -123,6 +87,8 @@ class RestoreConfirm(BaseModel):
 def create_app(root=None, folder=None, stop_callback=None):
     root=Path(root or ROOT).resolve()
     store=Store(folder or data_folder()); sessions=MemoryVault(); restores=MemoryVault(ttl=900,capacity=2,max_bytes=256*1024*1024)
+    # All modules share the resolved store, including launches without --data-dir.
+    folder=store.folder
     lock=threading.Lock()
     instance_id=str(uuid4()); build=build_id(root)
     app=FastAPI(title='Satın alma incelemesi',docs_url=None,redoc_url=None,openapi_url=None)
@@ -143,8 +109,8 @@ def create_app(root=None, folder=None, stop_callback=None):
     from procurement_process.local_api import register as register_process
     register_process(app,sessions)
     register_drafts(app,sessions,lock,local_model_client)
+    app.add_middleware(BodyLimit, backup_bytes=MAX_BACKUP_BYTES)
     app.add_middleware(LocalBoundary)
-    app.add_middleware(BodyLimit)
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
 
     @app.exception_handler(RequestValidationError)
@@ -251,11 +217,22 @@ def create_app(root=None, folder=None, stop_callback=None):
 
     from procurement_rag.service import router as rag_router
     app.include_router(rag_router)
+    from .dataset_demo import router as dataset_router
+    app.include_router(dataset_router)
+    from .dataset_full import register as register_full_dataset
+    bpi_scanner=register_full_dataset(app)
+    from .dataset_library.bpi import register as register_bpi_explanations
+    register_bpi_explanations(app,bpi_scanner,lock,local_model_client,folder)
+    from .dataset_library.api import register as register_dataset_library
+    register_dataset_library(app,lock,local_model_client,storage=folder)
+    from .live_invoices import register as register_live_invoices
+    register_live_invoices(app, storage=folder, model_lock=lock, client_factory=local_model_client)
 
     @app.post('/api/procurement-legal/import-preview')
     async def import_preview(file:UploadFile=File(...)):
-        try: return preview(await file.read(MAX_FILE_BYTES+1),file.filename)
+        try: return await run_in_threadpool(preview, await file.read(MAX_FILE_BYTES+1), file.filename)
         except ImportErrorDetail as exc: raise HTTPException(422,{'message':str(exc),'issues':exc.issues}) from None
+        except RecursionError: raise HTTPException(422,'Dosyanın iç içe veri yapısı desteklenen sınırı aşıyor.') from None
         finally: await file.close()
 
     @app.get('/api/procurement-legal/templates/{kind}')
@@ -353,7 +330,8 @@ def create_app(root=None, folder=None, stop_callback=None):
                 **({'process_input':case['snapshot']['result']['process_review']['input']} if 'process_review' in case['snapshot']['result'] else {}),
                 **({'tender_input':case['snapshot']['result']['tender_review']['input']} if 'tender_review' in case['snapshot']['result'] else {}),
                 **({'contract_input':case['snapshot']['result']['contract_review']['input']} if 'contract_review' in case['snapshot']['result'] else {}),
-                **({'payment_input':case['snapshot']['result']['payment_review']['input']} if 'payment_review' in case['snapshot']['result'] else {})}
+                **({'payment_input':case['snapshot']['result']['payment_review']['input']} if 'payment_review' in case['snapshot']['result'] else {}),
+                **({'budget_input':case['snapshot']['result']['budget_review']['input']} if 'budget_review' in case['snapshot']['result'] else {})}
 
     @app.get('/api/operator/backup')
     def backup():

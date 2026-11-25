@@ -150,4 +150,16 @@ export function inputTables(input: unknown): { name: string; rows: Row[] }[] {
 
 export const fileBase = (m: ReportModel, suffix: string) => `${fmt.slug(m.title)}-${suffix}-${fmt.today()}`
 
+// Walk only the original input. Never read findings, model prose or review state.
+export function recordEntries(input: unknown): [string, string][] {
+  const rows: [string, string][] = []
+  const walk = (value: unknown, path: string) => {
+    if (value !== null && typeof value === 'object' && Object.keys(value).length) {
+      for (const [key, child] of Object.entries(value)) walk(child, Array.isArray(value) ? `${path}[${key}]` : path ? `${path}.${key}` : key)
+    } else rows.push([path || 'girdi', typeof value === 'string' ? value : JSON.stringify(value) ?? ''])
+  }
+  walk(input, '')
+  return rows
+}
+
 export const labelFor = { status: statusLabel, legal: legalLabel }

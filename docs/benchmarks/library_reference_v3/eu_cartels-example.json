@@ -1,0 +1,147 @@
+{
+  "case": {
+    "id": "2951535",
+    "group_id": "buyer:Buyer_89663",
+    "values": {
+      "row_id": 2951535,
+      "country": "LV",
+      "tender_year": 2011,
+      "buyer_id": "Buyer_89679",
+      "bidder_id": "Bidder_515079",
+      "lot_bidscount": 3,
+      "bid_price": null,
+      "lot_estimatedprice": 2439024,
+      "tender_estimatedprice": null,
+      "tender_finalprice": 5464200
+    },
+    "records": [
+      {
+        "id": "bids:2951535",
+        "table": "bids",
+        "values": {
+          "row_id": 2951535,
+          "country": "LV",
+          "tender_year": 2011,
+          "buyer_id": "Buyer_89679",
+          "bidder_id": "Bidder_515079",
+          "lot_bidscount": 3,
+          "bid_price": null,
+          "lot_estimatedprice": 2439024,
+          "tender_estimatedprice": null,
+          "tender_finalprice": 5464200,
+          "tender_publications_firstcallfortenderdate": 15147,
+          "tender_publications_firstcallfortenderdate_iso": "2011-06-22",
+          "tender_publications_firstdcontractawarddate": 15321,
+          "tender_publications_firstdcontractawarddate_iso": "2011-12-13"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "2951535:tender_publications_firstcallfortenderdate",
+        "activity": "İhale çağrısı yayını",
+        "timestamp": "2011-06-22",
+        "record_id": "bids:2951535"
+      },
+      {
+        "id": "2951535:tender_publications_firstdcontractawarddate",
+        "activity": "İhale sonuç ilanı",
+        "timestamp": "2011-12-13",
+        "record_id": "bids:2951535"
+      }
+    ],
+    "_dataset_id": "eu_cartels"
+  },
+  "row": {
+    "case_id": "2951535",
+    "status": "review_candidate",
+    "findings": [
+      {
+        "id": "supervised_classifier",
+        "origin": "machine_learning",
+        "control": "supervised_classifier",
+        "title": "Öğrenilmiş modelde inceleme adayı",
+        "status": "review_candidate",
+        "expected": "Ayrı doğrulama bölümünde seçilen karar eşiği: 0.248336.",
+        "observation": "HistGradientBoosting model skoru 0.623971; eşik 0.248336. Öğrenme etiketleri hedef/normal referans olarak, doğrulama etiketleri eşik seçiminde kullanıldı. Bu kaydın etiketi model/eşik seçiminde kullanılmadı. Skor kalibre edilmiş olasılık değildir.",
+        "facts": [
+          {
+            "label": "Model skoru",
+            "value": "0.623971"
+          },
+          {
+            "label": "Kalibrasyon eşiği",
+            "value": "0.248336"
+          }
+        ],
+        "evidence_ids": [
+          "bids:2951535"
+        ],
+        "explanation": "HistGradientBoosting model skoru 0.623971; eşik 0.248336. Öğrenme etiketleri hedef/normal referans olarak, doğrulama etiketleri eşik seçiminde kullanıldı. Bu kaydın etiketi model/eşik seçiminde kullanılmadı. Skor kalibre edilmiş olasılık değildir. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.",
+        "alternative": "Belge eksikliği, geçerli süreç istisnası veya farklı muhasebe esası ayrıca kontrol edilmelidir.",
+        "legal_verdict": "not_determined",
+        "local_sensitivity": {
+          "method": "training_reference_field_replacement_v1",
+          "state": "measured",
+          "fields": [
+            {
+              "field": "country",
+              "encoding": "one_hot",
+              "observed": {},
+              "reference": {
+                "country=ES": "1"
+              },
+              "score_with_reference": "0.992502989116",
+              "score_delta": "-0.368531713914",
+              "direction": "lowers_score"
+            },
+            {
+              "field": "tender_year",
+              "encoding": "numeric",
+              "observed": {
+                "tender_year": "2011"
+              },
+              "reference": {
+                "tender_year": "2012"
+              },
+              "score_with_reference": "0.367898511953",
+              "score_delta": "0.256072763248",
+              "direction": "raises_score"
+            },
+            {
+              "field": "tender_finalprice",
+              "encoding": "numeric",
+              "observed": {
+                "tender_finalprice": "5464200",
+                "missingindicator_tender_finalprice": "0"
+              },
+              "reference": {
+                "tender_finalprice": "919789",
+                "missingindicator_tender_finalprice": "1"
+              },
+              "score_with_reference": "0.719932512943",
+              "score_delta": "-0.0959612377414",
+              "direction": "lowers_score"
+            }
+          ],
+          "reference_scope": "selected_recipe_training_matrix_only",
+          "fields_tested": 14,
+          "causal": false,
+          "additive": false,
+          "original_records_changed": false
+        }
+      }
+    ],
+    "model_scored": true
+  },
+  "analysis_sha256": "fb3168814f8ac5bf3d589e0e66c6ba8a2827a427930eebc0653cffc85a229b63",
+  "explanation_current": null,
+  "native_result": null,
+  "rag": {
+    "state": "scope_abstention",
+    "matches": [],
+    "legal_verdict_allowed": false,
+    "reason": "Bu dar kaynak güzergâhı yalnız BG/FR/HU/LV/PT/ES/SE ülkeleri ve tam sayı olarak verilen 2013–2022 ihale yılı için açılır. Diğer ülke/dönem için hüküm ayrıca doğrulanmalı."
+  },
+  "explanation": null
+}

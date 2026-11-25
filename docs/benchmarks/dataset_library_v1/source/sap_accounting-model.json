@@ -1,0 +1,124 @@
+{
+  "case_id": "accounting:267",
+  "analysis_sha256": "b4edaf3a3f8a25966fe84aacab70df73b9acf1ff59e8b8e3d14c7e6ce4a2c320",
+  "executed_at": "2026-11-10T09:07:16.074128+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "isolation_forest"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"b4edaf3a3f8a25966fe84aacab70df73b9acf1ff59e8b8e3d14c7e6ce4a2c320\", \"case_id\": \"accounting:267\", \"findings\": [{\"id\": \"isolation_forest\", \"origin\": \"machine_learning\", \"control\": \"isolation_forest\", \"title\": \"Öğrenilmiş modelde olağandışı kayıt\", \"status\": \"review_candidate\", \"expected\": \"Ayrı kalibrasyon grubunun %95 skor sınırı: 0.588588.\", \"observation\": \"Bu kaydın Isolation Forest skoru 0.613700; eşik 0.588588. Etiket öğrenmede ve eşikte kullanılmadı.\", \"facts\": [{\"label\": \"Model skoru\", \"value\": \"0.613700\"}, {\"label\": \"Kalibrasyon eşiği\", \"value\": \"0.588588\"}, {\"label\": \"DMBTR · gözlenen / öğrenme medyanı / %5–%95 aralığı\", \"value\": \"534.24 / 644483 / [3773.06, 7.01249e+06]\"}, {\"label\": \"WRBTR · gözlenen / öğrenme medyanı / %5–%95 aralığı\", \"value\": \"534.24 / 644483 / [3773.06, 7.01249e+06]\"}], \"evidence_ids\": [\"accounting:accounting:267\"], \"explanation\": \"Bu kaydın Isolation Forest skoru 0.613700; eşik 0.588588. Etiket öğrenmede ve eşikte kullanılmadı. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.\", \"alternative\": \"Belge eksikliği, geçerli süreç istisnası veya farklı muhasebe esası ayrıca kontrol edilmelidir.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"scope_abstention\", \"matches\": [], \"reason\": \"Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.\", \"legal_verdict_allowed\": false}, \"allowed_finding_ids\": [\"isolation_forest\"], \"allowed_source_ids\": [], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "a045ac1fee3bb59b99432b0df8cc7eb42a5a640460901ea945dd51a29a9a33a3",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:07:50.8186056Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"isolation_forest\"], \"source_ids\": []}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 34690893000,
+    "load_duration": 6112300,
+    "prompt_eval_count": 641,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 18239364000,
+    "eval_count": 20,
+    "eval_duration": 16180264000
+  },
+  "selection": {
+    "finding_ids": [
+      "isolation_forest"
+    ],
+    "source_ids": []
+  },
+  "draft": [
+    {
+      "title": "Öğrenilmiş modelde olağandışı kayıt",
+      "text": "Bu kaydın Isolation Forest skoru 0.613700; eşik 0.588588. Etiket öğrenmede ve eşikte kullanılmadı. Bu fark kaynak kayıtlara bağlı bir inceleme adayıdır.",
+      "facts": [
+        {
+          "label": "Model skoru",
+          "value": "0.613700"
+        },
+        {
+          "label": "Kalibrasyon eşiği",
+          "value": "0.588588"
+        },
+        {
+          "label": "DMBTR · gözlenen / öğrenme medyanı / %5–%95 aralığı",
+          "value": "534.24 / 644483 / [3773.06, 7.01249e+06]"
+        },
+        {
+          "label": "WRBTR · gözlenen / öğrenme medyanı / %5–%95 aralığı",
+          "value": "534.24 / 644483 / [3773.06, 7.01249e+06]"
+        }
+      ],
+      "evidence_ids": [
+        "accounting:accounting:267"
+      ]
+    }
+  ],
+  "legal_sources": [],
+  "legal_scope": "scope_abstention",
+  "missing_information": "Bu kaynakta Türkiye kurum/işlem kapsamı doğrulanmadı.",
+  "elapsed_seconds": "34.7458391",
+  "explanation_sha256": "f66e1c9d4a9570ea6c37f0bc3143b74add35424e60455b0c582503527bec5123"
+}

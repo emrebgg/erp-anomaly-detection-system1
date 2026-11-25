@@ -63,7 +63,7 @@ def checks(folder, corpus):
 
 def observe(destination, identities=CURRENT_DOCUMENTS, fetcher=download):
     destination = destination.resolve(); root = Path(__file__).resolve().parents[1]
-    if not destination.is_relative_to(root / 'output'): raise ValueError('observation_destination_must_be_in_output')
+    if not destination.is_relative_to((root / 'output').resolve()): raise ValueError('observation_destination_must_be_in_output')
     if len(set(identities)) != len(identities) or not identities or any(x not in CURRENT_DOCUMENTS for x in identities):
         raise ValueError('unsupported_document_selection')
     corpus = Corpus()

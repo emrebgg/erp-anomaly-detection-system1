@@ -15,6 +15,9 @@ import {
   FileText,
   Check,
   History,
+  Database,
+  SearchCheck,
+  Gauge,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, CardHeader, Disclaimer, EmptyState, Notice, Skeleton } from '@/components/ui/primitives'
@@ -221,7 +224,7 @@ function QuickStart() {
     resume
       ? { label: 'Çalışmaya devam et', hint: resume.title, icon: RotateCw, run: () => nav(resume.route) }
       : { label: 'Kayıtlı dosyalar', hint: 'Ara, filtrele, takip et', icon: FolderOpen, run: () => nav('/dosyalar') },
-    { label: 'Yedek indir', hint: 'Tüm kayıtlar ve notlar', icon: Archive, run: downloadBackup },
+    { label: 'Yedek indir', hint: 'Satın alma dosyaları ve notları', icon: Archive, run: downloadBackup },
     { label: 'Mevzuatta ara', hint: '4734 · 4735 · 5018', icon: BookOpen, run: () => nav('/mevzuat') },
   ]
   return (
@@ -321,8 +324,15 @@ export default function HomePage() {
               hükmüyle birlikte görün.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild variant="primary" size="lg" icon={<Database />}>
+                <Link to="/veri-kutuphanesi">Veri setlerini analiz et</Link>
+              </Button>
+              <Button asChild size="lg" icon={<Gauge />}><Link to="/model-basarimi">Model başarımını gör</Link></Button>
+              <Button asChild size="lg" icon={<SearchCheck />}>
+                <Link to="/tam-veri-analizi">Tam veri setini tara</Link>
+              </Button>
               <Button
-                variant="primary"
+                variant="secondary"
                 size="lg"
                 icon={current.result || hasUnsaved(current) ? <RotateCw /> : <Upload />}
                 onClick={() => nav(current.result || hasUnsaved(current) ? '/satin-alma-inceleme' : '/satin-alma-inceleme?upload=1')}
@@ -336,6 +346,11 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative">
+            <Link to="/veri-kutuphanesi" className="mb-4 flex items-center gap-4 rounded-lg border border-brass/40 bg-brass-soft/60 p-4 transition-colors hover:bg-brass-soft">
+              <Database className="size-6 shrink-0 text-brass" />
+              <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-ink">Veri kütüphanesi · kaynak ve kapsam matrisi</span><span className="mt-1 block text-xs leading-relaxed text-muted">Gerçek kayıtlar ve kontrol verileri → kural / ML / süreç → kapsamlı kanıt</span></span>
+              <ArrowRight className="size-4 shrink-0 text-brass" />
+            </Link>
             <Card className="relative overflow-hidden shadow-soft">
               <div className="flex items-center justify-between border-b border-line px-5 py-3">
                 <span className="eyebrow">İnceleme akışı</span>

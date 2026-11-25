@@ -1,5 +1,5 @@
 import type { ReportModel } from './model'
-import { inputTables } from './model'
+import { inputTables, recordEntries } from './model'
 import { findingStatus, legalState, tableLabel } from '@/lib/labels'
 import { fmt } from '@/lib/format'
 import { rationaleText } from '@/lib/findings'
@@ -27,6 +27,13 @@ export async function renderXlsx(m: ReportModel): Promise<Blob> {
   wb.creator = m.identity.preparer || 'Cerno'
   wb.created = m.generatedAt
   wb.title = m.title
+  if (m.recordsOnly) {
+    const ws = wb.addWorksheet('Kaynak kayıtları')
+    ws.columns = [{ header: 'Alan', key: 'field', width: 55 }, { header: 'Kaynak değeri', key: 'value', width: 80 }]
+    for (const [field, value] of recordEntries(m.input)) ws.addRow({ field, value }).alignment = { wrapText: true, vertical: 'top' }
+    styleHeader(ws)
+    return new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  }
 
   const s = wb.addWorksheet('Özet', { properties: { tabColor: { argb: 'FF8A6A35' } } })
   s.columns = [{ width: 34 }, { width: 70 }]

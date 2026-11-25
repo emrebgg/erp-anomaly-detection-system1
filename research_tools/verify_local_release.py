@@ -20,7 +20,7 @@ def verify(archive, destination):
         if set(names)!=expected: raise ValueError('Archive content differs from manifest')
         for relative,checksum in manifest['files'].items():
             if sha256(z.read(prefix+relative)).hexdigest()!=checksum: raise ValueError('Member SHA-256 mismatch: '+relative)
-        if any(name.endswith('incelemeler.sqlite3') or name.startswith(prefix+'user_data/') or '/__pycache__/' in name for name in names):
+        if any(name.endswith('incelemeler.sqlite3') or name.startswith(prefix+'user_data/') or '/__pycache__/' in name or any(part in name.casefold() for part in ('/dataset-library/','/dataset-full/')) for name in names):
             raise ValueError('Unexpected runtime/user record in archive')
         for name in names:
             if not (destination/name).resolve().is_relative_to(destination): raise ValueError('Unsafe archive member')

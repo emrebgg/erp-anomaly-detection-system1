@@ -1,0 +1,736 @@
+{
+  "version": "frozen_error_analysis_v5",
+  "run_id": "fe9ff3d5-e927-42da-b758-13093a75aab2",
+  "datasets": [
+    {
+      "id": "synb2b",
+      "name": "SynB2B · B2B işlem ağı",
+      "kind": "synthetic_publisher",
+      "metrics": {
+        "tp": 234,
+        "fp": 33,
+        "tn": 18781,
+        "fn": 64,
+        "labeled_scored_cases": 19112,
+        "positive_support": 298,
+        "negative_support": 18814,
+        "unknown_labels_excluded": 0,
+        "accuracy": "0.994924654667",
+        "precision": "0.876404494382",
+        "recall": "0.785234899329",
+        "f1": "0.828318584071",
+        "average_precision": "0.79794865183",
+        "specificity": "0.998245987031",
+        "balanced_accuracy": "0.89174044318",
+        "false_positive_rate": "0.00175401296907",
+        "false_negative_rate": "0.214765100671",
+        "no_alarm_accuracy": "0.984407701967",
+        "positive_prevalence": "0.0155922980326",
+        "target_precision_recall_80_met": false
+      },
+      "analysis_sha256": "f5f2e87563591629d3d03a4f1328187b897468f6918a61a760a53c85f3076574",
+      "input_sha256": "95789347cd6227e10626217c077726024becb94027b70ae78946ffd15c52a882",
+      "cohorts": [
+        {
+          "field": "Tedarikçi yaşı",
+          "value": "0–30 gün",
+          "tp": 129,
+          "fp": 17,
+          "tn": 1639,
+          "fn": 3,
+          "positive_support": 132,
+          "negative_support": 1656,
+          "precision": "0.883561643836",
+          "recall": "0.977272727273"
+        },
+        {
+          "field": "Tedarikçi yaşı",
+          "value": "180 günden fazla",
+          "tp": 101,
+          "fp": 11,
+          "tn": 10119,
+          "fn": 29,
+          "positive_support": 130,
+          "negative_support": 10130,
+          "precision": "0.901785714286",
+          "recall": "0.776923076923"
+        },
+        {
+          "field": "Tedarikçi yaşı",
+          "value": "31–180 gün",
+          "tp": 4,
+          "fp": 5,
+          "tn": 7023,
+          "fn": 32,
+          "positive_support": 36,
+          "negative_support": 7028,
+          "precision": "0.444444444444",
+          "recall": "0.111111111111"
+        },
+        {
+          "field": "Yayıncı türü · yalnız hata analizi",
+          "value": "T1_vendor_injection",
+          "tp": 61,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 61,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "Yayıncı türü · yalnız hata analizi",
+          "value": "T2_invoice_cycling",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 64,
+          "positive_support": 64,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "0"
+        },
+        {
+          "field": "Yayıncı türü · yalnız hata analizi",
+          "value": "T3_payment_term_manipulation",
+          "tp": 45,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 45,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "Yayıncı türü · yalnız hata analizi",
+          "value": "T4_shell_supplier_ring",
+          "tp": 68,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 68,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "Yayıncı türü · yalnız hata analizi",
+          "value": "T5_wire_redirection",
+          "tp": 60,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 60,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "Ödeme vadesi",
+          "value": "0–7 gün",
+          "tp": 45,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 45,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "Ödeme vadesi",
+          "value": "8–60 gün",
+          "tp": 189,
+          "fp": 33,
+          "tn": 18781,
+          "fn": 64,
+          "positive_support": 253,
+          "negative_support": 18814,
+          "precision": "0.851351351351",
+          "recall": "0.747035573123"
+        }
+      ],
+      "examples": {
+        "fp": [
+          "TX00000293",
+          "TX00000429",
+          "TX00000768",
+          "TX00000807",
+          "TX00001062",
+          "TX00001071",
+          "TX00001254",
+          "TX00001900"
+        ],
+        "fn": [
+          "TX00000326",
+          "TX00003070",
+          "TX00003718",
+          "TX00005309",
+          "TX00008399",
+          "TX00008698",
+          "TX00010754",
+          "TX00011312"
+        ],
+        "tp": [
+          "TX00019835",
+          "TX00020285",
+          "TX00020633",
+          "TX00021072",
+          "TX00021286",
+          "TX00024445",
+          "TX00025077",
+          "TX00025344"
+        ]
+      },
+      "limitations": [
+        "Senaryo/şablon açıklamaları yalnız hata analizindedir; model girdisi değildir.",
+        "Bu geliştirme kayıtları görülmüştür; yeni kör değerlendirme değildir.",
+        "Yalnız pozitif senaryo diliminde kesinlik ölçülmez."
+      ]
+    },
+    {
+      "id": "sap_accounting",
+      "name": "SAP IDES · muhasebe",
+      "kind": "synthetic_publisher",
+      "metrics": {
+        "tp": 398,
+        "fp": 240,
+        "tn": 400,
+        "fn": 162,
+        "labeled_scored_cases": 1200,
+        "positive_support": 560,
+        "negative_support": 640,
+        "unknown_labels_excluded": 0,
+        "accuracy": "0.665",
+        "precision": "0.623824451411",
+        "recall": "0.710714285714",
+        "f1": "0.664440734558",
+        "average_precision": "0.722561690019",
+        "specificity": "0.625",
+        "balanced_accuracy": "0.667857142857",
+        "false_positive_rate": "0.375",
+        "false_negative_rate": "0.289285714286",
+        "no_alarm_accuracy": "0.533333333333",
+        "positive_prevalence": "0.466666666667",
+        "target_precision_recall_80_met": false
+      },
+      "analysis_sha256": "5fda856699a6f021457098119d8fe3a9bc09ee97f3da4f20ef75dedfa46a6ada",
+      "input_sha256": "8eb983765de75f53fb4bfd43bce24b3a7ab8f0ae33f202e6f12182565f26b5fc",
+      "cohorts": [
+        {
+          "field": "Kaynak senaryosu · yalnız hata analizi",
+          "value": "13",
+          "tp": 60,
+          "fp": 240,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 60,
+          "negative_support": 240,
+          "precision": "0.2",
+          "recall": "1"
+        },
+        {
+          "field": "Kaynak senaryosu · yalnız hata analizi",
+          "value": "15",
+          "tp": 18,
+          "fp": 0,
+          "tn": 400,
+          "fn": 162,
+          "positive_support": 180,
+          "negative_support": 400,
+          "precision": "1",
+          "recall": "0.1"
+        },
+        {
+          "field": "Kaynak senaryosu · yalnız hata analizi",
+          "value": "18",
+          "tp": 320,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 320,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "FBZ2",
+          "tp": 106,
+          "fp": 0,
+          "tn": 40,
+          "fn": 54,
+          "positive_support": 160,
+          "negative_support": 40,
+          "precision": "1",
+          "recall": "0.6625"
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "MIGO_GR",
+          "tp": 206,
+          "fp": 160,
+          "tn": 260,
+          "fn": 54,
+          "positive_support": 260,
+          "negative_support": 420,
+          "precision": "0.562841530055",
+          "recall": "0.792307692308"
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "MIRO",
+          "tp": 86,
+          "fp": 80,
+          "tn": 100,
+          "fn": 54,
+          "positive_support": 140,
+          "negative_support": 180,
+          "precision": "0.518072289157",
+          "recall": "0.614285714286"
+        }
+      ],
+      "examples": {
+        "tp": [
+          "accounting:36240",
+          "accounting:36241",
+          "accounting:36242",
+          "accounting:36255",
+          "accounting:36256",
+          "accounting:36257",
+          "accounting:36270",
+          "accounting:36271"
+        ],
+        "fp": [
+          "accounting:36243",
+          "accounting:36244",
+          "accounting:36245",
+          "accounting:36246",
+          "accounting:36247",
+          "accounting:36248",
+          "accounting:36249",
+          "accounting:36250"
+        ],
+        "fn": [
+          "accounting:36742",
+          "accounting:36743",
+          "accounting:36744",
+          "accounting:36758",
+          "accounting:36759",
+          "accounting:36760",
+          "accounting:36766",
+          "accounting:36767"
+        ]
+      },
+      "limitations": [
+        "Senaryo/şablon açıklamaları yalnız hata analizindedir; model girdisi değildir.",
+        "Bu geliştirme kayıtları görülmüştür; yeni kör değerlendirme değildir.",
+        "Yalnız pozitif senaryo diliminde kesinlik ölçülmez."
+      ]
+    },
+    {
+      "id": "sap_changes",
+      "name": "SAP IDES · değişiklik günlüğü",
+      "kind": "synthetic_publisher",
+      "metrics": {
+        "tp": 340,
+        "fp": 67,
+        "tn": 693,
+        "fn": 120,
+        "labeled_scored_cases": 1220,
+        "positive_support": 460,
+        "negative_support": 760,
+        "unknown_labels_excluded": 0,
+        "accuracy": "0.846721311475",
+        "precision": "0.835380835381",
+        "recall": "0.739130434783",
+        "f1": "0.78431372549",
+        "average_precision": "0.866934343978",
+        "specificity": "0.911842105263",
+        "balanced_accuracy": "0.825486270023",
+        "false_positive_rate": "0.0881578947368",
+        "false_negative_rate": "0.260869565217",
+        "no_alarm_accuracy": "0.622950819672",
+        "positive_prevalence": "0.377049180328",
+        "target_precision_recall_80_met": false
+      },
+      "analysis_sha256": "e4154b8ecb970f0d27a6c6e314a95e9b71978e9ee64136cdbeac53b7f4eb2f10",
+      "input_sha256": "af848ba2e67b0ac85c3f573c56ee50b91a55e580f7ae7f4d757cd336a6430c10",
+      "cohorts": [
+        {
+          "field": "Kaynak senaryosu · yalnız hata analizi",
+          "value": "13",
+          "tp": 180,
+          "fp": 0,
+          "tn": 200,
+          "fn": 0,
+          "positive_support": 180,
+          "negative_support": 200,
+          "precision": "1",
+          "recall": "1"
+        },
+        {
+          "field": "Kaynak senaryosu · yalnız hata analizi",
+          "value": "15",
+          "tp": 0,
+          "fp": 0,
+          "tn": 280,
+          "fn": 120,
+          "positive_support": 120,
+          "negative_support": 280,
+          "precision": null,
+          "recall": "0"
+        },
+        {
+          "field": "Kaynak senaryosu · yalnız hata analizi",
+          "value": "18",
+          "tp": 160,
+          "fp": 67,
+          "tn": 213,
+          "fn": 0,
+          "positive_support": 160,
+          "negative_support": 280,
+          "precision": "0.704845814978",
+          "recall": "1"
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "FB03",
+          "tp": 180,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 180,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "ME21N",
+          "tp": 0,
+          "fp": 0,
+          "tn": 120,
+          "fn": 40,
+          "positive_support": 40,
+          "negative_support": 120,
+          "precision": null,
+          "recall": "0"
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "ME22N",
+          "tp": 160,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "positive_support": 160,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "1"
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "ME29N",
+          "tp": 0,
+          "fp": 67,
+          "tn": 13,
+          "fn": 0,
+          "positive_support": 0,
+          "negative_support": 80,
+          "precision": "0",
+          "recall": null
+        },
+        {
+          "field": "İşlem kodu",
+          "value": "MIGO",
+          "tp": 0,
+          "fp": 0,
+          "tn": 560,
+          "fn": 80,
+          "positive_support": 80,
+          "negative_support": 560,
+          "precision": null,
+          "recall": "0"
+        }
+      ],
+      "examples": {
+        "tp": [
+          "changes:30890",
+          "changes:30891",
+          "changes:30892",
+          "changes:30893",
+          "changes:30894",
+          "changes:30895",
+          "changes:30896",
+          "changes:30897"
+        ],
+        "fn": [
+          "changes:31694",
+          "changes:31695",
+          "changes:31696",
+          "changes:31697",
+          "changes:31698",
+          "changes:31699",
+          "changes:31714",
+          "changes:31715"
+        ],
+        "fp": [
+          "changes:32922",
+          "changes:32923",
+          "changes:32925",
+          "changes:32944",
+          "changes:32945",
+          "changes:32947",
+          "changes:32966",
+          "changes:32967"
+        ]
+      },
+      "limitations": [
+        "Senaryo/şablon açıklamaları yalnız hata analizindedir; model girdisi değildir.",
+        "Bu geliştirme kayıtları görülmüştür; yeni kör değerlendirme değildir.",
+        "Yalnız pozitif senaryo diliminde kesinlik ölçülmez."
+      ]
+    },
+    {
+      "id": "erpsim",
+      "name": "ERPsim · beş üretim/tedarik koşusu",
+      "kind": "simulation",
+      "metrics": {
+        "tp": 6,
+        "fp": 13,
+        "tn": 12426,
+        "fn": 4,
+        "labeled_scored_cases": 12449,
+        "positive_support": 10,
+        "negative_support": 12439,
+        "unknown_labels_excluded": 0,
+        "accuracy": "0.998634428468",
+        "precision": "0.315789473684",
+        "recall": "0.6",
+        "f1": "0.413793103448",
+        "average_precision": "0.626760912698",
+        "specificity": "0.998954899912",
+        "balanced_accuracy": "0.799477449956",
+        "false_positive_rate": "0.00104510008843",
+        "false_negative_rate": "0.4",
+        "no_alarm_accuracy": "0.999196722628",
+        "positive_prevalence": "0.000803277371676",
+        "target_precision_recall_80_met": false
+      },
+      "analysis_sha256": "403b43fad99c08433dc712fd00be66c5eee6fb2a03458921deb871a5c80617b2",
+      "input_sha256": "1221542366b1e07ba0177bc78576915a60bc0b1e66f458283fde2d46c3b02f39",
+      "cohorts": [
+        {
+          "field": "Belge satır sayısı",
+          "value": "10’dan fazla",
+          "tp": 1,
+          "fp": 1,
+          "tn": 89,
+          "fn": 2,
+          "positive_support": 3,
+          "negative_support": 90,
+          "precision": "0.5",
+          "recall": "0.333333333333"
+        },
+        {
+          "field": "Belge satır sayısı",
+          "value": "1–2",
+          "tp": 3,
+          "fp": 2,
+          "tn": 7189,
+          "fn": 0,
+          "positive_support": 3,
+          "negative_support": 7191,
+          "precision": "0.6",
+          "recall": "1"
+        },
+        {
+          "field": "Belge satır sayısı",
+          "value": "3–10",
+          "tp": 2,
+          "fp": 10,
+          "tn": 5148,
+          "fn": 2,
+          "positive_support": 4,
+          "negative_support": 5158,
+          "precision": "0.166666666667",
+          "recall": "0.5"
+        }
+      ],
+      "examples": {
+        "fp": [
+          "normal_1:5000000130",
+          "normal_2:5000000014",
+          "normal_2:5000000016",
+          "normal_2:5000000043",
+          "normal_2:5000000062",
+          "normal_2:5000000076",
+          "fraud_1:5000000030",
+          "fraud_1:5000000044"
+        ],
+        "tp": [
+          "fraud_1:5000000036",
+          "fraud_2:5000000058",
+          "fraud_3:5000000008",
+          "fraud_3:5000000024",
+          "fraud_3:5000000034",
+          "fraud_3:5000000082"
+        ],
+        "fn": [
+          "fraud_1:5100000035",
+          "fraud_2:5000000042",
+          "fraud_2:5000000063",
+          "fraud_3:5000000045"
+        ]
+      },
+      "limitations": [
+        "Senaryo/şablon açıklamaları yalnız hata analizindedir; model girdisi değildir.",
+        "Bu geliştirme kayıtları görülmüştür; yeni kör değerlendirme değildir.",
+        "Yalnız pozitif senaryo diliminde kesinlik ölçülmez."
+      ]
+    },
+    {
+      "id": "eu_cartels",
+      "name": "Avrupa kamu ihale kartelleri · kaynak kayıtları",
+      "kind": "real_public",
+      "metrics": {
+        "tp": 516,
+        "fp": 750,
+        "tn": 2032,
+        "fn": 12,
+        "labeled_scored_cases": 3310,
+        "positive_support": 528,
+        "negative_support": 2782,
+        "unknown_labels_excluded": 0,
+        "accuracy": "0.769788519637",
+        "precision": "0.407582938389",
+        "recall": "0.977272727273",
+        "f1": "0.57525083612",
+        "average_precision": "0.400511296061",
+        "specificity": "0.730409777139",
+        "balanced_accuracy": "0.853841252206",
+        "false_positive_rate": "0.269590222861",
+        "false_negative_rate": "0.0227272727273",
+        "no_alarm_accuracy": "0.840483383686",
+        "positive_prevalence": "0.159516616314",
+        "target_precision_recall_80_met": false
+      },
+      "analysis_sha256": "fb3168814f8ac5bf3d589e0e66c6ba8a2827a427930eebc0653cffc85a229b63",
+      "input_sha256": "3c7a7cd8f3bff40f25e22f21c6f023ad6bc2028a739f6f9ae1e9d8f3365b9e3b",
+      "cohorts": [
+        {
+          "field": "Teklif sayısı",
+          "value": "1",
+          "tp": 106,
+          "fp": 252,
+          "tn": 823,
+          "fn": 1,
+          "positive_support": 107,
+          "negative_support": 1075,
+          "precision": "0.296089385475",
+          "recall": "0.990654205607"
+        },
+        {
+          "field": "Teklif sayısı",
+          "value": "2–5",
+          "tp": 225,
+          "fp": 328,
+          "tn": 957,
+          "fn": 5,
+          "positive_support": 230,
+          "negative_support": 1285,
+          "precision": "0.406871609403",
+          "recall": "0.978260869565"
+        },
+        {
+          "field": "Teklif sayısı",
+          "value": "5’ten fazla",
+          "tp": 177,
+          "fp": 170,
+          "tn": 239,
+          "fn": 6,
+          "positive_support": 183,
+          "negative_support": 409,
+          "precision": "0.510086455331",
+          "recall": "0.967213114754"
+        },
+        {
+          "field": "Teklif sayısı",
+          "value": "Eksik/geçersiz",
+          "tp": 8,
+          "fp": 0,
+          "tn": 13,
+          "fn": 0,
+          "positive_support": 8,
+          "negative_support": 13,
+          "precision": "1",
+          "recall": "1"
+        },
+        {
+          "field": "Ülke",
+          "value": "FR",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 4,
+          "positive_support": 4,
+          "negative_support": 0,
+          "precision": null,
+          "recall": "0"
+        },
+        {
+          "field": "Ülke",
+          "value": "LV",
+          "tp": 516,
+          "fp": 750,
+          "tn": 2032,
+          "fn": 8,
+          "positive_support": 524,
+          "negative_support": 2782,
+          "precision": "0.407582938389",
+          "recall": "0.984732824427"
+        }
+      ],
+      "examples": {
+        "fn": [
+          "1843384",
+          "1846947",
+          "2110434",
+          "2485793",
+          "2956495",
+          "2957139",
+          "2961766",
+          "2999694"
+        ],
+        "tp": [
+          "2951535",
+          "2951732",
+          "2951733",
+          "2951746",
+          "2951747",
+          "2951759",
+          "2951760",
+          "2952149"
+        ],
+        "fp": [
+          "2953193",
+          "2953311",
+          "2954390",
+          "2956651",
+          "2963252",
+          "2964415",
+          "2964416",
+          "2964991"
+        ]
+      },
+      "limitations": [
+        "Senaryo/şablon açıklamaları yalnız hata analizindedir; model girdisi değildir.",
+        "Bu geliştirme kayıtları görülmüştür; yeni kör değerlendirme değildir.",
+        "Yalnız pozitif senaryo diliminde kesinlik ölçülmez."
+      ]
+    }
+  ]
+}

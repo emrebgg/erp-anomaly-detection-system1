@@ -1,5 +1,5 @@
 import type { ReportModel, TemplateId } from './model'
-import { labelFor, requestItems } from './model'
+import { labelFor, requestItems, recordEntries } from './model'
 import { findingStatus, legalState, tableLabel } from '@/lib/labels'
 import { latestModelRationale, latestRag, rationaleText } from '@/lib/findings'
 import { fmt } from '@/lib/format'
@@ -133,7 +133,7 @@ export async function renderDocx(m: ReportModel, template: TemplateId, sections:
     }
   }
 
-  if (template === 'full' || template === 'summary') {
+  if (!m.recordsOnly && (template === 'full' || template === 'summary')) {
     if (logo) children.push(logo)
     children.push(eyebrow(org || 'Cerno · Satın alma incelemesi'))
     children.push(new Paragraph({ children: [new TextRun({ text: m.title, size: 56, font: 'Georgia' })], spacing: { after: 80 } }))
@@ -150,7 +150,11 @@ export async function renderDocx(m: ReportModel, template: TemplateId, sections:
     children.push(table(m.stats.map((s) => s.label), [m.stats.map((s) => s.value)]))
   }
 
-  if (template === 'full') {
+  if (m.recordsOnly) {
+    children.push(h1(m.title), h2('Yalnız kaynak kayıtları'),
+      p('Otomatik bulgular, hesaplanan sonuçlar ve model açıklamaları bu belgede yer almaz.'),
+      table(['Alan', 'Kaynak değeri'], recordEntries(m.input), [40, 60]))
+  } else if (template === 'full') {
     children.push(h1('İçindekiler', true))
     m.findings.forEach((f, i) => children.push(p(`${i + 1}.  ${f.id} · ${f.title}`, { size: 20 })))
     if (sections.has('context')) children.push(h1('Kapsam ve bağlam', true), kv(m.context))
@@ -230,7 +234,7 @@ export async function renderDocx(m: ReportModel, template: TemplateId, sections:
     m.findings.forEach((f, i) => children.push(...findingParas(f, i > 0)))
   }
 
-  if (template !== 'request') children.push(new Paragraph({ children: [new PageBreak()] }), p(m.disclaimer, { italics: true, color: MUTED, size: 17 }))
+  if (!m.recordsOnly && template !== 'request') children.push(new Paragraph({ children: [new PageBreak()] }), p(m.disclaimer, { italics: true, color: MUTED, size: 17 }))
 
   const doc = new Document({
     creator: m.identity.preparer || 'Cerno',
@@ -258,7 +262,7 @@ export async function renderDocx(m: ReportModel, template: TemplateId, sections:
               new Paragraph({
                 alignment: AlignmentType.RIGHT,
                 children: [
-                  ...(template === 'request' ? [] : [new TextRun({ text: 'İnceleme adayıdır; hukuki karar değildir.   ', size: 14, color: MUTED, font: FONT })]),
+                  ...(template === 'request' ? [] : [new TextRun({ text: m.recordsOnly ? 'Yalnız kaynak kayıtları.   ' : 'İnceleme adayıdır; hukuki karar değildir.   ', size: 14, color: MUTED, font: FONT })]),
                   new TextRun({ children: ['Sayfa ', PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES], size: 15, color: MUTED, font: FONT }),
                 ],
               }),

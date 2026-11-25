@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Workflow, History, Play, Sparkles, FileUp, X } from 'lucide-react'
-import type { AnalysisResult, ProcessFinding, ProcessTrace } from '@/lib/api/types'
+import type { AnalysisResult, ProcessFinding, ProcessTrace, TextItem } from '@/lib/api/types'
 import { endpoints } from '@/lib/api/endpoints'
 import { ApiError, errorMessage } from '@/lib/api/client'
 import { useWorkspace } from '@/stores/workspace'
@@ -27,17 +27,26 @@ const ACT_COLOR: Record<string, string> = {
   return: 'bg-critical',
 }
 
+type ProcessSource = {
+  source_id: string
+  law: string
+  article: string
+  url?: string
+  version_id: string
+  excerpts?: TextItem[]
+}
+
 function Swimlane({ p, flagged }: { p: ProcessTrace; flagged: boolean }) {
-  const start = new Date(p.start + 'T00:00:00').getTime()
-  const end = new Date(p.end + 'T00:00:00').getTime()
-  const span = Math.max(1, (end - start) / 86400000)
+  const start = Date.parse(p.start)
+  const days = (Date.parse(p.end) - start) / 86400000
+  const span = Math.max(1, days)
   const acts = [...new Set(p.events.map((e) => e.activity))]
   return (
     <div className={cn('rounded-lg border p-4', flagged ? 'border-serious/40 bg-serious-soft/30' : 'border-line')}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-xs font-semibold text-ink">{p.order_id}</p>
         <span className="text-xs text-muted">
-          {fmt.date(p.start)} → {fmt.date(p.end)} · {Math.round(span)} gün · {p.events.length} olay
+          {fmt.date(p.start)} → {fmt.date(p.end)} · {days} gün · {p.events.length} olay
         </span>
       </div>
       <div className="space-y-1.5">
@@ -48,7 +57,7 @@ function Swimlane({ p, flagged }: { p: ProcessTrace; flagged: boolean }) {
               {p.events
                 .filter((e) => e.activity === a)
                 .map((e) => {
-                  const x = ((new Date(e.date + 'T00:00:00').getTime() - start) / 86400000 / span) * 100
+                  const x = ((Date.parse(e.date) - start) / 86400000 / span) * 100
                   return (
                     <Tip key={e.id} content={`${processActivity[a] ?? a} · ${fmt.date(e.date)} · ${e.record_id}`}>
                       <span
@@ -150,6 +159,7 @@ export function ProcessPanel({ result, readOnly = false }: { result: AnalysisRes
   }
 
   const flaggedProcesses = useMemo(() => new Set(pr?.findings.filter((f) => f.status === 'review_candidate').map((f) => f.process_id)), [pr])
+  const processesById = useMemo(() => new Map(pr?.processes.map((process) => [process.id, process])), [pr])
 
   return (
     <Card id="surec">
@@ -235,17 +245,22 @@ export function ProcessPanel({ result, readOnly = false }: { result: AnalysisRes
                   const s = findingStatus[f.status]
                   const r = latestRag(result, f.id, true)
                   const txt = r?.status === 'llm_draft' ? rationaleText(r) : null
+                  const eventIds = new Set(f.event_ids)
+                  const events = processesById.get(f.process_id)?.events.filter((event) => eventIds.has(event.id)) ?? []
+                  const cited = new Set((r?.output?.connections ?? []).flatMap((connection: { source_ids?: string[] }) => connection.source_ids ?? []))
+                  const sources = (r?.packet?.sources as ProcessSource[] | undefined)?.filter((source) => cited.has(source.source_id)) ?? []
+                  const questions = (r?.packet?.questions as TextItem[] | undefined)?.filter((question) => r?.output?.question_ids?.includes(question.id)) ?? []
                   return (
                     <li key={f.id} className="px-4 py-3">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="font-semibold text-ink">{f.title}</p>
-                          <p className="mt-0.5 font-mono text-[0.6875rem] text-muted">
+                          <p className="mt-0.5 break-words font-mono text-[0.6875rem] text-muted">
                             {f.process_id} · {f.origin === 'workflow_rule' ? 'iş akışı kuralı' : 'model/bekleme'}
                             {f.reason ? ` · ${f.reason}` : ''}
                           </p>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <Badge tone={s?.tone ?? 'neutral'} dot>{s?.label ?? f.status}</Badge>
                           {!readOnly && <Button size="sm" variant="ghost" icon={<Sparkles />} onClick={() => rag(f)} disabled={!!busy}>
                             LLM açıklaması
@@ -253,9 +268,44 @@ export function ProcessPanel({ result, readOnly = false }: { result: AnalysisRes
                         </div>
                       </div>
                       {busy?.key === `prag:${f.id}` && <div className="mt-3"><LongTaskBar startedAt={busy.at} label="Süreç bulgusu açıklanıyor…" onCancel={() => busy.ctrl.abort()} /></div>}
-                      {txt && <p className="mt-3 whitespace-pre-wrap rounded-md bg-brass-soft/40 p-3 text-sm text-ink-2">{txt}</p>}
+                      {txt && <p className="mt-3 whitespace-pre-wrap rounded-md bg-brass-soft/40 p-3 text-sm text-ink-2 [overflow-wrap:anywhere]">{txt}</p>}
                       {txt && r?.packet?.reasoning_mode === 'evidence_only' && <p className="mt-2 text-xs text-muted">Yalnız süreç olguları açıklanır; hukuki dayanak eşleştirilmedi.</p>}
                       {r && !txt && <p className="mt-2 text-xs text-muted">Son deneme: {r.status === 'abstained' ? 'hukuki dayanak tamamlanmadı; olgusal açıklama' : r.status}</p>}
+                      {!!events.length && (
+                        <details className="mt-3 rounded-md border border-line p-3 text-xs">
+                          <summary className="cursor-pointer font-semibold text-ink">Dayanak olaylar · {events.length}</summary>
+                          <ul className="mt-2 space-y-2">
+                            {events.map((event) => (
+                              <li key={event.id} className="break-words text-ink-2">
+                                <time dateTime={event.date}>{fmt.date(event.date)}</time> · {processActivity[event.activity] ?? event.activity}
+                                <span className="block break-all font-mono text-muted">{event.table} / {event.record_id} · {event.id}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                      {!!sources.length && (
+                        <details className="mt-2 rounded-md border border-brass/30 p-3 text-xs">
+                          <summary className="cursor-pointer font-semibold text-ink">Gerekçede kullanılan mevzuat · {sources.length}</summary>
+                          {sources.map((source) => (
+                            <div key={source.source_id} className="mt-3 space-y-2 border-t border-line pt-2">
+                              <p className="font-semibold text-ink">{source.law} · {source.article}</p>
+                              <p className="break-all font-mono text-muted">{source.version_id}</p>
+                              {source.excerpts?.map((excerpt) => (
+                                <blockquote key={excerpt.id} className="border-l-2 border-brass pl-2 leading-relaxed text-ink-2">{excerpt.text}</blockquote>
+                              ))}
+                              {source.url?.startsWith('https://') && (
+                                <a className="text-brass underline underline-offset-2" href={source.url} target="_blank" rel="noreferrer">Resmî metni aç</a>
+                              )}
+                            </div>
+                          ))}
+                        </details>
+                      )}
+                      {!!questions.length && (
+                        <ul aria-label="İncelenecek belgeler ve sorular" className="mt-3 list-disc space-y-1 pl-4 text-xs text-muted">
+                          {questions.map((question) => <li key={question.id}>{question.text}</li>)}
+                        </ul>
+                      )}
                     </li>
                   )
                 })}

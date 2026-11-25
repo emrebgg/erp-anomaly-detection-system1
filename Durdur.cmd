@@ -1,4 +1,5 @@
 @echo off
+setlocal
 chcp 65001 >nul
 cd /d "%~dp0"
 if exist "runtime\python.exe" (
@@ -10,4 +11,6 @@ if exist "runtime\python.exe" (
   pause
   exit /b 1
 )
-if errorlevel 1 pause
+set "cerno_exit=%errorlevel%"
+if not "%cerno_exit%"=="0" pause
+exit /b %cerno_exit%

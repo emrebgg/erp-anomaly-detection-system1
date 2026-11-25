@@ -70,7 +70,10 @@ def compute(request, base_hash, corpus=None):
                                   if b.account_id and b.transaction_key and b.status == 'posted' and b.direction == 'debit'
                                   and b.purpose == 'procurement' and b.transaction_type == 'transfer')
     reversed_bank_ids = {b.reversal_of_id for b in body.bank_transactions if b.reversal_of_id}
-    reversed_payment_keys = {(p.invoice_id, p.bank_reference) for p in body.payments if p.status == 'reversed' and p.bank_reference}
+    reversed_payments = defaultdict(list)
+    for payment in body.payments:
+        if payment.status == 'reversed':
+            reversed_payments[payment.invoice_id].append(payment)
     states = {}
     for b in sorted(body.bank_transactions, key=lambda r: r.id):
         rows = by_bank[b.id]
@@ -103,7 +106,9 @@ def compute(request, base_hash, corpus=None):
             if inv and inv.status != 'issued': missing.append('Asıl fatura ve iptal/alacak notu mutabakatı')
             if inv and (p.date < inv.date or b.date < inv.date): missing.append('Faturadan önceki ERP/banka ödemesinin avans veya kesin ödeme dayanağı')
             if p.kind != 'settlement': missing.append('Ödemenin kesin ödeme mi avans mı olduğunun mutabakatı')
-            if (p.invoice_id, p.bank_reference) in reversed_payment_keys: missing.append('ERP ödeme ters kayıtlarının net mutabakatı')
+            if p.invoice_id in reversed_payments:
+                missing.append('ERP ödeme ters kayıtlarının net mutabakatı; farklı veya boş banka referansı ters kaydı dışlamaz')
+                links.extend('P:' + reverse.id for reverse in reversed_payments[p.invoice_id])
             if not p.bank_reference or p.bank_reference != b.bank_reference: missing.append('ERP ve banka hareket referanslarının eşleşmesi')
             if p.currency != b.currency or inv and inv.currency != b.currency: missing.append('Aynı para birimi; kur dönüşümü bu modülde yapılmaz')
             linked.append((p, inv))
@@ -158,6 +163,16 @@ def compute(request, base_hash, corpus=None):
     invoice_payments = defaultdict(list)
     for p in body.payments:
         if p.status == 'completed': invoice_payments[p.invoice_id].append(p)
+    for invoice_id, reversals in sorted(reversed_payments.items()):
+        if invoice_payments.get(invoice_id): continue
+        inv = invoices.get(invoice_id)
+        emit('payment_link', ['reversals', invoice_id], 'insufficient_evidence',
+             'ERP ters kayıtları için asıl tamamlanmış ödeme ve net banka bağlantısı kurulamadı.',
+             [('Ters kayıt sayısı', len(reversals)), ('Bağlı fatura kimliği', invoice_id)],
+             ['P:' + p.id for p in reversals] + (['I:' + inv.id] if inv else []),
+             ['Ters kayıtların asıl ERP ödemesi, banka hareketi ve belgeli net mutabakatı'],
+             ['Asıl ödeme başka dönemde veya bu aktarımın dışında olabilir; ters kayıt yok sayılmaz.'],
+             [p.date for p in reversals])
     for invoice_id, rows in sorted(invoice_payments.items()):
         rows.sort(key=lambda p: p.id)
         inv = invoices.get(invoice_id)
@@ -173,7 +188,9 @@ def compute(request, base_hash, corpus=None):
             if not a or not b or states.get(b.id, {}).get('amount') != 'no_signal' or states.get(b.id, {}).get('parties') != 'no_signal':
                 missing.append('Her ödemenin tam tutar/taraf mutabakatı yapılmış banka hareketi ve dağıtım belgesi')
             if p.kind != 'settlement': missing.append('Kesin ödeme, avans ve mahsup ayrımı')
-            if (p.invoice_id, p.bank_reference) in reversed_payment_keys: missing.append('Ödemenin ters kayıt sonrası net durumu')
+            if p.invoice_id in reversed_payments:
+                missing.append('Ödemenin ters kayıt sonrası net durumu')
+                links.extend('P:' + reverse.id for reverse in reversed_payments[p.invoice_id])
         comparable = bool(inv) and all(p.currency == inv.currency for p in rows)
         if not comparable: missing.append('Faturayla aynı para biriminde ödeme toplamı')
         total = sum((p.amount for p in rows), Decimal(0)) if comparable else None

@@ -1,0 +1,65 @@
+{
+  "broad_python": "passed",
+  "module_count": 107,
+  "budget_tests": 21,
+  "vitest_tests": 65,
+  "lint": "passed",
+  "build": "passed",
+  "workers": [
+    {
+      "job_id": "5cb975e2d21f47d596fe6df13f01d471",
+      "state": "failed_before_ready",
+      "success": false
+    },
+    {
+      "job_id": "afc42996b5784fcb8cdf55091dd9e127",
+      "state": "timed_out",
+      "success": false
+    },
+    {
+      "job_id": "314fa022db3041339083c7eadcbc8ae4",
+      "model": "gemini-3.8-flash-medium",
+      "state": "failed_empty_response",
+      "model_matches": true,
+      "success": false,
+      "billing": "existing_plan_useG1Credits_false",
+      "error": "CLI deadline exceeded with empty final response; terminal SUCCESS label did not qualify as a successful review"
+    }
+  ],
+  "observed_failures": [
+    "Budget export failed KeyError budget_input before fix; 21 tests passed after fix.",
+    "Source-race browser initially used toolbar action instead of dropdown; corrected selector before reproducing stale response loss.",
+    "Real delayed example replaced newer example before fix; source-race checks passed after fix.",
+    "Process acceptance helper expected telemetry instead of stored response; fixed helper and resumed already recorded genuine response without regeneration."
+  ],
+  "completion": "functional_scope_acceptance_passed",
+  "user_state": "3 cases / 7 events / all complete rows unchanged",
+  "main_application": "Restarted; all 16 library packets and accepted SynB2B/EU/BPI receipts restored without regeneration",
+  "test_process": {
+    "session_id": 42799,
+    "python_pid": 30320,
+    "started_at_local": "2026-11-11 15:34:01",
+    "log": "output/research/scope-verification-v4/broad-python.log",
+    "junit_when_complete": "output/research/scope-verification-v4/broad-python.xml",
+    "authoritatively_running_last_check": false,
+    "terminal_exit_code": 0
+  },
+  "collected_tests": 1685,
+  "portable": "V9 verified 8224 archive members; 193 runtime/UI files match source; source race, five saved module inputs and actual model/RAG/report/process rehearsal passed",
+  "restart": "17 complete saved cases identical after source/portable restart; no new generation",
+  "completion_gate": "research_tools.audit_application_scope refuses completion without full passing JUnit and seven scope evidence groups",
+  "broad_test_counts": {
+    "tests": "1685",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "3141.064"
+  },
+  "broad_code_state": "Python application fix committed in 3db2875 before suite start; subsequent product changes were UI only, tested separately in source and portable browsers",
+  "completion_audit": {
+    "requirements": 7,
+    "checks": 224,
+    "result": "passed",
+    "no_perfection_or_external_legal_accuracy_claim": true
+  }
+}

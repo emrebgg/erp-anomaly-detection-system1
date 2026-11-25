@@ -1,0 +1,181 @@
+{
+  "case_id": "process-history",
+  "analysis_sha256": "8abb4d1c3f53d27b5bfebf88446bf54afeb40e5c21c2d165e01195ce8e143483",
+  "executed_at": "2026-11-10T09:13:11.117779+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "process:CURRENT-SLOW-REPEAT:wait:2",
+              "process:CURRENT-SLOW-REPEAT:isolation_forest"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"8abb4d1c3f53d27b5bfebf88446bf54afeb40e5c21c2d165e01195ce8e143483\", \"case_id\": \"process-history\", \"findings\": [{\"id\": \"process:CURRENT-SLOW-REPEAT:wait:2\", \"control\": \"reference_wait\", \"origin\": \"process_mining\", \"status\": \"review_candidate\", \"title\": \"Geçmiş kayıtlara göre uzun adımlar arası bekleme\", \"observation\": \"from_activity: acceptance; to_activity: invoice; days: 20; reference_quantile_days: 3\", \"facts\": [{\"label\": \"from_activity\", \"value\": \"acceptance\"}, {\"label\": \"to_activity\", \"value\": \"invoice\"}, {\"label\": \"days\", \"value\": 20}, {\"label\": \"reference_quantile_days\", \"value\": 3}], \"calculation\": {\"from_activity\": \"acceptance\", \"to_activity\": \"invoice\", \"days\": 20, \"from_event_ids\": [\"current:receipts:CURRENT-SLOW-REPEAT-R-1:date\", \"current:receipts:CURRENT-SLOW-REPEAT-R-3:date\"], \"to_event_ids\": [\"current:invoices:CURRENT-SLOW-REPEAT-INV-0:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-1:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-2:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-3:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-4:date\"], \"reference_quantile_days\": 3, \"reference_processes\": [{\"process_id\": \"process:CAL-00\", \"days\": 1}, {\"process_id\": \"process:CAL-01\", \"days\": 1}, {\"process_id\": \"process:CAL-02\", \"days\": 3}, {\"process_id\": \"process:CAL-03\", \"days\": 1}, {\"process_id\": \"process:CAL-04\", \"days\": 2}, {\"process_id\": \"process:CAL-05\", \"days\": 2}, {\"process_id\": \"process:CAL-06\", \"days\": 1}, {\"process_id\": \"process:CAL-07\", \"days\": 1}, {\"process_id\": \"process:CAL-08\", \"days\": 3}, {\"process_id\": \"process:CAL-09\", \"days\": 1}, {\"process_id\": \"process:CAL-10\", \"days\": 2}, {\"process_id\": \"process:CAL-11\", \"days\": 2}, {\"process_id\": \"process:CAL-12\", \"days\": 1}, {\"process_id\": \"process:CAL-13\", \"days\": 1}, {\"process_id\": \"process:CAL-14\", \"days\": 3}, {\"process_id\": \"process:CAL-15\", \"days\": 1}, {\"process_id\": \"process:CAL-16\", \"days\": 2}, {\"process_id\": \"process:CAL-17\", \"days\": 2}, {\"process_id\": \"process:CAL-18\", \"days\": 1}, {\"process_id\": \"process:CAL-19\", \"days\": 1}]}, \"evidence_ids\": [\"current:receipts:CURRENT-SLOW-REPEAT-R-1:date\", \"current:receipts:CURRENT-SLOW-REPEAT-R-3:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-0:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-1:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-2:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-3:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-4:date\"], \"source_ids\": [], \"explanation\": \"from_activity: acceptance; to_activity: invoice; days: 20; reference_quantile_days: 3\", \"legal_verdict\": \"not_determined\"}, {\"id\": \"process:CURRENT-SLOW-REPEAT:isolation_forest\", \"control\": \"isolation_forest\", \"origin\": \"machine_learning\", \"status\": \"review_candidate\", \"title\": \"Geçmiş süreç örüntüsüne göre istatistiksel aday\", \"observation\": \"process_id: process:CURRENT-SLOW-REPEAT; score: 0.5733077856681772; threshold: 0.570188620203104; flag: True; model_tree_sha256: 5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620\", \"facts\": [{\"label\": \"process_id\", \"value\": \"process:CURRENT-SLOW-REPEAT\"}, {\"label\": \"score\", \"value\": \"0.573307785668\"}, {\"label\": \"threshold\", \"value\": \"0.570188620203\"}, {\"label\": \"flag\", \"value\": true}, {\"label\": \"model_tree_sha256\", \"value\": \"5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620\"}], \"calculation\": {\"process_id\": \"process:CURRENT-SLOW-REPEAT\", \"score\": \"0.573307785668\", \"threshold\": \"0.570188620203\", \"flag\": true, \"model_tree_sha256\": \"5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620\", \"features\": {\"duration_days\": 24, \"order_to_invoice_days\": 22, \"order_to_acceptance_days\": 1, \"order_to_settlement_days\": 24, \"acceptance_to_settlement_days\": 22, \"invoice_count\": 5, \"acceptance_count\": 5, \"settlement_count\": 10, \"has_acceptance\": 1, \"repeat_count\": 17, \"tied_day_count\": 4}}, \"evidence_ids\": [\"current:orders:CURRENT-SLOW-REPEAT:date\", \"current:receipts:CURRENT-SLOW-REPEAT-R-0:date\", \"current:receipts:CURRENT-SLOW-REPEAT-R-2:date\", \"current:receipts:CURRENT-SLOW-REPEAT-R-4:date\", \"current:receipts:CURRENT-SLOW-REPEAT-R-1:date\", \"current:receipts:CURRENT-SLOW-REPEAT-R-3:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-0:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-1:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-2:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-3:date\", \"current:invoices:CURRENT-SLOW-REPEAT-INV-4:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-0-0:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-0-1:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-1-0:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-1-1:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-2-0:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-2-1:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-3-0:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-3-1:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-4-0:date\", \"current:payments:CURRENT-SLOW-REPEAT-P-4-1:date\"], \"source_ids\": [], \"explanation\": \"process_id: process:CURRENT-SLOW-REPEAT; score: 0.5733077856681772; threshold: 0.570188620203104; flag: True; model_tree_sha256: 5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"scope_abstention\", \"matches\": [], \"queries\": [\"Geçmiş kayıtlara göre uzun adımlar arası bekleme\", \"Geçmiş süreç örüntüsüne göre istatistiksel aday\"], \"method\": \"scoped_query_retrieval\", \"reason\": \"Seçili kayıt için kapsam/tarih ve sorgu kapısını geçen hüküm bulunmadı.\", \"legal_verdict_allowed\": false, \"packet_sha256\": \"4d5d4d7d039c2ce26e680e6e9f7b022dc7a5f197933d8ec7b6c92231fa70dec1\"}, \"allowed_finding_ids\": [\"process:CURRENT-SLOW-REPEAT:wait:2\", \"process:CURRENT-SLOW-REPEAT:isolation_forest\"], \"allowed_source_ids\": [], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "35d2435da43b442355e1f1ec338abf0ff9c06c92a2c70be5e8aef7f503daa168",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:15:05.5807417Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"process:CURRENT-SLOW-REPEAT:wait:2\", \"process:CURRENT-SLOW-REPEAT:isolation_forest\"], \"source_ids\": []}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 114411174500,
+    "load_duration": 7660800,
+    "prompt_eval_count": 2381,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 90398364000,
+    "eval_count": 41,
+    "eval_duration": 23378209000
+  },
+  "selection": {
+    "finding_ids": [
+      "process:CURRENT-SLOW-REPEAT:wait:2",
+      "process:CURRENT-SLOW-REPEAT:isolation_forest"
+    ],
+    "source_ids": []
+  },
+  "draft": [
+    {
+      "title": "Geçmiş kayıtlara göre uzun adımlar arası bekleme",
+      "text": "from_activity: acceptance; to_activity: invoice; days: 20; reference_quantile_days: 3",
+      "facts": [
+        {
+          "label": "from_activity",
+          "value": "acceptance"
+        },
+        {
+          "label": "to_activity",
+          "value": "invoice"
+        },
+        {
+          "label": "days",
+          "value": 20
+        },
+        {
+          "label": "reference_quantile_days",
+          "value": 3
+        }
+      ],
+      "evidence_ids": [
+        "current:receipts:CURRENT-SLOW-REPEAT-R-1:date",
+        "current:receipts:CURRENT-SLOW-REPEAT-R-3:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-0:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-1:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-2:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-3:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-4:date"
+      ]
+    },
+    {
+      "title": "Geçmiş süreç örüntüsüne göre istatistiksel aday",
+      "text": "process_id: process:CURRENT-SLOW-REPEAT; score: 0.5733077856681772; threshold: 0.570188620203104; flag: True; model_tree_sha256: 5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620",
+      "facts": [
+        {
+          "label": "process_id",
+          "value": "process:CURRENT-SLOW-REPEAT"
+        },
+        {
+          "label": "score",
+          "value": "0.573307785668"
+        },
+        {
+          "label": "threshold",
+          "value": "0.570188620203"
+        },
+        {
+          "label": "flag",
+          "value": true
+        },
+        {
+          "label": "model_tree_sha256",
+          "value": "5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620"
+        }
+      ],
+      "evidence_ids": [
+        "current:orders:CURRENT-SLOW-REPEAT:date",
+        "current:receipts:CURRENT-SLOW-REPEAT-R-0:date",
+        "current:receipts:CURRENT-SLOW-REPEAT-R-2:date",
+        "current:receipts:CURRENT-SLOW-REPEAT-R-4:date",
+        "current:receipts:CURRENT-SLOW-REPEAT-R-1:date",
+        "current:receipts:CURRENT-SLOW-REPEAT-R-3:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-0:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-1:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-2:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-3:date",
+        "current:invoices:CURRENT-SLOW-REPEAT-INV-4:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-0-0:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-0-1:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-1-0:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-1-1:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-2-0:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-2-1:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-3-0:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-3-1:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-4-0:date",
+        "current:payments:CURRENT-SLOW-REPEAT-P-4-1:date"
+      ]
+    }
+  ],
+  "legal_sources": [],
+  "legal_scope": "scope_abstention",
+  "missing_information": "Seçili kayıt için kapsam/tarih ve sorgu kapısını geçen hüküm bulunmadı.",
+  "elapsed_seconds": "114.4833252",
+  "explanation_sha256": "d09e02da246808e694a9582820438a2e8ad9f7a19f283b11776628e51266c3f4"
+}

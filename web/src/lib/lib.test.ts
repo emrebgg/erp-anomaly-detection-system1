@@ -24,6 +24,10 @@ describe('tsv', () => {
     expect(csv.startsWith('﻿')).toBe(true)
     expect(csv).toContain('"a;b";"c""d"')
   })
+  it('keeps source text inert while preserving signed numeric values', () => {
+    const csv = toCsv([['=1+1', '+SUM(A1:A2)', '@SUM(A1)', '-SUM(A1)', '\t=1+1', '-12.50', -12.5, '+2e3']])
+    expect(csv).toBe("\uFEFF'=1+1;'+SUM(A1:A2);'@SUM(A1);'-SUM(A1);'\t=1+1;-12.50;-12.5;+2e3")
+  })
 })
 
 describe('coerce', () => {

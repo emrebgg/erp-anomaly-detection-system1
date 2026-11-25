@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
 import {
@@ -72,21 +72,31 @@ export default function HelpPage() {
   const setPrefs = usePrefs((s) => s.set)
   const setShortcuts = useActions((s) => s.setShortcuts)
   const [preview, setPreview] = useState<BackupPreview | null>(null)
+  const previewRequest = useRef(0)
+  const [backupName, setBackupName] = useState('')
+  const [pickingBackup, setPickingBackup] = useState(false)
   const [restoring, setRestoring] = useState(false)
   const [stopOpen, setStopOpen] = useState(false)
   const [stopped, setStopped] = useState(false)
   const st = model.data ? modelState[model.data.state] : null
 
   const pickBackup = async (f?: File | null) => {
-    if (!f) return
+    if (!f || restoring) return
+    const request = ++previewRequest.current
+    setPreview(null)
+    setBackupName(f.name)
+    setPickingBackup(true)
     try {
-      setPreview(await endpoints.backup.preview(f))
+      const result = await endpoints.backup.preview(f)
+      if (request === previewRequest.current) setPreview(result)
     } catch (e) {
-      toast.error('Yedek dosyası okunamadı', { description: errorMessage(e) })
+      if (request === previewRequest.current) toast.error('Yedek dosyası okunamadı', { description: errorMessage(e) })
+    } finally {
+      if (request === previewRequest.current) setPickingBackup(false)
     }
   }
   const restore = async () => {
-    if (!preview) return
+    if (!preview || restoring || pickingBackup) return
     setRestoring(true)
     try {
       const r = await endpoints.backup.restore(preview.preview_id)
@@ -183,12 +193,13 @@ export default function HelpPage() {
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="primary" icon={<Archive />} onClick={downloadBackup}>Yedek indir</Button>
               <label>
-                <input type="file" accept=".gz,application/gzip" className="sr-only" onChange={(e) => { pickBackup(e.target.files?.[0]); e.target.value = '' }} />
-                <span className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold hover:bg-surface-2"><ArchiveRestore className="size-4" /> Yedek dosyası seç</span>
+                <input type="file" accept=".gz,application/gzip" className="sr-only" disabled={restoring} onChange={(e) => { pickBackup(e.target.files?.[0]); e.target.value = '' }} />
+                <span className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold hover:bg-surface-2"><ArchiveRestore className="size-4" />{pickingBackup ? 'Yedek doğrulanıyor…' : 'Yedek dosyası seç'}</span>
               </label>
               <span className="text-xs text-muted">{lastBackup ? `Son yedek ${fmt.relative(lastBackup)}` : 'Bu tarayıcıdan henüz yedek alınmadı'}</span>
             </div>
-            <p className="mt-4 text-sm text-muted">Yedek; kayıtları, notları ve işlem geçmişini içerir ve şifrelenmemiştir. Geri yükleme yalnız yeni kayıtları ekler, mevcutların üzerine yazmaz.</p>
+            <p className="mt-4 text-sm text-muted">Yedek; Kayıtlı dosyalar ekranındaki satın alma dosyalarını, notlarını ve işlem geçmişini içerir ve şifrelenmemiştir. Geri yükleme yalnız yeni kayıtları ekler, mevcutların üzerine yazmaz.</p>
+            <p className="mt-3 text-sm text-muted">Fatura inceleme dosyaları ve veri kütüphanesi analizleri bu yedeğe dahil değildir. Tüm çalışmalarınızı taşımak için uygulamayı kapatıp aşağıda gösterilen veri klasörünün tamamını kopyalayın.</p>
           </Section>
 
           <Section id="kapsam" icon={<ListChecks />} title="Bu sürüm neyi inceler?" description="Kapsam ve sınırlar">
@@ -249,12 +260,13 @@ export default function HelpPage() {
 
       <Dialog
         open={!!preview}
-        onOpenChange={(o) => !o && setPreview(null)}
+        onOpenChange={(o) => !o && !restoring && setPreview(null)}
         title="Yedek önizlemesi"
         description="Henüz hiçbir şey değişmedi. Eklemeyi onaylayın."
         size="sm"
-        footer={<><Button variant="ghost" onClick={() => setPreview(null)}>Vazgeç</Button><Button variant="primary" loading={restoring} disabled={!preview?.new} onClick={restore}>{preview?.new ?? 0} yeni kaydı ekle</Button></>}
+        footer={<><Button variant="ghost" disabled={restoring} onClick={() => setPreview(null)}>Vazgeç</Button><Button variant="primary" loading={restoring} disabled={!preview?.new || pickingBackup} onClick={restore}>{preview?.new ?? 0} yeni kaydı ekle</Button></>}
       >
+        <p className="mb-4 break-all text-sm text-muted">{backupName}</p>
         {preview && (
           <dl className="grid grid-cols-2 gap-4">
             {[['Toplam', preview.total], ['Yeni', preview.new], ['Zaten var', preview.existing], ['Çakışan', preview.conflicts]].map(([k, v]) => (

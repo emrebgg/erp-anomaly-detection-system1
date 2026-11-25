@@ -13,8 +13,12 @@ import urllib.request
 import webbrowser
 
 from . import VERSION, build_id, installation_id
+from .instance_lock import single_instance
 
 ROOT = Path(__file__).resolve().parents[1]
+# The portable runtime can add a junction path through python314._pth.
+# Resolve first-party imports consistently before computing source identities.
+sys.path.insert(0, str(ROOT))
 
 
 def request(url, data=None):
@@ -92,8 +96,9 @@ def main(argv=None):
         import uvicorn
         from .app import create_app
         server=uvicorn.Server(uvicorn.Config('unused',host='127.0.0.1',port=args.port,workers=1,access_log=False))
-        server.config.app=create_app(folder=folder,stop_callback=lambda: setattr(server,'should_exit',True))
-        server.run()
+        with single_instance(folder):
+            server.config.app=create_app(folder=folder,stop_callback=lambda: setattr(server,'should_exit',True))
+            server.run()
         return 0
     running=probe(base)
     if args.stop:
@@ -105,14 +110,17 @@ def main(argv=None):
             time.sleep(.15)
         raise ValueError('Kapanış tamamlanmadı. Devam eden incelemenin bitmesini bekleyin.')
     if args.check:
-        print(json.dumps(preflight(folder),ensure_ascii=False)); return 0
+        with single_instance(folder):
+            print(json.dumps(preflight(folder),ensure_ascii=False))
+        return 0
     if running is not None:
         if not same_installation(running,folder): raise ValueError('Bu bağlantıda başka bir uygulama veya farklı kurulum açık. Önce o kurulumdaki Durdur dosyasını kullanın.')
         if running.get('build_id')!=build_id(ROOT): raise ValueError('Önceki sürüm açık. Durdur dosyasını kullanıp yeniden başlatın.')
     else:
         with socket.socket() as sock:
             if sock.connect_ex(('127.0.0.1',args.port))==0: raise ValueError('Bağlantı başka bir program tarafından kullanılıyor. O programı kontrol edin.')
-        preflight(folder)
+        with single_instance(folder):
+            preflight(folder)
         logs=folder/'logs'; logs.mkdir(exist_ok=True)
         log_path=logs/f'uygulama-{datetime.now():%Y%m%d-%H%M%S}.log'
         with log_path.open('ab') as log:

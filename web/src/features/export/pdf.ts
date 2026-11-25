@@ -5,7 +5,7 @@ import manrope700 from '@expo-google-fonts/manrope/700Bold/Manrope_700Bold.ttf?u
 import serif400 from '@expo-google-fonts/instrument-serif/400Regular/InstrumentSerif_400Regular.ttf?url'
 import serifItalic from '@expo-google-fonts/instrument-serif/400Regular_Italic/InstrumentSerif_400Regular_Italic.ttf?url'
 import type { ReportModel, TemplateId } from './model'
-import { labelFor, requestItems } from './model'
+import { labelFor, requestItems, recordEntries } from './model'
 import { legalState, findingStatus, tableLabel } from '@/lib/labels'
 import { latestModelRationale, latestRag, rationaleText } from '@/lib/findings'
 import { fmt } from '@/lib/format'
@@ -169,7 +169,11 @@ export async function renderPdf(m: ReportModel, template: TemplateId, sections: 
   m = structuredClone(m)
   const pm = await pdfMake()
   const content: Content[] = []
-  if (template === 'full') {
+  if (m.recordsOnly) {
+    content.push({ text: m.title, style: 'display' }, { text: 'Yalnız kaynak kayıtları', style: 'h1' },
+      { text: 'Otomatik bulgular, hesaplanan sonuçlar ve model açıklamaları bu belgede yer almaz.', margin: [0, 0, 0, 12] },
+      { table: { headerRows: 1, widths: [190, '*'], body: [[{ text: 'Alan', style: 'th' }, { text: 'Kaynak değeri', style: 'th' }], ...recordEntries(m.input)] }, layout: tableLayout(), fontSize: 8 })
+  } else if (template === 'full') {
     content.push(...cover(m, 'İnceleme raporu'))
     content.push({ toc: { title: { text: 'İçindekiler', style: 'h1' } }, pageBreak: 'before' } as Content)
     if (sections.has('context')) content.push({ text: 'Kapsam ve bağlam', style: 'h1', tocItem: true, pageBreak: 'before' } as Content, kvTable(m.context))
@@ -274,7 +278,7 @@ export async function renderPdf(m: ReportModel, template: TemplateId, sections: 
         ? null
         : { columns: [{ text: m.title, fontSize: 7, color: C.muted }, { text: m.moduleTitle, fontSize: 7, color: C.brass, alignment: 'right' }], margin: [48, 24, 48, 0] },
     footer: (page: number, count: number) => ({
-      columns: [{ text: 'İnceleme adayıdır; hukuki karar değildir.', fontSize: 6.5, color: C.muted }, { text: `${page} / ${count}`, fontSize: 7, color: C.muted, alignment: 'right' }],
+      columns: [{ text: m.recordsOnly ? 'Yalnız kaynak kayıtları · otomatik sonuç içermez.' : 'İnceleme adayıdır; hukuki karar değildir.', fontSize: 6.5, color: C.muted }, { text: `${page} / ${count}`, fontSize: 7, color: C.muted, alignment: 'right' }],
       margin: [48, 18, 48, 0],
     }),
     content,

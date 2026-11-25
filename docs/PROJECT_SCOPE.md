@@ -1,6 +1,27 @@
-# ERP Satın Alma Süreçlerinde Mevzuat Destekli Anomali Analizi
+# ERP Sistemlerinde Anomali Tespiti ve LLM/RAG ile Mevzuata Dayalı Gerekçelendirme
+
+Uygulama odağı satın alma süreçleridir. 13 Kasım kapsamlı denetimi ve
+güncel düzeltmeler [ayrı kayıtta](ERP_COMPREHENSIVE_AUDIT_2026-11-13.md)
+izlenir; genel regresyonda 3.575 test geçti, biri koşullu atlandı.
+Son süreç yaması birleştirildikten sonra 148 ilgili test geçti; bu doğrulama
+genel koşudan ayrı kaydedilir. Aşağıdaki yedi işlevsel
+kabul gereksinimi korunur.
+
+14 Kasım 1.20.5: yerel kullanıcı güvenliği, dosya/yedek akışı, varsayılan
+kalıcılık ve aynı veri klasöründe tek sunucu koruması geliştirildi.
+Bozuk/eksik işlem geçmişi ve yedekte aynı kimlikle farklı oturum çakışması da denetlenir.
+[Güncel kullanıcı hazırlığı ve açık kabul işleri](USER_READINESS_2026-11-14.md)
+bu sürümün teknik sınırlarını kaydeder; önceki başarı sayıları yeni koşu sayılmaz.
+
+[Mimari, katman sınırları ve gereksinim–kanıt eşleşmesi](ERP_ARCHITECTURE_AUDIT_2026-11-13.md)
+çalışan yolu ve açık ölçüm sınırlarını birlikte gösterir.
 
 7 Kasım 2026. Kullanıcının son genel özeti, önceki kapsam ifadelerinin önündedir. Bu belge hedefi tanımlar; tamamlanmış özellik veya doğrulanmış başarı ilan etmez.
+
+11 Kasım güncel yeniden denetim: [uygulama kapsamı ve doğrudan kanıtlar](APPLICATION_SCOPE_VERIFICATION_2026-11-11.md).
+Geniş regresyon 1.685 testle; yedi gereksinimin son işlevsel kabulü 224 kontrolle geçti.
+[V3 model ölçümü ve açık sınırlar](LIBRARY_REFERENCE_V3_2026-11-11.md)
+ayrı tutulur; tespit oranı veya hukuk doğruluğu bu kapsam kaydından çıkarılmaz.
 
 ## Genel özet
 

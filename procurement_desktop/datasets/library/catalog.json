@@ -1,0 +1,1281 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "synb2b",
+      "name": "SynB2B · B2B işlem ağı",
+      "family_id": "synb2b",
+      "kind": "synthetic_publisher",
+      "source_url": "https://zenodo.org/records/21668281",
+      "license": "CC BY 4.0",
+      "input_file": "synb2b.json.gz",
+      "input_sha256": "95789347cd6227e10626217c077726024becb94027b70ae78946ffd15c52a882",
+      "cases": 100000,
+      "source_records": 100000,
+      "events": 100000,
+      "numeric_fields": [
+        "amount",
+        "payment_terms_days",
+        "supplier_age_days"
+      ],
+      "categorical_fields": [
+        "supplier_category",
+        "buyer_country"
+      ],
+      "checks": [],
+      "module": null,
+      "legal_scope": "unknown",
+      "selection": "Belirtilen kaynak dosyalarındaki bütün kayıtlar.",
+      "source_files": [
+        {
+          "path": "data/synb2b/raw/synb2b_fraud.parquet",
+          "sha256": "00d63a34e5658d989671c2603990fb76644fce70aae9e735296173108823509b"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": true,
+      "learning": {
+        "enabled": true,
+        "split": "buyer_group_hash_60_20_20",
+        "numeric": [
+          "buyer_invoice_repetitions",
+          "buyer_amount_repetitions",
+          "buyer_bank_supplier_count",
+          "buyer_supplier_bank_count",
+          "buyer_supplier_transaction_count",
+          "buyer_supplier_amount_ratio",
+          "buyer_supplier_terms_delta"
+        ],
+        "categorical": [],
+        "context_scope": "complete_buyer_group_retrospective"
+      },
+      "label_counts": {
+        "positive": 1500,
+        "negative": 98500,
+        "unknown": 0
+      },
+      "labels_file": "synb2b.labels.json.gz",
+      "labels_sha256": "5bd4ffeca13b067a0c33f302efd91721a20498ccf9432ee409ad5a1cfb2c558d"
+    },
+    {
+      "id": "finrca",
+      "name": "FinRCA · sipariş–fatura–onay–ödeme",
+      "family_id": "finrca",
+      "kind": "synthetic_publisher",
+      "source_url": "https://github.com/PratikGhawate/FinRCA-AI-Bench",
+      "license": "MIT",
+      "input_file": "finrca.json.gz",
+      "input_sha256": "aca60cf9ad1edbef90b5ebef70a3c63a8f0985d291732258d58566823a54c45d",
+      "cases": 8147,
+      "source_records": 63259,
+      "events": 37780,
+      "numeric_fields": [
+        "invoice_total",
+        "subtotal",
+        "tax",
+        "shipping"
+      ],
+      "categorical_fields": [
+        "currency"
+      ],
+      "checks": [
+        "invoice_arithmetic"
+      ],
+      "module": null,
+      "legal_scope": "unknown",
+      "selection": "14 operasyon tablosundan bütün 8.147 fatura ve açık kimliklerle bağlı sipariş, kalem, onay, tahsis ve ödemeler. Yayıncının 2.250 soru/yanıt vakası farklı değerlendirme birimidir; cevaplar okunmaz.",
+      "source_files": [
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/approval_events.csv",
+          "sha256": "1b06ae818dd5db4e994ae33604996949c85bda4f09b1d5212d9b2918165060d6"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/audit_log.csv",
+          "sha256": "df9672985bb829933c520f8070007351161f155e79c3ad75f310431bcc33fa38"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/bank_statements.csv",
+          "sha256": "03ae8c7053d9f496ac1572e8935a3e7a90a932bb7174b06e8f5a1256ef8c2933"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/bank_transactions.csv",
+          "sha256": "3692b353dda734eb89eb4f90c547493112852d90cff291f0b816719544fca513"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/employees.csv",
+          "sha256": "1fa83c16c723e07c1f437869536a23d65bfe732123e18f83e5747e92e904e203"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/gl_entries.csv",
+          "sha256": "fb3bb454d7a1c2278286fd9d71dbca579d893c94c49dc305659e34585fc8852a"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/invoices.csv",
+          "sha256": "49a529ab18e6b0d2373cbf9ab5352a5ab1df74580907ef96900af012e85416e8"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/invoice_lines.csv",
+          "sha256": "630c357a611a99e7fd8b59d0ce9facfd1b5d8f7940907ba73e493b385b575d47"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/payments.csv",
+          "sha256": "0289a1fe560edb8afc5f199d2dc6f485e08f14c805bffa532b4781f9e474c2f2"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/payment_allocations.csv",
+          "sha256": "0bff28018ce3053352ba3e41d084d931d6cede03bfa12ca05e5e4332b3b441aa"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/po_lines.csv",
+          "sha256": "6a8edf1f626d4257000203fc59477b77be17c533b6e420f273e2e233b31f4b36"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/purchase_orders.csv",
+          "sha256": "191886778cd6884a41ca69fc4f47760ad40077990ceb41d940e5642ba19845a0"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/vendors.csv",
+          "sha256": "75bebafe8fdec13bc9c52a8bf344a034d104088d034b137b537039cc732190c5"
+        },
+        {
+          "path": "data/finrca/raw/76c93ec32536e29826e2ab9e68b58e0351410bc7/data/benchmark/full/vendor_change_log.csv",
+          "sha256": "98218759f5e365219221a342dc559a2b2827106ead4d7685db9ae6cf7b1d9e6f"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "sap_accounting",
+      "name": "SAP IDES · muhasebe",
+      "family_id": "sap_ides",
+      "kind": "synthetic_publisher",
+      "source_url": "https://github.com/JSch25/SAP-ERP-Fraud-Data",
+      "license": "CC BY-NC 4.0",
+      "input_file": "sap_accounting.json.gz",
+      "input_sha256": "8eb983765de75f53fb4bfd43bce24b3a7ab8f0ae33f202e6f12182565f26b5fc",
+      "cases": 48160,
+      "source_records": 48160,
+      "events": 48160,
+      "numeric_fields": [
+        "DMBTR",
+        "WRBTR"
+      ],
+      "categorical_fields": [
+        "WAERS",
+        "BLART",
+        "KOART"
+      ],
+      "checks": [],
+      "module": null,
+      "legal_scope": "unknown",
+      "selection": "Yayıncı tablosunun bütünü. Bütün senaryo klonları ve ortak belge/nesneler aynı bölümde; iki tablo aynı ailedir. Şablon/kimlik yalnız bölümleme içindir. İkinci yayıncı etiketi öğrenmede hedef ve ayrı doğrulama/değerlendirmede kullanılır.",
+      "source_files": [
+        {
+          "path": "data/sap_ides/raw/01_BKPF_BSEG_Data_Set.zip",
+          "sha256": "2e1791f7d1802fe764522a805249245099f22fae8e8945e475d2a5d262d3b5e8"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": true,
+      "learning": {
+        "enabled": true,
+        "numeric": [
+          "DMBTR",
+          "DMBTR_logabs",
+          "DMBTR_sign",
+          "DMBTR_missing",
+          "DMBTR_parse_error",
+          "WRBTR",
+          "WRBTR_logabs",
+          "WRBTR_sign",
+          "WRBTR_missing",
+          "WRBTR_parse_error",
+          "PSWBT",
+          "PSWBT_logabs",
+          "PSWBT_sign",
+          "PSWBT_missing",
+          "PSWBT_parse_error",
+          "instance_record_count",
+          "instance_document_count",
+          "instance_user_count",
+          "document_line_count",
+          "document_positive_balance",
+          "document_negative_balance",
+          "case_distinct_tcode_count",
+          "case_tcode_row_count",
+          "document_distinct_tcode_count",
+          "document_tcode_row_count",
+          "case_debit_line_count",
+          "case_credit_line_count",
+          "case_debit_amount",
+          "case_credit_amount",
+          "case_debit_credit_ratio",
+          "document_debit_line_count",
+          "document_credit_line_count",
+          "document_debit_amount",
+          "document_credit_amount",
+          "document_debit_credit_ratio",
+          "case_tcode_debit_line_count",
+          "case_tcode_credit_line_count",
+          "case_tcode_debit_amount",
+          "case_tcode_credit_amount",
+          "document_tcode_debit_line_count",
+          "document_tcode_credit_line_count",
+          "case_asset_debit_line_count",
+          "case_asset_credit_line_count",
+          "case_customer_debit_line_count",
+          "case_customer_credit_line_count",
+          "case_vendor_debit_line_count",
+          "case_vendor_credit_line_count",
+          "case_material_debit_line_count",
+          "case_material_credit_line_count",
+          "case_gl_debit_line_count",
+          "case_gl_credit_line_count",
+          "document_asset_debit_line_count",
+          "document_asset_credit_line_count",
+          "document_customer_debit_line_count",
+          "document_customer_credit_line_count",
+          "document_vendor_debit_line_count",
+          "document_vendor_credit_line_count",
+          "document_material_debit_line_count",
+          "document_material_credit_line_count",
+          "document_gl_debit_line_count",
+          "document_gl_credit_line_count",
+          "document_tcode_debit_amount",
+          "document_tcode_credit_amount",
+          "case_asset_line_count",
+          "case_customer_line_count",
+          "case_vendor_line_count",
+          "case_material_line_count",
+          "case_gl_line_count",
+          "document_asset_line_count",
+          "document_customer_line_count",
+          "document_vendor_line_count",
+          "document_material_line_count",
+          "document_gl_line_count",
+          "case_distinct_user_count",
+          "document_distinct_user_count",
+          "case_user_row_count",
+          "document_user_row_count",
+          "case_distinct_counterparty_count",
+          "document_distinct_counterparty_count",
+          "document_counterparty_coverage",
+          "document_counterparty_consistency",
+          "case_payment_amount",
+          "case_invoice_amount",
+          "case_payment_invoice_ratio",
+          "document_payment_amount",
+          "document_invoice_amount",
+          "document_payment_invoice_ratio"
+        ],
+        "categorical": [
+          "TCODE",
+          "BLART",
+          "KOART",
+          "BSCHL",
+          "SHKZG",
+          "SAKNR",
+          "KTOSL",
+          "WAERS",
+          "PSWSL",
+          "XCPDD",
+          "XOPVW",
+          "XZAHL",
+          "XAUTO",
+          "XKRES",
+          "XHRES",
+          "MWSKZ",
+          "VORGN",
+          "UMSKZ",
+          "BSTAT",
+          "XREVERSAL"
+        ],
+        "split": "whole_template_and_business_components",
+        "transform_code": {
+          "labeled_erp/features.py": "c0cdb4cc7f4a582744b1ba9ecf092602b379fd33506899d9484c9539407aff29",
+          "labeled_erp/features_v2.py": "358b7ade30fcdef25b9610bd863c32e328215f89717add0d3872d6ac748cf543",
+          "labeled_erp/account_features_v2.py": "8b60eaa8a0732585f1ab59ac48c6a1c743cb0fb57e391a1d7d64853ff98c9ee7",
+          "labeled_erp/change_features_v2.py": "93a81df338bb0bc9f0d0cf1d08253067f19d5cc57960f78c837efaa9f4d9ec1f"
+        }
+      },
+      "label_counts": {
+        "positive": 3700,
+        "negative": 44460,
+        "unknown": 0
+      },
+      "labels_file": "sap_accounting.labels.json.gz",
+      "labels_sha256": "5b5a3bc56847785e777f2cdc914865ff92e28c12e24bbde7cf902993325130de"
+    },
+    {
+      "id": "sap_changes",
+      "name": "SAP IDES · değişiklik günlüğü",
+      "family_id": "sap_ides",
+      "kind": "synthetic_publisher",
+      "source_url": "https://github.com/JSch25/SAP-ERP-Fraud-Data",
+      "license": "CC BY-NC 4.0",
+      "input_file": "sap_changes.json.gz",
+      "input_sha256": "af848ba2e67b0ac85c3f573c56ee50b91a55e580f7ae7f4d757cd336a6430c10",
+      "cases": 50320,
+      "source_records": 50320,
+      "events": 50320,
+      "numeric_fields": [],
+      "categorical_fields": [
+        "TCODE",
+        "TABNAME",
+        "FNAME",
+        "CHNGIND"
+      ],
+      "checks": [],
+      "module": null,
+      "legal_scope": "unknown",
+      "selection": "Yayıncı tablosunun bütünü. Bütün senaryo klonları ve ortak belge/nesneler aynı bölümde; iki tablo aynı ailedir. Şablon/kimlik yalnız bölümleme içindir. İkinci yayıncı etiketi öğrenmede hedef ve ayrı doğrulama/değerlendirmede kullanılır.",
+      "source_files": [
+        {
+          "path": "data/sap_ides/raw/02_CDHDR-CDPOS_Data_Set.zip",
+          "sha256": "eea2d331385f609332b50b74ddad3fa2d13b543d3e674e942d00d64d72bc7e14"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": true,
+      "learning": {
+        "enabled": true,
+        "numeric": [
+          "is_insert",
+          "is_update",
+          "is_delete",
+          "is_other_change",
+          "field_family_bank_payee_address_payment",
+          "field_family_price_order",
+          "field_family_status_approval",
+          "field_family_identifier",
+          "old_empty_semantic",
+          "new_empty_semantic",
+          "value_changed_semantic",
+          "status_transition_known",
+          "status_transition_changed",
+          "status_transition_to_active",
+          "status_transition_to_inactive",
+          "amount_old",
+          "amount_new",
+          "amount_delta",
+          "amount_delta_logabs",
+          "amount_increased",
+          "amount_decreased",
+          "amount_old_missing",
+          "amount_new_missing",
+          "amount_parse_error",
+          "document_change_row_count",
+          "document_distinct_field_count",
+          "document_distinct_table_count",
+          "document_distinct_user_count",
+          "document_insert_count",
+          "document_update_count",
+          "document_delete_count",
+          "document_bank_payee_address_payment_field_count",
+          "document_price_order_field_count",
+          "document_status_approval_field_count",
+          "document_has_bank_payee_address_payment",
+          "document_has_price_order",
+          "document_has_status_approval"
+        ],
+        "categorical": [
+          "OBJECTCLAS",
+          "TCODE",
+          "TABNAME",
+          "FNAME",
+          "CHNGIND"
+        ],
+        "split": "whole_template_and_business_components",
+        "transform_code": {
+          "labeled_erp/features.py": "c0cdb4cc7f4a582744b1ba9ecf092602b379fd33506899d9484c9539407aff29",
+          "labeled_erp/features_v2.py": "358b7ade30fcdef25b9610bd863c32e328215f89717add0d3872d6ac748cf543",
+          "labeled_erp/account_features_v2.py": "8b60eaa8a0732585f1ab59ac48c6a1c743cb0fb57e391a1d7d64853ff98c9ee7",
+          "labeled_erp/change_features_v2.py": "93a81df338bb0bc9f0d0cf1d08253067f19d5cc57960f78c837efaa9f4d9ec1f"
+        }
+      },
+      "label_counts": {
+        "positive": 4620,
+        "negative": 45700,
+        "unknown": 0
+      },
+      "labels_file": "sap_changes.labels.json.gz",
+      "labels_sha256": "7749164daf4eb18bf8a06aad0409bb04de74e7a8a53dba78e63879730d33f0f2"
+    },
+    {
+      "id": "erpsim",
+      "name": "ERPsim · beş üretim/tedarik koşusu",
+      "family_id": "erpsim",
+      "kind": "simulation",
+      "source_url": "https://www.informatik.uni-wuerzburg.de/datascience/projects/machine-learning-for-cyber-security-fraud-detection/deepscan-concluded/erp-fraud-data/",
+      "license": "Yayıncı lisansı doğrulanmadı; mevcut yerel kaynak",
+      "input_file": "erpsim.json.gz",
+      "input_sha256": "1221542366b1e07ba0177bc78576915a60bc0b1e66f458283fde2d46c3b02f39",
+      "cases": 59852,
+      "source_records": 200629,
+      "events": 0,
+      "numeric_fields": [
+        "document_rows",
+        "absolute_amount",
+        "absolute_quantity"
+      ],
+      "categorical_fields": [],
+      "checks": [],
+      "module": null,
+      "legal_scope": "unknown",
+      "selection": "Beş kaynak CSV birlikte; aynı kimliksiz operasyon özeti aynı bölümde tutulur. NonFraud, Mass_Discount, Individual_Discount ve Scrap negatif sınıftır. Yeni koşuya genelleme ölçülmez. Tarih yoktur; saat takvim tarihi yapılmaz. Görülmüş simülasyondur.",
+      "source_files": [
+        {
+          "path": "data/erpsim/raw/normal_1.csv",
+          "sha256": "5a070a9f4f805eabcc1e18c3cadbabf644298b3eb678b1ccd225bb33fb8efa18"
+        },
+        {
+          "path": "data/erpsim/raw/normal_2.csv",
+          "sha256": "7ff5e32d4ca066876c2268fd96232bd5cadb9a825a31bf824f14c9f9406426a8"
+        },
+        {
+          "path": "data/erpsim/raw/fraud_1.csv",
+          "sha256": "40bdfeaacd82b19b3a4ff605d3c5e8a9ac95a4af443ed193432b6f8117037ce6"
+        },
+        {
+          "path": "data/erpsim/raw/fraud_2.csv",
+          "sha256": "fd9301bdbd1dccfc6513052047c56c3b405d78219f6abc4ba47506c6b9dd227e"
+        },
+        {
+          "path": "data/erpsim/raw/fraud_3.csv",
+          "sha256": "4bb42a9b98e407a9f629f48a632025c7830e517dc569a4abcdae3e9bd581fb5e"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": false,
+      "learning": {
+        "enabled": true,
+        "split": "identity_free_operational_pattern_hash_60_20_20",
+        "numeric": [
+          "source:Betrag Hauswaehr:min",
+          "source:Betrag Hauswaehr:max",
+          "source:Betrag Hauswaehr:mean",
+          "source:Betrag Hauswaehr:std",
+          "source:Betrag:min",
+          "source:Betrag:max",
+          "source:Betrag:mean",
+          "source:Betrag:std",
+          "source:Betrag_5:min",
+          "source:Betrag_5:max",
+          "source:Betrag_5:mean",
+          "source:Betrag_5:std",
+          "source:Gesamtbestand:min",
+          "source:Gesamtbestand:max",
+          "source:Gesamtbestand:mean",
+          "source:Gesamtbestand:std",
+          "source:Gesamtwert:min",
+          "source:Gesamtwert:max",
+          "source:Gesamtwert:mean",
+          "source:Gesamtwert:std",
+          "source:Kreditkontr_betrag:min",
+          "source:Kreditkontr_betrag:max",
+          "source:Kreditkontr_betrag:mean",
+          "source:Kreditkontr_betrag:std",
+          "source:Menge in BPME:min",
+          "source:Menge in BPME:max",
+          "source:Menge in BPME:mean",
+          "source:Menge in BPME:std",
+          "source:Menge in ErfassME:min",
+          "source:Menge in ErfassME:max",
+          "source:Menge in ErfassME:mean",
+          "source:Menge in ErfassME:std",
+          "source:Menge:min",
+          "source:Menge:max",
+          "source:Menge:mean",
+          "source:Menge:std",
+          "source:Skontobasis:min",
+          "source:Skontobasis:max",
+          "source:Skontobasis:mean",
+          "source:Skontobasis:std",
+          "price_stock_log_gap_max"
+        ],
+        "categorical": [
+          "source_category:Bestandskonto",
+          "source_category:Bewertungsklasse",
+          "source_category:Soll/Haben-Kennz_",
+          "source_category:Sperrgrund Menge",
+          "source_category:Steuerkennzeichen",
+          "source_category:Zahlungsbedingung",
+          "source_category:Zahlungssperre",
+          "source_category:Basismengeneinheit",
+          "source_category:Buchungsschluessel",
+          "source_category:Hauptbuchkonto",
+          "source_category:Kontoart",
+          "source_category:Preissteuerung",
+          "source_category:Sachkonto",
+          "source_category:Vorgang",
+          "source_category:Vorgangsart GL"
+        ]
+      },
+      "label_counts": {
+        "positive": 32,
+        "negative": 59820,
+        "unknown": 0
+      },
+      "labels_file": "erpsim.labels.json.gz",
+      "labels_sha256": "cdb63b73580f9bf8daa98b5c09b8fc53d7569bd593c5adce1ac237c35b98e205"
+    },
+    {
+      "id": "contracts_finder",
+      "name": "Contracts Finder · Ocak 2025 ihale sonuçları",
+      "family_id": "contracts_finder",
+      "kind": "real_public",
+      "source_url": "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search?publishedFrom=2025-01-01T00:00:00&publishedTo=2025-01-31T23:59:59&stages=award&limit=100",
+      "license": "Open Government Licence 3.0",
+      "input_file": "contracts_finder.json.gz",
+      "input_sha256": "15647016de003366ba17560c8cc721dda763c5cd662497e1ec2baa73345c4c69",
+      "cases": 3715,
+      "source_records": 3715,
+      "events": 7430,
+      "numeric_fields": [
+        "amount",
+        "supplier_count"
+      ],
+      "categorical_fields": [
+        "currency"
+      ],
+      "checks": [],
+      "module": null,
+      "legal_scope": "foreign",
+      "selection": "Sabitlenmiş Ocak 2025 award sorgusunun 38 sayfasındaki tekil aktif sonuçlar; bütün Birleşik Krallık veya ERP ödeme kaydı değildir.",
+      "source_files": [
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_000.json",
+          "sha256": "0ef1b3ae45563453fed581d13b51d2aba8e39d151193e3784f65f2424c166b1b"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_001.json",
+          "sha256": "1b452e28dca13d07cedc5c45bf40c65cf538e7822e7b4f89d33f23708bfefb04"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_002.json",
+          "sha256": "5dffdf8a4b1b775b4e2be8b8ae45259257efcdf2ac469a93f946d28ff66232f0"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_003.json",
+          "sha256": "1debfc7bfb8c9f0a42aca84dafaa672e8c6e7b606f111333914ad9471be574bd"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_004.json",
+          "sha256": "3b5005c14520dfe8ba27987afd28df6bfec5fc5c8c394876c831480d0d84b3f0"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_005.json",
+          "sha256": "fa218ffc8ff143c153aaa131adb00017c9df1bdccae4856518d8650d12c61a86"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_006.json",
+          "sha256": "318126ad716f3aa4c62aa23ec00dc4ce085d25b1b24dabd8fdc7aafdb81e466f"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_007.json",
+          "sha256": "47930639571e500c4972f2f1c7aa763f9f3c10489c8b3912e6eb0b820792156c"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_008.json",
+          "sha256": "f1fbc9abdeeb321ab534c164979ca6c4a98b704ef5f5bfe8f2340bce3552482c"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_009.json",
+          "sha256": "ef1516c5ac480559851eda06cff7338130752d140a32705a2e2d65712a2a9121"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_010.json",
+          "sha256": "9797f5fad877cf303f2442e62f918f0fd752063e4ba26963eb078fe8362f3b4e"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_011.json",
+          "sha256": "58b0679e4d8c28e23b44ab8540934b61122572eaaa9ea5ee6c7b04b1c68cb772"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_012.json",
+          "sha256": "fca5bd98caf4db3df61259587f7c041b9b87ea5e71714e152a51179ee98f4785"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_013.json",
+          "sha256": "aa7adb49391af32d17186bc9a6caf10c36eeadcdaa8d841a64ec08e3d7a87396"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_014.json",
+          "sha256": "914e2f8dc5a391469f064498788cb9aa001168df4ec7717c444e9e9fb5fdb562"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_015.json",
+          "sha256": "e5ac821af1f78149d6ef72ddc589028f902a9c3b540f22f87d28e1fd3c2b1cb7"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_016.json",
+          "sha256": "2e6746ae12129ada1535e33233769c105c16396aa7de8e980be7a013def299fe"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_017.json",
+          "sha256": "e6a5fec6757531bde46e035194cdecd91d5cf241498b895bc5e07ff09159873d"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_018.json",
+          "sha256": "19b4ee16bb384a4de9e19bba27eabacf18286d6876e752dc403062b2d79b4f88"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_019.json",
+          "sha256": "8d1cddd4e183c0fe8f894a2580ec6ba8a5e188bc494e9f795a848b05a6d76f04"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_020.json",
+          "sha256": "c00c9edea95127b43a060c02817f4d47cbb08ee000b6e271a4bf1d96f71f9dba"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_021.json",
+          "sha256": "6ddd831f6eafef77d9b17871c836ac1c94678c13a6f000bab4f9eb6b96d15134"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_022.json",
+          "sha256": "7769be4a4a1e5b279dae6bbc1a788f75e98200aa443c38db75e56292a3f16069"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_023.json",
+          "sha256": "aa999eb11310c248fff3cffd7e6b1f5e3b6630321586ffa01072e714825f61e8"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_024.json",
+          "sha256": "46e0431423e41593cf1d0ded3a0041b118d73269847e2546d9d3ea61c7ff8a7c"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_025.json",
+          "sha256": "5647b3eefd6658588a3ee428735813054eab090eb128582f7471d7fbddfc89af"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_026.json",
+          "sha256": "830f56e3cfe6c85546b1e2db19bedb2af5c05d309b7c7ea6eaf894c551a994bc"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_027.json",
+          "sha256": "511b672ae78a45353f9b4193746ac475a0789586da64e2dca232b63f2c5b5d74"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_028.json",
+          "sha256": "665b15c57eb7257aeacd6a570b6582343916deac8cb9caa703fab92c26c8343a"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_029.json",
+          "sha256": "8fbe8abd3ed68eabee446c29fd86e45562eb76ebb15b70e45c615b170a8852d0"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_030.json",
+          "sha256": "41c912b5d9eea5648387389c766e214d5268163ad224054fe8db7d8687159fde"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_031.json",
+          "sha256": "7356f591a496334839df40d6c6a73fd8c2edea492b8342b3bc583e0895ff4fc1"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_032.json",
+          "sha256": "e4f3f4654004823867654d0f00de48fab86f4d9a25926929cfd856cbc34cae94"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_033.json",
+          "sha256": "54a9e01067f7004995402b74763a5f8a10a89c0062f839066742d0f15e97f11b"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_034.json",
+          "sha256": "a6d1bee36ea5e9340669d995b687a4f3d504ab95f4f91c1f6ce8e82ed8470eb1"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_035.json",
+          "sha256": "9a07033ad2be8bcc9c64b74aca1d27b6b27cd6a2adc5bb7c27545738d2317bc8"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_036.json",
+          "sha256": "8586b3ec8e8a44142a9bb0b450f67afa6e2d03fb2bb7ebcf3fa1e234af4bc3a9"
+        },
+        {
+          "path": "data/hospital_procurement/nhs_2025_01/page_037.json",
+          "sha256": "3cecb45fe63e2be3618c3e110c0c0a20e4d806da0805ce611328502c4577a9d8"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "eu_cartels",
+      "name": "Avrupa kamu ihale kartelleri · kaynak kayıtları",
+      "family_id": "eu_cartels",
+      "kind": "real_public",
+      "source_url": "https://zenodo.org/records/17595875",
+      "license": "CC BY-NC 3.0",
+      "input_file": "eu_cartels.json.gz",
+      "input_sha256": "3c7a7cd8f3bff40f25e22f21c6f023ad6bc2028a739f6f9ae1e9d8f3365b9e3b",
+      "cases": 18807,
+      "source_records": 18807,
+      "events": 32460,
+      "numeric_fields": [
+        "lot_bidscount",
+        "bid_price",
+        "lot_estimatedprice",
+        "tender_estimatedprice",
+        "tender_finalprice"
+      ],
+      "categorical_fields": [
+        "country"
+      ],
+      "checks": [
+        "publication_chronology"
+      ],
+      "module": null,
+      "legal_scope": "foreign",
+      "selection": "Sabitlenmiş kaynağın etiketi bilinen bütün kayıtları; 3.842.670 etiketsiz satır negatif sayılmaz. Alıcı/kartel grupları ayrıdır; yeni tedarikçiye genelleme ölçülmez. Sonuç tutarı içerdiğinden ihale sonrası keşif analizidir; teklif öncesi tahmin değildir.",
+      "source_files": [
+        {
+          "path": "data/research_2026_10_19/cartels_labeled.parquet",
+          "sha256": "0fde7100c4e8298dd7c2ce2f5b4cfce0eb331eab4e27092e032d18f8c7526468"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": true,
+      "learning": {
+        "enabled": true,
+        "split": "connected_buyer_cartel_hash_60_20_20",
+        "baseline_event_features": false
+      },
+      "label_counts": {
+        "positive": 8045,
+        "negative": 10762,
+        "unknown": 0
+      },
+      "labels_file": "eu_cartels.labels.json.gz",
+      "labels_sha256": "ff5c70a5c79375632fca9254737c774355045c5cf0098fc136d4b2cd1405b946",
+      "process_strata": [
+        "country"
+      ],
+      "event_provenance": "R Date: 1970-01-01 sonrası tam gün; ham ofset ve ISO tarih birlikte korunur. İlan tarihleri, gerçek sözleşme imza/ödeme tarihleri değildir. Aynı gün sıralanmaz. Kaynakta ihale kimliği olmadığından gözlemler bağımsız ihaleler olarak sayılmaz."
+    },
+    {
+      "id": "invoice_agent",
+      "name": "Invoice Agent · 50 yapılandırılmış fatura",
+      "family_id": "invoice_agent",
+      "kind": "synthetic_publisher",
+      "source_url": "https://github.com/superintelligenceco/invoice-agent/tree/a26a9e8faf88d026ee601208cda48e9062a4de25",
+      "license": "Veri yeniden dağıtım lisansı doğrulanmadı; mevcut yerel kaynak",
+      "input_file": "invoice_agent.json.gz",
+      "input_sha256": "c3107e44dfd3d01d4fc875da8c27b5410741394dbb0b6d1c88b6bafa83321647",
+      "cases": 50,
+      "source_records": 50,
+      "events": 50,
+      "numeric_fields": [
+        "subtotal",
+        "discount",
+        "tax",
+        "total"
+      ],
+      "categorical_fields": [
+        "currency"
+      ],
+      "checks": [
+        "invoice_arithmetic"
+      ],
+      "module": null,
+      "legal_scope": "unknown",
+      "selection": "50 yayıncı örneğinin fatura alanları; expected/description/reason_codes girdiye alınmaz. Etiket, yayıncının işleme kararıdır; bağımsız hile etiketi değildir.",
+      "source_files": [
+        {
+          "path": "data/invoice_controls/raw/inputs/purchase_orders.json",
+          "sha256": "aae328e2a7fc953e0ca6f9941553e021b69a0a891abaea2411ff40a3bc96bbe5"
+        },
+        {
+          "path": "data/invoice_controls/raw/inputs/receipts.json",
+          "sha256": "63eaa20d06bb1903abdab0585dd6bfc3328355711c9cb25284778450a38b8ee6"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/001_q01.json",
+          "sha256": "392c6aeeba8d619af891f54d3c5f21ef8fdd30edc96b2194558e2a9d103acc87"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/002_q02.json",
+          "sha256": "1519ebbef7ad5bdee0abd2b33af267b4f545210ff2f256ab2ca9dca3b91d9492"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/003_q03.json",
+          "sha256": "9bb1c08dfdbed3b4963cd9b6b597843aeeaa722017a057371fbdc51a8baebf5b"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/004_q04.json",
+          "sha256": "17a35fd878333ae32b894ec1b21b161e7976100ab2896d22a51849b752f8d6b1"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/005_q05.json",
+          "sha256": "e14df29251271fade39a4b1de85760ca3c12644c910de5ac27029c1564e9ce07"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/006_q06.json",
+          "sha256": "593964d982d220d8237dcb3c30502bd802db2bf27a0544d553eab175e555dd6e"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/007_q07.json",
+          "sha256": "30189a7f26c705efbaf95d8961b03a4b702844757ea3a16a28fdd75c98f7944d"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/008_q08.json",
+          "sha256": "cb18c6286ecb92e6873cd51158f81fc6de9040e50e59c706ad75854b17bbc2e8"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/009_q09.json",
+          "sha256": "809322308757d86a7a695fae98fb1d58def2fd575e962e26a04ccc21f195b5af"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/010_q10.json",
+          "sha256": "b2c579ff9b0c55928839a525466767c7e851c52775a224ebf2108ed222a64dee"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/011_q11.json",
+          "sha256": "080f2edff1e984fc63cccea31e51dcaf28be2d0d07572a5275b6324a9e371469"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/012_q12.json",
+          "sha256": "de820be56228afd719ac66a5f67f7eaaae58e22620295d23781cce664e45ed13"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/013_b01.json",
+          "sha256": "e3f5a07d4ae9f05936db927ff5ca5900fc67420a929cc448be21496c66db0146"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/014_b02.json",
+          "sha256": "d3adfc301a5c86c2729455bb2b21cefe1982e8b53763592bc9adf910b5eb45e3"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/015_b03.json",
+          "sha256": "e8257c1c0408b006bdc4657bbdd8c062b42751b15d6d664023f3b118686a4a61"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/016_b04.json",
+          "sha256": "7640bd8ecbd657835c27321d790ccb1951ec4b29d3ace5eb3d882c569bd81da9"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/017_b05.json",
+          "sha256": "6a385ad86c71759691a59280f9ea8d6e23ada8351cd2c8265fb1afc2ae0fbe30"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/018_b06.json",
+          "sha256": "eb6a93a89b86ad7ef4e6286f6599d7da51404393a46423e4c9137dd015958a2a"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/019_b07.json",
+          "sha256": "43cad5c39f00f692b577e3e65b96a4d639ded39b7636e98d39ed0b20c5f20bbb"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/020_b08.json",
+          "sha256": "6737a30ed9b4c9058180fd19e5003d7119e892ccb65366a65bfc7faec76dbf83"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/021_b09.json",
+          "sha256": "b59c7fb4faf5bef2fe359778fb67d090a5c16a56b2b49b35c0adf16b5eef8516"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/022_b10.json",
+          "sha256": "3cb6009edc02cf4e1bd424b46fb7acb1fef8eedf416dcc67b70343317076d9d5"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/023_k01.json",
+          "sha256": "d02bc719af5dab9469848d7eaacdc3604f63a1ba33a0c81df9db712228c7cd1b"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/024_k02.json",
+          "sha256": "75d393bc8c543440004c3115b259f9af90b4365537584b63ca0ad6f63758cce4"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/025_k03.json",
+          "sha256": "86543c2b2d050ddbf0e71b6cab8531d98212e590b71b557577913725c488f3bc"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/026_k04.json",
+          "sha256": "0775c93ee803337425885b44bef4d140a06708ee1d7757b5acc66e631053325a"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/027_k05.json",
+          "sha256": "97b11688bed32c983b1a6a53451ae446378152de53e60ace10a40a74a732f040"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/028_k06.json",
+          "sha256": "d1db128cb0cb0ec90d2d8384836eca4e7c1dc1092c5cb9462cc416a702b2626a"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/029_k07.json",
+          "sha256": "5db1485e82992398f234f8e17d39170e14f48ddee54b9bdd0dc8b8090aa1d145"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/030_k08.json",
+          "sha256": "1d60d1a122a8b802e0ab11b54e10a540701f93bda63b2eb14d7102c6ca606682"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/031_k09.json",
+          "sha256": "bb9f126ff3dea332c20868921fa543151d05229d496470586b70746e3f9eb2a5"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/032_p01.json",
+          "sha256": "84a8b802dfe56b6aa0cac909b2d815ac05e3a889938b08a0a91c0b2ab6a76a67"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/033_p02.json",
+          "sha256": "25deca7c7473e3d73908191370d01f5ba4695e2004c297dadf8b331b724507c0"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/034_p03.json",
+          "sha256": "1dd831ef451e4242f907b2331386772e30ba864e82e76797839a77e5f96ef965"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/035_p04a.json",
+          "sha256": "02a9cec6aef1a9bbccc45578af7759d0f6882f41ecf3e7f09a8f47a9decb40a3"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/036_p04b.json",
+          "sha256": "bb92eeaaaaedf1133a5cdee8c21ea904d03c3c51b2503bb126fd2da40d85c4bd"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/037_p05.json",
+          "sha256": "caccbd6db85a03b204ebccf36506225403c69777af75e58990ebd2fd52bf177e"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/038_p06.json",
+          "sha256": "821df3e64080142c10f4e87bbd9655dffb1bea66fa9deceab8ec3c85125fede3"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/039_p07.json",
+          "sha256": "ff19d7fe8e4669f0d118a2a504527345c5b8716ad2ecd8dff4ef7ed3ec958f2c"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/040_p08.json",
+          "sha256": "27e651d3f31266fc3750d1ef7e0cc2f23c856034b90ea80b46821eabab5a438c"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/041_h01.json",
+          "sha256": "0df3b2f0da815896de07577b052ef7f1948c7ba431ef797a89c325a72a6f0afb"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/042_h02.json",
+          "sha256": "68e7e17cf0ee4bff08f049d017757a67b1698b86669004740618368ce6090d6b"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/043_h03.json",
+          "sha256": "229df6d263f6a2c318e72b41df3a35d1f5ec7dcd81d1ae97d1c3bae1c14018dc"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/044_h04.json",
+          "sha256": "2590b2a1891701a8a3d61f969d0b6b37a7c0a320b9814d43ac285857ae2e8f97"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/045_h05.json",
+          "sha256": "c1270c6dad4ceb003e8ecc4912d0e63e5d1ddd85d624384105ca8652a98d0960"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/046_h06.json",
+          "sha256": "64cb7ddf94c1da1e1aea7f047051a42b4d76c0ae4e4038d12336258242e2e105"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/047_h07.json",
+          "sha256": "a9f13cba94967c39c6464ff67be36e7aed7c8590fe30c728fef34cc4b6a15bad"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/048_h08.json",
+          "sha256": "bba813db9a083330af705783c21aa042140d307c4311623cc4e0335113f8d705"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/049_h09.json",
+          "sha256": "c8b4981a1baaf8420218c9667f3191ed950d0e058f6200ab49bd5a85c50acd60"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/ground_truth/050_h10.json",
+          "sha256": "d62650069a2a1b1a38ea2103b43315ed740e3c88eb96f80a8567e57449834601"
+        },
+        {
+          "path": "data/invoice_controls/raw/labels/manifest.json",
+          "sha256": "5a6a4b9717d7e77727d64be58a33a5744f8eb1e3278400015513d5953327d756"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": false,
+      "labels_file": "invoice_agent.labels.json.gz",
+      "labels_sha256": "05475e0d9da75a860e82fce245b3a5161a9024205c7451a6b9898ac0f3a91887"
+    },
+    {
+      "id": "tr_procurement",
+      "name": "Türkiye · 1.016 satın alma kontrol girdisi",
+      "family_id": "developer_controls",
+      "kind": "developer_synthetic",
+      "source_url": "local:docs/PROCUREMENT_DATA_V2.md",
+      "license": "Proje içi sentetik kontrol verisi",
+      "input_file": "tr_procurement.json.gz",
+      "input_sha256": "dd01b50ab054250ac36a314ccc953f5c1786246c3477a8a9f8b5d1478ee10f68",
+      "cases": 1016,
+      "source_records": 6680,
+      "events": 0,
+      "numeric_fields": [],
+      "categorical_fields": [],
+      "checks": [],
+      "module": "procurement",
+      "legal_scope": "declared",
+      "selection": "Tekilleştirilmiş geliştirici korpusu; görülmüş, uzman doğrulaması ve kör model testi değildir.",
+      "source_files": [
+        {
+          "path": "docs/benchmarks/procurement_data_v2/inputs.json",
+          "sha256": "0104dde5c418587c8ac8a9f6113f1637a182fb5c73d29c692988e8eebbd92b81"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "tr_process",
+      "name": "Türkiye · süreç ve ayrı geçmiş",
+      "family_id": "developer_controls",
+      "kind": "developer_synthetic",
+      "source_url": "local:procurement_process/examples.py",
+      "license": "Proje içi sentetik kontrol verisi",
+      "input_file": "tr_process.json.gz",
+      "input_sha256": "8bdd60480e562e19b2641ce498690dc4985ff92ff8f08c782614364dadad036e",
+      "cases": 1,
+      "source_records": 25,
+      "events": 0,
+      "numeric_fields": [],
+      "categorical_fields": [],
+      "checks": [],
+      "module": "procurement",
+      "legal_scope": "declared",
+      "selection": "İki hedef süreç; ayrıca 30 öğrenme / 20 kalibrasyon geçmişi. Ayrı tarihler ve kimliklerle gerçek yerel Isolation Forest çalıştırılır.",
+      "source_files": [
+        {
+          "path": "procurement_process/examples.py",
+          "sha256": "92118d5e1adbe82c8e3156f98eb8e0683f7c82327a93125e6fd19c86332df51e"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "tr_tender",
+      "name": "Türkiye · ihale bildirimi",
+      "family_id": "developer_controls",
+      "kind": "developer_synthetic",
+      "source_url": "local:procurement_tender/examples.py",
+      "license": "Proje içi sentetik kontrol verisi",
+      "input_file": "tr_tender.json.gz",
+      "input_sha256": "8bcfead86835a12f7164ef9ecbba7267c1fa78aadb8466bb1f02b472c77dedac",
+      "cases": 12,
+      "source_records": 12,
+      "events": 0,
+      "numeric_fields": [],
+      "categorical_fields": [],
+      "checks": [],
+      "module": "tender",
+      "legal_scope": "declared",
+      "selection": "Mevcut örneğin açıkça belirtilen kontrol varyasyonlarıdır. Yeni gerçek kurum veya bağımsız veri ailesi sayılmaz.",
+      "source_files": [
+        {
+          "path": "procurement_tender/examples.py",
+          "sha256": "6cf1bc00443b3e32d64645310856961db463c0daa26ab5f0cd4c64271ed7ade3"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "tr_contract",
+      "name": "Türkiye · sözleşme uygulaması",
+      "family_id": "developer_controls",
+      "kind": "developer_synthetic",
+      "source_url": "local:procurement_contract/examples.py",
+      "license": "Proje içi sentetik kontrol verisi",
+      "input_file": "tr_contract.json.gz",
+      "input_sha256": "e29840bbac18aabeb3b6a48e1dc1582f1e97c67c9970d08486620719c05234f0",
+      "cases": 12,
+      "source_records": 12,
+      "events": 0,
+      "numeric_fields": [],
+      "categorical_fields": [],
+      "checks": [],
+      "module": "contract",
+      "legal_scope": "declared",
+      "selection": "Mevcut örneğin açıkça belirtilen kontrol varyasyonlarıdır. Yeni gerçek kurum veya bağımsız veri ailesi sayılmaz.",
+      "source_files": [
+        {
+          "path": "procurement_contract/examples.py",
+          "sha256": "4c9311e7b5ff3fa5dc0881fd4bad3d3725d8f64b4b8b19c8efc947d8a88aa5bf"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "tr_payment",
+      "name": "Türkiye · banka/ERP dağıtımı",
+      "family_id": "developer_controls",
+      "kind": "developer_synthetic",
+      "source_url": "local:procurement_payment/examples.py",
+      "license": "Proje içi sentetik kontrol verisi",
+      "input_file": "tr_payment.json.gz",
+      "input_sha256": "bcfa6b28f62e471a6748342a1058cf67ecc37ce87f9741d5fefa7255349f37fb",
+      "cases": 4,
+      "source_records": 25,
+      "events": 0,
+      "numeric_fields": [],
+      "categorical_fields": [],
+      "checks": [],
+      "module": "payment",
+      "legal_scope": "declared",
+      "selection": "Mevcut örneğin açıkça belirtilen kontrol varyasyonlarıdır. Yeni gerçek kurum veya bağımsız veri ailesi sayılmaz.",
+      "source_files": [
+        {
+          "path": "procurement_payment/examples.py",
+          "sha256": "450ebaf59bd7233c7b2f966eda9a89ed7a6e61b1fce046c001d7be14625c7391"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "tr_budget",
+      "name": "Türkiye · yıllık alım sınırı",
+      "family_id": "developer_controls",
+      "kind": "developer_synthetic",
+      "source_url": "local:procurement_budget/examples.py",
+      "license": "Proje içi sentetik kontrol verisi",
+      "input_file": "tr_budget.json.gz",
+      "input_sha256": "09ddcf606ebb16ce41ca9d47e6afe736590b150045012669b3d706f37b54dd1c",
+      "cases": 12,
+      "source_records": 12,
+      "events": 0,
+      "numeric_fields": [],
+      "categorical_fields": [],
+      "checks": [],
+      "module": "budget",
+      "legal_scope": "declared",
+      "selection": "Mevcut örneğin açıkça belirtilen kontrol varyasyonlarıdır. Yeni gerçek kurum veya bağımsız veri ailesi sayılmaz.",
+      "source_files": [
+        {
+          "path": "procurement_budget/examples.py",
+          "sha256": "317bbbf98cf15f0bf92255073dbb37ddd1992db918effd77aed4a02dd5a8f899"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "ocel_p2p",
+      "name": "OCEL · yeni SAP satın alma süreç kaynağı",
+      "family_id": "ocel_p2p",
+      "kind": "simulation",
+      "source_url": "https://zenodo.org/records/8433706",
+      "license": "CC BY 4.0",
+      "input_file": "ocel_p2p.json.gz",
+      "input_sha256": "5aab9a90382465bda7c3f7152faad6e9f434f23a70ad8052035245e2e8bb3762",
+      "cases": 16245,
+      "source_records": 67706,
+      "events": 20575,
+      "numeric_fields": [
+        "order_line_count"
+      ],
+      "categorical_fields": [],
+      "checks": [],
+      "module": null,
+      "legal_scope": "unknown",
+      "selection": "Yeni indirilen tam OCEL: 24.854 olay / 74.489 nesne. 16.245 EBELN sipariş nesnesi; yalnız açık ebeln/belnr/mblnr bağlarıyla olay eşlenir. 4304 olay siparişe bağlanamadı. Paylaşılan olayın siparişleri aynı grupta tutulur; 1970 öznitelik zamanları süreç olayı sayılmaz.",
+      "source_files": [
+        {
+          "path": "data/dataset_library_sources/ocel_p2p.zip",
+          "sha256": "519c85cd0c28218fdef706ae1db0e4c324ac6f7612b366a339fc62c3715bb8e5"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "nao_payments",
+      "name": "NAO · yeni gerçek tedarikçi ödemeleri",
+      "family_id": "nao_payments",
+      "kind": "real_public",
+      "source_url": "https://www.nao.org.uk/about-us/governance/transparency/payments-to-suppliers/",
+      "license": "NAO: non-commercial research reuse; acknowledgement required",
+      "input_file": "nao_payments.json.gz",
+      "input_sha256": "25a266c34ec6c86a0136cf62c07ee91cec263f7aceb8ad5aab4feb2d2e96178e",
+      "cases": 531,
+      "source_records": 531,
+      "events": 531,
+      "numeric_fields": [
+        "net_amount"
+      ],
+      "categorical_fields": [
+        "account",
+        "cost_centre"
+      ],
+      "checks": [],
+      "module": null,
+      "legal_scope": "foreign",
+      "selection": "Reproduced from Payments to suppliers, January/March 2026, National Audit Office. İki yayımlanmış ayın bütün ödeme satırları; 0 boş/toplam/geçersiz tarih satırı dışarıda. 500 GBP açıklama eşiği vardır; bütün kurum harcaması değildir. Negatif kredi/iadeler korunur.",
+      "source_files": [
+        {
+          "path": "data/dataset_library_sources/nao_jan.csv",
+          "sha256": "0a4b4eca9c27e84803744550641ac5c342315abaf1cea7dbc20c44965a72a737"
+        },
+        {
+          "path": "data/dataset_library_sources/nao_mar.csv",
+          "sha256": "5f1338758f836a4c0dbfc3e735f9db58f816454b244062eb0a6b26de2055d61d"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": false,
+      "independent_holdout": false,
+      "redistributable": true
+    },
+    {
+      "id": "bpi2019",
+      "name": "BPI 2019 · tam özgün satın alma kaynağı",
+      "family_id": "bpi2019",
+      "kind": "real_public",
+      "source_url": "https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+      "license": "CC BY 4.0",
+      "cases": 251734,
+      "source_records": 1595923,
+      "events": 1595923,
+      "route": "/tam-veri-analizi",
+      "legal_scope": "foreign",
+      "module": null,
+      "selection": "Bütün kaynak, ayrı doğrulanmış akış okuyucusunda analiz edilir.",
+      "labels_available": false
+    }
+  ],
+  "family_count": 11,
+  "independent_legal_gold_available": false,
+  "adapter_sha256": "5ef664d853365d4d122fece7a11c9fefb5d28723898fcd8ea650e3f45ebfd9d6"
+}

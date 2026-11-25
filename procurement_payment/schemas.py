@@ -59,6 +59,11 @@ class PaymentRequest(Record):
         # One ERP payment row represents one allocation, never two bank debits.
         if len({a.payment_id for a in self.allocations}) != len(self.allocations):
             raise ValueError('Bir ERP ödeme satırı birden fazla banka hareketine dağıtılamaz; ayrı ödeme satırları kullanın.')
+        banks = {row.id: row for row in self.bank_transactions}
+        for row in self.bank_transactions:
+            original = banks.get(row.reversal_of_id)
+            if original and original.direction == 'credit':
+                raise ValueError('İade/ters kayıt asıl borç hareketine bağlanmalı; başka bir alacak hareketine bağlanamaz.')
         if not self.payments and not self.bank_transactions:
             raise ValueError('İncelenecek ödeme veya banka hareketi bulunmalı.')
         return self

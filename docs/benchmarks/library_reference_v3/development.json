@@ -1,0 +1,446 @@
+[
+  {
+    "dataset_id": "synb2b",
+    "input_sha256": "95789347cd6227e10626217c077726024becb94027b70ae78946ffd15c52a882",
+    "labels_sha256": "5bd4ffeca13b067a0c33f302efd91721a20498ccf9432ee409ad5a1cfb2c558d",
+    "evaluation_labels_used": false,
+    "evaluation_predictions_computed": false,
+    "training_group_out_of_fold_count": 5,
+    "training_rows": 63077,
+    "calibration_rows": 17811,
+    "baseline": {
+      "state": "trained",
+      "labels_used_for_training": true,
+      "labels_used_for_threshold": true,
+      "evaluation_labels_used_for_selection": false,
+      "protocol": "validation_joint80_then_F1_AP_v2",
+      "development_class_counts": {
+        "train": {
+          "positive": 933,
+          "negative": 62144
+        },
+        "calibration": {
+          "positive": 269,
+          "negative": 17542
+        }
+      },
+      "method": "MeanEnsemble",
+      "parameters": {
+        "members": [
+          "ExtraTrees",
+          "HistGradientBoosting"
+        ],
+        "weights": [
+          "0.5",
+          "0.5"
+        ]
+      },
+      "threshold": "0.758519682859",
+      "score_kind": "uncalibrated_ranking_score",
+      "threshold_operator": ">=",
+      "train_used": 63077,
+      "calibration_used": 17811,
+      "scored_cases": 0,
+      "selection": {
+        "threshold": "0.758519682859",
+        "f1": "0.864300626305",
+        "precision": "0.985714285714",
+        "recall": "0.769516728625",
+        "average_precision": "0.786887077962",
+        "target_80_met": false
+      },
+      "candidates": {
+        "ExtraTrees": {
+          "threshold": "0.517879498449",
+          "f1": "0.864300626305",
+          "precision": "0.985714285714",
+          "recall": "0.769516728625",
+          "average_precision": "0.786139101187",
+          "target_80_met": false
+        },
+        "HistGradientBoosting": {
+          "threshold": "0.999108319902",
+          "f1": "0.178094390027",
+          "precision": "0.117096018735",
+          "recall": "0.371747211896",
+          "average_precision": "0.105937974131",
+          "target_80_met": false
+        },
+        "NormalOnlyIsolationForest": {
+          "threshold": "0.52469392367",
+          "f1": "0.178660049628",
+          "precision": "0.268656716418",
+          "recall": "0.133828996283",
+          "average_precision": "0.118970411257",
+          "target_80_met": false
+        },
+        "MeanEnsemble": {
+          "threshold": "0.758519682859",
+          "f1": "0.864300626305",
+          "precision": "0.985714285714",
+          "recall": "0.769516728625",
+          "average_precision": "0.786887077962",
+          "target_80_met": false
+        }
+      },
+      "feature_names": [
+        "amount",
+        "amount_round_100",
+        "bank_distinct_suppliers",
+        "buyer_amount_repetitions",
+        "buyer_bank_supplier_count",
+        "buyer_country=AU",
+        "buyer_country=CA",
+        "buyer_country=DE",
+        "buyer_country=GB",
+        "buyer_country=IN",
+        "buyer_country=NL",
+        "buyer_country=SG",
+        "buyer_country=US",
+        "buyer_invoice_repetitions",
+        "buyer_supplier_amount_ratio",
+        "buyer_supplier_bank_count",
+        "buyer_supplier_terms_delta",
+        "buyer_supplier_transaction_count",
+        "payment_terms_days",
+        "reference_count:buyer_id",
+        "reference_count:invoice_id",
+        "reference_count:supplier_bank_account",
+        "reference_count:supplier_id",
+        "relative_amount:buyer_id",
+        "relative_amount:invoice_id",
+        "relative_amount:supplier_bank_account",
+        "relative_amount:supplier_id",
+        "supplier_age_days",
+        "supplier_bank_changed",
+        "supplier_bank_reference_known",
+        "supplier_category=consulting",
+        "supplier_category=facilities",
+        "supplier_category=it_services",
+        "supplier_category=logistics",
+        "supplier_category=manufacturing",
+        "supplier_category=marketing",
+        "supplier_category=raw_materials",
+        "supplier_category=software"
+      ],
+      "candidate_model_sha256": {
+        "ExtraTrees": "cab73a9c80cdc66d6457bb72ffbdf686941a067f5ccc7027b3e6c659ca5a1407",
+        "HistGradientBoosting": "3e99185e1a06c685de84e139cb7dd3eb9acd91246ace46a8a927713ac62233a0",
+        "NormalOnlyIsolationForest": "6e7fef390f9a1071b44e011635e9e4080761248b85846fad92d5c8ba99062e25",
+        "MeanEnsemble": "62043d02afead7ee7ca18bb981d2b745ae10721eddb0c04655780b7873ff3314"
+      },
+      "reference_sha256": "1f53192a0bf4f1d7f997236630ba033c78078f4f1d76a7670edab3b776259b2f",
+      "tree_sha256": "1839b0be68cd108e64e0896f5e237b8dcf46aea3b035f5171bad5ff8d801a120",
+      "reference_scope": "training_only_retrospective_not_temporal_prediction"
+    },
+    "group_oof": {
+      "method": "MeanEnsemble",
+      "selection": {
+        "threshold": "0.501161078075",
+        "f1": "0.874493927126",
+        "precision": "0.96",
+        "recall": "0.802973977695",
+        "average_precision": "0.812668826972",
+        "target_80_met": true
+      },
+      "candidates": {
+        "ExtraTrees": {
+          "threshold": "0.298656584517",
+          "f1": "0.842975206612",
+          "precision": "0.948837209302",
+          "recall": "0.758364312268",
+          "average_precision": "0.807441498576",
+          "target_80_met": false
+        },
+        "HistGradientBoosting": {
+          "threshold": "0.678401360591",
+          "f1": "0.84375",
+          "precision": "0.888888888889",
+          "recall": "0.802973977695",
+          "average_precision": "0.813325240353",
+          "target_80_met": true
+        },
+        "NormalOnlyIsolationForest": {
+          "threshold": "0.530997215712",
+          "f1": "0.233618233618",
+          "precision": "0.5",
+          "recall": "0.152416356877",
+          "average_precision": "0.165085087271",
+          "target_80_met": false
+        },
+        "MeanEnsemble": {
+          "threshold": "0.501161078075",
+          "f1": "0.874493927126",
+          "precision": "0.96",
+          "recall": "0.802973977695",
+          "average_precision": "0.812668826972",
+          "target_80_met": true
+        }
+      },
+      "parameters": {
+        "members": [
+          "ExtraTrees",
+          "HistGradientBoosting"
+        ],
+        "weights": [
+          "0.5",
+          "0.5"
+        ]
+      },
+      "feature_names": [
+        "amount",
+        "amount_round_100",
+        "bank_distinct_suppliers",
+        "buyer_amount_repetitions",
+        "buyer_bank_supplier_count",
+        "buyer_country=AU",
+        "buyer_country=CA",
+        "buyer_country=DE",
+        "buyer_country=GB",
+        "buyer_country=IN",
+        "buyer_country=NL",
+        "buyer_country=SG",
+        "buyer_country=US",
+        "buyer_invoice_repetitions",
+        "buyer_supplier_amount_ratio",
+        "buyer_supplier_bank_count",
+        "buyer_supplier_terms_delta",
+        "buyer_supplier_transaction_count",
+        "payment_terms_days",
+        "reference_fraction:buyer_id",
+        "reference_fraction:invoice_id",
+        "reference_fraction:supplier_bank_account",
+        "reference_fraction:supplier_id",
+        "relative_amount:buyer_id",
+        "relative_amount:invoice_id",
+        "relative_amount:supplier_bank_account",
+        "relative_amount:supplier_id",
+        "supplier_age_days",
+        "supplier_bank_changed",
+        "supplier_bank_reference_known",
+        "supplier_category=consulting",
+        "supplier_category=facilities",
+        "supplier_category=it_services",
+        "supplier_category=logistics",
+        "supplier_category=manufacturing",
+        "supplier_category=marketing",
+        "supplier_category=raw_materials",
+        "supplier_category=software",
+        "missingindicator_relative_amount:buyer_id",
+        "missingindicator_relative_amount:invoice_id",
+        "missingindicator_relative_amount:supplier_bank_account",
+        "missingindicator_relative_amount:supplier_id"
+      ],
+      "tree_sha256": "93bb1e40363ecda8031e8ce4e31d607973be74f375d6e622cf63dcd455635839"
+    }
+  },
+  {
+    "dataset_id": "eu_cartels",
+    "input_sha256": "3c7a7cd8f3bff40f25e22f21c6f023ad6bc2028a739f6f9ae1e9d8f3365b9e3b",
+    "labels_sha256": "ff5c70a5c79375632fca9254737c774355045c5cf0098fc136d4b2cd1405b946",
+    "evaluation_labels_used": false,
+    "evaluation_predictions_computed": false,
+    "training_group_out_of_fold_count": 5,
+    "training_rows": 13704,
+    "calibration_rows": 1793,
+    "baseline": {
+      "state": "trained",
+      "labels_used_for_training": true,
+      "labels_used_for_threshold": true,
+      "evaluation_labels_used_for_selection": false,
+      "protocol": "validation_joint80_then_F1_AP_v2",
+      "development_class_counts": {
+        "train": {
+          "positive": 6923,
+          "negative": 6781
+        },
+        "calibration": {
+          "positive": 594,
+          "negative": 1199
+        }
+      },
+      "method": "HistGradientBoosting",
+      "parameters": {
+        "max_iter": 160,
+        "max_leaf_nodes": 15,
+        "learning_rate": "0.06",
+        "l2_regularization": "3",
+        "min_samples_leaf": 15,
+        "class_weight": "balanced",
+        "early_stopping": false,
+        "random_state": 2209
+      },
+      "threshold": "0.45944089776",
+      "score_kind": "uncalibrated_ranking_score",
+      "threshold_operator": ">=",
+      "train_used": 13704,
+      "calibration_used": 1793,
+      "scored_cases": 0,
+      "selection": {
+        "threshold": "0.45944089776",
+        "f1": "0.643015521064",
+        "precision": "0.479338842975",
+        "recall": "0.976430976431",
+        "average_precision": "0.480187695558",
+        "target_80_met": false
+      },
+      "candidates": {
+        "ExtraTrees": {
+          "threshold": "0.27794561041",
+          "f1": "0.577821011673",
+          "precision": "0.406292749658",
+          "recall": "1",
+          "average_precision": "0.478127011008",
+          "target_80_met": false
+        },
+        "HistGradientBoosting": {
+          "threshold": "0.45944089776",
+          "f1": "0.643015521064",
+          "precision": "0.479338842975",
+          "recall": "0.976430976431",
+          "average_precision": "0.480187695558",
+          "target_80_met": false
+        },
+        "NormalOnlyIsolationForest": {
+          "threshold": "0.407360271104",
+          "f1": "0.497695852535",
+          "precision": "0.331288343558",
+          "recall": "1",
+          "average_precision": "0.248292941645",
+          "target_80_met": false
+        },
+        "MeanEnsemble": {
+          "threshold": "0.418403352996",
+          "f1": "0.629424778761",
+          "precision": "0.468698517298",
+          "recall": "0.957912457912",
+          "average_precision": "0.515414369575",
+          "target_80_met": false
+        }
+      },
+      "feature_names": [
+        "bid_price",
+        "bid_to_estimate",
+        "country=BG",
+        "country=ES",
+        "country=FR",
+        "country=HU",
+        "country=PT",
+        "final_to_estimate",
+        "lot_bidscount",
+        "lot_estimatedprice",
+        "reference_count:bidder_id",
+        "reference_count:buyer_id",
+        "relative_amount:bidder_id",
+        "relative_amount:buyer_id",
+        "single_bid",
+        "tender_estimatedprice",
+        "tender_finalprice",
+        "tender_year",
+        "missingindicator_bid_price",
+        "missingindicator_bid_to_estimate",
+        "missingindicator_final_to_estimate",
+        "missingindicator_lot_bidscount",
+        "missingindicator_lot_estimatedprice",
+        "missingindicator_relative_amount:bidder_id",
+        "missingindicator_relative_amount:buyer_id",
+        "missingindicator_tender_estimatedprice",
+        "missingindicator_tender_finalprice"
+      ],
+      "candidate_model_sha256": {
+        "ExtraTrees": "e52e7498fff929a1584482bd7d19d7f01302df3571170f36d431f1dd29e857b2",
+        "HistGradientBoosting": "5824066192a2891188ced4a1efa61e27049d6da5be6200d15ba93add7aec8f6f",
+        "NormalOnlyIsolationForest": "9511a87fce12e903b2f5a47454cbbddc6ad4a99a5c944a376dcd6e8effc248fd",
+        "MeanEnsemble": "2e3fa69316813913b6e6d00fbd3100a9cd978c66302f2f507eaf3625f6c492d6"
+      },
+      "reference_sha256": "fa8bffa10aa99acd00f88b3f7dfe02af5287dbeaeca53ac58d71ff59b4a6ee55",
+      "tree_sha256": "f32fb4023e31286e330a1275360a32a6204631d02d99da3bd2f2a009f43c8044",
+      "reference_scope": "training_only_retrospective_not_temporal_prediction"
+    },
+    "group_oof": {
+      "method": "HistGradientBoosting",
+      "selection": {
+        "threshold": "0.248336050875",
+        "f1": "0.643205197618",
+        "precision": "0.474062250599",
+        "recall": "1",
+        "average_precision": "0.456701782701",
+        "target_80_met": false
+      },
+      "candidates": {
+        "ExtraTrees": {
+          "threshold": "0.241013706525",
+          "f1": "0.579283259696",
+          "precision": "0.40887040887",
+          "recall": "0.993265993266",
+          "average_precision": "0.38520975713",
+          "target_80_met": false
+        },
+        "HistGradientBoosting": {
+          "threshold": "0.248336050875",
+          "f1": "0.643205197618",
+          "precision": "0.474062250599",
+          "recall": "1",
+          "average_precision": "0.456701782701",
+          "target_80_met": false
+        },
+        "NormalOnlyIsolationForest": {
+          "threshold": "0.399617134372",
+          "f1": "0.497695852535",
+          "precision": "0.331288343558",
+          "recall": "1",
+          "average_precision": "0.262406148311",
+          "target_80_met": false
+        },
+        "MeanEnsemble": {
+          "threshold": "0.338863889395",
+          "f1": "0.614525139665",
+          "precision": "0.459866220736",
+          "recall": "0.925925925926",
+          "average_precision": "0.43920185161",
+          "target_80_met": false
+        }
+      },
+      "parameters": {
+        "max_iter": 160,
+        "max_leaf_nodes": 15,
+        "learning_rate": "0.06",
+        "l2_regularization": "3",
+        "min_samples_leaf": 15,
+        "class_weight": "balanced",
+        "early_stopping": false,
+        "random_state": 2209
+      },
+      "feature_names": [
+        "bid_price",
+        "bid_to_estimate",
+        "country=BG",
+        "country=ES",
+        "country=FR",
+        "country=HU",
+        "country=PT",
+        "final_to_estimate",
+        "lot_bidscount",
+        "lot_estimatedprice",
+        "reference_fraction:bidder_id",
+        "reference_fraction:buyer_id",
+        "relative_amount:bidder_id",
+        "relative_amount:buyer_id",
+        "single_bid",
+        "tender_estimatedprice",
+        "tender_finalprice",
+        "tender_year",
+        "missingindicator_bid_price",
+        "missingindicator_bid_to_estimate",
+        "missingindicator_final_to_estimate",
+        "missingindicator_lot_bidscount",
+        "missingindicator_lot_estimatedprice",
+        "missingindicator_relative_amount:bidder_id",
+        "missingindicator_relative_amount:buyer_id",
+        "missingindicator_tender_estimatedprice",
+        "missingindicator_tender_finalprice"
+      ],
+      "tree_sha256": "8a5588d78cd98100e7283d5722f1d321875ba2adf70f8f50f6c45452857be8a8"
+    }
+  }
+]

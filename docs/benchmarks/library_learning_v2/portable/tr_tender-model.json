@@ -1,0 +1,164 @@
+{
+  "case_id": "tender:0",
+  "analysis_sha256": "2c158cf2ec5334a0ed5ee47f2f2acb6594174ac60bb138f9fcb0864ec11ae828",
+  "executed_at": "2026-11-10T14:26:16.521921+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "T1:standstill"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"2c158cf2ec5334a0ed5ee47f2f2acb6594174ac60bb138f9fcb0864ec11ae828\", \"case_id\": \"tender:0\", \"findings\": [{\"id\": \"T1:standstill\", \"control\": \"standstill\", \"origin\": \"rule\", \"status\": \"review_candidate\", \"title\": \"Bildirim–sözleşme asgari aralığı\", \"observation\": \"Bildirilen sözleşme tarihi, seçili usulün bildirim sonrası takvim günü alt sınırından erken görünüyor.\", \"facts\": [{\"id\": \"T1:standstill:F1\", \"label\": \"Son bildirilen tebliğ tarihi\", \"value\": \"2026-10-03\", \"evidence_ids\": [\"IHALE-ORNEK-1\"]}, {\"id\": \"T1:standstill:F2\", \"label\": \"Bildirilen sözleşme tarihi\", \"value\": \"2026-10-03\", \"evidence_ids\": [\"IHALE-ORNEK-1\"]}, {\"id\": \"T1:standstill:F3\", \"label\": \"Seçili usul için takvim günü alt sınırı\", \"value\": \"10\", \"evidence_ids\": [\"IHALE-ORNEK-1\"]}, {\"id\": \"T1:standstill:F4\", \"label\": \"Tarih farkı · takvim günü\", \"value\": \"0\", \"evidence_ids\": [\"IHALE-ORNEK-1\"]}], \"calculation\": null, \"evidence_ids\": [\"IHALE-ORNEK-1\"], \"source_ids\": [\"TR-4734-41\"], \"explanation\": \"Bildirilen sözleşme tarihi, seçili usulün bildirim sonrası takvim günü alt sınırından erken görünüyor.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"retrieved\", \"matches\": [{\"source_id\": \"TR-4734-41\", \"search_text\": \"İhale sonucunun bütün isteklilere bildiriminden itibaren; 21 inci maddenin (b) ve (c) bentlerine göre yapılan ihalelerde beş gün, diğer hallerde ise on gün geçmedikçe sözleşme imzalanamaz.\", \"excerpt\": {\"id\": \"4734-41p3\", \"paragraph_index\": 707, \"text\": \"İhale sonucunun bütün isteklilere bildiriminden itibaren; 21 inci maddenin (b) ve (c) bentlerine göre yapılan ihalelerde beş gün, diğer hallerde ise on gün geçmedikçe sözleşme imzalanamaz.\", \"text_sha256\": \"c1698348a62cfd40815363a901c457c0c112a087bb189ce30b77d9b8c3fda31d\", \"verified\": true}, \"law\": \"4734 sayılı Kamu İhale Kanunu\", \"article\": \"41/3\", \"scope_state\": \"conditional_concern\", \"score\": \"0.287682072452\", \"matched_terms\": [\"sözleşme\"]}], \"queries\": [\"Bildirim–sözleşme asgari aralığı Bildirilen sözleşme tarihi, seçili usulün bildirim sonrası takvim günü alt sınırından erken görünüyor.\"], \"method\": \"scoped_query_retrieval\", \"reason\": null, \"legal_verdict_allowed\": false, \"packet_sha256\": \"90912043a7d0a17a6253fa128e97ad0e5444e85b7126a3e1f33dac117409bb68\"}, \"allowed_finding_ids\": [\"T1:standstill\"], \"allowed_source_ids\": [\"0\"], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "16460c47971312f59532b999b2469b966921316bf02ec93170ca212afc693d69",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T14:26:22.6398504Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"finding_ids\": [\"T1:standstill\"], \"source_ids\": [\"0\"]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 6084982600,
+    "load_duration": 5038264200,
+    "prompt_eval_count": 1004,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 490904000,
+    "eval_count": 24,
+    "eval_duration": 551039000
+  },
+  "selection": {
+    "finding_ids": [
+      "T1:standstill"
+    ],
+    "source_ids": [
+      "0"
+    ]
+  },
+  "draft": [
+    {
+      "title": "Bildirim–sözleşme asgari aralığı",
+      "text": "Bildirilen sözleşme tarihi, seçili usulün bildirim sonrası takvim günü alt sınırından erken görünüyor.",
+      "facts": [
+        {
+          "id": "T1:standstill:F1",
+          "label": "Son bildirilen tebliğ tarihi",
+          "value": "2026-10-03",
+          "evidence_ids": [
+            "IHALE-ORNEK-1"
+          ]
+        },
+        {
+          "id": "T1:standstill:F2",
+          "label": "Bildirilen sözleşme tarihi",
+          "value": "2026-10-03",
+          "evidence_ids": [
+            "IHALE-ORNEK-1"
+          ]
+        },
+        {
+          "id": "T1:standstill:F3",
+          "label": "Seçili usul için takvim günü alt sınırı",
+          "value": "10",
+          "evidence_ids": [
+            "IHALE-ORNEK-1"
+          ]
+        },
+        {
+          "id": "T1:standstill:F4",
+          "label": "Tarih farkı · takvim günü",
+          "value": "0",
+          "evidence_ids": [
+            "IHALE-ORNEK-1"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "IHALE-ORNEK-1"
+      ]
+    }
+  ],
+  "legal_sources": [
+    {
+      "source_id": "TR-4734-41",
+      "search_text": "İhale sonucunun bütün isteklilere bildiriminden itibaren; 21 inci maddenin (b) ve (c) bentlerine göre yapılan ihalelerde beş gün, diğer hallerde ise on gün geçmedikçe sözleşme imzalanamaz.",
+      "excerpt": {
+        "id": "4734-41p3",
+        "paragraph_index": 707,
+        "text": "İhale sonucunun bütün isteklilere bildiriminden itibaren; 21 inci maddenin (b) ve (c) bentlerine göre yapılan ihalelerde beş gün, diğer hallerde ise on gün geçmedikçe sözleşme imzalanamaz.",
+        "text_sha256": "c1698348a62cfd40815363a901c457c0c112a087bb189ce30b77d9b8c3fda31d",
+        "verified": true
+      },
+      "law": "4734 sayılı Kamu İhale Kanunu",
+      "article": "41/3",
+      "scope_state": "conditional_concern",
+      "score": "0.287682072452",
+      "matched_terms": [
+        "sözleşme"
+      ]
+    }
+  ],
+  "legal_scope": "retrieved",
+  "missing_information": null,
+  "elapsed_seconds": "6.1206093",
+  "explanation_sha256": "9aa0bd131152846c822cd840bcc557cb45fd66edd8be208ca1fdab33a94ad8be"
+}

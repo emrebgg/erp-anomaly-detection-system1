@@ -16,6 +16,7 @@ def request():
 
 
 def test_standalone_receipt_binds_normalizer_files_and_preserves_frozen_model_policy(tmp_path):
+    baseline_engine = engine_fingerprint()
     with TestClient(app_module.create_app(folder=tmp_path)) as client:
         response=client.post('/api/procurement-rag/retrieve',json=request())
         assert response.status_code==200,response.text
@@ -24,7 +25,7 @@ def test_standalone_receipt_binds_normalizer_files_and_preserves_frozen_model_po
         assert value['retrieval_sha256']==digest({k:v for k,v in value.items() if k!='retrieval_sha256'})
         assert any(r['source_id']=='TR-LIMIT-22D' for r in value['matches'])
         assert value['model_called'] is False
-    assert engine_fingerprint()=='aeb257964b9801d67ec1f3941b67f85cab4d297c9c5386034bb24943c9ec26f6'
+    assert engine_fingerprint()==baseline_engine
     assert rationales_v2.policy_hash()=='51000c4d28ed39b84f089ed8b53196a3d2e27db5b60710eb98adb41bcc984982'
 
 

@@ -1,0 +1,156 @@
+{
+  "case_id": "payment:0",
+  "analysis_sha256": "6d5310ca5b6995aa0af149adb0bb4f755ff79a6282d9b3ea1b723b942b1e0ed4",
+  "executed_at": "2026-11-10T09:16:06.208801+00:00",
+  "request": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_ids",
+        "source_ids"
+      ],
+      "properties": {
+        "finding_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "allocation_amount:6f60c8fe9b32840ae66c"
+            ]
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Verilen hesaplanmış inceleme adaylarını önem sırasına koy. Yalnız izinli kimlikleri seç. Kanıt veya mevzuat uydurma. Hukuki ihlal kararı verme. JSON şemasına uy."
+      },
+      {
+        "role": "user",
+        "content": "{\"analysis_sha256\": \"6d5310ca5b6995aa0af149adb0bb4f755ff79a6282d9b3ea1b723b942b1e0ed4\", \"case_id\": \"payment:0\", \"findings\": [{\"id\": \"allocation_amount:6f60c8fe9b32840ae66c\", \"control\": \"allocation_amount\", \"origin\": \"rule\", \"status\": \"review_candidate\", \"title\": \"Banka hareketi ve dağıtılan ödeme toplamı\", \"observation\": \"Dağıtılan ERP ödeme toplamı banka hareketi tutarından farklı.\", \"facts\": [{\"id\": \"allocation_amount:6f60c8fe9b32840ae66c:F1\", \"label\": \"Banka hareketi tutarı\", \"value\": \"900.00 TRY\", \"evidence_ids\": [\"B:BANKA-01\", \"A:DAGITIM-01\", \"A:DAGITIM-02\", \"P:ODEME-01\", \"I:FATURA-01\", \"P:ODEME-02\", \"I:FATURA-02\"]}, {\"id\": \"allocation_amount:6f60c8fe9b32840ae66c:F2\", \"label\": \"Dağıtılan ERP ödeme toplamı\", \"value\": \"1000.00 TRY\", \"evidence_ids\": [\"B:BANKA-01\", \"A:DAGITIM-01\", \"A:DAGITIM-02\", \"P:ODEME-01\", \"I:FATURA-01\", \"P:ODEME-02\", \"I:FATURA-02\"]}, {\"id\": \"allocation_amount:6f60c8fe9b32840ae66c:F3\", \"label\": \"Dağıtım eksi banka tutarı\", \"value\": \"100.00 TRY\", \"evidence_ids\": [\"B:BANKA-01\", \"A:DAGITIM-01\", \"A:DAGITIM-02\", \"P:ODEME-01\", \"I:FATURA-01\", \"P:ODEME-02\", \"I:FATURA-02\"]}], \"calculation\": null, \"evidence_ids\": [\"B:BANKA-01\", \"A:DAGITIM-01\", \"A:DAGITIM-02\", \"P:ODEME-01\", \"I:FATURA-01\", \"P:ODEME-02\", \"I:FATURA-02\"], \"source_ids\": [], \"explanation\": \"Dağıtılan ERP ödeme toplamı banka hareketi tutarından farklı.\", \"legal_verdict\": \"not_determined\"}], \"legal_sources\": {\"state\": \"scope_abstention\", \"matches\": [], \"queries\": [\"Banka hareketi ve dağıtılan ödeme toplamı Dağıtılan ERP ödeme toplamı banka hareketi tutarından farklı.\", \"Fatura bazında banka destekli ödeme toplamı Bu fatura toplamında aşım işareti oluşmadı; eksik banka dayanakları ayrıca gösterilir.\", \"Fatura bazında banka destekli ödeme toplamı Bu fatura toplamında aşım işareti oluşmadı; eksik banka dayanakları ayrıca gösterilir.\", \"Farklı faturalarda ortak banka referansı Aynı kurumun farklı faturalarında ortak banka referansı var; ayrı para çıkışı veya mükerrer ödeme kanıtlanmadı.\"], \"method\": \"scoped_query_retrieval\", \"reason\": \"Seçili kayıt için kapsam/tarih ve sorgu kapısını geçen hüküm bulunmadı.\", \"legal_verdict_allowed\": false, \"packet_sha256\": \"34db9aa3f74da7203824a3aeca965efb00071a41331cbf3110932de6a87da837\"}, \"allowed_finding_ids\": [\"allocation_amount:6f60c8fe9b32840ae66c\"], \"allowed_source_ids\": [], \"legal_verdict_allowed\": false}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 2209,
+      "num_ctx": 8192,
+      "num_predict": 700
+    }
+  },
+  "packet_sha256": "81793cf987147dd6b8e42b77a8c450ae7bd3bbb548aa0c84c43de35bcc579ebc",
+  "generation_method": "bounded_evidence_selection",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "state": "accepted",
+  "model_identity": {
+    "provider": "ollama",
+    "model": "gemma4:12b-it-q4_K_M",
+    "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "price": 0,
+    "local": true
+  },
+  "response": {
+    "model": "gemma4:12b-it-q4_K_M",
+    "created_at": "2026-11-10T09:17:06.5357443Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"finding_ids\": [\n    \"allocation_amount:6f60c8fe9b32840ae66c\"\n  ],\n  \"source_ids\": []\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 60270242800,
+    "load_duration": 6227700,
+    "prompt_eval_count": 1054,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 33147710000,
+    "eval_count": 52,
+    "eval_duration": 26543897000
+  },
+  "selection": {
+    "finding_ids": [
+      "allocation_amount:6f60c8fe9b32840ae66c"
+    ],
+    "source_ids": []
+  },
+  "draft": [
+    {
+      "title": "Banka hareketi ve dağıtılan ödeme toplamı",
+      "text": "Dağıtılan ERP ödeme toplamı banka hareketi tutarından farklı.",
+      "facts": [
+        {
+          "id": "allocation_amount:6f60c8fe9b32840ae66c:F1",
+          "label": "Banka hareketi tutarı",
+          "value": "900.00 TRY",
+          "evidence_ids": [
+            "B:BANKA-01",
+            "A:DAGITIM-01",
+            "A:DAGITIM-02",
+            "P:ODEME-01",
+            "I:FATURA-01",
+            "P:ODEME-02",
+            "I:FATURA-02"
+          ]
+        },
+        {
+          "id": "allocation_amount:6f60c8fe9b32840ae66c:F2",
+          "label": "Dağıtılan ERP ödeme toplamı",
+          "value": "1000.00 TRY",
+          "evidence_ids": [
+            "B:BANKA-01",
+            "A:DAGITIM-01",
+            "A:DAGITIM-02",
+            "P:ODEME-01",
+            "I:FATURA-01",
+            "P:ODEME-02",
+            "I:FATURA-02"
+          ]
+        },
+        {
+          "id": "allocation_amount:6f60c8fe9b32840ae66c:F3",
+          "label": "Dağıtım eksi banka tutarı",
+          "value": "100.00 TRY",
+          "evidence_ids": [
+            "B:BANKA-01",
+            "A:DAGITIM-01",
+            "A:DAGITIM-02",
+            "P:ODEME-01",
+            "I:FATURA-01",
+            "P:ODEME-02",
+            "I:FATURA-02"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "B:BANKA-01",
+        "A:DAGITIM-01",
+        "A:DAGITIM-02",
+        "P:ODEME-01",
+        "I:FATURA-01",
+        "P:ODEME-02",
+        "I:FATURA-02"
+      ]
+    }
+  ],
+  "legal_sources": [],
+  "legal_scope": "scope_abstention",
+  "missing_information": "Seçili kayıt için kapsam/tarih ve sorgu kapısını geçen hüküm bulunmadı.",
+  "elapsed_seconds": "60.3293294",
+  "explanation_sha256": "8741a0d882a3658bda915dcc70105b1e1a882f2d439a2230dfb9acc0f0c627e6"
+}

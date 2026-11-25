@@ -3,7 +3,7 @@ import type { ModuleKey } from '@/lib/api/types'
 import type { ExportTarget } from '@/stores/actions'
 import { saveBlob, saveJson, saveText } from '@/lib/download'
 import { toCsv } from '@/lib/tsv'
-import { buildModel, fileBase, SECTIONS, type ExportFormat, type TemplateId } from './model'
+import { buildModel, fileBase, recordEntries, SECTIONS, type ExportFormat, type TemplateId } from './model'
 import { findingsAsMarkdown } from './text'
 import { legalLabel, statusLabel } from '@/lib/findings'
 
@@ -19,6 +19,7 @@ const SUFFIX: Record<TemplateId, string> = { full: 'rapor', summary: 'ozet', req
 
 export async function runExport(target: ExportTarget, module: ModuleKey, o: ExportOptions) {
   const m = buildModel(target, module, { recordsOnly: o.recordsOnly, only: o.only })
+  if (o.recordsOnly && m.input === undefined) throw new Error('Kaynak girdisi bulunamadı. Kayıt dosyasını yeniden açın.')
   const sections = new Set(o.sections ?? SECTIONS.map((s) => s.id))
   const base = fileBase(m, SUFFIX[o.template])
   switch (o.format) {
@@ -35,6 +36,7 @@ export async function runExport(target: ExportTarget, module: ModuleKey, o: Expo
       return saveBlob(await renderXlsx(m), `${fileBase(m, 'calisma-kitabi')}.xlsx`)
     }
     case 'csv':
+      if (o.recordsOnly) return saveText(toCsv([['Alan', 'Kaynak değeri'], ...recordEntries(m.input)]), `${fileBase(m, 'kayitlar')}.csv`, 'text/csv;charset=utf-8')
       return saveText(
         toCsv([
           ['Bulgu', 'Başlık', 'Durum', 'Mevzuat durumu', 'Gözlem', 'Dayanak', 'İstenecek belgeler'],
@@ -54,6 +56,7 @@ export async function runExport(target: ExportTarget, module: ModuleKey, o: Expo
     case 'json':
       return saveJson(o.recordsOnly ? { title: m.title, input: m.input } : { title: m.title, module, generated_at: m.generatedAt, result: target.result, input: m.input }, `${fileBase(m, 'inceleme')}.json`)
     case 'md':
+      if (o.recordsOnly) return saveText(`# ${m.title}\n\nYalnız kaynak kayıtları\n\n\`\`\`json\n${JSON.stringify(m.input, null, 2)}\n\`\`\`\n`, `${fileBase(m, 'kayitlar')}.md`, 'text/markdown;charset=utf-8')
       return saveText(findingsAsMarkdown(m.title, m.findings), `${fileBase(m, 'bulgular')}.md`, 'text/markdown;charset=utf-8')
   }
 }

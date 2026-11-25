@@ -1,0 +1,159 @@
+{
+  "run_id": "d8067494-85be-4c70-a097-2f7ab50114f9",
+  "dataset": "eu_cartels",
+  "case_id": "2951732",
+  "source_case": {
+    "id": "2951732",
+    "group_id": "buyer:Buyer_89663",
+    "values": {
+      "row_id": 2951732,
+      "country": "LV",
+      "tender_year": 2014,
+      "buyer_id": "Buyer_89665",
+      "bidder_id": "Bidder_520299",
+      "lot_bidscount": 15,
+      "bid_price": 234026,
+      "lot_estimatedprice": 234026,
+      "tender_estimatedprice": null,
+      "tender_finalprice": 352817
+    },
+    "records": [
+      {
+        "id": "bids:2951732",
+        "table": "bids",
+        "values": {
+          "row_id": 2951732,
+          "country": "LV",
+          "tender_year": 2014,
+          "buyer_id": "Buyer_89665",
+          "bidder_id": "Bidder_520299",
+          "lot_bidscount": 15,
+          "bid_price": 234026,
+          "lot_estimatedprice": 234026,
+          "tender_estimatedprice": null,
+          "tender_finalprice": 352817,
+          "tender_publications_firstcallfortenderdate": null,
+          "tender_publications_firstdcontractawarddate": 16457,
+          "tender_publications_firstdcontractawarddate_iso": "2015-01-22"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "2951732:tender_publications_firstdcontractawarddate",
+        "activity": "İhale sonuç ilanı",
+        "timestamp": "2015-01-22",
+        "record_id": "bids:2951732"
+      }
+    ]
+  },
+  "process": {
+    "state": "described_only",
+    "calibrated_edges": 0,
+    "precision": "calendar_day_partial_order",
+    "threshold_is_legal_deadline": false,
+    "strata": [
+      "country"
+    ],
+    "observation_unit": "source_row_not_unique_tender",
+    "source_events": 32460,
+    "transitions": [
+      {
+        "stratum": [
+          "unknown",
+          "BG"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 292,
+        "min_days": 57,
+        "max_days": 666,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "ES"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 4752,
+        "min_days": 5,
+        "max_days": 1939,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "FR"
+        ],
+        "from": "İhale sonuç ilanı",
+        "to": "İhale çağrısı yayını",
+        "source_rows": 3,
+        "min_days": 2,
+        "max_days": 2,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "FR"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 1265,
+        "min_days": 10,
+        "max_days": 2359,
+        "calibration_groups": 1
+      },
+      {
+        "stratum": [
+          "unknown",
+          "HU"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 3203,
+        "min_days": 1,
+        "max_days": 13,
+        "calibration_groups": 0
+      },
+      {
+        "stratum": [
+          "unknown",
+          "LV"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 3038,
+        "min_days": 7,
+        "max_days": 893,
+        "calibration_groups": 1
+      },
+      {
+        "stratum": [
+          "unknown",
+          "PT"
+        ],
+        "from": "İhale çağrısı yayını",
+        "to": "İhale sonuç ilanı",
+        "source_rows": 420,
+        "min_days": 22,
+        "max_days": 1260,
+        "calibration_groups": 0
+      }
+    ],
+    "reason": "Olaylar var; karşılaştırılabilir ayrı geçmiş geçişleri yetersiz."
+  },
+  "analysis_sha256": "c3e05928013cc313ebc57feb40b8cf14db1986dd99f68847a83797e982502176",
+  "explanation_sha256": "4a184f522c2df788e78743e5cbb952496d59af000d5dc1fbeb53ab3e7b4417ba",
+  "actual_written_response": true,
+  "historical_applicability_verified": false,
+  "actual_budget_guard": true,
+  "budget_explanation_sha256": "48d46c4fa1104efc345bef721557ffd954061b72a695771d83237069f76cc371",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "errors": [],
+  "external": [],
+  "user_records_created": 0
+}

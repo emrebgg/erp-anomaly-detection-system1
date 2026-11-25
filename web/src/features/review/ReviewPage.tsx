@@ -135,6 +135,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
   const activeReview = useRef<AbortController | null>(null)
   const activeRationale = useRef<AbortController | null>(null)
   const draftGeneration = useRef(0)
+  const sourceSequence = useRef(0)
 
   const cancelReview = useCallback(() => {
     reviewSequence.current++
@@ -144,12 +145,13 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
   }, [])
 
   useEffect(() => () => {
+    sourceSequence.current++
     reviewSequence.current++
     activeReview.current?.abort()
     const rationale = activeRationale.current
     activeRationale.current = null
     rationale?.abort()
-  }, [])
+  }, [module])
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30_000)
@@ -165,8 +167,27 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
     [module],
   )
 
+  const beginSourceLoad = useCallback(() => {
+    const sequence = ++sourceSequence.current
+    const before = useWorkspace.getState().modules[module]
+    setImportBusy(false)
+    return {
+      active: () => sourceSequence.current === sequence,
+      accept: () => {
+        if (sourceSequence.current !== sequence) return false
+        if (useWorkspace.getState().modules[module] !== before) {
+          toast('Kayıtlar yükleme sırasında değişti', { description: 'Güncel girdiler korundu. Kaynağı açmak için yeniden seçin.' })
+          return false
+        }
+        return true
+      },
+    }
+  }, [module])
+
   const loadInput = useCallback(
     (input: any, source: NonNullable<typeof st.source>, extra: Partial<typeof st> = {}) => {
+      sourceSequence.current++
+      setImportBusy(false)
       cancelReview()
       activeRationale.current?.abort()
       draftGeneration.current++
@@ -190,22 +211,26 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
 
   const loadExample = useCallback(
     async (id?: string) => {
+      const request = beginSourceLoad()
       try {
         if (module === 'procurement') {
           const list = examples.data?.items ?? (await endpoints.examples()).items
           const ex = list.find((e) => e.id === id) ?? list.find((e) => e.id === 'line_signals') ?? list[1]
+          if (!request.accept()) return false
           loadInput(ex.payload, { kind: ex.id === 'local-empty' ? 'blank' : 'example', label: ex.title })
-          return ex
+          return true
         }
         const data = await endpoints.module.example(cfg.moduleId!, module === 'payment' && PAYMENT_EXAMPLES.some((p) => p.kind === id) ? id : undefined)
         const label = module === 'payment' ? (PAYMENT_EXAMPLES.find((p) => p.kind === id)?.label ?? 'Örnek') : `${cfg.short} örneği`
+        if (!request.accept()) return false
         loadInput(data, { kind: 'example', label })
-        return data
+        return true
       } catch (e) {
-        toast.error('Örnek yüklenemedi', { description: errorMessage(e) })
+        if (request.active()) toast.error('Örnek yüklenemedi', { description: errorMessage(e) })
+        return false
       }
     },
-    [module, examples.data, cfg, loadInput],
+    [module, examples.data, cfg, loadInput, beginSourceLoad],
   )
 
   const runReview = useCallback(
@@ -265,27 +290,42 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
   const onFile = useCallback(
     (f: File) =>
       guard(async () => {
+        const request = beginSourceLoad()
         setImportBusy(true)
         setImportIssues([])
         setImportWarnings([])
         try {
           const prev = module === 'procurement' ? await endpoints.importPreview(f) : await endpoints.module.importPreview(cfg.moduleId!, f)
+          if (!request.accept()) return
           loadInput(prev.input, { kind: 'file', label: f.name }, { title: f.name.replace(/\.(xlsx|json)$/i, '') })
+          const source = useWorkspace.getState().modules[module].source
           setImportWarnings([...(prev.warnings ?? []), ...(prev.notices ?? [])].map(formatImportIssue))
           const total = prev.counts ? Object.values(prev.counts).reduce((a, b) => a + b, 0) : undefined
           toast.success('Dosya okundu', {
             description: `${f.name}${total !== undefined ? ` · ${total} kayıt` : ''}. Kontrol edip incelemeyi başlatın.`,
-            action: { label: 'İncelemeyi başlat', onClick: () => runReview() },
+            action: { label: 'İncelemeyi başlat', onClick: () => {
+              if (useWorkspace.getState().modules[module].source === source) void runReview()
+            } },
           })
         } catch (e) {
+          if (!request.active()) return
           if (e instanceof ApiError) setImportIssues(e.issues.length ? e.issues : [{ message: e.message }])
           toast.error('Dosya okunamadı', { description: errorMessage(e) })
         } finally {
-          setImportBusy(false)
+          if (request.active()) setImportBusy(false)
         }
       }),
-    [guard, module, cfg, loadInput, runReview],
+    [guard, module, cfg, loadInput, runReview, beginSourceLoad],
   )
+
+  const reviewLoadedSource = () => {
+    const loaded = useWorkspace.getState().modules[module]
+    const sequence = sourceSequence.current
+    setTimeout(() => {
+      if (sourceSequence.current === sequence && useWorkspace.getState().modules[module] === loaded)
+        void runReview({ skipValidation: true })
+    }, 50)
+  }
 
   useEffect(() => {
     const ex = params.get('example')
@@ -297,6 +337,8 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
     ;['example', 'new', 'upload', 'saved'].forEach((k) => p.delete(k))
     setParams(p, { replace: true })
     if (isNew) guard(() => {
+      sourceSequence.current++
+      setImportBusy(false)
       cancelReview()
       activeRationale.current?.abort()
       draftGeneration.current++
@@ -306,24 +348,29 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
       setInputsOpen(true)
       toast('Yeni inceleme', { description: 'Dosya yükleyin, örnek seçin veya kayıtları tabloya girin.' })
     })
-    if (ex) guard(() => void loadExample(ex).then(() => setTimeout(() => runReview({ skipValidation: true }), 50)))
+    if (ex) guard(() => void loadExample(ex).then((loaded) => { if (loaded) reviewLoadedSource() }))
     if (up) setTimeout(() => setOpenFile((n) => n + 1), 120)
     if (saved)
       guard(async () => {
+        const request = beginSourceLoad()
         try {
           const inp = await endpoints.cases.input(saved)
           let src: unknown = inp.input
           if (module !== 'procurement') {
-            const full = await endpoints.cases.get(saved)
-            src = (full.snapshot.result[cfg.reviewKey!] as { input?: unknown } | undefined)?.input ?? (inp as any)[`${module}_input`]
+            src = inp[`${module}_input`]
+            if (!src) {
+              const full = await endpoints.cases.get(saved)
+              src = (full.snapshot.result[cfg.reviewKey!] as { input?: unknown } | undefined)?.input
+            }
             if (!src) throw new Error('Bu kayıtta bu inceleme alanının girdisi yok.')
           }
+          if (!request.accept()) return
           loadInput(src, { kind: 'case', label: inp.title }, { title: `${inp.title} · yeniden inceleme` })
           if (module === 'procurement' && inp.process_input)
             patch(module, { process: { ...useWorkspace.getState().modules[module].process, ...inp.process_input, referenceName: inp.process_input.reference ? 'Kayıttaki geçmiş' : null } })
-          setTimeout(() => runReview({ skipValidation: true }), 50)
+          reviewLoadedSource()
         } catch (e) {
-          toast.error('Kayıt yüklenemedi', { description: errorMessage(e) })
+          if (request.active()) toast.error('Kayıt yüklenemedi', { description: errorMessage(e) })
         }
       })
   }, [params])

@@ -1,9 +1,12 @@
-"""Explicit record-RAG versions; never reinterpret a v1 receipt as v2."""
-CURRENT_VERSION='procurement_rag_rationales_v2'
+"""Explicit record-RAG versions; preserve every receipt's original policy."""
+CURRENT_VERSION='procurement_rag_rationales_v3'
 
 
 def for_version(version=None):
     if version in (None,CURRENT_VERSION):
+        from . import rationales_v3
+        return rationales_v3
+    if version=='procurement_rag_rationales_v2':
         from . import rationales_v2
         return rationales_v2
     if version=='procurement_rag_rationales_v1':

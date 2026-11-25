@@ -273,6 +273,7 @@ export default function CasesPage() {
         lead="Kaydettiğiniz incelemeleri arayın, durumunu takip edin, not ekleyin ve rapor alın. Kayıtlar bu bilgisayarda saklanır."
         actions={
           <>
+            <Button asChild variant="secondary"><Link to="/fatura-dosyalari">Fatura inceleme dosyaları</Link></Button>
             <Menu>
               <MenuTrigger asChild>
                 <Button icon={<FileSpreadsheet />}>Takip çizelgesi</Button>

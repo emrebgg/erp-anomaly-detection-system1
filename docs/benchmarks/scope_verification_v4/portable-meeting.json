@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "synthetic": true,
+  "resumed_model_case": false,
+  "real_model_calls": true,
+  "legal_semantic_validation": false,
+  "app_url": "http://127.0.0.1:8791",
+  "cases": [
+    {
+      "title": "01 · Miktar ve fiyat farkı · Model açıklamalı",
+      "id": "798da1da-e8a6-462a-87ad-3e5bcf882a75"
+    },
+    {
+      "title": "02 · Eşleşen belgeler · Kontrol karşılaştırması",
+      "id": "5656d00c-e3b0-4cb1-8c09-3a73bb61a68f"
+    },
+    {
+      "title": "03 · Süreç ve ML · Ayrı öğrenme ve kalibrasyon",
+      "id": "5190db62-36c3-4b92-ac77-53d61859c3fb"
+    }
+  ],
+  "checks": [
+    {
+      "check": "fresh_onboarding_and_model_readiness_screen",
+      "passed": true
+    },
+    {
+      "check": "template_three_document_line_findings",
+      "passed": true,
+      "findings": [
+        {
+          "id": "A1",
+          "title": "Kalem birim fiyatı"
+        },
+        {
+          "id": "A2",
+          "title": "Toplam fatura miktarı"
+        },
+        {
+          "id": "A3",
+          "title": "Kesin ödenen kalemlerin kabul miktarı"
+        }
+      ]
+    },
+    {
+      "check": "real_model_selection_preserves_computed_findings",
+      "passed": true,
+      "attempts": 1
+    },
+    {
+      "check": "real_rag_generation_and_safe_validation",
+      "passed": true,
+      "status": "llm_draft",
+      "failure_code": null,
+      "findings_unchanged": true
+    },
+    {
+      "check": "saved_real_draft_and_rag_reopen_with_four_reports_and_two_packets",
+      "passed": true
+    },
+    {
+      "check": "actual_model_text_visible_to_human_reviewer",
+      "passed": true
+    },
+    {
+      "check": "matching_document_control_has_no_quantity_price_acceptance_signal",
+      "passed": true
+    },
+    {
+      "check": "actual_process_learning_and_held_out_calibration",
+      "passed": true,
+      "models": [
+        {
+          "state": "fitted",
+          "train": 30,
+          "calibration": 20
+        }
+      ],
+      "scores": [
+        {
+          "process_id": "process:CURRENT-ORDINARY",
+          "score": 0.535028331070969,
+          "threshold": 0.570188620203104,
+          "flag": false
+        },
+        {
+          "process_id": "process:CURRENT-SLOW-REPEAT",
+          "score": 0.5733077856681772,
+          "threshold": 0.570188620203104,
+          "flag": true
+        }
+      ]
+    }
+  ],
+  "page_errors": [],
+  "external_requests": []
+}

@@ -402,6 +402,7 @@ export interface CaseInput {
   tender_input?: unknown
   contract_input?: unknown
   payment_input?: unknown
+  budget_input?: unknown
 }
 
 export interface ImportPreview<T = ReviewRequest> {

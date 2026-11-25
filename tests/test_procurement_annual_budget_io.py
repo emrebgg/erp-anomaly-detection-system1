@@ -101,6 +101,9 @@ def test_api_review_save_report_and_backup_restore(tmp_path):
         identity = saved.json()['case']['id']
         opened = client.get('/api/operator/cases/'+identity).json()
         assert opened['snapshot']['result']['budget_review'] == budget
+        exported = client.get('/api/operator/cases/'+identity+'/input').json()
+        assert exported['budget_input'] == budget['input']
+        assert exported['input'] == opened['snapshot']['input']
         report = client.get('/api/operator/cases/'+identity+'/report')
         assert report.status_code == 200 and '62/1-(ı)' in report.text and '12000000.00 TRY' in report.text
         assert 'İnceleme adayı: 2' in report.text

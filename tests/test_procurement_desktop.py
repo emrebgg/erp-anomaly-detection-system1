@@ -51,6 +51,13 @@ def test_default_data_folder_is_stable_across_desktop_host_environments(monkeypa
     assert data_folder()==tmp_path/'explicit'
 
 
+def test_default_storage_is_shared_by_the_durable_modules(monkeypatch,tmp_path):
+    monkeypatch.setenv('PROCUREMENT_LOCAL_DATA_DIR',str(tmp_path/'default-store'))
+    app=create_app()
+    assert app.state.invoice_pipeline is not None
+    assert app.state.invoice_pipeline.store.folder==app.state.store.folder/'live-invoices'
+
+
 def test_stop_is_bound_to_instance_and_explicitly_managed_server(tmp_path):
     calls=[]
     c=TestClient(create_app(folder=tmp_path/'stop',stop_callback=lambda: calls.append('stopped')))
@@ -96,6 +103,28 @@ def test_damaged_saved_snapshot_fails_with_friendly_integrity_error(client):
     saved=save(client,review(client))
     with client.app.state.store.connection() as db:
         db.execute('UPDATE cases SET snapshot=? WHERE id=?',('{"damaged":true}',saved['id']))
+    response=client.get('/api/operator/cases/'+saved['id'])
+    assert response.status_code==503 and 'bütünlüğü' in response.json()['detail']
+
+
+@pytest.mark.parametrize('details', ['{broken', '[]', '['*2000+'0'+']'*2000],
+                         ids=['invalid_json','non_object','deeply_nested'])
+def test_damaged_saved_history_fails_without_breaking_other_cases(client,details):
+    saved=save(client,review(client))
+    healthy=save(client,review(client),'Sağlam kayıt')
+    with client.app.state.store.connection() as db:
+        db.execute('UPDATE events SET details=? WHERE case_id=?',(details,saved['id']))
+    response=client.get('/api/operator/cases/'+saved['id'])
+    assert response.status_code==503 and 'bütünlüğü' in response.json()['detail']
+    assert client.get('/api/operator/cases/'+healthy['id']).status_code==200
+    with client.app.state.store.connection() as db:
+        assert db.execute('SELECT details FROM events WHERE case_id=?',(saved['id'],)).fetchone()[0]==details
+
+
+def test_missing_saved_history_is_reported_as_corruption(client):
+    saved=save(client,review(client))
+    with client.app.state.store.connection() as db:
+        db.execute('DELETE FROM events WHERE case_id=?',(saved['id'],))
     response=client.get('/api/operator/cases/'+saved['id'])
     assert response.status_code==503 and 'bütünlüğü' in response.json()['detail']
 
@@ -178,6 +207,61 @@ def test_altered_backup_and_truncated_gzip_rejected_before_restore(client):
         response=client.post('/api/operator/backup/preview',files={'file':('bad.gz',packed,'application/gzip')})
         assert response.status_code==422
     assert client.get('/api/operator/cases').json()['total']==1
+
+
+def test_deeply_nested_import_and_backup_are_rejected_without_losing_saved_cases(client):
+    saved=save(client,review(client))
+    nested=b'['*2000+b'0'+b']'*2000
+    for url,name,raw in [('/api/procurement-legal/import-preview','bad.json',nested),
+                         ('/api/operator/backup/preview','bad.gz',gzip.compress(nested))]:
+        response=client.post(url,files={'file':(name,raw)})
+        assert response.status_code==422
+    assert client.get('/api/operator/cases/'+saved['id']).status_code==200
+
+
+def test_backup_preview_detects_changed_metadata_and_session_collisions(client,tmp_path):
+    saved=save(client,review(client))
+    data=json.loads(gzip.decompress(client.get('/api/operator/backup').content))
+    data['cases'][0]['case']['title']='Başka başlık'
+    packed=gzip.compress(json.dumps(data).encode())
+    assert client.app.state.store.preview_restore(packed)['summary']['conflicts']==1
+    other=Store(tmp_path/'session-collision')
+    copy,_=other.save(data['cases'][0]['case']['session_id'],saved['snapshot'],'Ayrı kayıt')
+    assert copy['id']!=saved['id']
+    summary=other.preview_restore(packed)['summary']
+    assert summary=={'new':0,'existing':0,'conflicts':1,'total':1}
+    assert other.restore(data)=={'added':0,'skipped':1,'overwritten':0}
+
+
+def test_backup_preview_treats_same_id_with_different_session_as_conflict(client):
+    saved=save(client,review(client))
+    data=json.loads(gzip.decompress(client.get('/api/operator/backup').content))
+    data['cases'][0]['case']['session_id']=str(uuid4())
+    packed=gzip.compress(json.dumps(data).encode())
+    assert client.app.state.store.preview_restore(packed)['summary']=={'new':0,'existing':0,'conflicts':1,'total':1}
+    assert client.app.state.store.restore(data)=={'added':0,'skipped':1,'overwritten':0}
+    assert client.get('/api/operator/cases/'+saved['id']).json()['snapshot_sha256']==saved['snapshot_sha256']
+
+
+def test_file_import_validation_does_not_block_health_requests(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    import procurement_desktop.app as module
+    entered,release=Event(),Event()
+    def slow_preview(raw,filename):
+        entered.set()
+        assert release.wait(10)
+        return {'ok':True}
+    monkeypatch.setattr(module,'preview',slow_preview)
+    with TestClient(create_app(folder=tmp_path/'responsive-import')) as c, ThreadPoolExecutor(max_workers=2) as pool:
+        pending=pool.submit(c.post,'/api/procurement-legal/import-preview',files={'file':('fixture.json',b'{}')})
+        try:
+            assert entered.wait(5)
+            assert pool.submit(c.get,'/api/client-profile').result(timeout=3).status_code==200
+            assert not pending.done()
+        finally:
+            release.set()
+        assert pending.result(timeout=5).status_code==200
 
 
 def test_print_report_escapes_record_titles_notes_and_has_no_remote_resources(client):

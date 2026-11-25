@@ -34,7 +34,7 @@ export const fmt = {
   },
   date: (v?: string | null) => (v ? dateFmt.format(toDate(v)) : '—'),
   dateLong: (v?: string | Date | null) => (v ? dateLong.format(toDate(v)) : '—'),
-  dateTime: (v?: string | null) => (v ? dateTimeFmt.format(toDate(v)) : '—'),
+  dateTime: (v?: string | null) => (v ? (/^\d{4}-\d{2}-\d{2}$/.test(v) ? dateFmt : dateTimeFmt).format(toDate(v)) : '—'),
   time: (v?: string | number | Date | null) => (v ? timeFmt.format(toDate(v)) : '—'),
   num: (v?: number | string | null) => (v === null || v === undefined || v === '' ? '—' : numFmt.format(Number(v))),
   money: (v?: number | string | null, cur = 'TRY') => {

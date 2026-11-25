@@ -8,7 +8,7 @@ import pytest
 from payables_system2.protocol import digest
 import procurement_desktop.app as app_module
 from procurement_legal.corpus import Corpus
-from procurement_rag import policy, rationales, rationales_v2, retrieval_v2
+from procurement_rag import policy, rationales, rationales_v2, rationales_v3, retrieval_v2
 from procurement_rag.retrieval import RetrievalRequest
 from research_tools.evaluate_retrieval_challenge import load_inputs, requests_for
 from research_tools.retrieval_normalization_candidate import retrieve as candidate
@@ -67,14 +67,14 @@ def test_v2_policy_rejects_rehashed_normalization_changes():
     with pytest.raises(ValueError,match='rag_packet'):policy.validate_bundle(bundle,base,corpus)
 
 
-def test_api_defaults_to_v2_and_saves_both_receipt_types(tmp_path,monkeypatch):
+def test_api_defaults_to_current_policy_and_saves_both_receipt_types(tmp_path,monkeypatch):
     monkeypatch.setattr(app_module,'local_model_client',FakeClient)
     with TestClient(app_module.create_app(folder=tmp_path)) as c:
         initial=c.post('/api/procurement-legal/review',json=body()).json()
         response=c.post('/api/operator/rag-rationales',json={'session_id':initial['review_session_id'],'expected_analysis_sha256':initial['analysis_sha256'],'finding_id':initial['findings'][0]['id']})
         assert response.status_code==200,response.text
-        value=response.json();assert value['rag_rationales']['version']==rationales_v2.VERSION
-        saved=c.post('/api/operator/cases',json={'session_id':value['review_session_id'],'expected_analysis_sha256':value['analysis_sha256'],'expected_rag_rationales_sha256':value['rag_rationales']['bundle_sha256'],'title':'SYNTHETIC v2 RAG'})
+        value=response.json();assert value['rag_rationales']['version']==rationales_v3.VERSION
+        saved=c.post('/api/operator/cases',json={'session_id':value['review_session_id'],'expected_analysis_sha256':value['analysis_sha256'],'expected_rag_rationales_sha256':value['rag_rationales']['bundle_sha256'],'title':'SYNTHETIC current RAG'})
         assert saved.status_code==200,saved.text
         case=saved.json()['case'];assert c.get('/api/operator/cases/'+case['id']).json()['snapshot']==case['snapshot']
         assert c.get('/api/operator/cases/'+case['id']+'/report').status_code==200

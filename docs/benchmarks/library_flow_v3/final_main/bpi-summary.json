@@ -1,0 +1,98 @@
+{
+  "scope": "full_source",
+  "input_sha256": "af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7",
+  "engine_sha256": "f02480a5358b4cfe4e64ac1f1d05a2387f0372e391a635a6fdcfec4cbd57800b",
+  "input_hash_domain": "original_uncompressed_xes_bytes",
+  "analysis_hash_excludes": [
+    "analysis_sha256",
+    "executed_at",
+    "duration_seconds",
+    "run_id"
+  ],
+  "counts": {
+    "cases": 251734,
+    "events": 1595923,
+    "purchase_documents": 76349,
+    "candidates": 79,
+    "no_signal": 210125,
+    "excluded": 41530,
+    "findings": 79
+  },
+  "controls": [
+    {
+      "id": "clear_without_receipt",
+      "title": "Mal kabul kaydı olmadan fatura kapatma",
+      "expected": "Mal kabul gereken akışta, kapatma öncesinde mal kabul kaydı beklenir.",
+      "evaluated": 157578,
+      "flagged": 51
+    },
+    {
+      "id": "clear_before_receipt",
+      "title": "Mal kabulden önce fatura kapatma",
+      "expected": "İlk mal kabul zamanı, ilk fatura kapatma zamanından sonra olmamalı.",
+      "evaluated": 157527,
+      "flagged": 14
+    },
+    {
+      "id": "clear_without_invoice",
+      "title": "Fatura giriş kaydı olmadan kapatma",
+      "expected": "Konsinye dışındaki akışta fatura kapatma için fatura giriş kaydı beklenir.",
+      "evaluated": 157867,
+      "flagged": 3
+    },
+    {
+      "id": "clear_before_invoice",
+      "title": "Fatura girişinden önce kapatma",
+      "expected": "İlk fatura giriş zamanı, ilk kapatma zamanından sonra olmamalı.",
+      "evaluated": 157864,
+      "flagged": 11
+    },
+    {
+      "id": "invoice_before_receipt",
+      "title": "GR tabanlı akışta erken fatura girişi",
+      "expected": "Yalnız invoice-after-GR akışında ilk mal kabul, ilk fatura girişinden sonra olmamalı.",
+      "evaluated": 8828,
+      "flagged": 0
+    },
+    {
+      "id": "consignment_invoice",
+      "title": "Konsinye kaleminde fatura olayı",
+      "expected": "Konsinye kaleminde sipariş düzeyinde fatura giriş veya kapatma olayı beklenmez.",
+      "evaluated": 12785,
+      "flagged": 0
+    }
+  ],
+  "displayed_counts": {
+    "no_signal": 12,
+    "excluded": 12,
+    "review_candidate": 79
+  },
+  "provenance": {
+    "name": "BPI Challenge 2019",
+    "citation": "van Dongen, B.F. (2019). BPI Challenge 2019. 4TU.ResearchData.",
+    "source_url": "https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+    "description_url": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/",
+    "license": "CC BY 4.0",
+    "source_sha256": "af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7",
+    "source_cases": 251734,
+    "source_events": 1595923,
+    "kind": "real_public",
+    "labels_available": false,
+    "selection": "Özgün XES içindeki bütün kalemler ve bütün olaylar tarandı; örneklem kullanılmadı.",
+    "transformations": "Olay adı, zamanı, kaynağı ve sıra numarası korunur. Her adayın bütün olayları rapora alınır. İşaretsiz ve kapsam dışı kalemlerden kaynak sırasıyla ilk 12 örnek gösterilir."
+  },
+  "method": "Altı deterministik süreç kontrolü, özgün XES olaylarından bu çalıştırmada hesaplandı.",
+  "limitations": [
+    "İnceleme adayları doğrulanmış hata, hile veya mevzuat ihlali değildir.",
+    "Uzman etiketi yok; precision/recall ve hukuki doğruluk ölçülmez.",
+    "Bu ekranda öğrenilmiş model veya LLM kullanılmaz; gerekçeler olay ve hesaplardan üretilir.",
+    "İptal/değişiklik içeren veya başlangıcı eksik kalemler kapsam dışında tutulur.",
+    "Olay sırası kontrolü, tutar mutabakatı veya belge düzeyinde eşleştirme yapmaz."
+  ],
+  "legal_violation_confirmed": false,
+  "fraud_confirmed": false,
+  "analysis_sha256": "4547c46bbf2652c351a6ee02cfb3cfb44017e6c6edd06c2e34b1ebe487d73efb",
+  "executed_at": "2026-11-10T15:53:04.560558+00:00",
+  "duration_seconds": 53.528,
+  "run_id": "c4305798-f213-4bd7-b139-ed309651db1a"
+}

@@ -1,0 +1,1552 @@
+{
+  "checks": [
+    "All installed source packets analyzed live; group-held-out models, exact source counts and independently reproducible hashes",
+    "New OCEL and NAO records, source event IDs, scoped legal abstention, real Turkish retrieval and native historical process ML",
+    "Real local model requests/responses and admitted legal-source selections are retained per source; no fabricated generation",
+    "Reload restores actual model receipt; source/export downloads, 320/390/768/1440 layouts and dark theme pass"
+  ],
+  "source_packets": 17,
+  "source_families": 11,
+  "analyzed_packets": 14,
+  "datasets": [
+    {
+      "dataset_id": "synb2b",
+      "input_sha256": "56349567b1c8c7481816c960feee87d310dbfd3e0d29d41918eb61e12739f872",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 100000,
+        "source_records": 100000,
+        "no_signal": 98955,
+        "review_candidate": 1045,
+        "origin:machine_learning": 1045
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "log_abs:amount",
+          "missing:amount",
+          "log_abs:payment_terms_days",
+          "missing:payment_terms_days",
+          "log_abs:supplier_age_days",
+          "missing:supplier_age_days",
+          "event_count",
+          "activity_count",
+          "repeat_count",
+          "duration_days",
+          "max_wait_days",
+          "training_frequency:supplier_category",
+          "training_frequency:buyer_country"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 63077,
+          "calibration": 17811,
+          "evaluation": 19112
+        },
+        "group_counts": {
+          "train": 781,
+          "calibration": 223,
+          "evaluation": 246
+        },
+        "scored_cases": 19112,
+        "train_used": 20000,
+        "calibration_used": 10000,
+        "threshold": "0.580798571642",
+        "train_groups_used": 781,
+        "calibration_groups_used": 223,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "331a52e9117d0f3398e7e873611c5a13f6de6a1eea56d5ec4b00b1bde45cdb57",
+        "training_medians": [
+          "8.15874238405",
+          "0",
+          "3.43398720449",
+          "0",
+          "5.28935229984",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0.12825",
+          "0.12885"
+        ],
+        "raw_training_baselines": {
+          "amount": {
+            "median": "3492.79",
+            "p05": "779.7935",
+            "p95": "16675.3305",
+            "observations": 20000
+          },
+          "payment_terms_days": {
+            "median": "30",
+            "p05": "15",
+            "p95": "60",
+            "observations": 20000
+          },
+          "supplier_age_days": {
+            "median": "197.215",
+            "p05": "9.817",
+            "p95": "420.274",
+            "observations": 20000
+          }
+        }
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "not_applicable",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "described_only",
+          "calibrated_edges": 0,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false,
+          "reason": "Olaylar var; karşılaştırılabilir ayrı geçmiş geçişleri yetersiz."
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": {
+        "labeled_scored_cases": 19112,
+        "unknown_labels_excluded": 0,
+        "tp": 73,
+        "fp": 972,
+        "tn": 17842,
+        "fn": 225,
+        "precision": "0.0698564593301",
+        "recall": "0.244966442953",
+        "scope": "exploratory_source_group_holdout",
+        "independent_blind_test": false,
+        "turkish_legal_accuracy": null
+      },
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "f96b24ee97411053de5a7e1192cc642e9016e97791f318462a6201757cf9c171"
+    },
+    {
+      "dataset_id": "finrca",
+      "input_sha256": "aca60cf9ad1edbef90b5ebef70a3c63a8f0985d291732258d58566823a54c45d",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 8147,
+        "source_records": 63259,
+        "no_signal": 7999,
+        "review_candidate": 148,
+        "origin:machine_learning": 95,
+        "origin:process_mining": 91
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "log_abs:invoice_total",
+          "missing:invoice_total",
+          "log_abs:subtotal",
+          "missing:subtotal",
+          "log_abs:tax",
+          "missing:tax",
+          "log_abs:shipping",
+          "missing:shipping",
+          "event_count",
+          "activity_count",
+          "repeat_count",
+          "duration_days",
+          "max_wait_days",
+          "training_frequency:currency"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 4896,
+          "calibration": 1588,
+          "evaluation": 1663
+        },
+        "group_counts": {
+          "train": 4864,
+          "calibration": 1575,
+          "evaluation": 1644
+        },
+        "scored_cases": 1663,
+        "train_used": 4896,
+        "calibration_used": 1588,
+        "threshold": "0.565470382931",
+        "train_groups_used": 4864,
+        "calibration_groups_used": 1575,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "f0a0a2b5a5fb2e5de9dcbd9053d297b7b500e572a4676ea12c986be0b9ac981d",
+        "training_medians": [
+          "8.37415849078",
+          "0",
+          "8.31542209613",
+          "0",
+          "5.3304456803",
+          "0",
+          "0",
+          "0",
+          "5",
+          "4",
+          "0",
+          "33",
+          "26",
+          "0.783905228758"
+        ],
+        "raw_training_baselines": {
+          "invoice_total": {
+            "median": "4332.62",
+            "p05": "803.94",
+            "p95": "19154.5575",
+            "observations": 4896
+          },
+          "subtotal": {
+            "median": "4085.41",
+            "p05": "759.375",
+            "p95": "17890.265",
+            "observations": 4896
+          },
+          "tax": {
+            "median": "205.53",
+            "p05": "0",
+            "p95": "1296.505",
+            "observations": 4896
+          },
+          "shipping": {
+            "median": "0",
+            "p05": "0",
+            "p95": "32.8875",
+            "observations": 4896
+          }
+        }
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "completed",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "evaluated",
+          "calibrated_edges": 20,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "e34c36a4a68ef7016c680a13f9470af768350fd19a4c7c8fc95b7deee1a59cfc"
+    },
+    {
+      "dataset_id": "sap_accounting",
+      "input_sha256": "6af16a9b0cbf544ae452aa65b927c01db65cfdd3b3f1aa021ffbe4bec87466b1",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 48160,
+        "source_records": 48160,
+        "no_signal": 47664,
+        "review_candidate": 496,
+        "origin:machine_learning": 496
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "log_abs:DMBTR",
+          "missing:DMBTR",
+          "log_abs:WRBTR",
+          "missing:WRBTR",
+          "event_count",
+          "activity_count",
+          "repeat_count",
+          "duration_days",
+          "max_wait_days",
+          "training_frequency:WAERS",
+          "training_frequency:BLART",
+          "training_frequency:KOART"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 29108,
+          "calibration": 9423,
+          "evaluation": 9629
+        },
+        "group_counts": {
+          "train": 10323,
+          "calibration": 3370,
+          "evaluation": 3407
+        },
+        "scored_cases": 9629,
+        "train_used": 20000,
+        "calibration_used": 9423,
+        "threshold": "0.588588221299",
+        "train_groups_used": 9597,
+        "calibration_groups_used": 3370,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "4eaf59870dbdbfeaaa1a000b3658e09b0884e8cc3e6aee38cde673f70d3eb04c",
+        "training_medians": [
+          "13.3762059622",
+          "0",
+          "13.3762059622",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0.23135",
+          "0.6031"
+        ],
+        "raw_training_baselines": {
+          "DMBTR": {
+            "median": "644483.46",
+            "p05": "3773.064",
+            "p95": "7012488",
+            "observations": 19552
+          },
+          "WRBTR": {
+            "median": "644483.46",
+            "p05": "3773.064",
+            "p95": "7012488",
+            "observations": 19552
+          }
+        }
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "not_applicable",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "described_only",
+          "calibrated_edges": 0,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false,
+          "reason": "Olaylar var; karşılaştırılabilir ayrı geçmiş geçişleri yetersiz."
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": {
+        "labeled_scored_cases": 9629,
+        "unknown_labels_excluded": 0,
+        "tp": 28,
+        "fp": 468,
+        "tn": 8456,
+        "fn": 677,
+        "precision": "0.0564516129032",
+        "recall": "0.0397163120567",
+        "scope": "exploratory_source_group_holdout",
+        "independent_blind_test": false,
+        "turkish_legal_accuracy": null
+      },
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "00f0c983780c7229ab9fba1ebd818c383ec92e0cce2464cfef0029888adfbec8"
+    },
+    {
+      "dataset_id": "sap_changes",
+      "input_sha256": "8ed8880280100dd8aae54e583dda41972e7668524afaae4b73348ee6c40df868",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 50320,
+        "source_records": 50320,
+        "no_signal": 49280,
+        "review_candidate": 1040,
+        "origin:machine_learning": 1040
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "event_count",
+          "activity_count",
+          "repeat_count",
+          "duration_days",
+          "max_wait_days",
+          "training_frequency:TCODE",
+          "training_frequency:TABNAME",
+          "training_frequency:FNAME",
+          "training_frequency:CHNGIND"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 29903,
+          "calibration": 10113,
+          "evaluation": 10304
+        },
+        "group_counts": {
+          "train": 10075,
+          "calibration": 3366,
+          "evaluation": 3317
+        },
+        "scored_cases": 10304,
+        "train_used": 20000,
+        "calibration_used": 10000,
+        "threshold": "0.601552045054",
+        "train_groups_used": 8582,
+        "calibration_groups_used": 3351,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "c4578ebffca6134bf4aca676d68527a30c57979517d7beefa6bb35fc6ab82cb8",
+        "training_medians": [
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0.2979",
+          "0.096",
+          "0.5198",
+          "0.5198"
+        ],
+        "raw_training_baselines": {}
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "not_applicable",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "described_only",
+          "calibrated_edges": 0,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false,
+          "reason": "Olaylar var; karşılaştırılabilir ayrı geçmiş geçişleri yetersiz."
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": {
+        "labeled_scored_cases": 10304,
+        "unknown_labels_excluded": 0,
+        "tp": 475,
+        "fp": 565,
+        "tn": 8855,
+        "fn": 409,
+        "precision": "0.456730769231",
+        "recall": "0.537330316742",
+        "scope": "exploratory_source_group_holdout",
+        "independent_blind_test": false,
+        "turkish_legal_accuracy": null
+      },
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "85d365eda24d22481f36e314e93a7752a30e9aa1b3e2b12b34ada39a07da065a"
+    },
+    {
+      "dataset_id": "contracts_finder",
+      "input_sha256": "15647016de003366ba17560c8cc721dda763c5cd662497e1ec2baa73345c4c69",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 3715,
+        "source_records": 3715,
+        "no_signal": 3644,
+        "review_candidate": 71,
+        "origin:machine_learning": 59,
+        "origin:process_mining": 49
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "log_abs:amount",
+          "missing:amount",
+          "log_abs:supplier_count",
+          "missing:supplier_count",
+          "event_count",
+          "activity_count",
+          "repeat_count",
+          "duration_days",
+          "max_wait_days",
+          "training_frequency:currency"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 2225,
+          "calibration": 740,
+          "evaluation": 750
+        },
+        "group_counts": {
+          "train": 2169,
+          "calibration": 718,
+          "evaluation": 721
+        },
+        "scored_cases": 750,
+        "train_used": 2225,
+        "calibration_used": 740,
+        "threshold": "0.569656932421",
+        "train_groups_used": 2169,
+        "calibration_groups_used": 718,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "306b87ff1519eba663b2ad26a746bca3b3b145c058769cbf5f37d42ca87e3516",
+        "training_medians": [
+          "11.3486166994",
+          "0",
+          "0.69314718056",
+          "0",
+          "2",
+          "2",
+          "0",
+          "24",
+          "24",
+          "1"
+        ],
+        "raw_training_baselines": {
+          "amount": {
+            "median": "84847",
+            "p05": "5757.92",
+            "p95": "9927377.6",
+            "observations": 2225
+          },
+          "supplier_count": {
+            "median": "1",
+            "p05": "1",
+            "p95": "1",
+            "observations": 2225
+          }
+        }
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "not_applicable",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "evaluated",
+          "calibrated_edges": 1,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "dcb7e9eead89aedc7ac7b2dbc9efa2e620e8b19014f33c6ae82fd3e988b8f357"
+    },
+    {
+      "dataset_id": "eu_cartels",
+      "input_sha256": "a8b142da4f4291de92cbd086b5d75faf660ed222bfc9773fd672ab8ad733073a",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 18807,
+        "source_records": 18807,
+        "no_signal": 16448,
+        "review_candidate": 2359,
+        "origin:machine_learning": 2359
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "log_abs:lot_bidscount",
+          "missing:lot_bidscount",
+          "log_abs:bid_price",
+          "missing:bid_price",
+          "log_abs:lot_estimatedprice",
+          "missing:lot_estimatedprice",
+          "log_abs:tender_estimatedprice",
+          "missing:tender_estimatedprice",
+          "log_abs:tender_finalprice",
+          "missing:tender_finalprice",
+          "training_frequency:country"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 13704,
+          "calibration": 1793,
+          "evaluation": 3310
+        },
+        "group_counts": {
+          "train": 6,
+          "calibration": 3,
+          "evaluation": 2
+        },
+        "scored_cases": 3310,
+        "train_used": 13704,
+        "calibration_used": 1793,
+        "threshold": "0.516618576466",
+        "train_groups_used": 6,
+        "calibration_groups_used": 3,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "5c746991bf4985642e17583b77bf25099f0bb22056934f4bafb6b5c6adec358a",
+        "training_medians": [
+          "1.60943791243",
+          "0",
+          "12.7568350721",
+          "0",
+          "17.3632690935",
+          "1",
+          "13.6170608388",
+          "1",
+          "13.7319006621",
+          "1",
+          "0.573555166375"
+        ],
+        "raw_training_baselines": {
+          "lot_bidscount": {
+            "median": "4",
+            "p05": "1",
+            "p95": "23",
+            "observations": 10286
+          },
+          "bid_price": {
+            "median": "346914",
+            "p05": "4800",
+            "p95": "58809837",
+            "observations": 9395
+          },
+          "lot_estimatedprice": {
+            "median": "34735382.5",
+            "p05": "14229",
+            "p95": "621718421.2",
+            "observations": 902
+          },
+          "tender_estimatedprice": {
+            "median": "820000",
+            "p05": "26415.5",
+            "p95": "22335245.5",
+            "observations": 6220
+          },
+          "tender_finalprice": {
+            "median": "919789",
+            "p05": "69935",
+            "p95": "25635859",
+            "observations": 6717
+          }
+        }
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "not_applicable",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "not_applicable",
+          "calibrated_edges": 0,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false,
+          "reason": "Kaynakta doğrulanmış takvim olayları yok."
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": {
+        "labeled_scored_cases": 3310,
+        "unknown_labels_excluded": 0,
+        "tp": 356,
+        "fp": 2003,
+        "tn": 779,
+        "fn": 172,
+        "precision": "0.150911403137",
+        "recall": "0.674242424242",
+        "scope": "exploratory_source_group_holdout",
+        "independent_blind_test": false,
+        "turkish_legal_accuracy": null
+      },
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "7155f8d206a8a455a86839cdf2e3f069cc4cb9dfbdc09b83353b68b74414bfe8"
+    },
+    {
+      "dataset_id": "tr_procurement",
+      "input_sha256": "dd01b50ab054250ac36a314ccc953f5c1786246c3477a8a9f8b5d1478ee10f68",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 1016,
+        "source_records": 6680,
+        "review_candidate": 344,
+        "origin:rule": 960,
+        "insufficient_evidence": 300,
+        "no_signal": 372
+      },
+      "model": {
+        "state": "insufficient_reference",
+        "method": "isolation_forest_with_held_out_calibration",
+        "detail": {
+          "method": "isolation_forest_with_held_out_calibration",
+          "status": "not_requested",
+          "models": [],
+          "scores": [],
+          "reference_processes": 0,
+          "purged_processes": [],
+          "review_quantile": "0.95",
+          "real_accuracy": null
+        },
+        "labels_used_for_training": false,
+        "train_used": 0,
+        "calibration_used": 0,
+        "scored_cases": 0,
+        "score_unit": "process"
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "completed",
+          "reason": "Mevcut kapsam motoru."
+        },
+        "ml": {
+          "state": "insufficient_reference",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "evaluated",
+          "precision": "calendar_day_partial_order",
+          "processes": 1
+        },
+        "rag": {
+          "state": "available_on_selected_case",
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "999af22b542880d06432fc3d037bc6fb6010a43bd7f4084b4f67e0b68ab4f1a5"
+    },
+    {
+      "dataset_id": "tr_process",
+      "input_sha256": "8bdd60480e562e19b2641ce498690dc4985ff92ff8f08c782614364dadad036e",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 1,
+        "source_records": 25,
+        "review_candidate": 1,
+        "origin:workflow_rule": 1,
+        "origin:process_mining": 1,
+        "origin:machine_learning": 1
+      },
+      "model": {
+        "state": "native_historical_model",
+        "method": "isolation_forest_with_held_out_calibration",
+        "detail": {
+          "method": "isolation_forest_with_held_out_calibration",
+          "status": "evaluated",
+          "models": [
+            {
+              "cohort": [
+                "SYNTHETIC-HOSPITAL",
+                "open",
+                "TRY"
+              ],
+              "train_process_ids": [
+                "process:TRAIN-00",
+                "process:TRAIN-01",
+                "process:TRAIN-02",
+                "process:TRAIN-03",
+                "process:TRAIN-04",
+                "process:TRAIN-05",
+                "process:TRAIN-06",
+                "process:TRAIN-07",
+                "process:TRAIN-08",
+                "process:TRAIN-09",
+                "process:TRAIN-10",
+                "process:TRAIN-11",
+                "process:TRAIN-12",
+                "process:TRAIN-13",
+                "process:TRAIN-14",
+                "process:TRAIN-15",
+                "process:TRAIN-16",
+                "process:TRAIN-17",
+                "process:TRAIN-18",
+                "process:TRAIN-19",
+                "process:TRAIN-20",
+                "process:TRAIN-21",
+                "process:TRAIN-22",
+                "process:TRAIN-23",
+                "process:TRAIN-24",
+                "process:TRAIN-25",
+                "process:TRAIN-26",
+                "process:TRAIN-27",
+                "process:TRAIN-28",
+                "process:TRAIN-29"
+              ],
+              "calibration_process_ids": [
+                "process:CAL-00",
+                "process:CAL-01",
+                "process:CAL-02",
+                "process:CAL-03",
+                "process:CAL-04",
+                "process:CAL-05",
+                "process:CAL-06",
+                "process:CAL-07",
+                "process:CAL-08",
+                "process:CAL-09",
+                "process:CAL-10",
+                "process:CAL-11",
+                "process:CAL-12",
+                "process:CAL-13",
+                "process:CAL-14",
+                "process:CAL-15",
+                "process:CAL-16",
+                "process:CAL-17",
+                "process:CAL-18",
+                "process:CAL-19"
+              ],
+              "parameters": {
+                "n_estimators": 64,
+                "max_samples": "auto",
+                "contamination": "auto",
+                "random_state": 2209,
+                "n_jobs": 1
+              },
+              "feature_names": [
+                "duration_days",
+                "order_to_invoice_days",
+                "order_to_acceptance_days",
+                "order_to_settlement_days",
+                "acceptance_to_settlement_days",
+                "invoice_count",
+                "acceptance_count",
+                "settlement_count",
+                "has_acceptance",
+                "repeat_count",
+                "tied_day_count"
+              ],
+              "threshold": "0.570188620203",
+              "tree_sha256": "5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620",
+              "state": "fitted",
+              "minimum_train": 20,
+              "minimum_calibration": 10,
+              "calibration_scores": [
+                "0.567086425017",
+                "0.536002165556",
+                "0.570188620203",
+                "0.570188620203",
+                "0.535028331071",
+                "0.569152674124",
+                "0.567086425017",
+                "0.536002165556",
+                "0.570188620203",
+                "0.570188620203",
+                "0.535028331071",
+                "0.569152674124",
+                "0.567086425017",
+                "0.536002165556",
+                "0.570188620203",
+                "0.570188620203",
+                "0.535028331071",
+                "0.569152674124",
+                "0.567086425017",
+                "0.536002165556"
+              ],
+              "training_matrix_sha256": "62bd75a314db93856fda9fe3daa47411e6c008201b8dc52f9c940c1c30aa23c1",
+              "calibration_matrix_sha256": "c974bb4e959b3eba332fac21588eba42ad0deb8ac510a1aeb202ecd7e28f6aad"
+            }
+          ],
+          "scores": [
+            {
+              "process_id": "process:CURRENT-ORDINARY",
+              "score": "0.535028331071",
+              "threshold": "0.570188620203",
+              "flag": false,
+              "model_tree_sha256": "5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620",
+              "features": {
+                "duration_days": 5,
+                "order_to_invoice_days": 3,
+                "order_to_acceptance_days": 1,
+                "order_to_settlement_days": 5,
+                "acceptance_to_settlement_days": 4,
+                "invoice_count": 1,
+                "acceptance_count": 1,
+                "settlement_count": 1,
+                "has_acceptance": 1,
+                "repeat_count": 0,
+                "tied_day_count": 0
+              }
+            },
+            {
+              "process_id": "process:CURRENT-SLOW-REPEAT",
+              "score": "0.573307785668",
+              "threshold": "0.570188620203",
+              "flag": true,
+              "model_tree_sha256": "5af6729b7df4be7e373df364dfef89a0bf9e465f14ed33c3ecd3a2e14049e620",
+              "features": {
+                "duration_days": 24,
+                "order_to_invoice_days": 22,
+                "order_to_acceptance_days": 1,
+                "order_to_settlement_days": 24,
+                "acceptance_to_settlement_days": 22,
+                "invoice_count": 5,
+                "acceptance_count": 5,
+                "settlement_count": 10,
+                "has_acceptance": 1,
+                "repeat_count": 17,
+                "tied_day_count": 4
+              }
+            }
+          ],
+          "reference_processes": 50,
+          "purged_processes": [],
+          "review_quantile": "0.95",
+          "real_accuracy": null,
+          "unlinked_reference_record_ids": [],
+          "runtime_versions": {
+            "scikit-learn": "1.9.1",
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "joblib": "1.6.0",
+            "threadpoolctl": "3.7.0"
+          }
+        },
+        "labels_used_for_training": false,
+        "train_used": 30,
+        "calibration_used": 20,
+        "scored_cases": 2,
+        "score_unit": "process"
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "completed",
+          "reason": "Mevcut kapsam motoru."
+        },
+        "ml": {
+          "state": "native_historical_model",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "evaluated",
+          "precision": "calendar_day_partial_order",
+          "processes": 2
+        },
+        "rag": {
+          "state": "available_on_selected_case",
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "41242d36018407bf457e967f37080ca182c763d515be99da18bb2923ca83f7cc"
+    },
+    {
+      "dataset_id": "tr_tender",
+      "input_sha256": "8bcfead86835a12f7164ef9ecbba7267c1fa78aadb8466bb1f02b472c77dedac",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 12,
+        "source_records": 12,
+        "review_candidate": 10,
+        "origin:rule": 11,
+        "insufficient_evidence": 1,
+        "no_signal": 1
+      },
+      "model": {
+        "state": "native_process_only",
+        "labels_used_for_training": false
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "completed",
+          "reason": "Mevcut kapsam motoru."
+        },
+        "ml": {
+          "state": "native_process_only",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "not_applicable",
+          "reason": "Bu modülde bağlı ERP olay akışı bulunmuyor; tarih/finansal kuralları ayrı uygulanır."
+        },
+        "rag": {
+          "state": "available_on_selected_case",
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır."
+        },
+        "llm": {
+          "state": "executed_for_selected_case",
+          "calls": 1,
+          "accepted": 1,
+          "reason": "1 gerçek model çağrısı; 1 kanıt seçimi kabulü. Bütün veri setinin LLM değerlendirmesi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "a1f22928c2bf59d88e36ac700ae41b68b31a50ab0197409bf76525e4269ba1c5"
+    },
+    {
+      "dataset_id": "tr_contract",
+      "input_sha256": "e29840bbac18aabeb3b6a48e1dc1582f1e97c67c9970d08486620719c05234f0",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 12,
+        "source_records": 12,
+        "review_candidate": 12,
+        "origin:rule": 19
+      },
+      "model": {
+        "state": "native_process_only",
+        "labels_used_for_training": false
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "completed",
+          "reason": "Mevcut kapsam motoru."
+        },
+        "ml": {
+          "state": "native_process_only",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "not_applicable",
+          "reason": "Bu modülde bağlı ERP olay akışı bulunmuyor; tarih/finansal kuralları ayrı uygulanır."
+        },
+        "rag": {
+          "state": "available_on_selected_case",
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "c02e1823f25f53ff5787361bd14ec979d9f3cd96e444f4a8a07e374fe41c35fc"
+    },
+    {
+      "dataset_id": "tr_payment",
+      "input_sha256": "bcfa6b28f62e471a6748342a1058cf67ecc37ce87f9741d5fefa7255349f37fb",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 4,
+        "source_records": 25,
+        "review_candidate": 2,
+        "origin:rule": 13,
+        "no_signal": 1,
+        "insufficient_evidence": 1
+      },
+      "model": {
+        "state": "native_process_only",
+        "labels_used_for_training": false
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "completed",
+          "reason": "Mevcut kapsam motoru."
+        },
+        "ml": {
+          "state": "native_process_only",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "not_applicable",
+          "reason": "Bu modülde bağlı ERP olay akışı bulunmuyor; tarih/finansal kuralları ayrı uygulanır."
+        },
+        "rag": {
+          "state": "available_on_selected_case",
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "e8ad5ee84933b53fe3bc7307b13d3c023afa44ebd921983c9725ab4e93dad657"
+    },
+    {
+      "dataset_id": "tr_budget",
+      "input_sha256": "09ddcf606ebb16ce41ca9d47e6afe736590b150045012669b3d706f37b54dd1c",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 12,
+        "source_records": 12,
+        "no_signal": 5,
+        "review_candidate": 1,
+        "origin:rule": 32,
+        "insufficient_evidence": 6
+      },
+      "model": {
+        "state": "native_process_only",
+        "labels_used_for_training": false
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "completed",
+          "reason": "Mevcut kapsam motoru."
+        },
+        "ml": {
+          "state": "native_process_only",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "not_applicable",
+          "reason": "Bu modülde bağlı ERP olay akışı bulunmuyor; tarih/finansal kuralları ayrı uygulanır."
+        },
+        "rag": {
+          "state": "available_on_selected_case",
+          "reason": "Kurum/işlem/tarih kapısı seçili kayıtta yeniden uygulanır."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "c187f993e2195055df021474d4324a884acc54f43b1302b608bcf5e64ff2198d"
+    },
+    {
+      "dataset_id": "ocel_p2p",
+      "input_sha256": "5aab9a90382465bda7c3f7152faad6e9f434f23a70ad8052035245e2e8bb3762",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 16245,
+        "source_records": 67706,
+        "no_signal": 16093,
+        "review_candidate": 152,
+        "origin:machine_learning": 152,
+        "origin:process_mining": 20
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "log_abs:order_line_count",
+          "missing:order_line_count",
+          "event_count",
+          "activity_count",
+          "repeat_count",
+          "duration_days",
+          "max_wait_days"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 9691,
+          "calibration": 3249,
+          "evaluation": 3305
+        },
+        "group_counts": {
+          "train": 9675,
+          "calibration": 3248,
+          "evaluation": 3297
+        },
+        "scored_cases": 3305,
+        "train_used": 9691,
+        "calibration_used": 3249,
+        "threshold": "0.590476827657",
+        "train_groups_used": 9675,
+        "calibration_groups_used": 3248,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "15b647a4089237d59141f7f66b0dd4aa2e47bd2f6eede09cfd7f3c1c5d6f33d7",
+        "training_medians": [
+          "0.69314718056",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "raw_training_baselines": {
+          "order_line_count": {
+            "median": "1",
+            "p05": "1",
+            "p95": "4",
+            "observations": 9691
+          }
+        }
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "not_applicable",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "evaluated",
+          "calibrated_edges": 1,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "a73493c1200730f922740197f7b9b4d49a0be0dc83dfcac81c82b4cb8c0be084"
+    },
+    {
+      "dataset_id": "nao_payments",
+      "input_sha256": "25a266c34ec6c86a0136cf62c07ee91cec263f7aceb8ad5aab4feb2d2e96178e",
+      "engine_sha256": "bb30a75d06997f899086e2f2cc3a7503d6238acc620a8781e0bd8cfe4671667c",
+      "counts": {
+        "cases": 531,
+        "source_records": 531,
+        "review_candidate": 4,
+        "origin:machine_learning": 4,
+        "no_signal": 527
+      },
+      "model": {
+        "state": "trained",
+        "method": "IsolationForest",
+        "parameters": {
+          "n_estimators": 96,
+          "max_samples": 256,
+          "random_state": 2209,
+          "n_jobs": 1,
+          "contamination": "auto"
+        },
+        "split": "source_group_hash_60_20_20",
+        "temporal_generalization_measured": false,
+        "labels_used_for_training": false,
+        "labels_used_for_threshold": false,
+        "feature_names": [
+          "log_abs:net_amount",
+          "missing:net_amount",
+          "event_count",
+          "activity_count",
+          "repeat_count",
+          "duration_days",
+          "max_wait_days",
+          "training_frequency:account",
+          "training_frequency:cost_centre"
+        ],
+        "source_group_overlap": 0,
+        "cross_dataset_holdout_verified": false,
+        "split_counts": {
+          "train": 328,
+          "calibration": 105,
+          "evaluation": 98
+        },
+        "group_counts": {
+          "train": 310,
+          "calibration": 101,
+          "evaluation": 91
+        },
+        "scored_cases": 98,
+        "train_used": 328,
+        "calibration_used": 105,
+        "threshold": "0.596730792048",
+        "train_groups_used": 310,
+        "calibration_groups_used": 101,
+        "training_selection": "case_id_hash_bounded_reference",
+        "tree_sha256": "15562be8509a1fcd3123ef2670badeedf6f21d1edc92ad8d84419d6036f46cad",
+        "training_medians": [
+          "8.5669087007",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0.0701219512195",
+          "0.503048780488"
+        ],
+        "raw_training_baselines": {
+          "net_amount": {
+            "median": "5253.94",
+            "p05": "844.975",
+            "p95": "71157.95",
+            "observations": 328
+          }
+        }
+      },
+      "coverage": {
+        "preparation": {
+          "state": "completed",
+          "reason": "Kaynak kimliği, tekil kimlikler ve alan eşlemesi doğrulandı."
+        },
+        "rules": {
+          "state": "not_applicable",
+          "reason": "Yalnız kaynak alanlarıyla tanımlanabilen aritmetik kontroller."
+        },
+        "ml": {
+          "state": "trained",
+          "reason": "Etiketler model girdisi değildir; bölüm/eşik ve gerçek eğitilen model kimliği rapordadır."
+        },
+        "process": {
+          "state": "described_only",
+          "calibrated_edges": 0,
+          "precision": "calendar_day_partial_order",
+          "threshold_is_legal_deadline": false,
+          "reason": "Olaylar var; karşılaştırılabilir ayrı geçmiş geçişleri yetersiz."
+        },
+        "rag": {
+          "state": "scope_abstention",
+          "reason": "Türkiye kurum ve işlem kapsamı bu yabancı/belirsiz kaynaktan çıkarılamaz."
+        },
+        "llm": {
+          "state": "not_requested",
+          "reason": "Gerçek yerel model çağrısı seçili kayıt için ayrıca yapılır; hazır gerekçe LLM üretimi değildir."
+        }
+      },
+      "evaluation": null,
+      "limitations": [
+        "İşaretsiz kayıt normal olarak doğrulanmış değildir.",
+        "Kaynak aileleri veya aynı kaynağın bölümleri bağımsız başarı gibi toplanmaz.",
+        "Görülmüş kaynaklarda keşif kontrolüdür; bağımsız kör test veya hukuk doğruluğu değildir."
+      ],
+      "analysis_sha256": "b98a27e756e5712652e5b4cae32e48651dcf6e62ea5c811a85257a42af14d2cc"
+    }
+  ],
+  "model_calls": [
+    {
+      "dataset": "tr_tender",
+      "state": "accepted",
+      "hash": "47e1a1980aa911e06c8e043429fa4299759b4beffa2f00e497ec8933161c9ef1"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "user_records_created": 0
+}

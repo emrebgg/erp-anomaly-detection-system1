@@ -1,0 +1,942 @@
+{
+  "functional_acceptance": "passed",
+  "requirements": {
+    "record_preparation": [
+      "preparation_and_module_contracts",
+      "source-race.json",
+      "portable-source-race.json"
+    ],
+    "rules_and_ML": [
+      "meeting.json",
+      "meeting.json:separate_history_and_current_scores"
+    ],
+    "sequence_repeat_wait": [
+      "process_rule_wait_and_ML_actual_drafts",
+      "portable-meeting.json:separate_history_and_current_scores"
+    ],
+    "saved_evidence": [
+      "saved-source.json",
+      "portable-saved-source.json",
+      "source_and_portable_restart",
+      "six_source_only_exports"
+    ],
+    "scoped_RAG": [
+      "main-model-case.json:actual_scoped_RAG",
+      "source_abstention_is_preserved"
+    ],
+    "actual_LLM": [
+      "main-model-case.json:actual_selection_and_draft",
+      "portable-main-model-case.json:actual_scoped_RAG",
+      "process_rule_wait_and_ML_actual_drafts"
+    ],
+    "result_limits": [
+      "source_abstention_is_preserved",
+      "six_source_only_exports",
+      "human_evaluation"
+    ]
+  },
+  "checks": [
+    {
+      "check": "complete_current_python_suite",
+      "passed": true,
+      "modules": 107,
+      "tests": 1685
+    },
+    {
+      "check": "frontend_tests_and_build",
+      "passed": true
+    },
+    {
+      "check": "preparation_and_module_contracts",
+      "passed": true
+    },
+    {
+      "check": "source-race.json",
+      "passed": true
+    },
+    {
+      "check": "portable-source-race.json",
+      "passed": true
+    },
+    {
+      "check": "saved-source.json",
+      "passed": true
+    },
+    {
+      "check": "portable-saved-source.json",
+      "passed": true
+    },
+    {
+      "check": "meeting.json",
+      "passed": true
+    },
+    {
+      "check": "meeting.json:separate_history_and_current_scores",
+      "passed": true
+    },
+    {
+      "check": "portable-meeting.json",
+      "passed": true
+    },
+    {
+      "check": "portable-meeting.json:separate_history_and_current_scores",
+      "passed": true
+    },
+    {
+      "check": "main-model-case.json:snapshot",
+      "passed": true
+    },
+    {
+      "check": "main-model-case.json:actual_selection_and_draft",
+      "passed": true
+    },
+    {
+      "check": "main-model-case.json:actual_scoped_RAG",
+      "passed": true
+    },
+    {
+      "check": "portable-main-model-case.json:snapshot",
+      "passed": true
+    },
+    {
+      "check": "portable-main-model-case.json:actual_selection_and_draft",
+      "passed": true
+    },
+    {
+      "check": "portable-main-model-case.json:actual_scoped_RAG",
+      "passed": true
+    },
+    {
+      "check": "process_saved_snapshot",
+      "passed": true
+    },
+    {
+      "check": "process_rule_wait_and_ML_actual_drafts",
+      "passed": true
+    },
+    {
+      "check": "source_abstention_is_preserved",
+      "passed": true
+    },
+    {
+      "check": "six_source_only_exports",
+      "passed": true
+    },
+    {
+      "check": "human_evaluation",
+      "passed": true
+    },
+    {
+      "check": "source_and_portable_restart",
+      "passed": true
+    },
+    {
+      "check": "verified_exact_archive",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:payables_system2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:payables_system2/client.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:payables_system2/protocol.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/core.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/examples.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/imports.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/schemas.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_budget/sources.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/core.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/examples.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/schemas.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_contract/sources.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/app.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/batching.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_demo.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_full.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/analysis.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/bpi.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/eu_law.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/explanations.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/features.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/inspection.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/learning.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/native.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/reference.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/registry.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/dataset_library/storage.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/draft_api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/history.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/intake.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/launcher.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/model_status.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/progress.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/reasoning.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/store.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_desktop/validation.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_grounding/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_grounding/core.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_grounding/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/analysis_identity.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/committee_controls.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/committee_examples.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/corpus.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/credit_links.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/datasets.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/demonstrations.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/engine.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/evaluation.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/evaluation_release.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/examples.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/explanation.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/hospital_scenarios.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/imports.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/legal_connections.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/limits.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/line_matching.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/line_schemas.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/medical_controls.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/model_bridge.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/model_browser.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/model_inventory.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/scenarios.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/schemas.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/service.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/sources.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_legal/study.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_payment/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_payment/api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_payment/core.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_payment/examples.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_payment/report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_payment/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_payment/schemas.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_process/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_process/core.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_process/examples.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_process/learning.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_process/local_api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_process/report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_process/schemas.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/local_api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/policy.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/process_api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/process_rationales.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/process_report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/rationales.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/rationales_v2.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/retrieval.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/retrieval_v2.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_rag/service.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_reasoning/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_reasoning/core.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_reasoning/coverage.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_reasoning/draft_report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_reasoning/drafts.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_reasoning/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/api.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/core.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/examples.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/report.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/schemas.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:procurement_tender/sources.py",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/app.webmanifest",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/arrow-right-heQz8_F1.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/button-DfK4sbfe.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/CaseDetailPage-Cv5glQsU.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/caseOps-CMV7FUMS.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/CasesPage-CPRy4T7e.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/chevron-down-JkOxm5Og.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/client-C_YvIJ5e.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/ComparisonPage-BEOP43Ls.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/DatasetPage-CiAPt8ww.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/dist-DprDKu-9.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/docx-jyrVlYAZ.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/download-CHqffhpO.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/ellipsis-DP5bn5I3.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/EvaluationPage-CWFI_LEg.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/exceljs.min-DqPyZ1yt.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/external-link-BF_qSWqE.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/file-search-B0CWHeJi.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/findings-BIWOibgF.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/format-DJhLuRKM.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/FullDatasetPage-kD_JRvFb.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/git-compare-BFTm8K86.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/HelpPage-Dz7I9fuC.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/HomePage-DVLGydTO.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/index-CQEMQTae.css",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/index-DqNNmYYM.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-400-italic-u__WvvIK.woff",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-400-normal-BVbkICAY.woff",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-ext-400-italic-C9HzH3YL.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-ext-400-italic-D7-lnxEk.woff",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-ext-400-normal-C2je3j2s.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/instrument-serif-latin-ext-400-normal-CFCUzsTy.woff",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/InstrumentSerif_400Regular-BjwVvGU6.ttf",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/InstrumentSerif_400Regular_Italic-BIypviHG.ttf",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/labels-D4IAfjwJ.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/LegislationPage-Z7f6okHA.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/LibraryPage-stGX-df_.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/list-checks-n0_zJnUf.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/Manrope_400Regular-Cc1Lpbch.ttf",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/Manrope_600SemiBold-CbwaEkpN.ttf",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/Manrope_700Bold-HjFEi3z2.ttf",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/mark.svg",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/modules-B1uJuAZJ.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/pdf-Ly2z68gL.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/pdfmake-BydNlI0h.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/play-BHjDYPdM.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/PreferencesPage-33_qw3gn.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/prefs-DZBVKYIM.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/ProcessPanel-BWXa_86V.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/react-B8SKf8RM.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/react-BRrupoah.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/reviewPacket--bWrm6Pl.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/ReviewPage-jtrmkBy9.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/rolldown-runtime-COiEfhsA.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/rotate-cw-Dh7HbvTV.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/searchPdf-KyMZGuMP.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/shield-exclamation-point-fAezzFh7.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/square-CsX5_OBd.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/trash-B45EobH7.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/useMutation-jRhDN_Oj.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/assets/xlsx-C1lgcbZm.js",
+      "passed": true
+    },
+    {
+      "check": "current_bytes:web/dist/index.html",
+      "passed": true
+    },
+    {
+      "check": "current_source_equals_tested_package",
+      "passed": true,
+      "files": 193
+    },
+    {
+      "check": "explicit_local_application",
+      "passed": true
+    },
+    {
+      "check": "explicit_user_storage",
+      "passed": true
+    },
+    {
+      "check": "live_application_and_local_model",
+      "passed": true
+    },
+    {
+      "check": "retained_complete_library_analysis",
+      "passed": true
+    },
+    {
+      "check": "all_user_rows_preserved",
+      "passed": true
+    },
+    {
+      "check": "all_seven_project_scope_requirements",
+      "passed": true
+    }
+  ],
+  "independent_semantic_or_legal_validation": false,
+  "perfection_guaranteed": false,
+  "external_validation_deferral": "Explicit existing project-scope decision preserved"
+}

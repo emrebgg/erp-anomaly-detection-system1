@@ -1,0 +1,40 @@
+{
+  "python_changed_area_tests": 44,
+  "python_library_regression_tests": 35,
+  "vitest_tests": 65,
+  "lint": "passed",
+  "build": "passed",
+  "external_workers": [
+    {
+      "job_id": "9e26beb3fc104dc29a9e49a797cd981a",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "state": "timed_out",
+      "successful_review": false
+    },
+    {
+      "job_id": "bc721257718f448db13e0532b68b7305",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "state": "completed",
+      "parent_verification": "Tie finding contradicted by 2:1 fixture and passing tests; sign documented explicitly; production matrix floating point, provenance fixed at training call site; model-space dependence limitations documented. No confirmed production defect from returned suggestions."
+    }
+  ],
+  "application_acceptance": "16 packets / 306884 inputs completed; 2597 candidates inspected across five learned sources; weights/thresholds/scores/decisions unchanged against pre-inspection run; five browser sources at four widths and two actual source-model generations passed",
+  "failed_attempts": [
+    "Readiness checks started before completed run; rejected running state; no result claimed.",
+    "Actual SynB2B generation failed ConnectError because Ollama was not listening; raw failed receipt preserved.",
+    "Portable V8 browser launched before readiness; connection refused; rerun only after launcher reported ready."
+  ],
+  "portable_acceptance": "V8 8208 members verified; 118807 complete SynB2B/EU prediction/sensitivity rows and metrics identical to source; two actual model generations; four viewport widths; whole two receipts identical after V8 restart; zero new generation on reopen",
+  "source_reopen": "Whole SynB2B/EU receipts and latest BPI receipt identical after final restart; no new generation",
+  "package": "V8 8208 members verified, SHA-256 4f7cbf3cc1c6d81529f7fc7818e06094a174e55259ddcff4e7c00c9c0c165b75",
+  "actual_accepted_model_generations_this_change": 5,
+  "counts": {
+    "main_packets": 16,
+    "main_inputs": 306884,
+    "inspected_ml_candidates": 2597,
+    "portable_packets_redistributable": 14,
+    "portable_changed_source_rows_compared": 118807
+  },
+  "user_records": "3 cases / 7 events, all complete rows unchanged",
+  "final_ui_build_and_lint": "passed; final missing-input wording checked in actual source and portable browsers"
+}
