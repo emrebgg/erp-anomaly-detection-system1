@@ -1259,6 +1259,143 @@
       "redistributable": true
     },
     {
+      "id": "card_payments_real",
+      "name": "Gerçek Avrupa kart işlemleri · ULB/Worldline",
+      "family_id": "card_payments_real",
+      "kind": "real_public",
+      "source_url": "https://www.openml.org/d/1597",
+      "license": "Public (OpenML 1597 · ULB/Worldline)",
+      "input_file": "card_payments_real.json.gz",
+      "input_sha256": "d7432ac6d3adcb9a73c96c177065e08865990322ecd53be2c03010d282cd2589",
+      "cases": 100000,
+      "source_records": 100000,
+      "events": 0,
+      "numeric_fields": [
+        "Amount",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28"
+      ],
+      "categorical_fields": [],
+      "checks": [],
+      "module": null,
+      "legal_scope": "foreign",
+      "selection": "OpenML 1597 (284.807 gerçek Avrupa kart işlemi) kaynağının kronolojik ilk 100.000 işlemi (223 gerçek sahtecilik). Time özelliği modele verilmez; yalnız kronolojik eğitim/doğrulama/test ayrımı için kullanılır. Özdeş girdiler bölümler arasında ayrılır.",
+      "source_files": [
+        {
+          "path": "data/card_payments/raw/creditcard.arff",
+          "sha256": "fdaf12730dc1fc426f318b71349f24f5c5fd00aa1152940be7e7509ae3d89d2a"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": false,
+      "split_mode": "chronological",
+      "learning": {
+        "enabled": true,
+        "baseline_event_features": false
+      },
+      "label_counts": {
+        "positive": 223,
+        "negative": 99777,
+        "unknown": 0
+      },
+      "labels_file": "card_payments_real.labels.json.gz",
+      "labels_sha256": "98130cf4ac9a335e2c5fb66fb4dcbec67b72dfdb9bb8e826235b535c8357c58d"
+    },
+    {
+      "id": "ieee_cis_real",
+      "name": "Gerçek e-ticaret ödeme işlemleri · IEEE-CIS",
+      "family_id": "ieee_cis_real",
+      "kind": "real_public",
+      "source_url": "https://www.openml.org/d/46858",
+      "license": "Research / Kaggle IEEE-CIS",
+      "input_file": "ieee_cis_real.json.gz",
+      "input_sha256": "6dfa391c589c1076aa922164de6c34c1d437f71ba1c6861a863c349ad1d851e8",
+      "cases": 50000,
+      "source_records": 50000,
+      "events": 0,
+      "numeric_fields": [
+        "TransactionAmt",
+        "dist1",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "categorical_fields": [
+        "ProductCD",
+        "card4",
+        "card6"
+      ],
+      "checks": [],
+      "module": null,
+      "legal_scope": "foreign",
+      "selection": "IEEE-CIS gerçek e-ticaret ödeme işlemlerinin (590.540 işlem) kronolojik ilk 50.000 işlemi (1.357 gerçek sahtecilik). TransactionDT modele girmez; kronolojik eğitim/doğrulama/test ayrımı ve yalnızca eğitim kümesinde kurulan varlık referansları kullanılır.",
+      "source_files": [
+        {
+          "path": "data/ieee_cis/raw/dataset_46858.pq",
+          "sha256": "c313ad335223589693e26d5808267ed6ff03d871be5d9bb63deb3b847fa4b891"
+        }
+      ],
+      "transformations": "Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.",
+      "labels_available": true,
+      "independent_holdout": false,
+      "redistributable": false,
+      "split_mode": "chronological",
+      "learning": {
+        "enabled": true,
+        "baseline_event_features": false
+      },
+      "label_counts": {
+        "positive": 1357,
+        "negative": 48643,
+        "unknown": 0
+      },
+      "labels_file": "ieee_cis_real.labels.json.gz",
+      "labels_sha256": "747e32d1ae7c395f7d6b0df690e62b5f6ce8d9569471a30160b3f49bbd58cd2b"
+    },
+    {
       "id": "bpi2019",
       "name": "BPI 2019 · tam özgün satın alma kaynağı",
       "family_id": "bpi2019",
@@ -1275,7 +1412,7 @@
       "labels_available": false
     }
   ],
-  "family_count": 11,
+  "family_count": 13,
   "independent_legal_gold_available": false,
-  "adapter_sha256": "5ef664d853365d4d122fece7a11c9fefb5d28723898fcd8ea650e3f45ebfd9d6"
+  "adapter_sha256": "7ab0f6396b2c2db55f9e0a13f6e4c41ec1bc2fa59697023cd2afd0a68c67877f"
 }

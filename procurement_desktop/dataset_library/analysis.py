@@ -86,6 +86,19 @@ def group_split(cases, entry=None):
     # No label or detector result participates in splitting or threshold choice.
     from .features import partition_key
     keys=[partition_key(c,entry or {}) for c in cases]
+    if (entry or {}).get('split_mode') == 'chronological':
+        n = len(cases)
+        cut_train, cut_cal = int(n * 0.6), int(n * 0.8)
+        evaluation = list(range(cut_cal, n))
+        eval_pkeys = {keys[i] for i in evaluation}
+        eval_gids = {str(cases[i]['group_id']) for i in evaluation}
+        calibration = [i for i in range(cut_train, cut_cal)
+                       if keys[i] not in eval_pkeys and str(cases[i]['group_id']) not in eval_gids]
+        held_pkeys = eval_pkeys | {keys[i] for i in calibration}
+        held_gids = eval_gids | {str(cases[i]['group_id']) for i in calibration}
+        train = [i for i in range(cut_train)
+                 if keys[i] not in held_pkeys and str(cases[i]['group_id']) not in held_gids]
+        return {'train': train, 'calibration': calibration, 'evaluation': evaluation}
     buckets = {key: int(sha256(key.encode()).hexdigest()[:8], 16) % 100 for key in keys}
     split = {'train': [], 'calibration': [], 'evaluation': []}
     for i, case in enumerate(cases):

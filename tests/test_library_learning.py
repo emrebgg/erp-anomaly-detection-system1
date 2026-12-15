@@ -110,3 +110,25 @@ def test_legitimate_erpsim_controls_are_not_fraud_targets():
     for value in ('Corporate Injury','Invoice_Kickback_I','Larceny_IV'):
         assert erpsim_label(value) is True
     with pytest.raises(ValueError):erpsim_label('')
+
+
+def test_chronological_split_preserves_order_and_blocks_duplicate_leakage():
+    cases = []
+    for i in range(20):
+        pkey = 'dup_key' if i in (2, 17) else f'unique_{i}'
+        cases.append({
+            'id': f'C{i}',
+            'group_id': f'G{i}',
+            'partition_group_id': pkey,
+            'values': {'Amount': float(i)},
+            'records': [],
+            'events': [],
+        })
+    splits = analysis.group_split(cases, {'id': 'card_payments_real', 'split_mode': 'chronological'})
+    assert splits['evaluation'] == [16, 17, 18, 19]
+    assert 2 not in splits['train'] and 2 not in splits['calibration']
+    assert max(splits['train']) < min(splits['calibration']) < min(splits['evaluation'])
+    pkeys = {s: {cases[i]['partition_group_id'] for i in idxs} for s, idxs in splits.items()}
+    assert not (pkeys['train'] & pkeys['calibration'])
+    assert not (pkeys['train'] & pkeys['evaluation'])
+    assert not (pkeys['calibration'] & pkeys['evaluation'])

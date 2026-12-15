@@ -10,6 +10,16 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import average_precision_score, precision_recall_curve
 from threadpoolctl import threadpool_limits
 
+try:
+    from lightgbm import LGBMClassifier
+except ImportError:
+    LGBMClassifier = None
+
+try:
+    from xgboost import XGBClassifier
+except ImportError:
+    XGBClassifier = None
+
 from .features import OperationalFeatures, partition_key
 from .reference import GroupReference, training_rows
 from .inspection import METHOD as INSPECTION_METHOD, inspect, training_reference
@@ -19,14 +29,29 @@ SPECS={
     'ExtraTrees':{'n_estimators':160,'min_samples_leaf':2,'max_features':.8,'class_weight':'balanced','n_jobs':1,'random_state':SEED},
     'HistGradientBoosting':{'max_iter':160,'max_leaf_nodes':15,'learning_rate':.06,'l2_regularization':3.,
                            'min_samples_leaf':15,'class_weight':'balanced','early_stopping':False,'random_state':SEED},
+    'HistGradientBoostingUnweighted':{'max_iter':200,'max_leaf_nodes':15,'learning_rate':.05,'l2_regularization':3.,
+                                     'min_samples_leaf':15,'early_stopping':False,'random_state':SEED},
+    'LightGBMUnweighted':{'n_estimators':300,'learning_rate':.04,'num_leaves':15,'min_child_samples':15,
+                          'colsample_bytree':.8,'subsample':.8,'subsample_freq':1,'reg_lambda':3.,
+                          'random_state':SEED,'n_jobs':1,'verbose':-1},
+    'LightGBMBalanced':{'n_estimators':300,'learning_rate':.04,'num_leaves':15,'min_child_samples':15,
+                        'colsample_bytree':.8,'subsample':.8,'subsample_freq':1,'reg_lambda':3.,
+                        'class_weight':'balanced','random_state':SEED,'n_jobs':1,'verbose':-1},
+    'XGBoostUnweighted':{'n_estimators':300,'learning_rate':.04,'max_depth':4,'min_child_weight':8,
+                         'subsample':.8,'colsample_bytree':.8,'reg_lambda':5.,'eval_metric':'logloss',
+                         'random_state':SEED,'n_jobs':1},
+    'XGBoostSqrtBalanced':{'n_estimators':300,'learning_rate':.04,'max_depth':4,'min_child_weight':8,
+                           'subsample':.8,'colsample_bytree':.8,'reg_lambda':5.,'eval_metric':'logloss',
+                           'random_state':SEED,'n_jobs':1},
     'NormalOnlyIsolationForest':{'n_estimators':160,'max_samples':1024,'random_state':SEED,'n_jobs':1},
     'MeanEnsemble':{'members':['ExtraTrees','HistGradientBoosting'],'weights':[.5,.5]},
+    'HybridGBDTEnsemble':{'members':['LightGBMUnweighted','HistGradientBoostingUnweighted','ExtraTrees'],'weights':[1/3,1/3,1/3]},
 }
 
 
 def positive_scores(name,model,matrix):
     if name=='NormalOnlyIsolationForest':return -model.score_samples(matrix)
-    if name=='MeanEnsemble':return np.mean([positive_scores(n,m,matrix) for n,m in model.items()],axis=0)
+    if name in ('MeanEnsemble','HybridGBDTEnsemble'):return np.mean([positive_scores(n,m,matrix) for n,m in model.items()],axis=0)
     return model.predict_proba(matrix)[:,list(model.classes_).index(1)]
 
 
@@ -52,7 +77,7 @@ def fit_select(cases,entry,splits,development_labels,cancelled):
     ids={s:[i for i in splits[s] if cases[i]['id'] in development_labels] for s in ('train','calibration')}
     labels={s:np.array([development_labels[cases[i]['id']] for i in indices],dtype=int) for s,indices in ids.items()}
     audit={'state':'insufficient_labels','labels_used_for_training':False,'labels_used_for_threshold':False,
-           'evaluation_labels_used_for_selection':False,'protocol':'validation_joint80_then_F1_AP_v3_reference_portfolio',
+           'evaluation_labels_used_for_selection':False,'protocol':'validation_joint80_then_F1_AP_v5_gbdt_portfolio',
            'development_class_counts':{s:{'positive':int(y.sum()),'negative':int(len(y)-y.sum())} for s,y in labels.items()}}
     if any(min(int(y.sum()),int(len(y)-y.sum()))<5 for y in labels.values()) or min(len(group_sets[s]) for s in ('train','calibration'))<2:
         audit['reason']='Öğrenme ve doğrulamada en az beş pozitif ve beş negatif gerekli.'
@@ -76,12 +101,30 @@ def fit_select(cases,entry,splits,development_labels,cancelled):
             v=imputer.transform(vectorizer.transform(reference.transform(cal)))
             pipelines[recipe]=(reference,vectorizer,imputer,training_reference(
                 imputer.get_feature_names_out(vectorizer.get_feature_names_out()),x))
+            pos_tr = max(1, int(labels['train'].sum()))
+            neg_tr = max(1, int(len(labels['train']) - pos_tr))
+            sqrt_pos_weight = float(np.sqrt(max(1.0, neg_tr / pos_tr)))
+            cal_pos = int(labels['calibration'].sum())
             for name,params in SPECS.items():
                 checkpoint();key=recipe+'/'+name
-                if name=='MeanEnsemble':estimator={n:models[recipe+'/'+n] for n in params['members']}
+                if name.startswith('LightGBM') and LGBMClassifier is None:continue
+                if name.startswith('XGBoost') and XGBClassifier is None:continue
+                if name=='XGBoostUnweighted' and cal_pos<20:continue
+                if name in ('MeanEnsemble','HybridGBDTEnsemble'):
+                    if not all((recipe+'/'+m) in models for m in params['members']):continue
+                    estimator={n:models[recipe+'/'+n] for n in params['members']}
                 elif name=='NormalOnlyIsolationForest':
                     normal=x[labels['train']==0]
                     estimator=IsolationForest(**{**params,'max_samples':min(params['max_samples'],len(normal))}).fit(normal)
+                elif name in ('LightGBMUnweighted','LightGBMBalanced'):
+                    estimator=LGBMClassifier(**params)
+                    estimator.fit(x,labels['train'])
+                elif name=='XGBoostUnweighted':
+                    estimator=XGBClassifier(**params)
+                    estimator.fit(x,labels['train'])
+                elif name=='XGBoostSqrtBalanced':
+                    estimator=XGBClassifier(**{**params,'scale_pos_weight':sqrt_pos_weight})
+                    estimator.fit(x,labels['train'])
                 else:
                     estimator=(ExtraTreesClassifier if name=='ExtraTrees' else HistGradientBoostingClassifier)(**params)
                     estimator.fit(x,labels['train'])

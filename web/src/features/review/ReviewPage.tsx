@@ -127,6 +127,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
   const [openFile, setOpenFile] = useState(0)
   const [confirmReplace, setConfirmReplace] = useState<null | (() => void)>(null)
   const [busyRationale, setBusyRationale] = useState<{ key: string; at: number; ctrl: AbortController } | null>(null)
+  const [batchProgress, setBatchProgress] = useState<{ done: number; total: number; currentId: string } | null>(null)
   const [sel, setSel] = useState<{ table: string; id: string } | null>(null)
   const [now, setNow] = useState(Date.now())
   const resultsRef = useRef<HTMLDivElement>(null)
@@ -519,9 +520,55 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
       }
     }
   }
+  const ragAll = async (pending: FindingView[]) => {
+    if (!st.result || !pending.length) return
+    const ctrl = new AbortController()
+    activeRationale.current?.abort()
+    activeRationale.current = ctrl
+    const prevTitle = document.title
+    let current = st.result
+    let accepted = 0
+    setBusyRationale({ key: 'rag-batch', at: Date.now(), ctrl })
+    try {
+      for (let i = 0; i < pending.length; i++) {
+        const item = pending[i]
+        if (ctrl.signal.aborted || useWorkspace.getState().modules[module].result !== current) break
+        setBatchProgress({ done: i, total: pending.length, currentId: item.id })
+        document.title = `⏳ ${i + 1}/${pending.length} · Cerno`
+        const updated = await endpoints.ragRationale(
+          {
+            session_id: current.review_session_id,
+            expected_analysis_sha256: current.analysis_sha256,
+            expected_rag_rationales_sha256: current.rag_rationales?.bundle_sha256 ?? null,
+            finding_id: item.id,
+            profile: 'standard',
+          },
+          { signal: ctrl.signal },
+        )
+        if (activeRationale.current !== ctrl) break
+        current = updated
+        patchResult(module, updated)
+        if (updated.rag_rationales?.attempts?.some((a) => a.finding_id === item.id && a.status === 'llm_draft')) accepted++
+      }
+      if (!ctrl.signal.aborted) toast.success(`${accepted} / ${pending.length} bulgu için yerel model gerekçesi hazırlandı.`)
+    } catch (e) {
+      if (e instanceof ApiError && e.kind === 'aborted') toast(`Toplu açıklama durduruldu (${accepted} / ${pending.length} tamamlandı).`)
+      else if (e instanceof ApiError && e.kind === 'too_large') toast.error('Bu inceleme için model bütçesi doldu', { description: `${accepted} / ${pending.length} bulgu açıklandı; kalanlar kaynaklı gerekçeyle gösterilir.` })
+      else if (e instanceof ApiError && e.kind === 'busy') toast.error('Model meşgul', { description: 'Başka bir istek işleniyor. Birkaç saniye sonra yeniden deneyin.' })
+      else toast.error('Toplu açıklama tamamlanamadı', { description: errorMessage(e) })
+    } finally {
+      if (activeRationale.current === ctrl) {
+        activeRationale.current = null
+        document.title = prevTitle
+        setBatchProgress(null)
+        setBusyRationale(null)
+      }
+    }
+  }
   const handlers: RationaleHandlers = {
     busyKey: busyRationale?.key ?? null,
     startedAt: busyRationale?.at ?? null,
+    batchProgress,
     cancel: () => busyRationale?.ctrl.abort(),
     modelAvailable: model.data ? modelOk : undefined,
     model:
@@ -566,6 +613,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
               'RAG açıklaması',
             )
         : undefined,
+    ragAll: module === 'procurement' ? ragAll : undefined,
     exportCard: (f) => st.result && quickExport({ kind: 'review', title: st.title || cfg.title, result: st.result }, module, 'pdf', 'cards', [f.id]),
   }
 

@@ -118,3 +118,16 @@ def test_route_specific_upload_limits_remain_available():
     assert middleware.limit_for('/api/operator/live-invoices/runs') == 64 * 1024 * 1024
     assert middleware.limit_for('/api/procurement-legal/import-preview') == 2 * 1024 * 1024
     assert middleware.limit_for('/api/write') == 512 * 1024
+
+
+def test_built_web_index_has_no_inline_script():
+    from pathlib import Path
+    import re
+    dist = Path(__file__).resolve().parents[1] / 'web' / 'dist'
+    index = dist / 'index.html'
+    if not index.is_file():
+        pytest.skip('web/dist/index.html not built')
+    html = index.read_text(encoding='utf-8')
+    scripts = re.findall(r'<script\b([^>]*)>', html, flags=re.I)
+    assert scripts and all('src=' in attrs for attrs in scripts)
+    assert (dist / 'assets' / 'theme-init.js').is_file()

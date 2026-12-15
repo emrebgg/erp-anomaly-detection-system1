@@ -95,7 +95,7 @@ def generate(case, row, report_hash, client_factory=Client):
                 'evidence_ids':{**strings(list(dict.fromkeys(e for f in candidates for e in f['evidence_ids']))),'minItems':1},
                 'source_ids':{**strings(source_ids),**({'minItems':1} if all(source_bindings[f['id']] for f in candidates) else {})},
                 'reasoning':prose,'legal_context':prose,'missing_information':prose}}}}}
-    body = {'model':MODEL,'stream':False,'think':False,'format':schema,
+    body = {'model':MODEL,'stream':False,'think':False,'keep_alive':'10m','format':schema,
             'messages':[{'role':'system','content':
                 'Türkçe, kısa bir inceleme taslağı YAZ. En önemli en fazla üç bulgu için reasoning: '
                 'gözlemi ve neden belge incelemesi gerektirdiğini, makul alternatif açıklamayı belirt. '

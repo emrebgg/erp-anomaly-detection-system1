@@ -78,13 +78,20 @@ export const sourceKinds: Record<string, string> = {
   developer_synthetic: 'Geliştirici örneği',
 }
 const modelLabels: Record<string, string> = {
+  ExtraTrees: 'Extra Trees · dengeli',
   ExtraTreesUnweighted: 'Extra Trees · sınıf ağırlığı yok',
   ExtraTreesRegularized: 'Extra Trees · geniş yaprak',
   RandomForestBalanced: 'Random Forest · dengeli',
+  HistGradientBoosting: 'HistGradientBoosting · dengeli',
   HistGradientBoostingUnweighted: 'HistGradientBoosting · sınıf ağırlığı yok',
   HistGradientBoostingRegularized: 'HistGradientBoosting · düzenlenmiş',
+  LightGBMUnweighted: 'LightGBM · sınıf ağırlığı yok',
+  LightGBMBalanced: 'LightGBM · dengeli',
+  XGBoostUnweighted: 'XGBoost · sınıf ağırlığı yok',
+  XGBoostSqrtBalanced: 'XGBoost · karekök sınıf ağırlıklı',
   MeanUnweighted: 'Extra Trees + HistGradientBoosting · ağırlıksız',
   MeanEnsemble: 'Extra Trees + HistGradientBoosting',
+  HybridGBDTEnsemble: 'LightGBM + HistGradientBoosting + Extra Trees',
   NormalOnlyIsolationForest: 'Isolation Forest · normal kayıtlarla',
 }
 export const modelName = (name?: string) => modelLabels[name ?? ''] ?? name ?? 'ML puanı yok'

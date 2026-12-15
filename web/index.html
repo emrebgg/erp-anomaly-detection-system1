@@ -8,16 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="/src/assets/mark.svg" />
     <link rel="manifest" href="/src/assets/app.webmanifest" />
     <title>Cerno · Satın Alma</title>
-    <script>
-      try {
-        var p = JSON.parse(localStorage.getItem('masa.prefs') || '{}').state || {};
-        var t = p.theme || 'system';
-        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', dark);
-        if (p.density === 'compact') document.documentElement.dataset.density = 'compact';
-        if (p.fontScale) document.documentElement.style.fontSize = p.fontScale * 100 + '%';
-      } catch (e) {}
-    </script>
+    <script src="/assets/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

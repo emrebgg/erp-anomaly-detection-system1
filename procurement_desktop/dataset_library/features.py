@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-SUPPORTED = {'synb2b','sap_accounting','sap_changes','erpsim','eu_cartels'}
+SUPPORTED = {'synb2b','sap_accounting','sap_changes','erpsim','eu_cartels','card_payments_real','ieee_cis_real'}
 FORBIDDEN = ('fraud','label','expected','ground_truth','answer','cartel_id','is_cartel',
              'template','process_label','description')
 IDENTIFIERS = {'row_id','transaction_id','invoice_id','buyer_id','supplier_id','bidder_id',
@@ -79,6 +79,7 @@ class OperationalFeatures:
         if self.entry['id']=='synb2b':
             fields=('supplier_id','buyer_id','invoice_id','supplier_bank_account')
         elif self.entry['id']=='eu_cartels': fields=('buyer_id','bidder_id')
+        elif self.entry['id']=='ieee_cis_real': fields=('card1','P_emaildomain','addr1')
         else: fields=()
         for field in fields:
             self.counts[field]=Counter(key for c in cases if (key:=entity_key(c['values'].get(field))) is not None)
@@ -87,7 +88,7 @@ class OperationalFeatures:
             for c in cases:
                 key=entity_key(c['values'].get(field))
                 if key is None:continue
-                n=number(c['values'].get('amount',c['values'].get('bid_price')))
+                n=number(c['values'].get('amount',c['values'].get('bid_price',c['values'].get('TransactionAmt'))))
                 if math.isfinite(n):values[key].append(n)
             self.medians[field]={k:float(np.median(v)) for k,v in values.items()}
         if self.entry['id']=='synb2b':
@@ -132,9 +133,16 @@ class OperationalFeatures:
             out['bid_to_estimate']=ratio(v.get('bid_price'),v.get('lot_estimatedprice'))
             out['final_to_estimate']=ratio(v.get('tender_finalprice'),v.get('tender_estimatedprice'))
             out['tender_year']=number(v.get('tender_year'))
+        if identity=='card_payments_real':
+            amt=number(v.get('Amount'))
+            out['amount_log1p']=math.log1p(max(0.0,amt)) if math.isfinite(amt) else np.nan
+        if identity=='ieee_cis_real':
+            amt=number(v.get('TransactionAmt'))
+            out['amount_log1p']=math.log1p(max(0.0,amt)) if math.isfinite(amt) else np.nan
+            out['amount_cents_frac']=(amt-math.floor(amt)) if math.isfinite(amt) else np.nan
         for field,counts in self.counts.items():
             key=entity_key(v.get(field));out['reference_count:'+field]=counts.get(key,0)
-            amount=v.get('amount',v.get('bid_price'))
+            amount=v.get('amount',v.get('bid_price',v.get('TransactionAmt')))
             out['relative_amount:'+field]=ratio(amount,self.medians[field].get(key))
         return out
 

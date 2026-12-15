@@ -55,7 +55,7 @@ def case(identity, group, values, records, events=None):
 
 
 def write(identity, name, family, kind, url, license_name, cases, files, numeric=(), categories=(),
-          labels=None, module=None, scope='unknown', note='', checks=(), redistributable=True, learning=None):
+          labels=None, module=None, scope='unknown', note='', checks=(), redistributable=True, learning=None, split_mode=None):
     if not cases or len({c['id'] for c in cases}) != len(cases): raise ValueError('Empty/duplicate cases: ' + identity)
     OUT.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(clean({'cases': cases}), ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
@@ -73,6 +73,7 @@ def write(identity, name, family, kind, url, license_name, cases, files, numeric
              'transformations': 'Alanlar aşağıdaki giriş şemasına eşlenir; özgün kimlikler ve seçili alan değerleri kayıt kanıtında korunur. Sonuç/prediksiyon saklanmaz. Etiketler ayrı dosyadadır.',
              'labels_available': labels is not None, 'independent_holdout': False}
     entry['redistributable'] = redistributable
+    if split_mode: entry['split_mode'] = split_mode
     if learning: entry['learning'] = learning
     if labels is not None:
         entry['label_counts']={'positive':sum(v is True for v in labels.values()),'negative':sum(v is False for v in labels.values()),'unknown':sum(v is None for v in labels.values())}
@@ -460,12 +461,120 @@ def additional():
           note=f'Reproduced from Payments to suppliers, January/March 2026, National Audit Office. İki yayımlanmış ayın bütün ödeme satırları; {excluded} boş/toplam/geçersiz tarih satırı dışarıda. 500 GBP açıklama eşiği vardır; bütün kurum harcaması değildir. Negatif kredi/iadeler korunur.')
 
 
+def real_payments():
+    from scipy.io import arff
+    arff_path = ROOT / 'data/card_payments/raw/creditcard.arff'
+    raw_arff, _ = arff.loadarff(arff_path)
+    df = pd.DataFrame(raw_arff)
+    df['_cls'] = df['Class'].apply(lambda x: x.decode() if isinstance(x, bytes) else str(x))
+    df = df.sort_values('Time', kind='stable').iloc[:100000].reset_index(drop=True)
+    pca_cols = [f'V{k}' for k in range(1, 29)]
+    card_num = ['Amount', *pca_cols]
+    cases = []
+    labels = {}
+    for idx, row in enumerate(df.to_dict('records')):
+        vals = {col: round(float(row[col]), 6) for col in card_num}
+        sig = '|'.join(f'{vals[col]:.6f}' for col in card_num)
+        pkey = sha256(sig.encode()).hexdigest()[:16]
+        cid = f'CARD-{idx:06d}'
+        rec_vals = [vals[col] for col in card_num]
+        cases.append({
+            'id': cid,
+            'group_id': f'card_tx_{idx}',
+            'partition_group_id': f'card_dup:{pkey}',
+            'record_fields': card_num,
+            'values': vals,
+            'records': [{'id': f'card_transactions:{cid}', 'table': 'card_transactions', 'values': rec_vals}],
+            'events': [],
+        })
+        labels[cid] = (row['_cls'] == '1')
+    write(
+        'card_payments_real',
+        'Gerçek Avrupa kart işlemleri · ULB/Worldline',
+        'card_payments_real',
+        'real_public',
+        'https://www.openml.org/d/1597',
+        'Public (OpenML 1597 · ULB/Worldline)',
+        cases,
+        [arff_path],
+        numeric=card_num,
+        labels=labels,
+        scope='foreign',
+        redistributable=False,
+        split_mode='chronological',
+        learning={'enabled': True, 'baseline_event_features': False},
+        note='OpenML 1597 (284.807 gerçek Avrupa kart işlemi) kaynağının kronolojik ilk 100.000 işlemi (223 gerçek sahtecilik). Time özelliği modele verilmez; yalnız kronolojik eğitim/doğrulama/test ayrımı için kullanılır. Özdeş girdiler bölümler arasında ayrılır.',
+    )
+
+    pq_path = ROOT / 'data/ieee_cis/raw/dataset_46858.pq'
+    df2 = pd.read_parquet(pq_path).sort_values('TransactionDT', kind='stable').iloc[:50000].reset_index(drop=True)
+    num_candidates = ['TransactionAmt', 'dist1', *[f'C{k}' for k in range(1, 15)], *[f'D{k}' for k in range(1, 5)]]
+    ieee_num = [c for c in num_candidates if c in df2.columns]
+    cat_candidates = ['ProductCD', 'card4', 'card6']
+    ieee_cat = [c for c in cat_candidates if c in df2.columns]
+    entity_candidates = ['card1', 'addr1', 'P_emaildomain']
+    ieee_entities = [c for c in entity_candidates if c in df2.columns]
+    all_fields = ieee_num + ieee_cat + ieee_entities
+    y2 = (pd.to_numeric(df2['isFraud'].astype(str), errors='raise') == 1).to_numpy()
+    cases2 = []
+    labels2 = {}
+    for idx, row in enumerate(df2[all_fields].to_dict('records')):
+        vals = {}
+        for col in ieee_num:
+            raw_v = row[col]
+            if raw_v is None or pd.isna(raw_v):
+                vals[col] = None
+            else:
+                fval = float(raw_v)
+                vals[col] = round(fval, 4) if np.isfinite(fval) else None
+        for col in ieee_cat + ieee_entities:
+            raw_v = row[col]
+            if raw_v is None or pd.isna(raw_v) or str(raw_v).strip() == '':
+                vals[col] = '__missing__'
+            else:
+                sval = str(raw_v).strip()
+                vals[col] = sval[:-2] if sval.endswith('.0') and sval[:-2].isdigit() else sval
+        sig = '|'.join(str(vals.get(c)) for c in ('TransactionAmt', 'ProductCD', 'card1', 'card4', 'card6', 'addr1', 'P_emaildomain', 'C1', 'D1'))
+        pkey = sha256(sig.encode()).hexdigest()[:16]
+        cid = f'IEEE-{idx:06d}'
+        rec_vals = [vals[col] for col in all_fields]
+        cases2.append({
+            'id': cid,
+            'group_id': f'ieee_tx_{idx}',
+            'partition_group_id': f'ieee_dup:{pkey}',
+            'record_fields': all_fields,
+            'values': vals,
+            'records': [{'id': f'ieee_transactions:{cid}', 'table': 'ieee_transactions', 'values': rec_vals}],
+            'events': [],
+        })
+        labels2[cid] = bool(y2[idx])
+    write(
+        'ieee_cis_real',
+        'Gerçek e-ticaret ödeme işlemleri · IEEE-CIS',
+        'ieee_cis_real',
+        'real_public',
+        'https://www.openml.org/d/46858',
+        'Research / Kaggle IEEE-CIS',
+        cases2,
+        [pq_path],
+        numeric=ieee_num,
+        categories=ieee_cat,
+        labels=labels2,
+        scope='foreign',
+        redistributable=False,
+        split_mode='chronological',
+        learning={'enabled': True, 'baseline_event_features': False},
+        note='IEEE-CIS gerçek e-ticaret ödeme işlemlerinin (590.540 işlem) kronolojik ilk 50.000 işlemi (1.357 gerçek sahtecilik). TransactionDT modele girmez; kronolojik eğitim/doğrulama/test ayrımı ve yalnızca eğitim kümesinde kurulan varlık referansları kullanılır.',
+    )
+
+
 def prepare(resume=False, refresh=()):
     outputs = {'synb2b':['synb2b'], 'finrca':['finrca'], 'sap':['sap_accounting','sap_changes'], 'erpsim':['erpsim'],
                'contracts_finder':['contracts_finder'], 'cartels':['eu_cartels'], 'invoices':['invoice_agent'],
                'native':['tr_procurement','tr_process','tr_tender','tr_contract','tr_payment','tr_budget'],
-               'additional':['ocel_p2p','nao_payments']}
-    for function in (synb2b, finrca, sap, erpsim, contracts_finder, cartels, invoices, native, additional):
+               'additional':['ocel_p2p','nao_payments'],
+               'real_payments':['card_payments_real','ieee_cis_real']}
+    for function in (synb2b, finrca, sap, erpsim, contracts_finder, cartels, invoices, native, additional, real_payments):
         paths = [OUT / (k+'.spec.json') for k in outputs[function.__name__]]
         if resume and function.__name__ not in refresh and all(p.is_file() for p in paths):
             entries = [json.loads(p.read_text(encoding='utf-8')) for p in paths]

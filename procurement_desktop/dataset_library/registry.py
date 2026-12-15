@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / 'procurement_desktop/datasets/library/catalog.json'
-INDEX_SHA256 = 'c53dc2f56ccaf4ead8ba307769fe017061cc5b31e5c7d01b04be7194d286247e'
+INDEX_SHA256 = '37bd2c6a5a913fe10fc8e8bc0f37e68f1f3cfbedc93330eaaa379613f50caddc'
 
 
 def digest(value):
