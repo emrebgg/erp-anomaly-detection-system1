@@ -1,0 +1,454 @@
+{
+  "version": "erp_audit_v1",
+  "kind": "locked_synthetic_test",
+  "seeds": [
+    901,
+    902,
+    903,
+    904,
+    905,
+    906
+  ],
+  "generated_at": "2026-12-16T17:15:58.569136+00:00",
+  "seconds": 8.9,
+  "per_type": {
+    "duplicate_invoice": {
+      "tp": 143,
+      "fp": 4,
+      "fn": 9,
+      "precision": 0.9727891156462585,
+      "recall": 0.9407894736842105,
+      "f1": 0.9565217391304347
+    },
+    "overpayment": {
+      "tp": 79,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "payment_before_acceptance": {
+      "tp": 81,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "split_purchase": {
+      "tp": 106,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "limit_22d": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "overall": {
+    "tp": 427,
+    "fp": 4,
+    "fn": 9,
+    "precision": 0.9907192575406032,
+    "recall": 0.9793577981651376,
+    "f1": 0.9850057670126874
+  },
+  "duplicate_exact_rule_only": {
+    "tp": 43,
+    "fp": 1,
+    "fn": 109,
+    "precision": 0.9772727272727273,
+    "recall": 0.28289473684210525,
+    "f1": 0.43877551020408156
+  },
+  "split_engine_heuristic_only": {
+    "tp": 106,
+    "fp": 267,
+    "fn": 0,
+    "precision": 0.28418230563002683,
+    "recall": 1.0,
+    "f1": 0.44258872651357
+  },
+  "ledgers": [
+    {
+      "seed": 901,
+      "invoices": 2171,
+      "payments": 2308,
+      "orders": 1652,
+      "receipts": 2107,
+      "candidates": 77,
+      "alerts": 58,
+      "unconfirmed": 19,
+      "seconds": 1.29,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 23,
+          "fp": 1,
+          "fn": 1
+        },
+        "overpayment": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 902,
+      "invoices": 2354,
+      "payments": 2503,
+      "orders": 1787,
+      "receipts": 2296,
+      "candidates": 88,
+      "alerts": 62,
+      "unconfirmed": 26,
+      "seconds": 1.48,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 1
+        },
+        "overpayment": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 903,
+      "invoices": 2214,
+      "payments": 2326,
+      "orders": 1671,
+      "receipts": 2157,
+      "candidates": 86,
+      "alerts": 61,
+      "unconfirmed": 25,
+      "seconds": 1.52,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 24,
+          "fp": 2,
+          "fn": 1
+        },
+        "overpayment": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 904,
+      "invoices": 2241,
+      "payments": 2359,
+      "orders": 1688,
+      "receipts": 2189,
+      "candidates": 80,
+      "alerts": 59,
+      "unconfirmed": 21,
+      "seconds": 1.3,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 1
+        },
+        "overpayment": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 905,
+      "invoices": 2297,
+      "payments": 2448,
+      "orders": 1726,
+      "receipts": 2245,
+      "candidates": 82,
+      "alerts": 61,
+      "unconfirmed": 21,
+      "seconds": 1.34,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 24,
+          "fp": 1,
+          "fn": 2
+        },
+        "overpayment": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 906,
+      "invoices": 2330,
+      "payments": 2451,
+      "orders": 1762,
+      "receipts": 2264,
+      "candidates": 82,
+      "alerts": 60,
+      "unconfirmed": 22,
+      "seconds": 1.39,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 3
+        },
+        "overpayment": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  ],
+  "matcher": {
+    "version": "erp_audit_v1",
+    "features": [
+      "exact_no",
+      "norm_equal",
+      "digits_equal",
+      "edit_distance",
+      "similarity",
+      "transposition",
+      "log_seq_gap",
+      "day_gap",
+      "amount_rel_diff",
+      "vat_ratio",
+      "same_order",
+      "order_overbilled",
+      "extra_invoices",
+      "shape_breaks",
+      "log_same_amount"
+    ],
+    "params": {
+      "objective": "binary",
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_data_in_leaf": 10,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "seed": 20261216,
+      "deterministic": true,
+      "force_row_wise": true,
+      "num_threads": 1,
+      "verbose": -1
+    },
+    "rounds": 300,
+    "threshold": 0.3,
+    "threshold_rule": "max F1 on leave-one-ledger-out predictions, exact-number repeats always flagged",
+    "train_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "test_seeds_used": false,
+    "oof": {
+      "pairs": 3320,
+      "positive_pairs": 201,
+      "tp": 197,
+      "fp": 7,
+      "fn": 4,
+      "precision": 0.9656862745098039,
+      "recall": 0.9800995024875622,
+      "f1": 0.9728395061728394
+    },
+    "oof_exact_rule_only": {
+      "tp": 50,
+      "fp": 1,
+      "fn": 151,
+      "precision": 0.9803921568627451,
+      "recall": 0.24875621890547264,
+      "f1": 0.3968253968253968
+    },
+    "model_sha256": "fc9e6edfaff3f59932e8d05d4f2dd04e9cf7621d117063a600c27cbdab72150e",
+    "code_sha256": {
+      "synth.py": "ab76c0d58a290a4be7fb04470e9a87bdaa6bac536f51d728a83ce381ee8d7707",
+      "duplicates.py": "677254e221bcd64733fff96defd9e6f396be4de38e0fee017475ddc9b6e1c229",
+      "detect.py": "639dd440e069439df386d4d9e6de6484b3a9aa6dfb7fc3b963f7adbe8f487804",
+      "benchmark.py": "5e3a6a5dfe0498fe72e9661ee75983a3a2b4f404c8a075c31221ebaaf9af1464"
+    },
+    "trained_at": "2026-12-16T17:15:17.010476+00:00"
+  },
+  "code_sha256": {
+    "synth.py": "ab76c0d58a290a4be7fb04470e9a87bdaa6bac536f51d728a83ce381ee8d7707",
+    "duplicates.py": "677254e221bcd64733fff96defd9e6f396be4de38e0fee017475ddc9b6e1c229",
+    "detect.py": "639dd440e069439df386d4d9e6de6484b3a9aa6dfb7fc3b963f7adbe8f487804",
+    "benchmark.py": "5e3a6a5dfe0498fe72e9661ee75983a3a2b4f404c8a075c31221ebaaf9af1464"
+  },
+  "registry_sha256": "9137c70317edf3e77b4c4f70114bc5b8864b9bc8fd1949dc0b2166996ad77d67",
+  "synthetic": true,
+  "labels": "generator injection log (developer-written), not expert or institution labels",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "run": "v3_dated_limits",
+  "post_test_change": {
+    "test_labels_seen_before": true,
+    "motivation": "known January-2025 abstentions on the locked test (missing 2024 legal source), plus a generator label error found while fixing it",
+    "changed": [
+      "legal supplement: 2024 22/d limits from the official KİK table (Kamu İhale Tebliği 2024/1), erp_audit only; corpus_v7 unchanged",
+      "generator labels follow the limit in force on each date (622.756 TL until 2025-01-31); before, 800.366 TL was assumed all year",
+      "matcher retrained on the regenerated train ledgers; threshold re-chosen by the unchanged leave-one-ledger-out rule (0.72 -> 0.30)"
+    ],
+    "first_run_file": "locked_test_first_run.json",
+    "first_run_overall": {
+      "tp": 412,
+      "fp": 3,
+      "fn": 24,
+      "precision": 0.9927710843373494,
+      "recall": 0.944954128440367,
+      "f1": 0.9682726204465335
+    },
+    "first_run_duplicate_invoice": {
+      "tp": 137,
+      "fp": 3,
+      "fn": 15,
+      "precision": 0.9785714285714285,
+      "recall": 0.9013157894736842,
+      "f1": 0.9383561643835616
+    },
+    "v2_file": "locked_test_v2.json",
+    "v2_overall": {
+      "tp": 416,
+      "fp": 2,
+      "fn": 20,
+      "precision": 0.9952153110047847,
+      "recall": 0.9541284403669725,
+      "f1": 0.9742388758782202
+    },
+    "v2_duplicate_invoice": {
+      "tp": 141,
+      "fp": 2,
+      "fn": 11,
+      "precision": 0.986013986013986,
+      "recall": 0.9276315789473685,
+      "f1": 0.9559322033898306
+    },
+    "v2_split_purchase": {
+      "tp": 99,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.9339622641509434,
+      "f1": 0.9658536585365853
+    },
+    "v2_limit_22d": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1": 0.9411764705882353
+    }
+  }
+}

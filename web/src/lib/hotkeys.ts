@@ -106,6 +106,7 @@ export const SHORTCUTS: { group: string; items: { keys: string; label: string }[
     group: 'Gezinme',
     items: [
       { keys: 'g b', label: 'Başlangıç' },
+      { keys: 'g e', label: 'ERP denetimi' },
       { keys: 'g i', label: 'Satın alma incelemesi' },
       { keys: 'g d', label: 'Kayıtlı dosyalar' },
       { keys: 'g a', label: 'Araştırma özeti' },

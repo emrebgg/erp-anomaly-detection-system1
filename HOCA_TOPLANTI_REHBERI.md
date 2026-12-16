@@ -1,5 +1,23 @@
 # Toplantı rehberi · ERP / hastane satın alma süreçleri
 
+## 16 Aralık 2026 (gece) · ERP denetimi: anomali → motor teyidi → tarihli mevzuat → LLM gerekçesi
+
+Kenar çubuğunda **ERP denetimi** (`g e`). Ollama'da `gemma4:12b-it-q4_K_M` açık olmalı.
+
+**3 dakikalık sıra:**
+1. *Örnek hastane defteri* (Hastane 1 · defter 901) → **Defteri tara**. ~2 sn'de 2.171 fatura, 2.300'ü aşkın ödeme taranır; uyarı sayısı ve isabet ekranda (etiketli örnek).
+2. Tür kutucuklarından **Mükerrer fatura** → "Model adayı" rozetli bir uyarı açın: iki kaydın numarası yalnız yazım biçimiyle farklı (ör. `EJY2025000003440` / `EJY20253440`), ikisi de ödenmiş. Altında **VUK m.230** — işlem tarihinde yürürlükte, resmî metin alıntısı ve doğrulama tarihiyle.
+3. **Gerekçe üret (yerel model)** (~60 sn): taslak olgu (D1…) ve kaynak (VUK m.230) kimliklerine bağlı, koşullu dille; "Denetimden geçti" satırı. Pakette olmayan sayı/kaynak ya da kesin hüküm içeren taslak reddedilir ve nedeni yazılır.
+4. Sayfa sonu: **Kilitli test, 6 hastane-yılı** — v3 isabet %99,1, yakalama %97,9 (ilk koşu %99,3 / %94,5 ve v2 %99,5 / %95,4 aynı kartta). Bölünmüş alım ve 22/d limiti artık %100 / %100. Karşılaştırma: yalnız birebir numara kuralı mükerrerlerin %28,3'ünü bulur, eşleştirici %94,1'ini; motorun ham bölünme sezgisinin isabeti %28,4, tarihli limit süzgeciyle %100. Kartın altında: 36 uyarıda yerel LLM gerekçesinin 35'i V3 denetiminden geçti.
+
+**"v3 neden var?"** Ocak 2025'te korpusta limit yoktu; 2024 limiti resmî KİK tablosundan (Tebliğ 2024/1, RG 24.01.2024/32439) yalnız ERP denetimine ek olarak eklendi; ana korpus ve mühürlü çalışmalar değişmedi. Üreteç de Ocak'ta yanlış limiti (800.366 TL) varsaymıştı; etiketler tarihteki limite bağlandı.
+
+**"v2 neden var?"** Kod incelemesi, üretecin siparişi yalnız mükerrerlerde boş bıraktığını buldu; bu ipucu modelden çıkarılıp yeniden eğitildi, test ikinci kez koşuldu. Test etiketleri önceden görüldüğü için iki koşu da gösteriliyor. Benzer numaralı mükerrer uyarı motor bulgusu değil, ekranda "Model adayı" etiketli.
+
+**Hocaya söylenecek cümle:** "Gerçek kart verisinde modelin doğruluğunu, ERP satın alma defterinde ise tespit + mevzuat bağının uçtan uca çalıştığını gösteriyorum. ERP defteri sentetik; etiketleri ben yazdım, bu yüzden asıl ölçüm kural dışı kalan mükerrer fatura eşleştiricisi. Mevzuat dayanağı her uyarıda işlem tarihinde yürürlükte olan resmî metinden geliyor; LLM yalnız o pakete bağlı yazabiliyor, hukuki karar vermiyor."
+
+**"Ocak 2025 nasıl kapsandı?"** 2025 limit tebliği 1 Şubat'tan geçerli; 2024 limiti (622.756 TL) resmî kaynaktan özeti sabitlenmiş ek olarak eklendi. Ocak 2024 ve öncesi için hâlâ limit yok; motor orada doğrulanmış limit olmadan karşılaştırma yapmıyor.
+
 ## 16 Aralık 2026 (akşam) · Canlı işlem akışı demosu — önce bunu gösterin
 
 Başlatma: `Baslat.cmd` → `http://127.0.0.1:8780/` (açılış sayfası **Anomali analizi**). Ollama'da `gemma4:12b-it-q4_K_M` açık olmalı; ilk gerekçe çağrısı modeli yüklediği için 30–60 sn sürebilir, sonrakiler birkaç saniyedir.

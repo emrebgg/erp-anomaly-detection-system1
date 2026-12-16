@@ -1,0 +1,215 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { api } from './client'
+
+export const ERP_BASE = '/api/erp-audit'
+
+export type AuditType = 'duplicate_invoice' | 'overpayment' | 'payment_before_acceptance' | 'split_purchase' | 'limit_22d'
+
+export interface Rates {
+  tp: number
+  fp: number
+  fn: number
+  precision: number | null
+  recall: number | null
+  f1?: number
+}
+
+export interface AuditAlert {
+  id: string
+  type: AuditType
+  title: string
+  date: string
+  supplier_id: string
+  risk_amount: number
+  currency: string
+  confirmed_by: 'engine' | 'model' | null
+  method: 'rule' | 'exact_number' | 'near_duplicate_model'
+  probability: number | null
+  records: string[]
+  legal_ready: boolean
+  sources: string[]
+  explanation: 'llm_draft' | 'rejected' | 'abstained' | 'provider_unavailable' | null
+}
+
+export interface AuditRun {
+  id: string
+  state: 'running' | 'done' | 'failed'
+  progress: [number, number]
+  error: string | null
+  seconds: number | null
+  source: { kind: 'sample'; seed: number } | { kind: 'upload'; name: string }
+  ledger: {
+    context: Record<string, string>
+    receipts_complete: boolean
+    payments_complete: boolean
+    labelled: boolean
+    orders: number
+    invoices: number
+    receipts: number
+    payments: number
+  }
+  candidates?: number
+  alerts?: AuditAlert[]
+  by_type?: Record<AuditType, { title: string; alerts: number; risk_amount: number | null }>
+  currency?: string | null
+  currencies?: string[]
+  confirmed_by?: { engine: number; model: number }
+  held?: Record<string, number>
+  score?: { per_type: Record<AuditType, Rates>; overall: Rates }
+}
+
+export interface LegalSource {
+  source_id: string
+  law: string
+  article: string
+  title: string
+  url: string
+  mapping_limit: string
+  version_id: string
+  finding_connection: string
+  transaction_dates: string[]
+  excerpts: { id: string; text: string }[]
+  resolutions: { date: string; status: string; effective_from: string | null; effective_to: string | null; verified_through: string | null }[]
+}
+
+export interface Fact {
+  id: string
+  label: string
+  value: string
+  evidence_ids: string[]
+}
+
+export interface Explanation {
+  status: 'llm_draft' | 'rejected' | 'abstained' | 'provider_unavailable'
+  failure_code: string | null
+  generated_at: string
+  model_identity: { model: string; model_digest: string } | null
+  output: {
+    case_summary: string
+    connections: { explanation: string; fact_ids: string[]; source_ids: string[] }[]
+    question_ids: string[]
+  } | null
+  raw_reply: string | null
+  packet_sha256: string
+}
+
+export interface AlertDetail {
+  alert: Omit<AuditAlert, 'records' | 'legal_ready' | 'sources' | 'explanation' | 'confirmed_by'> & {
+    invoices: string[]
+    orders: string[]
+    payment: string | null
+  }
+  finding: {
+    id: string
+    control: string
+    title: string
+    status: string
+    observation: string
+    missing_information: string[]
+    alternative_explanations: string[]
+    model: { kind: string; probability: number } | null
+    origin: 'engine' | 'model_candidate'
+  }
+  facts: Fact[]
+  records: { id: string; table: 'orders' | 'invoices' | 'receipts' | 'payments'; record: Record<string, unknown> }[]
+  legal: {
+    sources: LegalSource[]
+    abstention_reason: string | null
+    rejected: { source_id: string; reason: string }[]
+    operation: string
+    questions: { id: string; text: string }[]
+    analysis_sha256: string
+    packet_sha256: string
+  }
+  explanation: Explanation | null
+}
+
+export interface Benchmark {
+  seeds: number[]
+  per_type: Record<AuditType, Rates>
+  overall: Rates
+  duplicate_exact_rule_only: Rates
+  split_engine_heuristic_only: Rates
+  seconds: number
+  ledgers: { seed: number; invoices: number; payments: number; orders: number; receipts: number; alerts: number; seconds: number }[]
+  matcher: { threshold: number; train_seeds: number[]; oof: Rates & { pairs: number; positive_pairs: number }; oof_exact_rule_only: Rates }
+  post_test_change: {
+    changed: string[]
+    first_run_overall: Rates
+    first_run_duplicate_invoice: Rates
+    v2_overall: Rates
+    v2_duplicate_invoice: Rates
+  }
+  llm: {
+    attempts: number
+    accepted: number
+    models: string[]
+    seeds: number[]
+    per_group: number
+    groups: Record<string, { attempts: number; accepted: number; failures: Record<string, number> }>
+  } | null
+}
+
+const key = {
+  latest: ['erp-audit', 'latest'] as const,
+  run: (id: string) => ['erp-audit', 'run', id] as const,
+  alert: (rid: string, aid: string) => ['erp-audit', 'alert', rid, aid] as const,
+}
+
+export const useAuditBenchmark = () =>
+  useQuery({
+    queryKey: ['erp-audit', 'benchmark'],
+    queryFn: ({ signal }) => api.get<Benchmark>(`${ERP_BASE}/benchmark`, { signal }),
+    staleTime: Infinity,
+  })
+
+export const useLatestAudit = () =>
+  useQuery({
+    queryKey: key.latest,
+    queryFn: ({ signal }) => api.get<{ run: AuditRun | null }>(`${ERP_BASE}/runs/latest`, { signal }),
+    staleTime: 0,
+  })
+
+export const useAuditRun = (id: string | null) =>
+  useQuery({
+    queryKey: key.run(id ?? ''),
+    queryFn: ({ signal }) => api.get<AuditRun>(`${ERP_BASE}/runs/${id}`, { signal }),
+    enabled: !!id,
+    // Stop polling on an error too (e.g. the server restarted and forgot the run).
+    refetchInterval: (q) => (q.state.status !== 'error' && q.state.data?.state === 'running' ? 300 : false),
+    retry: false,
+  })
+
+export function useStartAudit(onStarted: (run: AuditRun) => void) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: { seed: number; file?: File }) =>
+      input.file
+        ? api.upload<AuditRun>(`${ERP_BASE}/runs/upload`, input.file)
+        : api.post<AuditRun>(`${ERP_BASE}/runs/sample`, { seed: input.seed }),
+    onSuccess: (run) => {
+      client.setQueryData(key.run(run.id), run)
+      client.setQueryData(key.latest, { run })
+      onStarted(run)
+    },
+  })
+}
+
+export const useAlertDetail = (rid: string | null, aid: string | null) =>
+  useQuery({
+    queryKey: key.alert(rid ?? '', aid ?? ''),
+    queryFn: ({ signal }) => api.get<AlertDetail>(`${ERP_BASE}/runs/${rid}/alerts/${aid}`, { signal }),
+    enabled: !!rid && !!aid,
+    staleTime: 60_000,
+  })
+
+export function useExplainAlert(rid: string | null, aid: string | null) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () => api.post<Explanation>(`${ERP_BASE}/runs/${rid}/alerts/${aid}/explain`, {}),
+    onSuccess: (explanation) => {
+      client.setQueryData<AlertDetail>(key.alert(rid ?? '', aid ?? ''), (old) => (old ? { ...old, explanation } : old))
+      client.invalidateQueries({ queryKey: key.run(rid ?? '') })
+    },
+  })
+}

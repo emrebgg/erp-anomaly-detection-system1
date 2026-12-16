@@ -1,0 +1,142 @@
+"""HTTP routes for the ledger audit flow (/api/erp-audit)."""
+import json
+from pathlib import Path
+
+from fastapi import APIRouter, File, HTTPException, Query, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import Response
+from pydantic import BaseModel
+
+from procurement_legal.corpus import CorpusError
+from procurement_rag.retrieval_v2 import NormalizerUnavailable
+
+from . import service
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
+LLM_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
+
+
+class SampleRun(BaseModel):
+    seed: int = 901
+
+
+def register(app, model_lock, client_factory):
+    router = APIRouter(prefix='/api/erp-audit')
+    manager = service.Manager()
+    app.state.erp_audit = manager
+
+    @router.get('/benchmark')
+    def benchmark():
+        try:
+            report = json.loads(REPORT.read_text(encoding='utf-8'))
+            keep = ('version', 'seeds', 'per_type', 'overall', 'duplicate_exact_rule_only', 'split_engine_heuristic_only',
+                    'labels', 'synthetic', 'legal_validation', 'semantic_validation', 'seconds', 'generated_at')
+            body = {k: report[k] for k in keep}
+            body['ledgers'] = [{k: row[k] for k in ('seed', 'invoices', 'payments', 'orders', 'receipts', 'alerts', 'seconds')}
+                               for row in report['ledgers']]
+            body['post_test_change'] = report['post_test_change']
+            body['matcher'] = {k: report['matcher'][k] for k in ('threshold', 'threshold_rule', 'train_seeds', 'oof', 'oof_exact_rule_only')}
+        except (OSError, ValueError, KeyError, TypeError):
+            raise HTTPException(503, 'Kilitli test raporu okunamadı.') from None
+        body['llm'] = None
+        try:  # optional: rationale batch (python -m erp_audit.llm_eval)
+            llm = json.loads(LLM_REPORT.read_text(encoding='utf-8'))
+            groups = {k: {m: v[m] for m in ('attempts', 'accepted', 'failures')} for k, v in llm['groups'].items()}
+            models = sorted({r['model'] for r in llm['rows'] if r.get('model')})
+            body['llm'] = {'attempts': llm['attempts'], 'accepted': llm['accepted'], 'groups': groups, 'models': models,
+                           'seeds': llm['seeds'], 'per_group': llm['per_group']}
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        return body
+
+    @router.get('/sample.json')
+    def sample(seed: int = Query(901)):
+        try:
+            ledger = service.sample(seed)
+        except service.LedgerError as exc:
+            raise HTTPException(422, str(exc)) from None
+        return Response(json.dumps(ledger, ensure_ascii=False), media_type='application/json',
+                        headers={'Content-Disposition': f'attachment; filename="ornek-hastane-defteri-{seed}.json"'})
+
+    @router.post('/runs/sample')
+    def run_sample(body: SampleRun):
+        try:
+            ledger = service.sample(body.seed)
+        except service.LedgerError as exc:
+            raise HTTPException(422, str(exc)) from None
+        return _start(ledger, {'kind': 'sample', 'seed': body.seed})
+
+    @router.post('/runs/upload')
+    async def run_upload(file: UploadFile = File(...)):
+        try:
+            raw = await file.read(service.MAX_BYTES + 1)
+            ledger = await run_in_threadpool(service.parse_ledger, raw)
+        except service.LedgerError as exc:
+            raise HTTPException(422, str(exc)) from None
+        finally:
+            await file.close()
+        return _start(ledger, {'kind': 'upload', 'name': (file.filename or 'defter.json')[:120]})
+
+    @router.get('/runs/latest')
+    def latest():
+        run = manager.latest()
+        return {'run': service.status(run) if run else None}
+
+    def _run(rid):
+        run = manager.get(rid)
+        if run is None:
+            raise HTTPException(404, 'Tarama bulunamadı; yeniden başlatın.')
+        return run
+
+    def _start(ledger, source):
+        try:
+            return service.status(manager.start(ledger, source))
+        except service.Busy as exc:
+            raise HTTPException(409, str(exc)) from None
+
+    def _alert(rid, aid):
+        run = _run(rid)
+        try:
+            alert = service.find_alert(run, aid)
+        except service.NotReady as exc:
+            raise HTTPException(409, str(exc)) from None
+        if alert is None:
+            raise HTTPException(404, 'Uyarı bulunamadı.')
+        return run, alert
+
+    def _guard(call, *args):
+        try:
+            return call(*args)
+        except service.NotReady as exc:
+            raise HTTPException(409, str(exc)) from None
+        except (NormalizerUnavailable, CorpusError):
+            raise HTTPException(503, 'Mevzuat dosyaları veya metin normalleştirici doğrulanamadı.') from None
+
+    @router.get('/runs/{rid}')
+    def run_status(rid: str):
+        return service.status(_run(rid))
+
+    @router.get('/runs/{rid}/report.csv')
+    def run_report(rid: str):
+        run = _run(rid)
+        body = _guard(service.report_csv, run)
+        return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
+                        headers={'Content-Disposition': f'attachment; filename="erp-denetim-{rid}.csv"'})
+
+    @router.get('/runs/{rid}/alerts/{aid}')
+    def alert_detail(rid: str, aid: str):
+        run, alert = _alert(rid, aid)
+        return _guard(service.detail, manager, run, alert)
+
+    @router.post('/runs/{rid}/alerts/{aid}/explain')
+    def alert_explain(rid: str, aid: str):
+        run, alert = _alert(rid, aid)
+        if not model_lock.acquire(blocking=False):
+            raise HTTPException(409, 'Yerel model başka bir açıklama üzerinde çalışıyor. Birazdan yeniden deneyin.')
+        try:
+            return _guard(service.explain, manager, run, alert, client_factory)
+        finally:
+            model_lock.release()
+
+    app.include_router(router)

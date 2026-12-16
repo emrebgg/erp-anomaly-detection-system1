@@ -1,0 +1,683 @@
+import { useEffect, useMemo, useState } from 'react'
+import { BookOpen, Download, FileSearch, Play, Sparkles, Upload } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Badge, Card, CardHeader, Disclaimer, NativeSelect, Notice, SectionTitle, Skeleton, Stat } from '@/components/ui/primitives'
+import { errorMessage } from '@/lib/api/client'
+import {
+  ERP_BASE,
+  useAlertDetail,
+  useAuditBenchmark,
+  useAuditRun,
+  useExplainAlert,
+  useLatestAudit,
+  useStartAudit,
+  type AlertDetail,
+  type AuditAlert,
+  type AuditRun,
+  type AuditType,
+  type Benchmark,
+  type Rates,
+} from '@/lib/api/erpAudit'
+import type { Tone } from '@/lib/labels'
+import { cn } from '@/lib/cn'
+
+const SEEDS = [901, 902, 903, 904, 905, 906]
+const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
+const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> = {
+  duplicate_invoice: { label: 'Mükerrer fatura', hint: 'Aynı belge iki kez kaydedilmiş olabilir', tone: 'serious' },
+  overpayment: { label: 'Fazla ödeme', hint: 'Ödenen toplam fatura tutarını aşıyor', tone: 'critical' },
+  payment_before_acceptance: { label: 'Kabulden önce ödeme', hint: 'Kesin ödeme tarihinde kabul kaydı yok', tone: 'warning' },
+  split_purchase: { label: 'Bölünmüş alım', hint: 'Aynı ihtiyaç 22/d limitinin altında parçalanmış', tone: 'warning' },
+  limit_22d: { label: '22/d limit aşımı', hint: 'Tutar işlem tarihindeki limiti aşıyor', tone: 'warning' },
+}
+const FAILURE_SHORT: Record<string, string> = {
+  prose_number: 'pakette olmayan sayı',
+  prose_verdict: 'kesin hüküm',
+  prose_citations: 'pakette olmayan kimlik',
+  prose_conditional: 'koşulsuz ifade',
+  prose_text: 'biçim kuralı',
+  prose_shape: 'alan sözleşmesi',
+  prose_json: 'geçersiz JSON',
+}
+
+const FAILURE: Record<string, string> = {
+  provider_unavailable: 'Yerel model (Ollama) çalışmıyor; açıklama üretilemedi.',
+  provider_error: 'Yerel model hata verdi; yeniden deneyin.',
+  model_mismatch: 'Beklenen yerel model (gemma4:12b) bulunamadı.',
+  incomplete_generation: 'Model yanıtı tamamlanmadı.',
+  response_size: 'Model yanıtı izin verilen boyutu aştı.',
+  response_shape: 'Model yanıtı beklenen biçimde değildi.',
+  prose_json: 'Yanıt geçerli JSON değildi.',
+  prose_shape: 'Yanıt alanları sözleşmeye uymadı.',
+  prose_text: 'Metin biçim kurallarına uymadı (bağlantı, biçim karakteri veya eksik cümle).',
+  prose_citations: 'Olgu veya kaynak kimliği pakette olmayan bir değere bağlandı.',
+  prose_verdict: 'Taslak kesin hukuki hüküm içerdi; reddedildi.',
+  prose_number: 'Taslakta pakette bulunmayan bir sayı geçti; uydurma rakam riskine karşı reddedildi.',
+  prose_conditional: 'Hüküm bağlantısı zorunlu koşullu ifadeyle başlamadı.',
+  no_verified_retrieval: 'İşlem tarihinde bu bulguya bağlı doğrulanmış hüküm yok; model çağrılmadı.',
+  unsupported_operation: 'İşlem türü belirlenemedi; mevzuat paketi kurulmadı.',
+  missing_transaction_dates: 'İşlem tarihi yok; hükmün yürürlüğü kontrol edilemedi.',
+  mixed_source_versions: 'Tarihler farklı hüküm sürümlerine düşüyor; tek metin varsayılmadı.',
+  packet_limit: 'Kanıt paketi model sınırını aştı; kırpılarak gönderilmedi.',
+}
+
+const money2 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const whole = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 })
+/** Amount with its own currency code; never assumes TRY. */
+function money(v: number | null | undefined, currency?: string | null) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return '—'
+  if (currency === 'TRY') return `₺${whole.format(v)}`
+  return currency ? `${whole.format(v)} ${currency}` : whole.format(v)
+}
+const int = new Intl.NumberFormat('tr-TR')
+const pct = new Intl.NumberFormat('tr-TR', { style: 'percent', maximumFractionDigits: 1, minimumFractionDigits: 1 })
+const p = (v: number | null | undefined) => (v === null || v === undefined ? '—' : pct.format(v))
+const day = (iso: string) => (iso ? iso.split('-').reverse().join('.') : '—')
+
+function methodText(a: Pick<AuditAlert, 'method' | 'probability'>) {
+  if (a.method === 'near_duplicate_model')
+    return `Model · ${a.probability !== null && a.probability > 0.999 ? '%99,9 üstü' : p(a.probability)}`
+  if (a.method === 'exact_number') return 'Birebir numara'
+  return 'Kural'
+}
+
+/* ------------------------------------------------------------------ controls */
+
+function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: number; file?: File }) => void }) {
+  const [source, setSource] = useState<'sample' | 'upload'>('sample')
+  const [seed, setSeed] = useState(SEEDS[0])
+  const [file, setFile] = useState<File | null>(null)
+  const ready = source === 'sample' || !!file
+  return (
+    <Card>
+      <CardHeader
+        title="Denetlenecek defter"
+        description="Bir kurumun bir yıllık sipariş, fatura, kabul ve ödeme kayıtları tek seferde taranır."
+      />
+      <div className="grid gap-4 px-5 py-4 md:grid-cols-[1fr_auto] md:items-end">
+        <fieldset className="grid gap-3">
+          <legend className="sr-only">Defter kaynağı</legend>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="radio" name="erp-source" className="mt-1" checked={source === 'sample'} onChange={() => setSource('sample')} />
+            <span>
+              <span className="font-semibold text-ink">Örnek hastane defteri</span>
+              <span className="block text-muted">Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır.</span>
+            </span>
+          </label>
+          {source === 'sample' && (
+            <div className="ml-6 flex flex-wrap items-center gap-2">
+              <NativeSelect
+                aria-label="Örnek defter"
+                value={String(seed)}
+                onChange={(v) => setSeed(Number(v))}
+                className="w-64"
+                options={SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string])}
+              />
+              <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${seed}`}>
+                <Download className="size-3.5" aria-hidden /> Defteri indir (JSON)
+              </a>
+            </div>
+          )}
+          <label className="flex items-start gap-2 text-sm">
+            <input type="radio" name="erp-source" className="mt-1" checked={source === 'upload'} onChange={() => setSource('upload')} />
+            <span>
+              <span className="font-semibold text-ink">Kendi defterimi yükle</span>
+              <span className="block text-muted">
+                JSON: context, orders, invoices, receipts, payments (örnek defterle aynı alanlar; en fazla 60.000 fatura, 24 MB).
+              </span>
+            </span>
+          </label>
+          {source === 'upload' && (
+            <input
+              type="file"
+              accept="application/json,.json"
+              aria-label="Defter dosyası"
+              className="ml-6 text-sm file:mr-3 file:rounded-md file:border file:border-line file:bg-surface-2 file:px-3 file:py-1.5 file:text-sm"
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            />
+          )}
+        </fieldset>
+        <Button variant="primary" disabled={!ready || busy} onClick={() => onStart(source === 'sample' ? { seed } : { seed, file: file! })}>
+          {source === 'sample' ? <Play className="size-4" aria-hidden /> : <Upload className="size-4" aria-hidden />}
+          Defteri tara
+        </Button>
+      </div>
+    </Card>
+  )
+}
+
+/* ------------------------------------------------------------------ results */
+
+function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType | null; onFilter: (t: AuditType | null) => void }) {
+  const alerts = run.alerts ?? []
+  const currency = run.currency ?? null
+  const risk = currency ? alerts.reduce((s, a) => s + a.risk_amount, 0) : null
+  const by = run.confirmed_by
+  const held = Object.values(run.held ?? {}).reduce((s, n) => s + n, 0)
+  return (
+    <div className="grid gap-4">
+      <Card className="grid grid-cols-2 gap-5 px-5 py-4 lg:grid-cols-5">
+        <Stat label="Fatura" value={int.format(run.ledger.invoices)} hint={`${int.format(run.ledger.payments)} ödeme · ${int.format(run.ledger.orders)} sipariş`} />
+        <Stat
+          label="Uyarı"
+          value={int.format(alerts.length)}
+          hint={by ? `${int.format(by.engine)} kural motoru teyitli · ${int.format(by.model)} model adayı` : undefined}
+        />
+        <Stat
+          label="Risk altındaki tutar"
+          value={money(risk, currency)}
+          hint={currency ? 'Uyarıların toplamı; kayıp değildir' : `Para birimleri farklı (${(run.currencies ?? []).join(', ')}); toplanmadı`}
+        />
+        {run.score ? (
+          <>
+            <Stat label="İsabet" value={p(run.score.overall.precision)} hint={`${run.score.overall.fp} yanlış uyarı`} tone="good" />
+            <Stat label="Yakalama" value={p(run.score.overall.recall)} hint={`${run.score.overall.fn} kaçırılan`} tone="good" />
+          </>
+        ) : (
+          <Stat label="Süre" value={`${(run.seconds ?? 0).toLocaleString('tr-TR')} sn`} hint="Etiket yok; isabet ölçülmedi" />
+        )}
+      </Card>
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5" role="group" aria-label="Uyarı türüne göre süz">
+        {TYPES.map((t) => {
+          const row = run.by_type?.[t]
+          const active = filter === t
+          const score = run.score?.per_type[t]
+          return (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onFilter(active ? null : t)}
+              className={cn(
+                'rounded-lg border bg-surface px-3 py-2.5 text-left transition-colors hover:border-brass/60',
+                active ? 'border-brass ring-1 ring-brass' : 'border-line',
+              )}
+            >
+              <span className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-ink">{TYPE_META[t].label}</span>
+                <span className="tnum text-lg font-bold text-ink">{row?.alerts ?? 0}</span>
+              </span>
+              <span className="block text-xs text-muted">{TYPE_META[t].hint}</span>
+              <span className="tnum mt-1 block text-xs font-semibold text-ink-2">{money(row?.risk_amount, currency)}</span>
+              {score && (
+                <span className="tnum block text-xs text-muted">
+                  isabet {p(score.precision)} · yakalama {p(score.recall)}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+      {held > 0 && (
+        <p className="text-xs text-muted">
+          {int.format(held)} aday uyarıya yükseltilmedi: aynı ihtiyaçtan yakın tarihli alımların toplamı işlem tarihindeki 22/d limitini
+          aşmıyor ya da o tarih için doğrulanmış limit yok. Bunlar motorda düşük öncelikli sinyal olarak kalır.
+        </p>
+      )}
+    </div>
+  )
+}
+
+function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selected: string | null; onSelect: (id: string) => void }) {
+  if (!alerts.length) return <p className="px-5 py-6 text-sm text-muted">Bu süzgeçte uyarı yok.</p>
+  return (
+    <ul className="divide-y divide-line" aria-label="Uyarılar">
+      {alerts.map((a) => (
+        <li key={a.id}>
+          <button
+            type="button"
+            onClick={() => onSelect(a.id)}
+            aria-current={selected === a.id}
+            className={cn('grid w-full gap-1 px-5 py-3 text-left hover:bg-surface-2', selected === a.id && 'bg-brass/10')}
+          >
+            <span className="flex flex-wrap items-center gap-2">
+              <Badge tone={TYPE_META[a.type].tone} dot>
+                {TYPE_META[a.type].label}
+              </Badge>
+              <span className="tnum text-sm font-semibold text-ink">{money(a.risk_amount, a.currency)}</span>
+              <span className="text-xs text-muted">{day(a.date)}</span>
+              {a.explanation === 'llm_draft' && <Badge tone="good">Gerekçe var</Badge>}
+            </span>
+            <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
+              <span>{a.supplier_id}</span>
+              <span>{methodText(a)}</span>
+              <span>{a.sources.join(' · ') || 'Hüküm yok'}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const COLUMNS: Record<string, [string, string][]> = {
+  invoices: [['invoice_no', 'Belge no'], ['date', 'Tarih'], ['amount', 'Tutar'], ['currency', 'Para'], ['order_id', 'Sipariş'], ['status', 'Durum']],
+  payments: [['date', 'Tarih'], ['amount', 'Tutar'], ['currency', 'Para'], ['bank_reference', 'Banka işlem no'], ['kind', 'Tür'], ['status', 'Durum']],
+  orders: [['date', 'Tarih'], ['amount', 'Tutar'], ['currency', 'Para'], ['method', 'Yöntem'], ['need_id', 'İhtiyaç'], ['supplier_id', 'Tedarikçi']],
+  receipts: [['date', 'Tarih'], ['order_id', 'Sipariş'], ['accepted', 'Kabul']],
+}
+const TABLE_LABEL: Record<string, string> = { invoices: 'Faturalar', payments: 'Ödemeler', orders: 'Siparişler', receipts: 'Kabuller' }
+const VALUE_TEXT: Record<string, string> = {
+  issued: 'Düzenlendi', cancelled: 'İptal', credit: 'Alacak', completed: 'Tamamlandı', reversed: 'Ters kayıt', pending: 'Bekliyor',
+  settlement: 'Kesin ödeme', advance: 'Avans', unknown: 'Bilinmiyor', direct_22d: '22/d', open: 'Açık ihale', true: 'Evet', false: 'Hayır',
+}
+
+function cell(key: string, value: unknown) {
+  if (value === undefined || value === null || value === '') return '—'
+  if (key === 'date') return day(String(value))
+  if (key === 'amount') return Number.isFinite(Number(value)) ? money2.format(Number(value)) : String(value)
+  return VALUE_TEXT[String(value)] ?? String(value)
+}
+
+function Records({ records }: { records: AlertDetail['records'] }) {
+  const tables = ['invoices', 'payments', 'orders', 'receipts'].filter((t) => records.some((r) => r.table === t))
+  return (
+    <div className="grid gap-3">
+      {tables.map((t) => (
+        <div key={t} className="overflow-x-auto">
+          <p className="eyebrow mb-1">{TABLE_LABEL[t]}</p>
+          <table className="w-full min-w-[28rem] text-left text-xs">
+            <thead className="text-muted">
+              <tr>
+                <th className="py-1 pr-3 font-semibold">Kanıt</th>
+                <th className="py-1 pr-3 font-semibold">Kayıt</th>
+                {COLUMNS[t].map(([, label]) => (
+                  <th key={label} className="py-1 pr-3 font-semibold">
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="tnum text-ink-2">
+              {records
+                .filter((r) => r.table === t)
+                .map((r) => (
+                  <tr key={r.id} className="border-t border-line">
+                    <td className="py-1 pr-3 font-semibold text-ink">{r.id}</td>
+                    <td className="py-1 pr-3">{String(r.record.id)}</td>
+                    {COLUMNS[t].map(([k]) => (
+                      <td key={k} className="py-1 pr-3">
+                        {cell(k, r.record[k])}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Sources({ detail }: { detail: AlertDetail }) {
+  const { legal } = detail
+  if (!legal.sources.length)
+    return (
+      <Notice tone="warning" title="Mevzuat paketi kurulmadı">
+        {FAILURE[legal.abstention_reason ?? ''] ?? legal.abstention_reason}
+      </Notice>
+    )
+  return (
+    <div className="grid gap-3">
+      {legal.sources.map((s) => {
+        const resolution = s.resolutions[0]
+        return (
+          <article key={s.source_id} className="rounded-lg border border-line bg-surface-2/60 px-4 py-3">
+            <header className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p className="text-sm font-bold text-ink">
+                  {s.law} · m.{s.article}
+                </p>
+                <p className="text-xs text-muted">{s.title}</p>
+              </div>
+              <Badge tone="good" dot>
+                İşlem tarihinde yürürlükte
+              </Badge>
+            </header>
+            <p className="mt-2 text-sm text-ink-2">{s.finding_connection}</p>
+            {s.excerpts.slice(0, 3).map((e) => (
+              <blockquote key={e.id} className="mt-2 border-l-2 border-brass/60 pl-3 text-sm italic text-ink-2">
+                {e.text}
+              </blockquote>
+            ))}
+            <p className="mt-2 text-xs text-muted">
+              Sürüm {s.version_id}
+              {resolution?.effective_from && ` · yürürlük ${day(resolution.effective_from)}`}
+              {resolution?.verified_through && ` · resmî metinle ${day(resolution.verified_through)} tarihine kadar doğrulandı`} ·{' '}
+              <a
+                className="underline underline-offset-2"
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${s.law} m.${s.article} resmî kaynak (yeni sekmede açılır)`}
+              >
+                resmî kaynak
+              </a>
+            </p>
+            <p className="mt-1 text-xs text-muted">Sınır: {s.mapping_limit}</p>
+          </article>
+        )
+      })}
+      {legal.rejected.length > 0 && (
+        <p className="text-xs text-muted">
+          Kapsama uyan ama bu bulguya bağlanmayan {legal.rejected.length} hüküm modele verilmedi: {legal.rejected.map((r) => r.source_id).join(', ')}.
+        </p>
+      )}
+    </div>
+  )
+}
+
+function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
+  const explain = useExplainAlert(rid, detail.alert.id)
+  const e = detail.explanation
+  const sources = new Map(detail.legal.sources.map((s) => [s.source_id, `${s.law.split(' ')[0]} m.${s.article.split(' ')[0]}`]))
+  const facts = new Map(detail.facts.map((f) => [f.id, f.label]))
+  const questions = new Map(detail.legal.questions.map((q) => [q.id, q.text]))
+  return (
+    <section aria-labelledby="erp-explain" className="grid gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="erp-explain" className="text-sm font-bold text-ink">
+          Mevzuata dayalı gerekçe
+        </h3>
+        <Button variant={e?.status === 'llm_draft' ? 'secondary' : 'primary'} disabled={explain.isPending || !detail.legal.sources.length} onClick={() => explain.mutate()}>
+          <Sparkles className="size-4" aria-hidden />
+          {explain.isPending ? 'Yerel model yazıyor…' : e ? 'Yeniden üret' : 'Gerekçe üret (yerel model)'}
+        </Button>
+      </div>
+      {explain.isPending && <Skeleton className="h-24" />}
+      {explain.isError && <Notice tone="critical">{errorMessage(explain.error)}</Notice>}
+      {!e && !explain.isPending && (
+        <p className="text-sm text-muted">
+          Model yalnız yukarıdaki olgular, kayıtlar ve işlem tarihinde geçerli hükümlerle beslenir. Her cümlesi olgu ve kaynak kimliğine bağlanmak
+          zorundadır; kesin hüküm, pakette olmayan sayı veya kaynak içeren taslak reddedilir.
+        </p>
+      )}
+      {e?.status === 'llm_draft' && e.output && (
+        <div className="grid gap-3 rounded-lg border border-line px-4 py-3">
+          <p className="text-sm text-ink">{e.output.case_summary}</p>
+          {e.output.connections.map((c, i) => (
+            <div key={i} className="grid gap-1 border-t border-line pt-2">
+              <p className="text-sm text-ink-2">{c.explanation}</p>
+              <p className="flex flex-wrap gap-1.5 text-xs">
+                {c.source_ids.map((s) => (
+                  <Badge key={s} tone="brass">
+                    <BookOpen className="size-3" aria-hidden /> {sources.get(s) ?? s}
+                  </Badge>
+                ))}
+                {c.fact_ids.map((f) => (
+                  <Badge key={f} tone="neutral" title={facts.get(f)}>
+                    {f}
+                    <span className="sr-only">: {facts.get(f)}</span>
+                  </Badge>
+                ))}
+              </p>
+            </div>
+          ))}
+          <div className="border-t border-line pt-2">
+            <p className="eyebrow">İncelenecek sorular</p>
+            <ul className="mt-1 list-disc pl-5 text-sm text-ink-2">
+              {e.output.question_ids.map((q) => (
+                <li key={q}>{questions.get(q) ?? q}</li>
+              ))}
+            </ul>
+          </div>
+          <p className="text-xs text-muted">
+            Denetimden geçti: şema, olgu/kaynak bağları, sayılar, koşullu dil, kesin hüküm yasağı · {e.model_identity?.model}
+          </p>
+        </div>
+      )}
+      {e && e.status !== 'llm_draft' && (
+        <Notice tone={e.status === 'rejected' ? 'warning' : 'info'} title={e.status === 'rejected' ? 'Taslak denetimden geçmedi' : 'Açıklama üretilmedi'}>
+          {FAILURE[e.failure_code ?? ''] ?? e.failure_code}
+        </Notice>
+      )}
+    </section>
+  )
+}
+
+function Detail({ rid, aid }: { rid: string; aid: string }) {
+  const q = useAlertDetail(rid, aid)
+  if (q.isLoading) return <Skeleton className="h-96" />
+  if (q.isError || !q.data) return <Notice tone="critical">{errorMessage(q.error)}</Notice>
+  const d = q.data
+  return (
+    <div className="grid gap-5 px-5 py-4">
+      <header className="grid gap-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone={TYPE_META[d.alert.type].tone} dot>
+            {TYPE_META[d.alert.type].label}
+          </Badge>
+          <Badge tone="neutral">{methodText(d.alert)}</Badge>
+          <Badge tone={d.finding.origin === 'engine' ? 'good' : 'info'}>
+            {d.finding.origin === 'engine' ? 'Kural motoru teyit etti' : 'Model adayı · motorda karşılığı yok'}
+          </Badge>
+          <Badge tone="info">Hukuki hüküm verilmedi</Badge>
+        </div>
+        <h3 className="text-base font-bold text-ink">{d.finding.title}</h3>
+        <p className="text-sm text-ink-2">{d.finding.observation}</p>
+      </header>
+      <section className="grid gap-2" aria-label="Hesaplanan olgular">
+        <p className="eyebrow">Hesaplanan olgular</p>
+        <dl className="grid gap-1.5">
+          {d.facts.map((f) => (
+            <div key={f.id} className="grid grid-cols-[2.5rem_1fr] gap-2 text-sm sm:grid-cols-[2.5rem_1fr_auto]">
+              <dt className="font-semibold text-muted">{f.id}</dt>
+              <dd className="text-ink-2">{f.label}</dd>
+              <dd className="tnum col-start-2 font-semibold text-ink sm:col-start-3">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="grid gap-2" aria-label="Kaynak kayıtlar">
+        <p className="eyebrow">Kaynak kayıtlar</p>
+        <Records records={d.records} />
+      </section>
+      <section className="grid gap-2" aria-label="Mevzuat dayanağı">
+        <p className="eyebrow">İşlem tarihinde geçerli mevzuat dayanağı</p>
+        <Sources detail={d} />
+      </section>
+      <Explanation key={`${rid}:${d.alert.id}`} rid={rid} detail={d} />
+      <section className="grid gap-1 text-sm">
+        <p className="eyebrow">Kesinleşmeden önce</p>
+        <ul className="list-disc pl-5 text-ink-2">
+          {d.finding.missing_information.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
+        {d.finding.alternative_explanations.map((m) => (
+          <p key={m} className="text-muted">
+            Başka açıklama: {m}
+          </p>
+        ))}
+      </section>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ benchmark */
+
+function Row({ label, r, note }: { label: string; r: Rates; note?: string }) {
+  return (
+    <tr className="border-t border-line">
+      <td className="py-1.5 pr-3 text-ink">
+        {label}
+        {note && <span className="block text-xs text-muted">{note}</span>}
+      </td>
+      <td className="tnum py-1.5 pr-3">{p(r.precision)}</td>
+      <td className="tnum py-1.5 pr-3">{p(r.recall)}</td>
+      <td className="tnum py-1.5 pr-3 text-muted">
+        {r.tp} / {r.fp} / {r.fn}
+      </td>
+    </tr>
+  )
+}
+
+function BenchmarkCard({ b }: { b: Benchmark }) {
+  const invoices = b.ledgers.reduce((s, l) => s + l.invoices, 0)
+  return (
+    <Card>
+      <CardHeader
+        title="Kilitli test: 6 hastane-yılı"
+        description={`${int.format(invoices)} fatura · model ve eşik yalnız 8 ayrı eğitim defterinde seçildi.`}
+      />
+      <div className="overflow-x-auto px-5 py-4">
+        <table className="w-full min-w-[30rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Anomali türü</th>
+              <th className="py-1 pr-3 font-semibold">İsabet</th>
+              <th className="py-1 pr-3 font-semibold">Yakalama</th>
+              <th className="py-1 pr-3 font-semibold">DP / YP / KÇ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TYPES.map((t) => (
+              <Row key={t} label={TYPE_META[t].label} r={b.per_type[t]} />
+            ))}
+            <tr className="border-t-2 border-line font-semibold">
+              <td className="py-1.5 pr-3 text-ink">Toplam</td>
+              <td className="tnum py-1.5 pr-3">{p(b.overall.precision)}</td>
+              <td className="tnum py-1.5 pr-3">{p(b.overall.recall)}</td>
+              <td className="tnum py-1.5 pr-3 text-muted">
+                {b.overall.tp} / {b.overall.fp} / {b.overall.fn}
+              </td>
+            </tr>
+            <tr>
+              <td colSpan={4} className="pt-4 text-xs font-semibold uppercase tracking-wide text-muted">
+                Karşılaştırma
+              </td>
+            </tr>
+            <Row label="Mükerrer fatura · yalnız birebir numara kuralı" r={b.duplicate_exact_rule_only} note="Öğrenen eşleştirici olmadan" />
+            <Row label="Bölünmüş alım · motorun 7 günlük sezgisi" r={b.split_engine_heuristic_only} note="Tarihli 22/d limiti süzgeci olmadan" />
+          </tbody>
+        </table>
+        <p className="mt-4 text-xs text-muted">
+          Gösterilen sürüm v3; test etiketleri önceki koşularda görüldü, üç koşu da raporda. v2: üretecin yalnız mükerrerlerde siparişi boş bıraktığı
+          ipucu modelden çıkarıldı. v3: Ocak 2025 için 2024 22/d limiti resmî KİK tablosundan eklendi ve üretecin etiketleri tarihteki limite
+          bağlandı (önce bütün yıl 800.366 TL varsayılmıştı). İlk koşu: isabet {p(b.post_test_change.first_run_overall.precision)}, yakalama{' '}
+          {p(b.post_test_change.first_run_overall.recall)}; v2: {p(b.post_test_change.v2_overall.precision)} /{' '}
+          {p(b.post_test_change.v2_overall.recall)}.
+        </p>
+        {b.llm && (
+          <p className="mt-3 text-xs text-muted">
+            <span className="font-semibold text-ink-2">Mevzuat gerekçesi denetimi:</span> {b.llm.seeds.join(' ve ')} defterlerinde her türün ilk{' '}
+            {b.llm.per_group} uyarısı (önceden sabit seçim) yerel modelle ({b.llm.models.join(', ')}) yazdırıldı;{' '}
+            <span className="tnum font-semibold text-ink-2">
+              {b.llm.accepted}/{b.llm.attempts}
+            </span>{' '}
+            taslak V3 denetiminden geçti
+            {b.llm.accepted < b.llm.attempts &&
+              ` · reddedilenler: ${Object.entries(
+                Object.values(b.llm.groups).reduce<Record<string, number>>((all, g) => {
+                  for (const [code, n] of Object.entries(g.failures)) all[code] = (all[code] ?? 0) + n
+                  return all
+                }, {}),
+              )
+                .map(([code, n]) => `${n} × ${FAILURE_SHORT[code] ?? code}`)
+                .join(', ')}`}
+            . Denetim biçim ve dayanağı sınar; hukuki
+            doğruluk ayrıca uzman incelemesi ister.
+          </p>
+        )}
+        <Disclaimer className="mt-3">
+          Defterler ve etiketler geliştirici üretecinden gelir (sentetik kamu hastanesi, 2025); kurum verisi veya uzman etiketi değildir. Kural
+          türlerinin yüksek isabeti kuralın doğru kodlandığını gösterir. Kaçırılan 9 bölünme/limit kaydı Ocak 2025 tarihlidir: 2025 limit tebliği 1
+          Şubat'tan geçerli, 2024 tebliği korpusta yok; motor bu tarihte bilerek çekimser kalır. Hukuki ve anlamsal doğruluk ölçülmedi.
+        </Disclaimer>
+      </div>
+    </Card>
+  )
+}
+
+/* ------------------------------------------------------------------ page */
+
+export default function ErpAuditPage() {
+  const latest = useLatestAudit()
+  const [rid, setRid] = useState<string | null>(null)
+  const [filter, setFilter] = useState<AuditType | null>(null)
+  const [picked, setSelected] = useState<string | null>(null)
+  const start = useStartAudit((run) => {
+    setRid(run.id)
+    setSelected(null)
+    setFilter(null)
+  })
+  useEffect(() => {
+    if (!rid && latest.isFetchedAfterMount && latest.data?.run) setRid(latest.data.run.id)
+  }, [rid, latest.isFetchedAfterMount, latest.data])
+  const run = useAuditRun(rid)
+  const bench = useAuditBenchmark()
+  const data = run.data
+  const alerts = useMemo(() => (data?.alerts ?? []).filter((a) => !filter || a.type === filter), [data?.alerts, filter])
+  // Selection follows the filter: an alert hidden by the filter is never shown.
+  const selected = data?.state === 'done' ? (alerts.some((a) => a.id === picked) ? picked : (alerts[0]?.id ?? null)) : null
+
+  return (
+    <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 md:px-8">
+      <SectionTitle
+        title="ERP satın alma denetimi"
+        description="Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir."
+        eyebrow={
+          <span className="inline-flex items-center gap-1">
+            <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti
+          </span>
+        }
+      />
+      <Controls busy={start.isPending || data?.state === 'running'} onStart={(input) => start.mutate(input)} />
+      {start.isError && <Notice tone="critical">{errorMessage(start.error)}</Notice>}
+      {data?.state === 'running' && (
+        <Card className="px-5 py-4">
+          <p className="text-sm font-semibold text-ink">Defter taranıyor ve adaylar motorla teyit ediliyor…</p>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-label="Defter tarama ilerlemesi" aria-valuemin={0} aria-valuemax={data.progress[1] || 1} aria-valuenow={data.progress[0]}>
+            <div className="h-full bg-brass transition-[width]" style={{ width: `${data.progress[1] ? (100 * data.progress[0]) / data.progress[1] : 5}%` }} />
+          </div>
+          <p className="mt-1 text-xs text-muted">
+            {int.format(data.progress[0])} / {int.format(data.progress[1])} aday
+          </p>
+        </Card>
+      )}
+      {data?.state === 'failed' && <Notice tone="critical" title="Tarama tamamlanamadı">{data.error}</Notice>}
+      {run.isError && (
+        <Notice tone="critical" title="Tarama durumu alınamadı">
+          {errorMessage(run.error)} Uygulama yeniden başlatıldıysa taramayı yeniden başlatın.
+        </Notice>
+      )}
+      {data?.state === 'done' && (
+        <>
+          {data.score && (
+            <Notice tone="good" title={`Bu defterde ${int.format(data.score.overall.tp)} gerçek anomali yakalandı, ${data.score.overall.fp} yanlış uyarı`}>
+              Sonuç, defterle gelen enjeksiyon etiketleriyle karşılaştırıldı ({(data.seconds ?? 0).toLocaleString('tr-TR')} sn). Etiketsiz kendi defterinizde
+              isabet ölçülmez; kural uyarıları yine motor teyitli, bütün uyarılar tarih kapılı kaynaklıdır.
+            </Notice>
+          )}
+          <Summary run={data} filter={filter} onFilter={setFilter} />
+          <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+            <Card className="max-h-[28rem] overflow-y-auto xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)]">
+              <CardHeader
+                title={filter ? TYPE_META[filter].label : 'Bütün uyarılar'}
+                description="Risk tutarına göre sıralı"
+                actions={
+                  <a
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+                    href={`${ERP_BASE}/runs/${data.id}/report.csv`}
+                    aria-label="Bütün uyarıları, kaynaklarını ve üretilen gerekçeleri CSV olarak indir"
+                  >
+                    <Download className="size-3.5" aria-hidden /> Rapor (CSV)
+                  </a>
+                }
+              />
+              <AlertList alerts={alerts} selected={selected} onSelect={setSelected} />
+            </Card>
+            <Card>{selected ? <Detail rid={data.id} aid={selected} /> : <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>}</Card>
+          </div>
+        </>
+      )}
+      {!data && !latest.isLoading && (
+        <Notice tone="brass" title="Başlamak için bir defter seçip taramayı başlatın">
+          Örnek defter, 2025 yılı için 2.200'ü aşkın fatura ve ödeme içeren sentetik bir kamu hastanesidir; içine bilinen anomaliler yerleştirilmiştir.
+        </Notice>
+      )}
+      {bench.data && <BenchmarkCard b={bench.data} />}
+    </div>
+  )
+}

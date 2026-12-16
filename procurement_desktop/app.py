@@ -229,6 +229,8 @@ def create_app(root=None, folder=None, stop_callback=None):
     register_live_invoices(app, storage=folder, model_lock=lock, client_factory=local_model_client)
     from anomaly_focus.api import register as register_focus
     register_focus(app, lock)
+    from erp_audit.api import register as register_erp_audit
+    register_erp_audit(app, lock, local_model_client)
 
     @app.post('/api/procurement-legal/import-preview')
     async def import_preview(file:UploadFile=File(...)):

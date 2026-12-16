@@ -4,6 +4,7 @@ import { Layout } from '@/components/shell/Layout'
 import { RouteError } from './RouteError'
 
 const Focus = lazy(() => import('@/features/focus/FocusPage'))
+const ErpAudit = lazy(() => import('@/features/erpAudit/ErpAuditPage'))
 const Home = lazy(() => import('@/features/home/HomePage'))
 const Dataset = lazy(() => import('@/features/dataset/DatasetPage'))
 const FullDataset = lazy(() => import('@/features/dataset/FullDatasetPage'))
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
     errorElement: <RouteError />,
     children: [
       { index: true, element: <Focus /> },
+      { path: 'erp-denetimi', element: <ErpAudit /> },
       { path: 'baslangic', element: <Home /> },
       { path: 'arastirma', element: <ResearchHub /> },
       { path: 'veri-analizi', element: <Dataset /> },

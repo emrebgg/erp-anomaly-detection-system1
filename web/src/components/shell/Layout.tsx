@@ -77,6 +77,7 @@ export function Layout() {
     },
     'mod+shift+p': () => window.print(),
     'g b': () => nav('/'),
+    'g e': () => nav('/erp-denetimi'),
     'g i': () => nav('/satin-alma-inceleme'),
     'g d': () => nav('/dosyalar'),
     'g a': () => nav('/arastirma'),

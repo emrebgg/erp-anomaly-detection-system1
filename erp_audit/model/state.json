@@ -1,0 +1,73 @@
+{
+  "version": "erp_audit_v1",
+  "features": [
+    "exact_no",
+    "norm_equal",
+    "digits_equal",
+    "edit_distance",
+    "similarity",
+    "transposition",
+    "log_seq_gap",
+    "day_gap",
+    "amount_rel_diff",
+    "vat_ratio",
+    "same_order",
+    "order_overbilled",
+    "extra_invoices",
+    "shape_breaks",
+    "log_same_amount"
+  ],
+  "params": {
+    "objective": "binary",
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_data_in_leaf": 10,
+    "feature_fraction": 1.0,
+    "bagging_fraction": 1.0,
+    "seed": 20261216,
+    "deterministic": true,
+    "force_row_wise": true,
+    "num_threads": 1,
+    "verbose": -1
+  },
+  "rounds": 300,
+  "threshold": 0.3,
+  "threshold_rule": "max F1 on leave-one-ledger-out predictions, exact-number repeats always flagged",
+  "train_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "test_seeds_used": false,
+  "oof": {
+    "pairs": 3320,
+    "positive_pairs": 201,
+    "tp": 197,
+    "fp": 7,
+    "fn": 4,
+    "precision": 0.9656862745098039,
+    "recall": 0.9800995024875622,
+    "f1": 0.9728395061728394
+  },
+  "oof_exact_rule_only": {
+    "tp": 50,
+    "fp": 1,
+    "fn": 151,
+    "precision": 0.9803921568627451,
+    "recall": 0.24875621890547264,
+    "f1": 0.3968253968253968
+  },
+  "model_sha256": "fc9e6edfaff3f59932e8d05d4f2dd04e9cf7621d117063a600c27cbdab72150e",
+  "code_sha256": {
+    "synth.py": "ab76c0d58a290a4be7fb04470e9a87bdaa6bac536f51d728a83ce381ee8d7707",
+    "duplicates.py": "677254e221bcd64733fff96defd9e6f396be4de38e0fee017475ddc9b6e1c229",
+    "detect.py": "639dd440e069439df386d4d9e6de6484b3a9aa6dfb7fc3b963f7adbe8f487804",
+    "benchmark.py": "5e3a6a5dfe0498fe72e9661ee75983a3a2b4f404c8a075c31221ebaaf9af1464"
+  },
+  "trained_at": "2026-12-16T17:15:17.010476+00:00"
+}

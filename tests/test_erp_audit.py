@@ -1,0 +1,279 @@
+"""Ledger audit: generator, matcher, engine confirmation, legal gating, API and locked-test reproduction."""
+import json
+import time
+from copy import deepcopy
+
+import pytest
+from fastapi.testclient import TestClient
+
+from erp_audit import benchmark, service
+from erp_audit.detect import Matcher, confirm, scan, score, units
+from erp_audit.duplicates import FEATURES, damerau, norm, pair_labels, pair_matrix
+from erp_audit.synth import generate
+from erp_audit.legal_supplement import SupplementedCorpus
+from procurement_legal.corpus import CorpusError
+from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
+from procurement_rag.rationales_v3 import packet
+
+DEV = 501  # neither a training nor a locked-test ledger
+
+
+@pytest.fixture(scope='module')
+def corpus():
+    return SupplementedCorpus()
+
+
+@pytest.fixture(scope='module')
+def matcher():
+    return Matcher()
+
+
+@pytest.fixture(scope='module')
+def ledger():
+    return generate(DEV)
+
+
+@pytest.fixture(scope='module')
+def run(ledger, matcher, corpus):
+    return scan(ledger, matcher, corpus)
+
+
+def test_generator_is_deterministic_and_schema_valid(ledger):
+    assert generate(DEV) == ledger
+    Context.model_validate(ledger['context'])
+    for table, model in (('orders', Order), ('invoices', Invoice), ('receipts', Receipt), ('payments', Payment)):
+        assert ledger[table]
+        for row in ledger[table]:
+            model.model_validate(row)
+    assert all(ledger['labels'][k] for k in ledger['labels'])
+
+
+def test_normalisation_and_distance():
+    assert norm('abc-2025 0O01') == norm('ABC20250001')
+    assert damerau('12345', '12435') == 1
+    assert damerau('ABC', 'ABD') == 1
+
+
+def test_every_true_pair_reaches_the_matcher(ledger):
+    pairs, matrix = pair_matrix(ledger)
+    assert matrix.shape[1] == len(FEATURES)
+    labels, truth = pair_labels(ledger, pairs)
+    assert labels.sum() == len(truth)
+
+
+def test_matcher_state_was_chosen_without_test_ledgers(matcher):
+    state = matcher.state
+    assert state['test_seeds_used'] is False
+    assert set(state['train_seeds']).isdisjoint(benchmark.TEST)
+    assert DEV not in state['train_seeds'] and DEV not in benchmark.TEST
+    assert 0 < state['threshold'] < 1
+
+
+def test_scan_alerts_are_engine_confirmed_and_legally_gated(run, ledger):
+    assert run['alerts']
+    for alert in run['alerts']:
+        assert alert['engine']['status'] == 'confirmed'
+        assert alert['engine']['legal_ready'], alert
+    per = score(ledger, run['alerts'])
+    assert per['duplicate_invoice']['tp'] > 0 and per['overpayment']['tp'] > 0
+
+
+def test_split_below_limit_is_not_an_alert(run):
+    held = [u for u in run['unconfirmed'] if u['type'] == 'split_purchase']
+    assert held and all(u['engine']['status'] == 'below_threshold' for u in held)
+    assert all(not (u['engine'].get('threshold_pattern') or {}).get('combined_above') for u in held)
+
+
+def test_near_duplicate_finding_builds_a_v3_packet(run, ledger, corpus):
+    alert = next(a for a in run['alerts'] if a['method'] == 'near_duplicate_model')
+    verdict, result, fid = confirm(ledger, alert, corpus)
+    finding = next(f for f in result['findings'] if f['id'] == fid)
+    assert finding['legal_verdict'] == 'not_determined' and finding['model']['probability'] >= 0.5
+    assert result['derived_from_analysis_sha256'] != result['analysis_sha256']
+    context = packet(result, fid, corpus)
+    assert context['abstention_reason'] is None
+    assert [s['source_id'] for s in context['sources']] == ['TR-213-230']
+
+
+def test_foreign_ledger_gets_no_turkish_law(run, ledger, corpus):
+    foreign = deepcopy(ledger)
+    foreign['context'] = {**ledger['context'], 'country': 'foreign'}
+    alert = next(a for a in run['alerts'] if a['type'] == 'overpayment')
+    verdict, result, fid = confirm(foreign, alert, corpus)
+    assert verdict['status'] == 'confirmed' and verdict['legal_ready'] is False
+    assert packet(result, fid, corpus)['abstention_reason'] is not None
+
+
+def test_unlabelled_scoring_and_units(ledger):
+    assert sum(len(v) for v in units({'labels': {}}).values()) == 0
+    assert all(v['tp'] == 0 for v in score(ledger, []).values())
+
+
+def test_upload_validation():
+    with pytest.raises(service.LedgerError):
+        service.parse_ledger(b'[]')
+    with pytest.raises(service.LedgerError):
+        service.parse_ledger(json.dumps({'context': {'audit_date': '2026-01-31'}, 'orders': [], 'invoices': []}).encode())
+    small = generate(DEV)
+    small['invoices'] = small['invoices'][:5] + small['invoices'][:1]
+    with pytest.raises(service.LedgerError, match='benzersiz'):
+        service.parse_ledger(json.dumps(small).encode())
+    late = generate(DEV)
+    late['payments'][0]['date'] = '2026-06-01'
+    with pytest.raises(service.LedgerError, match='denetim tarihinden'):
+        service.parse_ledger(json.dumps(late).encode())
+    with pytest.raises(service.LedgerError, match='Tanınmayan'):
+        service.parse_ledger(json.dumps({**generate(DEV), 'extra': 1}).encode())
+
+
+def test_locked_test_reproduces_the_published_v3(matcher):
+    report = json.loads((benchmark.REPORT / 'locked_test_v3.json').read_text(encoding='utf-8'))
+    first = json.loads((benchmark.REPORT / 'locked_test_first_run.json').read_text(encoding='utf-8'))
+    assert report['post_test_change']['first_run_overall'] == first['overall']
+    again = benchmark.evaluate(benchmark.TEST, matcher)
+    assert again['per_type'] == report['per_type']
+    assert again['overall'] == report['overall']
+    assert report['matcher']['model_sha256'] == matcher.state['model_sha256']
+
+
+def test_api_sample_run_detail_and_explain_without_model(tmp_path):
+    from procurement_desktop.app import create_app
+    from payables_system2.client import ProviderError
+
+    app = create_app(tmp_path)
+
+    class Offline:
+        def __init__(self, settings):
+            raise ProviderError('offline')
+
+    app.state.erp_audit  # registered
+    client = TestClient(app)
+    assert client.post('/api/erp-audit/runs/sample', json={'seed': 1}).status_code == 422
+    rid = client.post('/api/erp-audit/runs/sample', json={'seed': 901}).json()['id']
+    for _ in range(200):
+        body = client.get(f'/api/erp-audit/runs/{rid}').json()
+        if body['state'] != 'running':
+            break
+        time.sleep(0.1)
+    assert body['state'] == 'done', body.get('error')
+    assert body['score']['overall']['precision'] >= 0.95 and body['alerts']
+    aid = body['alerts'][0]['id']
+    detail = client.get(f'/api/erp-audit/runs/{rid}/alerts/{aid}').json()
+    assert detail['legal']['sources'] and detail['legal_validation'] is False
+    assert all(s['resolutions'][0]['status'] == 'verified' for s in detail['legal']['sources'])
+    assert client.get(f'/api/erp-audit/runs/{rid}/alerts/X').status_code == 404
+    assert client.get('/api/erp-audit/runs/nope').status_code == 404
+    assert client.get('/api/erp-audit/benchmark').json()['overall']['tp'] > 0
+    # Offline model: the attempt is recorded as unavailable, never as a draft.
+    import erp_audit.api as erp_api  # noqa: F401
+    from erp_audit import service as svc
+    manager = app.state.erp_audit
+    run = manager.get(rid)
+    alert = svc.find_alert(run, aid)
+    attempt = svc.explain(manager, run, alert, Offline)
+    assert attempt['status'] == 'provider_unavailable' and attempt['output'] is None
+    assert client.get(f'/api/erp-audit/runs/{rid}/alerts/{aid}').json()['explanation']['status'] == 'provider_unavailable'
+    bad = client.post('/api/erp-audit/runs/upload', files={'file': ('d.json', b'{"x": 1}', 'application/json')})
+    assert bad.status_code == 422
+
+
+def test_review_regressions_missing_order_and_large_framework_order(ledger, matcher, corpus):
+    broken = deepcopy(ledger)
+    pair = broken['labels']['duplicate_pairs'][0]
+    ids = {pair['first'], pair['second']}
+    for row in broken['invoices']:
+        if row['id'] in ids:
+            row['order_id'] = 'ORD-MISSING'
+    run = scan(broken, matcher, corpus)  # must not raise
+    assert run['alerts']
+    big = deepcopy(ledger)
+    order = next(o for o in big['orders'] if o['need_id'].startswith('HIZ'))
+    big['receipts'] += [{'id': f'RX{n}', 'order_id': order['id'], 'date': '2025-01-03', 'accepted': True} for n in range(250)]
+    inv = next(i for i in big['invoices'] if i['order_id'] == order['id'])
+    extra = {'id': 'PX', 'invoice_id': inv['id'], 'date': '2025-12-20', 'amount': inv['amount'], 'currency': 'TRY',
+             'bank_reference': 'BX', 'status': 'completed', 'kind': 'settlement'}
+    big['payments'].append(extra)
+    found = [a for a in scan(big, matcher, corpus)['alerts'] if a['type'] == 'overpayment' and a['unit'] == inv['id']]
+    assert found, 'overpayment on a framework order with 250+ receipts must still be confirmed'
+
+
+def test_review_regressions_pair_limit(monkeypatch, ledger):
+    from erp_audit import duplicates
+    monkeypatch.setattr(duplicates, 'MAX_PAIRS', 10)
+    with pytest.raises(duplicates.PairLimit):
+        duplicates.candidate_pairs(ledger)
+
+
+def test_review_regressions_upload_cross_checks_and_labels():
+    base = generate(DEV)
+    bad = deepcopy(base)
+    bad['invoices'][0]['supplier_id'] = 'TED-9999'
+    with pytest.raises(service.LedgerError, match='tutarsız'):
+        service.parse_ledger(json.dumps(bad).encode())
+    bad = deepcopy(base)
+    bad['labels']['split_orders'] = [{'orders': 'O001'}]
+    with pytest.raises(service.LedgerError, match='labels'):
+        service.parse_ledger(json.dumps(bad).encode())
+    bad = deepcopy(base)
+    bad['labels']['limit_orders'] = [{'order': 'NO_SUCH_ID'}]
+    with pytest.raises(service.LedgerError, match='labels'):
+        service.parse_ledger(json.dumps(bad).encode())
+    assert service.parse_ledger(json.dumps(base).encode())['labels'] == base['labels']
+
+
+def test_review_regressions_busy_and_not_ready():
+    manager = service.Manager()
+    run = service.Run(generate(DEV), {'kind': 'sample', 'seed': DEV})
+    manager.runs[run.id] = run  # a scan still running
+    with pytest.raises(service.Busy):
+        manager.start(generate(DEV), {'kind': 'sample', 'seed': DEV})
+    with pytest.raises(service.NotReady):
+        service.find_alert(run, 'E00001')
+
+
+def test_report_csv_lists_alerts_and_neutralises_formulas():
+    import csv
+    import io
+    assert service._cell('=HYPERLINK("x")') == '\'=HYPERLINK("x")'
+    assert service._cell('-5') == "'-5" and service._cell('TED-1') == 'TED-1'
+    manager = service.Manager()
+    run = manager.start(generate(DEV), {'kind': 'sample', 'seed': DEV})
+    while run.snapshot()['state'] == 'running':
+        time.sleep(0.1)
+    rows = list(csv.reader(io.StringIO(service.report_csv(run).lstrip('﻿')), delimiter=';'))
+    assert rows[0] == service.REPORT_COLUMNS
+    assert len(rows) - 1 == len(run.snapshot()['result']['alerts'])
+    assert {r[6] for r in rows[1:]} == {'Kural motoru', 'Model adayı'}
+    assert all(r[13] == 'Belirlenmedi (inceleme adayı)' for r in rows[1:])
+
+
+def test_supplement_adds_2024_limit_without_touching_corpus_v7(tmp_path):
+    import shutil
+    from erp_audit import legal_supplement
+    from procurement_legal.corpus import Corpus as PlainCorpus
+    plain, sup = PlainCorpus(), SupplementedCorpus()
+    assert plain.limit('2025-01-15', 'metropolitan')['status'] == 'no_version_at_date'
+    jan = sup.limit('2025-01-15', 'metropolitan')
+    assert (jan['status'], jan['amount'], jan['supplement']) == ('verified', '622756.00', True)
+    assert sup.limit('2025-01-15', 'other')['amount'] == '207453.00'
+    assert sup.limit('2025-03-01', 'metropolitan')['amount'] == '800366.00'
+    assert sup.limit('2024-01-15', 'metropolitan')['status'] == 'no_version_at_date'
+    assert sup.resolve('TR-LIMIT-22D', '2025-01-15')['status'] == 'verified'
+    assert sup.base_registry_sha256 == plain.registry_sha256 != sup.registry_sha256
+    # A changed supplement byte is refused, never silently used.
+    shutil.copytree(legal_supplement.SUPPLEMENT_DIR, tmp_path / 's')
+    manifest = tmp_path / 's' / 'supplement.json'
+    manifest.write_bytes(manifest.read_bytes().replace(b'622756.00', b'722756.00'))
+    with pytest.raises(CorpusError):
+        SupplementedCorpus(supplement_dir=tmp_path / 's')
+
+
+def test_generator_labels_follow_dated_limit():
+    from erp_audit.synth import LIMIT_22D_2024, limit_on
+    from datetime import date as day
+    assert limit_on(day(2025, 1, 31)) == LIMIT_22D_2024 and limit_on(day(2025, 2, 1)) == 800366
+    ledger = generate(DEV)
+    labelled = {o for g in ledger['labels']['split_orders'] for o in g['orders']} | {g['order'] for g in ledger['labels']['limit_orders']}
+    for o in ledger['orders']:
+        if o['method'] == 'direct_22d' and o['id'] not in labelled:
+            assert float(o['amount']) <= limit_on(day.fromisoformat(o['date']))
