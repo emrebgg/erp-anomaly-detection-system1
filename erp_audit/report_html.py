@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from html import escape
 
 from . import VERSION
-from .detect import TYPES
+from .procedure import ALL_TYPES as TYPES
 from .service import NotReady, detail
 
 REVIEW = {'reviewed': 'İncelendi', 'false_alarm': 'Yanlış alarm', 'escalated': 'Devredildi'}

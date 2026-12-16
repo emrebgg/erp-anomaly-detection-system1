@@ -18,9 +18,11 @@ from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 
 from . import VERSION, prose_audit
 from . import signals as review_signals
+from . import procedure
 from procurement_legal.corpus import CorpusError
 
-from .detect import TYPES, Matcher, confirm, scan, score
+from .detect import Matcher, scan, score
+from .procedure import ALL_TYPES as TYPES, confirm
 from .duplicates import PairLimit
 from .synth import generate
 
@@ -119,7 +121,10 @@ LABEL_SHAPES = {'duplicate_pairs': (('first', 'invoices'), ('second', 'invoices'
                 'overpayment_invoices': (('invoice', 'invoices'),),
                 'early_payments': (('payment', 'payments'),),
                 'split_orders': (('orders', 'orders'),),
-                'limit_orders': (('order', 'orders'),)}
+                'limit_orders': (('order', 'orders'),),
+                'document_orders': (('order', 'orders'),),
+                'sequence_orders': (('order', 'orders'),)}
+OPTIONAL_LABELS = ('document_orders', 'sequence_orders')  # procedure labels, only in injected ledgers
 
 
 def _labels(labels, ledger):
@@ -129,6 +134,8 @@ def _labels(labels, ledger):
     ids = {t: {r['id'] for r in ledger[t]} for t in MODELS}
     out = {}
     for key, fields in LABEL_SHAPES.items():
+        if key in OPTIONAL_LABELS and key not in labels:
+            continue
         rows = labels.get(key, [])
         if type(rows) is not list or len(rows) > MAX_LABELS:
             raise LedgerError(f'labels.{key} en fazla {MAX_LABELS} öğeli liste olmalı.')
@@ -253,8 +260,14 @@ class Manager:
                 with run.lock:
                     run.progress = [done, total]
             result = scan(run.ledger, matcher, corpus, progress)
-            if run.ledger.get('labels'):
-                result['score'] = score(run.ledger, result['alerts'])
+            # Direct-procurement file checks (erp_audit/procedure.py): engine-confirmed, D-prefixed alerts.
+            extra = procedure.scan(run.ledger, corpus)
+            procedure.merge(result, extra)
+            labels = run.ledger.get('labels')
+            if labels:
+                result['score'] = score(run.ledger, [a for a in result['alerts'] if a['type'] not in procedure.TYPES])
+                if extra['alerts'] or any(labels.get(k) for k in procedure.LABEL_KEYS):
+                    result['score'].update(procedure.score(run.ledger, result['alerts']))
             # Review signals: a separate list, never alerts, never sent to the LLM (erp_audit/signals.py).
             result['signals'] = review_signals.scan(run.ledger, corpus)
             if run.ledger.get('signal_labels'):

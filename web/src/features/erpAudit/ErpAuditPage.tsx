@@ -42,12 +42,20 @@ const SEEDS = [901, 902, 903, 904, 905, 906]
 /** Used blind ledgers of the review-signal test, with injected signal labels (demo). */
 const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
 const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
+/** Doğrudan temin dosya kontrolleri (TR-DT-4); kartı yalnız uyarı veya etiket varsa gösterilir. */
+const PROCEDURE_TYPES: AuditType[] = ['direct_documents', 'approval_sequence']
 const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> = {
   duplicate_invoice: { label: 'Mükerrer fatura', hint: 'Aynı belge iki kez kaydedilmiş olabilir', tone: 'serious' },
   overpayment: { label: 'Fazla ödeme', hint: 'Ödenen toplam fatura tutarını aşıyor', tone: 'critical' },
   payment_before_acceptance: { label: 'Kabulden önce ödeme', hint: 'Kesin ödeme tarihinde kabul kaydı yok', tone: 'warning' },
   split_purchase: { label: 'Bölünmüş alım', hint: 'Aynı ihtiyaç 22/d limitinin altında parçalanmış', tone: 'warning' },
   limit_22d: { label: '22/d limit aşımı', hint: 'Tutar işlem tarihindeki limiti aşıyor', tone: 'warning' },
+  direct_documents: {
+    label: 'Doğrudan temin belgesi eksik',
+    hint: 'Tam bildirilen dosyada onay veya fiyat araştırması yok',
+    tone: 'warning',
+  },
+  approval_sequence: { label: 'Onaydan önce fiyat araştırması', hint: 'Piyasa araştırması onay tarihinden önce', tone: 'warning' },
 }
 const FAILURE_SHORT: Record<string, string> = {
   prose_number: 'pakette olmayan sayı',
@@ -210,7 +218,7 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
         )}
       </Card>
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5" role="group" aria-label="Uyarı türüne göre süz">
-        {TYPES.map((t) => {
+        {[...TYPES, ...PROCEDURE_TYPES.filter((t) => (run.by_type?.[t]?.alerts ?? 0) > 0 || run.score?.per_type[t])].map((t) => {
           const row = run.by_type?.[t]
           const active = filter === t
           const score = run.score?.per_type[t]
@@ -242,8 +250,9 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
       </div>
       {held > 0 && (
         <p className="text-xs text-muted">
-          {int.format(held)} aday uyarıya yükseltilmedi: aynı ihtiyaçtan yakın tarihli alımların toplamı işlem tarihindeki 22/d limitini
-          aşmıyor ya da o tarih için doğrulanmış limit yok. Bunlar motorda düşük öncelikli sinyal olarak kalır.
+          {int.format(held)} aday uyarıya yükseltilmedi; kural motoru kendi kayıtlarında teyit etmedi. Örnekler: aynı ihtiyaçtan
+          alımların toplamı işlem tarihindeki 22/d limitini aşmıyor, alım dosyası tam bildirilmemiş, onay ve fiyat araştırması aynı
+          gün (saat olmadan sıra belirlenemez). Bunlar motorda düşük öncelikli sinyal olarak kalır.
         </p>
       )}
     </div>
@@ -1026,7 +1035,7 @@ export default function ErpAuditPage() {
         description="Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir."
         eyebrow={
           <span className="inline-flex items-center gap-1">
-            <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti
+            <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti · doğrudan temin belgeleri
           </span>
         }
       />

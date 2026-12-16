@@ -1,0 +1,75 @@
+"""Direct-procurement file alerts (erp_audit.procedure) and their injector."""
+import json
+import time
+
+import pytest
+
+from erp_audit import procedure, service
+from erp_audit.legal_supplement import SupplementedCorpus
+from erp_audit.synth import generate
+from erp_audit.synth_procedure import generate_with_procedure
+
+DEV = 501
+
+
+@pytest.fixture(scope='module')
+def corpus():
+    return SupplementedCorpus()
+
+
+@pytest.fixture(scope='module')
+def ledger():
+    return service.parse_ledger(json.dumps(generate_with_procedure(DEV)).encode())
+
+
+def test_uninjected_ledger_has_no_candidate(corpus):
+    assert procedure.scan(generate(DEV), corpus)['candidates'] == 0
+
+
+def test_injected_positives_are_confirmed_and_look_alikes_held_back(ledger, corpus):
+    result = procedure.scan(ledger, corpus)
+    assert procedure.score(ledger, result['alerts']) == {
+        'direct_documents': {'tp': 6, 'fp': 0, 'fn': 0}, 'approval_sequence': {'tp': 6, 'fp': 0, 'fn': 0}}
+    assert all(a['id'].startswith('D') and a['engine']['legal_ready'] for a in result['alerts'])
+    assert {r['source_id'] for a in result['alerts'] for r in a['engine']['legal_references']} == {'TR-DT-4'}
+    held = {(u['type'], tuple(u['engine']['engine_statuses'])) for u in result['unconfirmed']}
+    # Incomplete file: the engine excludes it. Same-day dates: insufficient evidence, never a guess.
+    assert held == {('direct_documents', ()), ('approval_sequence', ('insufficient_evidence',))}
+
+
+def test_rule_edges(corpus):
+    base = generate(DEV)
+    order = next(o for o in base['orders'] if o['method'] == 'direct_22d')
+    def run(**change):
+        ledger = {**base, 'orders': [{**order, **change}]}
+        return [(a['type'], a['engine']['status']) for a in
+                [{**c, 'engine': procedure.confirm(ledger, c, corpus)[0]} for c in procedure.candidates(ledger)]]
+    assert run() == []
+    assert run(market_research_reference='') == [('direct_documents', 'confirmed')]
+    assert run(approval_date='2025-01-02', market_research_date='2025-01-03') == []
+    assert run(approval_date='2025-01-03', market_research_date='2025-01-02', date='2025-01-05') == \
+        [('approval_sequence', 'confirmed')]
+    assert run(method='open', approval_reference='') == []
+    assert run(status='cancelled', approval_reference='') == []
+
+
+def test_service_merges_scores_and_explains(ledger, monkeypatch):
+    manager = service.Manager()
+    run = manager.start(ledger, {'kind': 'upload', 'name': 't'})
+    while run.snapshot()['state'] == 'running':
+        time.sleep(0.2)
+    body = service.status(run)
+    assert body['state'] == 'done'
+    assert body['by_type']['direct_documents']['alerts'] == 6 and body['by_type']['approval_sequence']['alerts'] == 6
+    assert body['score']['per_type']['approval_sequence']['precision'] == 1.0
+    alert = next(a for a in run.snapshot()['result']['alerts'] if a['type'] == 'approval_sequence')
+    detail = service.detail(manager, run, alert)
+    assert [s['source_id'] for s in detail['legal']['sources']] == ['TR-DT-4']
+    assert detail['legal']['abstention_reason'] is None
+    assert 'Onaydan önce fiyat araştırması' in service.report_csv(run)
+
+
+def test_frozen_samples_are_unchanged():
+    """901-906 carry no procedure anomalies: the frozen blind/locked summaries keep their meaning."""
+    for seed in service.SAMPLE_SEEDS[:2]:
+        assert procedure.candidates(service.sample(seed)) == []

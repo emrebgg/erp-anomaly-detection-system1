@@ -3,7 +3,14 @@ import { api } from './client'
 
 export const ERP_BASE = '/api/erp-audit'
 
-export type AuditType = 'duplicate_invoice' | 'overpayment' | 'payment_before_acceptance' | 'split_purchase' | 'limit_22d'
+export type AuditType =
+  | 'duplicate_invoice'
+  | 'overpayment'
+  | 'payment_before_acceptance'
+  | 'split_purchase'
+  | 'limit_22d'
+  | 'direct_documents'
+  | 'approval_sequence'
 
 export interface Rates {
   tp: number
