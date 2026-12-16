@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { clear as idbClear } from 'idb-keyval'
-import { SlidersHorizontal, Sun, Moon, Monitor, Type, Bell, ImagePlus, X, Plus, Trash2, RotateCcw, GripVertical } from 'lucide-react'
+import { Sun, Moon, Monitor, Type, Bell, ImagePlus, X, Plus, Trash2, RotateCcw, GripVertical } from 'lucide-react'
 import { usePrefs, DEFAULT_SNIPPETS, type QuickActionId } from '@/stores/prefs'
 import { QUICK_ACTIONS } from '@/lib/globalActions'
 import { ALL_NAV } from '@/lib/nav'
@@ -12,10 +12,10 @@ import { Button } from '@/components/ui/button'
 import { Segmented, Switch } from '@/components/ui/overlay'
 import { cn } from '@/lib/cn'
 
-function Block({ id, title, eyebrow, children }: { id?: string; title: string; eyebrow: string; children: React.ReactNode }) {
+function Block({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
     <Card id={id} className="scroll-mt-24">
-      <CardHeader eyebrow={eyebrow} title={title} />
+      <CardHeader title={title} />
       <div className="space-y-4 px-5 py-5">{children}</div>
     </Card>
   )
@@ -41,9 +41,9 @@ export default function PreferencesPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow={<><SlidersHorizontal className="size-3.5 text-brass" /> Tercihler</>} title="Tercihler" lead="Görünüm, kısayol çubuğu, rapor kimliği ve not şablonları. Tercihler yalnız bu tarayıcıda saklanır." />
+      <PageHeader title="Tercihler" lead="Görünüm, kısayol çubuğu, rapor kimliği ve not şablonları. Tercihler yalnız bu tarayıcıda saklanır." />
       <div className="grid gap-6 lg:grid-cols-2">
-        <Block eyebrow="Görünüm" title="Tema ve yoğunluk">
+        <Block title="Tema ve yoğunluk">
           <Field label="Tema">
             <Segmented label="Tema" value={p.theme} onChange={(v) => p.set({ theme: v })} options={[{ value: 'light', label: 'Açık', icon: <Sun /> }, { value: 'dark', label: 'Koyu', icon: <Moon /> }, { value: 'system', label: 'Sistem', icon: <Monitor /> }]} />
           </Field>
@@ -62,7 +62,7 @@ export default function PreferencesPage() {
           <Switch id="pref-sidebar" checked={p.sidebarCollapsed} onChange={(v) => p.set({ sidebarCollapsed: v })} label="Kenar çubuğunu daralt" />
         </Block>
 
-        <Block eyebrow="Çalışma" title="Kişisel ayarlar">
+        <Block title="Kişisel ayarlar">
           <Field label="Notlarda kullanılacak ad" htmlFor="pref-actor" hint="Kayıt geçmişinde görünür; kimlik doğrulaması yapılmaz.">
             <Input id="pref-actor" value={p.actor} maxLength={120} onChange={(e) => p.set({ actor: e.target.value })} placeholder="Yerel kullanıcı" />
           </Field>
@@ -84,7 +84,7 @@ export default function PreferencesPage() {
           />
         </Block>
 
-        <Block eyebrow="Hızlı işlemler" title="Üst çubuktaki kısayol butonları">
+        <Block title="Üst çubuktaki kısayol butonları">
           <p className="text-sm text-muted">Görünecek butonları seçin, sürükleyerek sıralayın.</p>
           <ul className="space-y-1.5">
             {p.quickActions.map((id, i) => (
@@ -119,7 +119,7 @@ export default function PreferencesPage() {
           </div>
         </Block>
 
-        <Block id="rapor" eyebrow="Belgeler" title="Rapor kimliği">
+        <Block id="rapor" title="Rapor kimliği">
           <p className="text-sm text-muted">PDF ve Word belgelerinin kapağında, üst bilgisinde ve belge talep yazısında kullanılır.</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Kurum adı" htmlFor="r-inst"><Input id="r-inst" value={p.report.institution} onChange={(e) => p.set({ report: { ...p.report, institution: e.target.value } })} placeholder="ör. Şehir Hastanesi" /></Field>
@@ -142,7 +142,7 @@ export default function PreferencesPage() {
           </div>
         </Block>
 
-        <Block eyebrow="Takip" title="Not şablonları">
+        <Block title="Not şablonları">
           <ul className="space-y-1.5">
             {p.noteSnippets.map((s, i) => (
               <li key={i} className="flex items-center gap-2 rounded-md bg-surface-2/60 px-3 py-2 text-sm">
@@ -158,7 +158,7 @@ export default function PreferencesPage() {
           <Button size="sm" variant="ghost" icon={<RotateCcw />} onClick={() => p.set({ noteSnippets: DEFAULT_SNIPPETS })}>Varsayılanlara dön</Button>
         </Block>
 
-        <Block eyebrow="Bağlam" title="Bağlam şablonları">
+        <Block title="Bağlam şablonları">
           {!p.contextTemplates.length ? (
             <p className="text-sm text-muted">İnceleme ekranında “Bağlam şablonları → Bu bağlamı şablon olarak kaydet” ile ekleyin.</p>
           ) : (
@@ -173,7 +173,7 @@ export default function PreferencesPage() {
           )}
         </Block>
 
-        <Block eyebrow="Veri" title="Tarayıcıdaki yerel veriler">
+        <Block title="Tarayıcıdaki yerel veriler">
           <p className="text-sm text-muted">Taslaklar, değerlendirme notları ve tercihler bu tarayıcıda tutulur. Kayıtlı incelemeler etkilenmez.</p>
           <div className="flex flex-wrap gap-2">
             <Button

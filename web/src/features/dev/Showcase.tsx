@@ -29,7 +29,7 @@ export default function Showcase() {
         </Card>
         <Card className="space-y-3 p-5">
           <p className="eyebrow">Tipografi</p>
-          <p className="display text-6xl">Her bulgunun bir dayanağı olsun.</p>
+          <p className="display text-4xl">Her bulgunun bir dayanağı olsun.</p>
           <p className="text-lg font-bold">Bölüm başlığı · Manrope 700</p>
           <p className="text-sm text-muted">Gövde metni · Manrope 400 · tabular 1.234.567,89</p>
           <p className="font-mono text-xs">JetBrains Mono · 9e36a3e0725dc3f0</p>

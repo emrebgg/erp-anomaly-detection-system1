@@ -8,6 +8,7 @@ const Dataset = lazy(() => import('@/features/dataset/DatasetPage'))
 const FullDataset = lazy(() => import('@/features/dataset/FullDatasetPage'))
 const Library = lazy(() => import('@/features/dataset/LibraryPage'))
 const Performance = lazy(() => import('@/features/dataset/PerformancePage'))
+const ResearchHub = lazy(() => import('@/features/research/ResearchHubPage'))
 const Research = lazy(() => import('@/features/dataset/ResearchDesk'))
 const LiveInvoices = lazy(() => import('@/features/dataset/LiveInvoicesPage'))
 const InvoiceDossiers = lazy(() => import('@/features/invoiceWorkflow/InvoiceDossiersPage'))
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
     errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
+      { path: 'arastirma', element: <ResearchHub /> },
       { path: 'veri-analizi', element: <Dataset /> },
       { path: 'tam-veri-analizi', element: <FullDataset /> },
       { path: 'veri-kutuphanesi', element: <Library /> },

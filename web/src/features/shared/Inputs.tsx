@@ -226,7 +226,7 @@ export function ImportPanel({
           </div>
           <div className="max-h-64 overflow-auto">
             <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 bg-surface text-[0.6875rem] uppercase tracking-wide text-muted">
+              <thead className="sticky top-0 bg-surface text-xs font-semibold text-muted">
                 <tr>
                   <th className="px-4 py-2">Sayfa</th>
                   <th className="px-4 py-2">Satır</th>

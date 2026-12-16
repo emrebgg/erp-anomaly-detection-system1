@@ -6,10 +6,8 @@ import { usePrefs } from '@/stores/prefs'
 const STEPS = [
   { target: '[data-tour="search"]', title: 'Komut paleti', text: 'Ctrl K ile her ekrana, işleme ve kayıtlı incelemeye yazarak ulaşın.' },
   { target: '[data-tour="new"]', title: 'Yeni inceleme', text: 'Beş inceleme türünden birini başlatın veya örnekle deneyin.' },
-  { target: '[data-tour="quick"]', title: 'Hızlı işlem çubuğu', text: 'Sık kullandığınız işlemler tek tıkta. Dişli simgesinden düzenleyebilirsiniz.' },
   { target: '[data-tour="model"]', title: 'Yerel model durumu', text: 'Yazılı açıklamalar için yerel modelin hazır olup olmadığını buradan görün.' },
-  { target: '[data-tour="nav"]', title: 'İnceleme alanları', text: 'Satın alma, ihale, sözleşme, banka/ERP ve yıllık sınır incelemeleri. Kaydedilmemiş iş pirinç noktayla işaretlenir.' },
-  { target: '[data-tour="shortcuts"]', title: 'Kısayollar', text: 'Tüm klavye kısayolları burada; ? tuşu da listeyi açar.' },
+  { target: '[data-tour="nav"]', title: 'İnceleme ve araştırma', text: 'Günlük iş İnceleme grubunda. Tez ölçümleri ayrı Araştırma grubunda. Kaydedilmemiş iş pirinç noktayla işaretlenir. Kısayollar için ? tuşuna basın.' },
 ]
 
 export function Tour() {

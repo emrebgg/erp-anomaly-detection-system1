@@ -610,7 +610,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
                   },
                   { signal },
                 ),
-              'RAG açıklaması',
+              'Yazılı açıklama',
             )
         : undefined,
     ragAll: module === 'procurement' ? ragAll : undefined,
@@ -820,7 +820,7 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
                   />
                   {module === 'procurement' && (
                     <p className="mt-3 border-t border-line pt-3 text-xs text-muted">
-                      B2B fatura akışını CatBoost ML ile puanlamak için{' '}
+                      Binlerce faturalık bir akışı öğrenilmiş modelle taramak için Araştırma bölümündeki{' '}
                       <Link className="font-semibold text-brass underline" to="/canli-fatura-analizi">
                         Canlı fatura analizini
                       </Link>{' '}
@@ -1079,7 +1079,7 @@ function StepsRan({ result, module, views }: { result: AnalysisResult; module: M
     ['Mevzuat eşlemesi', result.legal_reasoning ? `${Object.entries(result.legal_reasoning.coverage ?? {}).map(([k, v]) => `${v} ${k === 'conditional_concern' ? 'koşullu' : k === 'no_legal_basis' ? 'eşlemesiz' : k === 'insufficient_basis' ? 'eksik dayanak' : 'bağlam'}`).join(' · ')}` : 'Modül dayanakları', true],
     ['Süreç ve ML', result.process_review ? `${result.process_review.processes.length} süreç · ${result.process_review.findings.length} bulgu` : 'Çalıştırılmadı', !!result.process_review],
     ['Model gerekçe taslakları', modelDrafts ? `${modelDrafts} kabul edilen taslak` : 'İstenmedi', modelDrafts > 0],
-    ['RAG açıklamaları', ragDrafts ? `${ragDrafts} açıklama` : 'İstenmedi', ragDrafts > 0],
+    ['Yazılı açıklamalar', ragDrafts ? `${ragDrafts} açıklama` : 'İstenmedi', ragDrafts > 0],
     ['Sonuç', `${views.length} inceleme adayı`, true],
   ]
   return (

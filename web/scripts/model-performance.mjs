@@ -59,7 +59,7 @@ page.on('request', (r) => { if (r.method() === 'POST') posts.push(r.url()) })
 const table = page.getByRole('table', { name: 'Veri seti bazında model başarımı' })
 const article = page.getByRole('article', { name: 'Seçili kaynağın başarım ayrıntısı' })
 try {
-  await page.goto(base + '/')
+  await page.goto(base + '/arastirma')
   await page.locator('main').getByRole('link', { name: 'Model başarımını gör', exact: true }).click()
   await page.getByRole('heading', { name: 'Model başarımı', exact: true }).waitFor()
   await table.waitFor(); assert.equal(await table.getByRole('row').count(), measured.length + 1)

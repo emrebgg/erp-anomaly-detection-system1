@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router'
-import { Search, Menu as MenuIcon, ChevronRight, Plus, Sun, Moon, Monitor, Keyboard, Archive, Settings2, ArrowUpDown } from 'lucide-react'
+import { Search, Menu as MenuIcon, ChevronRight, Plus, Sun, Moon, Monitor, Archive, Settings2, ArrowUpDown } from 'lucide-react'
 import { useState } from 'react'
-import { pageTitle } from '@/lib/nav'
+import { normalizePath, pageTitle, routeMode } from '@/lib/nav'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/primitives'
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSep, MenuTrigger, Sheet, Tip, MenuCheck } from '@/components/ui/overlay'
@@ -48,10 +48,7 @@ function UnsavedIndicator() {
           className="inline-flex h-9 items-center gap-2 rounded-md px-2.5 text-xs font-semibold text-brass transition-colors hover:bg-brass-soft"
           aria-label={`${pending.length} kaydedilmemiş çalışma`}
         >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-brass opacity-50" />
-            <span className="relative inline-flex size-2 rounded-full bg-brass" />
-          </span>
+          <span className="inline-flex size-2 rounded-full bg-brass" aria-hidden />
           <span className="hidden md:inline">Kaydedilmedi</span>
         </button>
       </MenuTrigger>
@@ -104,13 +101,14 @@ function QuickBar() {
     actions.find((a) => a.id === QUICK_ACTIONS[id].actionId)?.run()
   }
   const all = Object.keys(QUICK_ACTIONS) as QuickActionId[]
+  const visible = ids.filter((id) => id !== 'new-review')
+  // Nothing configured: no toolbar at all. Users add actions in Preferences.
+  if (!visible.length) return null
   return (
     <div className="hidden items-center gap-1 xl:flex" role="toolbar" aria-label="Hızlı işlemler" data-tour="quick">
-      {ids
-        .filter((id) => id !== 'new-review')
-        .map((id) => (
+      {visible.map((id) => (
           <Tip key={id} content={QUICK_ACTIONS[id].label}>
-            <Button variant="ghost" size="sm" icon={QUICK_ACTIONS[id].icon} onClick={() => run(id)} aria-label={QUICK_ACTIONS[id].label} className="px-2.5 2xl:px-3">
+            <Button variant="ghost" size="sm" icon={QUICK_ACTIONS[id].icon} onClick={() => run(id)} aria-label={QUICK_ACTIONS[id].label} className="px-2.5">
               <span className="hidden 2xl:inline">{QUICK_ACTIONS[id].label}</span>
             </Button>
           </Tip>
@@ -137,7 +135,7 @@ function QuickBar() {
               </MenuCheck>
             ))}
           <MenuSep />
-          <MenuItem icon={<ArrowUpDown />} onSelect={() => set({ quickActions: ['new-review', 'try-example', 'export', 'backup'] })}>
+          <MenuItem icon={<ArrowUpDown />} onSelect={() => set({ quickActions: ['new-review'] })}>
             Varsayılana dön
           </MenuItem>
         </MenuContent>
@@ -147,10 +145,9 @@ function QuickBar() {
 }
 
 export function Topbar() {
-  const { pathname } = useLocation()
+  const pathname = normalizePath(useLocation().pathname)
   const nav = useNavigate()
   const setPalette = useActions((s) => s.setPalette)
-  const setShortcuts = useActions((s) => s.setShortcuts)
   const [mobile, setMobile] = useState(false)
   const title = pageTitle(pathname)
   return (
@@ -163,8 +160,16 @@ export function Topbar() {
           <MenuIcon />
         </Button>
         <nav aria-label="Konum" className="hidden min-w-0 items-center gap-1.5 whitespace-nowrap text-sm md:flex">
-          <Link to="/" className="text-muted hover:text-ink">Çalışma alanı</Link>
-          <ChevronRight className="size-3.5 text-line-strong" aria-hidden />
+          {pathname !== '/' && pathname !== '/arastirma' && (
+            <>
+              {routeMode(pathname) === 'research' ? (
+                <Link to="/arastirma" className="text-muted hover:text-ink">Araştırma</Link>
+              ) : (
+                <Link to="/" className="text-muted hover:text-ink">Cerno</Link>
+              )}
+              <ChevronRight className="size-3.5 text-line-strong" aria-hidden />
+            </>
+          )}
           {pathname.startsWith('/dosyalar/') && (
             <>
               <Link to="/dosyalar" className="text-muted hover:text-ink">Kayıtlı dosyalar</Link>
@@ -215,11 +220,6 @@ export function Topbar() {
           <UnsavedIndicator />
           <BackupReminder />
           <span data-tour="model" className="inline-flex"><ModelBadge /></span>
-          <Tip content={`Kısayollar · ${keyLabel('shift+?')}`}>
-            <Button variant="ghost" size="icon" aria-label="Klavye kısayolları" onClick={() => setShortcuts(true)} className="hidden sm:inline-flex" data-tour="shortcuts">
-              <Keyboard />
-            </Button>
-          </Tip>
           <ThemeMenu />
         </div>
       </div>

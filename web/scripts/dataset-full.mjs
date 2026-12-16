@@ -42,7 +42,7 @@ async function finished(identity) {
   return job.result
 }
 try {
-  await page.goto(base + '/')
+  await page.goto(base + '/arastirma')
   await page.getByRole('link', { name: 'Tam veri setini tara', exact: true }).click()
   await page.getByText('Sonuç görmek için tam taramayı başlatın', { exact: true }).waitFor()
   await page.screenshot({ path: join(output, '01-tam-kaynak.png'), fullPage: true })

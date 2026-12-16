@@ -382,7 +382,7 @@ export default function FullDatasetPage() {
             <Database className="size-4 text-brass" /> BPI Challenge 2019 · Bütün kaynak
           </>
         }
-        title="Tam veri seti. İzlenebilir bulgular."
+        title="Tam veri taraması"
         lead="Özgün olay dosyasını baştan tarayın. Her inceleme adayını, sayısal gerekçesi ve kaynak olaylarıyla açın."
         actions={
           <Button asChild variant="ghost">

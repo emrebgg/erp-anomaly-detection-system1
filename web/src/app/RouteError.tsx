@@ -11,7 +11,7 @@ export function RouteError() {
     <div className="grid min-h-dvh place-items-center bg-bg px-6">
       <div className="max-w-lg text-center">
         <p className="eyebrow">Beklenmeyen durum</p>
-        <h1 className="display mt-3 text-5xl text-ink">Çalışma alanı açılamadı.</h1>
+        <h1 className="display mt-3 text-3xl text-ink">Çalışma alanı açılamadı.</h1>
         <p className="mt-4 text-muted">
           {stale
             ? 'Uygulama güncellenmiş görünüyor. Sayfayı yenilemeniz yeterli.'

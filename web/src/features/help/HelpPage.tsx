@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
 import {
-  LifeBuoy,
   Cpu,
   RefreshCw,
   FileSpreadsheet,
@@ -126,7 +125,7 @@ export default function HelpPage() {
       <Page>
         <div className="mx-auto max-w-lg py-20 text-center">
           <Power className="mx-auto size-10 text-brass" />
-          <h1 className="display mt-6 text-5xl text-ink">Uygulama kapatıldı.</h1>
+          <h1 className="display mt-6 text-3xl text-ink">Uygulama kapatıldı.</h1>
           <p className="mt-4 text-muted">Kayıtlarınız korundu. Bu sekmeyi kapatabilirsiniz. Yeniden açmak için <strong>Baslat.cmd</strong> dosyasını çalıştırın.</p>
         </div>
       </Page>
@@ -134,7 +133,7 @@ export default function HelpPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow={<><LifeBuoy className="size-3.5 text-brass" /> Kaynaklar ve destek</>} title="Yardım ve yedekleme" lead="Yerel model kurulumu, dosya şablonları, yedekleme, kapsam bilgisi ve kısayollar." />
+      <PageHeader title="Yardım ve yedekleme" lead="Yerel model kurulumu, dosya şablonları, yedekleme, kapsam bilgisi ve kısayollar." />
       <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
         <nav aria-label="Bölümler" className="hidden lg:block">
           <ul className="sticky top-24 space-y-0.5 border-l border-line">

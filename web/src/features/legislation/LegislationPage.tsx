@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { BookOpen, Search, ExternalLink, ShieldCheck, Download, FileDown, FileText, Library, ChevronDown, TriangleAlert } from 'lucide-react'
+import { Search, ExternalLink, ShieldCheck, Download, FileDown, FileText, Library, ChevronDown, TriangleAlert } from 'lucide-react'
 import { useCatalog } from '@/lib/queries'
 import { endpoints, type ModuleId } from '@/lib/api/endpoints'
 import { errorMessage } from '@/lib/api/client'
@@ -170,7 +170,6 @@ export default function LegislationPage() {
   return (
     <Page wide>
       <PageHeader
-        eyebrow={<><BookOpen className="size-3.5 text-brass" /> Kaynaklar ve destek</>}
         title="Mevzuat kaynakları"
         lead="Kontrollerin dayandığı resmî metinler, yürürlük aralıkları ve son doğrulama tarihleri. İşleme uygun hükümleri arayıp kaynak kaydıyla birlikte indirin."
         actions={
@@ -256,7 +255,7 @@ export default function LegislationPage() {
                           {m.matched_terms?.slice(0, 6).map((t) => <Badge key={t} tone="brass">{t}</Badge>)}
                         </div>
                         {m.excerpts.map((x) => (
-                          <blockquote key={x.id} className="border-l-2 border-brass/60 pl-4 text-sm italic leading-relaxed text-ink-2">{x.text}</blockquote>
+                          <blockquote key={x.id} className="border-l-2 border-brass/60 pl-4 text-sm leading-relaxed text-ink-2">{x.text}</blockquote>
                         ))}
                         {m.mapping_limit && <p className="text-xs text-muted"><strong>Eşleme sınırı:</strong> {m.mapping_limit}</p>}
                       </div>

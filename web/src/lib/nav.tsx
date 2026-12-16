@@ -7,9 +7,16 @@ import {
   FileCheck2,
   WalletCards,
   HandCoins,
-  ClipboardCheck,
   BookOpen,
   LifeBuoy,
+  FlaskConical,
+  ScanSearch,
+  Workflow,
+  Table2,
+  FileStack,
+  UserCheck,
+  ListChecks,
+  Presentation,
   SlidersHorizontal,
   Gauge,
   type LucideIcon,
@@ -25,26 +32,34 @@ export interface NavItem {
   description?: string
 }
 
-export const NAV: { group: string; items: NavItem[] }[] = [
+/**
+ * Two modes share one sidebar.
+ * - Inspection (default): the auditor's daily work. Always expanded.
+ * - Research: thesis evidence for the advisor and jury. A collapsible group whose
+ *   header opens the /arastirma overview; it expands on its own on research routes.
+ */
+export interface NavGroup {
+  id: 'home' | 'inspection' | 'research' | 'resources'
+  group: string
+  items: NavItem[]
+  collapsible?: boolean
+  hub?: string
+}
+
+export const NAV: NavGroup[] = [
   {
-    group: 'Çalışma alanı',
+    id: 'home',
+    group: '',
     items: [
       { to: '/', label: 'Başlangıç', icon: House, hotkey: 'g b' },
-      { to: '/veri-kutuphanesi', label: 'Veri kütüphanesi', icon: Database, description: 'Çok kaynak · kapsam matrisi · ML ve kanıt' },
-      { to: '/model-basarimi', label: 'Model başarımı', icon: Gauge, description: 'Doğruluk · yakalama · yanlış alarm · kaçırılan kayıtlar' },
-      { to: '/canli-fatura-analizi', label: 'Canlı fatura analizi', icon: SearchCheck, description: 'Donmuş model · yeni veri · geçmiş kanıtı' },
-      { to: '/arastirma-masasi', label: 'Doğrulama ve sunum', icon: ClipboardCheck, description: 'Hatalar · yeni ağlar · uzman formu · hoca gösterimi' },
-      { to: '/veri-analizi', label: 'Veri seti ve bulgular', icon: Database, description: 'Gerçek veri · canlı analiz · olay kanıtı' },
-      { to: '/tam-veri-analizi', label: 'Tam veri taraması', icon: SearchCheck, description: 'BPI 2019 · bütün kaynak · ilerleme ve kanıt' },
-      { to: '/dosyalar', label: 'Kayıtlı dosyalar', icon: FolderOpen, hotkey: 'g d' },
-      { to: '/fatura-dosyalari', label: 'Fatura inceleme dosyaları', icon: FileCheck2, description: 'Saklanan kanıt · yerel model · insan incelemesi · rapor' },
-      { to: '/arastirmaci-kontrolu', label: 'Araştırmacı kontrolü', icon: ClipboardCheck, description: '40 sabit örnek · gerçek gerekçe · otomatik tutarlılık' },
+      { to: '/dosyalar', label: 'Kayıtlı dosyalar', icon: FolderOpen, hotkey: 'g d', description: 'Ara, filtrele, durum ve not takibi' },
     ],
   },
   {
-    group: 'İncelemeler',
+    id: 'inspection',
+    group: 'İnceleme',
     items: [
-      { to: '/satin-alma-inceleme', label: 'İnceleme', icon: SearchCheck, module: 'procurement', hotkey: 'g i', description: 'Sipariş · fatura · kabul · ödeme' },
+      { to: '/satin-alma-inceleme', label: 'Satın alma', icon: SearchCheck, module: 'procurement', hotkey: 'g i', description: 'Sipariş · fatura · kabul · ödeme' },
       { to: '/ihale-inceleme', label: 'İhale süreci', icon: Landmark, module: 'tender', description: 'Bildirim ve sözleşme aralığı' },
       { to: '/sozlesme-inceleme', label: 'Sözleşme uygulaması', icon: FileCheck2, module: 'contract', description: 'İş artışı ve devir' },
       { to: '/odeme-mutabakat', label: 'Banka / ERP mutabakatı', icon: WalletCards, module: 'payment', description: 'Banka hareketi ve ödeme dağıtımı' },
@@ -52,15 +67,48 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     ],
   },
   {
-    group: 'Kaynaklar ve destek',
+    id: 'research',
+    group: 'Araştırma',
+    collapsible: true,
+    hub: '/arastirma',
     items: [
-      { to: '/degerlendirme', label: 'İnsan değerlendirmesi', icon: ClipboardCheck },
+      { to: '/arastirma', label: 'Araştırma özeti', icon: FlaskConical, hotkey: 'g a', description: 'Tez kanıtlarının haritası ve önerilen sıra' },
+      { to: '/model-basarimi', label: 'Model başarımı', icon: Gauge, description: 'Doğruluk · yakalama · yanlış alarm · kaçırılan kayıtlar' },
+      { to: '/veri-kutuphanesi', label: 'Veri kütüphanesi', icon: Database, description: 'Çok kaynak · kapsam matrisi · ML ve kanıt' },
+      { to: '/canli-fatura-analizi', label: 'Canlı fatura analizi', icon: ScanSearch, description: 'Donmuş model · yeni veri · geçmiş kanıtı' },
+      { to: '/tam-veri-analizi', label: 'Tam veri taraması', icon: Workflow, description: 'BPI 2019 · bütün kaynak · ilerleme ve kanıt' },
+      { to: '/veri-analizi', label: 'Veri seti ve bulgular', icon: Table2, description: 'Gerçek veri · hızlı analiz · olay kanıtı' },
+      { to: '/fatura-dosyalari', label: 'Fatura inceleme dosyaları', icon: FileStack, description: 'Saklanan kanıt · yerel model · insan incelemesi · rapor' },
+      { to: '/degerlendirme', label: 'İnsan değerlendirmesi', icon: UserCheck, description: 'Uzman puanlama formu ve iki görüş karşılaştırması' },
+      { to: '/arastirmaci-kontrolu', label: 'Araştırmacı kontrolü', icon: ListChecks, description: '40 sabit örnek · gerçek gerekçe · otomatik tutarlılık' },
+      { to: '/arastirma-masasi', label: 'Doğrulama ve sunum', icon: Presentation, description: 'Hatalar · yeni ağlar · uzman formu · sunum' },
+    ],
+  },
+  {
+    id: 'resources',
+    group: 'Kaynaklar',
+    items: [
       { to: '/mevzuat', label: 'Mevzuat kaynakları', icon: BookOpen, hotkey: 'g m' },
       { to: '/yardim', label: 'Yardım ve yedek', icon: LifeBuoy, hotkey: 'g y' },
       { to: '/tercihler', label: 'Tercihler', icon: SlidersHorizontal, hotkey: 'g t' },
     ],
   },
 ]
+
+const RESEARCH_EXTRA = ['/degerlendirme/karsilastir']
+
+/** Drops a trailing slash so '/model-basarimi/' and '/model-basarimi' resolve alike. */
+export function normalizePath(pathname: string) {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') || '/' : pathname
+}
+
+/** Which mode a route belongs to. Drives the breadcrumb root and sidebar expansion. */
+export function routeMode(rawPath: string): 'research' | 'inspection' {
+  const pathname = normalizePath(rawPath)
+  const research = NAV.find((g) => g.id === 'research')!
+  const hit = research.items.some((n) => n.to === pathname) || RESEARCH_EXTRA.includes(pathname)
+  return hit ? 'research' : 'inspection'
+}
 
 export const ALL_NAV = NAV.flatMap((g) => g.items)
 
@@ -72,8 +120,10 @@ export const MODULE_ICON: Record<ModuleKey, LucideIcon> = {
   budget: HandCoins,
 }
 
-export function pageTitle(pathname: string) {
+export function pageTitle(rawPath: string) {
+  const pathname = normalizePath(rawPath)
   if (pathname.startsWith('/dosyalar/')) return 'Kayıt ayrıntısı'
   if (pathname === '/degerlendirme/karsilastir') return 'İki görüşü karşılaştır'
+  if (pathname === '/satin-alma-inceleme') return 'Satın alma incelemesi'
   return ALL_NAV.find((n) => n.to === pathname)?.label ?? 'Cerno'
 }

@@ -2,6 +2,14 @@
 
 Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.6
 
+## 16 Aralık 2026 · Sade arayüz: İnceleme ve Araştırma
+
+- **İki bölüm:** Sol menü günlük işi ve tez ölçümlerini ayırır. **İnceleme** grubunda Satın alma, İhale süreci, Sözleşme uygulaması, Banka / ERP mutabakatı ve Yıllık alım sınırı bulunur. Model başarımı, Veri kütüphanesi, Canlı fatura analizi, Tam veri taraması, Veri seti ve bulgular, Fatura inceleme dosyaları, İnsan değerlendirmesi, Araştırmacı kontrolü ve Doğrulama ve sunum ekranları daraltılabilir **Araştırma** grubundadır. Bu ekranlardan birine girildiğinde grup kendiliğinden açılır.
+- **Araştırma özeti (`/arastirma`, kısayol `g a`):** Araştırma ekranlarını cevapladıkları soruya göre gruplar ve yaklaşık 20 dakikalık danışman/jüri gösterimi için önerilen sırayı verir.
+- **Başlangıç ekranı:** Tek ana eylem **Dosyamı incele**, yanında **Örnekle dene** ve **Boş Excel şablonu**. Son incelemeler durum sayılarıyla, beş inceleme türü tek listede gösterilir.
+- **Görünüm:** Tek yazı ailesi, büyük harfli üst etiketler yerine sade başlıklar, açık temada açık renkli menü. Birincil düğmeler her iki temada pirinç rengindedir. Üst çubukta varsayılan olarak hızlı işlem simgeleri yoktur; isteyen **Tercihler → Üst çubuktaki kısayol butonları** bölümünden ekleyebilir.
+- Bulgu ayrıntısındaki model bölümleri **Bulgunun yazılı açıklaması · yerel model** ve **Bu dayanağa özel gerekçe taslağı · yerel model** olarak adlandırıldı; düğme adları ve davranış değişmedi.
+
 ## 16 Aralık 2026 güncellemeleri
 
 - **Veri Kütüphanesi (19 paket / 13 aile)**: İki gerçek etiketli ödeme kaynağı (`card_payments_real` ve `ieee_cis_real`) eklendi; araç çubuğuna tek tıkla **Etiketli kaynakları seç** ve **Gerçek kaynakları seç** düğmeleri konuldu.
@@ -197,7 +205,7 @@ ihlali değildir. Bu ekrandaki gerekçeler olay/kural hesabından hazırlanır.
 
 1. ZIP paketinin tamamını bir klasöre çıkarın ve **Baslat.cmd** dosyasını açın. Ekran tarayıcıda açılır. Kayıt ve süreç hesapları için Python, Node veya model kurulumu gerekmez.
 2. Başlangıç ekranından **Boş Excel şablonunu indirin**. ERP sipariş, fatura, ödeme ve kabul kayıtlarını ilgili sayfalara aktarın. Kimlik bağlantılarını koruyun; bilinmeyen bilgileri tahmin etmeyin. Excel/JSON dosyası en fazla 1 MB olabilir.
-3. **İnceleme → Dosya yükle → İncelemeyi başlat** yolunu izleyin. Kurum kapsamını ve gerçek işlem tarihlerini belirtin. Kural bulgularının kayıtlarını ve hesaplarını kontrol edin.
+3. **İnceleme → Satın alma → Dosya yükle → İncelemeyi başlat** yolunu izleyin. Kurum kapsamını ve gerçek işlem tarihlerini belirtin. Kural bulgularının kayıtlarını ve hesaplarını kontrol edin.
 4. **Süreç ve ML incelemesi** bölümünde sıra, tekrar ve beklemeleri inceleyin. ML için ayrı geçmiş dosyası, kalibrasyon başlangıcı, en az 20 öğrenme ve 10 kalibrasyon süreci gerekir. Geçmiş yoksa ML çalıştırılmaz; süreç/kural incelemesi kullanılabilir.
 5. Yazılı açıklama için **Yardım ve yedek → yerel model** bölümündeki bağlantıyı kontrol edin. Ollama ve `gemma4:12b-it-q4_K_M` ayrıca kurulmalıdır; ZIP'e dahil değildir. İlgili bulguda RAG/LLM açıklamasını isteyin. Model kullanılamıyorsa hesaplanan bulgularla çalışabilirsiniz.
 
@@ -216,7 +224,7 @@ Uygulamanın yeni adı **Cerno** (Latince “ayırt ediyorum, görüyorum”). A
 
 - **Komut paleti (Ctrl K):** Her ekrana, işleme ve kayıtlı incelemeye yazarak ulaşın. Palette mevzuat araması da başlatılabilir.
 - **Kısayollar:** Ctrl Enter incelemeyi başlatır, Ctrl S kaydeder, Ctrl O dosya seçtirir, Ctrl E dışa aktarma penceresini açar. J/K bulgular arasında gezer, E kanıt kayıtlarını açar. Tam liste için **?** tuşuna basın.
-- **Hızlı işlem çubuğu:** Üst çubukta Örnekle dene, Dışa aktar, Yedek indir gibi butonlar bulunur; dişli simgesinden veya **Tercihler** ekranından seçip sıralayabilirsiniz. Yedek 7 günden eskiyse **Yedek al** uyarısı görünür.
+- **Hızlı işlem çubuğu:** Varsayılan olarak kapalıdır. **Tercihler** ekranından Örnekle dene, Dışa aktar, Yedek indir gibi butonları üst çubuğa ekleyip sıralayabilirsiniz. Yedek 7 günden eskiyse **Yedek al** uyarısı her durumda görünür.
 - **PDF, Word ve Excel:** İnceleme sonucunun altındaki çubuktan veya kayıtlı dosyadaki **Dışa aktar** menüsünden tam rapor, yönetici özeti, **eksik belge talep yazısı** (düzenlenebilir Word), bulgu kartları ve Excel çalışma kitabı alınır. Belgeler bu bilgisayarda üretilir, hiçbir yere gönderilmez. Kurum adı, birim, hazırlayan ve logo **Tercihler → Rapor kimliği** bölümünden girilir. Sunucunun yazdırılabilir raporu **Yazdır / PDF kaydet** ile açılmaya devam eder.
 - **Kayıt tablolarında Excel’den yapıştırma:** Excel’de satırları başlıklarıyla kopyalayıp tabloda Ctrl V ile yapıştırın; başlıklar alanlarla eşleştirilir. Hatalı hücreler gönderilmeden kırmızıyla işaretlenir. Geri al / yinele, satır çoğaltma ve aşağı doldurma desteklenir.
 - **Yeniden incelemede fark:** Verileri düzenleyip yeniden incelediğinizde yeni ve değişen bulgular rozetle, kaybolanlar ayrıca gösterilir.
@@ -280,7 +288,7 @@ Tekrar Baslat dosyasına tıklamak aynı kurulumu açar. Tarayıcıyı kapatmak 
 
 1. **Yardım ve yedek → Boş Excel şablonu** seçeneğini kullanın. Doldurulmuş örnek yalnız öğrenmek içindir ve gerçek kurum verisi değildir.
 2. Sipariş, fatura, ödeme ve kabul kayıtlarını uygun sayfalara ekleyin. Kimlikleri ve kayıtlar arasındaki bağlantıları koruyun. Formülleri sabit değer olarak aktarın. Dosya en fazla 1 MB; her ana tablo 200, kalem tablosu 400 kayıt olabilir.
-3. **İnceleme → Dosya yükle** ile Excel veya JSON dosyanızı seçin. Aktarım özetini kontrol edin. Kurum türü, kapsam ve inceleme tarihini gerçek işleme göre belirtin. Bilinmeyen alanları tahmin etmeyin.
+3. **İnceleme → Satın alma → Dosya yükle** ile Excel veya JSON dosyanızı seçin. Aktarım özetini kontrol edin. Kurum türü, kapsam ve inceleme tarihini gerçek işleme göre belirtin. Bilinmeyen alanları tahmin etmeyin.
 4. **İncelemeyi başlat** seçeneğini kullanın. Her bulguda hesaplanan olguları, ilgili kayıtları, mevzuat bağlantısını ve eksik dayanakları inceleyin.
 5. Bir ad verip **İncelemeyi kaydet** seçeneğini kullanın. Kaydedilmeyen çalışma yalnız geçici bellektedir; sayfayı yenilemek veya uygulamayı kapatmak bu çalışmayı kaybettirir. Menü içinde gidip gelmek taslağı korur.
 

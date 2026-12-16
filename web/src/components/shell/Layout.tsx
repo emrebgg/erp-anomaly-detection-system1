@@ -79,6 +79,7 @@ export function Layout() {
     'g b': () => nav('/'),
     'g i': () => nav('/satin-alma-inceleme'),
     'g d': () => nav('/dosyalar'),
+    'g a': () => nav('/arastirma'),
     'g m': () => nav('/mevzuat'),
     'g y': () => nav('/yardim'),
     'g t': () => nav('/tercihler'),

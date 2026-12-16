@@ -175,9 +175,9 @@ function ArgumentCard({
                 {a.mapping_limit && <p><strong className="text-ink-2">Eşleme sınırı:</strong> {a.mapping_limit}</p>}
                 {a.applicability?.reasons?.map((r, i) => <p key={i}>{r}</p>)}
                 {a.source_excerpts?.map((x) => (
-                  <blockquote key={x.id} className="border-l-2 border-brass/60 pl-3 italic text-ink-2">
+                  <blockquote key={x.id} className="border-l-2 border-brass/60 pl-3 text-ink-2">
                     {x.text}
-                    {x.locator && <span className="not-italic text-muted"> — {fmt.sourceLocator(x.locator)}</span>}
+                    {x.locator && <span className="text-muted"> — {fmt.sourceLocator(x.locator)}</span>}
                   </blockquote>
                 ))}
               </div>
@@ -200,7 +200,7 @@ function ArgumentCard({
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs text-muted">
-                {attempt?.mode === 'fallback' ? `Model yanıtı kabul edilmedi (${attempt.failure_code ?? 'hata'}); kaynaklı gerekçe kullanılıyor.` : 'LLM ile bulguya özel gerekçe'}
+                {attempt?.mode === 'fallback' ? `Model yanıtı kabul edilmedi (${attempt.failure_code ?? 'hata'}); kaynaklı gerekçe kullanılıyor.` : 'Bu dayanağa özel gerekçe taslağı · yerel model'}
               </p>
               {handlers.model && <Tip content={handlers.modelAvailable === false ? 'Yerel model hazır değil. Yardım → Yerel model.' : undefined}>
                 <span>
@@ -323,7 +323,7 @@ export function FindingDetail({
       </Section>
 
       {f.section === 'main' && (handlers.rag || rag) && (
-        <Section icon={<Sparkles />} title="RAG ile kaynaklı LLM açıklaması">
+        <Section icon={<Sparkles />} title="Bulgunun yazılı açıklaması · yerel model">
           {ragBusy && handlers.startedAt ? (
             <LongTaskBar startedAt={handlers.startedAt} label="Kaynaklar getiriliyor ve açıklama yazılıyor…" onCancel={handlers.cancel} />
           ) : ragText ? (
@@ -538,7 +538,7 @@ export function FindingsWorkspace({
                   )}
                 </div>
               ) : (
-                <Tip content={handlers.modelAvailable === false ? 'Yerel model hazır değil. Yardım → Yerel model.' : 'Uygun tüm inceleme adayları için sırayla kaynaklı LLM açıklaması üretir.'}>
+                <Tip content={handlers.modelAvailable === false ? 'Yerel model hazır değil. Yardım → Yerel model.' : 'Uygun tüm inceleme adayları için sırayla kaynaklı yazılı açıklama üretir.'}>
                   <span className="block">
                     <Button
                       size="sm"
@@ -625,7 +625,7 @@ export function ChecksTable({ checks }: { checks: { id: string; title: string; s
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="bg-surface-2/60 text-left text-[0.6875rem] uppercase tracking-wide text-muted">
+        <thead className="bg-surface-2/60 text-left text-xs font-semibold text-muted">
           <tr>
             <th className="px-5 py-2.5">Kontrol</th>
             <th className="px-5 py-2.5">Durum</th>

@@ -2,7 +2,6 @@
 @import '@fontsource-variable/manrope/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -21,13 +20,14 @@
   --brass-strong: #6c5226;
   --brass-soft: #f3ecdf;
   --brass-ink: #ffffff;
-  --shell: #0e0f11;
-  --shell-2: #17191c;
-  --shell-3: #212328;
-  --shell-ink: #ece9e2;
-  --shell-muted: #9d998f;
-  --shell-line: #26282d;
+  --shell: #efede8;
+  --shell-2: #e9e6e0;
+  --shell-3: #e2dfd7;
+  --shell-ink: #121316;
+  --shell-muted: #55585e;
+  --shell-line: #e0ddd5;
   --critical: #b42318;
+  --critical-ink: #ffffff;
   --critical-soft: #fcebe9;
   --serious: #b54708;
   --serious-soft: #fdefe4;
@@ -64,8 +64,11 @@
   --shell: #08090a;
   --shell-2: #111214;
   --shell-3: #1a1b1e;
+  --shell-ink: #edebe6;
+  --shell-muted: #a19e97;
   --shell-line: #1f2124;
   --critical: #f97066;
+  --critical-ink: #1a0b0a;
   --critical-soft: #3a1614;
   --serious: #f79a5a;
   --serious-soft: #3a2010;
@@ -117,6 +120,7 @@
   --color-shell-muted: var(--shell-muted);
   --color-shell-line: var(--shell-line);
   --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
   --color-critical-soft: var(--critical-soft);
   --color-serious: var(--serious);
   --color-serious-soft: var(--serious-soft);
@@ -179,28 +183,38 @@
   button, [role='button'], a, summary, label[for], select { cursor: pointer; }
   button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
   input, textarea, select, button { font: inherit; color: inherit; }
-  h1, h2, h3, h4 { letter-spacing: -0.012em; }
+  h1, h2, h3, h4 { letter-spacing: -0.012em; text-wrap: balance; }
+  ::placeholder { color: var(--muted); opacity: 1; }
   .tnum, td, th { font-variant-numeric: tabular-nums; }
   * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 }
 
 @layer components {
+  /* Page and section titles: one sans family, tight tracking, no display face. */
   .display {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  /* Quiet field/group label. Sentence case, never a shouting kicker. */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .wordmark {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.01em;
-    line-height: 1.02;
-  }
-  .eyebrow {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
+    line-height: 1;
   }
   .rule-brass {
     height: 1px;
-    background: linear-gradient(90deg, var(--brass), transparent);
+    background: var(--line);
   }
   .surface {
     background: var(--surface);
@@ -218,16 +232,13 @@
     transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
   }
   .field:hover { border-color: var(--muted); }
-  .field:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brass) 22%, transparent); }
+  .field:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: var(--brass); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brass) 22%, transparent); }
   .field[aria-invalid='true'] { border-color: var(--critical); }
   .skeleton {
     background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 37%, var(--surface-2) 63%);
     background-size: 400% 100%;
     animation: var(--animate-sheen);
     border-radius: var(--radius-md);
-  }
-  .grain {
-    background-image: radial-gradient(1200px 400px at 85% -10%, color-mix(in oklab, var(--brass) 14%, transparent), transparent 60%);
   }
 }
 
@@ -241,7 +252,9 @@
 }
 :root[data-motion='reduced'] *, :root[data-motion='reduced'] *::before, :root[data-motion='reduced'] *::after {
   animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
 }
 
 @media print {

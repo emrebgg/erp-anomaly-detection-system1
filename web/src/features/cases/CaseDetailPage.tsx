@@ -140,7 +140,6 @@ function NotesEditor({ c }: { c: CaseFull }) {
   return (
     <Card>
       <CardHeader
-        eyebrow="Takip"
         title="Notlar ve izlenecek adımlar"
         actions={
           <span className="flex items-center gap-1.5 text-xs text-muted" aria-live="polite">
@@ -364,12 +363,12 @@ export default function CaseDetailPage() {
                   onChange={(e) => setTitle(e.target.value)}
                   onBlur={(e) => e.currentTarget.form?.requestSubmit()}
                   onKeyDown={(e) => e.key === 'Escape' && (setTitle(c.title), setEditingTitle(false))}
-                  className="display w-full border-b-2 border-brass bg-transparent text-[2.5rem] text-ink outline-none sm:text-[3rem]"
+                  className="display w-full border-b-2 border-brass bg-transparent text-[1.75rem] text-ink outline-none"
                   aria-label="İnceleme adı"
                 />
               </form>
             ) : (
-              <h1 className="display group text-[2.5rem] text-ink sm:text-[3rem]">
+              <h1 className="display group text-[1.75rem] text-ink">
                 {c.title}
                 <button onClick={() => setEditingTitle(true)} className="ml-3 inline-grid size-9 place-items-center rounded-md align-middle text-muted opacity-0 transition-opacity hover:bg-surface-2 group-hover:opacity-100 focus:opacity-100" aria-label="Adı düzenle">
                   <Pencil className="size-4" />
@@ -477,7 +476,7 @@ export default function CaseDetailPage() {
           <aside className="space-y-6">
             <NotesEditor key={c.id} c={c} />
             <Card>
-              <CardHeader eyebrow="Geçmiş" title="İşlem geçmişi" />
+              <CardHeader title="İşlem geçmişi" />
               <ol className="relative space-y-0 px-5 py-4">
                 <span className="absolute bottom-6 left-[1.6rem] top-6 w-px bg-line" aria-hidden />
                 {[...c.history].reverse().map((h) => (

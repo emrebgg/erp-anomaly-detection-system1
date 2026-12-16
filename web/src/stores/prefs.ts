@@ -43,6 +43,8 @@ interface Prefs {
   reducedMotion: boolean
   highContrast: boolean
   sidebarCollapsed: boolean
+  /** Research group in the sidebar. Collapsed by default so inspection stays the first mode. */
+  researchOpen: boolean
   startPage: string
   actor: string
   lastBackupAt: string | null
@@ -81,12 +83,13 @@ export const usePrefs = create<Prefs>()(
       reducedMotion: false,
       highContrast: false,
       sidebarCollapsed: false,
+      researchOpen: false,
       startPage: '/',
       actor: '',
       lastBackupAt: null,
       pinned: [],
       recent: [],
-      quickActions: ['new-review', 'try-example', 'export', 'backup'],
+      quickActions: ['new-review'],
       contextTemplates: [],
       noteSnippets: DEFAULT_SNIPPETS,
       savedViews: [],
@@ -107,7 +110,17 @@ export const usePrefs = create<Prefs>()(
       forget: (id) =>
         set({ recent: get().recent.filter((r) => r.id !== id), pinned: get().pinned.filter((p) => p.id !== id) }),
     }),
-    { name: 'masa.prefs', version: 1 },
+    {
+      name: 'masa.prefs',
+      version: 2,
+      // v2: the top bar no longer ships with icon shortcuts. Drop the old default set,
+      // but keep any toolbar a user arranged on purpose.
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Partial<Prefs>
+        if (version < 2 && p.quickActions?.join() === 'new-review,try-example,export,backup') p.quickActions = ['new-review']
+        return p as Prefs
+      },
+    },
   ),
 )
 

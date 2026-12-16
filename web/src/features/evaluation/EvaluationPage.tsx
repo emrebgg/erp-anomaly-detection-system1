@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { get as idbGet, set as idbSet, del as idbDel } from 'idb-keyval'
-import { ClipboardCheck, Download, GitCompare, FileUp, Database, X, Plus, ShieldAlert, Search } from 'lucide-react'
+import { Download, GitCompare, FileUp, Database, X, Plus, ShieldAlert, Search } from 'lucide-react'
 import { DOMAINS, GRADES, SIGNALS, assessmentTexts, availability, inspectPacket, packetJson, progress, readPacket, type Assessment, type Packet } from '@/lib/reviewPacket'
 import { findingStatus } from '@/lib/labels'
 import { saveText } from '@/lib/download'
@@ -90,7 +90,7 @@ function AssessmentForm({ p, id, a, onChange, title, subtitle, auto }: { p: Pack
         actions={filled ? <Badge tone="good" dot>Dolduruldu</Badge> : <Badge dot>Eksik</Badge>}
       />
       <div className="space-y-5 p-5">
-        {auto && <details className="rounded-md border-l-2 border-brass bg-surface-2/60 px-3 py-2 text-sm text-ink-2"><summary className="cursor-pointer font-semibold">Otomatik bulgu, dayanaklar ve model metni</summary><p className="mt-3 whitespace-pre-wrap break-words leading-relaxed">{auto}</p></details>}
+        {auto && <details className="rounded-md border border-line bg-surface-2/60 px-3 py-2 text-sm text-ink-2"><summary className="cursor-pointer font-semibold">Otomatik bulgu, dayanaklar ve model metni</summary><p className="mt-3 whitespace-pre-wrap break-words leading-relaxed">{auto}</p></details>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="İşlem işareti" htmlFor={`${id}-op`} hint="Kayıtlar, işlemin incelemeye değer olduğunu destekliyor mu?">
             <NativeSelect id={`${id}-op`} value={a.operational_signal ?? ''} placeholder="Seçin…" onChange={(v) => set('operational_signal', v || null)} options={sig} />
@@ -181,7 +181,6 @@ export default function EvaluationPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow={<><ClipboardCheck className="size-3.5 text-brass" /> Kaynaklar ve destek</>}
         title="İnsan değerlendirmesi"
         lead="Kayıtlı bir incelemeden hazırlanan değerlendirme dosyasını açın, her bölümü puanlayın ve görüş dosyanızı indirin. Dosya bu tarayıcıda işlenir; sunucuya gönderilmez."
         actions={

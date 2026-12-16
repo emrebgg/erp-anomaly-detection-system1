@@ -10,13 +10,12 @@ export const buttonStyles = cva(
   {
     variants: {
       variant: {
-        primary:
-          'bg-ink text-bg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] hover:bg-ink-2 dark:bg-brass dark:text-brass-ink dark:hover:bg-brass-strong',
-        brass: 'bg-brass text-brass-ink hover:bg-brass-strong shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]',
+        primary: 'bg-brass text-brass-ink hover:bg-brass-strong',
+        brass: 'bg-brass text-brass-ink hover:bg-brass-strong',
         secondary: 'border border-line-strong bg-surface text-ink hover:border-ink/40 hover:bg-surface-2',
         ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
         subtle: 'bg-surface-2 text-ink hover:bg-surface-3',
-        danger: 'bg-critical text-white hover:opacity-90',
+        danger: 'bg-critical text-critical-ink hover:opacity-90',
         'danger-ghost': 'text-critical hover:bg-critical-soft',
         link: 'h-auto px-0 text-brass underline-offset-4 hover:underline',
         shell: 'text-shell-muted hover:bg-shell-3 hover:text-shell-ink',
@@ -62,7 +61,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     >
       {loading ? <LoaderCircle className="animate-spin" aria-hidden /> : icon}
       {children}
-      {shortcut && <Kbd className="ml-1 hidden opacity-70 lg:inline-flex">{shortcut}</Kbd>}
+      {shortcut && <Kbd className="ml-1 hidden lg:inline-flex">{shortcut}</Kbd>}
     </button>
   )
 })

@@ -133,19 +133,17 @@ export function WhatsNew() {
   const open = seen !== WHATS_NEW_VERSION
   const close = () => set({ whatsNewSeen: WHATS_NEW_VERSION })
   const items = [
-    ['Komut paleti', `${keyLabel('mod+k')} ile her ekrana, işleme ve kayıtlı incelemeye anında ulaşın.`],
-    ['PDF, Word ve Excel çıktıları', 'Tam rapor, yönetici özeti, eksik belge talep yazısı ve bulgu kartları; hepsi bu bilgisayarda üretilir.'],
-    ['Excel’den yapıştırma', 'Kayıt tablolarına Excel satırlarını doğrudan yapıştırın; hatalı hücreler gönderilmeden işaretlenir.'],
-    ['Taslak koruma', 'Sayfa yenilense de girdiğiniz kayıtlar taslak olarak geri yüklenebilir.'],
-    ['Kayıt panosu', 'Kayıtları durum sütunlarında görün; sürükleyip bırakarak durumunu değiştirin.'],
-    ['Hızlı işlem çubuğu', 'Üst çubukta sık kullandığınız işlemleri seçin ve tek tıkla çalıştırın.'],
+    ['Önce inceleme', 'Kendi Excel veya JSON dosyanızı yükleyin ya da örnekle deneyin. Her bulgu hesaplanan olgular, ilgili kayıtlar ve işlem tarihinde geçerli mevzuatla gelir.'],
+    ['Araştırma ayrı bölümde', 'Model başarımı, veri kütüphanesi ve tam veri taraması menüdeki Araştırma grubunda toplanır; günlük işe karışmaz.'],
+    ['Rapor ve takip', 'Kayıtlı incelemelere durum ve not ekleyin; PDF, Word ve Excel çıktıları bu bilgisayarda üretilir.'],
+    ['Komut paleti', `${keyLabel('mod+k')} ile her ekrana, işleme ve kayıtlı incelemeye yazarak ulaşın.`],
   ]
   return (
     <Dialog
       open={open}
       onOpenChange={(o) => !o && close()}
-      title={<span className="display text-3xl">Cerno</span>}
-      description="Latince “ayırt ediyorum, görüyorum”. Satın alma inceleme masanız yeni adı ve baştan tasarlanan arayüzüyle karşınızda. Öne çıkan yenilikler:"
+      title={<span className="wordmark text-3xl">Cerno</span>}
+      description="Satın alma kayıtlarını mevzuat dayanağıyla inceleyen yerel uygulama. Verileriniz bu bilgisayardan çıkmaz."
       size="md"
       footer={
         <Button variant="primary" onClick={close}>
@@ -154,9 +152,8 @@ export function WhatsNew() {
       }
     >
       <ul className="grid gap-4">
-        {items.map(([t, d], i) => (
-          <li key={t} className="flex gap-4">
-            <span className="tnum mt-0.5 font-mono text-xs font-bold text-brass">{String(i + 1).padStart(2, '0')}</span>
+        {items.map(([t, d]) => (
+          <li key={t}>
             <span>
               <span className="block font-semibold text-ink">{t}</span>
               <span className="block text-sm text-muted">{d}</span>

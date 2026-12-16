@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowRight,
   Check,
-  Database,
   Download,
   ExternalLink,
   Play,
@@ -577,12 +576,7 @@ export default function LibraryPage() {
   return (
     <Page wide>
       <PageHeader
-        eyebrow={
-          <>
-            <Database className="size-4 text-brass" /> Veri kütüphanesi · Başlık kapsamı
-          </>
-        }
-        title="Çok kaynak. İzlenebilir inceleme."
+        title="Veri kütüphanesi"
         lead="Kaynağı seçin; kayıt, kural, öğrenilmiş model, süreç ve mevzuat adımlarını birlikte izleyin. Çalışan adım ile kaynakta bulunmayan bilgi ayrı görünür."
         actions={
           <>

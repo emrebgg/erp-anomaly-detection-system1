@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, Download, Gauge, RefreshCw } from 'lucide-react'
+import { ArrowRight, Download, RefreshCw } from 'lucide-react'
 import { Page, PageHeader } from '@/components/shell/PageSkeleton'
 import { Badge, Card, Notice, Skeleton } from '@/components/ui/primitives'
 import { Button } from '@/components/ui/button'
@@ -438,11 +438,6 @@ export default function PerformancePage() {
   return (
     <Page wide>
       <PageHeader
-        eyebrow={
-          <>
-            <Gauge className="size-4 text-brass" /> Ölçülmüş model başarımı
-          </>
-        }
         title="Model başarımı"
         lead="Her veri setinde doğru kararları, yanlış alarmları ve kaçırılan kayıtları görün. Kaynak etiketi ile hukuki sonuç ayrı tutulur."
         actions={

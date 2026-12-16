@@ -268,12 +268,10 @@ export default function CasesPage() {
   return (
     <Page wide>
       <PageHeader
-        eyebrow={<><FolderOpen className="size-3.5 text-brass" /> Çalışma alanı</>}
         title="Kayıtlı incelemeler"
         lead="Kaydettiğiniz incelemeleri arayın, durumunu takip edin, not ekleyin ve rapor alın. Kayıtlar bu bilgisayarda saklanır."
         actions={
           <>
-            <Button asChild variant="secondary"><Link to="/fatura-dosyalari">Fatura inceleme dosyaları</Link></Button>
             <Menu>
               <MenuTrigger asChild>
                 <Button icon={<FileSpreadsheet />}>Takip çizelgesi</Button>
@@ -390,7 +388,7 @@ export default function CasesPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-surface-2/60 text-left text-[0.6875rem] uppercase tracking-wide text-muted">
+                <thead className="bg-surface-2/60 text-left text-xs font-semibold text-muted">
                   <tr>
                     <th className="w-10 px-4 py-2.5">
                       <input type="checkbox" aria-label="Tümünü seç" className="size-4 accent-[var(--brass)]" checked={selected.size === items.length} onChange={(e) => setSelected(e.target.checked ? new Set(items.map((i) => i.id)) : new Set())} />

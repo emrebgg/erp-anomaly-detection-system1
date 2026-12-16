@@ -259,7 +259,7 @@ export default function DatasetPage() {
             <Database className="size-4 text-brass" /> Gerçek veri üzerinde gösterim
           </>
         }
-        title="Veriden bulguya, kanıtıyla."
+        title="Veri seti ve bulgular"
         lead="Kaynak kayıtları görün. Analizi çalıştırın. Her işaretin hangi olaydan ve hangi hesaplamadan çıktığını inceleyin."
         actions={
           <Button asChild variant="ghost">

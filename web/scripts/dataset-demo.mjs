@@ -67,7 +67,7 @@ async function overflow(width) {
   assert(sizes.body <= width + 1 && sizes.doc <= width + 1, JSON.stringify(sizes))
 }
 try {
-  await page.goto(base + '/')
+  await page.goto(base + '/arastirma')
   await page.getByRole('link', { name: 'Veri seti ve bulgular', exact: true }).click()
   await page.getByRole('heading', { name: 'BPI Challenge 2019', exact: true }).waitFor()
   await page.getByText('Sonuç görmek için analizi başlatın', { exact: true }).waitFor()

@@ -13,7 +13,7 @@ import { label as keyLabel } from '@/lib/hotkeys'
 import { Kbd } from '@/components/ui/primitives'
 import { fmt } from '@/lib/format'
 
-const group = '[&_[cmdk-group-heading]]:text-[0.6875rem] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.16em] [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3'
+const group = '[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3'
 const item =
   'flex h-11 cursor-pointer items-center gap-3 rounded-md px-3 text-sm text-ink-2 aria-selected:bg-surface-2 aria-selected:text-ink [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted aria-selected:[&_svg]:text-brass'
 

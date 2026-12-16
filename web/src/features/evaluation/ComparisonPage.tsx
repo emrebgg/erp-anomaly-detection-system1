@@ -141,7 +141,7 @@ export default function ComparisonPage() {
           </div>
           <Card className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-surface-2/60 text-left text-[0.6875rem] uppercase tracking-wide text-muted">
+              <thead className="bg-surface-2/60 text-left text-xs font-semibold text-muted">
                 <tr>
                   <th className="px-4 py-2.5">Bölüm</th>
                   {FIELDS.map((f) => <th key={f.key} className="px-4 py-2.5">{f.label}</th>)}

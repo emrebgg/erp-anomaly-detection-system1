@@ -351,7 +351,7 @@ export function RecordGrid({
                     scope="col"
                     style={{ minWidth: c.width ?? (c.type === 'enum' ? 150 : c.type === 'bool' ? 90 : 120) }}
                     className={cn(
-                      'whitespace-nowrap border-b border-line px-2 py-2 text-left text-[0.6875rem] font-bold uppercase tracking-wide text-muted',
+                      'whitespace-nowrap border-b border-line px-2 py-2 text-left text-xs font-semibold text-muted',
                       c.type === 'bool' && 'text-center',
                     )}
                     title={c.hint}
