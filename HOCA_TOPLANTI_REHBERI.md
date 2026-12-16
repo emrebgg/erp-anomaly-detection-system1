@@ -12,6 +12,8 @@ Kenar çubuğunda **ERP denetimi** (`g e`). Ollama'da `gemma4:12b-it-q4_K_M` aç
 
 5. (İsteğe bağlı) Süzgeç çubuğunda tarih ve "en az risk tutarı" girin; altta **Tedarikçi bazlı risk** tablosundan bir tedarikçiye tıklayın. Seçili uyarıda *Yanlış alarm / İncelendi / Devredildi* işaretleyin (bu bilgisayarda kalır). Liste başındaki **Yazdır** süzgeçteki uyarılar için olgu, hüküm alıntısı ve gerekçeli raporu yeni sekmede açar (Ctrl+P ile PDF).
 
+6. (İsteğe bağlı) Örnek defter listesinden **İşaretli hastane 1 · defter 921** → tarayın; altta **İnceleme işaretleri** kartı: siparişten önce tarihli fatura, siparişsiz faturaya ödeme, aynı banka referansı. Önceden kayıtlı kör testte (921–926) yakalama %100; siparişten önce fatura işaretinin isabeti %66,7 (yanlışların hepsi 1 Ocak hizmet faturaları). Bu tür için korpusta hüküm yok, ekranda mevzuat gösterilmez.
+
 **"LLM yanlış bir şey yazarsa?"** V3 reddetmezse taslak ayrıca ek metin denetiminden geçer: tedarikçiyi "alıcı" diye anma, "mevzuata aykırı olduğu açıktır" gibi kesin hüküm, "20.000 gün" gibi sayı hatası sarı uyarı olarak gösterilir; taslak silinmez. Kayıtlı 35 taslakta 1 uyarı çıktı (rol karışıklığı).
 
 **"Bu sayılara neden güveneyim?"** Model, eşik, kod ve mevzuat ekinin özetleri ile beklentiler koşudan önce commit edildi (`aa1d244`); defterler daha önce hiç üretilmemişti; komut ikinci koşuyu reddeder; test bu özetleri ve sonucu yeniden üretir. Etiketler yine sentetik.
