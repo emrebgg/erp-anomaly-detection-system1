@@ -41,6 +41,8 @@ import {
 const SEEDS = [901, 902, 903, 904, 905, 906]
 /** Used blind ledgers of the review-signal test, with injected signal labels (demo). */
 const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
+/** Used blind ledgers of the direct-procurement file test (931–936), with injected labels (demo). */
+const PROCEDURE_SEEDS = [931, 932, 933, 934, 935, 936]
 const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
 /** Doğrudan temin dosya kontrolleri (TR-DT-4); kartı yalnız uyarı veya etiket varsa gösterilir. */
 const PROCEDURE_TYPES: AuditType[] = ['direct_documents', 'approval_sequence']
@@ -130,7 +132,8 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
               <span className="font-semibold text-ink">Örnek hastane defteri</span>
               <span className="block text-muted">
                 Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır. "İşaretli" defterlere inceleme işareti türleri de
-                enjekte edilmiştir (921–926 kör testinin defterleri).
+                enjekte edilmiştir (921–926 kör testinin defterleri); "doğrudan temin" örneklerinde eksik onay/fiyat araştırması belgesi ve
+                ters belge sırası vardır (931–936).
               </span>
             </span>
           </label>
@@ -144,6 +147,7 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
                 options={[
                   ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
                   ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
+                  ...PROCEDURE_SEEDS.map((s, i) => [String(s), `Doğrudan temin örneği ${i + 1} · defter ${s}`] as [string, string]),
                 ]}
               />
               <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${seed}`}>

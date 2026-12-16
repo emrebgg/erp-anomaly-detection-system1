@@ -35,6 +35,8 @@ SAMPLE_SEEDS = (901, 902, 903, 904, 905, 906)
 # Already-used blind ledgers of the review-signal test, with the injected signal labels (demo only).
 SIGNAL_SEEDS = (921, 922, 923, 924, 925, 926)
 MAX_SIGNAL_LABELS = 2000
+# Already-used blind ledgers of the direct-procurement file test, with injected labels (demo only).
+PROCEDURE_SEEDS = (931, 932, 933, 934, 935, 936)
 KEEP = 4
 
 
@@ -295,6 +297,9 @@ class Manager:
 
 
 def sample(seed):
+    if seed in PROCEDURE_SEEDS:
+        from .synth_procedure import generate_with_procedure
+        return generate_with_procedure(seed)
     if seed in SIGNAL_SEEDS:
         from .synth_signals import generate_with_signals
         return generate_with_signals(seed)

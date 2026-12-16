@@ -73,3 +73,8 @@ def test_frozen_samples_are_unchanged():
     """901-906 carry no procedure anomalies: the frozen blind/locked summaries keep their meaning."""
     for seed in service.SAMPLE_SEEDS[:2]:
         assert procedure.candidates(service.sample(seed)) == []
+
+
+def test_used_blind_ledgers_are_demo_samples():
+    ledger = service.parse_ledger(json.dumps(service.sample(931)).encode())
+    assert len(ledger['labels']['document_orders']) == 6 and len(ledger['labels']['sequence_orders']) == 6
