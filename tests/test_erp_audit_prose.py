@@ -137,3 +137,36 @@ def test_printable_report_escapes_and_filters():
     assert bad.status_code == 422
     from erp_audit.report_html import _e
     assert _e('<script>&') == '&lt;script&gt;&amp;'
+
+
+def cited(text, *source_ids, summary='İki kayıt incelenmeli.'):
+    out = {'case_summary': summary, 'question_ids': ['Q1'],
+           'connections': [{'explanation': OPEN + text, 'fact_ids': ['F1'], 'source_ids': list(source_ids)}]}
+    return [(w['code'], w['field']) for w in audit(out, **IDS)]
+
+
+@pytest.mark.parametrize('text, ids', [
+    ('5018 sayılı Kanunun 33. maddesi ödeme öncesi kabulü düzenler, belgelerle doğrulanmalıdır.', ['TR-5018-71']),
+    ('Vergi Usul Kanunu bağlam sağlar; durum belgelerle incelenmelidir.', ['TR-5018-33']),
+    ('Kamu İhale Kanunu m.21 burada incelenmelidir.', ['TR-4734-5']),
+    ('4735 sayılı Kanun kapsamında sözleşme incelenmelidir.', ['TR-DT-14']),
+])
+def test_citation_outside_the_connection_sources_is_flagged(text, ids):
+    assert cited(text, *ids) == [('citation', 'connections[0]')]
+
+
+@pytest.mark.parametrize('text, ids', [
+    ('5018 sayılı Kanunun m.71 hükmü belgelerle incelenmelidir.', ['TR-5018-71']),
+    ('213 sayılı Vergi Usul Kanunu 230. madde fatura unsurlarını düzenler.', ['TR-213-230']),
+    ('4734 sayılı Kanunun 22/d bendi ve 14. madde yöntem seçimiyle ilgilidir.', ['TR-DT-14', 'TR-LIMIT-22D']),
+    ('Alımın doğrudan temin yöntemiyle yapılıp yapılamayacağı incelenmelidir.', ['TR-4734-5']),
+    ('m.99 gibi anılan hüküm bilinmeyen kaynak biçiminde denetlenmez.', ['S']),
+])
+def test_citation_matching_the_sources_is_not_flagged(text, ids):
+    assert cited(text, *ids) == []
+
+
+def test_case_summary_is_checked_against_all_connections():
+    assert cited('Hüküm incelenmeli.', 'TR-5018-71', summary='5018 sayılı Kanunun 33. maddesi anılır.') == \
+        [('citation', 'case_summary')]
+    assert cited('Hüküm incelenmeli.', 'TR-5018-71', summary='5018 sayılı Kanunun 71. maddesi anılır.') == []

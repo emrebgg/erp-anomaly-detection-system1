@@ -124,7 +124,7 @@ export interface Explanation {
 }
 
 export interface TextWarning {
-  code: 'role' | 'verdict' | 'unhedged' | 'number'
+  code: 'role' | 'verdict' | 'unhedged' | 'number' | 'citation'
   field: string
   excerpt: string
   message: string

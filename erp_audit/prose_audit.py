@@ -9,6 +9,9 @@ is never deleted or rewritten. Three gaps found by reading real drafts:
 * **verdict**: a definite legal conclusion phrased in a way the V3 pattern list does not cover, e.g.
   "mevzuata aykırı olduğu açıktır", or a risk term ("ihlal", "kamu zararı", "usulsüz", "aykırı") used
   without any hedge.
+* **citation**: a law or article named in the prose that the connection's cited ``source_ids`` do not cover,
+  e.g. "5018 sayılı Kanunun 33. maddesi" in a connection that cites only ``TR-5018-71``. V3 checks that the
+  ids exist in the packet, not that the prose names the same provision.
 * **number**: a Turkish thousands-separated figure that the packet does not contain, typically a day count
   printed as "20.000 gün". V3 normalises ``20.000`` as the decimal 20 and accepts it, but a Turkish reader
   reads twenty thousand.
@@ -32,6 +35,7 @@ MESSAGES = {
     'role': 'Taraf kimliği yanlış rolle anılmış olabilir (tedarikçi "alıcı/idare" ya da alıcı "tedarikçi" diye).',
     'verdict': 'Kesin hukuki sonuç gibi okunan ifade; taslak hüküm veremez, yalnız inceleme adayıdır.',
     'unhedged': 'Risk terimi ("ihlal", "aykırı", "kamu zararı", "usulsüz") çekincesiz kullanılmış.',
+    'citation': 'Metinde anılan kanun veya madde, bu bağlantının kaynak listesinde yok; dayanak uydurulmuş olabilir.',
     'number': 'Binlik ayraçlı sayı pakette yok; Türkçe okunuşu farklı bir değer (ör. "20.000 gün" = yirmi bin gün).',
 }
 
@@ -58,6 +62,54 @@ ROLE_SUPPLIER = r'(?:tedarikçi|satıcı|yüklenici|firma|düzenleyen)'
 GROUPED = re.compile(r'(?<![\d.,])(\d{1,3}(?:\.\d{3})+)(?!\d|[.,]\d)')
 UNIT = re.compile(r'\s*(?:gün|hafta|ay\b|aylık|yıl|saat|dakika|adet|kez|defa|kalem)', re.I)
 NUMBER = re.compile(r'-?\d+(?:\.\d+)?')
+
+
+# Law references in prose. Law names map to their numbers ("doğrudan temin yöntemi" is a procedure, not a
+# citation); "DT" is the Doğrudan Temin implementing
+# regulation, issued under 4734, so naming 4734 next to it is context rather than a new citation.
+LAW_NAMES = [(re.compile(r'\bVUK\b|Vergi\s+Usul', re.I), '213'),
+             (re.compile(r'Kamu\s+Mali\s+Yönetim', re.I), '5018'),
+             (re.compile(r'Kamu\s+İhale\s+Kanun', re.I), '4734'),
+             (re.compile(r'Kamu\s+İhale\s+Sözleşmeleri', re.I), '4735'),
+             (re.compile(r'Doğrudan\s+Temin\s+(?:Uygulama|Yönetmeli|Kılavuz)', re.I), 'DT')]
+LAW_NUMBER = re.compile(r'\b(\d{3,4})\s+sayılı', re.I)
+ARTICLE = re.compile(r'\b(?:madde(?:si|sinin|sine|sinde)?|m\.)\s*(\d{1,3})\b'
+                     r'|\b(\d{1,3})\s*(?:\.|\'?\s*(?:inci|ıncı|üncü|uncu|nci|ncı|ncü|ncu))\s*madde', re.I)
+LAW_PARENTS = {'DT': {'4734'}, 'LIMIT': {'4734'}}
+SOURCE_ID = re.compile(r'^TR-([A-Z0-9]+)-([0-9]+)', re.I)
+
+
+def _provisions(source_ids):
+    """(laws, articles) a list of source ids covers; None when an id has an unknown shape."""
+    laws, articles = set(), set()
+    for sid in source_ids or []:
+        m = SOURCE_ID.match(str(sid))
+        if not m:
+            return None
+        law = m.group(1).upper()
+        laws |= {law} | LAW_PARENTS.get(law, set())
+        articles.add(str(int(m.group(2))))
+        if law == 'LIMIT':  # TR-LIMIT-22D: the 4734 m.22/d monetary limit
+            laws.add('4734')
+    return laws, articles
+
+
+def _citations(text, covered):
+    if covered is None:
+        return []
+    laws, articles = covered
+    hits = []
+    for m in LAW_NUMBER.finditer(text):
+        if m.group(1) not in laws:
+            hits.append(text[max(0, m.start() - 10):m.end() + 20].strip())
+    for pattern, law in LAW_NAMES:
+        for m in pattern.finditer(text):
+            if law not in laws:
+                hits.append(text[max(0, m.start() - 10):m.end() + 20].strip())
+    for m in ARTICLE.finditer(text):
+        if (m.group(1) or m.group(2)) not in articles:
+            hits.append(text[max(0, m.start() - 20):m.end() + 10].strip())
+    return hits
 
 
 def known_numbers(*objects):
@@ -115,9 +167,14 @@ def audit(output, *, supplier_ids=(), buyer_ids=(), known=()):
     def add(code, field, excerpt):
         warnings.append({'code': code, 'field': field, 'excerpt': excerpt[:240], 'message': MESSAGES[code]})
 
+    cited_by = [list((c.get('source_ids') or []) if isinstance(c, dict) else [])
+                for c in output.get('connections') or []]
     for field, text in _texts(output):
         if not isinstance(text, str):
             continue
+        cited = [s for ids in cited_by for s in ids] if field == 'case_summary' else cited_by[int(field[12:-1])]
+        for hit in _citations(text, _provisions(cited)):
+            add('citation', field, hit)
         for hit in _role(text, set(supplier_ids) - set(buyer_ids), set(buyer_ids) - set(supplier_ids)):
             add('role', field, hit)
         for hit in _numbers(text, known):
