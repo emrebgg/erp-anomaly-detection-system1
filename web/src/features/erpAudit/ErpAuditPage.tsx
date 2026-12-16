@@ -18,6 +18,8 @@ import {
   type AuditType,
   type Benchmark,
   type Rates,
+  type ReviewSignals,
+  type SignalType,
 } from '@/lib/api/erpAudit'
 import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
@@ -685,6 +687,88 @@ function SupplierCard({
   )
 }
 
+const ENGINE_STATUS: Record<string, string> = {
+  insufficient_evidence: 'Motor: kanıt yetersiz, belge gerekli',
+  no_engine_control: 'Motorda kontrol yok',
+  no_engine_finding: 'Motor bulgu üretmedi',
+  subcase_limit: 'Kayıt sınırı aşıldı',
+  invalid_records: 'Kayıtlar doğrulanamadı',
+}
+
+function SignalsCard({ block, currency }: { block: ReviewSignals; currency: string | null }) {
+  const [type, setType] = useState<SignalType | null>(null)
+  const [all, setAll] = useState(false)
+  const items = block.items.filter((s) => !type || s.type === type)
+  const shown = all ? items : items.slice(0, 10)
+  const kinds = Object.keys(block.types) as SignalType[]
+  return (
+    <Card>
+      <CardHeader
+        title="İnceleme işaretleri"
+        description="Uyarı listesinden ayrı tutulur ve yerel modele gönderilmez. Siparişten önce tarihli fatura için motorda kontrol ve korpusta hüküm eşlemesi yoktur; mevzuat gösterilmez. Diğer iki türde kural motoru kayıtları yeniden okur ve hangi belgenin eksik olduğunu yazar; hüküm vermez."
+      />
+      <div className="flex flex-wrap gap-2 px-5" role="group" aria-label="İnceleme işareti türüne göre süz">
+        {kinds.map((k) => (
+          <Button key={k} size="sm" variant={type === k ? 'primary' : 'secondary'} aria-pressed={type === k} onClick={() => setType(type === k ? null : k)}>
+            {block.types[k]} · {block.by_type[k]}
+          </Button>
+        ))}
+      </div>
+      {!items.length ? (
+        <p className="px-5 py-4 text-sm text-muted">Bu türde işaret yok.</p>
+      ) : (
+        <div className="overflow-x-auto px-5 py-3">
+          <table className="w-full min-w-[44rem] text-left text-sm">
+            <thead className="text-xs text-muted">
+              <tr>
+                <th className="py-1 pr-3 font-semibold">Tür</th>
+                <th className="py-1 pr-3 font-semibold">Tarih</th>
+                <th className="py-1 pr-3 font-semibold">Tedarikçi</th>
+                <th className="py-1 pr-3 text-right font-semibold">Tutar</th>
+                <th className="py-1 pr-3 font-semibold">Kayıtlar</th>
+                <th className="py-1 font-semibold">Motor ve eksik belge</th>
+              </tr>
+            </thead>
+            <tbody className="tnum align-top">
+              {shown.map((s) => (
+                <tr key={s.id} className="border-t border-line">
+                  <td className="py-1.5 pr-3 font-semibold text-ink">{s.title}</td>
+                  <td className="py-1.5 pr-3">{day(s.date)}</td>
+                  <td className="py-1.5 pr-3">{s.supplier_id}</td>
+                  <td className="py-1.5 pr-3 text-right">{money(s.amount, currency ?? s.currency)}</td>
+                  <td className="py-1.5 pr-3 text-xs text-muted">
+                    {[...s.invoices, ...s.orders, ...s.payments].join(' · ')}
+                    {s.type === 'invoice_before_order' && (
+                      <span className="block">
+                        fatura {day(String(s.detail.invoice_date))} · sipariş {day(String(s.detail.order_date))}
+                      </span>
+                    )}
+                    {s.type === 'shared_bank_reference' && <span className="block">banka işlem no {String(s.detail.bank_reference)}</span>}
+                  </td>
+                  <td className="py-1.5 text-xs text-ink-2">
+                    {ENGINE_STATUS[s.engine.status] ?? s.engine.status}
+                    {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
+                    {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
+                      <span key={m} className="block text-muted">
+                        Gerekli: {m}
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {items.length > 10 && (
+            <Button size="sm" variant="ghost" className="mt-2" onClick={() => setAll(!all)}>
+              {all ? 'İlk 10 işareti göster' : `Bütün işaretleri göster (${items.length})`}
+            </Button>
+          )}
+        </div>
+      )}
+    </Card>
+  )
+}
+
 /** Review notes per ledger content digest, in this browser's local storage. */
 function useLocalReview(ledgerKey: string | null | undefined): [ReviewMap, (id: string, s: ReviewStatus | null) => void] {
   const [state, setState] = useState<{ key: string | null; map: ReviewMap }>({ key: null, map: {} })
@@ -983,6 +1067,7 @@ export default function ErpAuditPage() {
             selected={filters.supplier}
             onPick={(supplier) => setFilters((f) => ({ ...f, supplier }))}
           />
+          {data.signals && <SignalsCard block={data.signals} currency={data.currency ?? null} />}
         </>
       )}
       {!data && !latest.isLoading && (

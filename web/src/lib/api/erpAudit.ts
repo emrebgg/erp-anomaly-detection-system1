@@ -60,6 +60,31 @@ export interface AuditRun {
   confirmed_by?: { engine: number; model: number }
   held?: Record<string, number>
   score?: { per_type: Record<AuditType, Rates>; overall: Rates }
+  signals?: ReviewSignals | null
+}
+
+export type SignalType = 'invoice_before_order' | 'payment_without_order' | 'shared_bank_reference'
+export interface ReviewSignal {
+  id: string
+  type: SignalType
+  title: string
+  date: string
+  supplier_id: string
+  amount: number
+  currency: string
+  invoices: string[]
+  orders: string[]
+  payments: string[]
+  detail: Record<string, string | boolean | null>
+  engine: { status: string; control: string | null; observation: string | null; missing_information: string[] | null; note: string | null }
+  sources: string[]
+}
+export interface ReviewSignals {
+  version: string
+  by_type: Record<SignalType, number>
+  types: Record<SignalType, string>
+  items: ReviewSignal[]
+  score: Record<SignalType, { tp: number; fp: number; fn: number; overlap_existing_labels: number }> | null
 }
 
 export interface LegalSource {

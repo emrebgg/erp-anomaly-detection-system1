@@ -17,6 +17,7 @@ from erp_audit.legal_supplement import SupplementedCorpus
 from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 
 from . import VERSION, prose_audit
+from . import signals as review_signals
 from procurement_legal.corpus import CorpusError
 
 from .detect import TYPES, Matcher, confirm, scan, score
@@ -225,6 +226,10 @@ class Manager:
             result = scan(run.ledger, matcher, corpus, progress)
             if run.ledger.get('labels'):
                 result['score'] = score(run.ledger, result['alerts'])
+            # Review signals: a separate list, never alerts, never sent to the LLM (erp_audit/signals.py).
+            result['signals'] = review_signals.scan(run.ledger, corpus)
+            if run.ledger.get('signal_labels'):
+                result['signals']['score'] = review_signals.score(run.ledger, result['signals']['signals'])
             with run.lock:
                 run.result = result
                 run.seconds = round(time.time() - run.started, 2)
@@ -288,12 +293,23 @@ def status(run):
     body.update(candidates=result['candidates'], alerts=[_compact(a, snap['explanations']) for a in alerts], by_type=by_type,
                 currency=single, currencies=currencies,
                 confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model')},
-                held=held, matcher=result['matcher'])
+                held=held, matcher=result['matcher'], signals=_signals(result.get('signals')))
     if result.get('score'):
         per = {k: _rates(v) for k, v in result['score'].items()}
         total = {m: sum(v[m] for v in result['score'].values()) for m in ('tp', 'fp', 'fn')}
         body['score'] = {'per_type': per, 'overall': _rates(total)}
     return body
+
+
+def _signals(block):
+    if not block:
+        return None
+    keep = ('id', 'type', 'title', 'date', 'supplier_id', 'amount', 'currency', 'invoices', 'orders', 'payments', 'detail')
+    rows = [{**{k: s[k] for k in keep}, 'engine': {k: s['engine'].get(k) for k in
+                                                   ('status', 'control', 'observation', 'missing_information', 'note')},
+             'sources': [r['source_id'] for r in s['engine'].get('sources', [])]} for s in block['signals']]
+    return {'version': block['version'], 'by_type': block['by_type'], 'items': rows, 'score': block.get('score'),
+            'types': review_signals.TYPES}
 
 
 def _compact(alert, explanations):
