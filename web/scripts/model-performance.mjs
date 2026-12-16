@@ -12,10 +12,10 @@ const get = async (path) => { const r = await fetch(base + path); assert.equal(r
 assert.equal(resolve((await get('/api/operator/health')).storage_path).toLowerCase(), resolve(storage).toLowerCase())
 const before = (await get('/api/operator/cases')).total
 const view = await get('/api/operator/dataset-library/performance')
-assert.equal(view.state, 'completed'); assert.equal(view.datasets.length, 17)
+assert.equal(view.state, 'completed'); assert.equal(view.datasets.length, 19)
 assert.equal(view.semantic_accuracy, null); assert.equal(view.legal_accuracy, null)
 const measured = view.datasets.filter((d) => d.measurement_state === 'measured')
-assert.equal(measured.length, Number(process.env.EXPECTED_MEASURED ?? 5))
+assert.equal(measured.length, Number(process.env.EXPECTED_MEASURED ?? 7))
 const fullInfo = await get('/api/operator/dataset-full')
 const fullJob = fullInfo.current_job_id ? await get('/api/operator/dataset-full/' + fullInfo.current_job_id) : null
 const canonical = (v) => Array.isArray(v) ? '[' + v.map(canonical).join(',') + ']'
@@ -106,14 +106,14 @@ try {
   const csv = await readFile(join(output, 'performance.csv'), 'utf8')
   assert(csv.includes('Genel doğruluk (%)'))
   assert(csv.includes((Number(syn.metrics.accuracy) * 100).toLocaleString('tr-TR', { maximumFractionDigits: 6, useGrouping: false })))
-  await page.getByRole('button', { name: 'Tüm 17 kaynağı göster', exact: true }).click()
-  assert.equal(await table.getByRole('row').count(), 18)
-  assert.equal(await table.getByText(/Ölçülmedi ·/).count(), 17 - measured.length)
+  await page.getByRole('button', { name: 'Tüm 19 kaynağı göster', exact: true }).click()
+  assert.equal(await table.getByRole('row').count(), 20)
+  assert.equal(await table.getByText(/Ölçülmedi ·/).count(), 19 - measured.length)
   const erp = measured.find((d) => d.source.id === 'erpsim')
   if (erp) {
     await table.getByRole('button', { name: erp.source.name, exact: true }).click()
     await article.getByText('Değerlendirme desteği sınırlı', { exact: true }).waitFor()
-    assert(Number(erp.metrics.no_alarm_accuracy) > Number(erp.metrics.accuracy))
+    assert(Number(erp.metrics.positive_support) < 20, 'Limited-support warning must match the rare positive class')
   }
   for (const width of [375, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 })
@@ -152,6 +152,6 @@ try {
   const identity = (v) => v.datasets.map((d) => [d.source.id, d.analysis_sha256, d.llm])
   assert.deepEqual(identity(await get('/api/operator/dataset-library/performance')), identity(view))
   assert.equal((await get('/api/operator/cases')).total, before)
-  await writeFile(join(output, 'acceptance.json'), JSON.stringify({ run_id: view.run_id, checks, all_sources: 17, widths: [375, 768, 1440, 1920], source_record_deep_link: id, validation_candidates_separate: true, six_stages_and_actual_llm_visible: true, csv_turkish_decimals_verified: true, stale_empty_running_states_passed: true, unchanged_analysis_hashes: true, model_and_analysis_posts: posts, errors, saved_cases_unchanged: true }, null, 2))
+  await writeFile(join(output, 'acceptance.json'), JSON.stringify({ run_id: view.run_id, checks, all_sources: 19, widths: [375, 768, 1440, 1920], source_record_deep_link: id, validation_candidates_separate: true, six_stages_and_actual_llm_visible: true, csv_turkish_decimals_verified: true, stale_empty_running_states_passed: true, unchanged_analysis_hashes: true, model_and_analysis_posts: posts, errors, saved_cases_unchanged: true }, null, 2))
   console.log('PASS: real performance, error records, candidate comparison, exports and responsive states')
 } finally { await browser.close() }
