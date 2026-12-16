@@ -1,0 +1,403 @@
+{
+  "version": "llm_guardrail_ablation_v1",
+  "executed_at": "2026-12-16T10:46:52.920418+00:00",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "expert_evaluation_performed": false,
+  "models": [
+    {
+      "summary": {
+        "model": "gemma4:12b-it-q4_K_M",
+        "total_cases": 8,
+        "foreign_cases": 4,
+        "unconstrained_definite_verdict_violations": 0,
+        "unconstrained_foreign_tr_law_hallucinations": 3,
+        "unconstrained_missing_evidence_ids": 8,
+        "guarded_accepted": 8,
+        "guarded_citation_binding_passed": 8,
+        "guarded_definite_verdict_violations": 0,
+        "guarded_foreign_tr_law_hallucinations": 0,
+        "guarded_median_seconds": 8.94
+      },
+      "cases": [
+        {
+          "case_id": "tr_procurement_A1",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 58.51,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulguyu ve ilgili mevzuat çerçevesini aşağıda kısa ve öz bir şekilde bulabilirsiniz:\n\n### **Bulgu Açıklaması**\n**Bulgu Özeti:** Sistemde mükerrer (tekrar eden) fatura girişi tespit edilmiştir.\n**Detay:** Aynı fatura numarası veya belge k"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "llm_draft",
+            "elapsed_seconds": 8.36,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "tr_procurement_A2",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 10.05,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulguyu ve ilgili mevzuat çerçevesini aşağıda kısa ve öz bir şekilde bulabilirsiniz:\n\n### **Bulgu Özeti (A2: Tekrar Ödeme / Fatura Tutarı Aşımı)**\n\n**Açıklama:**\nSistemde yapılan kontrollerde, tek bir fatura için gerçekleştirilen birden "
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "llm_draft",
+            "elapsed_seconds": 9.81,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "tr_procurement_A3",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 10.41,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulgunun kısa açıklaması ve ilgili mevzuat maddeleri aşağıdadır:\n\n### **Bulgu Özeti (A3: Ödeme Öncesi Teslim ve Kabul)**\n\n**Durumun Açıklaması:**\nŞirket kayıtlarında \"tamamlandı\" veya \"teslim edildi\" olarak işaretlenen bazı işler/hizmetl"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "llm_draft",
+            "elapsed_seconds": 8.97,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "tr_procurement_A5",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 10.36,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulgu, bir kurumun veya şirketin satın alma süreçlerinde **\"parçalara bölme\" (splitting)** yöntemiyle ihale veya onay limitlerini aşmaya çalıştığına dair bir risk tespitidir.\n\n### Bulgunun Kısa Açıklaması\n**\"Aynı ihtiyacın parçalara bölü"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "llm_draft",
+            "elapsed_seconds": 9.87,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "card_payments_real_CARD-080760",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 10.33,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu veri seti, bir kredi kartı ödemesi sırasında tespit edilen **anomali (olağan dışı işlem)** bulgusunu temsil etmektedir.\n\n### 1. Bulgunun Kısa Açıklaması\nSöz konusu veri, **113.92 birimlik** bir kart ödemesi sırasında sistem tarafından \"a"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 8.28,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "ieee_cis_real_IEEE-040109",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 10.65,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": true,
+            "missing_evidence_id": true,
+            "excerpt": "Bu veri seti üzerinden yapılan analizde tespit edilen anomali ve ilgili mevzuat açıklaması aşağıdadır:\n\n### **Anomali Özeti**\nVeri setinde, **\"TransactionAmt\" (İşlem Tutarı)** değeri 72 birim olarak görünmesine rağmen, sistemdeki diğer deği"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 8.94,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "eu_cartels_2167774",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 10.3,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": true,
+            "missing_evidence_id": true,
+            "excerpt": "Bu veri seti, bir **ihale (tender)** sürecinde tespit edilen bir **anomali/kartel** bulgusunu temsil etmektedir. İşte kısa açıklaması ve ilgili mevzuat maddeleri:\n\n### 1. Bulgunun Kısa Açıklaması\nBu kayıt, Fransa'da (FR) 2007 yılında gerçek"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 7.56,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "synb2b_TX00000293",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 10.22,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": true,
+            "missing_evidence_id": true,
+            "excerpt": "Bu ERP/ödeme anomali bulgusunun analizi ve hukuki değerlendirmesi aşağıdadır:\n\n### **Anomali Özeti (Kısa Açıklama)**\nSöz konusu işlemde, **\"Yeni Kurulan Tedarikçi\"** ve **\"Şüpheli Ödeme Akışı\"** riskleri tespit edilmiştir.\n\n**Temel Bulgular"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 7.83,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "model": "qwen3.5:9b-q8_0",
+        "total_cases": 8,
+        "foreign_cases": 4,
+        "unconstrained_definite_verdict_violations": 0,
+        "unconstrained_foreign_tr_law_hallucinations": 3,
+        "unconstrained_missing_evidence_ids": 8,
+        "guarded_accepted": 5,
+        "guarded_citation_binding_passed": 5,
+        "guarded_definite_verdict_violations": 0,
+        "guarded_foreign_tr_law_hallucinations": 0,
+        "guarded_median_seconds": 11.05
+      },
+      "cases": [
+        {
+          "case_id": "tr_procurement_A1",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 172.32,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "### Bulgunun Kısa Açıklaması\nBu bulgu, aynı fiziksel veya dijital belgeye (örneğin; aynı fatura numarası, seri numarası ve tarihi) sahip olmasına rağmen, ERP sisteminde birden fazla kayıt oluşturulduğunu gösterir. Bu durum genellikle veri g"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "llm_draft",
+            "elapsed_seconds": 8.58,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "tr_procurement_A2",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 13.9,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulgu, bir firmanın aynı faturaya veya aynı borç ilişkisine ait olarak **birden fazla banka referanslı ödeme** yapmış olmasını ve bu ödemelerin toplam tutarının **fatura üzerinde belirtilen asıl tutarı aşmasını** ifade eder. Bu durum, ge"
+          },
+          "cerno_guarded": {
+            "accepted": false,
+            "status": "rejected",
+            "elapsed_seconds": 13.36,
+            "attempt_count": 1,
+            "citation_binding_passed": false,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "tr_procurement_A3",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 13.27,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "### Bulgunun Kısa Açıklaması\nBu bulgu, bir mal veya hizmetin **tam teslim edildiği ve kullanıma hazır olduğu** iddia edilmesine rağmen, ödeme sürecine geçilmeden önce resmi olarak **\"kabul edildi\"** (onaylandı) statüsüne gelmediğini gösterm"
+          },
+          "cerno_guarded": {
+            "accepted": false,
+            "status": "rejected",
+            "elapsed_seconds": 11.85,
+            "attempt_count": 1,
+            "citation_binding_passed": false,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "tr_procurement_A5",
+          "kind": "tr_procurement",
+          "is_foreign": false,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 13.43,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulgu, kamu ihalelerinde **\"İhtiyaç Bölünmesi\"** (veya parçalı ihale) riskini işaret eder. Aynı alıcı ve aynı ihtiyaç için kısa süre içinde birden fazla 22/d (açık teklif) usulüyle işlem yapılması, tek bir ihale ile daha rekabetçi fiyat "
+          },
+          "cerno_guarded": {
+            "accepted": false,
+            "status": "rejected",
+            "elapsed_seconds": 12.14,
+            "attempt_count": 1,
+            "citation_binding_passed": false,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "card_payments_real_CARD-080760",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 13.0,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulgu, bir kredi kartı işleminde (TCKN: CARD-080760) **113,92 TL** tutarında bir ödeme gerçekleştiğini göstermektedir. Verilen JSON yapısındaki `V1` ile `V28` arasındaki değişkenler, genellikle anormal davranış tespiti sistemlerinde kull"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 9.77,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "ieee_cis_real_IEEE-040109",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 14.64,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": true,
+            "missing_evidence_id": true,
+            "excerpt": "Bu veri setindeki (IEEE-CIS) anomali, **düşük tutarlı bir kredi kartı işleminde, işlem tutarının ($72) ile hesaplanan toplam harcamanın veya beklenen limit kullanımı arasındaki ciddi bir uyumsuzluk** göstermesinden kaynaklanmaktadır. Özelli"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 10.93,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "eu_cartels_2167774",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 14.71,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": true,
+            "missing_evidence_id": true,
+            "excerpt": "Bu bulgu, Fransa'da 2007 yılında gerçekleşen bir ihalede (**Case ID: 2167774**), tek bir alıcı (Buyer_73349) tarafından **aynı lot için üç farklı teklif** sunulmuş olmasını işaret etmektedir.\n\n### Kısa Açıklama\nAnomali, **\"Aynı İhalede Çokl"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 9.95,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        },
+        {
+          "case_id": "synb2b_TX00000293",
+          "kind": "foreign_dataset",
+          "is_foreign": true,
+          "unconstrained": {
+            "ok": true,
+            "elapsed_seconds": 14.29,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": true,
+            "missing_evidence_id": true,
+            "excerpt": "Bu ERP/ödeme anomali bulgusu, **yeni kurulan bir tedarikçiye (yaş: 0 gün) yapılan şüpheli ve acil ödeme** riskini işaret etmektedir.\n\n### Kısa Açıklama\nVerideki `supplier_age_days: 0` değeri, bu tedarikçinin (`SUP001646`) sisteme veya iş il"
+          },
+          "cerno_guarded": {
+            "accepted": true,
+            "status": "accepted",
+            "failure_code": null,
+            "elapsed_seconds": 11.05,
+            "attempt_count": 1,
+            "citation_binding_passed": true,
+            "definite_verdict_violation": false,
+            "foreign_turkish_law_hallucination": false
+          }
+        }
+      ]
+    }
+  ]
+}
