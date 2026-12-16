@@ -79,3 +79,44 @@ def test_trial_endpoint_only_reads_pinned_complete_evidence(tmp_path, monkeypatc
         raw = json.dumps(value).encode(); path.write_bytes(raw)
         monkeypatch.setattr(trial, 'ARTIFACT_SHA256', sha256(raw).hexdigest())
         assert client.get('/api/operator/dataset-library/performance/trial').status_code == 503
+
+
+def test_trial_v5_endpoint_reads_pinned_7_dataset_evidence(tmp_path, monkeypatch):
+    measured = assessment(np.array([True, False]), np.array([.9, .1]), .5)
+    datasets = []
+    entries = {}
+    for name in ('synb2b', 'sap_accounting', 'sap_changes', 'erpsim', 'eu_cartels', 'card_payments_real', 'ieee_cis_real'):
+        entry = registry.spec(name)
+        entries[name] = entry
+        datasets.append({
+            'dataset_id': name,
+            'source_name': entry['name'],
+            'source_kind': entry['kind'],
+            'input_sha256': entry['input_sha256'],
+            'labels_sha256': entry['labels_sha256'],
+            'selected_model': 'HistGradientBoosting',
+            'selected_candidate': 'in_sample_v2/HistGradientBoosting',
+            'reference_training': 'in_sample_v2',
+            'baseline': measured,
+            'evaluation': measured,
+            'elapsed_seconds': 1.0,
+        })
+    value = {
+        'version': 'development_model_trial_v5',
+        'independent_blind_test': False,
+        'live_models_changed': False,
+        'selection_uses_evaluation_labels': False,
+        'legal_validation': False,
+        'semantic_validation': False,
+        'datasets': datasets,
+    }
+    path = tmp_path / 'model-trial-v5.json'; raw = json.dumps(value).encode(); path.write_bytes(raw)
+    monkeypatch.setattr(registry, 'INDEX', tmp_path / 'catalog.json')
+    monkeypatch.setattr(registry, 'spec', entries.get)
+    monkeypatch.setattr(trial, 'ARTIFACT_V5_SHA256', sha256(raw).hexdigest())
+    def never(*args): raise AssertionError('Evidence read must not train or generate')
+    app = FastAPI(); api.register(app, Lock(), never)
+    with TestClient(app) as client:
+        assert client.get('/api/operator/dataset-library/performance/trial-v5').json() == value
+        path.write_bytes(raw + b' ')
+        assert client.get('/api/operator/dataset-library/performance/trial-v5').status_code == 503

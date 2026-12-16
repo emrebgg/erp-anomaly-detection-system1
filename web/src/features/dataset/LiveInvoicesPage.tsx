@@ -266,6 +266,13 @@ export default function LiveInvoicesPage() {
                 Etiket, senaryo ve bilinmeyen sütunlar kabul edilmez. Geçmiş eksikse skor değişebilir. Sonuç
                 yalnız bu açılışın belleğinde tutulur; yeni çalışma öncekinin yerini alır. Kapatmadan indirin.
               </p>
+              <p className="mt-2 text-xs text-muted">
+                Türk kamu satın alma Excel/JSON kayıtlarında mevzuat RAG ve LLM incelemesi için{' '}
+                <Link className="font-semibold text-brass underline" to="/satin-alma-inceleme">
+                  Satın alma incelemeyi
+                </Link>{' '}
+                açın.
+              </p>
             </div>
             <details>
               <summary className="cursor-pointer text-xs font-semibold">Model kimliği</summary>

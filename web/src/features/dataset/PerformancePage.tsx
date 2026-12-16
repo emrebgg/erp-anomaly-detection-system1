@@ -17,6 +17,7 @@ import { saveJson, saveText } from '@/lib/download'
 import { fmt } from '@/lib/format'
 import { cn } from '@/lib/cn'
 import { ModelTrial } from './ModelTrial'
+import { ModelTrialV5 } from './ModelTrialV5'
 import {
   defaultOutcome,
   metricDefinitions,
@@ -654,6 +655,7 @@ export default function PerformancePage() {
               </Link>
             </Button>
           </Card>
+          <ModelTrialV5 />
           <ModelTrial />
           <details className="rounded-lg border border-line bg-surface p-4">
             <summary className="cursor-pointer text-sm font-bold text-ink">

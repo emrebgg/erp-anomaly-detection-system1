@@ -159,6 +159,25 @@ export interface ModelTrial {
     evaluation: { baseline: PerformanceMetrics; expanded: PerformanceMetrics }
   }[]
 }
+export interface ModelTrialV5 {
+  version: string
+  independent_blind_test: false
+  live_models_changed: false
+  selection_uses_evaluation_labels: false
+  legal_validation: false
+  semantic_validation: false
+  datasets: {
+    dataset_id: string
+    source_name: string
+    source_kind: string
+    selected_model: string
+    selected_candidate: string
+    reference_training: string
+    baseline: PerformanceMetrics
+    evaluation: PerformanceMetrics
+    elapsed_seconds: number
+  }[]
+}
 export interface PerformanceCases {
   dataset_id: string
   analysis_sha256: string
@@ -263,6 +282,7 @@ const path = (run: string, dataset: string) =>
   `${root}/runs/${encodeURIComponent(run)}/datasets/${encodeURIComponent(dataset)}`
 export const libraryApi = {
   modelTrial: (signal?: AbortSignal) => api.get<ModelTrial>(`${root}/performance/trial`, { signal }),
+  modelTrialV5: (signal?: AbortSignal) => api.get<ModelTrialV5>(`${root}/performance/trial-v5`, { signal }),
   performance: (signal?: AbortSignal) => api.get<PerformanceView>(`${root}/performance`, { signal }),
   performanceCases: (
     run: string,

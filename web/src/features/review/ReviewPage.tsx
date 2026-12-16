@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import {
   Sparkles,
@@ -818,6 +818,15 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
                     onClearIssues={() => setImportIssues([])}
                     openSignal={openFile}
                   />
+                  {module === 'procurement' && (
+                    <p className="mt-3 border-t border-line pt-3 text-xs text-muted">
+                      B2B fatura akışını CatBoost ML ile puanlamak için{' '}
+                      <Link className="font-semibold text-brass underline" to="/canli-fatura-analizi">
+                        Canlı fatura analizini
+                      </Link>{' '}
+                      açın.
+                    </p>
+                  )}
                 </Card>
                 <Card className="p-5">
                   <p className="eyebrow mb-3">Bağlam ve kapsam</p>

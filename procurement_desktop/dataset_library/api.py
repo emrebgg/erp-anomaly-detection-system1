@@ -289,6 +289,12 @@ def register(app, model_lock, client_factory,storage=None):
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise HTTPException(503, str(exc)) from None
 
+    @router.get('/performance/trial-v5')
+    def model_trial_v5():
+        try: return trial.load_v5()
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(503, str(exc)) from None
+
     @router.get('/performance/cases')
     def performance_cases(run_id: UUID, dataset: str, outcome: Literal['tp','fp','tn','fn'],
                           offset: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=100)):
