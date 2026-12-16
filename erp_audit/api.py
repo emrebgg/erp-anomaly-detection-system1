@@ -140,6 +140,13 @@ def register(app, model_lock, client_factory):
         return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
                         headers={'Content-Disposition': f'attachment; filename="erp-denetim-{rid}.csv"'})
 
+    @router.get('/runs/{rid}/signals.csv')
+    def run_signals(rid: str):
+        run = _run(rid)
+        body = _guard(service.signals_csv, run)
+        return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
+                        headers={'Content-Disposition': f'attachment; filename="erp-inceleme-isaretleri-{rid}.csv"'})
+
     @router.post('/runs/{rid}/report.html')
     def run_report_html(rid: str, body: PrintReport):
         run = _run(rid)

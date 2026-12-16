@@ -39,6 +39,8 @@ import {
 } from './review'
 
 const SEEDS = [901, 902, 903, 904, 905, 906]
+/** Used blind ledgers of the review-signal test, with injected signal labels (demo). */
+const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
 const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
 const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> = {
   duplicate_invoice: { label: 'Mükerrer fatura', hint: 'Aynı belge iki kez kaydedilmiş olabilir', tone: 'serious' },
@@ -118,7 +120,10 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <input type="radio" name="erp-source" className="mt-1" checked={source === 'sample'} onChange={() => setSource('sample')} />
             <span>
               <span className="font-semibold text-ink">Örnek hastane defteri</span>
-              <span className="block text-muted">Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır.</span>
+              <span className="block text-muted">
+                Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır. "İşaretli" defterlere inceleme işareti türleri de
+                enjekte edilmiştir (921–926 kör testinin defterleri).
+              </span>
             </span>
           </label>
           {source === 'sample' && (
@@ -128,7 +133,10 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
                 value={String(seed)}
                 onChange={(v) => setSeed(Number(v))}
                 className="w-64"
-                options={SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string])}
+                options={[
+                  ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
+                  ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
+                ]}
               />
               <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${seed}`}>
                 <Download className="size-3.5" aria-hidden /> Defteri indir (JSON)
@@ -695,7 +703,7 @@ const ENGINE_STATUS: Record<string, string> = {
   invalid_records: 'Kayıtlar doğrulanamadı',
 }
 
-function SignalsCard({ block, currency }: { block: ReviewSignals; currency: string | null }) {
+function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency: string | null; rid: string }) {
   const [type, setType] = useState<SignalType | null>(null)
   const [all, setAll] = useState(false)
   const items = block.items.filter((s) => !type || s.type === type)
@@ -705,6 +713,15 @@ function SignalsCard({ block, currency }: { block: ReviewSignals; currency: stri
     <Card>
       <CardHeader
         title="İnceleme işaretleri"
+        actions={
+          <a
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+            href={`${ERP_BASE}/runs/${rid}/signals.csv`}
+            aria-label="İnceleme işaretlerini CSV olarak indir"
+          >
+            <Download className="size-3.5" aria-hidden /> İşaretler (CSV)
+          </a>
+        }
         description="Uyarı listesinden ayrı tutulur ve yerel modele gönderilmez. Siparişten önce tarihli fatura için motorda kontrol ve korpusta hüküm eşlemesi yoktur; mevzuat gösterilmez. Diğer iki türde kural motoru kayıtları yeniden okur ve hangi belgenin eksik olduğunu yazar; hüküm vermez."
       />
       <div className="flex flex-wrap gap-2 px-5" role="group" aria-label="İnceleme işareti türüne göre süz">
@@ -714,6 +731,18 @@ function SignalsCard({ block, currency }: { block: ReviewSignals; currency: stri
           </Button>
         ))}
       </div>
+      {block.score && (
+        <p className="tnum px-5 pt-2 text-xs text-muted">
+          Enjekte etiketlerle:{' '}
+          {kinds
+            .map((k) => {
+              const r = block.score![k]
+              return `${block.types[k]} ${r.tp} doğru / ${r.fp} yanlış / ${r.fn} kaçırılan${r.overlap_existing_labels ? ` (${r.overlap_existing_labels} mevcut uyarıyla çakışan)` : ''}`
+            })
+            .join(' · ')}
+          . Etiketler sentetiktir.
+        </p>
+      )}
       {!items.length ? (
         <p className="px-5 py-4 text-sm text-muted">Bu türde işaret yok.</p>
       ) : (
@@ -1067,7 +1096,7 @@ export default function ErpAuditPage() {
             selected={filters.supplier}
             onPick={(supplier) => setFilters((f) => ({ ...f, supplier }))}
           />
-          {data.signals && <SignalsCard block={data.signals} currency={data.currency ?? null} />}
+          {data.signals && <SignalsCard block={data.signals} currency={data.currency ?? null} rid={data.id} />}
         </>
       )}
       {!data && !latest.isLoading && (

@@ -52,7 +52,9 @@ def main(seeds, per):
                        'failure_code': attempt.get('failure_code'), 'seconds': round(time.time() - started, 1),
                        'model': (attempt.get('model_identity') or {}).get('model'),
                        'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
-                       'output': attempt.get('output')}
+                       'output': attempt.get('output'),
+                       # supplementary surface warnings on accepted drafts (erp_audit.prose_audit), never a rejection
+                       'text_warnings': [w['code'] for w in (attempt.get('text_audit') or {}).get('warnings', [])]}
                 rows.append(row)
                 print(json.dumps({k: row[k] for k in ('seed', 'alert', 'group', 'status', 'failure_code', 'seconds')}),
                       flush=True)
@@ -67,10 +69,12 @@ def _write(rows, seeds, per):
         g['attempts'] += 1
         if r['status'] == 'llm_draft':
             g['accepted'] += 1
+            if r.get('text_warnings'):
+                g['flagged_by_text_audit'] = g.get('flagged_by_text_audit', 0) + 1
         elif r['failure_code']:
             g['failures'][r['failure_code']] = g['failures'].get(r['failure_code'], 0) + 1
     report = {'seeds': seeds, 'per_group': per, 'selection': 'first alerts by id per type, fixed before generation',
-              'validator': 'procurement_rag.rationales_v3 (unchanged)', 'legal_validation': False,
+              'validator': 'procurement_rag.rationales_v3 (unchanged)', 'text_audit': 'erp_audit.prose_audit (warnings only)', 'legal_validation': False,
               'groups': groups, 'attempts': len(rows), 'accepted': sum(r['status'] == 'llm_draft' for r in rows),
               'types': list(TYPES), 'rows': rows}
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

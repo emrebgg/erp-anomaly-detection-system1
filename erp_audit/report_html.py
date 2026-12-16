@@ -109,4 +109,21 @@ def report_html(manager, run, ids=None, review=None):
     body = ''.join(_alert_html(detail(manager, run, a), review.get(a['id'])) for a in alerts)
     if not alerts:
         body = '<p>Seçili süzgeçte uyarı yok.</p>'
-    return head + body + '</body></html>'
+    return head + body + _signals_html(snap['result'].get('signals')) + '</body></html>'
+
+
+def _signals_html(block):
+    rows = (block or {}).get('signals') or []
+    if not rows:
+        return ''
+    out = [f"<section class='alert'><h2>İnceleme işaretleri ({len(rows)})</h2>"
+           "<p class='muted'>Uyarı değildir ve yerel modele gönderilmez. Siparişten önce tarihli fatura için kural motorunda "
+           "kontrol ve korpusta hüküm eşlemesi yoktur; diğer iki türde motor eksik belgeyi yazar, hüküm vermez.</p><table>"
+           "<tr><th>İşaret</th><th>Tür</th><th>Tarih</th><th>Tedarikçi</th><th>Tutar</th><th>Kayıtlar</th><th>Motor</th></tr>"]
+    for s in rows[:MAX_ALERTS]:
+        engine = s['engine']
+        out.append(f"<tr><td>{_e(s['id'])}</td><td>{_e(s['title'])}</td><td>{_e(s['date'])}</td><td>{_e(s['supplier_id'])}</td>"
+                   f"<td>{_e(_money(s['amount'], s['currency']))}</td>"
+                   f"<td>{_e(' '.join([*s['invoices'], *s['orders'], *s['payments']]))}</td>"
+                   f"<td>{_e(engine.get('status'))}{'; ' + _e((engine.get('missing_information') or [''])[0]) if engine.get('missing_information') else ''}</td></tr>")
+    return ''.join(out) + '</table></section>'

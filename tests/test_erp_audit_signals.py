@@ -63,3 +63,39 @@ def test_fresh_blind_run_matches_preregistered_hashes_when_present():
             assert digest in protocol and digest == benchmark_signals.code_identity()[name]
     again = benchmark_signals.evaluate(benchmark_signals.FRESH)
     assert again['per_type'] == report['per_type']
+
+
+def test_signal_sample_upload_roundtrip_csv_and_print():
+    import csv
+    import io
+    import threading
+    import time
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from erp_audit import api, service
+    app = FastAPI()
+    api.register(app, threading.Lock(), None)
+    client = TestClient(app)
+    raw = client.get('/api/erp-audit/sample.json', params={'seed': 921}).content
+    assert 'signal_labels' in service.parse_ledger(raw)
+    bad = json.loads(raw)
+    bad['signal_labels'] = {'nope': []}
+    try:
+        service.parse_ledger(json.dumps(bad).encode())
+        raise AssertionError('unknown signal type accepted')
+    except service.LedgerError:
+        pass
+    run = client.post('/api/erp-audit/runs/upload', files={'file': ('d.json', raw, 'application/json')}).json()
+    for _ in range(300):
+        run = client.get(f"/api/erp-audit/runs/{run['id']}").json()
+        if run['state'] != 'running':
+            break
+        time.sleep(0.1)
+    block = run['signals']
+    assert block['score'] and all(v['fn'] == 0 for v in block['score'].values())
+    text = client.get(f"/api/erp-audit/runs/{run['id']}/signals.csv").content.decode('utf-8-sig')
+    rows = list(csv.reader(io.StringIO(text), delimiter=';'))
+    assert rows[0] == service.SIGNAL_COLUMNS and len(rows) - 1 == len(block['items'])
+    assert all(r[-1] == 'Belirlenmedi (inceleme işareti)' for r in rows[1:])
+    page = client.post(f"/api/erp-audit/runs/{run['id']}/report.html", json={'ids': []}).text
+    assert 'İnceleme işaretleri (' in page
