@@ -212,6 +212,37 @@ def test_one_incomplete_generation_retry_preserves_both_actual_responses(corpus)
     assert len(receipt['explanation_engine_sha256'])==64
 
 
+def test_one_transient_http_500_retry_preserves_both_attempts(corpus, monkeypatch):
+    from payables_system2.client import ProviderError
+    monkeypatch.setattr(explanations.time, 'sleep', lambda *_: None)
+    _,cases,_=corpus;case=cases[0];bodies=[]
+    row={'findings':[analysis.finding('F1','rule','Tutar','Beklenen','Gözlenen',case['records'])]}
+    class Fake:
+        def __init__(self,*a):pass
+        def verify_free(self):return {'model_digest':'test-only'}
+        def close(self):pass
+        def request(self,*a,**kw):
+            bodies.append(kw['json'])
+            if len(bodies)==1: raise ProviderError('HTTP_500')
+            d={'finding_id':'F1','evidence_ids':[case['records'][0]['id']],'source_ids':[],
+                'reasoning':'Kayıt farkı kaynak belgelerle incelenmelidir.',
+                'legal_context':'Bu kaynak için hukuki kapsam doğrulanamadı.',
+                'missing_information':'Özgün faturalar ve muhasebe kayıtları gereklidir.'}
+            return {'done':True,'model':explanations.MODEL,'message':{'content':json.dumps({'drafts':[d]})}}
+    receipt=explanations.generate(case,row,'a'*64,Fake)
+    assert receipt['state']=='accepted' and receipt['attempt_count']==2
+    assert bodies[0]==bodies[1] and len(receipt['responses'])==2
+    assert receipt['responses'][0]=={'transport_error':'HTTP_500'}
+
+    class AlwaysFail:
+        def __init__(self,*a):pass
+        def verify_free(self):return {'model_digest':'test-only'}
+        def close(self):pass
+        def request(self,*a,**kw): raise ProviderError('HTTP_500')
+    failed=explanations.generate(case,row,'a'*64,AlwaysFail)
+    assert failed['state']=='failed' and failed['failure_code']=='HTTP_500' and failed['attempt_count']==2
+
+
 def test_native_scoped_sources_and_process_model_use_existing_engines():
     from procurement_tender.examples import example
     from procurement_process.examples import demo

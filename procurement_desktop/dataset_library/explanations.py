@@ -150,11 +150,18 @@ def generate(case, row, report_hash, client_factory=Client):
     try:
         receipt['model_identity']=client.verify_free()
         receipt['attempt_count']=1
-        response=client.request('POST','/api/chat',json=body)
+        try:
+            response=client.request('POST','/api/chat',json=body)
+        except ProviderError as exc:
+            if str(exc) not in ('HTTP_500','HTTP_503'): raise
+            receipt['responses'].append({'transport_error':str(exc)})
+            time.sleep(0.5)
+            receipt['attempt_count']=2
+            response=client.request('POST','/api/chat',json=body)
         receipt['responses'].append(response)
         # One bounded transport retry with the identical, uncut request. Keep
         # the incomplete response; never repair prose or relax its validators.
-        if response.get('done') is not True or response.get('done_reason')=='length':
+        if (response.get('done') is not True or response.get('done_reason')=='length') and receipt['attempt_count']<2:
             receipt['attempt_count']=2
             response=client.request('POST','/api/chat',json=body)
             receipt['responses'].append(response)

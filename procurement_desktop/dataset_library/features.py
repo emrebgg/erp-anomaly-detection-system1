@@ -70,6 +70,14 @@ def partition_key(case,entry):
     return str(case['group_id'])
 
 
+def _entity_value(values, field):
+    if field == 'card1_addr1':
+        c1 = entity_key(values.get('card1')) or '__missing__'
+        a1 = entity_key(values.get('addr1')) or '__missing__'
+        return f'{c1}_{a1}'
+    return entity_key(values.get(field))
+
+
 class OperationalFeatures:
     def __init__(self,entry): self.entry=entry
 
@@ -79,14 +87,14 @@ class OperationalFeatures:
         if self.entry['id']=='synb2b':
             fields=('supplier_id','buyer_id','invoice_id','supplier_bank_account')
         elif self.entry['id']=='eu_cartels': fields=('buyer_id','bidder_id')
-        elif self.entry['id']=='ieee_cis_real': fields=('card1','P_emaildomain','addr1')
+        elif self.entry['id']=='ieee_cis_real': fields=('card1','P_emaildomain','R_emaildomain','addr1','card1_addr1')
         else: fields=()
         for field in fields:
-            self.counts[field]=Counter(key for c in cases if (key:=entity_key(c['values'].get(field))) is not None)
+            self.counts[field]=Counter(key for c in cases if (key:=_entity_value(c['values'],field)) is not None)
         for field in fields:
             values=defaultdict(list)
             for c in cases:
-                key=entity_key(c['values'].get(field))
+                key=_entity_value(c['values'],field)
                 if key is None:continue
                 n=number(c['values'].get('amount',c['values'].get('bid_price',c['values'].get('TransactionAmt'))))
                 if math.isfinite(n):values[key].append(n)
@@ -140,8 +148,12 @@ class OperationalFeatures:
             amt=number(v.get('TransactionAmt'))
             out['amount_log1p']=math.log1p(max(0.0,amt)) if math.isfinite(amt) else np.nan
             out['amount_cents_frac']=(amt-math.floor(amt)) if math.isfinite(amt) else np.nan
+            c1, c2, c13 = number(v.get('C1')), number(v.get('C2')), number(v.get('C13'))
+            out['c1_over_c13'] = (c1 / (c13 + 1.0)) if (math.isfinite(c1) and math.isfinite(c13) and c13 >= 0) else np.nan
+            out['c1_over_c2'] = (c1 / (c2 + 1.0)) if (math.isfinite(c1) and math.isfinite(c2) and c2 >= 0) else np.nan
+            out['missing_field_count'] = float(sum(1 for f in entry['numeric_fields'] if not math.isfinite(number(v.get(f)))))
         for field,counts in self.counts.items():
-            key=entity_key(v.get(field));out['reference_count:'+field]=counts.get(key,0)
+            key=_entity_value(v,field);out['reference_count:'+field]=counts.get(key,0)
             amount=v.get('amount',v.get('bid_price',v.get('TransactionAmt')))
             out['relative_amount:'+field]=ratio(amount,self.medians[field].get(key))
         return out

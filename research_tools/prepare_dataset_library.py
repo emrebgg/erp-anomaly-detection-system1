@@ -508,11 +508,15 @@ def real_payments():
 
     pq_path = ROOT / 'data/ieee_cis/raw/dataset_46858.pq'
     df2 = pd.read_parquet(pq_path).sort_values('TransactionDT', kind='stable').iloc[:50000].reset_index(drop=True)
-    num_candidates = ['TransactionAmt', 'dist1', *[f'C{k}' for k in range(1, 15)], *[f'D{k}' for k in range(1, 5)]]
+    v_blocks = ['V12','V13','V19','V20','V35','V36','V44','V45','V53','V54','V69','V70','V75','V76',
+                'V82','V83','V86','V87','V90','V91','V95','V96','V126','V127','V128','V130','V131',
+                'V282','V283','V285','V291','V294','V307','V308','V310','V312','V313','V314','V315','V317']
+    num_candidates = ['TransactionAmt', 'dist1', 'dist2', 'card2', 'card3', 'card5', 'addr2',
+                      *[f'C{k}' for k in range(1, 15)], *[f'D{k}' for k in range(1, 16)], *v_blocks]
     ieee_num = [c for c in num_candidates if c in df2.columns]
-    cat_candidates = ['ProductCD', 'card4', 'card6']
+    cat_candidates = ['ProductCD', 'card4', 'card6', *[f'M{k}' for k in range(1, 10)]]
     ieee_cat = [c for c in cat_candidates if c in df2.columns]
-    entity_candidates = ['card1', 'addr1', 'P_emaildomain']
+    entity_candidates = ['card1', 'addr1', 'P_emaildomain', 'R_emaildomain']
     ieee_entities = [c for c in entity_candidates if c in df2.columns]
     all_fields = ieee_num + ieee_cat + ieee_entities
     y2 = (pd.to_numeric(df2['isFraud'].astype(str), errors='raise') == 1).to_numpy()

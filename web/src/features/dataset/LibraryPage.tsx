@@ -710,6 +710,20 @@ export default function LibraryPage() {
                 <Button size="sm" disabled={running || archived || openHistory.isPending} onClick={() => choose(defaults)}>
                   Hazır kaynakları seç
                 </Button>
+                <Button
+                  size="sm"
+                  disabled={running || archived || openHistory.isPending}
+                  onClick={() => choose(entries.filter((e) => e.available && !e.route && e.labels_available).map((e) => e.id))}
+                >
+                  Etiketli kaynakları seç
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={running || archived || openHistory.isPending}
+                  onClick={() => choose(entries.filter((e) => e.available && !e.route && e.kind === 'real_public').map((e) => e.id))}
+                >
+                  Gerçek kaynakları seç
+                </Button>
                 <Button size="sm" disabled={running || archived || openHistory.isPending} onClick={() => choose([])}>
                   Seçimi temizle
                 </Button>
