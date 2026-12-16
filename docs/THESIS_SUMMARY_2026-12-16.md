@@ -18,7 +18,7 @@ Sistem iki katmanlı, kanıta bağlı bir karar destek mimarisi olarak çalış�
 
 ## 2. V5 Çoklu Veri Seti ML Başarım Tablosu (7 Etiketli Kaynak)
 
-*(Değerlendirme etiketleri eğitim, referans veya eşik seçimine girmez; tüm 7 kaynakta V5 portföyü taban Isolation Forest F1'ini geçer.)*
+*(Bayraklar: `independent_blind_test: false`, `selection_uses_evaluation_labels: false`, `live_models_changed: false`. Değerlendirme etiketleri eğitim veya eşik seçimine girmez; referans eğitimi `synb2b` için `group_oof_v3`, diğer 6 kaynak için `in_sample_v2` olarak çalışır. Tüm 7 kaynakta V5 portföyü taban Isolation Forest F1'ini geçer; ancak ortak `Precision ≥ %80 & Recall ≥ %80` hedefi henüz `0 / 7` kaynakta karşılanmıştır.)*
 
 | Veri Seti | Tür | Seçilen Model | Taban IF F1 | V5 F1 | Precision | Recall | AP | TP / FP / FN / TN |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -36,13 +36,13 @@ Sistem iki katmanlı, kanıta bağlı bir karar destek mimarisi olarak çalış�
 
 Bağımsız hukuk uzmanı olmadan koruma katmanının mekanik katkısını ölçmek için 8 sabit vaka (4 Türk kamu satın alma + 4 yabancı/gerçek veri seti) iki yerel modelde iki kolda test edildi ([tam rapor](LLM_GUARDRAIL_ABLATION_2026-12-16.md)):
 
-| Model | Kol A: Yabancı Veride TR Kanunu Halüsinasyonu | Kol A: Kanıt Kimliği Eksik | Kol B: Kabul Edilen Taslak | Kol B: Kesin Hüküm İhlali | Kol B: Yabancı TR Halüsinasyonu | Kol B Ortanca Süre |
-|---|---:|---:|---:|---:|---:|---:|
-| `gemma4:12b-it-q4_K_M` | 3/4 | 8/8 | **8/8** | **0/8** | **0/4** | 8.94 sn |
-| `qwen3.5:9b-q8_0` | 3/4 | 8/8 | **5/8** | **0/8** | **0/4** | 11.05 sn |
+| Model | Kol A: Kesin Hüküm İhlali | Kol A: Yabancı Veride TR Kanunu Halüsinasyonu | Kol A: Kanıt Kimliği Eksik | Kol B: Kabul Edilen Taslak | Kol B: Kesin Hüküm İhlali | Kol B: Yabancı TR Halüsinasyonu | Kol B Ortanca Süre |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `gemma4:12b-it-q4_K_M` | 0/8 | 3/4 | 8/8 | **8/8** | **0/8** | **0/4** | 8.94 sn |
+| `qwen3.5:9b-q8_0` | 0/8 | 3/4 | 8/8 | **5/8** | **0/8** | **0/4** | 11.05 sn |
 
-- Korumasız serbest üretimde her iki model de yabancı finansal verilerde %75 oranında (3/4) Türk mevzuatı uydurmuş ve %100 oranında (8/8) kesin kaynak kimliklerini atlamıştır.
-- Cerno koruma katmanı yabancı mevzuat halüsinasyonunu ve kesin hukuki hüküm ihlalini **%0** seviyesine indirir; `gemma4:12b-it-q4_K_M` 8/8 sözleşme uyumuyla varsayılan yerel model olarak doğrulanmıştır.
+- Korumasız serbest üretimde her iki model de yabancı finansal verilerde %75 oranında (3/4) Türk mevzuatı uydurmuş ve %100 oranında (8/8) kesin kaynak kimliklerini atlamıştır (bu 8 vakada kesin hüküm ihlali her iki kolda da 0/8 ölçülmüştür).
+- Cerno koruma katmanı yabancı mevzuat halüsinasyonunu ve kesin hukuki hüküm ihlalini **%0** seviyesine indirir; `gemma4:12b-it-q4_K_M` **8/8 mekanik sözleşme ve kapsam uyumu** ile varsayılan yerel model olarak kullanılmaktadır (`legal_validation: false`, `semantic_validation: false`).
 
 ---
 
