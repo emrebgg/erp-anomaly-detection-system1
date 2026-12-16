@@ -19,6 +19,7 @@ import {
   Presentation,
   SlidersHorizontal,
   Gauge,
+  Radar,
   type LucideIcon,
 } from 'lucide-react'
 import type { ModuleKey } from './api/types'
@@ -51,7 +52,8 @@ export const NAV: NavGroup[] = [
     id: 'home',
     group: '',
     items: [
-      { to: '/', label: 'Başlangıç', icon: House, hotkey: 'g b' },
+      { to: '/', label: 'Anomali analizi', icon: Radar, hotkey: 'g b', description: 'Gerçek kart ödemeleri · kanıt · denetlenmiş gerekçe' },
+      { to: '/baslangic', label: 'İnceleme masası', icon: House, description: 'Satın alma dosyaları ve son incelemeler' },
       { to: '/dosyalar', label: 'Kayıtlı dosyalar', icon: FolderOpen, hotkey: 'g d', description: 'Ara, filtrele, durum ve not takibi' },
     ],
   },

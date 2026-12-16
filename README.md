@@ -2,6 +2,24 @@
 
 **16 Aralık 2026 · Tez Sürümü (`main`).** Gerçek etiketli ödeme verileri (`card_payments_real` ULB/Worldline ve `ieee_cis_real` IEEE-CIS, toplam **19 paket / 13 aile**), güçlendirilmiş **V5 GBDT portföyü** (`LightGBM`, `XGBoost`, `HistGradientBoosting`, `ExtraTrees`, `HybridGBDTEnsemble`), `eu_cartels` ihale rekabet öznitelikleri, `/model-basarimi` üzerinde dondurulmuş **V5 7 kaynak karşılaştırma tablosu**, `/satin-alma-inceleme` ekranında tek tıkla **"Tüm uygun bulguları açıkla"** toplu RAG akışı, geçici Ollama `HTTP_500/503` yeniden deneme koruması ve sıfır CSP konsol hatası eklendi. Bağımsız hukuk uzmanı olmadan koruma katmanının mekanik katkısını ölçen **Çoklu-LLM Ablasyon Deneyi** (`gemma4:12b-it-q4_K_M` **8/8**, yabancı TR kanunu halüsinasyonu **3/4 → 0/4**) tamamlandı. [Tez Özeti](docs/THESIS_SUMMARY_2026-12-16.md) · [Çoklu-LLM Ablasyon Raporu](docs/LLM_GUARDRAIL_ABLATION_2026-12-16.md) · [Güncel Hoca Sunumu Rehberi](HOCA_TOPLANTI_REHBERI.md) · Başlatma: [Baslat.cmd](Baslat.cmd) (`http://127.0.0.1:8780/`).
 
+**16 Aralık 2026 · Odak veri seti: gerçek kart ödemelerinde sahtecilik + denetlenmiş yerel LLM gerekçesi.**
+
+- **Veri ve ayrım:** Tam ULB/Worldline veri seti (284.807 işlem, 492 banka onaylı sahtecilik). Zamana göre ayrılır; son %20 kilitli testtir (75 sahtecilik).
+- **Model:** CatBoost, LightGBM ve XGBoost'un log-olasılık ortalaması; eşikler ileri zincirli OOF ile seçilir.
+- **Tespit (kilitli test):**
+  - Yüksek güvenli uyarılar: kesinlik **%93,3**, yakalama **%74,7**.
+  - İnceleme kuyruğu dahil: **%86,6 / %77,3**.
+  - AP **0,808**; güven aralıkları 10 dakikalık bloklarla hesaplanmıştır.
+- **Gerekçe:** Her uyarının etiketsiz kanıt paketi vardır: TreeSHAP katkıları skoru birebir toplar, ayrıca tutar ve en benzer 20 geçmiş işlem eklenir. Yerel LLM bu paketten JSON gerekçe yazar; her iddia mekanik olarak denetlenir.
+- **Gerekçe doğruluğu (84 vaka, denetimden geçen):**
+  - Serbest yazım: gemma4 **%1,2**, qwen3.5 **%16,7**.
+  - Kanıt paketi + bir denetim turu: **%97,6** ve **%96,4**.
+  - Elle denetlenen 12 gemma4 taslağında gerekçe iddialarında olgusal hata bulunmadı.
+- **Şeffaflık notları (raporda):** İnceleme kuyruğu kuralı test sonucu görüldükten sonra değiştirildi. Denetleyici de aynı vakalarda geliştirildi.
+- **Arayüz:** Açılış sayfası artık **Anomali analizi**dir; önceki başlangıç ekranı `/baslangic` adresine taşındı.
+
+[Rapor](docs/ANOMALY_FOCUS_2026-12-16.md) · [Ölçümler](docs/benchmarks/anomaly_focus_v1/) · Yeniden üretim: `python -m anomaly_focus.model`, ardından `python -m anomaly_focus.bench`.
+
 **25 Kasım · 1.20.6 Windows paketi.** Kütüphanede durdurulan veya başarısız analizin ardından son tamamlanan sonuç tekrar açılabilir. Kütüphane ve BPI ekranları başarısız model denemesini gösterirken önceki kabul edilen gerekçeyi korur. Süreç bulgusunda dayanak olaylar, modelin atıf yaptığı sabit mevzuat metni ve seçilen inceleme soruları açılabilir. PDF kitaplığı 6.21.4'e güncellendi. Paket, özgün BPI olay kaynağını içerir. [Windows paketi](output/local-build/releases/Cerno-1.20.6-20261125.zip) · [Kullanım](KULLANIM.md).
 
 **14 Kasım — 1.20.5 kullanıcı hazırlığı:** Tarayıcı kaynak denetimi, büyük/parçalı istek sınırları, bozuk dosyaların ele alınması, yedek önizlemesi ve tek veri klasöründe tek çalışan uygulama koruması geliştirildi. Varsayılan başlatmada fatura ve veri kütüphanesi kalıcılığı düzeltildi. Bozuk/eksik kayıt geçmişi anlaşılır bütünlük hatası verir; yedekte aynı kimlikte farklı oturum çakışması doğru gösterilir. [Son doğrulama, paket ve açık sınırlar](docs/USER_READINESS_2026-11-14.md). Bu sürüm tek bilgisayarda kullanım içindir; internet veya çok kullanıcılı dağıtım kabulü değildir.

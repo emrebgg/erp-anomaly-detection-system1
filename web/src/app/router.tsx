@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { Layout } from '@/components/shell/Layout'
 import { RouteError } from './RouteError'
 
+const Focus = lazy(() => import('@/features/focus/FocusPage'))
 const Home = lazy(() => import('@/features/home/HomePage'))
 const Dataset = lazy(() => import('@/features/dataset/DatasetPage'))
 const FullDataset = lazy(() => import('@/features/dataset/FullDatasetPage'))
@@ -29,7 +30,8 @@ export const router = createBrowserRouter([
     element: <Layout />,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <Home /> },
+      { index: true, element: <Focus /> },
+      { path: 'baslangic', element: <Home /> },
       { path: 'arastirma', element: <ResearchHub /> },
       { path: 'veri-analizi', element: <Dataset /> },
       { path: 'tam-veri-analizi', element: <FullDataset /> },
