@@ -16,7 +16,7 @@ from payables_system2.protocol import digest
 from erp_audit.legal_supplement import SupplementedCorpus
 from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 
-from . import VERSION
+from . import VERSION, prose_audit
 from procurement_legal.corpus import CorpusError
 
 from .detect import TYPES, Matcher, confirm, scan, score
@@ -24,7 +24,7 @@ from .duplicates import PairLimit
 from .synth import generate
 
 logger = logging.getLogger(__name__)
-MAX_BYTES = 24 * 1024 * 1024
+MAX_BYTES = 64 * 1024 * 1024  # a 60.000-invoice ledger is about 54 MB of JSON (docs: scale.json)
 MAX_LABELS = 20000
 MAX_ROWS = {'orders': 60000, 'invoices': 60000, 'receipts': 80000, 'payments': 80000}
 MODELS = {'orders': Order, 'invoices': Invoice, 'receipts': Receipt, 'payments': Payment}
@@ -39,7 +39,7 @@ class LedgerError(ValueError):
 def parse_ledger(raw):
     """Validate a ledger JSON upload with the same record schema as single cases."""
     if not raw or len(raw) > MAX_BYTES:
-        raise LedgerError('Dosya boş veya 24 MB sınırını aşıyor.')
+        raise LedgerError('Dosya boş veya 64 MB sınırını aşıyor.')
     try:
         value = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):
@@ -151,6 +151,7 @@ class Run:
         self.started = time.time()
         self.seconds = None
         self.explanations = {}
+        self.ledger_key = None  # content digest; the browser keys local review notes by it
         self.lock = threading.Lock()
 
     def snapshot(self):
@@ -213,6 +214,9 @@ class Manager:
 
     def _work(self, run):
         try:
+            key = digest(run.ledger)
+            with run.lock:
+                run.ledger_key = key
             matcher, corpus = self.resources()
 
             def progress(done, total):
@@ -261,7 +265,7 @@ def status(run):
     snap = run.snapshot()
     body = {'id': run.id, 'state': snap['state'], 'progress': snap['progress'], 'error': snap['error'], 'source': run.source,
             'seconds': snap['seconds'], 'version': VERSION,
-            'ledger': {'context': ledger['context'], 'receipts_complete': ledger.get('receipts_complete', False),
+            'ledger': {'key': run.ledger_key, 'context': ledger['context'], 'receipts_complete': ledger.get('receipts_complete', False),
                        'payments_complete': ledger.get('payments_complete', False), 'labelled': bool(ledger.get('labels')),
                        **{t: len(ledger[t]) for t in MODELS}},
             'legal_validation': False, 'semantic_validation': False}
@@ -300,7 +304,8 @@ def _compact(alert, explanations):
             'probability': alert['probability'], 'records': [*alert['invoices'], *alert['orders']] + ([alert['payment']] if alert['payment'] else []),
             'legal_ready': alert['engine'].get('legal_ready', False),
             'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
-            'explanation': explained['status'] if explained else None}
+            'explanation': explained['status'] if explained else None,
+            'text_warnings': len(((explained or {}).get('text_audit') or {}).get('warnings') or [])}
 
 
 def find_alert(run, aid):
@@ -352,13 +357,20 @@ def explain(manager, run, alert, client_factory):
                                     'failure_code', 'attempts', 'model_identity', 'reply_sha256', 'output')}
     keep['raw_reply'] = attempt['raw_reply'] if attempt['status'] != 'llm_draft' else None
     keep['analysis_sha256'] = result['analysis_sha256']
+    # Supplementary surface checks after V3 acceptance: warnings only, the draft is kept as it is.
+    keep['text_audit'] = None
+    if attempt['status'] == 'llm_draft':
+        keep['text_audit'] = {'version': prose_audit.VERSION,
+                              'warnings': prose_audit.audit(attempt.get('output'),
+                                                            **prose_audit.evidence(run.ledger, alert, result=result))}
     with run.lock:
         run.explanations[alert['id']] = keep
     return keep
 
 
 REPORT_COLUMNS = ['Uyarı', 'Tür', 'Tarih', 'Tedarikçi', 'Risk tutarı', 'Para birimi', 'Teyit', 'Yöntem', 'Model olasılığı',
-                  'Kayıtlar', 'Bulgu', 'Gözlem', 'Mevzuat kaynakları', 'Hukuki karar', 'LLM gerekçesi durumu', 'LLM gerekçesi']
+                  'Kayıtlar', 'Bulgu', 'Gözlem', 'Mevzuat kaynakları', 'Hukuki karar', 'LLM gerekçesi durumu', 'LLM gerekçesi',
+                  'Ek metin denetimi']
 
 
 def _cell(value):
@@ -381,9 +393,13 @@ def report_csv(run):
         explained = snap['explanations'].get(a['id']) or {}
         prose = ''
         if explained.get('status') == 'llm_draft' and isinstance(explained.get('output'), dict):
-            out = explained['output']
-            prose = ' '.join([out.get('case_summary', ''), *(f"{c['explanation']} [{', '.join(c['source_ids'])}]"
-                                                          for c in out.get('connections', []))]).strip()
+            draft = explained['output']
+            prose = ' '.join([draft.get('case_summary', ''), *(f"{c['explanation']} [{', '.join(c['source_ids'])}]"
+                                                            for c in draft.get('connections', []))]).strip()
+        warnings = ((explained.get('text_audit') or {}).get('warnings')) or []
+        audit_text = ' | '.join(f"{w['code']}: {w['excerpt']}" for w in warnings) if prose else ''
+        if prose and not warnings:
+            audit_text = 'Uyarı yok (yüzey denetimi)'
         writer.writerow([_cell(v) for v in (
             a['id'], TYPES[a['type']], a['date'], a['supplier_id'], f"{a['risk_amount']:.2f}".replace('.', ','), a['currency'],
             'Kural motoru' if engine.get('confirmed_by') == 'engine' else 'Model adayı', a['method'],
@@ -391,5 +407,5 @@ def report_csv(run):
             ' '.join([*a['invoices'], *a['orders'], *([a['payment']] if a['payment'] else [])]),
             engine.get('finding_title'), engine.get('observation'),
             ' '.join(r['source_id'] for r in engine.get('legal_references', [])),
-            'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose)])
+            'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose, audit_text)])
     return out.getvalue()

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, Download, FileSearch, Play, Sparkles, Upload } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AlertTriangle, BookOpen, Download, FileSearch, Play, Printer, Sparkles, Upload, Users, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge, Card, CardHeader, Disclaimer, NativeSelect, Notice, SectionTitle, Skeleton, Stat } from '@/components/ui/primitives'
+import { Badge, Card, CardHeader, Disclaimer, Input, NativeSelect, Notice, SectionTitle, Skeleton, Stat } from '@/components/ui/primitives'
 import { errorMessage } from '@/lib/api/client'
 import {
   ERP_BASE,
@@ -11,6 +11,7 @@ import {
   useExplainAlert,
   useLatestAudit,
   useStartAudit,
+  printableReport,
   type AlertDetail,
   type AuditAlert,
   type AuditRun,
@@ -20,6 +21,20 @@ import {
 } from '@/lib/api/erpAudit'
 import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
+import {
+  NO_FILTERS,
+  REVIEW_META,
+  activeFilterCount,
+  filterAlerts,
+  readReview,
+  reviewStorageKey,
+  setReview,
+  supplierRisk,
+  type AlertFilters,
+  type ReviewFilter,
+  type ReviewMap,
+  type ReviewStatus,
+} from './review'
 
 const SEEDS = [901, 902, 903, 904, 905, 906]
 const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
@@ -123,7 +138,7 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <span>
               <span className="font-semibold text-ink">Kendi defterimi yükle</span>
               <span className="block text-muted">
-                JSON: context, orders, invoices, receipts, payments (örnek defterle aynı alanlar; en fazla 60.000 fatura, 24 MB).
+                JSON: context, orders, invoices, receipts, payments (örnek defterle aynı alanlar; en fazla 60.000 fatura, 64 MB).
               </span>
             </span>
           </label>
@@ -218,7 +233,17 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
   )
 }
 
-function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selected: string | null; onSelect: (id: string) => void }) {
+function AlertList({
+  alerts,
+  selected,
+  onSelect,
+  review,
+}: {
+  alerts: AuditAlert[]
+  selected: string | null
+  onSelect: (id: string) => void
+  review: ReviewMap
+}) {
   if (!alerts.length) return <p className="px-5 py-6 text-sm text-muted">Bu süzgeçte uyarı yok.</p>
   return (
     <ul className="divide-y divide-line" aria-label="Uyarılar">
@@ -237,6 +262,13 @@ function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selec
               <span className="tnum text-sm font-semibold text-ink">{money(a.risk_amount, a.currency)}</span>
               <span className="text-xs text-muted">{day(a.date)}</span>
               {a.explanation === 'llm_draft' && <Badge tone="good">Gerekçe var</Badge>}
+              {!!a.text_warnings && (
+                <Badge tone="warning" title="Ek metin denetimi uyarısı">
+                  <AlertTriangle className="size-3" aria-hidden /> {a.text_warnings}
+                  <span className="sr-only"> metin uyarısı</span>
+                </Badge>
+              )}
+              {review[a.id] && <Badge tone={REVIEW_META[review[a.id]].tone}>{REVIEW_META[review[a.id]].label}</Badge>}
             </span>
             <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
               <span>{a.supplier_id}</span>
@@ -425,6 +457,21 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
           <p className="text-xs text-muted">
             Denetimden geçti: şema, olgu/kaynak bağları, sayılar, koşullu dil, kesin hüküm yasağı · {e.model_identity?.model}
           </p>
+          {e.text_audit && e.text_audit.warnings.length > 0 && (
+            <Notice tone="warning" title="Ek metin denetimi: taslağı okurken dikkat">
+              <ul className="grid gap-1">
+                {e.text_audit.warnings.map((w, i) => (
+                  <li key={i}>
+                    {w.message} <span className="text-muted">“{w.excerpt}”</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1 text-xs text-muted">Taslak silinmedi; uyarılar yüzey sezgisidir, hukuki değerlendirme değildir.</p>
+            </Notice>
+          )}
+          {e.text_audit && e.text_audit.warnings.length === 0 && (
+            <p className="text-xs text-muted">Ek metin denetimi (taraf rolü, kesin hüküm, binlik ayraçlı sayı): uyarı yok. Bu, hukuki doğruluk anlamına gelmez.</p>
+          )}
         </div>
       )}
       {e && e.status !== 'llm_draft' && (
@@ -436,7 +483,31 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
   )
 }
 
-function Detail({ rid, aid }: { rid: string; aid: string }) {
+function ReviewButtons({ status, onChange }: { status: ReviewStatus | undefined; onChange: (s: ReviewStatus | null) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="İnceleme durumu">
+      <span className="text-xs font-semibold text-muted">İnceleme durumu:</span>
+      {(Object.keys(REVIEW_META) as ReviewStatus[]).map((k) => (
+        <Button key={k} size="sm" variant={status === k ? 'primary' : 'secondary'} aria-pressed={status === k} onClick={() => onChange(status === k ? null : k)}>
+          {REVIEW_META[k].label}
+        </Button>
+      ))}
+      <span className="text-xs text-muted">Yalnız bu bilgisayarda saklanır.</span>
+    </div>
+  )
+}
+
+function Detail({
+  rid,
+  aid,
+  status,
+  onReview,
+}: {
+  rid: string
+  aid: string
+  status: ReviewStatus | undefined
+  onReview: (s: ReviewStatus | null) => void
+}) {
   const q = useAlertDetail(rid, aid)
   if (q.isLoading) return <Skeleton className="h-96" />
   if (q.isError || !q.data) return <Notice tone="critical">{errorMessage(q.error)}</Notice>
@@ -456,6 +527,7 @@ function Detail({ rid, aid }: { rid: string; aid: string }) {
         </div>
         <h3 className="text-base font-bold text-ink">{d.finding.title}</h3>
         <p className="text-sm text-ink-2">{d.finding.observation}</p>
+        <ReviewButtons status={status} onChange={onReview} />
       </header>
       <section className="grid gap-2" aria-label="Hesaplanan olgular">
         <p className="eyebrow">Hesaplanan olgular</p>
@@ -493,6 +565,152 @@ function Detail({ rid, aid }: { rid: string; aid: string }) {
       </section>
     </div>
   )
+}
+
+const REVIEW_FILTERS: [ReviewFilter, string][] = [
+  ['all', 'Bütün durumlar'],
+  ['open', 'İncelenmemiş'],
+  ['reviewed', 'İncelendi'],
+  ['false_alarm', 'Yanlış alarm'],
+  ['escalated', 'Devredildi'],
+]
+
+function FilterBar({ filters, onChange, shown, total }: { filters: AlertFilters; onChange: (f: AlertFilters) => void; shown: number; total: number }) {
+  const set = (patch: Partial<AlertFilters>) => onChange({ ...filters, ...patch })
+  const active = activeFilterCount(filters)
+  return (
+    <Card className="flex flex-wrap items-end gap-3 px-5 py-3" role="search" aria-label="Uyarıları süz">
+      <label className="grid gap-1 text-xs font-semibold text-muted">
+        Başlangıç tarihi
+        <Input type="date" value={filters.from} max={filters.to || undefined} onChange={(e) => set({ from: e.target.value })} className="h-8 w-40" />
+      </label>
+      <label className="grid gap-1 text-xs font-semibold text-muted">
+        Bitiş tarihi
+        <Input type="date" value={filters.to} min={filters.from || undefined} onChange={(e) => set({ to: e.target.value })} className="h-8 w-40" />
+      </label>
+      <label className="grid gap-1 text-xs font-semibold text-muted">
+        En az risk tutarı
+        <Input inputMode="decimal" placeholder="ör. 250.000" value={filters.minAmount} onChange={(e) => set({ minAmount: e.target.value })} className="h-8 w-36" />
+      </label>
+      <label className="grid gap-1 text-xs font-semibold text-muted">
+        Duruma göre
+        <NativeSelect value={filters.review} onChange={(v) => set({ review: v as ReviewFilter })} options={REVIEW_FILTERS} className="h-8 w-40" />
+      </label>
+      {filters.supplier && (
+        <Badge tone="brass">
+          Tedarikçi {filters.supplier}
+          <button type="button" className="ml-1" aria-label="Tedarikçi süzgecini kaldır" onClick={() => set({ supplier: null })}>
+            <X className="size-3" aria-hidden />
+          </button>
+        </Badge>
+      )}
+      <p className="tnum ml-auto text-xs text-muted" aria-live="polite">
+        {int.format(shown)} / {int.format(total)} uyarı
+      </p>
+      {active > 0 && (
+        <Button size="sm" variant="ghost" onClick={() => onChange(NO_FILTERS)}>
+          Süzgeçleri temizle ({active})
+        </Button>
+      )}
+    </Card>
+  )
+}
+
+function SupplierCard({
+  alerts,
+  review,
+  currency,
+  selected,
+  onPick,
+}: {
+  alerts: AuditAlert[]
+  review: ReviewMap
+  currency: string | null
+  selected: string | null
+  onPick: (s: string | null) => void
+}) {
+  const [all, setAll] = useState(false)
+  const rows = useMemo(() => supplierRisk(alerts, review), [alerts, review])
+  if (!rows.length) return null
+  const shown = all ? rows : rows.slice(0, 8)
+  return (
+    <Card>
+      <CardHeader
+        title={
+          <span className="inline-flex items-center gap-2">
+            <Users className="size-4" aria-hidden /> Tedarikçi bazlı risk
+          </span>
+        }
+        description="Süzgeçteki uyarılar tedarikçiye göre toplanır; satıra tıklayınca liste o tedarikçiye süzülür. Risk tutarı kayıp değildir."
+      />
+      <div className="overflow-x-auto px-5 pb-4">
+        <table className="w-full min-w-[34rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Tedarikçi</th>
+              <th className="py-1 pr-3 text-right font-semibold">Uyarı</th>
+              <th className="py-1 pr-3 text-right font-semibold">Açık</th>
+              <th className="py-1 pr-3 text-right font-semibold">Risk tutarı</th>
+              <th className="py-1 font-semibold">Türler</th>
+            </tr>
+          </thead>
+          <tbody className="tnum">
+            {shown.map((r) => (
+              <tr key={r.supplier} className={cn('border-t border-line', selected === r.supplier && 'bg-brass/10')}>
+                <td className="py-1 pr-3">
+                  <button
+                    type="button"
+                    className="font-semibold text-ink underline-offset-2 hover:underline"
+                    aria-pressed={selected === r.supplier}
+                    onClick={() => onPick(selected === r.supplier ? null : r.supplier)}
+                  >
+                    {r.supplier}
+                  </button>
+                </td>
+                <td className="py-1 pr-3 text-right">{int.format(r.alerts)}</td>
+                <td className="py-1 pr-3 text-right">{int.format(r.open)}</td>
+                <td className="py-1 pr-3 text-right">{money(r.risk, currency)}</td>
+                <td className="py-1 text-xs text-muted">{r.types.map((t) => TYPE_META[t].label).join(' · ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rows.length > 8 && (
+          <Button size="sm" variant="ghost" className="mt-2" onClick={() => setAll(!all)}>
+            {all ? 'İlk 8 tedarikçiyi göster' : `Bütün tedarikçileri göster (${rows.length})`}
+          </Button>
+        )}
+      </div>
+    </Card>
+  )
+}
+
+/** Review notes per ledger content digest, in this browser's local storage. */
+function useLocalReview(ledgerKey: string | null | undefined): [ReviewMap, (id: string, s: ReviewStatus | null) => void] {
+  const [state, setState] = useState<{ key: string | null; map: ReviewMap }>({ key: null, map: {} })
+  const map = useMemo(() => {
+    if (!ledgerKey) return {}
+    if (state.key === ledgerKey) return state.map
+    try {
+      return readReview(localStorage.getItem(reviewStorageKey(ledgerKey)))
+    } catch {
+      return {}
+    }
+  }, [ledgerKey, state])
+  const update = useCallback(
+    (id: string, s: ReviewStatus | null) => {
+      if (!ledgerKey) return
+      const next = setReview(map, id, s)
+      setState({ key: ledgerKey, map: next })
+      try {
+        localStorage.setItem(reviewStorageKey(ledgerKey), JSON.stringify(next))
+      } catch {
+        /* storage full or disabled: keep the in-memory state */
+      }
+    },
+    [ledgerKey, map],
+  )
+  return [map, update]
 }
 
 /* ------------------------------------------------------------------ benchmark */
@@ -638,12 +856,13 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
 export default function ErpAuditPage() {
   const latest = useLatestAudit()
   const [rid, setRid] = useState<string | null>(null)
-  const [filter, setFilter] = useState<AuditType | null>(null)
+  const [filters, setFilters] = useState<AlertFilters>(NO_FILTERS)
   const [picked, setSelected] = useState<string | null>(null)
+  const [printing, setPrinting] = useState<string | null>(null)
   const start = useStartAudit((run) => {
     setRid(run.id)
     setSelected(null)
-    setFilter(null)
+    setFilters(NO_FILTERS)
   })
   useEffect(() => {
     if (!rid && latest.isFetchedAfterMount && latest.data?.run) setRid(latest.data.run.id)
@@ -651,7 +870,32 @@ export default function ErpAuditPage() {
   const run = useAuditRun(rid)
   const bench = useAuditBenchmark()
   const data = run.data
-  const alerts = useMemo(() => (data?.alerts ?? []).filter((a) => !filter || a.type === filter), [data?.alerts, filter])
+  const [review, markReview] = useLocalReview(data?.ledger.key)
+  const alerts = useMemo(() => filterAlerts(data?.alerts ?? [], filters, review), [data?.alerts, filters, review])
+  // The supplier view follows every filter except the supplier itself, so other suppliers stay pickable.
+  const supplierScope = useMemo(() => filterAlerts(data?.alerts ?? [], { ...filters, supplier: null }, review), [data?.alerts, filters, review])
+  const filter = filters.type
+  const setFilter = (type: AuditType | null) => setFilters((f) => ({ ...f, type }))
+  const print = async () => {
+    if (!data) return
+    setPrinting(null)
+    const tab = window.open('', '_blank')
+    try {
+      const blob = await printableReport(data.id, alerts.map((a) => a.id), review)
+      const url = URL.createObjectURL(blob)
+      if (tab) tab.location.href = url
+      else {
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `erp-denetim-raporu-${data.id}.html`
+        link.click()
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    } catch (e) {
+      tab?.close()
+      setPrinting(errorMessage(e))
+    }
+  }
   // Selection follows the filter: an alert hidden by the filter is never shown.
   const selected = data?.state === 'done' ? (alerts.some((a) => a.id === picked) ? picked : (alerts[0]?.id ?? null)) : null
 
@@ -694,12 +938,24 @@ export default function ErpAuditPage() {
             </Notice>
           )}
           <Summary run={data} filter={filter} onFilter={setFilter} />
+          <FilterBar filters={filters} onChange={setFilters} shown={alerts.length} total={data.alerts?.length ?? 0} />
+          {printing && <Notice tone="critical">{printing}</Notice>}
           <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
             <Card className="max-h-[28rem] overflow-y-auto xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)]">
               <CardHeader
                 title={filter ? TYPE_META[filter].label : 'Bütün uyarılar'}
                 description="Risk tutarına göre sıralı"
                 actions={
+                  <span className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={print}
+                    disabled={!alerts.length}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline disabled:opacity-50"
+                    aria-label="Süzgeçteki uyarılar için olgular, kaynak alıntıları ve gerekçelerle yazdırılabilir denetim raporu aç"
+                  >
+                    <Printer className="size-3.5" aria-hidden /> Yazdır
+                  </button>
                   <a
                     className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
                     href={`${ERP_BASE}/runs/${data.id}/report.csv`}
@@ -707,12 +963,26 @@ export default function ErpAuditPage() {
                   >
                     <Download className="size-3.5" aria-hidden /> Rapor (CSV)
                   </a>
+                  </span>
                 }
               />
-              <AlertList alerts={alerts} selected={selected} onSelect={setSelected} />
+              <AlertList alerts={alerts} selected={selected} onSelect={setSelected} review={review} />
             </Card>
-            <Card>{selected ? <Detail rid={data.id} aid={selected} /> : <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>}</Card>
+            <Card>
+              {selected ? (
+                <Detail rid={data.id} aid={selected} status={review[selected]} onReview={(s) => markReview(selected, s)} />
+              ) : (
+                <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>
+              )}
+            </Card>
           </div>
+          <SupplierCard
+            alerts={supplierScope}
+            review={review}
+            currency={data.currency ?? null}
+            selected={filters.supplier}
+            onPick={(supplier) => setFilters((f) => ({ ...f, supplier }))}
+          />
         </>
       )}
       {!data && !latest.isLoading && (

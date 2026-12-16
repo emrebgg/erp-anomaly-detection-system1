@@ -1,0 +1,108 @@
+{
+  "version": "erp_audit_scale_v1",
+  "generated_at": "2026-12-16",
+  "machine": {
+    "python": "3.13.18",
+    "system": "Linux",
+    "cpus": 4
+  },
+  "note": "Sentetik hastane-yılları birleştirildi (tohum 1001+; eğitim/geliştirme/test tohumu değil). Süre tek iş parçacıklı taramadır; makineye göre değişir. single_buyer satırı en kötü durumdur: bütün hastaneler tek alıcıya yazılır, tedarikçiler havuzlanır; orada isabet anlamlı değildir (tohumlar arası çakışma).",
+  "rows": [
+    {
+      "target_invoices": 10000,
+      "single_buyer": false,
+      "seeds": [
+        1001,
+        1004
+      ],
+      "orders": 6973,
+      "invoices": 9201,
+      "receipts": 8965,
+      "payments": 9797,
+      "within_upload_limits": true,
+      "candidate_pairs": 1696,
+      "max_pairs": 250000,
+      "pairs_seconds": 0.18,
+      "candidates": 358,
+      "alerts": 248,
+      "scan_seconds": 2.21,
+      "build_seconds": 0.54,
+      "peak_rss_mb": 245.2,
+      "rss_after_build_mb": 132.3,
+      "precision": 0.9865,
+      "recall": 0.9766
+    },
+    {
+      "target_invoices": 30000,
+      "single_buyer": false,
+      "seeds": [
+        1001,
+        1013
+      ],
+      "orders": 22534,
+      "invoices": 29668,
+      "receipts": 28927,
+      "payments": 31582,
+      "within_upload_limits": true,
+      "candidate_pairs": 5452,
+      "max_pairs": 250000,
+      "pairs_seconds": 0.44,
+      "candidates": 1090,
+      "alerts": 799,
+      "scan_seconds": 6.77,
+      "build_seconds": 1.19,
+      "peak_rss_mb": 300.8,
+      "rss_after_build_mb": 172.4,
+      "precision": 0.9917,
+      "recall": 0.9835
+    },
+    {
+      "target_invoices": 60000,
+      "single_buyer": false,
+      "seeds": [
+        1001,
+        1026
+      ],
+      "orders": 44692,
+      "invoices": 58982,
+      "receipts": 57481,
+      "payments": 62628,
+      "within_upload_limits": true,
+      "candidate_pairs": 10949,
+      "max_pairs": 250000,
+      "pairs_seconds": 1.04,
+      "candidates": 2140,
+      "alerts": 1572,
+      "scan_seconds": 13.36,
+      "build_seconds": 2.83,
+      "peak_rss_mb": 390.9,
+      "rss_after_build_mb": 230.6,
+      "precision": 0.9926,
+      "recall": 0.9801
+    },
+    {
+      "target_invoices": 60000,
+      "single_buyer": true,
+      "seeds": [
+        1001,
+        1026
+      ],
+      "orders": 44692,
+      "invoices": 58982,
+      "receipts": 57481,
+      "payments": 62628,
+      "within_upload_limits": true,
+      "candidate_pairs": 27147,
+      "max_pairs": 250000,
+      "pairs_seconds": 15.07,
+      "candidates": 12850,
+      "alerts": 1819,
+      "scan_seconds": 74.75,
+      "build_seconds": 2.75,
+      "peak_rss_mb": 404.8,
+      "rss_after_build_mb": 230.5,
+      "precision": 0.8412,
+      "recall": 0.9812
+    }
+  ]
+}

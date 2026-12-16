@@ -29,6 +29,8 @@ export interface AuditAlert {
   legal_ready: boolean
   sources: string[]
   explanation: 'llm_draft' | 'rejected' | 'abstained' | 'provider_unavailable' | null
+  /** Supplementary text-audit warnings on an accepted draft (0 when none or no draft). */
+  text_warnings?: number
 }
 
 export interface AuditRun {
@@ -39,6 +41,8 @@ export interface AuditRun {
   seconds: number | null
   source: { kind: 'sample'; seed: number } | { kind: 'upload'; name: string }
   ledger: {
+    /** Content digest of the ledger; null while the scan is starting. */
+    key?: string | null
     context: Record<string, string>
     receipts_complete: boolean
     payments_complete: boolean
@@ -91,6 +95,14 @@ export interface Explanation {
   } | null
   raw_reply: string | null
   packet_sha256: string
+  text_audit?: { version: string; warnings: TextWarning[] } | null
+}
+
+export interface TextWarning {
+  code: 'role' | 'verdict' | 'unhedged' | 'number'
+  field: string
+  excerpt: string
+  message: string
 }
 
 export interface AlertDetail {
@@ -203,6 +215,27 @@ export function useStartAudit(onStarted: (run: AuditRun) => void) {
       onStarted(run)
     },
   })
+}
+
+/** Printable HTML report of the given alerts (with local review states); opened in a new tab or downloaded. */
+export async function printableReport(rid: string, ids: string[], review: Record<string, string>): Promise<Blob> {
+  const res = await fetch(`${ERP_BASE}/runs/${rid}/report.html`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids, review }),
+    credentials: 'same-origin',
+  })
+  if (!res.ok) {
+    let message = `Rapor hazırlanamadı (${res.status}).`
+    try {
+      const body = (await res.json()) as { detail?: unknown }
+      if (typeof body.detail === 'string') message = body.detail
+    } catch {
+      /* keep the generic message */
+    }
+    throw new Error(message)
+  }
+  return res.blob()
 }
 
 export const useAlertDetail = (rid: string | null, aid: string | null) =>

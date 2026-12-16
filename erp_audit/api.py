@@ -5,12 +5,14 @@ from pathlib import Path
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing import Literal
 
 from procurement_legal.corpus import CorpusError
 from procurement_rag.retrieval_v2 import NormalizerUnavailable
 
 from . import service
+from .report_html import report_html
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
@@ -20,6 +22,11 @@ FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 
 class SampleRun(BaseModel):
     seed: int = 901
+
+
+class PrintReport(BaseModel):
+    ids: list[str] | None = Field(default=None, max_length=60000)
+    review: dict[str, Literal['reviewed', 'false_alarm', 'escalated']] = Field(default_factory=dict, max_length=60000)
 
 
 def register(app, model_lock, client_factory):
@@ -132,6 +139,13 @@ def register(app, model_lock, client_factory):
         body = _guard(service.report_csv, run)
         return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
                         headers={'Content-Disposition': f'attachment; filename="erp-denetim-{rid}.csv"'})
+
+    @router.post('/runs/{rid}/report.html')
+    def run_report_html(rid: str, body: PrintReport):
+        run = _run(rid)
+        page = _guard(report_html, manager, run, body.ids, body.review)
+        return Response(page.encode('utf-8'), media_type='text/html; charset=utf-8',
+                        headers={'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'"})
 
     @router.get('/runs/{rid}/alerts/{aid}')
     def alert_detail(rid: str, aid: str):

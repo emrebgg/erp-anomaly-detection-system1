@@ -71,6 +71,13 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 20 test dahil
 
 ## Öncelikli iş listesi (sırayla; her biri için "bitti" ölçütü var)
 
+> **Durum (16 Aralık 2026, bulut oturumu):**
+> - 3 (ek metin denetimi), 4 (inceleme durumu, tedarikçi görünümü, tarih/tutar süzgeci, yazdırılabilir rapor),
+>   6 (kalibrasyon ve eşik analizi; eşik değişmedi) ve 7 (ölçek; yükleme sınırı 64 MB) yapıldı.
+> - 2 (BPI içe aktarıcı) kodlandı ve test edildi; gerçek log yerelde koşulmalı: `python -m erp_audit.ingest_bpi --write`.
+> - 5 (yeni anomali türleri) açık. `detect.py` dondurulmuş; önce 921–926 için ön kayıt gerekir.
+> - Ayrıntı: `docs/ERP_AUDIT_2026-12-16.md` §9–§14.
+
 1. **Kör test yapıldı (911–916).** Bundan sonraki her model, eşik veya kural değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 921–926) ve aynı protokolle ölçülür. `fresh_blind_protocol.md`'yi örnek al; `benchmark.py`'ye yeni bir tek koşuluk komut ekle. 911–916'ya bakarak hiçbir şey ayarlama.
 2. **Gerçek veriyle etiketsiz deneme.** README'deki BPI Challenge 2019 (4TU, CC BY 4.0) satın alma logunu `erp_audit` defter biçimine dönüştüren bir içe aktarıcı yaz (`erp_audit/ingest_bpi.py`).
    - Siparişleri, faturaları, kabulleri ve ödemeleri olaylardan türet.
