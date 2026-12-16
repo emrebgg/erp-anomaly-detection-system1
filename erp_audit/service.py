@@ -39,6 +39,8 @@ MAX_SIGNAL_LABELS = 2000
 SIGNAL_TYPES = {**review_signals.TYPES, **signals_supplier.TYPES}
 # Already-used blind ledgers of the direct-procurement file test, with injected labels (demo only).
 PROCEDURE_SEEDS = (931, 932, 933, 934, 935, 936)
+# Already-used blind ledgers of the supplier-signal test, with injected labels (demo only).
+SUPPLIER_SEEDS = (941, 942, 943, 944, 945, 946)
 KEEP = 4
 
 
@@ -304,6 +306,9 @@ class Manager:
 
 
 def sample(seed):
+    if seed in SUPPLIER_SEEDS:
+        from .synth_supplier import generate_with_supplier_signals
+        return generate_with_supplier_signals(seed)
     if seed in PROCEDURE_SEEDS:
         from .synth_procedure import generate_with_procedure
         return generate_with_procedure(seed)

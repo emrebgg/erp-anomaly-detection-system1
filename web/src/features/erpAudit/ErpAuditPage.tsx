@@ -44,6 +44,8 @@ const SEEDS = [901, 902, 903, 904, 905, 906]
 const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
 /** Used blind ledgers of the direct-procurement file test (931–936), with injected labels (demo). */
 const PROCEDURE_SEEDS = [931, 932, 933, 934, 935, 936]
+/** Used blind ledgers of the supplier-signal test (941–946), with injected labels (demo). */
+const SUPPLIER_SEEDS = [941, 942, 943, 944, 945, 946]
 const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
 /** Doğrudan temin dosya kontrolleri (TR-DT-4); kartı yalnız uyarı veya etiket varsa gösterilir. */
 const PROCEDURE_TYPES: AuditType[] = ['direct_documents', 'approval_sequence']
@@ -134,7 +136,8 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
               <span className="block text-muted">
                 Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır. "İşaretli" defterlere inceleme işareti türleri de
                 enjekte edilmiştir (921–926 kör testinin defterleri); "doğrudan temin" örneklerinde eksik onay/fiyat araştırması belgesi ve
-                ters belge sırası vardır (931–936).
+                ters belge sırası vardır (931–936); "tedarikçi örüntüsü" örneklerinde limit altı yığılma, yoğunlaşma ve kabulsüz
+                ödeme alan tedarikçi vardır (941–946).
               </span>
             </span>
           </label>
@@ -149,6 +152,7 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
                   ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
                   ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
                   ...PROCEDURE_SEEDS.map((s, i) => [String(s), `Doğrudan temin örneği ${i + 1} · defter ${s}`] as [string, string]),
+                  ...SUPPLIER_SEEDS.map((s, i) => [String(s), `Tedarikçi örüntüsü ${i + 1} · defter ${s}`] as [string, string]),
                 ]}
               />
               <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${seed}`}>
@@ -814,7 +818,9 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
                     {s.type === 'shared_bank_reference' && <span className="block">banka işlem no {String(s.detail.bank_reference)}</span>}
                   </td>
                   <td className="py-1.5 text-xs text-ink-2">
-                    {ENGINE_STATUS[s.engine.status] ?? s.engine.status}
+                    {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
+                      ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
+                      : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
                     {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
                     {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
                       <span key={m} className="block text-muted">

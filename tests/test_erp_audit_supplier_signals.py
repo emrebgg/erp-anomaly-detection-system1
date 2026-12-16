@@ -73,3 +73,8 @@ def test_service_merges_supplier_signals(ledger):
     assert set(ss.TYPES) <= set(block['types']) and block['by_type']['ghost_supplier'] == 4
     assert block['score']['supplier_concentration']['tp'] == 1
     assert 'Hiç kabul kaydı olmadan ödeme alan tedarikçi' in service.signals_csv(run)
+
+
+def test_used_blind_ledgers_are_demo_samples():
+    ledger = service.parse_ledger(json.dumps(service.sample(941)).encode())
+    assert len(ledger['signal_labels']['ghost_supplier']) == 4
