@@ -43,10 +43,23 @@ SPECS={
     'XGBoostSqrtBalanced':{'n_estimators':300,'learning_rate':.04,'max_depth':4,'min_child_weight':8,
                            'subsample':.8,'colsample_bytree':.8,'reg_lambda':5.,'eval_metric':'logloss',
                            'random_state':SEED,'n_jobs':1},
+    # Larger-capacity GBDTs; offered only where DEEP_DATASETS lists the source.
+    'XGBoostDeep':{'n_estimators':600,'learning_rate':.03,'max_depth':8,'min_child_weight':2,
+                   'subsample':.8,'colsample_bytree':.5,'reg_lambda':1.,'eval_metric':'logloss',
+                   'tree_method':'hist','random_state':SEED,'n_jobs':1},
+    'LightGBMDeep':{'n_estimators':1000,'learning_rate':.02,'num_leaves':255,'min_child_samples':10,
+                    'colsample_bytree':.4,'subsample':.8,'subsample_freq':1,'reg_lambda':1.,
+                    'random_state':SEED,'n_jobs':1,'verbose':-1},
     'NormalOnlyIsolationForest':{'n_estimators':160,'max_samples':1024,'random_state':SEED,'n_jobs':1},
     'MeanEnsemble':{'members':['ExtraTrees','HistGradientBoosting'],'weights':[.5,.5]},
     'HybridGBDTEnsemble':{'members':['LightGBMUnweighted','HistGradientBoostingUnweighted','ExtraTrees'],'weights':[1/3,1/3,1/3]},
 }
+
+# Candidates that only join the validation-selected pool for these sources.
+# IEEE-CIS has ~30k chronological training rows and ~130 features, where the
+# shallow defaults under-fit; other sources keep the frozen V5 candidate pool.
+DEEP_SPECS=('XGBoostDeep','LightGBMDeep')
+DEEP_DATASETS={'ieee_cis_real'}
 
 
 def positive_scores(name,model,matrix):
@@ -110,16 +123,17 @@ def fit_select(cases,entry,splits,development_labels,cancelled):
                 if name.startswith('LightGBM') and LGBMClassifier is None:continue
                 if name.startswith('XGBoost') and XGBClassifier is None:continue
                 if name=='XGBoostUnweighted' and cal_pos<20:continue
+                if name in DEEP_SPECS and entry['id'] not in DEEP_DATASETS:continue
                 if name in ('MeanEnsemble','HybridGBDTEnsemble'):
                     if not all((recipe+'/'+m) in models for m in params['members']):continue
                     estimator={n:models[recipe+'/'+n] for n in params['members']}
                 elif name=='NormalOnlyIsolationForest':
                     normal=x[labels['train']==0]
                     estimator=IsolationForest(**{**params,'max_samples':min(params['max_samples'],len(normal))}).fit(normal)
-                elif name in ('LightGBMUnweighted','LightGBMBalanced'):
+                elif name in ('LightGBMUnweighted','LightGBMBalanced','LightGBMDeep'):
                     estimator=LGBMClassifier(**params)
                     estimator.fit(x,labels['train'])
-                elif name=='XGBoostUnweighted':
+                elif name in ('XGBoostUnweighted','XGBoostDeep'):
                     estimator=XGBClassifier(**params)
                     estimator.fit(x,labels['train'])
                 elif name=='XGBoostSqrtBalanced':
