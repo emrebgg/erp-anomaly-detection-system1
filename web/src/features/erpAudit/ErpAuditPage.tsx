@@ -141,6 +141,9 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
               <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${seed}`}>
                 <Download className="size-3.5" aria-hidden /> Defteri indir (JSON)
               </a>
+              <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.xlsx?seed=${seed}`}>
+                <Download className="size-3.5" aria-hidden /> Excel
+              </a>
             </div>
           )}
           <label className="flex items-start gap-2 text-sm">
@@ -148,14 +151,18 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <span>
               <span className="font-semibold text-ink">Kendi defterimi yükle</span>
               <span className="block text-muted">
-                JSON: context, orders, invoices, receipts, payments (örnek defterle aynı alanlar; en fazla 60.000 fatura, 64 MB).
+                Excel (.xlsx) veya JSON: Kullanim, Siparisler, Faturalar, Kabuller, Odemeler sayfaları (örnek defterle aynı
+                alanlar; en fazla 60.000 fatura, 64 MB).{' '}
+                <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.xlsx?seed=${SEEDS[0]}&empty=true`}>
+                  Boş Excel şablonu
+                </a>
               </span>
             </span>
           </label>
           {source === 'upload' && (
             <input
               type="file"
-              accept="application/json,.json"
+              accept="application/json,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx"
               aria-label="Defter dosyası"
               className="ml-6 text-sm file:mr-3 file:rounded-md file:border file:border-line file:bg-surface-2 file:px-3 file:py-1.5 file:text-sm"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}

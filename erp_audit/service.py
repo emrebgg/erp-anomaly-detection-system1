@@ -91,6 +91,30 @@ def parse_ledger(raw):
     return ledger
 
 
+def parse_any(raw):
+    """JSON or .xlsx upload, both through the same record validation."""
+    if raw and len(raw) <= MAX_BYTES:
+        from . import excel_ledger
+        if excel_ledger.is_xlsx(raw):
+            from procurement_legal.imports import ImportErrorDetail
+            try:
+                raw = excel_ledger.to_json(raw)
+            except ImportErrorDetail as exc:
+                raise LedgerError(str(exc)) from None
+            try:
+                return parse_ledger(raw)
+            except LedgerError as exc:
+                raise LedgerError('Excel: ' + str(exc)) from None
+    return parse_ledger(raw)
+
+
+def example_workbook(seed, empty=False):
+    """The sample ledger (or an empty template) as .xlsx; labels stay JSON-only."""
+    from . import excel_ledger
+    ledger = parse_ledger(json.dumps(sample(seed), ensure_ascii=False).encode('utf-8'))
+    return excel_ledger.write(ledger, empty=empty)
+
+
 LABEL_SHAPES = {'duplicate_pairs': (('first', 'invoices'), ('second', 'invoices')),
                 'overpayment_invoices': (('invoice', 'invoices'),),
                 'early_payments': (('payment', 'payments'),),

@@ -75,6 +75,16 @@ def register(app, model_lock, client_factory):
         return Response(json.dumps(ledger, ensure_ascii=False), media_type='application/json',
                         headers={'Content-Disposition': f'attachment; filename="ornek-hastane-defteri-{seed}.json"'})
 
+    @router.get('/sample.xlsx')
+    def sample_xlsx(seed: int = Query(901), empty: bool = Query(False)):
+        try:
+            body = service.example_workbook(seed, empty)
+        except service.LedgerError as exc:
+            raise HTTPException(422, str(exc)) from None
+        name = 'bos-defter-sablonu.xlsx' if empty else f'ornek-hastane-defteri-{seed}.xlsx'
+        return Response(body, media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                        headers={'Content-Disposition': f'attachment; filename="{name}"'})
+
     @router.post('/runs/sample')
     def run_sample(body: SampleRun):
         try:
@@ -87,7 +97,7 @@ def register(app, model_lock, client_factory):
     async def run_upload(file: UploadFile = File(...)):
         try:
             raw = await file.read(service.MAX_BYTES + 1)
-            ledger = await run_in_threadpool(service.parse_ledger, raw)
+            ledger = await run_in_threadpool(service.parse_any, raw)
         except service.LedgerError as exc:
             raise HTTPException(422, str(exc)) from None
         finally:
