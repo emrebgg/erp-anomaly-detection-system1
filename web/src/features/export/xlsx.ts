@@ -1,4 +1,5 @@
 import type { ReportModel } from './model'
+import { Workbook, type Worksheet } from './xlsxWriter'
 import { inputTables, recordEntries } from './model'
 import { findingStatus, legalState, tableLabel } from '@/lib/labels'
 import { fmt } from '@/lib/format'
@@ -6,12 +7,13 @@ import { rationaleText } from '@/lib/findings'
 
 const FILL: Record<string, string> = { critical: 'FFFCEBE9', serious: 'FFFDEFE4', warning: 'FFFBF3D9', good: 'FFE5F3EA', info: 'FFE7EEF6', neutral: 'FFF1EFEA', brass: 'FFF3ECDF' }
 
-async function lib() {
-  const mod: any = await import('exceljs')
-  return mod.default ?? mod
+const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+
+function toBlob(wb: Workbook): Blob {
+  return new Blob([wb.writeBuffer() as Uint8Array<ArrayBuffer>], { type: XLSX_TYPE })
 }
 
-function styleHeader(ws: any) {
+function styleHeader(ws: Worksheet) {
   const row = ws.getRow(1)
   row.font = { bold: true, color: { argb: 'FF3A3C41' }, size: 10 }
   row.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1EFEA' } }
@@ -22,8 +24,7 @@ function styleHeader(ws: any) {
 }
 
 export async function renderXlsx(m: ReportModel): Promise<Blob> {
-  const ExcelJS = await lib()
-  const wb = new ExcelJS.Workbook()
+  const wb = new Workbook()
   wb.creator = m.identity.preparer || 'Cerno'
   wb.created = m.generatedAt
   wb.title = m.title
@@ -32,7 +33,7 @@ export async function renderXlsx(m: ReportModel): Promise<Blob> {
     ws.columns = [{ header: 'Alan', key: 'field', width: 55 }, { header: 'Kaynak değeri', key: 'value', width: 80 }]
     for (const [field, value] of recordEntries(m.input)) ws.addRow({ field, value }).alignment = { wrapText: true, vertical: 'top' }
     styleHeader(ws)
-    return new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+    return toBlob(wb)
   }
 
   const s = wb.addWorksheet('Özet', { properties: { tabColor: { argb: 'FF8A6A35' } } })
@@ -184,13 +185,11 @@ export async function renderXlsx(m: ReportModel): Promise<Blob> {
     }
   }
 
-  const buf = await wb.xlsx.writeBuffer()
-  return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  return toBlob(wb)
 }
 
 export async function renderTrackerXlsx(rows: Record<string, unknown>[], title: string): Promise<Blob> {
-  const ExcelJS = await lib()
-  const wb = new ExcelJS.Workbook()
+  const wb = new Workbook()
   const ws = wb.addWorksheet('Takip çizelgesi')
   ws.columns = [
     { header: 'Başlık', key: 'title', width: 44 },
@@ -206,6 +205,5 @@ export async function renderTrackerXlsx(rows: Record<string, unknown>[], title: 
   rows.forEach((r) => (ws.addRow(r).alignment = { wrapText: true, vertical: 'top' }))
   styleHeader(ws)
   wb.title = title
-  const buf = await wb.xlsx.writeBuffer()
-  return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  return toBlob(wb)
 }
