@@ -179,14 +179,17 @@ export interface Receipt {
 
 export interface CaseDetail {
   pack: EvidencePack
-  label: 0 | 1
+  /** Bank label for evaluation only; null when an uploaded file has no labels. */
+  label: 0 | 1 | null
   explanation: Receipt | null
 }
+
+export const FOCUS_BASE = '/api/focus'
 
 const key = {
   summary: ['focus', 'summary'] as const,
   cases: ['focus', 'cases'] as const,
-  case: (id: string) => ['focus', 'case', id] as const,
+  case: (id: string, base: string) => ['focus', 'case', base, id] as const,
 }
 
 export const useFocusSummary = () =>
@@ -199,21 +202,145 @@ export const useFocusCases = () =>
     staleTime: 60_000,
   })
 
-export const useFocusCase = (id: string | null) =>
+/** ``base`` is ``/api/focus`` for the locked test or ``/api/focus/stream/<id>`` for a live stream. */
+export const useFocusCase = (id: string | null, base: string = FOCUS_BASE) =>
   useQuery({
-    queryKey: key.case(id ?? ''),
-    queryFn: ({ signal }) => api.get<CaseDetail>(`/api/focus/cases/${id}`, { signal }),
+    queryKey: key.case(id ?? '', base),
+    queryFn: ({ signal }) => api.get<CaseDetail>(`${base}/cases/${id}`, { signal }),
     enabled: !!id,
     staleTime: 60_000,
   })
 
-export function useExplain(id: string | null) {
+export function useExplain(id: string | null, base: string = FOCUS_BASE) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: () => api.post<Receipt>(`/api/focus/cases/${id}/explain`, {}),
+    mutationFn: () => api.post<Receipt>(`${base}/cases/${id}/explain`, {}),
     onSuccess: (receipt) => {
-      client.setQueryData<CaseDetail>(key.case(id ?? ''), (old) => (old ? { ...old, explanation: receipt } : old))
+      client.setQueryData<CaseDetail>(key.case(id ?? '', base), (old) => (old ? { ...old, explanation: receipt } : old))
       client.invalidateQueries({ queryKey: key.cases })
     },
+  })
+}
+
+/* ------------------------------------------------------------ live stream */
+
+export type StreamState = 'starting' | 'running' | 'done' | 'stopped' | 'failed'
+
+export interface StreamRates {
+  tp: number
+  fp: number
+  fn: number
+  tn: number
+  flagged: number
+  precision: number | null
+  recall: number | null
+  f1: number | null
+}
+
+export interface StreamAlert {
+  seq: number
+  case_id: string
+  tx_id: number
+  tier: Exclude<Tier, 'none'>
+  probability: number
+  amount: number
+  seconds: number
+  label: 0 | 1 | null
+  seen_in_training: boolean
+  processed_at: number
+}
+
+export interface StreamMissed {
+  case_id: string
+  tx_id: number
+  probability: number
+  amount: number
+  seconds: number
+}
+
+export interface StreamSummary {
+  transactions: number
+  alerts: number
+  ms_per_transaction: number
+  tiers: Record<'high' | 'review', StreamRates>
+  average_precision?: number
+  roc_auc?: number
+  locked_test_check?: { equal: boolean; max_abs_log_odds_difference: number; tier_mismatches: number }
+}
+
+export interface StreamStatus {
+  id: string
+  state: StreamState
+  error: string | null
+  source: string
+  kind: 'replay' | 'upload'
+  labelled: boolean
+  speed: number
+  processed: number
+  total: number
+  history_rows: number
+  excluded_training_rows: number
+  first_time: number | null
+  clock: number | null
+  span_seconds: number
+  ms_per_transaction: number
+  alerts_total: number
+  alerts: StreamAlert[]
+  tiers: Record<'high' | 'review', StreamRates>
+  frauds_seen: number
+  missed: StreamMissed[]
+  summary: StreamSummary | null
+}
+
+export interface StreamRun {
+  session: string
+  source: string
+  kind: 'replay' | 'upload'
+  labelled: boolean
+  speed: number
+  started_at: string
+  finished_at: string
+  summary: StreamSummary
+  excluded_training_rows: number
+}
+
+export const streamBase = (id: string) => `/api/focus/stream/${id}`
+const live = (s?: StreamState) => s === 'starting' || s === 'running'
+
+export const useStreamLatest = () =>
+  useQuery({
+    queryKey: ['focus', 'stream', 'latest'],
+    queryFn: ({ signal }) => api.get<{ live: Omit<StreamStatus, 'alerts'> | null; runs: StreamRun[] }>('/api/focus/stream/latest', { signal }),
+    staleTime: 5_000,
+  })
+
+export const useStream = (id: string | null) =>
+  useQuery({
+    queryKey: ['focus', 'stream', id],
+    queryFn: ({ signal }) => api.get<StreamStatus>(streamBase(id ?? ''), { signal }),
+    enabled: !!id,
+    refetchInterval: (q) => (live(q.state.data?.state) ? 400 : false),
+    retry: false,
+  })
+
+export function useStartStream(onStarted: (s: StreamStatus) => void) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: { speed: number; file?: File }) =>
+      input.file
+        ? api.upload<StreamStatus>('/api/focus/stream/upload', input.file, { query: { speed: input.speed } })
+        : api.post<StreamStatus>('/api/focus/stream/replay', { speed: input.speed }),
+    onSuccess: (status) => {
+      client.setQueryData(['focus', 'stream', status.id], status)
+      onStarted(status)
+    },
+  })
+}
+
+export function useStopStream(id: string | null) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () => api.post<StreamStatus>(`${streamBase(id ?? '')}/stop`, {}),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['focus', 'stream'] }),
   })
 }

@@ -10,6 +10,7 @@
   - Yüksek güvenli uyarılar: kesinlik **%93,3**, yakalama **%74,7**.
   - İnceleme kuyruğu dahil: **%86,6 / %77,3**.
   - AP **0,808**; güven aralıkları 10 dakikalık bloklarla hesaplanmıştır.
+- **Canlı işlem akışı:** Aynı model, işlemleri zaman sırasıyla tek tek alan gerçek çalışma yolunda da çalışır (`anomaly_focus/stream.py`; açılış sayfasında *Akışı başlat*, ya da CSV yükleme). Geçmiş özellikleri çevrimiçi hesaplanır; test dönemi oynatıldığında 56.962 skorun tamamı kilitli testle bit düzeyinde aynıdır (67 uyarı, 58/75 sahtecilik, 9 yanlış alarm).
 - **Gerekçe:** Her uyarının etiketsiz kanıt paketi vardır: TreeSHAP katkıları skoru birebir toplar, ayrıca tutar ve en benzer 20 geçmiş işlem eklenir. Yerel LLM bu paketten JSON gerekçe yazar; her iddia mekanik olarak denetlenir.
 - **Gerekçe doğruluğu (84 vaka, denetimden geçen):**
   - Serbest yazım: gemma4 **%1,2**, qwen3.5 **%16,7**.

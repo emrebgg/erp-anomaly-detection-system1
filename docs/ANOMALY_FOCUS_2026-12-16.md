@@ -112,15 +112,30 @@ Bu denetim tek kişinin elle incelemesidir (24 taslak); bağımsız ikinci bir d
 
 **Etiketle ilişki.** Gerekçe, etiket görmeden yazılır. Denetim başarısı gerçek sahte ve meşru vakalarda benzerdir: gemma4 için sahte vakalarda 73/75, uyarılan meşru vakalarda 9/9. Yani denetim "doğru tahmini" değil, "kanıta sadakati" ölçer. Yanlış alarm olan 9 işlem için de gerekçe, modelin neden uyardığını doğru anlatır; işlemin sahte olduğunu iddia etmez.
 
-## 6. Yeniden üretim
+## 6. Canlı işlem akışı (gerçek çalışma yolu)
+
+Yukarıdaki ölçümler toplu bir değerlendirme betiğinden gelir. Sistemin gerçekte de böyle çalıştığını göstermek için ayrı bir **canlı akış** yolu eklendi (`anomaly_focus/stream.py`, arayüzde açılış sayfasının ilk bölümü).
+
+- İşlemler zaman sırasıyla küçük gruplar halinde gelir. Her işlemin beş geçmiş özelliği, bellekteki son 12.000 işlem ve son bir saatlik pencereden **çevrimiçi** hesaplanır; sonraki işlemler hiç görülmez.
+- Dondurulmuş üç model işlemi puanlar, dondurulmuş eşikler kademeyi belirler. Uyarı geldiği anda kuyruğa düşer; kanıt paketi ve denetlenmiş yerel LLM gerekçesi aynı akış oturumundan istenir.
+- Kaynak iki türlüdür: **kilitli test dönemini oynatma** (geliştirme dönemi geçmiş olarak yüklenir) ve **CSV yükleme** (`Time, V1…V28, Amount`, isteğe bağlı `Class`, `tx_id`). Yüklenen dosyanın ilk işleminden önceki geliştirme verisi geçmiş olarak kullanılır. Dosyada modelin eğitim satırlarının kendisi varsa bu satırlar puanlanır ama başarı sayaçlarına katılmaz.
+- Banka etiketi yalnız ekrandaki sayaçlar içindir; özellik, skor, eşik ve LLM etiketi görmez. Etiketin işlemle birlikte gelmesi iyimserdir: gerçek bankada doğrulama günler sonra gelir. Bu not arayüzde de yazılıdır.
+
+**Sonuç.** Tarayıcıdan başlatılan tekrar oynatma (1 saniyede 10 dakikalık işlem, 49 saniye) kilitli testi **birebir** üretti: 56.962 işlemin hiçbirinde skor farkı yok (en büyük fark 0), kademe uyuşmazlığı 0; 67 uyarı, 58/75 sahtecilik yakalandı, 9 yanlış alarm; yüksek güvenli uyarılarda kesinlik %93,3 / yakalama %74,7, tüm uyarılarda %86,6 / %77,3, AP 0,808. İşlem başına hesaplama süresi 0,2–0,8 ms'dir (geçmiş özellikleri + üç model). Kayıt: [`stream_replay_2026-12-16.json`](benchmarks/anomaly_focus_v1/stream_replay_2026-12-16.json). Akıştan açılan bir uyarıda (TX-279863) gemma4 gerekçesi denetimden geçti (2/2 iddia kanıtla eşleşti).
+
+`tests/test_anomaly_focus_stream.py` (8 test) şunları denetler: çevrimiçi özellikler toplu özelliklerle her gruplama biçiminde bit düzeyinde aynıdır; zaman sırası bozuk girdi reddedilir; tekrar oynatma kilitli testin TP/FP/FN/TN ve AP değerlerini verir; CSV doğrulaması ve akış API'si (yükleme, vaka paketi, hatalı istekler) çalışır.
+
+**Doğruluk neden daha fazla artırılmadı?** Kaçırılan 17 sahteciliğin 14'ünün skoru %0,6'nın altındadır. Bu işlemlerin daha önceki sahteciliklere uzaklığı, meşru işlemlerinkiyle aynı aralıktadır (meşru test işlemlerinin ortanca uzaklığı 4,2; kaçırılanlarınki 1,6 ile 14,0 arasında, çoğu 2,5–5,5). Yani mevcut özellik uzayında meşru işlemlerden ayrışmazlar; kart kimliği olmadan bu sınır aşılamaz. Aynı test dönemine bakarak model veya eşik ayarlamak ise sayıları güvenilmez yapacağından model bu turda **dondurulmuş** tutuldu.
+
+## 7. Yeniden üretim
 
 ```powershell
 .venv\Scripts\python.exe -m anomaly_focus.model --threads 12      # ~3 dk, data/anomaly_focus/ altına model ve skorlar
 .venv\Scripts\python.exe -m anomaly_focus.bench --model gemma4:12b-it-q4_K_M   # ~10 dk, 84 vaka × 3 kol
 .venv\Scripts\python.exe -m anomaly_focus.bench --model qwen3.5:9b-q8_0
-.venv\Scripts\python.exe -m pytest tests/test_anomaly_focus_model.py tests/test_anomaly_focus_verify.py tests/test_anomaly_focus_api.py -q
+.venv\Scripts\python.exe -m pytest tests/test_anomaly_focus_model.py tests/test_anomaly_focus_verify.py tests/test_anomaly_focus_api.py tests/test_anomaly_focus_stream.py -q
 ```
 
-Odak testleri (`test_anomaly_focus_*`, 51 test) geçer. Depodaki tam test setinde (16 Aralık): 3.641 test geçti, 13 test başarısız oldu, 64 test hata verdi. Başarısız ve hata veren testlerin tümü bu çalışmanın dokunmadığı eski dondurulmuş paketlerin bütünlük denetimleridir. Bu paketler bu bilgisayarda bulunmayan `D:/tez_data` yollarına ve 13 Ekim'den beri değişmemiş kodun kayıtlı özetlerine bağlıdır.
+Odak testleri (`test_anomaly_focus_*`, 59 test) geçer. Depodaki tam test setinde (16 Aralık): 3.641 test geçti, 13 test başarısız oldu, 64 test hata verdi. Başarısız ve hata veren testlerin tümü bu çalışmanın dokunmadığı eski dondurulmuş paketlerin bütünlük denetimleridir. Bu paketler bu bilgisayarda bulunmayan `D:/tez_data` yollarına ve 13 Ekim'den beri değişmemiş kodun kayıtlı özetlerine bağlıdır.
 
 Ham dosya SHA-256: `fdaf12730dc1fc426f318b71349f24f5c5fd00aa1152940be7e7509ae3d89d2a`. Ölçümler: [`docs/benchmarks/anomaly_focus_v1/`](benchmarks/anomaly_focus_v1/).

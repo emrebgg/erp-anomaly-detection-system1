@@ -99,7 +99,11 @@ class Focus:
 
     # ------------------------------------------------------------- evidence
     def contributions(self, row):
-        x = self.x[row:row + 1]
+        return self.contributions_of(self.x[row:row + 1])
+
+    def contributions_of(self, x):
+        """Averaged TreeSHAP (log-odds) for one float32 feature row of shape (1, n)."""
+        x = np.asarray(x, np.float32).reshape(1, len(FEATURES))
         parts = []
         with self.lock:
             parts.append(np.asarray(self.models['catboost'].get_feature_importance(cb.Pool(x), type='ShapValues'), float)[0])
@@ -110,8 +114,17 @@ class Focus:
         return mean[:-1], float(mean[-1])
 
     def neighbours(self, row):
-        z = ((self.x[row, self.knn_cols].astype(np.float64) - self.mu) / self.sd)
+        return self.neighbours_of(self.x[row])
+
+    def neighbours_of(self, xrow, before=None):
+        """Nearest development cases. ``before`` (seconds) keeps only cases that
+        happened earlier, for transactions dated inside the development period."""
+        z = ((np.asarray(xrow)[self.knn_cols].astype(np.float64) - self.mu) / self.sd)
         d2 = self.dev_sq + (z ** 2).sum() - 2 * (self.dev_z @ z)
+        if before is not None:
+            d2 = np.where(self.time[:self.cut] < before, d2, np.inf)
+            if np.isfinite(d2).sum() < NEIGHBOURS:
+                raise KeyError('Bu işlemden önce yeterli geliştirme işlemi yok.')
         order = np.argpartition(d2, NEIGHBOURS)[:NEIGHBOURS]
         order = order[np.argsort(d2[order])]
         frauds = order[self.dev_y[order] == 1]
@@ -140,20 +153,28 @@ class Focus:
         row = self.position.get(int(tx_id))
         if row is None or row < self.cut:
             raise KeyError('Bu işlem kilitli test döneminde değil.')
-        contrib, bias = self.contributions(row)
-        margin = float(self.test_margin[row - self.cut])
+        return self.pack_of(f'TX-{int(tx_id):06d}', int(tx_id), self.x[row], float(self.test_margin[row - self.cut]),
+                            float(self.amount[row]), float(self.time[row]))
+
+    def pack_of(self, case_id, tx_id, xrow, margin, amount, seconds):
+        """Evidence pack for any scored transaction (stored test row or live stream row)."""
+        xrow = np.asarray(xrow, np.float32)
+        contrib, bias = self.contributions_of(xrow)
         if abs(bias + contrib.sum() - margin) > 1e-3:
             raise ValueError('SHAP toplamı topluluk skoruyla eşleşmiyor.')
         order = np.argsort(-np.abs(contrib))[:TOP_FACTORS]
         factors = []
         for rank, column in enumerate(order, 1):
             name = FEATURES[column]
-            value = float(self.x[row, column])
+            value = float(xrow[column])
             tails = self.percentile(column, value)
             pct = None if tails is None else tails[0]
-            shown = float(self.amount[row]) if name == 'log_amount' else value
-            display = f'{tr_number(shown)} €' if name == 'log_amount' else tr_number(value, 0 if name in (
-                'hour', 'prev_close_cnt', 'same_amt_1h', 'tx_last10m') else 2)
+            shown = amount if name == 'log_amount' else value
+            if np.isnan(shown):  # no earlier transaction in the look-back window
+                display = 'yok'
+            else:
+                display = f'{tr_number(shown)} €' if name == 'log_amount' else tr_number(value, 0 if name in (
+                    'hour', 'prev_close_cnt', 'same_amt_1h', 'tx_last10m') else 2)
             if pct is None:
                 position = 'karşılaştırma yok (önceki işlem yok)'
             elif tails[0] <= tails[1]:
@@ -161,20 +182,20 @@ class Focus:
             else:
                 position = f'meşru işlemlerin yalnız {tr_percent(tails[1], 2)} kadarı bu değerden yüksek'
             factors.append({
-                'id': f'F{rank}', 'feature': name, 'label': LABELS[name], 'value': round(shown, 4),
+                'id': f'F{rank}', 'feature': name, 'label': LABELS[name],
+                'value': None if np.isnan(shown) else round(shown, 4),
                 'value_text': display, 'contribution': round(float(contrib[column]), 2),
                 'direction': 'increases' if contrib[column] > 0 else 'decreases',
                 'legit_percentile': None if pct is None else round(pct, 4),
                 'comparison': position,
                 'anonymous': name in V,
             })
-        amount = float(self.amount[row])
         amount_pct = float(np.searchsorted(self.legit_amount, amount, side='right') / len(self.legit_amount))
         tier = self.tier(margin)
         probability = float(sigmoid(margin))
         return {
             'version': 'anomaly_focus_evidence_v1',
-            'case_id': f'TX-{int(tx_id):06d}', 'tx_id': int(tx_id),
+            'case_id': case_id, 'tx_id': None if tx_id is None else int(tx_id),
             'decision': {
                 'id': 'E0', 'tier': tier, 'probability': probability, 'probability_text': tr_percent(probability),
                 'threshold_high_text': tr_percent(sigmoid(self.threshold['high'])),
@@ -190,8 +211,8 @@ class Focus:
                        'comparison': f'meşru işlemlerin {tr_percent(amount_pct)} kadarı bu tutara eşit veya daha düşük',
                        'legit_median_text': f'{tr_number(float(np.median(self.legit_amount)))} €',
                        'fraud_median_text': f'{tr_number(self.fraud_amount_median)} €'},
-            'neighbours': self.neighbours(row),
-            'time': {'seconds_from_start': float(self.time[row]), 'hour': int(self.x[row, FEATURES.index('hour')])},
+            'neighbours': self.neighbours_of(xrow, before=seconds if seconds <= self.time[self.cut - 1] else None),
+            'time': {'seconds_from_start': float(seconds), 'hour': int(xrow[FEATURES.index('hour')])},
             'limits': SOURCE['limits'],
         }
 

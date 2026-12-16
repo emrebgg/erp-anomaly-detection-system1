@@ -1,5 +1,23 @@
 # Toplantı rehberi · ERP / hastane satın alma süreçleri
 
+## 16 Aralık 2026 (akşam) · Canlı işlem akışı demosu — önce bunu gösterin
+
+Başlatma: `Baslat.cmd` → `http://127.0.0.1:8780/` (açılış sayfası **Anomali analizi**). Ollama'da `gemma4:12b-it-q4_K_M` açık olmalı; ilk gerekçe çağrısı modeli yüklediği için 30–60 sn sürebilir, sonrakiler birkaç saniyedir.
+
+**4 dakikalık sıra:**
+1. **Canlı işlem akışı** kartında *Test dönemini oynat* seçili, hız *1 saniyede 10 dakikalık işlem* → **Akışı başlat**. Modelin eğitimde hiç görmediği son 7,6 saatlik dönemdeki 56.962 gerçek kart işlemi zaman sırasıyla gelir; her işlem yalnız o ana kadarki işlemlerle puanlanır. Sayaçlar ve sahtecilik noktaları canlı dolar (~50 sn).
+2. Akış bitince yeşil kutu: **"Canlı akış, kilitli test sonucunu birebir üretti"** — 56.962 skorun hiçbirinde fark yok. Sonuç: 67 uyarı, 75 sahteciliğin 58'i yakalandı, 9 yanlış alarm; yüksek güvenli uyarılarda kesinlik **%93,3** / yakalama **%74,7**, tüm uyarılarda **%86,6 / %77,3**; AP 0,808, ROC-AUC 0,990.
+3. Sağdaki listeden bir uyarı açın: skor şelalesi (taban risk + etkenler = skor), geçmişteki 20 benzer işlem, tutar. **Yeniden yaz / Gerekçe yaz** ile yerel modelin gerekçesi ve "Kanıt denetiminden geçti: n/n iddia" etiketi.
+4. *Kendi dosyamı yükle* → "ilk 5.000 test işlemi" örneğini indirip yükleyin: aynı motor yeni bir dosyayı işler. `Class` sütunu yoksa yalnız uyarılar üretilir; dosyada eğitim satırı varsa başarı sayacından çıkarıldığı söylenir.
+
+**Hocaya cümle:** "Sonuçları ayrı bir betikte değil, sistemin gerçek çalışma yolunda ölçüyorum. İşlemler sırayla geliyor, model geleceği görmüyor, banka etiketi yalnız ölçüm sayacına gidiyor. Bu akış, kilitli testin sayılarını bit düzeyinde aynen üretiyor; bunu otomatik testler de denetliyor."
+
+**Sorulursa — neden yakalama %77'de kaldı?** Kaçırılan 17 sahteciliğin 14'ünün skoru %0,6'nın altında; geçmiş sahteciliklere uzaklıkları meşru işlemlerinkiyle aynı aralıkta. Kart/müşteri kimliği olmadan bu işlemler ayrışmıyor. Aynı teste bakarak ayar yapmak sayıları şişirirdi; model bu yüzden dondurulmuş. Açık sınırlar: inceleme kuyruğu kuralı testten sonra değiştirildi; gerekçe denetleyicisi aynı test vakalarında geliştirildi (raporda ve ekranda yazılı).
+
+Ayrıntı: [Odak raporu §6](docs/ANOMALY_FOCUS_2026-12-16.md) · akış kaydı [`stream_replay_2026-12-16.json`](docs/benchmarks/anomaly_focus_v1/stream_replay_2026-12-16.json).
+
+---
+
 ## 16 Aralık 2026 · Güncel Hoca Sunumu Rehberi (`http://127.0.0.1:8780/`)
 
 Güncel tez özeti: [16 Aralık Tez Özeti](docs/THESIS_SUMMARY_2026-12-16.md) · [Çoklu-LLM Koruma Ablasyon Raporu](docs/LLM_GUARDRAIL_ABLATION_2026-12-16.md).

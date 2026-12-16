@@ -4,14 +4,43 @@
     {
       "name": "cerno-web-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "web", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "dev"
+      ],
       "port": 5173
     },
     {
       "name": "cerno-api",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "procurement_desktop.app:create_app", "--factory", "--host", "127.0.0.1", "--port", "8780"],
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "procurement_desktop.app:create_app",
+        "--factory",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8780"
+      ],
       "port": 8780
+    },
+    {
+      "name": "cerno-api-8781",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "procurement_desktop.app:create_app",
+        "--factory",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8781"
+      ],
+      "port": 8781
     }
   ]
 }

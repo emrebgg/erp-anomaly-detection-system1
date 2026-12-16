@@ -67,6 +67,8 @@ class BodyLimit:
             return self.backup_bytes + 1024 * 1024
         if path == '/api/operator/live-invoices/runs':
             return 64 * 1024 * 1024
+        if path == '/api/focus/stream/upload':
+            return 96 * 1024 * 1024 + 64 * 1024
         if path.endswith('/import-preview'):
             return 2 * 1024 * 1024
         return 512 * 1024

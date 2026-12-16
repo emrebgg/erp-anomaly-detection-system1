@@ -21,6 +21,7 @@ import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
 import { f, issueText, tierLabel } from './focus'
 import { Waterfall } from './Waterfall'
+import { LiveStream } from './LiveStream'
 
 const tierTone: Record<Tier, Tone> = { high: 'critical', review: 'warning', none: 'neutral' }
 
@@ -238,9 +239,19 @@ function Neighbours({ detail }: { detail: CaseDetail }) {
   )
 }
 
-function Explanation({ detail, active, onActive }: { detail: CaseDetail; active: string | null; onActive: (id: string | null) => void }) {
+function Explanation({
+  detail,
+  base,
+  active,
+  onActive,
+}: {
+  detail: CaseDetail
+  base?: string
+  active: string | null
+  onActive: (id: string | null) => void
+}) {
   const id = detail.pack.case_id
-  const explain = useExplain(id)
+  const explain = useExplain(id, base)
   const receipt: Receipt | null = explain.data ?? detail.explanation
   const draft = receipt?.state === 'accepted' ? receipt.draft : receipt?.attempts.at(-1)?.draft ?? undefined
   const check = receipt?.check
@@ -349,8 +360,8 @@ function Explanation({ detail, active, onActive }: { detail: CaseDetail; active:
   )
 }
 
-function CaseView({ id }: { id: string }) {
-  const q = useFocusCase(id)
+export function CaseView({ id, base }: { id: string; base?: string }) {
+  const q = useFocusCase(id, base)
   const [active, setActive] = useState<string | null>(null)
   if (q.isLoading) return <Skeleton className="h-[32rem]" />
   if (q.isError || !q.data) return <Notice tone="critical">{errorMessage(q.error)}</Notice>
@@ -369,7 +380,11 @@ function CaseView({ id }: { id: string }) {
           <Badge tone={tierTone[d.tier]} dot>
             {d.text} · {d.probability_text}
           </Badge>
-          <Badge tone={label ? 'critical' : 'good'}>{label ? 'Gerçekte sahtecilik' : 'Gerçekte meşru'}</Badge>
+          {label === null ? (
+            <Badge tone="neutral">Banka etiketi yok</Badge>
+          ) : (
+            <Badge tone={label ? 'critical' : 'good'}>{label ? 'Gerçekte sahtecilik' : 'Gerçekte meşru'}</Badge>
+          )}
         </div>
       </div>
       <div className="px-5 py-5">
@@ -394,7 +409,7 @@ function CaseView({ id }: { id: string }) {
           </p>
         </div>
       </div>
-      <Explanation key={pack.case_id} detail={q.data} active={active} onActive={setActive} />
+      <Explanation key={pack.case_id} detail={q.data} base={base} active={active} onActive={setActive} />
     </Card>
   )
 }
@@ -578,6 +593,7 @@ export default function FocusPage() {
         </div>
       ) : summary.data && cases.data ? (
         <div className="space-y-8">
+          <LiveStream />
           <Hero summary={summary.data} cases={list} onPick={pick} />
           <Accuracy summary={summary.data} />
           <section id="bulgular" aria-labelledby="bulgular-baslik" className="scroll-mt-20">
