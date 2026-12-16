@@ -50,6 +50,9 @@ def extended(raw):
                 data = ET.tostring(node, encoding='utf8', xml_declaration=True)
             info = ZipInfo(name, (2026, 11, 6, 0, 0, 0))
             info.compress_type = ZIP_DEFLATED
+            # The sealed templates were written on Windows; pin the host field so
+            # Linux/macOS rebuilds stay byte-identical.
+            info.create_system = 0
             out.writestr(info, data)
     return result.getvalue()
 

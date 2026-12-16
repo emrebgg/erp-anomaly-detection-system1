@@ -7,6 +7,7 @@ from research_tools import procurement_condition_study as study
 from research_tools.procurement_condition_cases import cases
 from research_tools import procurement_condition_graph as graph
 from tests.test_procurement_condition_graph import assignment
+from tests.official_report_receipt import pin_receipt_without_report
 
 
 class FakeClient:
@@ -17,6 +18,7 @@ class FakeClient:
 
 def test_missing_and_tampered_study_cannot_pass(tmp_path,monkeypatch):
     monkeypatch.setattr(graph,'client_for',FakeClient)
+    pin_receipt_without_report(monkeypatch)
     plan=study.prepare(tmp_path)
     assert len(plan['cases'])==18 and plan['generation_attempts_planned']==36 and plan['automatic_promotion'] is False
     report=study.report(tmp_path)
