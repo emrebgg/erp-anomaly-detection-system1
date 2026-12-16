@@ -79,6 +79,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 20 test dahil
 > - Excel (.xlsx) defter yükleme/indirme ve boş şablon eklendi (§14a).
 > - Ek metin denetimine `citation` kodu: bağlantının kaynağında olmayan kanun/madde atfı uyarısı (§9).
 > - Doğrudan temin dosya uyarıları (TR-DT-4, motor teyitli) eklendi; 931–936 ön kayıtlı kör koşu 72/0/0 (§14b). 931–936 artık kullanıldı; sonraki ölçüm yeni tohumlarla (ör. 941–946).
+> - Yerelde yapılacak: `python -m erp_audit.llm_eval --seeds 931 932 --per 3` (yeni türlerin gerçek Gemma gerekçeleri; ayrı dosyaya yazılır).
 > - Ayrıntı: `docs/ERP_AUDIT_2026-12-16.md` §9–§14b.
 
 1. **Kör test yapıldı (911–916).** Bundan sonraki her model, eşik veya kural değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 921–926) ve aynı protokolle ölçülür. `fresh_blind_protocol.md`'yi örnek al; `benchmark.py`'ye yeni bir tek koşuluk komut ekle. 911–916'ya bakarak hiçbir şey ayarlama.

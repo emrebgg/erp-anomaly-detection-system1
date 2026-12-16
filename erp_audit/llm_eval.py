@@ -6,13 +6,17 @@ model-candidate). Every attempt goes through the unchanged V3 validator; the
 report counts accepted and rejected drafts with the validator's failure code.
 
     python -m erp_audit.llm_eval [--seeds 901 902] [--per 3]
+    python -m erp_audit.llm_eval --seeds 931 932 --per 3     # doğrudan temin uyarıları (TR-DT-4)
+
+The stored evidence file ``llm_rationales.json`` (901/902) is only rewritten for the locked ledgers 901-906;
+any other seed set writes ``llm_rationales_<seeds>.json`` next to it so earlier evidence is never overwritten.
 """
 import argparse
 import json
 import time
 from pathlib import Path
 
-from .detect import TYPES
+from .procedure import ALL_TYPES as TYPES
 from .service import Manager, explain, find_alert, sample
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +37,16 @@ def pick(alerts, per):
     return groups
 
 
-def main(seeds, per):
+def output_path(seeds, out=None):
+    if out:
+        return Path(out)
+    if set(seeds) <= set(range(901, 907)):
+        return OUT
+    return OUT.with_name('llm_rationales_' + '-'.join(str(s) for s in seeds) + '.json')
+
+
+def main(seeds, per, out=None):
+    path = output_path(seeds, out)
     manager = Manager()
     rows = []
     for seed in seeds:
@@ -58,11 +71,12 @@ def main(seeds, per):
                 rows.append(row)
                 print(json.dumps({k: row[k] for k in ('seed', 'alert', 'group', 'status', 'failure_code', 'seconds')}),
                       flush=True)
-                _write(rows, seeds, per)
-    _write(rows, seeds, per)
+                _write(rows, seeds, per, path)
+    _write(rows, seeds, per, path)
+    return path
 
 
-def _write(rows, seeds, per):
+def _write(rows, seeds, per, path=OUT):
     groups = {}
     for r in rows:
         g = groups.setdefault(r['group'], {'attempts': 0, 'accepted': 0, 'failures': {}})
@@ -77,12 +91,13 @@ def _write(rows, seeds, per):
               'validator': 'procurement_rag.rationales_v3 (unchanged)', 'text_audit': 'erp_audit.prose_audit (warnings only)', 'legal_validation': False,
               'groups': groups, 'attempts': len(rows), 'accepted': sum(r['status'] == 'llm_draft' for r in rows),
               'types': list(TYPES), 'rows': rows}
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    Path(path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--seeds', type=int, nargs='+', default=[901, 902])
     parser.add_argument('--per', type=int, default=3)
+    parser.add_argument('--out', help='report path (default: see module docstring)')
     args = parser.parse_args()
-    main(args.seeds, args.per)
+    print('Rapor:', main(args.seeds, args.per, args.out))
