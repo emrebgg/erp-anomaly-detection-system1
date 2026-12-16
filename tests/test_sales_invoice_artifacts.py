@@ -8,11 +8,18 @@ import pandas as pd
 import pytest
 
 from sales_invoices import integrity
+from tests.sales_invoice_frozen_paths import follow_outputs_link
 
 
 ROOT = Path(__file__).resolve().parents[1]
 V1 = ROOT / "outputs" / "sales_invoices_v1"
 V2 = ROOT / "outputs" / "sales_invoices_v2"
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _outputs_may_be_a_junction():
+    with follow_outputs_link(ROOT):
+        yield
 
 
 def _load_controlled(output: Path):

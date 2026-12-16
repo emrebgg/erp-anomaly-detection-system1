@@ -11,10 +11,17 @@ import pytest
 from sales_invoices import integrity_v2, integrity_v3
 from sales_invoices.pipeline_v2 import unpack
 from sales_invoices.price_calibration_v3 import InvoicePriceCalibration, enrich_documents
+from tests.sales_invoice_frozen_paths import follow_outputs_link
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "outputs" / "sales_invoices_v3"
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _outputs_may_be_a_junction():
+    with follow_outputs_link(ROOT):
+        yield
 
 
 @pytest.fixture(scope="module")
