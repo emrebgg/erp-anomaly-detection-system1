@@ -15,6 +15,7 @@ from . import service
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
 LLM_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
+FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 
 
 class SampleRun(BaseModel):
@@ -39,6 +40,14 @@ def register(app, model_lock, client_factory):
             body['matcher'] = {k: report['matcher'][k] for k in ('threshold', 'threshold_rule', 'train_seeds', 'oof', 'oof_exact_rule_only')}
         except (OSError, ValueError, KeyError, TypeError):
             raise HTTPException(503, 'Kilitli test raporu okunamadı.') from None
+        body['fresh'] = None
+        try:  # pre-registered single blind run (python -m erp_audit.benchmark fresh)
+            fresh = json.loads(FRESH_REPORT.read_text(encoding='utf-8'))
+            body['fresh'] = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',
+                                                    'frozen_commit', 'generated_at', 'protocol')}
+            body['fresh']['invoices'] = sum(row['invoices'] for row in fresh['ledgers'])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
         body['llm'] = None
         try:  # optional: rationale batch (python -m erp_audit.llm_eval)
             llm = json.loads(LLM_REPORT.read_text(encoding='utf-8'))

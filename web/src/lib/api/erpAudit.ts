@@ -140,6 +140,16 @@ export interface Benchmark {
     v2_overall: Rates
     v2_duplicate_invoice: Rates
   }
+  fresh: {
+    seeds: number[]
+    per_type: Record<AuditType, Rates>
+    overall: Rates
+    duplicate_exact_rule_only: Rates
+    frozen_commit: string | null
+    generated_at: string
+    protocol: string
+    invoices: number
+  } | null
   llm: {
     attempts: number
     accepted: number

@@ -277,3 +277,14 @@ def test_generator_labels_follow_dated_limit():
     for o in ledger['orders']:
         if o['method'] == 'direct_22d' and o['id'] not in labelled:
             assert float(o['amount']) <= limit_on(day.fromisoformat(o['date']))
+
+
+def test_fresh_blind_run_matches_preregistration_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test.json').read_text(encoding='utf-8'))
+    protocol = (benchmark.REPORT / 'fresh_blind_protocol.md').read_text(encoding='utf-8')
+    assert report['seeds'] == list(benchmark.FRESH) and report['frozen_commit']
+    for name in ('synth.py', 'duplicates.py', 'detect.py'):
+        assert report['code_sha256'][name] in protocol and report['code_sha256'][name] == benchmark.code_identity()[name]
+    assert report['matcher']['model_sha256'] in protocol
+    again = benchmark.evaluate(benchmark.FRESH, matcher)
+    assert again['per_type'] == report['per_type']

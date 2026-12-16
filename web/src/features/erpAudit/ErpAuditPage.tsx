@@ -513,12 +513,55 @@ function Row({ label, r, note }: { label: string; r: Rates; note?: string }) {
   )
 }
 
+function FreshBlindCard({ f }: { f: NonNullable<Benchmark['fresh']> }) {
+  return (
+    <Card>
+      <CardHeader
+        title="Önceden kayıtlı kör test: 6 yeni hastane-yılı"
+        description={`${int.format(f.invoices)} fatura · defterler ${f.seeds[0]}–${f.seeds[f.seeds.length - 1]} · tek koşu`}
+        actions={<Badge tone="good">Kör</Badge>}
+      />
+      <div className="overflow-x-auto px-5 py-4">
+        <table className="w-full min-w-[30rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Anomali türü</th>
+              <th className="py-1 pr-3 font-semibold">İsabet</th>
+              <th className="py-1 pr-3 font-semibold">Yakalama</th>
+              <th className="py-1 pr-3 font-semibold">DP / YP / KÇ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TYPES.map((t) => (
+              <Row key={t} label={TYPE_META[t].label} r={f.per_type[t]} />
+            ))}
+            <tr className="border-t-2 border-line font-semibold">
+              <td className="py-1.5 pr-3 text-ink">Toplam</td>
+              <td className="tnum py-1.5 pr-3">{p(f.overall.precision)}</td>
+              <td className="tnum py-1.5 pr-3">{p(f.overall.recall)}</td>
+              <td className="tnum py-1.5 pr-3 text-muted">
+                {f.overall.tp} / {f.overall.fp} / {f.overall.fn}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs text-muted">
+          Model, eşik, kod ve mevzuat eki özetleri koşudan önce git'e kaydedildi
+          {f.frozen_commit ? ` (commit ${f.frozen_commit.slice(0, 7)})` : ''}; bu defterler daha önce hiç üretilmedi ve sonuçtan sonra
+          hiçbir şey değiştirilmedi. Yalnız birebir numara kuralı mükerrerlerin {p(f.duplicate_exact_rule_only.recall)} kadarını bulur.
+          Etiketler üretecin enjeksiyon kaydıdır; sonuç sentetik veride ölçülür.
+        </p>
+      </div>
+    </Card>
+  )
+}
+
 function BenchmarkCard({ b }: { b: Benchmark }) {
   const invoices = b.ledgers.reduce((s, l) => s + l.invoices, 0)
   return (
     <Card>
       <CardHeader
-        title="Kilitli test: 6 hastane-yılı"
+        title="Geliştirme sürecindeki kilitli test: defterler 901–906 (kör değil)"
         description={`${int.format(invoices)} fatura · model ve eşik yalnız 8 ayrı eğitim defterinde seçildi.`}
       />
       <div className="overflow-x-auto px-5 py-4">
@@ -677,6 +720,7 @@ export default function ErpAuditPage() {
           Örnek defter, 2025 yılı için 2.200'ü aşkın fatura ve ödeme içeren sentetik bir kamu hastanesidir; içine bilinen anomaliler yerleştirilmiştir.
         </Notice>
       )}
+      {bench.data?.fresh && <FreshBlindCard f={bench.data.fresh} />}
       {bench.data && <BenchmarkCard b={bench.data} />}
     </div>
   )

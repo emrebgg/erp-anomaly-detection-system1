@@ -1,7 +1,7 @@
 # Devam istemi · ERP denetimi (bulut oturumu için)
 
 Bu dosyanın tamamını bulut oturumuna (Claude Projects / Claude Code on the web) ilk mesaj olarak yapıştırın.
-Depo: `https://github.com/emrebgg/erp-anomaly-detection-system1` · dal: `main` · son commit: `37b834f`.
+Depo: `https://github.com/emrebgg/erp-anomaly-detection-system1` · dal: `main` (en son commit için `git log -1`).
 
 ---
 
@@ -35,7 +35,8 @@ Durmadan, kendi muhakemenle geliştir: arayüz, davranış, doğruluk, gerekçe 
 |---|---:|---:|---|
 | İlk koşu | %99,3 | %94,5 | kör |
 | v2 | %99,5 | %95,4 | `no_order` üreteç kalıntısı çıkarıldı |
-| v3 (ekranda) | %99,1 | %97,9 | 2024 limit eki + tarihli etiketler; eşik 0,30 |
+| v3 | %99,1 | %97,9 | 2024 limit eki + tarihli etiketler; eşik 0,30 |
+| **Taze kör test 911–916 (ekranda ilk kart)** | **%99,5** | **%97,0** | önceden kayıtlı (`fresh_blind_protocol.md`, commit `aa1d244`), tek koşu; 911–916 artık kullanıldı |
 
 Mükerrer fatura yakalaması: yalnız birebir numara kuralıyla %28,3, eşleştiriciyle %94,1 (v3). Bölünmüş alım ve 22/d limiti v3'te %100 / %100. LLM: 36 gerekçe taslağının 35'i V3 doğrulayıcısından geçti (`docs/benchmarks/erp_audit_v1/llm_rationales.json`).
 
@@ -66,13 +67,11 @@ python -X utf8 -m erp_audit.benchmark dev     # geliştirme defterleri, serbest
 cd web && npx tsc --noEmit -p . && npx eslint src/features/erpAudit src/lib/api/erpAudit.ts && npm run build
 ```
 
-Bu oturumun sonunda bütün bunlar geçiyordu: 76 + 69 test, `tsc`/`eslint` temiz, build tamam.
+Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 20 test dahil), `tsc`/`eslint` temiz, build tamam.
 
 ## Öncelikli iş listesi (sırayla; her biri için "bitti" ölçütü var)
 
-1. **Yeniden kör bir test seti.** v2 ve v3 tam kör değil. Kodu dondur, yeni tohumlar (ör. 911–916) üret ve hiç bakmadan **bir kez** koş: `locked_test_fresh.json` + belge + ekran kartı.
-   - Bitti: protokol önceden `docs/`'ta yazılı, tek koşu, sayılar dürüstçe raporlandı.
-   - Danışmana gösterilecek en değerli sayı budur.
+1. **Kör test yapıldı (911–916).** Bundan sonraki her model, eşik veya kural değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 921–926) ve aynı protokolle ölçülür. `fresh_blind_protocol.md`'yi örnek al; `benchmark.py`'ye yeni bir tek koşuluk komut ekle. 911–916'ya bakarak hiçbir şey ayarlama.
 2. **Gerçek veriyle etiketsiz deneme.** README'deki BPI Challenge 2019 (4TU, CC BY 4.0) satın alma logunu `erp_audit` defter biçimine dönüştüren bir içe aktarıcı yaz (`erp_audit/ingest_bpi.py`).
    - Siparişleri, faturaları, kabulleri ve ödemeleri olaylardan türet.
    - Eşleşmeyen alanlar için varsayımları açıkça yaz.
