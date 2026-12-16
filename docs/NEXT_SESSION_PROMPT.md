@@ -1,0 +1,107 @@
+# Devam istemi · ERP denetimi (bulut oturumu için)
+
+Bu dosyanın tamamını bulut oturumuna (Claude Projects / Claude Code on the web) ilk mesaj olarak yapıştırın.
+Depo: `https://github.com/emrebgg/erp-anomaly-detection-system1` · dal: `main` · son commit: `37b834f`.
+
+---
+
+## Rolün ve hedef
+
+Bir yüksek lisans tezinin yazılımı üzerinde çalışıyorsun. Projenin amacı şu: kapsamlı ERP sistemlerinde (satın alma → fatura → kabul → ödeme) anomalileri **yüksek doğrulukla** bulmak ve her uyarı için yerel bir LLM ile **mevzuata uygun, tarihli ve kaynaklı gerekçe** üretmek. Kullanıcı Türkçe konuşur; ekran metinleri, belgeler ve açıklamalar Türkçe olmalı.
+
+Durmadan, kendi muhakemenle geliştir: arayüz, davranış, doğruluk, gerekçe kalitesi. Kullanıcıya ancak gerçekten onun kararı olan bir şey varsa sor.
+
+## Önce oku (sırayla)
+
+1. `docs/ERP_AUDIT_2026-12-16.md`: ERP denetimi mimarisi, protokol, bütün sonuçlar, sınırlar.
+2. `README.md`: projenin geri kalanı. Birçok bağımsız çalışma var; bunlara dokunma.
+3. `HOCA_TOPLANTI_REHBERI.md`: danışman demosu; en üst bölüm ERP denetimi.
+4. Kod: `erp_audit/` (`synth.py`, `duplicates.py`, `detect.py`, `legal_supplement.py`, `service.py`, `api.py`, `benchmark.py`, `llm_eval.py`), `tests/test_erp_audit.py`, `web/src/features/erpAudit/ErpAuditPage.tsx`, `web/src/lib/api/erpAudit.ts`.
+
+## Mimari (kısa)
+
+1. `erp_audit.synth.generate(seed)` sentetik bir TR kamu hastanesi 2025 defteri üretir. Yaklaşık 2.200 fatura, 2.350 ödeme, 1.650 sipariş, 2.150 kabul içerir; etiketler enjekte edilir. Etiketler geliştiricinin yazdığı tanımlardır.
+2. `erp_audit.detect.candidates()` adayları bulur:
+   - **Mükerrer fatura:** birebir numara kuralı + LightGBM yakın-mükerrer eşleştirici (`erp_audit/model/`).
+   - **Kural adayları:** fazla ödeme, kabulden önce ödeme, bölünmüş alım, 22/d limiti.
+3. `confirm()` her adayı değiştirilmemiş `procurement_legal.engine.analyze` ile kendi alt vakasında teyit eder. Benzer numaralı mükerrerler motor bulgusu değil, `origin: model_candidate` bulgularıdır.
+4. Mevzuat bağı `procurement_rag/rationales_v3.py` ile kurulur: paket, yerel Ollama `gemma4:12b-it-q4_K_M` ve doğrulayıcı. Doğrulayıcı pakette olmayan sayı/kaynak, kesin hüküm ve koşulsuz ifadeyi reddeder.
+5. Mevzuat korpusu: `procurement_legal/corpus_v7` (bayt düzeyinde sabit) + `erp_audit/corpus_supplement` (2024 22/d limiti; yalnız ERP denetimi kullanır; `SupplementedCorpus`).
+6. Uygulama: FastAPI (`procurement_desktop/app.py`, rota öneki `/api/erp-audit`) + React/Vite/TanStack Query arayüzü (`web/`), ekran **ERP denetimi** (`/erp-denetimi`, kısayol `g e`).
+
+## Güncel sonuçlar (kilitli test, defterler 901–906)
+
+| Sürüm | İsabet | Yakalama | Not |
+|---|---:|---:|---|
+| İlk koşu | %99,3 | %94,5 | kör |
+| v2 | %99,5 | %95,4 | `no_order` üreteç kalıntısı çıkarıldı |
+| v3 (ekranda) | %99,1 | %97,9 | 2024 limit eki + tarihli etiketler; eşik 0,30 |
+
+Mükerrer fatura yakalaması: yalnız birebir numara kuralıyla %28,3, eşleştiriciyle %94,1 (v3). Bölünmüş alım ve 22/d limiti v3'te %100 / %100. LLM: 36 gerekçe taslağının 35'i V3 doğrulayıcısından geçti (`docs/benchmarks/erp_audit_v1/llm_rationales.json`).
+
+## Değişmez kurallar
+
+- **Dokunma:** `procurement_legal/engine.py`, `procurement_legal/legal_connections.py`, `procurement_legal/corpus.py`, `procurement_legal/corpus_v7/**`, `procurement_rag/rationales_v3.py` ve V3 doğrulayıcı dosyaları. Bunların özetleri mühürlü çalışmalarda sabitlidir (5 test modülü `TRUSTED_REGISTRY_SHA256`'ya bağlı). Yeni mevzuat kaynağı gerekiyorsa yalnız `erp_audit/corpus_supplement` deseniyle, ayrı sabit özetle ekle.
+- **Mevzuat uydurma yok.** Her hüküm, limit ve tarih resmî kaynaktan gelir: Resmî Gazete, kik.gov.tr, mevzuat.gov.tr, gib.gov.tr. URL, alınma tarihi ve özet kaydedilir. Kaynak alınamıyorsa dur ve yaz.
+- **Kilitli test protokolü:**
+  - 901–906'ya bakıp model, eşik veya kural ayarlama.
+  - Her yeni test koşusu yeni bir sürüm dosyasıdır (`locked_test_vN.json`) ve `post_test_change` alanında gerekçesiyle kaydedilir. Eski koşular silinmez; ekranda ve belgede yan yana durur.
+  - Eğitim 101–108, geliştirme 501–502.
+- **Dürüstlük bayrakları kalır:** `legal_validation: false`, `semantic_validation: false`, "inceleme adayıdır, hukuki karar değildir". Sentetik veriden gerçek şirket başarısı veya SOTA iddiası çıkarılmaz.
+- Commit/push yalnız kullanıcı isterse yapılır. Gizli bilgi commit edilmez. Kullanıcının e-postası veya kişisel bilgisi dış servise gönderilmez.
+- `.gitattributes`: `erp_audit/*.py` LF; `erp_audit/model/**`, `erp_audit/corpus_supplement/**` ve `docs/benchmarks/erp_audit_v1/**` bayt olarak korunur. Rapordaki kod özeti ham baytlardan hesaplanır.
+
+## Bulut ortamı notları
+
+- Ollama bulutta yoktur. LLM gerektiren adımlar (`python -m erp_audit.llm_eval`, ekrandaki "Gerekçe üret") çalışmaz; testler çevrimdışı yolu (`provider_unavailable`) sınar. LLM ölçümünü yeniden yapman gerekirse kodu hazırla, kullanıcıya yerelde çalıştıracağı komutu yaz.
+- Windows paketi (`Baslat.cmd` / `Durdur.cmd`, port 8780) bulutta yeniden oluşturulamaz.
+- resmigazete.gov.tr tarayıcı dışı istemcileri reddeder (curl ve PowerShell bağlantısı sıfırlanır). kik.gov.tr ve dosyalar.kik.gov.tr curl ile çalışır.
+
+## Doğrulama komutları
+
+```bash
+python -X utf8 -m pytest tests/test_erp_audit.py tests/test_procurement_rag_v3.py tests/test_http_boundary.py -q
+python -X utf8 -m pytest tests/test_freeze_released_calculation.py tests/test_procurement_history.py tests/test_procurement_history_v5.py tests/test_procurement_rag_process_history.py tests/test_procurement_snapshot_validation.py -q   # ana korpus bozulmadı mı (~3,5 dk)
+python -X utf8 -m erp_audit.benchmark dev     # geliştirme defterleri, serbest
+cd web && npx tsc --noEmit -p . && npx eslint src/features/erpAudit src/lib/api/erpAudit.ts && npm run build
+```
+
+Bu oturumun sonunda bütün bunlar geçiyordu: 76 + 69 test, `tsc`/`eslint` temiz, build tamam.
+
+## Öncelikli iş listesi (sırayla; her biri için "bitti" ölçütü var)
+
+1. **Yeniden kör bir test seti.** v2 ve v3 tam kör değil. Kodu dondur, yeni tohumlar (ör. 911–916) üret ve hiç bakmadan **bir kez** koş: `locked_test_fresh.json` + belge + ekran kartı.
+   - Bitti: protokol önceden `docs/`'ta yazılı, tek koşu, sayılar dürüstçe raporlandı.
+   - Danışmana gösterilecek en değerli sayı budur.
+2. **Gerçek veriyle etiketsiz deneme.** README'deki BPI Challenge 2019 (4TU, CC BY 4.0) satın alma logunu `erp_audit` defter biçimine dönüştüren bir içe aktarıcı yaz (`erp_audit/ingest_bpi.py`).
+   - Siparişleri, faturaları, kabulleri ve ödemeleri olaylardan türet.
+   - Eşleşmeyen alanlar için varsayımları açıkça yaz.
+   - Etiket yok: isabet iddiası yok. Yalnız uyarı oranları, örnek uyarılar ve sistemin gerçek veride çöküp çökmediğini raporla.
+   - Bitti: içe aktarma testi, belge bölümü.
+3. **LLM gerekçesinde rol karışıklığı.**
+   - Sorun: bir taslak tedarikçiyi "alıcı" diye andı. V3'e dokunmadan `erp_audit` içinde ek bir metin denetimi yaz: taraf kimliği ve rol tutarlılığı, "ihlal/kamu zararı" gibi ifadelerin çekincesiz kullanımı.
+   - Uyarı olarak ekranda göster; taslağı silme.
+   - Bitti: testler, `llm_rationales.json` üzerinde geriye dönük rapor.
+4. **Arayüz.** Her birinin testi ve tarayıcı doğrulaması olsun:
+   - uyarı inceleme durumu (incelendi / yanlış alarm / devredildi; yerel kalıcı),
+   - tedarikçi bazlı risk görünümü,
+   - tarih ve tutar süzgeci,
+   - yazdırılabilir denetim raporu (PDF/HTML: uyarı, olgular, kaynak alıntıları, gerekçe).
+5. **Yeni anomali türleri.** Yalnız korpusta resmî dayanağı olanlar ve önce eğitim/geliştirme defterlerinde ölçülenler:
+   - siparişten önce tarihli fatura,
+   - siparişsiz faturaya ödeme,
+   - aynı banka referansıyla iki ödeme,
+   - ve benzerleri.
+
+   Kural: hiçbir hükme bağlanamayan tür, mevzuat paketi olmadan "inceleme işareti" olarak gösterilir; hüküm uydurulmaz.
+6. **Eşleştirici kalibrasyonu ve kararlılık.**
+   - Defter-dışı F1 eğrisi düz; eşik 0,72 → 0,30 kaydı. Eşik seçimini kararlı kıl, ör. düz bölgenin ortası veya isabet tabanlı kural. Bunu yalnız eğitim defterlerinde yap; yeni kural belgeye ve yeni kör teste bağlanır.
+   - Olasılıkları kalibre et ve güvenilirlik grafiğini çiz.
+7. **Ölçek.** 60.000 faturalık bir defterle süre ve bellek ölçümü (`MAX_PAIRS` sınırı dahil). Bitti: belge tablosu.
+
+## Çalışma biçimi
+
+- Her değişiklikten sonra ilgili testleri ve web derlemesini çalıştır. Arayüz değişikliğini tarayıcıda doğrula.
+- Sonuçları olduğu gibi raporla: başarısız test, düşen sayı, kaçırılan durum dahil.
+- Belgeyi (`docs/ERP_AUDIT_2026-12-16.md`), README'yi, danışman rehberini ve gerekiyorsa ekran metnini güncel tut.
+- Oturum sonunda neyin bittiğini, neyin doğrulanmadığını ve kullanıcının yerelde yapması gerekenleri (Ollama ile LLM ölçümü, `Durdur.cmd` → `Baslat.cmd`) kısa bir Türkçe özetle bildir.
