@@ -19,6 +19,7 @@ from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 from . import VERSION, prose_audit
 from . import signals as review_signals
 from . import procedure
+from . import signals_supplier
 from procurement_legal.corpus import CorpusError
 
 from .detect import Matcher, scan, score
@@ -35,6 +36,7 @@ SAMPLE_SEEDS = (901, 902, 903, 904, 905, 906)
 # Already-used blind ledgers of the review-signal test, with the injected signal labels (demo only).
 SIGNAL_SEEDS = (921, 922, 923, 924, 925, 926)
 MAX_SIGNAL_LABELS = 2000
+SIGNAL_TYPES = {**review_signals.TYPES, **signals_supplier.TYPES}
 # Already-used blind ledgers of the direct-procurement file test, with injected labels (demo only).
 PROCEDURE_SEEDS = (931, 932, 933, 934, 935, 936)
 KEEP = 4
@@ -272,8 +274,13 @@ class Manager:
                     result['score'].update(procedure.score(run.ledger, result['alerts']))
             # Review signals: a separate list, never alerts, never sent to the LLM (erp_audit/signals.py).
             result['signals'] = review_signals.scan(run.ledger, corpus)
-            if run.ledger.get('signal_labels'):
+            supplier = signals_supplier.scan(run.ledger, corpus)
+            labelled = run.ledger.get('signal_labels') or {}
+            if labelled:
                 result['signals']['score'] = review_signals.score(run.ledger, result['signals']['signals'])
+            scored = (signals_supplier.score(run.ledger, supplier['signals'])
+                      if any(labelled.get(t) for t in signals_supplier.TYPES) else None)
+            signals_supplier.merge(result['signals'], supplier, scored)
             with run.lock:
                 run.result = result
                 run.seconds = round(time.time() - run.started, 2)
@@ -310,7 +317,7 @@ def sample(seed):
 
 def _signal_labels(value):
     """Optional injected review-signal labels: known types, each a list of {unit: str, ...}."""
-    if type(value) is not dict or set(value) - set(review_signals.TYPES):
+    if type(value) is not dict or set(value) - set(SIGNAL_TYPES):
         raise LedgerError('signal_labels alanı örnek defterdeki yapıda olmalı.')
     out = {}
     for key, rows in value.items():
@@ -372,7 +379,7 @@ def _signals(block):
                                                    ('status', 'control', 'observation', 'missing_information', 'note')},
              'sources': [r['source_id'] for r in s['engine'].get('sources', [])]} for s in block['signals']]
     return {'version': block['version'], 'by_type': block['by_type'], 'items': rows, 'score': block.get('score'),
-            'types': review_signals.TYPES}
+            'types': SIGNAL_TYPES}
 
 
 def _compact(alert, explanations):
@@ -474,7 +481,7 @@ def signals_csv(run):
     for s in (snap['result'].get('signals') or {}).get('signals', []):
         engine = s['engine']
         writer.writerow([_cell(v) for v in (
-            s['id'], review_signals.TYPES[s['type']], s['date'], s['supplier_id'], f"{s['amount']:.2f}".replace('.', ','),
+            s['id'], SIGNAL_TYPES[s['type']], s['date'], s['supplier_id'], f"{s['amount']:.2f}".replace('.', ','),
             s['currency'], ' '.join([*s['invoices'], *s['orders'], *s['payments']]), engine.get('status'),
             ' '.join(r['source_id'] for r in engine.get('sources', [])), ' | '.join(engine.get('missing_information') or []),
             'Belirlenmedi (inceleme işareti)')])

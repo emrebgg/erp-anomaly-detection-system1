@@ -70,7 +70,13 @@ export interface AuditRun {
   signals?: ReviewSignals | null
 }
 
-export type SignalType = 'invoice_before_order' | 'payment_without_order' | 'shared_bank_reference'
+export type SignalType =
+  | 'invoice_before_order'
+  | 'payment_without_order'
+  | 'shared_bank_reference'
+  | 'near_limit_cluster'
+  | 'supplier_concentration'
+  | 'ghost_supplier'
 export interface ReviewSignal {
   id: string
   type: SignalType
@@ -82,7 +88,7 @@ export interface ReviewSignal {
   invoices: string[]
   orders: string[]
   payments: string[]
-  detail: Record<string, string | boolean | null>
+  detail: Record<string, string | number | boolean | null | number[]>
   engine: { status: string; control: string | null; observation: string | null; missing_information: string[] | null; note: string | null }
   sources: string[]
 }
@@ -91,7 +97,7 @@ export interface ReviewSignals {
   by_type: Record<SignalType, number>
   types: Record<SignalType, string>
   items: ReviewSignal[]
-  score: Record<SignalType, { tp: number; fp: number; fn: number; overlap_existing_labels: number }> | null
+  score: Partial<Record<SignalType, { tp: number; fp: number; fn: number; overlap_existing_labels: number }>> | null
 }
 
 export interface LegalSource {

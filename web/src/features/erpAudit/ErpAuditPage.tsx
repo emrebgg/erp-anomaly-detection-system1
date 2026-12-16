@@ -18,6 +18,7 @@ import {
   type AuditType,
   type Benchmark,
   type Rates,
+  type ReviewSignal,
   type ReviewSignals,
   type SignalType,
 } from '@/lib/api/erpAudit'
@@ -719,8 +720,24 @@ const ENGINE_STATUS: Record<string, string> = {
   insufficient_evidence: 'Motor: kanıt yetersiz, belge gerekli',
   no_engine_control: 'Motorda kontrol yok',
   no_engine_finding: 'Motor bulgu üretmedi',
+  review_candidate: 'Motor: inceleme adayı (hüküm değil)',
   subcase_limit: 'Kayıt sınırı aşıldı',
   invalid_records: 'Kayıtlar doğrulanamadı',
+}
+
+function recordList(ids: string[]) {
+  return ids.length > 6 ? `${ids.slice(0, 6).join(' · ')} … (${ids.length} kayıt)` : ids.join(' · ')
+}
+
+function signalDetail(s: ReviewSignal): string | null {
+  const d = s.detail
+  const pct = (v: unknown) => `%${(Number(v) * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`
+  if (s.type === 'near_limit_cluster' && Array.isArray(d.ratios)) {
+    return `${d.orders} sipariş · ${d.days} gün içinde · limitin ${d.ratios.map(pct).join(', ')}'i`
+  }
+  if (s.type === 'supplier_concentration') return `22/d harcamasının ${pct(d.share)}'i · ${d.orders} sipariş · ${d.suppliers} tedarikçi arasında`
+  if (s.type === 'ghost_supplier') return `${d.payments} ödeme · ${d.invoices} fatura · hiç kabul kaydı yok · ilk ödeme ${day(String(d.first_payment))}`
+  return null
 }
 
 function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency: string | null; rid: string }) {
@@ -742,7 +759,7 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
             <Download className="size-3.5" aria-hidden /> İşaretler (CSV)
           </a>
         }
-        description="Uyarı listesinden ayrı tutulur ve yerel modele gönderilmez. Siparişten önce tarihli fatura için motorda kontrol ve korpusta hüküm eşlemesi yoktur; mevzuat gösterilmez. Diğer iki türde kural motoru kayıtları yeniden okur ve hangi belgenin eksik olduğunu yazar; hüküm vermez."
+        description="Uyarı listesinden ayrı tutulur ve yerel modele gönderilmez. Bu türlerin hiçbiri korpustaki bir kuralı tek başına çiğnemez: limitin hemen altında kalmak, büyük tedarikçi payı veya başka sistemde tutulan kabul meşru olabilir. Motorda kontrolü olan türlerde kural motoru kayıtları yeniden okur ve hangi belgenin eksik olduğunu yazar; hüküm vermez, mevzuat uydurulmaz."
       />
       <div className="flex flex-wrap gap-2 px-5" role="group" aria-label="İnceleme işareti türüne göre süz">
         {kinds.map((k) => (
@@ -755,8 +772,9 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
         <p className="tnum px-5 pt-2 text-xs text-muted">
           Enjekte etiketlerle:{' '}
           {kinds
+            .filter((k) => block.score![k])
             .map((k) => {
-              const r = block.score![k]
+              const r = block.score![k]!
               return `${block.types[k]} ${r.tp} doğru / ${r.fp} yanlış / ${r.fn} kaçırılan${r.overlap_existing_labels ? ` (${r.overlap_existing_labels} mevcut uyarıyla çakışan)` : ''}`
             })
             .join(' · ')}
@@ -786,7 +804,8 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
                   <td className="py-1.5 pr-3">{s.supplier_id}</td>
                   <td className="py-1.5 pr-3 text-right">{money(s.amount, currency ?? s.currency)}</td>
                   <td className="py-1.5 pr-3 text-xs text-muted">
-                    {[...s.invoices, ...s.orders, ...s.payments].join(' · ')}
+                    {recordList([...s.invoices, ...s.orders, ...s.payments])}
+                    {signalDetail(s) && <span className="block">{signalDetail(s)}</span>}
                     {s.type === 'invoice_before_order' && (
                       <span className="block">
                         fatura {day(String(s.detail.invoice_date))} · sipariş {day(String(s.detail.order_date))}
