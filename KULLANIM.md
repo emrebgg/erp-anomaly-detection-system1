@@ -2,6 +2,13 @@
 
 Windows x64 · Tek bilgisayarda yerel kullanım · 1.20.6
 
+## 16 Aralık 2026 güncellemeleri
+
+- **Veri Kütüphanesi (19 paket / 13 aile)**: İki gerçek etiketli ödeme kaynağı (`card_payments_real` ve `ieee_cis_real`) eklendi; araç çubuğuna tek tıkla **Etiketli kaynakları seç** ve **Gerçek kaynakları seç** düğmeleri konuldu.
+- **Model Başarımı**: V5 7 kaynak GBDT + gerçek veri karşılaştırma tablosu canlı analiz beklemeden doğrudan görüntülenir.
+- **Satın Alma İnceleme**: Bulgular listesinde tek tıkla **Tüm uygun bulguları açıkla (N)** toplu RAG/LLM düğmesi ve geçici Ollama `HTTP_500/503` yeniden deneme koruması eklendi.
+- **Özel Veri Yükleme Geçişi**: Satın alma dosya yükleme kartı ile Canlı fatura analizi ekranı arasında doğrudan yönlendirme bağlantıları eklendi.
+
 ## 1.20.6 ile analize geri dönme
 
 Yeni bir kütüphane analizi durdurulur veya hata verirse **Son tamamlanan analizi aç** ile önceki bulguları ve gerekçeleri tekrar açabilirsiniz. Kütüphane ve BPI ekranında başarısız model denemesi bildirilir ve önceki kabul edilen taslak görünür kalır. **Süreç ve ML** ekranında bulguya ait özgün olayları, modelin kullandığı mevzuat alıntılarını ve incelenecek belgeleri açabilirsiniz.

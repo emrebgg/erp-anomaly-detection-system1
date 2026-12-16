@@ -1,5 +1,19 @@
 # Toplantı rehberi · ERP / hastane satın alma süreçleri
 
+## 16 Aralık 2026 · Güncel Hoca Sunumu Rehberi (`http://127.0.0.1:8780/`)
+
+Güncel tez özeti: [16 Aralık Tez Özeti](docs/THESIS_SUMMARY_2026-12-16.md) · [Çoklu-LLM Koruma Ablasyon Raporu](docs/LLM_GUARDRAIL_ABLATION_2026-12-16.md).
+Başlatma: [Baslat.cmd](Baslat.cmd) (varsayılan adres `http://127.0.0.1:8780/`, yerel model `gemma4:12b-it-q4_K_M`).
+
+**5 dakikalık canlı demo sırası:**
+1. **Model Başarımı (`/model-basarimi`)**: Ekran açılışında dondurulmuş **V5 7 kaynak karşılaştırma tablosu** doğrudan görünür (`card_payments_real` F1 `%85,11` / P `%100`, `synb2b` F1 `%85,04`, `sap_accounting` F1 `%82,35`, `erpsim` F1 `%70,00`, `eu_cartels` AP `%57,25` / R `%98,30`, `ieee_cis_real` P `%43,93` / F1 `%37,91`).
+2. **Canlı Fatura Analizi (`/canli-fatura-analizi`)**: `100.000` işlemi canlı CatBoost ile skorla (`~29 sn`, Precision `%90,26`, Recall `%93,33`, F1 `%91,77`), bir adayı açıp önceki eş işlemleri ve 6 girdi duyarlılığını göster.
+3. **Veri Kütüphanesi (`/veri-kutuphanesi`)**: Tek tıkla **"Gerçek kaynakları seç"** (`5` paket) / **"Etiketli kaynakları seç"** (`8` paket) düğmelerini göster; gerçek bir işlemde `gemma4:12b-it-q4_K_M` ile yabancı veride **kapsam dışı (`scope_abstention`)** açıklamasını göster.
+4. **Satın Alma İnceleme + Toplu RAG (`/satin-alma-inceleme`)**: `Kamu hastanesi · dört kontrol işareti` örneğini (`≤ 03.11.2026` doğrulanmış mevzuat aralığı) çalıştırıp **"Tüm uygun bulguları açıkla (5)"** düğmesiyle tüm bulguların canlı RAG + LLM açıklamasını ve yazdırılabilir raporu göster.
+5. **Uzmansız Akademik Çerçeve**: İnsan hukuk uzmanı değerlendirmesi yapılmadı (`legal_validation: false`). Buna karşın **Çoklu-LLM Ablasyon Deneyi**, Cerno koruma katmanının yabancı veride Türk mevzuatı halüsinasyonunu **3/4 → 0/4** seviyesine indirdiğini ve kanıt kimliği eksikliğini **8/8 → 0/8** sıfırladığını kanıtlar.
+
+---
+
 ## En son ek: hesaplanan olgudan kanıta bağlı açıklama
 
 Güncel dosyalar: [üç sayfalık toplantı PDF'si](output/pdf/tez-kanita-bagli-aciklama-2026-11-02.pdf), [tek indirme paketi](output/meeting/tez-kanita-bagli-aciklama-2026-11-02.zip). Önce bu eki kullanın; önceki PDF'ler kendi deney anlık görüntüleridir.
