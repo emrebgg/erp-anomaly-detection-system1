@@ -83,6 +83,8 @@ class OperationalFeatures:
 
     def fit(self,cases):
         self.counts={};self.medians={};self.bank_suppliers=defaultdict(set);self.supplier_banks=defaultdict(Counter)
+        self.pair_counts=Counter();self.bidder_buyers=defaultdict(set);self.buyer_bidders=defaultdict(set)
+        self.bidder_single_counts=Counter();self.country_year_medians={}
         self.reference_count=len(cases)
         if self.entry['id']=='synb2b':
             fields=('supplier_id','buyer_id','invoice_id','supplier_bank_account')
@@ -103,6 +105,20 @@ class OperationalFeatures:
             for c in cases:
                 v=c['values'];bank=entity_key(v.get('supplier_bank_account'));supplier=entity_key(v.get('supplier_id'))
                 if bank and supplier:self.bank_suppliers[bank].add(supplier);self.supplier_banks[supplier][bank]+=1
+        if self.entry['id']=='eu_cartels':
+            cy_values=defaultdict(list)
+            for c in cases:
+                v=c['values'];buyer=entity_key(v.get('buyer_id'));bidder=entity_key(v.get('bidder_id'))
+                if buyer and bidder:
+                    self.pair_counts[(buyer,bidder)]+=1
+                    self.bidder_buyers[bidder].add(buyer)
+                    self.buyer_bidders[buyer].add(bidder)
+                if bidder and number(v.get('lot_bidscount'))==1:
+                    self.bidder_single_counts[bidder]+=1
+                bp=number(v.get('bid_price'))
+                cy=f"{v.get('country') or '__missing__'}_{v.get('tender_year')}"
+                if math.isfinite(bp):cy_values[cy].append(bp)
+            self.country_year_medians={k:float(np.median(vals)) for k,vals in cy_values.items()}
         return self
 
     def row(self,case):
@@ -138,9 +154,26 @@ class OperationalFeatures:
             count=number(v.get('lot_bidscount'))
             out['lot_bidscount']=count if 0<count<=50 else np.nan
             out['single_bid']=float(count==1)
+            bp=number(v.get('bid_price'))
+            out['log_bid_price']=math.log1p(max(0.0,bp)) if math.isfinite(bp) else np.nan
             out['bid_to_estimate']=ratio(v.get('bid_price'),v.get('lot_estimatedprice'))
             out['final_to_estimate']=ratio(v.get('tender_finalprice'),v.get('tender_estimatedprice'))
+            out['bid_to_tender_estimate']=ratio(v.get('bid_price'),v.get('tender_estimatedprice'))
+            out['bid_to_tender_final']=ratio(v.get('bid_price'),v.get('tender_finalprice'))
+            out['lot_to_tender_estimate']=ratio(v.get('lot_estimatedprice'),v.get('tender_estimatedprice'))
             out['tender_year']=number(v.get('tender_year'))
+            buyer=entity_key(v.get('buyer_id'));bidder=entity_key(v.get('bidder_id'))
+            pair_cnt=self.pair_counts.get((buyer,bidder),0) if (buyer and bidder) else 0
+            buyer_cnt=self.counts.get('buyer_id',{}).get(buyer,0) if buyer else 0
+            bidder_cnt=self.counts.get('bidder_id',{}).get(bidder,0) if bidder else 0
+            out['pair_count']=float(pair_cnt)
+            out['pair_share_buyer']=float(pair_cnt/buyer_cnt) if buyer_cnt>0 else 0.0
+            out['pair_share_bidder']=float(pair_cnt/bidder_cnt) if bidder_cnt>0 else 0.0
+            out['bidder_distinct_buyers']=float(len(self.bidder_buyers.get(bidder,()))) if bidder else 0.0
+            out['buyer_distinct_bidders']=float(len(self.buyer_bidders.get(buyer,()))) if buyer else 0.0
+            out['bidder_single_bid_rate']=float(self.bidder_single_counts.get(bidder,0)/bidder_cnt) if bidder_cnt>0 else 0.0
+            cy=f"{v.get('country') or '__missing__'}_{v.get('tender_year')}"
+            out['relative_bid_country_year']=ratio(v.get('bid_price'),self.country_year_medians.get(cy))
         if identity=='card_payments_real':
             amt=number(v.get('Amount'))
             out['amount_log1p']=math.log1p(max(0.0,amt)) if math.isfinite(amt) else np.nan
@@ -165,4 +198,10 @@ class OperationalFeatures:
         state={'counts':{k:dict(v) for k,v in self.counts.items()},'medians':self.medians,
                'banks':{k:sorted(v) for k,v in self.bank_suppliers.items()},
                'supplier_banks':{k:dict(v) for k,v in self.supplier_banks.items()}}
+        if self.pair_counts:
+            state['pair_counts']={f'{b}|{s}':n for (b,s),n in self.pair_counts.items()}
+            state['bidder_buyers']={k:sorted(v) for k,v in self.bidder_buyers.items()}
+            state['buyer_bidders']={k:sorted(v) for k,v in self.buyer_bidders.items()}
+            state['bidder_single_counts']=dict(self.bidder_single_counts)
+            state['country_year_medians']=self.country_year_medians
         return sha256(json.dumps(state,sort_keys=True,separators=(',',':')).encode()).hexdigest()

@@ -132,3 +132,30 @@ def test_chronological_split_preserves_order_and_blocks_duplicate_leakage():
     assert not (pkeys['train'] & pkeys['calibration'])
     assert not (pkeys['train'] & pkeys['evaluation'])
     assert not (pkeys['calibration'] & pkeys['evaluation'])
+
+
+def test_eu_cartels_competition_features_fit_only_training_rows():
+    train = [
+        {'id': 'T1', 'group_id': 'G1', 'values': {
+            'country': 'SE', 'tender_year': 2020, 'buyer_id': 'B1', 'bidder_id': 'S1',
+            'lot_bidscount': 1, 'bid_price': 100.0, 'lot_estimatedprice': 100.0,
+            'tender_estimatedprice': 200.0, 'tender_finalprice': 190.0}},
+        {'id': 'T2', 'group_id': 'G2', 'values': {
+            'country': 'SE', 'tender_year': 2020, 'buyer_id': 'B1', 'bidder_id': 'S2',
+            'lot_bidscount': 3, 'bid_price': 200.0, 'lot_estimatedprice': 220.0,
+            'tender_estimatedprice': 220.0, 'tender_finalprice': 200.0}},
+    ]
+    entry = {'id': 'eu_cartels', 'numeric_fields': ['lot_bidscount', 'bid_price', 'lot_estimatedprice', 'tender_estimatedprice', 'tender_finalprice'], 'categorical_fields': ['country']}
+    op = OperationalFeatures(entry).fit(train)
+    fp = op.fingerprint()
+    ev = {'id': 'E1', 'group_id': 'G9', 'values': {
+        'country': 'SE', 'tender_year': 2020, 'buyer_id': 'B1', 'bidder_id': 'S1',
+        'lot_bidscount': 1, 'bid_price': 150.0, 'lot_estimatedprice': 100.0,
+        'tender_estimatedprice': 300.0, 'tender_finalprice': 300.0}}
+    row = op.row(ev)
+    assert op.fingerprint() == fp
+    assert row['pair_count'] == 1.0
+    assert row['pair_share_buyer'] == 0.5
+    assert row['buyer_distinct_bidders'] == 2.0
+    assert row['bidder_single_bid_rate'] == 1.0
+    assert row['relative_bid_country_year'] == pytest.approx(1.0)
