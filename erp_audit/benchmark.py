@@ -26,6 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TRAIN = tuple(range(101, 109))
 TEST = tuple(range(901, 907))
 DEV = (501, 502)  # pipeline debugging only; neither training nor locked test
+# Pre-registered blind set (docs/benchmarks/erp_audit_v1/fresh_blind_protocol.md):
+# never generated before the frozen run; `fresh` refuses to run twice.
+FRESH = tuple(range(911, 917))
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1'
 PARAMS = {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 15, 'min_data_in_leaf': 10,
           'feature_fraction': 1.0, 'bagging_fraction': 1.0, 'seed': 20261216, 'deterministic': True,
@@ -138,6 +141,15 @@ if __name__ == '__main__':
     if command == 'train':
         state = train()
         print(json.dumps({k: state[k] for k in ('threshold', 'oof', 'oof_exact_rule_only')}, indent=2))
+    elif command == 'fresh':
+        out = REPORT / 'fresh_blind_test.json'
+        if out.exists():
+            raise SystemExit('fresh_blind_test.json already exists; the blind set is run once only.')
+        report = evaluate(FRESH)
+        report.update(kind='fresh_blind_synthetic_test', protocol='fresh_blind_protocol.md',
+                      frozen_commit=sys.argv[2] if len(sys.argv) > 2 else None)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+        print(json.dumps({k: report[k] for k in ('per_type', 'overall', 'duplicate_exact_rule_only', 'seconds')}, indent=2))
     elif command in ('test', 'dev'):
         seeds = TEST if command == 'test' else DEV
         report = evaluate(seeds)
