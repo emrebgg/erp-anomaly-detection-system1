@@ -40,8 +40,15 @@ def test_patched_same_version_normalizer_fails_before_retrieval(tmp_path,monkeyp
 
 
 def test_launcher_rejects_modified_normalizer_before_opening_the_application(tmp_path,monkeypatch):
+    from procurement_desktop import launcher
     from procurement_desktop.launcher import preflight
     from procurement_rag import retrieval_v2
+    if not (launcher.ROOT/'web/dist/index.html').is_file():
+        # CI's Python job does not build the web UI; supply a stand-in so the
+        # earlier "screen files missing" check does not mask the normalizer check.
+        fake=tmp_path/'checkout';(fake/'web/dist').mkdir(parents=True)
+        (fake/'web/dist/index.html').write_text('<!doctype html>',encoding='utf-8')
+        monkeypatch.setattr(launcher,'ROOT',fake)
     monkeypatch.setattr(retrieval_v2,'normalization_identity',lambda:'a'*64)
     with pytest.raises(ValueError,match='Türkçe arama bileşeni'):
         preflight(tmp_path)
