@@ -78,7 +78,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
 > - 5 (yeni anomali türleri): üç tür ayrı modülde inceleme işareti olarak eklendi (`erp_audit/signals.py`). 921–926 ön kayıtlı kör testte yakalama %100; isabet: siparişten önce fatura %66,7, diğer ikisi %100. 921–926 artık kullanıldı; sonraki ölçüm yeni tohumlarla (ör. 931–936).
 > - Excel (.xlsx) defter yükleme/indirme ve boş şablon eklendi (§14a).
 > - Ek metin denetimine `citation` kodu: bağlantının kaynağında olmayan kanun/madde atfı uyarısı (§9).
-> - Doğrudan temin dosya uyarıları (TR-DT-4, motor teyitli) eklendi; 931–936 ön kayıtlı kör koşu 72/0/0 (§14b). 931–936 artık kullanıldı; sonraki ölçüm yeni tohumlarla (ör. 941–946).
+> - Doğrudan temin dosya uyarıları (TR-DT-4, motor teyitli) eklendi; 931–936 ön kayıtlı kör koşu 72/0/0 (§14b). 931–936 artık kullanıldı. 17 Aralık: eksik belge türü main v4'te `missing_documents` olduğu için `procedure.py` yalnız onay sırası türünü üretir.
 > - Ayrıntı: `docs/ERP_AUDIT_2026-12-16.md` §9–§14b.
 
 1. **Kör test yapıldı (911–916).** Bundan sonraki her model, eşik veya kural değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 921–926) ve aynı protokolle ölçülür. `fresh_blind_protocol.md`'yi örnek al; `benchmark.py`'ye yeni bir tek koşuluk komut ekle. 911–916'ya bakarak hiçbir şey ayarlama.

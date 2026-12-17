@@ -28,13 +28,12 @@ def test_uninjected_ledger_has_no_candidate(corpus):
 
 def test_injected_positives_are_confirmed_and_look_alikes_held_back(ledger, corpus):
     result = procedure.scan(ledger, corpus)
-    assert procedure.score(ledger, result['alerts']) == {
-        'direct_documents': {'tp': 6, 'fp': 0, 'fn': 0}, 'approval_sequence': {'tp': 6, 'fp': 0, 'fn': 0}}
+    assert procedure.score(ledger, result['alerts']) == {'approval_sequence': {'tp': 6, 'fp': 0, 'fn': 0}}
     assert all(a['id'].startswith('D') and a['engine']['legal_ready'] for a in result['alerts'])
     assert {r['source_id'] for a in result['alerts'] for r in a['engine']['legal_references']} == {'TR-DT-4'}
     held = {(u['type'], tuple(u['engine']['engine_statuses'])) for u in result['unconfirmed']}
-    # Incomplete file: the engine excludes it. Same-day dates: insufficient evidence, never a guess.
-    assert held == {('direct_documents', ()), ('approval_sequence', ('insufficient_evidence',))}
+    # Same-day dates: insufficient evidence, never a guess.
+    assert held == {('approval_sequence', ('insufficient_evidence',))}
 
 
 def test_rule_edges(corpus):
@@ -45,7 +44,7 @@ def test_rule_edges(corpus):
         return [(a['type'], a['engine']['status']) for a in
                 [{**c, 'engine': procedure.confirm(ledger, c, corpus)[0]} for c in procedure.candidates(ledger)]]
     assert run() == []
-    assert run(market_research_reference='') == [('direct_documents', 'confirmed')]
+    assert run(market_research_reference='') == []  # the frozen pipeline's missing_documents type since v4
     assert run(approval_date='2025-01-02', market_research_date='2025-01-03') == []
     assert run(approval_date='2025-01-03', market_research_date='2025-01-02', date='2025-01-05') == \
         [('approval_sequence', 'confirmed')]
@@ -60,7 +59,10 @@ def test_service_merges_scores_and_explains(ledger, monkeypatch):
         time.sleep(0.2)
     body = service.status(run)
     assert body['state'] == 'done'
-    assert body['by_type']['direct_documents']['alerts'] == 6 and body['by_type']['approval_sequence']['alerts'] == 6
+    assert body['by_type']['approval_sequence']['alerts'] == 6
+    # Injected missing documents are scored by the frozen pipeline's own type, look-alikes stay out.
+    docs = body['score']['per_type']['missing_documents']
+    assert docs['fp'] == 0 and docs['fn'] == 0 and docs['tp'] >= 6
     assert body['score']['per_type']['approval_sequence']['precision'] == 1.0
     alert = next(a for a in run.snapshot()['result']['alerts'] if a['type'] == 'approval_sequence')
     detail = service.detail(manager, run, alert)
@@ -77,4 +79,25 @@ def test_frozen_samples_are_unchanged():
 
 def test_used_blind_ledgers_are_demo_samples():
     ledger = service.parse_ledger(json.dumps(service.sample(931)).encode())
-    assert len(ledger['labels']['document_orders']) == 6 and len(ledger['labels']['sequence_orders']) == 6
+    assert len(ledger['labels']['sequence_orders']) == 6 and len(ledger['labels']['missing_documents']) >= 6
+
+
+def test_blind_run_used_the_preregistered_code():
+    import hashlib
+    import subprocess
+    from pathlib import Path
+    from erp_audit import benchmark_procedure
+    report = json.loads(benchmark_procedure.FRESH_OUT.read_text(encoding='utf-8'))
+    protocol = (benchmark_procedure.REPORT / 'procedure_blind_protocol.md').read_text(encoding='utf-8')
+    root = Path(__file__).resolve().parents[1]
+    for name, digest in report['code_sha256'].items():
+        if name == 'benchmark_procedure.py':
+            continue
+        try:
+            blob = subprocess.run(['git', 'show', f"{report['frozen_commit']}:erp_audit/{name}"], cwd=root,
+                                  capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            pytest.skip('git history with the frozen commit not available')
+        assert digest in protocol and digest == hashlib.sha256(blob).hexdigest()
+    # The published numbers stay as run; generator v2 changed the ledgers, so they are not re-derived here.
+    assert report['per_type']['approval_sequence']['tp'] == 36 and report['per_type']['approval_sequence']['fp'] == 0

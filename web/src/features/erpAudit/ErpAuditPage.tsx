@@ -30,20 +30,16 @@ const SEEDS = [901, 902, 903, 904, 905, 906]
 const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
 /** Used blind ledgers of the direct-procurement file test (931–936), with injected labels (demo). */
 const PROCEDURE_SEEDS = [931, 932, 933, 934, 935, 936]
-const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
-/** Doğrudan temin dosya kontrolleri (TR-DT-4); kartı yalnız uyarı veya etiket varsa gösterilir. */
-const PROCEDURE_TYPES: AuditType[] = ['direct_documents', 'approval_sequence']
+const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d', 'missing_documents']
+/** Onay/fiyat araştırması sırası (TR-DT-4); kartı yalnız uyarı veya etiket varsa gösterilir. */
+const PROCEDURE_TYPES: AuditType[] = ['approval_sequence']
 const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> = {
   duplicate_invoice: { label: 'Mükerrer fatura', hint: 'Aynı belge iki kez kaydedilmiş olabilir', tone: 'serious' },
   overpayment: { label: 'Fazla ödeme', hint: 'Ödenen toplam fatura tutarını aşıyor', tone: 'critical' },
   payment_before_acceptance: { label: 'Kabulden önce ödeme', hint: 'Kesin ödeme tarihinde kabul kaydı yok', tone: 'warning' },
   split_purchase: { label: 'Bölünmüş alım', hint: 'Aynı ihtiyaç 22/d limitinin altında parçalanmış', tone: 'warning' },
   limit_22d: { label: '22/d limit aşımı', hint: 'Tutar işlem tarihindeki limiti aşıyor', tone: 'warning' },
-  direct_documents: {
-    label: 'Doğrudan temin belgesi eksik',
-    hint: 'Tam bildirilen dosyada onay veya fiyat araştırması yok',
-    tone: 'warning',
-  },
+  missing_documents: { label: 'Eksik 22/d belgesi', hint: 'Tam denilen dosyada onay veya fiyat araştırması yok', tone: 'info' },
   approval_sequence: { label: 'Onaydan önce fiyat araştırması', hint: 'Piyasa araştırması onay tarihinden önce', tone: 'warning' },
 }
 const TYPE_SHORT: Record<AuditType, string> = {
@@ -52,7 +48,7 @@ const TYPE_SHORT: Record<AuditType, string> = {
   payment_before_acceptance: 'Kabulsüz ödeme',
   split_purchase: 'Bölünmüş',
   limit_22d: '22/d',
-  direct_documents: '22/d belgesi',
+  missing_documents: 'Belge',
   approval_sequence: 'Onay sırası',
 }
 
@@ -228,7 +224,7 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
           <Stat label="Süre" value={`${(run.seconds ?? 0).toLocaleString('tr-TR')} sn`} hint="Etiket yok; isabet ölçülmedi" />
         )}
       </Card>
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5" role="group" aria-label="Uyarı türüne göre süz">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6" role="group" aria-label="Uyarı türüne göre süz">
         {[...TYPES, ...PROCEDURE_TYPES.filter((t) => (run.by_type?.[t]?.alerts ?? 0) > 0 || run.score?.per_type[t])].map((t) => {
           const row = run.by_type?.[t]
           const active = filter === t
@@ -960,9 +956,10 @@ function FreshBlindCard({ f }: { f: NonNullable<Benchmark['fresh']> }) {
             </tr>
           </thead>
           <tbody>
-            {TYPES.map((t) => (
-              <Row key={t} label={TYPE_META[t].label} r={f.per_type[t]} />
-            ))}
+            {TYPES.map((t) => {
+              const r = f.per_type[t]
+              return r ? <Row key={t} label={TYPE_META[t].label} r={r} /> : null
+            })}
             <tr className="border-t-2 border-line font-semibold">
               <td className="py-1.5 pr-3 text-ink">Toplam</td>
               <td className="tnum py-1.5 pr-3">{p(f.overall.precision)}</td>
@@ -1003,9 +1000,10 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
             </tr>
           </thead>
           <tbody>
-            {TYPES.map((t) => (
-              <Row key={t} label={TYPE_META[t].label} r={b.per_type[t]} />
-            ))}
+            {TYPES.map((t) => {
+              const r = b.per_type[t]
+              return r ? <Row key={t} label={TYPE_META[t].label} r={r} /> : null
+            })}
             <tr className="border-t-2 border-line font-semibold">
               <td className="py-1.5 pr-3 text-ink">Toplam</td>
               <td className="tnum py-1.5 pr-3">{p(b.overall.precision)}</td>
