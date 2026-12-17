@@ -190,11 +190,8 @@ export interface Benchmark {
     lint?: { drafts_with_warnings: number; codes: Record<string, number> } | null
   } | null
   llm_runs?: NonNullable<Benchmark['llm']>[]
-  prompt_comparison?: {
-    runs: { prompt: string; seeds: number[]; attempts: number; accepted: number; role_warnings: number; other_warnings: number }[]
-    criteria_met: boolean
-    protocol: string
-  } | null
+  prompt_comparison?: PromptComparison | null
+  prompt_comparisons?: PromptComparison[]
 }
 
 const key = {
@@ -293,4 +290,11 @@ export function useTriageImport() {
       if (apply) client.invalidateQueries({ queryKey: ['erp-audit'] })
     },
   })
+}
+
+export interface PromptComparison {
+  runs: { prompt: string; seeds: number[]; attempts: number; accepted: number; role_warnings: number; other_warnings: number }[]
+  criteria_met: boolean
+  protocol: string
+  lint_rule: 'window' | 'fixed'
 }

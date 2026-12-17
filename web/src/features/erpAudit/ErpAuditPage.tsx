@@ -981,21 +981,24 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
             hukuki doğruluk ayrıca uzman incelemesi ister.
           </p>
         ))}
-        {b.prompt_comparison && (
-          <p className="mt-3 text-xs text-muted">
-            <span className="font-semibold text-ink-2">İstem karşılaştırması ({b.prompt_comparison.runs[0].seeds.join(', ')}, önceden kayıtlı):</span>{' '}
-            {b.prompt_comparison.runs
+        {(b.prompt_comparisons ?? (b.prompt_comparison ? [b.prompt_comparison] : [])).map((c) => (
+          <p key={c.protocol} className="mt-3 text-xs text-muted">
+            <span className="font-semibold text-ink-2">
+              İstem karşılaştırması ({c.runs[0].seeds.join(', ')}, önceden kayıtlı
+              {c.lint_rule === 'window' ? ', eski rol kontrolüyle' : ', düzeltilmiş rol kontrolüyle'}):
+            </span>{' '}
+            {c.runs
               .map(
                 (r) =>
                   `${r.prompt === 'v3' ? 'V3' : 'V3 + taraf rolleri'}: ${r.accepted}/${r.attempts} geçti, ${r.role_warnings} rol uyarısı, ${r.other_warnings} diğer uyarı`,
               )
               .join(' · ')}
             .{' '}
-            {b.prompt_comparison.criteria_met
-              ? 'Önceden yazılan ölçütler tuttu; ekran taraf rolleri paragraflı istemi kullanır.'
-              : 'Önceden yazılan ölçütler tutmadı; ekran V3 istemiyle kalır.'}
+            {c.criteria_met ? 'Önceden yazılan ölçütler tuttu.' : 'Önceden yazılan ölçütler tutmadı.'}
+            {c.lint_rule === 'window' &&
+              ' Okumada V3 + taraf rolleri istemindeki 38 uyarının hepsi eski kontrolün yanlış alarmıydı; gerçek rol hatası V3’te 12, yeni istemde 0.'}
           </p>
-        )}
+        ))}
         <Disclaimer className="mt-3">
           Defterler ve etiketler geliştirici üretecinden gelir (sentetik kamu hastanesi, 2025); kurum verisi veya uzman etiketi değildir. Kural
           türlerinin yüksek isabeti kuralın doğru kodlandığını gösterir. Ocak 2025 alımları için 2024 22/d limiti, resmî KİK karşılaştırma tablosundan

@@ -195,20 +195,22 @@ def test_api_sample_run_detail_and_explain_without_model(tmp_path):
     assert attempt['status'] == 'provider_unavailable' and attempt['output'] is None
     assert client.get(f'/api/erp-audit/runs/{rid}/alerts/{aid}').json()['explanation']['status'] == 'provider_unavailable'
     # An accepted draft that calls the supplier "the buyer" is kept but carries a text warning.
-    import procurement_rag.rationales_v3 as v3
-    original = v3.generate
+    from erp_audit import rationale
+    original = rationale.generate
     supplier = alert['supplier_id']
 
-    def fake(result, fid, client_factory, profile, corpus):
+    def fake(result, fid, client_factory, *, corpus, prompt):
+        assert prompt == rationale.DEFAULT_PROMPT
         return {'finding_id': fid, 'packet_sha256': 'p', 'request_sha256': 'r', 'generated_at': 'now',
                 'status': 'llm_draft', 'failure_code': None, 'attempts': 1, 'model_identity': None,
                 'reply_sha256': 'x', 'raw_reply': None,
                 'output': {'case_summary': f'Aynı alıcı ({supplier}) iki kayıt.', 'connections': [], 'question_ids': []}}
-    v3.generate = fake
+    rationale.generate = fake
     try:
         drafted = svc.explain(manager, run, alert, Offline)
     finally:
-        v3.generate = original
+        rationale.generate = original
+    assert drafted['prompt'] == rationale.DEFAULT_PROMPT
     assert drafted['status'] == 'llm_draft' and [w['code'] for w in drafted['lint']] == ['supplier_called_buyer']
     listed = next(a for a in client.get(f'/api/erp-audit/runs/{rid}').json()['alerts'] if a['id'] == aid)
     assert listed['lint'] == 1
@@ -565,9 +567,16 @@ def test_prompt_comparison_follows_preregistered_rule(tmp_path):
     from erp_audit import rationale
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    cmp = body['prompt_comparison']
+    cmp = next(c for c in body['prompt_comparisons'] if c['protocol'] == 'llm_prompt_protocol.md')
+    assert cmp['lint_rule'] == 'window'
     assert [(r['prompt'], r['accepted'], r['role_warnings']) for r in cmp['runs']] == [('v3', 101, 12), ('erp_roles_1', 98, 38)]
-    assert cmp['criteria_met'] is False and rationale.DEFAULT_PROMPT == 'v3'  # rule not met: default unchanged
+    assert cmp['criteria_met'] is False  # first comparison: rule not met
+    second = next(c for c in body['prompt_comparisons'] if c['protocol'] == 'llm_prompt_protocol_2.md')
+    assert body['prompt_comparisons'][0] is not None and body['prompt_comparisons'][0]['protocol'] == 'llm_prompt_protocol_2.md'
+    assert [(r['prompt'], r['accepted'], r['role_warnings'], r['other_warnings']) for r in second['runs']] == [
+        ('v3', 99, 8, 0), ('erp_roles_1', 96, 0, 0)]
+    assert second['criteria_met'] is True and second['lint_rule'] == 'fixed'
+    assert rationale.DEFAULT_PROMPT == 'erp_roles_1'  # the second protocol's rule decided the default
 
 
 @pytest.mark.parametrize('text, flagged', [

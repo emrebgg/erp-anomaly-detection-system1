@@ -57,3 +57,22 @@ python -m erp_audit.llm_eval --seeds 945 946 947 948 --per 4 --prompt erp_roles_
 Üçü de tutarsa `DEFAULT_PROMPT` `erp_roles_1` olur; tutmazsa `v3` kalır. Her rol uyarısı koşudan sonra elle
 okunur ve doğru/yanlış alarm olarak raporlanır, ama bu okuma kararı değiştirmez. Kural, paragraf, seçim ve
 `prose_lint` koşudan sonra değiştirilmez.
+
+## Sonuç (koşudan sonra eklendi; yukarıdaki metin değiştirilmedi)
+
+| İstem | Deneme | V3'ten geçen | Rol uyarısı | Diğer uyarı | Okumada gerçek rol hatası |
+|---|---:|---:|---:|---:|---:|
+| `v3` | 108 | 99 | 8 | 0 | 8 |
+| `erp_roles_1` | 108 | 96 | 0 | 0 | 0 |
+
+**Karar: ölçütler tuttu.** Birincil ölçütte 8 > 0. Koruma ölçütü tuttu (96 ≥ 99 − 3, tam sınırda). Diğer uyarı
+0 ≤ 0. `DEFAULT_PROMPT` artık `erp_roles_1`.
+
+- **Okuma:** `v3`'teki 8 uyarının 8'i gerçek hata: "Aynı alıcı (TED-…)", hepsi bölünmüş alım. Kaba rol deseni
+  taraması da aynı 8'i buluyor; `erp_roles_1`'de 0.
+- **Bedel:** `erp_roles_1`'de 5 `prose_text` reddi var: 4 benzer numaralı mükerrer, 1 bölünmüş alım. `v3`'te bu
+  ret hiç yok. Sıcaklık 0 ve sabit tohumla biri (945/E00004) yeniden üretildi; bu ölçüme eklenmedi. Nedeni şu:
+  model iki tarafı da adlandırdığı için olgu özeti şemanın 500 karakter sınırına çarpıyor, cümle ortasında
+  kesiliyor ve nokta ile bitmediği için reddediliyor. Geçen taslak sayısındaki 3'lük düşüşü bu açıklıyor.
+- **Sonraki istem için:** kısa özet istemek bu kaybı giderebilir. Denenirse yine yeni defterlerde, yeni bir
+  protokolle ölçülmeli.

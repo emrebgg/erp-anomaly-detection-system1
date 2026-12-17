@@ -19,15 +19,28 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
 LLM_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
 LLM_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales_v4.json'
-PROMPT_RUNS = (('v3', ROOT / 'docs/benchmarks/erp_audit_v1/llm_prompt_v3_941.json'),
-               ('erp_roles_1', ROOT / 'docs/benchmarks/erp_audit_v1/llm_prompt_roles_941.json'))
+_B = ROOT / 'docs/benchmarks/erp_audit_v1'
+# Pre-registered prompt comparisons, newest first: (protocol, lint note, v3 file, erp_roles_1 file).
+PROMPT_COMPARISONS = (
+    ('llm_prompt_protocol_2.md', 'fixed', _B / 'llm_prompt_v3_945.json', _B / 'llm_prompt_roles_945.json'),
+    ('llm_prompt_protocol.md', 'window', _B / 'llm_prompt_v3_941.json', _B / 'llm_prompt_roles_941.json'),
+)
 ROLE_CODES = ('supplier_called_buyer', 'buyer_called_supplier')
 
 
-def prompt_comparison():
-    """Pre-registered v3 vs erp_roles_1 comparison on ledgers 941-944 (llm_prompt_protocol.md)."""
+def prompt_comparisons():
+    out = []
+    for protocol, lint_rule, base, roles in PROMPT_COMPARISONS:
+        found = prompt_comparison(protocol, lint_rule, base, roles)
+        if found:
+            out.append(found)
+    return out
+
+
+def prompt_comparison(protocol, lint_rule, base_path, roles_path):
+    """One pre-registered v3 vs erp_roles_1 comparison; the decision rule is the protocol's."""
     rows = []
-    for name, path in PROMPT_RUNS:
+    for name, path in (('v3', base_path), ('erp_roles_1', roles_path)):
         try:
             llm = json.loads(path.read_text(encoding='utf-8'))
         except (OSError, ValueError):
@@ -40,7 +53,7 @@ def prompt_comparison():
     base, roles = rows
     rows_ok = (roles['role_warnings'] < base['role_warnings'] and roles['accepted'] >= base['accepted'] - 3
                and roles['other_warnings'] <= base['other_warnings'])
-    return {'runs': rows, 'criteria_met': rows_ok, 'protocol': 'llm_prompt_protocol.md'}
+    return {'runs': rows, 'criteria_met': rows_ok, 'protocol': protocol, 'lint_rule': lint_rule}
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 
@@ -97,7 +110,8 @@ def register(app, model_lock, client_factory, storage=None):
                 continue
             body['llm_runs'].append(row)
         body['llm'] = body['llm_runs'][0] if body['llm_runs'] else None
-        body['prompt_comparison'] = prompt_comparison()
+        body['prompt_comparisons'] = prompt_comparisons()
+        body['prompt_comparison'] = body['prompt_comparisons'][0] if body['prompt_comparisons'] else None
         return body
 
     @router.get('/sample.json')
