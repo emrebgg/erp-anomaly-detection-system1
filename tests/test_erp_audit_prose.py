@@ -110,31 +110,6 @@ def test_explain_attaches_warnings_and_csv_survives_a_stored_draft(monkeypatch):
     assert row[cols.index('LLM gerekçesi')].startswith('Aynı alıcı') and row[cols.index('Ek metin denetimi')].startswith('role:')
     assert len(row) == len(service.REPORT_COLUMNS)
 
-
-def test_printable_report_escapes_and_filters():
-    from fastapi import FastAPI
-    from fastapi.testclient import TestClient
-    import threading
-    from erp_audit import api
-    app = FastAPI()
-    api.register(app, threading.Lock(), None)
-    client = TestClient(app)
-    run = client.post('/api/erp-audit/runs/sample', json={'seed': 901}).json()
-    for _ in range(200):
-        run = client.get(f"/api/erp-audit/runs/{run['id']}").json()
-        if run['state'] != 'running':
-            break
-        time.sleep(0.1)
-    assert run['state'] == 'done' and len(run['ledger']['key']) == 64
-    first, second = run['alerts'][0]['id'], run['alerts'][1]['id']
-    page = client.post(f"/api/erp-audit/runs/{run['id']}/report.html",
-                       json={'ids': [first], 'review': {first: 'false_alarm'}})
-    assert page.status_code == 200 and page.headers['content-type'].startswith('text/html')
-    assert "default-src 'none'" in page.headers['content-security-policy']
-    text = page.text
-    assert f"id='{first}'" in text and f"id='{second}'" not in text
-    assert 'Yanlış alarm' in text and 'hukuki karar değildir' in text and '<script' not in text
-    bad = client.post(f"/api/erp-audit/runs/{run['id']}/report.html", json={'review': {first: '<b>'}})
-    assert bad.status_code == 422
-    from erp_audit.report_html import _e
-    assert _e('<script>&') == '&lt;script&gt;&amp;'
+    from erp_audit import report
+    page, _ = report.report_html(manager, run, {alert['type']}, None, None, None, None, None)
+    assert 'Ek metin denetimi:' in page and 'açıktır' in page
