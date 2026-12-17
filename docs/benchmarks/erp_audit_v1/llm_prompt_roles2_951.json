@@ -1,0 +1,4274 @@
+{
+  "seeds": [
+    951,
+    952,
+    953,
+    954
+  ],
+  "per_group": 4,
+  "selection": "first alerts by id per type, fixed before generation",
+  "validator": "procurement_rag.rationales_v3 (unchanged)",
+  "prompt": "erp_roles_2",
+  "legal_validation": false,
+  "groups": {
+    "duplicate_invoice:near_duplicate_model": {
+      "attempts": 16,
+      "accepted": 12,
+      "failures": {
+        "provider_unavailable": 4
+      }
+    },
+    "duplicate_invoice:exact_number": {
+      "attempts": 16,
+      "accepted": 12,
+      "failures": {
+        "provider_unavailable": 4
+      }
+    },
+    "overpayment": {
+      "attempts": 16,
+      "accepted": 12,
+      "failures": {
+        "provider_unavailable": 4
+      }
+    },
+    "payment_before_acceptance": {
+      "attempts": 16,
+      "accepted": 14,
+      "failures": {
+        "provider_unavailable": 1,
+        "provider_error": 1
+      }
+    },
+    "split_purchase": {
+      "attempts": 16,
+      "accepted": 13,
+      "failures": {
+        "prose_number": 3
+      }
+    },
+    "limit_22d": {
+      "attempts": 12,
+      "accepted": 12,
+      "failures": {}
+    },
+    "missing_documents": {
+      "attempts": 16,
+      "accepted": 16,
+      "failures": {}
+    },
+    "research_before_approval": {
+      "attempts": 16,
+      "accepted": 16,
+      "failures": {}
+    }
+  },
+  "attempts": 124,
+  "accepted": 107,
+  "types": [
+    "duplicate_invoice",
+    "overpayment",
+    "payment_before_acceptance",
+    "split_purchase",
+    "limit_22d",
+    "missing_documents",
+    "research_before_approval"
+  ],
+  "rows": [
+    {
+      "seed": 951,
+      "alert": "E00001",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 3.0,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00007",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00008",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00009",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00002",
+      "group": "duplicate_invoice:exact_number",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00003",
+      "group": "duplicate_invoice:exact_number",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00004",
+      "group": "duplicate_invoice:exact_number",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00005",
+      "group": "duplicate_invoice:exact_number",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00026",
+      "group": "overpayment",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00027",
+      "group": "overpayment",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00028",
+      "group": "overpayment",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00029",
+      "group": "overpayment",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00040",
+      "group": "payment_before_acceptance",
+      "status": "provider_unavailable",
+      "failure_code": "provider_unavailable",
+      "seconds": 2.1,
+      "model": null,
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00041",
+      "group": "payment_before_acceptance",
+      "status": "rejected",
+      "failure_code": "provider_error",
+      "seconds": 97.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00042",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 63.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-08-03 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 3029159.58 TRY olarak gerçekleşmiştir. Kayıtlar ödeme tarihine kadar teslimin tamamlandığını kanıtlamamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur; teslimin gerçekleştiği somut belgelerle doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için işin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme öncesi kabul belgelerinin varlığı m.33 kapsamında incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00043",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-08-16 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 73540.02 TRY olarak gerçekleşmiştir. Kayıtlar ödeme tarihine kadar teslimatın onaylandığını doğrulamamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur; bu bağlamda teslimatın gerçekleştiğine dair somut belgeler incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin yapılabilmesi için mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme öncesi kabul belgelerinin varlığı bu madde kapsamında kontrol edilmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00055",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-951 idaresi tarafından IHT-01501 ihtiyacı için 3 adet 22/d alımı yapılmıştır. Alımlar arasındaki fark 3 gün olup toplam tutar 835493.56 TRY olarak hesaplanmıştır. Bu toplam tutar, kurum için belirlenen 622756.00 TRY standart limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; aynı ihtiyaca bağlı yakın tarihli alımların bölünme amacı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Tebliğ'inin 14. maddesi uyarınca ihale usulüyle temin edilmesi gereken ihtiyaçlar, parasal limitlerin altında kalacak şekilde adet veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00065",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-951 idaresi, IHT-01506 ihtiyacı için 2025-04-02 ile 2025-04-06 tarihleri arasında 3 adet 22/d alımı gerçekleştirmiştir. Bu alımların toplam tutarı 1145204.84 TRY olarak hesaplanmıştır. Toplam tutar, 800366.00 TRY olan standart limitin üzerindedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; bu bağlamda aynı ihtiyaca bağlı yakın tarihli alımların bölünme amacı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekir; bu durumda toplam tutarın standart limiti aşması incelenmelidir.",
+            "fact_ids": [
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00075",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-951 idaresi tarafından IHT-01504 ihtiyacı için 2025-07-11 ile 2025-07-13 tarihleri arasında 3 adet doğrudan temin alımı yapılmıştır. Bu alımların toplam tutarı 1062247.96 TRY olarak hesaplanmıştır. Toplam tutar, 800366.00 TRY olan standart 22/d limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun uyarınca alımların eşik değerlerin altında kalmak amacıyla parçalara bölünmesi yasaktır; bu bağlamda aynı ihtiyaç için yapılan yakın tarihli alımların bölünme amacı yönünden incelenmesi gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin altında kalacak şekilde adet veya gruplara bölünerek temin edilmesi yasaktır; bu nedenle toplam tutarın limit aşımı durumunda ihale usulü uygulanıp uygulanmadığı kontrol edilmelidir.",
+            "fact_ids": [
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00076",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-951 idaresi, IHT-01505 ihtiyacı için 2025-07-24 ile 2025-07-28 tarihleri arasında 3 adet doğrudan temin alımı gerçekleştirmiştir. Bu alımların toplam tutarı 1037552.68 TRY olarak hesaplanmıştır. Toplam tutar, 800366.00 TRY olan standart 22/d limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; bu bağlamda aynı ihtiyaç için yapılan yakın tarihli alımların bölünme amacı yönünden incelenmesi gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekir; bu durumda toplam tutarın standart limiti aşması ihale usulü zorunluluğunu doğurabilir.",
+            "fact_ids": [
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00092",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 1.051.172,35 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.051.172,35 TRY tutarın 800.366,00 TRY olan standart 22/d limitini aşması durumunda, ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımın bölünerek temin edilip edilemeyeceği incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, idarenin büyükşehir belediyesi mücavir alan sınırları içerisindeki konumu ve adına alım yapılan idare bilgisi, uygulanacak parasal limitin doğruluğunu teyit etmek için kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00093",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 1.151.625,12 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.151.625,12 TRY tutarın 800.366,00 TRY olan standart 22/d limitini aşması durumunda, ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alım yönteminin uygunluğu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, idarenin büyükşehir belediyesi mücavir alan sınırları içerisindeki konumu ve adına alım yapılan idare bilgileri, uygulanacak parasal limitin doğruluğunu teyit etmek için kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00094",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 852.114,08 TRY olarak kaydedilmiştir. İşlem tarihindeki standart 22/d parasal limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, idareye uygulanan standart limitin üzerinde görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 852.114,08 TRY tutarın 800.366,00 TRY olan standart limiti aşması durumunda, ihtiyacın ihale yoluyla temin edilmesi gerekliliği veya limit aşımının özel bir durumla gerekçelendirilip gerekçelendirilmediği incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14",
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00096",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-22 tarihli O951-000546 numaralı alım kaydında belgelerin tam olduğu beyan edilmiştir. Ancak kayıt üzerinde piyasa fiyat araştırması ve dayanak belgelerine ilişkin bir referans bulunmamaktadır. Bu durum, zorunlu belgelerin eksikliğine dair bir gözlemi açıklamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca onay belgesine piyasa fiyat araştırması ve dayanak belgelerinin eklenmesi zorunludur; bu bağlamda kayıt üzerindeki referans eksikliği mevzuat uyumu açısından incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00100",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-24 tarihli O951-001084 numaralı alım işleminde, dosyanın tam olduğu beyan edilmesine rağmen piyasa fiyat araştırması ve dayanak belgeleri eksiktir. Kayıtlarda market_research_reference alanı boş görünmektedir. Bu durum, zorunlu onay ve araştırma belgelerinin eksikliğini göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesine piyasa fiyat araştırması ve dayanak belgelerinin eklenmesi zorunludur; ancak O951-001084 numaralı işlemde bu belgelerin referansı bulunmadığından, beyan edilen tamlık durumu ile mevzuat arasındaki uyumun incelenmesi gerekmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00103",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-12 tarihli O951-000643 numaralı alım kaydında belgelerin tam olduğu bildirilmiştir. Ancak kayıt üzerinde piyasa fiyat araştırması ve dayanak belgelerine ilişkin bir referans bulunmamaktadır. Bu durum, alım dosyasındaki zorunlu onay ve araştırma belgelerinin eksikliğini göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım için onay belgesinin düzenlenmesi ve piyasa fiyat araştırması belgelerinin onay belgesine eklenmesi zorunludur; kayıtta bu belgelerin referansının bulunmaması mevzuat uyumu açısından incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00104",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-16 tarihli O951-001503 numaralı alım işleminde, dosyanın tam olduğu bildirilmesine rağmen onay belgesi ve fiyat araştırması referansları eksiktir. İşlem 30498.00 TRY tutarındadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesi düzenlenmesi ve piyasa fiyat araştırması belgelerinin dayanaklarıyla birlikte onay belgesine eklenmesi zorunluluğu kapsamında, eksik referansların varlığı ve içeriği incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00130",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-01-07 olarak kaydedilmiştir. Onay tarihi ise 2025-01-14 olarak görünmektedir. Kayıtlar, piyasa fiyat araştırmasının onay tarihinden önce yapıldığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlardaki tarih sırası karşılaştırılmalıdır. Mevzuat, onay belgesinin piyasa fiyat araştırmasından önce düzenlenmesini öngörmektedir; ancak mevcut kayıtlarda araştırma tarihi onay tarihinden önce görünmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00133",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-02-01 olarak kaydedilmiştir. Onay tarihi ise 2025-02-08 olarak görünmektedir. Kayıtlar, piyasa fiyat araştırmasının onay tarihinden önce yapıldığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlardaki tarih sırası çelişebilir; asıl belgeler üzerinden işlem sırası ve zaman damgaları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00134",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-02-03 olarak kaydedilmiştir. Onay tarihi ise 2025-02-07 olarak görünmektedir. Belge tarih sırasının mevzuata uygunluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, mevzuat onay belgesinin düzenlenmesini takiben piyasa fiyat araştırmasının yapılmasını zorunlu kılmaktadır; ancak mevcut kayıtlarda piyasa fiyat araştırması tarihinin onay tarihinden önce olduğu gözlemlenmiş olup asıl belgelerle kronolojik uygunluk doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 951,
+      "alert": "E00136",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-03-05 olarak kaydedilmiştir. Onay tarihi ise 2025-03-07 olarak görünmektedir. Kayıtlar, piyasa fiyat araştırmasının onaydan önce yapıldığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlar arasındaki tarih sıralaması çelişebilir; asıl belgeler üzerinden işlem sırası doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00001",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. İlgili kayıtlar 2025-09-04 tarihinde SMC2025000002693 numaralı fatura için oluşturulmuştur. Her iki kayıt da 63020.73 TRY tutarındadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde yer alan seri, sıra numarası ve tarih gibi kimlik bilgilerinin doğruluğu bu madde kapsamında değerlendirilir. ERP sistemindeki mükerrer kayıtların aynı belgenin iki kez aktarımı mı yoksa farklı belgeler mi olduğu asıl fatura ile incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00015",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-952 idaresi ile TED-0114 tedarikçisi arasındaki işlemlerde DUR2025000004807 numaralı fatura iki kez kaydedilmiştir. Kayıtlar 2025-09-02 ve 2025-09-09 tarihlerinde 3580.39 TRY tutarıyla görülmektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğu bu madde kapsamında değerlendirilir. Mevcut durumda aynı fatura numarasının mükerrer görünmesi, bu hükmün ihlali değil, asıl belgenin sisteme iki kez aktarılıp aktarılmadığının kontrol edilmesi gereken bir durumdur.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00021",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-952 idaresi için TED-0051 tedarikçisinden alınan KPH2025000004703 numaralı fatura, 2025-10-10 ve 2025-10-16 tarihlerinde iki kez kaydedilmiştir. Her iki kayıt için de 21385.87 TRY tutarı beyan edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğu bu madde kapsamında değerlendirilir. Kayıtlardaki mükerrer fatura numarası, aynı belgenin sisteme iki kez aktarılması veya farklı belgelerin aynı numarayı taşıması durumlarını içerebilir; bu durumun mevzuata uygunluğu asıl belgelerle doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00024",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı taraf, yıl ve tam fatura numarasını taşıyan iki farklı ERP kaydı tespit edilmiştir. Kayıtlar 2025-03-13 ve 2025-03-15 tarihlerinde HASTANE-952 idaresi ve TED-0067 tedarikçisi arasında gerçekleşmiştir. M-004895 numaralı fatura kimliğine bağlı birden çok kayıt bulunmaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi temel bilgilerin doğruluğunu belirler. ERP sistemindeki mükerrer kayıtların aynı belgenin iki kez aktarımı mı yoksa farklı belgeler mi olduğu asıl fatura ile incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00002",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0007 tarafından düzenlenen iki fatura kaydının tutarları 87966.62 TRY olarak aynıdır. Fatura numaraları Z-002918 ve Z-020918 olarak benzerlik göstermekte ve tarihler 2 gün arayla kaydedilmiştir. Kayıtlar ortak sipariş O952-000007 ile ilişkilendirilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı birlikte değerlendirildiğinde aynı belgenin iki kez kaydedilmiş olabileceği olasılığını doğurmaktadır. Bu durumun asıl belge veya e-fatura kimliği (ETTN) üzerinden doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00003",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0087 tarafından HASTANE-952 idaresine iki farklı tarihte benzer numaralı faturalar kesilmiştir. Her iki kaydın tutarı 497514.88 TRY olup aynı sipariş numarasına (O952-001035) bağlıdır. Belge numaralarındaki yazım benzerliği ve tutar eşitliği, aynı belgenin mükerrer kaydedilmiş olabileceği olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası gibi unsurların belgeyi ayırt etmede temel kriter olduğunu belirtir. Mevcut durumda S-004175 ve S-/004175 numaralı kayıtların benzerliği, bu bilgilerin aynı belgeye mi yoksa farklı belgelere mi ait olduğunun asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanmasını gerektirir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; kayıtların aynı sipariş numarası ve tutar üzerinden eşleşmesi, mevzuatın öngördüğü fatura kimlik bilgilerinin doğruluğunu test etmeyi gerektirir. Hükmün bütün koşulları asıl belgelerle doğrulanırsa, iki kaydın aynı belgeyi temsil edip etmediği ve mükerrer ödeme riski somut belgeler üzerinden netleştirilmelidir.",
+            "fact_ids": [
+              "D5",
+              "D6"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00004",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0059 tarafından düzenlenen iki fatura kaydının belge numaraları FHU2025000001309 ve FHU20251309 olarak görülmektedir. Her iki kaydın tutarı 11430.91 TRY olup tarihleri birbirine yakındır. Bu benzerlikler aynı belgenin mükerrer kaydedilmiş olabileceği olasılığını ortaya çıkarmaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası gibi unsurların aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı ile birlikte değerlendirildiğinde, aynı belgenin iki kez aktarılıp aktarılmadığının asıl fatura veya e-fatura kimliği (ETTN) üzerinden doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00005",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0077 tarafından düzenlenen iki fatura kaydının tutarları 209348.82 TRY olarak aynıdır. Fatura numaraları KZN2025000000588 ve KZN2025000005088 olarak birbirine çok yakın yazılmıştır. Kayıtlar 12 gün arayla oluşturulmuş ve ortak sipariş O952-000885 ile ilişkilendirilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir; aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenmelidir.",
+            "fact_ids": [
+              "D1",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00026",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Fatura tutarı 45989.56 TRY iken ödemelerin toplamı 91979.12 TRY olarak hesaplanmıştır. Bu durum ödeme tutarlarının fatura karşılığını aşması riskini ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödemelerin toplamının fatura tutarını aşması m.71/2(a) kapsamında iş veya hizmet karşılığında belirlenen tutardan fazla ödeme yapılması ölçütüyle ilişkilidir. Hak sahibi doğrulaması ve avans/mahsup durumları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için ödeme emri belgesinin düzenlenmesi ve tutarın hak sahibine ödenmesi süreci, fatura tutarı ile banka ödemeleri arasındaki farkın gider belgeleri ve ödeme zinciri açısından incelenmesini gerektirir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00027",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Fatura tutarı 543677.14 TRY iken toplam ödeme 1087354.28 TRY olarak hesaplanmıştır. Bu durum ödeme aşamasındaki tutarsızlığı göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtımın doğrulanması ve m.71/1'deki kusur/ihmal unsurlarının incelenmesi gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için düzenlenen ödeme emri belgeleri ve hak sahibine yapılan ödeme zincirinin, fatura tutarı ile banka hareketleri arasındaki farkı açıklayıp açıklamadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00028",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Fatura tutarı 38448.95 TRY iken toplam ödeme 76897.90 TRY olarak hesaplanmıştır. Bu durum ödeme tutarlarındaki aşımı göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında değerlendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtımın doğrulanması gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için düzenlenen ödeme emri belgeleri ve hak sahibine yapılan ödeme zincirinin fatura tutarıyla uyumu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00029",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek ödemenin tutarı bağlı fatura tutarını aşıyor. Ödeme tutarı 687346.10 TRY, fatura tutarı 68734.61 TRY olarak kaydedilmiştir. Bu farkın kaynağı ve ödeme doğruluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ile banka ödemeleri arasındaki aşım m.71/2(a) ölçütüyle ilişkilidir. Aynı borç, gerçek banka hareketi ve avans/mahsup doğrulanmalı; ayrıca m.71/1 kusur, hukuka aykırılık, nedensellik ve kamu kaynağı kaybı koşulları aranmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile ayrı banka işlemlerinin toplamı arasındaki fark, gider belgeleri ve hak sahibine ödeme zincirinin incelenmesini gerektirir. Avans, mahsup ve diğer yükümlülüklere dağıtım sonucu değiştirebilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00039",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-02-07 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 120604.33 TRY olarak gerçekleşmiştir. Kayıtlar ödeme tarihine kadar teslimatın onaylandığını doğrulamamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur; bu bağlamda teslimatın gerçekleştiğine dair somut belgeler incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin yapılabilmesi için mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme öncesi kabul belgelerinin varlığı bu hükümle ilişkilidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00040",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-29 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 2559652.76 TRY olarak kaydedilmiştir. Kayıtlar ödeme tarihine kadar teslimatın tamamlandığını doğrulamayan bir durum göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur. Mevcut durumda ödeme tarihine kadar olumlu kabul kaydının bulunmaması bu bağlamda incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin yapılabilmesi için mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir. Ödeme tarihine kadar teslim ve kabul dayanağının eksikliği bu hükümle ilişkilidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00041",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-05-03 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 13030.03 TRY olarak gerçekleşmiştir. Kayıtlar ödeme tarihine kadar teslimatın onaylandığını doğrulamamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur; ancak ERP kaydının eksikliği tek başına teslimatın yapılmadığı anlamına gelmez.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için işin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadarki teslim ve kabul dayanağının varlığı bu kapsamda incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00042",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-05-22 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 2671175.39 TRY olarak gerçekleşmiştir. Kayıtlar ödeme tarihine kadar teslimin tamamlandığına dair bir kabul belgesi göstermemektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme karşılığında mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında değerlendirilir; ödeme tarihine kadar kabul kaydının bulunmaması bu bağlamda incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadarki teslim ve kabul dayanağı giderin gerçekleştirilmesi belgeleriyle ilişkilidir; ödeme öncesi kabul belgesinin varlığı m.33 kapsamında kontrol edilmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00060",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-952 idaresi tarafından IHT-01499 ihtiyacı için 2025-03-07 ile 2025-03-13 tarihleri arasında 4 adet 22/d alımı yapılmıştır. Bu alımların toplam tutarı 1143429.22 TRY olarak hesaplanmıştır. Toplam tutar, 800366.00 TRY olan standart limitin üzerindedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; ancak bu durumun bölünme amacı taşıyıp taşımadığı ve bağımsız ihtiyaç olup olmadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 22/d yöntemiyle yapılan alımlarda parasal limit aşılacağı tespit edilirse ihtiyacın ihale yoluyla temin edilmesi gerekir; alımların toplam tutarı 1143429.22 TRY ile 800366.00 TRY olan limiti aşmaktadır.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00061",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-952 idaresi tarafından IHT-01496 ihtiyacı için 2025-03-09 ve 2025-03-11 tarihlerinde iki ayrı 22/d alımı yapılmıştır. Toplam alım tutarı 1079629.77 TRY olarak hesaplanmıştır. Bu tutar, 800366.00 TRY olan standart limitin üzerindedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, aynı ihtiyaca bağlı yakın tarihli alımların eşik değer altında kalmak amacıyla bölünüp bölünmediği 4734 sayılı Kanun kapsamında incelenmelidir. Bu bağlamda, alımların bağımsız ihtiyaçlar kapsamında olup olmadığı ve bölünme amacının somut belgelerle doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımların bölünemezliği ilkesi değerlendirilmelidir. İlgili alımların toplam tutarının standart limiti aşması, ihale usulü zorunluluğunu tetikleyebilir.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00064",
+      "group": "split_purchase",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00066",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-952 idaresi tarafından IHT-01497 ihtiyacı için 2025-07-16 ve 2025-07-17 tarihlerinde iki ayrı 22/d alımı yapılmıştır. Toplam alım tutarı 992953.16 TRY olarak hesaplanmıştır. Bu tutar, idarenin 800366.00 TRY olan standart parasal limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, aynı ihtiyaca bağlı yakın tarihli alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünerek temin edilip edilmediği incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımların bölünme amacı değerlendirilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00077",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 901253.71 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 622756.00 TRY olarak belirlenmiştir. Alım tutarı, uygulanan parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen alım tutarının parasal limiti aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekir; ancak özel limit veya yanlış tutar beyanı bu durumu değiştirebilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00078",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 997.191,36 TRY olarak kaydedilmiştir. İşlem tarihindeki standart 22/d parasal limiti 800.366,00 TRY olarak belirlenmiştir. Alım tutarı, idareye uygulanan standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen alım tutarının standart 22/d parasal limitini aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alım yapılan idarenin konumuna göre limit belirlenmesi kuralları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14",
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00079",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 1.260.392,45 TRY olarak kaydedilmiştir. İşlem tarihindeki standart 22/d parasal limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, uygulanan standart limitin üzerinde kalmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.260.392,45 TRY tutarın 800.366,00 TRY olan standart limiti aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, idarenin büyükşehir belediyesi mücavir alan sınırları içerisindeki konumu ve adına alım yapılan idare bilgisi, uygulanacak parasal limitin doğruluğunu belirlemek için kontrol edilmelidir.",
+            "fact_ids": [
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00080",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-30 tarihli alım işleminde dosya tam olarak bildirilmiştir. Ancak piyasa fiyat araştırması ve dayanak belgeleri için bir referans bulunmamaktadır. Bu durum, zorunlu belgelerin eksikliğine dair bir gözlemdir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım için onay belgesine eklenmesi zorunlu olan piyasa fiyat araştırması ve dayanak belgelerinin varlığı, 2025-01-30 tarihli işlemde (F1) kontrol edilmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00083",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-26 tarihli O952-001505 numaralı alım işleminde dosya tam olarak bildirilmiştir. Ancak kayıtlar üzerinde zorunlu onay belgesi ve fiyat araştırması dayanakları için herhangi bir referans bulunmamaktadır. Bu durum, mevzuatta öngörülen belge tamlığı şartıyla çelişki oluşturmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım için onay belgesi düzenlenmesi ve harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması zorunludur. Mevcut kayıtta bu belgelerin dayanakları eksik görünmektedir ve bu durumun mevzuatla uyumu incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00084",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-09 tarihli alım işleminde dosyanın tam olduğu beyan edilmiştir. Ancak piyasa fiyat araştırması ve dayanak belgeleri için bir referans bulunmamaktadır. Bu durum, zorunlu belgelerin eksikliğine dair bir gözlemdir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca onay belgesine piyasa fiyat araştırması belgelerinin ve dayanaklarının eklenmesi zorunludur; bu bağlamda eksik referansın mevzuata uygunluğu incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00086",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-22 tarihli 52681.13 TRY tutarlı alım dosyasında belgelerin tam olduğu bildirilmiştir. Ancak dosyada zorunlu onay belgesi ve fiyat araştırması dayanakları eksiktir. Kayıtlarda onay referansı boş görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi ve harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması zorunludur. Mevcut kayıtta onay referansının bulunmaması, bu zorunlu belgelerin dayanaklarıyla birlikte onay belgesine eklenip eklenmediğinin incelenmesi gerektiğini göstermektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00114",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-01-04 olarak kaydedilmiştir. Onay tarihi ise 2025-01-05 olarak görünmektedir. Bu durum, onay belgesinin piyasa araştırmasından önce düzenlenmesi kuralıyla çelişmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması ve belgelerin onay belgesine eklenmesi zorunluluğu kapsamında, kayıtlı tarihlerin kronolojik sırası incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00115",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2024-12-28, onay tarihi ise 2024-12-31 olarak kaydedilmiştir. Kayıtlarda piyasa fiyat araştırmasının onaydan önce yapıldığı görülmektedir. Belge sırasının mevzuata uygunluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlardaki tarih sırası karşılaştırılmalıdır. Mevzuat, onay belgesinin ardından araştırmanın yapılmasını öngörmektedir; ancak mevcut kayıtlarda araştırma tarihi onay tarihinden önce görünmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00117",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-02-13, onay tarihi ise 2025-02-15 olarak kaydedilmiştir. Kayıtlarda piyasa fiyat araştırmasının onay tarihinden önce gerçekleştiği görülmektedir. Belge sırasının mevzuata uygunluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırmasının yapılması ve belgelerin onay belgesine eklenmesi zorunluluğu kapsamında, 2025-02-13 tarihli araştırma ile 2025-02-15 tarihli onay arasındaki kronolojik sıra ve dayanak belgelerin uygunluğu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 952,
+      "alert": "E00120",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-04-04 olarak kaydedilmiştir. Onay tarihi ise 2025-04-06 olarak görünmektedir. Bu durum, onay belgesinin piyasa araştırmasından önce düzenlenmesi zorunluluğu ile çelişebilir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırmasının yapılması ve belgelerin onay belgesine eklenmesi gerekliliği, kayıtlardaki 2025-04-04 piyasa araştırması tarihi ve 2025-04-06 onay tarihi arasındaki kronolojik sıra ile karşılaştırılmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00001",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0003 tarafından düzenlenen iki fatura kaydının tutarları 55077.12 TRY olarak aynıdır. Fatura numaraları APG2025000001701 ve APG2025000010701 olarak birbirine çok yakın yazılmıştır. Kayıtlar 2025-07-01 ve 2025-07-02 tarihlerinde, aynı sipariş numarası (O953-000003) üzerinden oluşturulmuştur.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı birlikte değerlendirildiğinde aynı belgenin iki kez kaydedilmiş olabileceği olasılığı üzerinde durulmaktadır. Bu durumun asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00003",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0013 tarafından düzenlenen iki fatura kaydının belge numaraları benzerdir. Kayıtlar 2025-03-01 ve 2025-03-03 tarihlerinde, 57520.44 TRY ve 69024.53 TRY tutarlarıyla O953-000013 sipariş numarası altında oluşturulmuştur. Tutar ve tarih yakınlığı, aynı belgenin mükerrer kaydedilmiş olabileceği olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki 2025/01758 ve 2025/01858 numaraları arasındaki yazım benzerliği ve tarih yakınlığı, bu bilgilerin aynı belgeyi tanımlayıp tanımlamadığının kontrol edilmesi gerektiğini gösterir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. İki kaydın ortak sipariş numarası (O953-000013) ve benzer tarihli olması, belgelerin özgünlüğünün asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanması gerekliliğini doğurur.",
+            "fact_ids": [
+              "D5"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00004",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi tarafından düzenlenen iki fatura kaydının belge numaraları benzerdir. Her iki kayıt da 35618.75 TRY tutarında olup 2025-11-03 ve 2025-11-04 tarihlerinde düzenlenmiştir. Kayıtlar aynı sipariş numarasıyla ilişkilendirilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı birlikte değerlendirildiğinde aynı belgenin iki kez kaydedilmiş olabileceği olasılığını ortaya koymaktadır. Bu durumun asıl belge veya e-fatura kimliği (ETTN) ile doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00006",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi tarafından düzenlenen iki fatura kaydının tutarları 1763169.59 TRY olarak aynıdır. Fatura numaraları LEH2025000004678 ve LEH2025000004677 olarak birbirine çok yakın ve tarihler 4 gün aralıktır. Bu durum aynı belgenin mükerrer kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası gibi unsurların aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Kayıtlardaki numaraların benzerliği ve tutarların aynı olması, bu unsurların tekerrür edip etmediğinin asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanmasını gerektirmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00002",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. İ953-000074 ve I953-002279 kayıtları MEE2025000000681 numaralı faturayı taşımaktadır. Her iki kayıt da 100461.72 TRY tutarındadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi temel unsurların varlığını düzenler. Mevcut durumda aynı fatura numarasının iki kez kaydedilmesi, bu hükmün ihlali değil, aynı belgenin sisteme mükerrer aktarımı veya farklı bir işlem süreci olabilir; asıl fatura ve aktarım günlüğü ile kontrol edilmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00005",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-953 idaresi ile TED-0034 tedarikçisi arasında JYN2025000001971 numaralı fatura için iki farklı kayıt bulunmaktadır. Kayıtlar 2025-11-29 ve 2025-12-03 tarihlerinde 503209.06 TRY tutarıyla görülmektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde yer alması gereken seri, sıra numarası ve taraf kimlikleri gibi ayırt edici bilgilerin varlığını düzenler. Mevcut durumda aynı fatura numarasının iki kez kaydedilmesi, bu hükmün ihlali değil, aynı belgenin sisteme mükerrer aktarımı veya farklı bir işlem süreci olabilir; bu durumun asıl fatura ve aktarım günlüğü ile doğrulanması gerekir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00016",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-953 idaresi ile TED-0118 tedarikçisi arasında KKP2025000001404 numaralı fatura için iki farklı kayıt bulunmaktadır. Kayıtlar 2025-08-15 ve 2025-08-19 tarihlerinde 1122881.31 TRY tutarıyla görülmektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğunu belirler. Mevcut durumda aynı fatura numarasının mükerrer görünmesi, bu hüküm kapsamında belgenin kimlik bilgilerinin doğruluğu ile ilişkilendirilir; ancak bu durumun tek bir belgenin iki kez aktarımı mı yoksa farklı belgeler mi olduğu asıl fatura ile doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00021",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-953 idaresi için TED-0120 tedarikçisinden alınan TZC2025000001796 numaralı fatura iki kez kaydedilmiştir. Kayıtlar 2025-03-31 ve 2025-04-01 tarihlerinde farklı tutarlarla görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde yer alan seri, sıra numarası ve taraf kimlikleri belgenin ayırt edici unsurlarıdır. ERP sistemindeki mükerrer kayıt, aynı belgenin iki kez aktarılması veya farklı belgelerin aynı numarayı taşıması durumlarını içerebilir; bu nedenle asıl fatura ile karşılaştırma yapılması gerekmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00024",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Fatura tutarı 92516.79 TRY iken toplam ödeme 185033.58 TRY olarak hesaplanmıştır. Bu durum ödeme tutarı ve fatura tutarı arasındaki uyumsuzluğu göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında değerlendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım gibi alternatiflerin doğrulanması ve m.71/1'deki kusur/ihmal unsurlarının incelenmesi gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için düzenlenen ödeme emri belgeleri ve hak sahibine yapılan ödemelerin fatura tutarıyla uyumu m.33 kapsamında kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00025",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek ödemenin tutarı bağlı fatura tutarını aşıyor. Ödeme tutarı 21977.20 TRY, fatura tutarı 2197.72 TRY olarak kaydedilmiştir. Bu durum ödeme ve fatura tutarları arasındaki uyumsuzluğu göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, iş, mal veya hizmet karşılığı olarak belirlenen tutardan fazla ödeme yapılması m.71/2(a) kapsamında değerlendirilebilir; ödeme tutarı ile fatura tutarı arasındaki farkın kaynağı ve kamu kaynağı kaybı oluşup oluşmadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için ödeme emri belgesinin imzalanması ve tutarın hak sahibine ödenmesi gerekir; fatura tutarı ile banka ödemesi arasındaki farkın avans, mahsup veya diğer yükümlülüklere dağıtım kaynaklı olup olmadığı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00026",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek ödemenin tutarı 213626.00 TRY olarak kaydedilmiştir. Bağlı faturanın toplam tutarı ise 21362.60 TRY olarak görülmektedir. Ödeme tutarı, fatura tutarını aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ile banka ödemeleri arasındaki aşım m.71/2(a) ölçütüyle ilişkilidir; ancak aynı borç, gerçek banka hareketi ve avans/mahsup doğrulanmalı, ayrıca m.71/1 kusur, hukuka aykırılık, nedensellik ve kamu kaynağı kaybı koşulları aranmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile ayrı banka işlemlerinin toplamı arasındaki fark, gider belgeleri ve hak sahibine ödeme zincirinin incelenmesini gerektirir; avans, mahsup ve diğer yükümlülüklere dağıtım sonucu değiştirebilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00027",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek ödemenin tutarı bağlı fatura tutarını aşıyor. Ödeme tutarı 207690.30 TRY, fatura tutarı 20769.03 TRY olarak kaydedilmiştir. Bu durum ödeme ve fatura tutarları arasındaki uyumsuzluğu göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım durumları ve m.71/1 kapsamındaki kusur/ihmal unsurları ayrıca incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için mal veya hizmetin usulüne uygun alınması ve ödeme emri belgesinin hak sahibine ödenmesi gerekir; fatura ve banka işlemi arasındaki fark, ödeme zincirinin ve hak sahibi doğrulamalarının incelenmesini gerektirir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00037",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-04-05 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 606124.74 TRY olarak kaydedilmiştir. Kayıtlar ödeme tarihine kadar teslimatın tamamlandığını doğrulamayan bir durum göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme karşılığında mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında değerlendirilir; ancak ERP kabul kaydının eksikliği tek başına teslimatın yapılmadığını kanıtlamaz ve fiili teslimatın doğrulanması gerekir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadarki teslim ve kabul dayanağı giderin gerçekleştirilmesi belgeleriyle ilişkilidir; avans veya özel ödeme usulü gibi alternatifler doğrulanmadan belge yokluğu ihlal sayılmaz.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00038",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-05-16 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tarihi itibarıyla mal veya hizmetin teslim edildiğine dair bir kayıt gözlemlenmemiştir. Bu durum, ödemenin gerçekleştirme belgeleri ve kabul şartlarıyla uyumunu sorgulatmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca giderin yapılabilmesi için mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar teslim ve kabul dayanağının varlığı bu bağlamda incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı kapsamında değerlendirilebilir; ancak ERP kaydındaki eksiklik tek başına teslimin yapılmadığını kanıtlamaz ve avans veya özel ödeme usulleri ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00039",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-05-19 tarihindeki 97890.72 TRY tutarlı ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tarihi itibarıyla mal veya hizmetin teslim edildiğine dair bir kayıt gözlemlenmemiştir. Bu durum, ödemenin karşılıksız yapılıp yapılmadığının incelenmesini gerektirmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur; bu bağlamda teslimatın gerçekleşip gerçekleşmediği incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme öncesi kabul belgesinin durumu bu bağlamda değerlendirilmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00040",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-06-28 tarihinde HASTANE-953 tarafından TED-0053 tedarikçisine 3.841.112,38 TRY tutarında ödeme yapılmıştır. Tam olduğu bildirilen belgelerde ödeme tarihine kadar olumlu bir kabul kaydı bulunmamaktadır. Bu durum, ödemenin mal veya hizmet teslimi karşılığında yapılıp yapılmadığı hususunda inceleme gerektirmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen teslim edildiğinin ve kabul edildiğinin belgelenmesi m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritiktir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için işin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması m.33 kapsamında zorunludur.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00056",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-953 idaresi tarafından IHT-01469 ihtiyacı için 2025-04-02 ve 2025-04-04 tarihlerinde iki ayrı 22/d alımı yapılmıştır. Bu alımların toplam tutarı 801268.86 TRY olarak hesaplanmıştır. Toplam tutar, 800366.00 TRY olan standart limitin üzerindedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, aynı ihtiyaca bağlı yakın tarihli alımların eşik değer altında kalmak amacıyla bölünüp bölünmediği 4734 sayılı Kanun kapsamında incelenmelidir. Bu bağlamda, alımların bağımsız ihtiyaçlar kapsamında olup olmadığı ve bölünme amacının somut belgelerle doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekliliği, toplam tutarın standart limiti aşması durumuyla ilişkilidir. İhtiyacın bölünemezliği ilkesi ve bağımsız ihtiyaç gerekçeleri kontrol edilmelidir.",
+            "fact_ids": [
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00057",
+      "group": "split_purchase",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00058",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-953 idaresi tarafından IHT-01470 ihtiyacı için 2025-04-19 ve 2025-04-21 tarihlerinde iki ayrı 22/d alımı yapılmıştır. Alımların toplam tutarı 1025733.04 TRY olarak hesaplanmıştır. Bu toplam tutar, 800366.00 TRY olan standart 22/d limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, aynı ihtiyaca bağlı yakın tarihli alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünerek temin edilip edilmediği 4734 sayılı Kanun kapsamında incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımların bölünme usulü 14. madde kapsamında değerlendirilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00062",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-953 idaresi tarafından IHT-01465 ihtiyacı için 2025-07-07 ile 2025-07-13 tarihleri arasında 4 adet doğrudan temin alımı yapılmıştır. Bu alımların toplam tutarı 1029537.15 TRY olarak hesaplanmıştır. Toplam tutar, 800366.00 TRY olan standart 22/d limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alımların toplam tutarı 1029537.15 TRY olarak hesaplanmış olup, bu durum 800366.00 TRY olan standart limitin aşılması ve alımların parçalara bölünerek temin edilmesi riskini doğurmaktadır.",
+            "fact_ids": [
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, aynı ihtiyaç (IHT-01465) için kısa aralıklarla yapılan alımlar, eşik değerlerin altında kalmak amacıyla mal veya hizmet alımlarının kısımlara bölünmesi yasağı kapsamında değerlendirilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00081",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 1.076.666,47 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen alım tutarının standart 22/d limitini aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve idarenin konumuna göre belirlenen limitin uygunluğu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14",
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00082",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 1.122.118,19 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen alım tutarının standart 22/d limitini aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve idarenin büyükşehir sınırları içindeki konumu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, işlem tarihindeki standart limit aşımı durumunda doğrudan temin yönteminin uygunluğu ve limitin doğru hesaplanıp hesaplanmadığı kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00083",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 1.264.665,90 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen alım tutarının standart 22/d limitini aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alım yapılan idarenin konumuna göre belirlenen limitin uygunluğu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, işlem tarihindeki standart 22/d limitinin aşılıp aşılmadığı, idarenin büyükşehir mücavir alan sınırları içindeki konumu ve özel limitlerin varlığı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00085",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-02 tarihli O953-000228 numaralı alım kaydında dosya tamlığı beyan edilmiştir. Ancak kayıt üzerinde piyasa fiyat araştırması ve dayanak belgelerine ilişkin bir referans bulunmamaktadır. Bu durum, zorunlu belgelerin eksikliğine dair bir gözlemi açıklamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca onay belgesine piyasa fiyat araştırması belgelerinin ve dayanaklarının eklenmesi zorunludur; kayıtta bu belgelerin referansının bulunmaması mevzuat uyumu açısından incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00087",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-24 tarihli 65147.01 TRY tutarlı alım işleminde belgelerin tam olduğu bildirilmiştir. Ancak kayıtlarda zorunlu onay belgesi ve fiyat araştırması dayanakları için referans bulunmamaktadır. Bu durum, beyan edilen tamlık ile kayıtlı veriler arasında çelişki oluşturmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesi düzenlenmesi ve harcama yetkilisi tarafından piyasa fiyat araştırması yapılması zorunludur. Mevcut kayıtta bu belgelerin referansları eksik olduğundan, alım dosyasının tamlık beyanı ile mevzuatın aradığı somut belgelerin varlığı arasındaki ilişki doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00088",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-04-01 tarihli O953-000813 numaralı alım işleminde dosya tam olarak bildirilmiştir. Ancak alım dosyasında zorunlu onay veya fiyat araştırması belge referansı eksiktir. Bu durum mevzuatla uyum açısından incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesi düzenlenmesi ve piyasa fiyat araştırması belgelerinin dayanaklarıyla birlikte onay belgesine eklenmesi zorunluluğu, bildirilen alım dosyasındaki eksik referanslarla karşılaştırılmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00090",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-04-08 tarihli alım işleminde tam olduğu bildirilen dosyada zorunlu onay veya fiyat araştırması belge referansı bulunmamaktadır. Kayıtlarda onay referansı boş olarak görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesi düzenlenmesi ve piyasa fiyat araştırması belgelerinin dayanaklarıyla birlikte eklenmesi zorunluluğu ile mevcut alım dosyasındaki eksik referanslar arasındaki ilişki incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00116",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-01-03 olarak kaydedilmiştir. Onay tarihi ise 2025-01-09 olarak görünmektedir. Kayıtlar, piyasa fiyat araştırmasının onaydan önce yapıldığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması ve belgelerin onay belgesine eklenmesi zorunluluğu kapsamında, işlem tarihlerinin kronolojik sırası incelenmelidir. Mevcut kayıtlarda piyasa fiyat araştırması tarihinin onay tarihinden önce olması, asıl belgelerle doğrulanması gereken usul sırasına ilişkin bir anomali teşkil edebilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00118",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-02-12, onay tarihi ise 2025-02-16 olarak kaydedilmiştir. Kayıtlarda piyasa fiyat araştırmasının onaydan önce yapıldığı görülmektedir. Belge sırasının mevzuata uygunluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlardaki tarih sırası karşılaştırılmalıdır. Mevzuat uyarınca onay belgesi düzenlendikten sonra araştırma yapılması gerektiğinden, 2025-02-12 tarihindeki araştırma ile 2025-02-16 tarihindeki onay arasındaki kronolojik ilişki asıl belgeler üzerinden doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00120",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-03-17 olarak kaydedilmiştir. Onay tarihi ise 2025-03-21 olarak görünmektedir. Kayıtlar, piyasa fiyat araştırmasının onay tarihinden önce yapıldığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlı tarihler arasındaki kronolojik uyum incelenmelidir. Mevzuat, onay sonrası araştırmayı şart koştuğu için 2025-03-17 tarihindeki araştırma ile 2025-03-21 tarihindeki onay arasındaki ilişki asıl belgelerle doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 953,
+      "alert": "E00122",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-03-31 olarak kaydedilmiştir. Onay tarihi ise 2025-04-05 olarak görünmektedir. Kayıtlar, piyasa fiyat araştırmasının onay tarihinden önce yapıldığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlardaki tarih sırası çelişebilir; asıl belgeler üzerinden işlem sırası doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00001",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-954 idaresi için KDL2025000003583 numaralı fatura, TED-0017 tedarikçisi tarafından iki farklı tarihte kaydedilmiştir. Her iki kayıt da 68510.14 TRY tutarındadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi temel unsurların varlığını düzenler. Mevcut durumda aynı fatura numarasının mükerrer görünmesi, bu hükmün ihlali değil, aynı belgenin sisteme iki kez aktarılmış olma ihtimali olarak değerlendirilmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00004",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-954 idaresi için MZJ2025000004082 numaralı fatura iki farklı tarihte ve küçük tutar farklarıyla kaydedilmiştir. Bu durumun tek bir belgenin mükerrer aktarımı mı yoksa ayrı belgeler mi olduğu netleştirilmelidir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde yer alması gereken seri, sıra numarası ve taraf kimlikleri gibi ayırt edici unsurların doğruluğu asıl belge ile teyit edilmelidir. Mevzuat, aynı belge numarasının sistemde bulunmasını doğrudan bir ihlal olarak tanımlamaz; bu nedenle kayıtların mükerrer ödeme mi yoksa teknik bir aktarım hatası mı olduğu asıl fatura ve aktarım günlüğü üzerinden incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00011",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı fatura numarasına (DHP2025000003413) sahip iki farklı ERP kaydı tespit edilmiştir. Kayıtlar 2025-04-19 ve 2025-04-26 tarihlerinde HASTANE-954 idaresi için oluşturulmuştur. Tutar ve tarih farklılıkları bulunmaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğu bu madde kapsamında değerlendirilir. Mevcut durumda aynı fatura numarasının mükerrer görünmesi, bu hükmün ihlali değil, asıl belgenin sisteme iki kez aktarılıp aktarılmadığının kontrol edilmesi gereken bir durumdur.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00017",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Aynı belge kimliğine bağlı birden çok ERP fatura kaydı tespit edilmiştir. HASTANE-954 idaresi için PEH2025000001991 numaralı fatura, TED-0031 tedarikçisi tarafından iki farklı tarihte kaydedilmiştir. Kayıtlar 2025-07-24 ve 2025-07-29 tarihlerinde 2818609.56 TRY tutarıyla görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğu bu madde kapsamında değerlendirilir. ERP sistemindeki mükerrer kayıt, aynı belgenin iki kez aktarılması veya farklı belgelerin aynı numarayı taşıması ihtimallerini barındırdığından, asıl fatura ile karşılaştırma gereklidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00002",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0005 tarafından HASTANE-954 idaresine düzenlenen iki fatura kaydı, 2025-10-05 tarihinde aynı tutar olan 63210.81 TRY olarak görülmektedir. Fatura numaraları AYG2025000005027 ve AYG2025000005127 olarak farklılık gösterse de benzerlik ve tarih yakınlığı dikkat çekmektedir. Her iki kayıt için de ödeme işlemleri tamamlanmıştır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; Fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki numaraların benzerliği ve tutarların aynı olması, aynı belgenin mükerrer kaydedilip kaydedilmediğinin asıl fatura veya e-fatura kimliği ile doğrulanmasını gerektirir.",
+            "fact_ids": [
+              "D1",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00003",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0015 tarafından düzenlenen iki fatura kaydının tutarları 69899.69 TRY olarak aynıdır. Fatura numaraları TAS2025000000652 ve TAS2025652 benzerlik göstermekte olup tarihler 1 gün aralıktır. Kayıtlar O954-000015 sipariş numarası ile ilişkilendirilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir; aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenmelidir.",
+            "fact_ids": [
+              "D1",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00005",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0001 tarafından idare HASTANE-954 adına düzenlenen iki fatura kaydı tespit edilmiştir. Her iki kaydın tutarı 113679.44 TRY olup tarihleri 2025-07-01 ve 2025-07-03 olarak görülmektedir. Belge numaraları benzerlik göstermekte ve aynı sipariş numarasıyla ilişkilendirilmektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki belge numaraları birebir aynı olmasa da yazım benzerliği, tutar ve tarih yakınlığı aynı belgenin iki kez aktarılmış olabileceği olasılığını doğurmaktadır. Bu durumun mevzuat ihlali olup olmadığı asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanmalıdır.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00006",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0075 tarafından düzenlenen iki fatura kaydının belge numaraları (MCZ2025000004802 ve MCZ2O25000004802) birbirine çok benzerdir. Her iki kaydın tutarı 2365.65 TRY olup tarihleri birbirine yakındır. Bu durum aynı belgenin mükerrer kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir. Aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenmelidir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir. Aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenmelidir.",
+            "fact_ids": [
+              "D5"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00028",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek ödemenin tutarı bağlı fatura tutarını aşıyor. Ödeme tutarı 338732.00 TRY, fatura tutarı 33873.20 TRY olarak kaydedilmiştir. Bu durum ödeme ve fatura tutarları arasındaki uyumsuzluğu göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ile banka ödemeleri arasındaki aşım m.71/2(a) ölçütüyle ilişkilidir; ancak aynı borç, gerçek banka hareketi ve avans/mahsup doğrulanmalı, ayrıca m.71/1 kusur, hukuka aykırılık, nedensellik ve kamu kaynağı kaybı koşulları aranmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile ayrı banka işlemlerinin toplamı arasındaki fark, gider belgeleri ve hak sahibine ödeme zincirinin incelenmesini gerektirir; avans, mahsup ve diğer yükümlülüklere dağıtım sonucu değiştirebilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00029",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Fatura tutarı 38741.05 TRY iken toplam ödeme 77482.10 TRY olarak hesaplanmıştır. Bu durum ödeme aşamasında bir tutarsızlık olduğunu göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında bir kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtımın varlığı ve kusur/ihmal gibi diğer hukuki koşulların somut delillerle doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için ödeme emri belgesinin düzenlenmesi ve tutarın hak sahibine ödenmesi süreci, fatura tutarı ile banka ödemeleri arasındaki farkın gider belgeleri ve ödeme zinciri açısından incelenmesini gerektirir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00030",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Fatura tutarı 2007346.99 TRY iken toplam ödeme 4014693.98 TRY olarak hesaplanmıştır. Bu durum ödeme tutarlarındaki aşımı göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım gibi durumların doğrulanması gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için düzenlenen ödeme emri belgeleri ve hak sahibine yapılan ödeme zincirinin fatura tutarıyla uyumu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00031",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Fatura tutarı 457668.99 TRY iken toplam ödeme 915337.98 TRY olarak hesaplanmıştır. Bu durum ödeme tutarı ve fatura uyumsuzluğu açısından incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tutarının mal veya hizmet karşılığı olarak belirlenen tutardan fazla olması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım durumları ve kusur/ihmal unsurları ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için düzenlenen ödeme emri belgesinin hak sahibine ödenmesi süreci ve fatura tutarı ile banka işlemleri arasındaki farkın gider belgeleriyle uyumu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00042",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-09 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 201471.52 TRY olarak gerçekleşmiştir. Kayıtlar ödeme tarihine kadar teslimatın onaylandığını doğrulamamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur; bu bağlamda teslimatın gerçekleştiği somut belgeler incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin yapılabilmesi için mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme öncesi kabul belgelerinin varlığı bu şartın doğrulanması için gereklidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00043",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-21 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 74980.19 TRY olarak gerçekleşmiştir. Kayıtlarda ödeme tarihine kadar teslimi teyit eden bir kabul belgesi gözlemlenmemiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir koşuldur; bu bağlamda teslimin gerçekleştiği somut belgeler incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin yapılabilmesi için mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme öncesi kabul belgelerinin varlığı bu şartın doğrulanması için gereklidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00044",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-21 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 8241.12 TRY olarak gerçekleşmiştir. Kayıtlarda ödeme tarihine kadar teslimi teyit eden bir kabul belgesi gözlemlenmemiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir unsurdur; bu bağlamda teslimin gerçekleştiği somut belgeler incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin yapılabilmesi için işin veya malın alındığının görevlendirilmiş kişilerce onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme öncesi kabul belgelerinin varlığı bu şartın doğrulanması için gereklidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00045",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-23 tarihli ödeme işlemi için tam olduğu bildirilen belgelerde olumlu kabul kaydı bulunmamaktadır. Ödeme tutarı 95845.88 TRY olarak gerçekleşmiştir. Kayıtlar ödeme tarihine kadar teslimatın onaylandığını doğrulamamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme karşılığında mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında değerlendirilir; ancak ERP kabul kaydının eksikliği tek başına teslimatın yapılmadığını kanıtlamaz ve fiili teslimatın doğrulanması gerekir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadarki teslim ve kabul dayanağı giderin gerçekleştirilmesi belgeleriyle ilişkilidir; avans veya özel ödeme usulü gibi alternatifler doğrulanmadan belge yokluğu ihlal sayılmaz.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00058",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-954 idaresi tarafından IHT-01500 ihtiyacı için 2025-01-14 ile 2025-01-16 tarihleri arasında 3 adet doğrudan temin alımı yapılmıştır. Bu alımların toplam tutarı 702582.70 TRY olup, 622756.00 TRY olan standart limiti aşmaktadır. Alımlar kısa aralıklarla gerçekleştirilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun uyarınca eşik değerlerin altında kalmak amacıyla mal veya hizmet alımları kısımlara bölünemez; bu bağlamda aynı ihtiyaca bağlı yakın tarihli alımların bölünme amacı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünmek suretiyle temin edilemeyecek ihtiyaçlar için ihale usulü uygulanmalıdır; bu bağlamda toplam tutarın limit aşımı ve bölünme durumu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00061",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-954 idaresi tarafından IHT-01501 ihtiyacı için 2025-03-03 ve 2025-03-05 tarihlerinde iki ayrı 22/d alımı yapılmıştır. Bu alımların toplam tutarı 1273752.22 TRY olarak hesaplanmıştır. Bu toplam, 800366.00 TRY olan standart limitin üzerindedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, aynı ihtiyacın ihale usulüyle temin edilmesi gerekirken parasal limit altında kalacak şekilde parçalara bölünerek temin edilmesi yasaktır.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-4734-5",
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, idarenin tabi olduğu parasal limitin aşılması durumunda alımın ihale yoluyla yapılması zorunludur.",
+            "fact_ids": [
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00070",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-954 idaresi tarafından IHT-01496 ihtiyacı için 2025-09-04 ile 2025-09-10 tarihleri arasında 4 adet 22/d alımı yapılmıştır. Bu alımların toplam tutarı 852333.35 TRY olarak hesaplanmıştır. Bu toplam, 800366.00 TRY olan standart limitin üzerindedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; aynı ihtiyaca bağlı yakın tarihli alımların bölünme amacı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 22/d yöntemiyle yapılan alımlarda piyasa araştırması sonucunda limitlerin aşılacağının tespit edilmesi halinde alımın ihale yoluyla temin edilmesi gerekir.",
+            "fact_ids": [
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00071",
+      "group": "split_purchase",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 4.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00079",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 891.205,26 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 891.205,26 TRY tutarındaki alım, 800.366,00 TRY olan standart 22/d limitini aşmaktadır. Bu durum, alımın doğrudan temin yöntemi yerine ihale usulüyle temin edilip edilmediğinin veya özel limitlerin uygulanıp uygulanmadığının incelenmesini gerektirmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının limit aşımı durumunda ihale usulüne geçilmesi ve parçalara bölünememesi gerekliliği, idarenin tabi olduğu parasal limitin doğruluğu ile ilişkilidir. İdarenin büyükşehir sınırları içindeki konumu ve adına alım yapılan kurumun niteliği bu sınırın belirlenmesinde kritiktir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00080",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 874.809,58 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800.366,00 TRY olarak belirlenmiştir. Kayıtlı tutar, standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 874.809,58 TRY tutarın 800.366,00 TRY olan standart 22/d limitini aşması durumunda, ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımın parçalara bölünerek temin edilip edilemeyeceği incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının standart limit üzerindeki konumu, idarenin büyükşehir belediyesi mücavir alan sınırları içerisindeki konumu ve adına alım yapılan idare kriterleri doğrultusunda mevzuata uygunluğu değerlendirilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00081",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Bildirilen KDV hariç alım tutarı 916390.84 TRY olarak kaydedilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d limiti 800366.00 TRY olarak belirlenmiştir. Kayıtlı tutar, uygulanan parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 916390.84 TRY tutarın 800366.00 TRY olan standart 22/d limitini aşması durumunda, ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımın bölünerek temin edilip edilemeyeceği incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, idarenin büyükşehir belediyesi mücavir alan sınırları içerisindeki konumu ve adına alım yapılan idare bilgileri, uygulanacak parasal limitin doğruluğunu teyit etmek için kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00084",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-10 tarihli O954-000670 numaralı alım işleminde dosya tam olarak bildirilmiştir. Ancak kayıtlar üzerinde zorunlu onay belgesi veya fiyat araştırması dayanağına dair bir referans bulunmamaktadır. Bu durum, mevzuatta öngörülen belge tamlığı şartıyla çelişki oluşturmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım dosyasında onay belgesi ve fiyat araştırması belgelerinin bulunması zorunludur; ancak mevcut kayıtta bu belgelerin dayanakları eksik görünmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00085",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-10 tarihli O954-001415 numaralı alım işleminde, dosyanın tam olduğu beyan edilmiştir. Ancak kayıtlar üzerinde zorunlu onay belgesi ve fiyat araştırması dayanakları için herhangi bir referans bulunmamaktadır. Bu durum, mevzuatta öngörülen belge tamlığı şartıyla çelişmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım için onay belgesi düzenlenmesi ve harcama yetkilisi tarafından piyasa fiyat araştırması yapılarak belgelerin onay belgesine eklenmesi zorunluluğu, kayıtlardaki eksik referanslarla karşılaştırılmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00086",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-25 tarihli O954-000180 numaralı alım işleminde dosya tam olarak bildirilmiştir. Ancak alım dosyasında zorunlu onay veya fiyat araştırması belge referansı eksiktir. Bu durum, mevzuatta öngörülen belge tamlığı şartıyla çelişmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım dosyasında onay belgesi ve fiyat araştırması belgelerinin dayanaklarıyla birlikte onay belgesine eklenmesi zorunluluğu incelenmelidir. Mevcut kayıtlarda bu belgelerin referanslarının eksikliği, mevzuatın öngördüğü usulün yerine getirilip getirilmediğinin kontrol edilmesini gerektirmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00087",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-18 tarihli alım işleminde dosya tamlığı beyan edilmiştir. Ancak kayıtlarda piyasa fiyat araştırması ve dayanak belgeleri için bir referans bulunmamaktadır. Bu durum, zorunlu belgelerin eksikliğine dair bir gözlemdir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesine piyasa fiyat araştırması belgelerinin ve dayanaklarının eklenmesi zorunluluğu ile kayıtlardaki eksik referans durumu karşılaştırılmalıdır. İlgili alım işleminin mevzuata uygunluğu için bu belgelerin varlığı ve içeriği incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00117",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2024-12-30, onay tarihi ise 2025-01-03 olarak kaydedilmiştir. Kayıtlarda piyasa fiyat araştırması tarihinin onay tarihinden önce göründüğü tespit edilmiştir. Belge sırasının mevzuata uygunluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlardaki tarih sırası karşılaştırılmalıdır. Mevzuat, onay belgesinin piyasa fiyat araştırmasından önce düzenlenmesini öngörmektedir; ancak mevcut kayıtlarda araştırma tarihinin onaydan önce olduğu görülmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00118",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-02-07 olarak kaydedilmiştir. Onay tarihi ise 2025-02-08 olarak görünmektedir. Belge tarih sırası mevzuatla uyumsuzluk gösterebilir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu kapsamında, 2025-02-07 tarihli araştırma ile 2025-02-08 tarihli onay arasındaki kronolojik sıra incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00119",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-02-27, onay tarihi ise 2025-03-03 olarak kaydedilmiştir. Kayıtlarda piyasa fiyat araştırmasının onay tarihinden önce gerçekleştiği görülmektedir. Belge sırasının mevzuata uygunluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırmasının yapılması ve belgelerin onay belgesine eklenmesi zorunluluğu kapsamında, 2025-02-27 tarihli piyasa fiyat araştırması ile 2025-03-03 tarihli onay arasındaki kronolojik sıra ve dayanak belgelerin uygunluğu incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 954,
+      "alert": "E00121",
+      "group": "research_before_approval",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "Piyasa fiyat araştırması tarihi 2025-02-26, onay tarihi ise 2025-02-27 olarak kaydedilmiştir. Kayıtlarda piyasa fiyat araştırmasının onaydan önce yapıldığı görülmektedir. Belge sırasının mevzuata uygunluğu incelenmelidir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, onay belgesinin düzenlenmesini takiben piyasa fiyat araştırması yapılması zorunluluğu ile kayıtlardaki tarih sırası karşılaştırılmalıdır. Mevzuat, onay sonrası araştırmayı şart koşarken, mevcut kayıtlarda araştırmanın onaydan bir gün önce yapıldığı gözlemlenmiştir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    }
+  ],
+  "lint": {
+    "drafts_with_warnings": 0,
+    "codes": {}
+  }
+}

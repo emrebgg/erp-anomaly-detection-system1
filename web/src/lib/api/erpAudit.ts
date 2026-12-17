@@ -295,8 +295,18 @@ export function useTriageImport() {
 }
 
 export interface PromptComparison {
-  runs: { prompt: string; seeds: number[]; attempts: number; accepted: number; role_warnings: number; other_warnings: number }[]
+  runs: {
+    prompt: string
+    seeds: number[]
+    attempts: number
+    accepted: number
+    role_warnings: number
+    other_warnings: number
+    prose_text?: number
+    provider_failures?: number
+  }[]
   criteria_met: boolean
   protocol: string
   lint_rule: 'window' | 'fixed'
+  confounded?: boolean
 }

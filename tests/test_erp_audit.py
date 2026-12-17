@@ -590,7 +590,6 @@ def test_prompt_comparison_follows_preregistered_rule(tmp_path):
     assert [(r['prompt'], r['accepted'], r['role_warnings']) for r in cmp['runs']] == [('v3', 101, 12), ('erp_roles_1', 98, 38)]
     assert cmp['criteria_met'] is False  # first comparison: rule not met
     second = next(c for c in body['prompt_comparisons'] if c['protocol'] == 'llm_prompt_protocol_2.md')
-    assert body['prompt_comparisons'][0] is not None and body['prompt_comparisons'][0]['protocol'] == 'llm_prompt_protocol_2.md'
     assert [(r['prompt'], r['accepted'], r['role_warnings'], r['other_warnings']) for r in second['runs']] == [
         ('v3', 99, 8, 0), ('erp_roles_1', 96, 0, 0)]
     assert second['criteria_met'] is True and second['lint_rule'] == 'fixed'
@@ -641,3 +640,28 @@ def test_short_summary_prompt_extends_the_role_prompt(ledger, matcher, corpus):
     short = rationale.request_body(context, 'erp_roles_2')
     assert short['messages'][0]['content'] == base['messages'][0]['content'] + '\n' + rationale.ROLE_NOTE + '\n' + rationale.SHORT_NOTE
     assert short['format'] == base['format'] and short['messages'][1] == base['messages'][1]
+
+
+def test_llm_eval_retries_only_unreached_model_and_stops_if_it_stays_down():
+    from erp_audit import llm_eval
+
+    replies = iter([{'status': 'provider_unavailable', 'failure_code': 'provider_unavailable'},
+                    {'status': 'rejected', 'failure_code': 'provider_error'},
+                    {'status': 'rejected', 'failure_code': 'prose_text'}])
+    attempt, retries = llm_eval.attempt_with_provider(lambda: next(replies), retries=5, sleep=lambda s: None)
+    assert (attempt['failure_code'], retries) == ('prose_text', 2)  # a model reply is kept, never retried
+    down = lambda: {'status': 'provider_unavailable', 'failure_code': 'provider_unavailable'}
+    with pytest.raises(llm_eval.ProviderDown):
+        llm_eval.attempt_with_provider(down, retries=2, sleep=lambda s: None)
+
+
+def test_comparison_3_is_confounded_and_left_the_default(tmp_path):
+    from procurement_desktop.app import create_app
+    from erp_audit import rationale
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    third = body['prompt_comparisons'][0]
+    assert third['protocol'] == 'llm_prompt_protocol_3.md' and third['criteria_met'] is False and third['confounded']
+    assert [(r['prompt'], r['accepted'], r['provider_failures'], r['prose_text']) for r in third['runs']] == [
+        ('erp_roles_1', 116, 0, 5), ('erp_roles_2', 107, 14, 0)]
+    assert rationale.DEFAULT_PROMPT == 'erp_roles_1'

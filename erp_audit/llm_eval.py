@@ -37,6 +37,30 @@ def pick(alerts, per):
     return groups
 
 
+PROVIDER_FAILURES = ('provider_unavailable', 'provider_error')
+PROVIDER_RETRIES = 5
+PROVIDER_WAIT = 20  # seconds; a cold local model can take a minute to load
+
+
+class ProviderDown(SystemExit):
+    pass
+
+
+def attempt_with_provider(call, retries=PROVIDER_RETRIES, wait=PROVIDER_WAIT, sleep=time.sleep):
+    """Retry only when the local model was not reached; a model reply is never retried.
+
+    If the model stays unreachable the batch stops instead of recording an infrastructure
+    failure as a prompt result (comparison 3 lost 14 drafts to a model still loading).
+    """
+    for n in range(retries + 1):
+        attempt = call()
+        if attempt.get('failure_code') not in PROVIDER_FAILURES and attempt['status'] != 'provider_unavailable':
+            return attempt, n
+        if n < retries:
+            sleep(wait)
+    raise ProviderDown('Local model unreachable; batch stopped, partial file must not be used for a decision.')
+
+
 def main(seeds, per, out=OUT, prompt='v3'):
     manager = Manager()
     rows = []
@@ -51,8 +75,8 @@ def main(seeds, per, out=OUT, prompt='v3'):
             for aid in ids:
                 alert = find_alert(run, aid)
                 started = time.time()
-                attempt = explain(manager, run, alert, _client(), prompt=prompt)
-                row = {'seed': seed, 'alert': aid, 'group': group, 'status': attempt['status'],
+                attempt, retries = attempt_with_provider(lambda: explain(manager, run, alert, _client(), prompt=prompt))
+                row = {'seed': seed, 'alert': aid, 'group': group, 'status': attempt['status'], 'provider_retries': retries,
                        'failure_code': attempt.get('failure_code'), 'seconds': round(time.time() - started, 1),
                        'model': (attempt.get('model_identity') or {}).get('model'),
                        'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],

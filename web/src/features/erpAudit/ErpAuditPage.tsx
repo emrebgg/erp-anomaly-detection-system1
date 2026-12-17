@@ -53,6 +53,12 @@ const TYPE_SHORT: Record<AuditType, string> = {
   research_before_approval: 'Belge sırası',
 }
 
+const PROMPT_LABEL: Record<string, string> = {
+  v3: 'V3',
+  erp_roles_1: 'V3 + taraf rolleri',
+  erp_roles_2: 'V3 + taraf rolleri + kısa özet',
+}
+
 const HELD_REASON: Partial<Record<AuditType, string>> = {
   split_purchase:
     'bölünme adayında aynı ihtiyacın toplamı işlem tarihindeki 22/d limitini aşmıyor ya da o tarih için doğrulanmış limit yok (motorda düşük öncelikli sinyal)',
@@ -490,7 +496,7 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
           )}
           <p className="text-xs text-muted">
             Denetimden geçti: şema, olgu/kaynak bağları, sayılar, koşullu dil, kesin hüküm yasağı · {e.model_identity?.model}
-            {e.prompt ? ` · istem ${e.prompt === 'v3' ? 'V3' : e.prompt === 'erp_roles_1' ? 'V3 + taraf rolleri' : e.prompt}` : ''}
+            {e.prompt ? ` · istem ${PROMPT_LABEL[e.prompt] ?? e.prompt}` : ''}
             {e.lint ? ` · ek metin kontrolü (taraf rolleri, çekincesiz ağır ifade, kayıt numaraları): ${e.lint.length ? `${e.lint.length} uyarı` : 'temiz'}` : ''}
           </p>
         </div>
@@ -1019,11 +1025,13 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
             {c.runs
               .map(
                 (r) =>
-                  `${r.prompt === 'v3' ? 'V3' : 'V3 + taraf rolleri'}: ${r.accepted}/${r.attempts} geçti, ${r.role_warnings} rol uyarısı, ${r.other_warnings} diğer uyarı`,
+                  `${PROMPT_LABEL[r.prompt] ?? r.prompt}: ${r.accepted}/${r.attempts} geçti, ${r.role_warnings} rol uyarısı, ${r.other_warnings} diğer uyarı`,
               )
               .join(' · ')}
             .{' '}
             {c.criteria_met ? 'Önceden yazılan ölçütler tuttu.' : 'Önceden yazılan ölçütler tutmadı.'}
+            {c.confounded &&
+              ` Sonuçsuz: ${c.runs.map((r) => r.provider_failures ?? 0).reduce((s, n) => s + n, 0)} deneme modele ulaşamadı (model yükleniyordu); fark istemden değil altyapıdan geliyor. Varsayılan istem değiştirilmedi.`}
             {c.lint_rule === 'window' &&
               ' Okumada V3 + taraf rolleri istemindeki 38 uyarının hepsi eski kontrolün yanlış alarmıydı; gerçek rol hatası V3’te 12, yeni istemde 0.'}
           </p>

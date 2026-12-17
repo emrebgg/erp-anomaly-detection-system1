@@ -47,3 +47,42 @@ python -m erp_audit.llm_eval --seeds 951 952 953 954 --per 4 --prompt erp_roles_
 
 Üçü de tutarsa `DEFAULT_PROMPT` `erp_roles_2` olur; tutmazsa `erp_roles_1` kalır. Her rol uyarısı ve her
 `prose_text` reddi raporlanır. Kural, paragraflar, seçim ve kontrol koşudan sonra değiştirilmez.
+
+## Sonuç (koşudan sonra eklendi; yukarıdaki metin değiştirilmedi)
+
+**Sonuçsuz. Kural gereği varsayılan `erp_roles_1` kaldı.**
+
+| İstem | Deneme | V3'ten geçen | Modele ulaşamayan | `prose_text` reddi | Rol uyarısı | Diğer uyarı | Ortalama / en uzun özet |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `erp_roles_1` | 124 | 116 | 0 | 5 | 0 | 0 | 295 / 500 karakter |
+| `erp_roles_2` | 124 | 107 | 14 | 0 | 0 | 0 | 244 / 339 karakter |
+
+**Ne oldu.**
+
+- `erp_roles_2` koşusu ilk denemede 60/124'te yarıda kaldı: çalışan oturum kapandı. Kısmi dosya silinmedi, depo
+  dışına taşındı ve koşu baştan tekrarlandı.
+- Tekrarın başında yerel model henüz yüklenmemişti. İlk 13 uyarı 2 saniyede "model yok"
+  (`provider_unavailable`) ile düştü, 14.'sü 97 saniyede zaman aşımına uğradı (`provider_error`). Sonra koşu
+  normal devam etti.
+- Birincil ölçüt bu yüzden tutmadı: 107, 116'dan fazla değil. Fark istemden değil altyapıdan geliyor. Kural, altyapı hatalarını
+  öngörmüyordu; sonradan hatalar çıkarılarak karar verilmedi.
+
+**Yalnız açıklama amaçlı (karar değil).**
+
+- Modele ulaşan 110 denemede `erp_roles_2`'nin 107'si geçti (%97,3); `erp_roles_1`'de 124'te 116 (%93,5).
+- `prose_text` reddi 5'ten 0'a indi; en uzun özet 500'den 339 karaktere düştü.
+- Bunlar kısa özet paragrafının amaçlandığı gibi çalıştığını düşündürüyor, ama önceden kayıtlı bir sonuç değil.
+
+**Belirlenimcilik bulgusu.**
+
+- Kısmi koşu ile tekrarın ilk 60 uyarısı karşılaştırıldı. Altyapı hatası olmayan 46 uyarının hepsinde kabul/ret
+  sonucu aynı çıktı, ama özet metinlerinin yalnız 14'ü birebir aynı.
+- Sıcaklık 0 ve sabit tohum, ayrı koşularda aynı metni garanti etmiyor; muhtemelen model yeniden yüklenirken
+  GPU hesaplamaları değişiyor.
+- Bu, önceki karşılaştırmaların da tek koşuluk ölçümler olduğu ve metin düzeyinde tekrarlanamayabileceği
+  anlamına gelir.
+
+**Düzeltme.** `llm_eval` artık modele ulaşılamayan bir denemeyi 20 saniye arayla en çok 5 kez yeniden dener.
+Modelin verdiği bir yanıt hiçbir zaman yeniden denenmez. Model yine yanıt vermezse toplu ölçüm durur ve yarım
+dosya karar için kullanılmaz (`attempt_with_provider`, test edildi). Kısa özet istemi yeniden denenecekse yeni
+bir protokolle, hiç kullanılmamış defterlerde (ör. 955–958) ölçülmeli; kurala altyapı hatası maddesi eklenmeli.
