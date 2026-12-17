@@ -478,3 +478,23 @@ def test_missing_documents_type_flags_complete_files_and_spares_incomplete_trans
     assert set(held) == decoys and set(held.values()) == {'not_confirmed'}
     alert = next(a for a in run['alerts'] if a['type'] == 'missing_documents')
     assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
+
+
+def test_v4_blind_run_matches_preregistration_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v4.json').read_text(encoding='utf-8'))
+    protocol = (benchmark.REPORT / 'fresh_blind_protocol_v4.md').read_text(encoding='utf-8')
+    assert report['seeds'] == list(benchmark.FRESH_V4) and report['protocol'] == 'fresh_blind_protocol_v4.md'
+    for name in ('synth.py', 'duplicates.py', 'detect.py'):
+        assert report['code_sha256'][name] in protocol
+        assert report['code_sha256'][name] == _blob_sha(report['frozen_commit'], f'erp_audit/{name}')
+    assert report['matcher']['model_sha256'] in protocol
+    assert report['per_type']['missing_documents']['fp'] == 0
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V4, matcher), report)
+
+
+def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
+    from procurement_desktop.app import create_app
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    assert [r['version'] for r in body['fresh_runs']] == ['v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V4) and 'missing_documents' in body['fresh']['per_type']

@@ -786,11 +786,15 @@ function Row({ label, r, note }: { label: string; r: Rates; note?: string }) {
   )
 }
 
-function FreshBlindCard({ f }: { f: NonNullable<Benchmark['fresh']> }) {
+function FreshBlindCard({ f, latest }: { f: NonNullable<Benchmark['fresh']>; latest: boolean }) {
   return (
     <Card>
       <CardHeader
-        title="Önceden kayıtlı kör test: 6 yeni hastane-yılı"
+        title={
+          latest
+            ? `Önceden kayıtlı kör test (${f.version}): 6 yeni hastane-yılı`
+            : `Önceki kör test (${f.version}): ${Object.keys(f.per_type).length} tür`
+        }
         description={`${int.format(f.invoices)} fatura · defterler ${f.seeds[0]}–${f.seeds[f.seeds.length - 1]} · tek koşu`}
         actions={<Badge tone="good">Kör</Badge>}
       />
@@ -1053,7 +1057,9 @@ export default function ErpAuditPage() {
           Örnek defter, 2025 yılı için 2.200'ü aşkın fatura ve ödeme içeren sentetik bir kamu hastanesidir; içine bilinen anomaliler yerleştirilmiştir.
         </Notice>
       )}
-      {bench.data?.fresh && <FreshBlindCard f={bench.data.fresh} />}
+      {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
+        <FreshBlindCard key={f.version} f={f} latest={i === 0} />
+      ))}
       {bench.data && <BenchmarkCard b={bench.data} />}
     </div>
   )

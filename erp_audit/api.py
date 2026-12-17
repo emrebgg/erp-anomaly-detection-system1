@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
 LLM_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
+FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 
 
 class SampleRun(BaseModel):
@@ -48,14 +49,18 @@ def register(app, model_lock, client_factory, storage=None):
             body['matcher'] = {k: report['matcher'][k] for k in ('threshold', 'threshold_rule', 'train_seeds', 'oof', 'oof_exact_rule_only')}
         except (OSError, ValueError, KeyError, TypeError):
             raise HTTPException(503, 'Kilitli test raporu okunamadı.') from None
-        body['fresh'] = None
-        try:  # pre-registered single blind run (python -m erp_audit.benchmark fresh)
-            fresh = json.loads(FRESH_REPORT.read_text(encoding='utf-8'))
-            body['fresh'] = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',
-                                                    'frozen_commit', 'generated_at', 'protocol')}
-            body['fresh']['invoices'] = sum(row['invoices'] for row in fresh['ledgers'])
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+        # Pre-registered single blind runs, newest first (python -m erp_audit.benchmark fresh / fresh-v4).
+        body['fresh_runs'] = []
+        for label, path in (('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
+            try:
+                fresh = json.loads(path.read_text(encoding='utf-8'))
+                row = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',
+                                             'frozen_commit', 'generated_at', 'protocol')}
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            row.update(version=label, invoices=sum(r['invoices'] for r in fresh['ledgers']))
+            body['fresh_runs'].append(row)
+        body['fresh'] = body['fresh_runs'][0] if body['fresh_runs'] else None
         body['llm'] = None
         try:  # optional: rationale batch (python -m erp_audit.llm_eval)
             llm = json.loads(LLM_REPORT.read_text(encoding='utf-8'))

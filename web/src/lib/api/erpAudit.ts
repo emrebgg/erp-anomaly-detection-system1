@@ -176,7 +176,9 @@ export interface Benchmark {
     generated_at: string
     protocol: string
     invoices: number
+    version: string
   } | null
+  fresh_runs?: NonNullable<Benchmark['fresh']>[]
   llm: {
     attempts: number
     accepted: number
