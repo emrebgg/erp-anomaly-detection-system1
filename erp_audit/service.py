@@ -91,7 +91,8 @@ LABEL_SHAPES = {'duplicate_pairs': (('first', 'invoices'), ('second', 'invoices'
                 'overpayment_invoices': (('invoice', 'invoices'),),
                 'early_payments': (('payment', 'payments'),),
                 'split_orders': (('orders', 'orders'),),
-                'limit_orders': (('order', 'orders'),)}
+                'limit_orders': (('order', 'orders'),),
+                'missing_documents': (('order', 'orders'),)}
 
 
 def _labels(labels, ledger):

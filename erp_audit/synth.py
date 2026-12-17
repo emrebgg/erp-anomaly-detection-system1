@@ -40,7 +40,7 @@ class _Builder:
         self.buyer = f'HASTANE-{seed}'
         self.orders, self.invoices, self.receipts, self.payments = [], [], [], []
         self.labels = {'duplicate_pairs': [], 'overpayment_invoices': [], 'early_payments': [],
-                       'split_orders': [], 'limit_orders': []}
+                       'split_orders': [], 'limit_orders': [], 'missing_documents': []}
         self.ids = {'O': 0, 'I': 0, 'R': 0, 'P': 0, 'N': 0, 'B': 0}
         self.suppliers = [self._supplier(k, 'service' if k < n_service else 'goods') for k in range(n_service + n_goods)]
 
@@ -361,6 +361,31 @@ class _Builder:
             self.labels['limit_orders'].append({'order': order['id']})
 
 
+    def documents(self, rate=0.012, decoy_rate=0.012):
+        """22/d files declared complete but lacking the approval or market-research reference.
+
+        Own random stream, drawn after everything else: the records and labels of
+        the other five anomaly types are byte-identical to generator v1. Decoys lack
+        a reference too but say the document transfer is incomplete, so a missing
+        reference there is not evidence of a missing document (the engine excludes them).
+        """
+        r = np.random.default_rng([self.seed, 22])
+        pool = [o for o in self.orders if o['method'] == 'direct_22d']
+        n, m = int(round(len(pool) * rate)), int(round(len(pool) * decoy_rate))
+        picked = r.choice(len(pool), size=min(len(pool), n + m), replace=False)
+        for k, index in enumerate(picked):
+            order = pool[int(index)]
+            kind = str(r.choice(['no_approval', 'no_market_research', 'both'], p=[0.4, 0.4, 0.2]))
+            if kind in ('no_approval', 'both'):
+                order['approval_reference'] = ''
+            if kind in ('no_market_research', 'both'):
+                order['market_research_reference'] = ''
+            if k < n:
+                self.labels['missing_documents'].append({'order': order['id'], 'kind': kind})
+            else:
+                order['procurement_documents_complete'] = False
+
+
 def context(origin='synthetic_demo'):
     return {'country': 'TR', 'institution_type': 'public_hospital', 'procurement_scope': 'included',
             'budget_scope': 'included', 'acceptance_scope': 'included',
@@ -379,8 +404,9 @@ def generate(seed):
     b.duplicates()
     b.overpayments()
     b.early_payments()
+    b.documents()
     key = lambda row: (row['date'], row['id'])
-    return {'version': 'erp_audit_synth_v1', 'seed': seed, 'synthetic': True,
+    return {'version': 'erp_audit_synth_v2', 'seed': seed, 'synthetic': True,
             'context': context(), 'receipts_complete': True, 'payments_complete': True,
             'orders': sorted(b.orders, key=key), 'invoices': sorted(b.invoices, key=key),
             'receipts': sorted(b.receipts, key=key), 'payments': sorted(b.payments, key=key),

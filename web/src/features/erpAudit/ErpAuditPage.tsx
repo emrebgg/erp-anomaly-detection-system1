@@ -24,13 +24,14 @@ import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
 
 const SEEDS = [901, 902, 903, 904, 905, 906]
-const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d']
+const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d', 'missing_documents']
 const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> = {
   duplicate_invoice: { label: 'Mükerrer fatura', hint: 'Aynı belge iki kez kaydedilmiş olabilir', tone: 'serious' },
   overpayment: { label: 'Fazla ödeme', hint: 'Ödenen toplam fatura tutarını aşıyor', tone: 'critical' },
   payment_before_acceptance: { label: 'Kabulden önce ödeme', hint: 'Kesin ödeme tarihinde kabul kaydı yok', tone: 'warning' },
   split_purchase: { label: 'Bölünmüş alım', hint: 'Aynı ihtiyaç 22/d limitinin altında parçalanmış', tone: 'warning' },
   limit_22d: { label: '22/d limit aşımı', hint: 'Tutar işlem tarihindeki limiti aşıyor', tone: 'warning' },
+  missing_documents: { label: 'Eksik 22/d belgesi', hint: 'Tam denilen dosyada onay veya fiyat araştırması yok', tone: 'info' },
 }
 const TYPE_SHORT: Record<AuditType, string> = {
   duplicate_invoice: 'Mükerrer',
@@ -38,6 +39,7 @@ const TYPE_SHORT: Record<AuditType, string> = {
   payment_before_acceptance: 'Kabulsüz ödeme',
   split_purchase: 'Bölünmüş',
   limit_22d: '22/d',
+  missing_documents: 'Belge',
 }
 
 type TriageKey = 'open' | TriageStatus
@@ -197,7 +199,7 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
           <Stat label="Süre" value={`${(run.seconds ?? 0).toLocaleString('tr-TR')} sn`} hint="Etiket yok; isabet ölçülmedi" />
         )}
       </Card>
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5" role="group" aria-label="Uyarı türüne göre süz">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6" role="group" aria-label="Uyarı türüne göre süz">
         {TYPES.map((t) => {
           const row = run.by_type?.[t]
           const active = filter === t
@@ -803,9 +805,10 @@ function FreshBlindCard({ f }: { f: NonNullable<Benchmark['fresh']> }) {
             </tr>
           </thead>
           <tbody>
-            {TYPES.map((t) => (
-              <Row key={t} label={TYPE_META[t].label} r={f.per_type[t]} />
-            ))}
+            {TYPES.map((t) => {
+              const r = f.per_type[t]
+              return r ? <Row key={t} label={TYPE_META[t].label} r={r} /> : null
+            })}
             <tr className="border-t-2 border-line font-semibold">
               <td className="py-1.5 pr-3 text-ink">Toplam</td>
               <td className="tnum py-1.5 pr-3">{p(f.overall.precision)}</td>
@@ -846,9 +849,10 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
             </tr>
           </thead>
           <tbody>
-            {TYPES.map((t) => (
-              <Row key={t} label={TYPE_META[t].label} r={b.per_type[t]} />
-            ))}
+            {TYPES.map((t) => {
+              const r = b.per_type[t]
+              return r ? <Row key={t} label={TYPE_META[t].label} r={r} /> : null
+            })}
             <tr className="border-t-2 border-line font-semibold">
               <td className="py-1.5 pr-3 text-ink">Toplam</td>
               <td className="tnum py-1.5 pr-3">{p(b.overall.precision)}</td>

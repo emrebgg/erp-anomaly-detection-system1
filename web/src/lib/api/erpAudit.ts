@@ -3,7 +3,13 @@ import { api } from './client'
 
 export const ERP_BASE = '/api/erp-audit'
 
-export type AuditType = 'duplicate_invoice' | 'overpayment' | 'payment_before_acceptance' | 'split_purchase' | 'limit_22d'
+export type AuditType =
+  | 'duplicate_invoice'
+  | 'overpayment'
+  | 'payment_before_acceptance'
+  | 'split_purchase'
+  | 'limit_22d'
+  | 'missing_documents'
 
 export interface Rates {
   tp: number
@@ -147,7 +153,7 @@ export interface AlertDetail {
 
 export interface Benchmark {
   seeds: number[]
-  per_type: Record<AuditType, Rates>
+  per_type: Partial<Record<AuditType, Rates>>
   overall: Rates
   duplicate_exact_rule_only: Rates
   split_engine_heuristic_only: Rates
@@ -163,7 +169,7 @@ export interface Benchmark {
   }
   fresh: {
     seeds: number[]
-    per_type: Record<AuditType, Rates>
+    per_type: Partial<Record<AuditType, Rates>>
     overall: Rates
     duplicate_exact_rule_only: Rates
     frozen_commit: string | null
