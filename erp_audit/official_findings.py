@@ -253,17 +253,21 @@ LAW_KEYS = (('5018', '5018'), ('4734', '4734'), ('4735', '4735'), ('213', '213')
 
 
 def prose_keys(output):
-    """Law:article pairs named in a draft's prose (surface pattern; same patterns as prose_audit)."""
+    """Law:article pairs named in a draft's prose (surface pattern; same patterns as prose_audit).
+
+    Each article goes to the nearest law number before it (else the first one after it)."""
     from .prose_audit import ARTICLE, LAW_NUMBER, _texts
     keys = set()
     for _, text in _texts(output or {}):
         if not isinstance(text, str):
             continue
-        laws = [m.group(1) for m in LAW_NUMBER.finditer(text)]
+        laws = [(m.start(), m.group(1)) for m in LAW_NUMBER.finditer(text)]
         for m in ARTICLE.finditer(text):
             art = m.group(1) or m.group(2)
-            if laws:
-                keys.add(f'{laws[-1]}:{int(art)}')
+            before = [n for pos, n in laws if pos < m.start()]
+            law = before[-1] if before else (laws[0][1] if laws else None)
+            if law:
+                keys.add(f'{law}:{int(art)}')
     return sorted(keys)
 
 
