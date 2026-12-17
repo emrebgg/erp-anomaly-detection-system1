@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, Download, FileSearch, Play, Search, Sparkles, Upload, X } from 'lucide-react'
+import { BookOpen, Download, FileSearch, Play, Printer, Search, Sparkles, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, CardHeader, Disclaimer, Input, NativeSelect, Notice, SectionTitle, Skeleton, Stat, Textarea } from '@/components/ui/primitives'
 import { errorMessage } from '@/lib/api/client'
@@ -896,6 +896,15 @@ export default function ErpAuditPage() {
     )
   }, [typed, status, supplier, query])
   const narrowed = status !== 'all' || !!supplier || !!query.trim()
+  const printNarrowed = !!filter || status !== 'all' || !!supplier
+  const printUrl = useMemo(() => {
+    const qs = new URLSearchParams()
+    if (filter) qs.append('type', filter)
+    if (status !== 'all') qs.append('status', status)
+    if (supplier) qs.append('supplier', supplier)
+    const s = qs.toString()
+    return `${ERP_BASE}/runs/${data?.id ?? ''}/report.html${s ? `?${s}` : ''}`
+  }, [filter, status, supplier, data?.id])
   // Selection follows the filter: an alert hidden by the filter is never shown.
   const selected = data?.state === 'done' ? (alerts.some((a) => a.id === picked) ? picked : (alerts[0]?.id ?? null)) : null
 
@@ -945,13 +954,24 @@ export default function ErpAuditPage() {
                 title={filter ? TYPE_META[filter].label : 'Bütün uyarılar'}
                 description={narrowed ? `${int.format(alerts.length)} / ${int.format(typed.length)} uyarı gösteriliyor` : 'Risk tutarına göre sıralı'}
                 actions={
-                  <a
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
-                    href={`${ERP_BASE}/runs/${data.id}/report.csv`}
-                    aria-label="Bütün uyarıları, kaynaklarını ve üretilen gerekçeleri CSV olarak indir"
-                  >
-                    <Download className="size-3.5" aria-hidden /> Rapor (CSV)
-                  </a>
+                  <span className="flex flex-wrap items-center gap-3">
+                    <a
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+                      href={printUrl}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`Yazdırılabilir denetim raporunu yeni sekmede aç${printNarrowed ? ' (geçerli tür, durum ve tedarikçi süzgeciyle)' : ''}`}
+                    >
+                      <Printer className="size-3.5" aria-hidden /> Yazdır
+                    </a>
+                    <a
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+                      href={`${ERP_BASE}/runs/${data.id}/report.csv`}
+                      aria-label="Bütün uyarıları, kaynaklarını ve üretilen gerekçeleri CSV olarak indir"
+                    >
+                      <Download className="size-3.5" aria-hidden /> CSV
+                    </a>
+                  </span>
                 }
               />
               <ListToolbar
