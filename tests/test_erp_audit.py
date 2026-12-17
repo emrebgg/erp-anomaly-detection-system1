@@ -478,3 +478,55 @@ def test_missing_documents_type_flags_complete_files_and_spares_incomplete_trans
     assert set(held) == decoys and set(held.values()) == {'not_confirmed'}
     alert = next(a for a in run['alerts'] if a['type'] == 'missing_documents')
     assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
+
+
+def test_v4_blind_run_matches_preregistration_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v4.json').read_text(encoding='utf-8'))
+    protocol = (benchmark.REPORT / 'fresh_blind_protocol_v4.md').read_text(encoding='utf-8')
+    assert report['seeds'] == list(benchmark.FRESH_V4) and report['protocol'] == 'fresh_blind_protocol_v4.md'
+    for name in ('synth.py', 'duplicates.py', 'detect.py'):
+        assert report['code_sha256'][name] in protocol
+        assert report['code_sha256'][name] == _blob_sha(report['frozen_commit'], f'erp_audit/{name}')
+    assert report['matcher']['model_sha256'] in protocol
+    assert report['per_type']['missing_documents']['fp'] == 0
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V4, matcher), report)
+
+
+def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
+    from procurement_desktop.app import create_app
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    assert [r['version'] for r in body['fresh_runs']] == ['v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V4) and 'missing_documents' in body['fresh']['per_type']
+
+
+def test_triage_backup_round_trip_never_overwrites(tmp_path):
+    from procurement_desktop.app import create_app
+
+    fp = 'a' * 64
+    source = TestClient(create_app(tmp_path / 's', folder=tmp_path / 's' / 'data'))
+    store = source.app.state.erp_audit.triage
+    store.set(fp, 'limit_22d:O1', 'escalated', 'kaynak not')
+    store.set(fp, 'overpayment:I2,P3', 'reviewed', '')
+    exported = source.get('/api/erp-audit/triage/export')
+    assert exported.status_code == 200 and 'attachment' in exported.headers['content-disposition']
+    raw = exported.content
+
+    target = TestClient(create_app(tmp_path / 't', folder=tmp_path / 't' / 'data'))
+    mine = target.app.state.erp_audit.triage
+    mine.set(fp, 'limit_22d:O1', 'false_alarm', 'hedefteki karar')  # differs: must survive
+    files = {'file': ('k.json', raw, 'application/json')}
+    preview = target.post('/api/erp-audit/triage/import', files=files).json()
+    assert preview == {'preview': {'new': 1, 'existing': 0, 'conflicts': 1, 'total': 2, 'ledgers': 1}, 'overwrites_existing': False}
+    assert mine.entries(fp).keys() == {'limit_22d:O1'}  # preview changes nothing
+    done = target.post('/api/erp-audit/triage/import', params={'apply': True}, files=files).json()['result']
+    assert done == {'added': 1, 'skipped_same': 0, 'kept_existing': 1, 'overwritten': 0}
+    after = mine.entries(fp)
+    assert after['limit_22d:O1']['note'] == 'hedefteki karar' and after['overpayment:I2,P3']['status'] == 'reviewed'
+    again = target.post('/api/erp-audit/triage/import', params={'apply': True}, files=files).json()['result']
+    assert again['added'] == 0 and again['skipped_same'] == 1
+    for bad in (b'', b'{"kind": "procurement_local_backup", "version": 1, "cases": []}', b'not json',
+                json.dumps({'kind': 'erp_audit_triage_backup', 'version': 1,
+                            'ledgers': {fp: {'k': {'status': 'approved', 'note': '', 'updated': ''}}}}).encode()):
+        assert target.post('/api/erp-audit/triage/import', files={'file': ('k.json', bad, 'application/json')}).status_code == 422
+    assert mine.entries(fp) == after

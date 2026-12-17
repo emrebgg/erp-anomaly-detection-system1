@@ -13,12 +13,13 @@ from procurement_legal.corpus import CorpusError
 from procurement_rag.retrieval_v2 import NormalizerUnavailable
 
 from . import report, service
-from .triage import MAX_NOTE, TriageError, TriageStore
+from .triage import MAX_BACKUP_BYTES, MAX_NOTE, TriageError, TriageStore, parse_backup
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
 LLM_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
+FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 
 
 class SampleRun(BaseModel):
@@ -48,14 +49,18 @@ def register(app, model_lock, client_factory, storage=None):
             body['matcher'] = {k: report['matcher'][k] for k in ('threshold', 'threshold_rule', 'train_seeds', 'oof', 'oof_exact_rule_only')}
         except (OSError, ValueError, KeyError, TypeError):
             raise HTTPException(503, 'Kilitli test raporu okunamadı.') from None
-        body['fresh'] = None
-        try:  # pre-registered single blind run (python -m erp_audit.benchmark fresh)
-            fresh = json.loads(FRESH_REPORT.read_text(encoding='utf-8'))
-            body['fresh'] = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',
-                                                    'frozen_commit', 'generated_at', 'protocol')}
-            body['fresh']['invoices'] = sum(row['invoices'] for row in fresh['ledgers'])
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+        # Pre-registered single blind runs, newest first (python -m erp_audit.benchmark fresh / fresh-v4).
+        body['fresh_runs'] = []
+        for label, path in (('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
+            try:
+                fresh = json.loads(path.read_text(encoding='utf-8'))
+                row = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',
+                                             'frozen_commit', 'generated_at', 'protocol')}
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            row.update(version=label, invoices=sum(r['invoices'] for r in fresh['ledgers']))
+            body['fresh_runs'].append(row)
+        body['fresh'] = body['fresh_runs'][0] if body['fresh_runs'] else None
         body['llm'] = None
         try:  # optional: rationale batch (python -m erp_audit.llm_eval)
             llm = json.loads(LLM_REPORT.read_text(encoding='utf-8'))
@@ -147,6 +152,30 @@ def register(app, model_lock, client_factory, storage=None):
         body = _guard(service.signals_csv, run)
         return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
                         headers={'Content-Disposition': f'attachment; filename="erp-inceleme-isaretleri-{rid}.csv"'})
+
+    def _triage_store():
+        if manager.triage is None:
+            raise HTTPException(503, 'Denetçi kararları bu kurulumda kapalı.')
+        return manager.triage
+
+    @router.get('/triage/export')
+    def triage_export():
+        body = json.dumps(_triage_store().export(), ensure_ascii=False, indent=1).encode('utf-8')
+        return Response(body, media_type='application/json',
+                        headers={'Content-Disposition': 'attachment; filename="erp-denetci-kararlari.json"'})
+
+    @router.post('/triage/import')
+    async def triage_import(file: UploadFile = File(...), apply: bool = Query(False)):
+        store = _triage_store()
+        try:
+            incoming = parse_backup(await file.read(MAX_BACKUP_BYTES + 1))
+            if not apply:
+                return {'preview': await run_in_threadpool(store.preview, incoming), 'overwrites_existing': False}
+            return {'result': await run_in_threadpool(store.merge, incoming)}
+        except TriageError as exc:
+            raise HTTPException(422, str(exc)) from None
+        finally:
+            await file.close()
 
     @router.get('/runs/{rid}/report.html')
     def run_printable(rid: str, type: list[str] = Query([]), status: list[str] = Query([]),
