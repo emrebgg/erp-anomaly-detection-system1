@@ -482,6 +482,24 @@ def test_missing_documents_type_flags_complete_files_and_spares_incomplete_trans
     assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
 
 
+def test_research_before_approval_type_flags_reversed_order_and_spares_same_day(matcher, corpus):
+    ledger = generate(DEV)
+    labelled = {d['order'] for d in ledger['labels']['research_before_approval']}
+    direct = [o for o in ledger['orders'] if o['method'] == 'direct_22d']
+    assert all(o['approval_date'] and o['market_research_date'] for o in direct)
+    reversed_ = {o['id'] for o in direct if o['market_research_date'] < o['approval_date']}
+    same_day = {o['id'] for o in direct if o['market_research_date'] == o['approval_date']}
+    assert labelled and same_day and labelled == reversed_
+    assert all(o['approval_date'] < o['date'] for o in direct)  # approval always precedes the order
+    run = scan(ledger, matcher, corpus)
+    found = {a['unit'] for a in run['alerts'] if a['type'] == 'research_before_approval'}
+    assert found == labelled
+    held = {u['unit']: u['engine'] for u in run['unconfirmed'] if u['type'] == 'research_before_approval'}
+    assert set(held) == same_day and all(v['engine_statuses'] == ['insufficient_evidence'] for v in held.values())
+    alert = next(a for a in run['alerts'] if a['type'] == 'research_before_approval')
+    assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
+
+
 def test_v4_blind_run_matches_preregistration_and_reproduces(matcher):
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v4.json').read_text(encoding='utf-8'))
     protocol = (benchmark.REPORT / 'fresh_blind_protocol_v4.md').read_text(encoding='utf-8')

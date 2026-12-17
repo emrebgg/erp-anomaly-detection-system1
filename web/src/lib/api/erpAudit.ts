@@ -10,6 +10,7 @@ export type AuditType =
   | 'split_purchase'
   | 'limit_22d'
   | 'missing_documents'
+  | 'research_before_approval'
 
 export interface Rates {
   tp: number

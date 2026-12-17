@@ -30,6 +30,7 @@ DEV = (501, 502)  # pipeline debugging only; neither training nor locked test
 # never generated before the frozen run; `fresh` refuses to run twice.
 FRESH = tuple(range(911, 917))
 FRESH_V4 = tuple(range(921, 927))  # pre-registered in fresh_blind_protocol_v4.md
+FRESH_V5 = tuple(range(931, 937))  # pre-registered in fresh_blind_protocol_v5.md
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1'
 PARAMS = {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 15, 'min_data_in_leaf': 10,
           'feature_fraction': 1.0, 'bagging_fraction': 1.0, 'seed': 20261216, 'deterministic': True,
@@ -156,6 +157,15 @@ if __name__ == '__main__':
             raise SystemExit('fresh_blind_test_v4.json already exists; the blind set is run once only.')
         report = evaluate(FRESH_V4)
         report.update(kind='fresh_blind_synthetic_test', protocol='fresh_blind_protocol_v4.md',
+                      frozen_commit=sys.argv[2] if len(sys.argv) > 2 else None)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+        print(json.dumps({k: report[k] for k in ('per_type', 'overall', 'duplicate_exact_rule_only', 'seconds')}, indent=2))
+    elif command == 'fresh-v5':
+        out = REPORT / 'fresh_blind_test_v5.json'
+        if out.exists():
+            raise SystemExit('fresh_blind_test_v5.json already exists; the blind set is run once only.')
+        report = evaluate(FRESH_V5)
+        report.update(kind='fresh_blind_synthetic_test', protocol='fresh_blind_protocol_v5.md',
                       frozen_commit=sys.argv[2] if len(sys.argv) > 2 else None)
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps({k: report[k] for k in ('per_type', 'overall', 'duplicate_exact_rule_only', 'seconds')}, indent=2))
