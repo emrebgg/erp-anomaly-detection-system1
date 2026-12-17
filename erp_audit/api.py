@@ -1,18 +1,18 @@
 """HTTP routes for the ledger audit flow (/api/erp-audit)."""
 import json
+from datetime import date
 from pathlib import Path
 from typing import Literal, Optional
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import Response
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
 from procurement_legal.corpus import CorpusError
 from procurement_rag.retrieval_v2 import NormalizerUnavailable
 
-from . import service
-from .report_html import report_html
+from . import report, service
 from .triage import MAX_NOTE, TriageError, TriageStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,11 +23,6 @@ FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 
 class SampleRun(BaseModel):
     seed: int = 901
-
-
-class PrintReport(BaseModel):
-    ids: list[str] | None = Field(default=None, max_length=60000)
-    review: dict[str, Literal['reviewed', 'false_alarm', 'escalated']] = Field(default_factory=dict, max_length=60000)
 
 
 class Triage(BaseModel):
@@ -153,12 +148,17 @@ def register(app, model_lock, client_factory, storage=None):
         return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
                         headers={'Content-Disposition': f'attachment; filename="erp-inceleme-isaretleri-{rid}.csv"'})
 
-    @router.post('/runs/{rid}/report.html')
-    def run_report_html(rid: str, body: PrintReport):
+    @router.get('/runs/{rid}/report.html')
+    def run_printable(rid: str, type: list[str] = Query([]), status: list[str] = Query([]),
+                      supplier: str = Query('', max_length=120),
+                      date_from: Optional[date] = None, date_to: Optional[date] = None,
+                      min_amount: Optional[float] = Query(None, ge=0)):
         run = _run(rid)
-        page = _guard(report_html, manager, run, body.ids, body.review)
-        return Response(page.encode('utf-8'), media_type='text/html; charset=utf-8',
-                        headers={'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'"})
+        if not set(type) <= set(service.TYPES) or not set(status) <= set(report.STATUSES):
+            raise HTTPException(422, 'Geçersiz tür veya durum süzgeci.')
+        page, csp = _guard(report.report_html, manager, run, set(type) or None, set(status) or None, supplier or None,
+                           date_from.isoformat() if date_from else None, date_to.isoformat() if date_to else None, min_amount)
+        return HTMLResponse(page, headers={'Content-Security-Policy': csp, 'Cache-Control': 'no-store'})
 
     @router.get('/runs/{rid}/alerts/{aid}')
     def alert_detail(rid: str, aid: str):

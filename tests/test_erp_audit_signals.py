@@ -97,5 +97,5 @@ def test_signal_sample_upload_roundtrip_csv_and_print():
     rows = list(csv.reader(io.StringIO(text), delimiter=';'))
     assert rows[0] == service.SIGNAL_COLUMNS and len(rows) - 1 == len(block['items'])
     assert all(r[-1] == 'Belirlenmedi (inceleme işareti)' for r in rows[1:])
-    page = client.post(f"/api/erp-audit/runs/{run['id']}/report.html", json={'ids': []}).text
+    page = client.get(f"/api/erp-audit/runs/{run['id']}/report.html").text
     assert 'İnceleme işaretleri (' in page
