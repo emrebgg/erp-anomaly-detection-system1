@@ -614,6 +614,9 @@ function SupplierCard({
   )
 }
 
+type Range = { from: string; to: string; min: string }
+const NO_RANGE: Range = { from: '', to: '', min: '' }
+
 function ListToolbar({
   run,
   status,
@@ -622,6 +625,8 @@ function ListToolbar({
   onQuery,
   supplier,
   onSupplier,
+  range,
+  onRange,
 }: {
   run: AuditRun
   status: TriageKey | 'all'
@@ -630,6 +635,8 @@ function ListToolbar({
   onQuery: (q: string) => void
   supplier: string | null
   onSupplier: (s: string | null) => void
+  range: Range
+  onRange: (r: Range) => void
 }) {
   const counts = run.triage?.counts
   const options: [string, string][] = [
@@ -651,6 +658,42 @@ function ListToolbar({
           />
         </div>
       </div>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2">
+        <Input
+          type="date"
+          aria-label="Bu tarihten itibaren"
+          title="Bu tarihten itibaren"
+          className="h-9 text-sm"
+          value={range.from}
+          max={range.to || undefined}
+          onChange={(e) => onRange({ ...range, from: e.target.value })}
+        />
+        <Input
+          type="date"
+          aria-label="Bu tarihe kadar"
+          title="Bu tarihe kadar"
+          className="h-9 text-sm"
+          value={range.to}
+          min={range.from || undefined}
+          onChange={(e) => onRange({ ...range, to: e.target.value })}
+        />
+        <Input
+          type="number"
+          inputMode="decimal"
+          min={0}
+          step={1000}
+          aria-label="En düşük risk tutarı"
+          placeholder="En az tutar"
+          className="h-9 text-sm"
+          value={range.min}
+          onChange={(e) => onRange({ ...range, min: e.target.value })}
+        />
+      </div>
+      {(range.from || range.to || range.min) && (
+        <button type="button" className="inline-flex w-fit items-center gap-0.5 text-xs font-semibold text-ink-2 hover:text-ink" onClick={() => onRange(NO_RANGE)}>
+          <X className="size-3" aria-hidden /> tarih ve tutar süzgecini kaldır
+        </button>
+      )}
       {supplier && (
         <span className="flex items-center gap-2 text-xs text-muted">
           Tedarikçi: <Badge tone="brass">{supplier}</Badge>
@@ -870,6 +913,7 @@ export default function ErpAuditPage() {
   const [status, setStatus] = useState<TriageKey | 'all'>('all')
   const [supplier, setSupplier] = useState<string | null>(null)
   const [query, setQuery] = useState('')
+  const [range, setRange] = useState<Range>(NO_RANGE)
   const [picked, setSelected] = useState<string | null>(null)
   const start = useStartAudit((run) => {
     setRid(run.id)
@@ -878,6 +922,7 @@ export default function ErpAuditPage() {
     setStatus('all')
     setSupplier(null)
     setQuery('')
+    setRange(NO_RANGE)
   })
   useEffect(() => {
     if (!rid && latest.isFetchedAfterMount && latest.data?.run) setRid(latest.data.run.id)
@@ -888,23 +933,31 @@ export default function ErpAuditPage() {
   const typed = useMemo(() => (data?.alerts ?? []).filter((a) => !filter || a.type === filter), [data?.alerts, filter])
   const alerts = useMemo(() => {
     const q = query.trim().toLocaleUpperCase('tr-TR')
+    const min = Number(range.min)
     return typed.filter(
       (a) =>
+        (!range.from || a.date >= range.from) &&
+        (!range.to || a.date <= range.to) &&
+        (!range.min || !Number.isFinite(min) || a.risk_amount >= min) &&
         (status === 'all' || triageOf(a) === status) &&
         (!supplier || a.supplier_id === supplier) &&
         (!q || a.id.includes(q) || a.supplier_id.toLocaleUpperCase('tr-TR').includes(q) || a.records.some((r) => r.includes(q))),
     )
-  }, [typed, status, supplier, query])
-  const narrowed = status !== 'all' || !!supplier || !!query.trim()
-  const printNarrowed = !!filter || status !== 'all' || !!supplier
+  }, [typed, status, supplier, query, range])
+  const ranged = !!(range.from || range.to || range.min)
+  const narrowed = status !== 'all' || !!supplier || !!query.trim() || ranged
+  const printNarrowed = !!filter || status !== 'all' || !!supplier || ranged
   const printUrl = useMemo(() => {
     const qs = new URLSearchParams()
     if (filter) qs.append('type', filter)
     if (status !== 'all') qs.append('status', status)
     if (supplier) qs.append('supplier', supplier)
+    if (range.from) qs.append('date_from', range.from)
+    if (range.to) qs.append('date_to', range.to)
+    if (range.min && Number.isFinite(Number(range.min))) qs.append('min_amount', String(Number(range.min)))
     const s = qs.toString()
     return `${ERP_BASE}/runs/${data?.id ?? ''}/report.html${s ? `?${s}` : ''}`
-  }, [filter, status, supplier, data?.id])
+  }, [filter, status, supplier, range, data?.id])
   // Selection follows the filter: an alert hidden by the filter is never shown.
   const selected = data?.state === 'done' ? (alerts.some((a) => a.id === picked) ? picked : (alerts[0]?.id ?? null)) : null
 
@@ -960,7 +1013,7 @@ export default function ErpAuditPage() {
                       href={printUrl}
                       target="_blank"
                       rel="noopener"
-                      aria-label={`Yazdırılabilir denetim raporunu yeni sekmede aç${printNarrowed ? ' (geçerli tür, durum ve tedarikçi süzgeciyle)' : ''}`}
+                      aria-label={`Yazdırılabilir denetim raporunu yeni sekmede aç${printNarrowed ? ' (geçerli tür, durum, tedarikçi, tarih ve tutar süzgeciyle)' : ''}`}
                     >
                       <Printer className="size-3.5" aria-hidden /> Yazdır
                     </a>
@@ -982,6 +1035,8 @@ export default function ErpAuditPage() {
                 onQuery={setQuery}
                 supplier={supplier}
                 onSupplier={setSupplier}
+                range={range}
+                onRange={setRange}
               />
               <AlertList alerts={alerts} selected={selected} onSelect={setSelected} />
             </Card>

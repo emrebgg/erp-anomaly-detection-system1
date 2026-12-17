@@ -1,5 +1,6 @@
 """HTTP routes for the ledger audit flow (/api/erp-audit)."""
 import json
+from datetime import date
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -142,11 +143,14 @@ def register(app, model_lock, client_factory, storage=None):
 
     @router.get('/runs/{rid}/report.html')
     def run_printable(rid: str, type: list[str] = Query([]), status: list[str] = Query([]),
-                      supplier: str = Query('', max_length=120)):
+                      supplier: str = Query('', max_length=120),
+                      date_from: Optional[date] = None, date_to: Optional[date] = None,
+                      min_amount: Optional[float] = Query(None, ge=0)):
         run = _run(rid)
         if not set(type) <= set(service.TYPES) or not set(status) <= set(report.STATUSES):
             raise HTTPException(422, 'Geçersiz tür veya durum süzgeci.')
-        page, csp = _guard(report.report_html, manager, run, set(type) or None, set(status) or None, supplier or None)
+        page, csp = _guard(report.report_html, manager, run, set(type) or None, set(status) or None, supplier or None,
+                           date_from.isoformat() if date_from else None, date_to.isoformat() if date_to else None, min_amount)
         return HTMLResponse(page, headers={'Content-Security-Policy': csp, 'Cache-Control': 'no-store'})
 
     @router.get('/runs/{rid}/alerts/{aid}')

@@ -415,3 +415,24 @@ def test_printable_report_filters_escapes_and_locks_down_scripts(tmp_path):
     by_supplier = client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'supplier': alert['supplier_id']})
     assert by_supplier.text.count('class="alert"') == sum(a['supplier_id'] == alert['supplier_id'] for a in body['alerts'])
     assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'status': 'closed'}).status_code == 422
+
+
+def test_printable_report_date_and_amount_filters(tmp_path):
+    from procurement_desktop.app import create_app
+
+    client = TestClient(create_app(tmp_path, folder=tmp_path / 'data'))
+    rid = client.post('/api/erp-audit/runs/sample', json={'seed': 904}).json()['id']
+    for _ in range(200):
+        body = client.get(f'/api/erp-audit/runs/{rid}').json()
+        if body['state'] != 'running':
+            break
+        time.sleep(0.1)
+    alerts = body['alerts']
+    params = {'date_from': '2025-03-01', 'date_to': '2025-06-30', 'min_amount': 500000}
+    expected = [a for a in alerts if '2025-03-01' <= a['date'] <= '2025-06-30' and a['risk_amount'] >= 500000]
+    assert 0 < len(expected) < len(alerts)
+    page = client.get(f'/api/erp-audit/runs/{rid}/report.html', params=params).text
+    assert page.count('class="alert"') == len(expected)
+    assert 'tarih: 01.03.2025 – 30.06.2025' in page and 'risk tutarı en az ₺500.000,00' in page
+    assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'date_from': '2025-13-01'}).status_code == 422
+    assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'min_amount': -1}).status_code == 422

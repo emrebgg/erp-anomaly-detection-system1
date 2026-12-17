@@ -81,7 +81,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
 4. **Arayüz.** Her birinin testi ve tarayıcı doğrulaması olsun:
    - ~~uyarı inceleme durumu~~ **yapıldı** (`erp_audit/triage.py`, veri klasöründe `erp_audit/triage.json`; CSV'de iki sütun). Kalan: bu dosyayı uygulamanın yedek/geri yükleme akışına eklemek (`procurement_desktop/app.py` `store.backup()`), dikkatli: geri yükleme mevcut kararların üzerine yazmamalı.
    - ~~tedarikçi bazlı risk görünümü~~ **yapıldı** (ilk 8 tedarikçi; tıklayınca süzer; arama kutusu).
-   - tarih ve tutar süzgeci,
+   - ~~tarih ve tutar süzgeci~~ **yapıldı** (listede ve yazdırılabilir raporda),
    - ~~yazdırılabilir denetim raporu~~ **yapıldı** (`erp_audit/report.py`, `/runs/{id}/report.html`, süzgeçleri izler).
 5. **Yeni anomali türleri.** Yalnız korpusta resmî dayanağı olanlar ve önce eğitim/geliştirme defterlerinde ölçülenler:
    - siparişten önce tarihli fatura,

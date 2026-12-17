@@ -144,7 +144,7 @@ def _alert_section(d, alert):
     return ''.join(parts)
 
 
-def report_html(manager, run, types=None, statuses=None, supplier=None):
+def report_html(manager, run, types=None, statuses=None, supplier=None, date_from=None, date_to=None, min_amount=None):
     """Return (html, content_security_policy) for the run's alerts after the filters."""
     snap = run.snapshot()
     if snap['state'] != 'done':
@@ -152,6 +152,8 @@ def report_html(manager, run, types=None, statuses=None, supplier=None):
     decisions = _decisions(run)
     chosen = [a for a in snap['result']['alerts']
               if (not types or a['type'] in types) and (not supplier or a['supplier_id'] == supplier)
+              and (not date_from or a['date'] >= date_from) and (not date_to or a['date'] <= date_to)
+              and (min_amount is None or a['risk_amount'] >= min_amount)
               and (not statuses or (decisions.get(alert_key(a)) or {}).get('status', 'open') in statuses)]
     shown, skipped = chosen[:MAX_ALERTS], max(0, len(chosen) - MAX_ALERTS)
     sections, failed = [], []
@@ -169,6 +171,11 @@ def report_html(manager, run, types=None, statuses=None, supplier=None):
         filters.append('tür: ' + ', '.join(TYPES[t] for t in sorted(types)))
     if supplier:
         filters.append(f'tedarikçi: {supplier}')
+    if date_from or date_to:
+        filters.append(f'tarih: {day(date_from) if date_from else "…"} – {day(date_to) if date_to else "…"}')
+    if min_amount is not None:
+        currencies = {a['currency'] for a in chosen}
+        filters.append('risk tutarı en az ' + (money(min_amount, currencies.pop()) if len(currencies) == 1 else f'{min_amount:g}'))
     if statuses:
         filters.append('durum: ' + ', '.join(TRIAGE_LABELS[s] for s in STATUSES if s in statuses))
     matcher = snap['result'].get('matcher', {})
