@@ -59,3 +59,14 @@ Any later change is v2 with a new time window or a disjoint id subset (e.g. `4..
 Not a Turkish ledger; Turkish 22/d law is not applied. The frozen `erp_audit` detector is not run on this data
 (it needs invoices/payments). This measures whether the system's two concepts transfer to an independently
 labelled real procurement source.
+
+## Amendment 1 (2026-12-17, before any test-set metric was computed)
+
+The sample (21,491 monitorings, all tenders resolved after one retry pass) was downloaded in the user's desktop
+browser pane. Moving the file to the cloud was blocked (saving a download to the user's disk needs their approval),
+so the analysis runs **inside the browser page** with `research_tools/prozorro_dasu_v1.js` (committed before it is
+run). LightGBM is not available there, so **M1/M2 become L2-regularised logistic regression** on the same features
+(one-hot categoricals; log10 amount in 0.5-wide bins, one-hot; missing = own level), full-batch Adam, lr 0.05,
+400 epochs, L2 1e-3, fixed init 0. Everything else (sample, split, targets, R1, threshold on validation, single
+test run, bootstrap seed 961) is unchanged. Only aggregate results leave the page; the raw rows' SHA-256 is recorded.
+No label statistics per split had been looked at before this amendment.
