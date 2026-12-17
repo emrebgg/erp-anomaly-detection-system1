@@ -5,11 +5,12 @@ alerts of every type in alert-id order (duplicates split into exact-number and
 model-candidate). Every attempt goes through the unchanged V3 validator; the
 report counts accepted and rejected drafts with the validator's failure code.
 
-    python -m erp_audit.llm_eval [--seeds 901 902] [--per 3]
-    python -m erp_audit.llm_eval --seeds 931 932 --per 3     # doğrudan temin uyarıları (TR-DT-4)
+    python -m erp_audit.llm_eval [--seeds 901 902] [--per 3] [--out llm_rationales.json] [--prompt v3]
 
-The stored evidence file ``llm_rationales.json`` (901/902) is only rewritten for the locked ledgers 901-906;
-any other seed set writes ``llm_rationales_<seeds>.json`` next to it so earlier evidence is never overwritten.
+Seeds outside the screen's sample list are generated directly (same generator). The used direct-procurement
+blind ledgers 931-936 come with their injected file anomalies, so their approval-sequence alerts are covered:
+
+    python -m erp_audit.llm_eval --seeds 931 932 --per 3 --out llm_rationales_931-932.json
 """
 import argparse
 import json
@@ -17,7 +18,9 @@ import time
 from pathlib import Path
 
 from .procedure import ALL_TYPES as TYPES
-from .service import Manager, explain, find_alert, sample
+from .rationale import PROMPTS
+from .service import PROCEDURE_SEEDS, Manager, explain, find_alert, sample
+from .synth import generate
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
@@ -37,20 +40,16 @@ def pick(alerts, per):
     return groups
 
 
-def output_path(seeds, out=None):
-    if out:
-        return Path(out)
-    if set(seeds) <= set(range(901, 907)):
-        return OUT
-    return OUT.with_name('llm_rationales_' + '-'.join(str(s) for s in seeds) + '.json')
+def ledger(seed):
+    """Plain generated ledger; the 931-936 demo ledgers keep their injected procedure anomalies."""
+    return sample(seed) if seed in PROCEDURE_SEEDS else generate(seed)
 
 
-def main(seeds, per, out=None):
-    path = output_path(seeds, out)
+def main(seeds, per, out=OUT, prompt='v3'):
     manager = Manager()
     rows = []
     for seed in seeds:
-        run = manager.start(sample(seed), {'kind': 'sample', 'seed': seed})
+        run = manager.start(ledger(seed), {'kind': 'sample', 'seed': seed})
         while run.snapshot()['state'] == 'running':
             time.sleep(0.2)
         snap = run.snapshot()
@@ -60,23 +59,23 @@ def main(seeds, per, out=None):
             for aid in ids:
                 alert = find_alert(run, aid)
                 started = time.time()
-                attempt = explain(manager, run, alert, _client())
+                attempt = explain(manager, run, alert, _client(), prompt=prompt)
                 row = {'seed': seed, 'alert': aid, 'group': group, 'status': attempt['status'],
                        'failure_code': attempt.get('failure_code'), 'seconds': round(time.time() - started, 1),
                        'model': (attempt.get('model_identity') or {}).get('model'),
                        'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
-                       'output': attempt.get('output'),
+                       'output': attempt.get('output'), 'lint': attempt.get('lint', []),
                        # supplementary surface warnings on accepted drafts (erp_audit.prose_audit), never a rejection
                        'text_warnings': [w['code'] for w in (attempt.get('text_audit') or {}).get('warnings', [])]}
                 rows.append(row)
                 print(json.dumps({k: row[k] for k in ('seed', 'alert', 'group', 'status', 'failure_code', 'seconds')}),
                       flush=True)
-                _write(rows, seeds, per, path)
-    _write(rows, seeds, per, path)
-    return path
+                _write(rows, seeds, per, out, prompt)
+    _write(rows, seeds, per, out, prompt)
+    return out
 
 
-def _write(rows, seeds, per, path=OUT):
+def _write(rows, seeds, per, out=OUT, prompt='v3'):
     groups = {}
     for r in rows:
         g = groups.setdefault(r['group'], {'attempts': 0, 'accepted': 0, 'failures': {}})
@@ -88,16 +87,31 @@ def _write(rows, seeds, per, path=OUT):
         elif r['failure_code']:
             g['failures'][r['failure_code']] = g['failures'].get(r['failure_code'], 0) + 1
     report = {'seeds': seeds, 'per_group': per, 'selection': 'first alerts by id per type, fixed before generation',
-              'validator': 'procurement_rag.rationales_v3 (unchanged)', 'text_audit': 'erp_audit.prose_audit (warnings only)', 'legal_validation': False,
+              'validator': 'procurement_rag.rationales_v3 (unchanged)', 'prompt': prompt,
+              'text_audit': 'erp_audit.prose_audit (warnings only)', 'legal_validation': False,
               'groups': groups, 'attempts': len(rows), 'accepted': sum(r['status'] == 'llm_draft' for r in rows),
-              'types': list(TYPES), 'rows': rows}
-    Path(path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+              'types': list(TYPES), 'rows': rows,
+              'lint': {'drafts_with_warnings': sum(bool(r.get('lint')) for r in rows if r['status'] == 'llm_draft'),
+                       'codes': _lint_codes(rows)}}
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
+def _lint_codes(rows):
+    codes = {}
+    for r in rows:
+        for w in r.get('lint') or []:
+            codes[w['code']] = codes.get(w['code'], 0) + 1
+    return codes
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--seeds', type=int, nargs='+', default=[901, 902])
     parser.add_argument('--per', type=int, default=3)
-    parser.add_argument('--out', help='report path (default: see module docstring)')
+    parser.add_argument('--out', default=OUT.name, help='file name under docs/benchmarks/erp_audit_v1')
+    parser.add_argument('--prompt', default='v3', choices=sorted(PROMPTS))
     args = parser.parse_args()
-    print('Rapor:', main(args.seeds, args.per, args.out))
+    target = OUT.parent / Path(args.out).name
+    if target.exists():
+        raise SystemExit(f'{target.name} exists; choose a new --out (batches are never overwritten).')
+    main(args.seeds, args.per, target, args.prompt)

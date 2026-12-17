@@ -36,10 +36,10 @@ class FakeOllama:
         pass
 
 
-def test_output_path_never_overwrites_stored_evidence(tmp_path):
-    assert llm_eval.output_path([901, 902]) == llm_eval.OUT
-    assert llm_eval.output_path([931, 932]).name == 'llm_rationales_931-932.json'
-    assert llm_eval.output_path([931], tmp_path / 'x.json') == tmp_path / 'x.json'
+def test_procedure_demo_ledgers_keep_their_injection_others_are_plain():
+    from erp_audit.synth import generate
+    assert llm_eval.ledger(931)['labels'].get('sequence_orders')
+    assert llm_eval.ledger(941) == generate(941)  # e.g. the pre-registered prompt comparison uses plain ledgers
 
 
 def test_procedure_alerts_go_through_v3_and_the_text_audit(tmp_path, monkeypatch):

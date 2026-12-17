@@ -18,6 +18,7 @@ from .triage import MAX_BACKUP_BYTES, MAX_NOTE, TriageError, TriageStore, parse_
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
 LLM_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
+LLM_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales_v4.json'
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 
@@ -61,15 +62,19 @@ def register(app, model_lock, client_factory, storage=None):
             row.update(version=label, invoices=sum(r['invoices'] for r in fresh['ledgers']))
             body['fresh_runs'].append(row)
         body['fresh'] = body['fresh_runs'][0] if body['fresh_runs'] else None
-        body['llm'] = None
-        try:  # optional: rationale batch (python -m erp_audit.llm_eval)
-            llm = json.loads(LLM_REPORT.read_text(encoding='utf-8'))
-            groups = {k: {m: v[m] for m in ('attempts', 'accepted', 'failures')} for k, v in llm['groups'].items()}
-            models = sorted({r['model'] for r in llm['rows'] if r.get('model')})
-            body['llm'] = {'attempts': llm['attempts'], 'accepted': llm['accepted'], 'groups': groups, 'models': models,
-                           'seeds': llm['seeds'], 'per_group': llm['per_group']}
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+        # Optional rationale batches (python -m erp_audit.llm_eval), newest first.
+        body['llm_runs'] = []
+        for path in (LLM_V4_REPORT, LLM_REPORT):
+            try:
+                llm = json.loads(path.read_text(encoding='utf-8'))
+                groups = {k: {m: v[m] for m in ('attempts', 'accepted', 'failures')} for k, v in llm['groups'].items()}
+                models = sorted({r['model'] for r in llm['rows'] if r.get('model')})
+                row = {'attempts': llm['attempts'], 'accepted': llm['accepted'], 'groups': groups, 'models': models,
+                       'seeds': llm['seeds'], 'per_group': llm['per_group'], 'lint': llm.get('lint')}
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            body['llm_runs'].append(row)
+        body['llm'] = body['llm_runs'][0] if body['llm_runs'] else None
         return body
 
     @router.get('/sample.json')
