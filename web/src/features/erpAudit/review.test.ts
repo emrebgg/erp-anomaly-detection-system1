@@ -21,6 +21,7 @@ const alert = (
   id,
   type,
   title: '',
+  lint: 0,
   date,
   supplier_id: supplier,
   risk_amount: amount,
