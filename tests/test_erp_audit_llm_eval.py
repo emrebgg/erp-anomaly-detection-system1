@@ -47,7 +47,7 @@ def test_procedure_alerts_go_through_v3_and_the_text_audit(tmp_path, monkeypatch
     path = llm_eval.main([931], 1, tmp_path / 'r.json')
     report = json.loads(path.read_text(encoding='utf-8'))
     rows = {r['group']: r for r in report['rows']}
-    for group in ('direct_documents', 'approval_sequence'):
+    for group in ('missing_documents', 'approval_sequence'):
         assert rows[group]['status'] == 'llm_draft', rows[group]
         assert rows[group]['sources'] == ['TR-DT-4'] and rows[group]['text_warnings'] == []
     assert 'approval_sequence' in report['types'] and report['legal_validation'] is False
