@@ -383,15 +383,16 @@ def detail(manager, run, alert):
             'explanation': explained, 'legal_validation': False, 'semantic_validation': False}
 
 
-def explain(manager, run, alert, client_factory):
-    from procurement_rag.rationales_v3 import generate as generate_v3
+def explain(manager, run, alert, client_factory, prompt=None):
+    from .rationale import DEFAULT_PROMPT, generate as generate_rationale
     _, corpus = manager.resources()
     _, result, fid = confirm(run.ledger, alert, corpus)
     if fid is None:
         raise NotReady('Uyarının kayıtları yeniden doğrulanamadı.')
-    attempt = generate_v3(result, fid, client_factory, profile='standard', corpus=corpus)
+    attempt = generate_rationale(result, fid, client_factory, corpus=corpus, prompt=prompt or DEFAULT_PROMPT)
     keep = {k: attempt[k] for k in ('finding_id', 'packet_sha256', 'request_sha256', 'generated_at', 'status',
                                     'failure_code', 'attempts', 'model_identity', 'reply_sha256', 'output')}
+    keep['prompt'] = attempt.get('prompt', prompt or DEFAULT_PROMPT)
     keep['raw_reply'] = attempt['raw_reply'] if attempt['status'] != 'llm_draft' else None
     keep['analysis_sha256'] = result['analysis_sha256']
     # Extra erp_audit text checks (party roles, unhedged severe wording, unknown record ids).

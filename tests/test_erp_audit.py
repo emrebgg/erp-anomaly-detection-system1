@@ -541,3 +541,20 @@ def test_benchmark_api_lists_llm_batches_newest_first(tmp_path):
     assert (runs[0]['attempts'], runs[0]['accepted']) == (108, 99) and 'missing_documents' in runs[0]['groups']
     assert runs[0]['lint'] == {'drafts_with_warnings': 10, 'codes': {'supplier_called_buyer': 10}}
     assert runs[1]['lint'] is None
+
+
+def test_role_prompt_only_appends_to_the_v3_system_instruction(ledger, matcher, corpus):
+    from erp_audit import rationale
+    import procurement_rag.rationales_v3 as v3
+
+    run = scan(ledger, matcher, corpus)
+    alert = next(a for a in run['alerts'] if a['type'] == 'split_purchase')
+    _, result, fid = confirm(ledger, alert, corpus)
+    context = v3.packet(result, fid, corpus)
+    base, roles = v3.request_body(context, 'standard'), rationale.request_body(context, 'erp_roles_1')
+    assert rationale.request_body(context, 'v3') == base
+    assert roles['messages'][1] == base['messages'][1] and roles['format'] == base['format'] and roles['options'] == base['options']
+    assert roles['messages'][0]['content'] == base['messages'][0]['content'] + '\n' + rationale.ROLE_NOTE
+    assert rationale.DEFAULT_PROMPT in rationale.PROMPTS
+    with pytest.raises(ValueError):
+        rationale.generate(result, fid, None, corpus=corpus, prompt='nope')
