@@ -24,9 +24,10 @@ ROLE_NOTE = (
     'buyer_id değerine tedarikçi, satıcı veya firma deme.'
 )
 PROMPTS = {'v3': None, 'erp_roles_1': ROLE_NOTE}
-# Stays 'v3' until a pre-registered comparison on unused ledgers says otherwise
-# (docs/benchmarks/erp_audit_v1/llm_prompt_protocol.md).
-DEFAULT_PROMPT = 'v3'
+# Set by the decision rule of the pre-registered comparison on unused ledgers 945-948
+# (docs/benchmarks/erp_audit_v1/llm_prompt_protocol_2.md): all criteria met. The first
+# comparison (941-944, llm_prompt_protocol.md) did not meet its rule and left 'v3'.
+DEFAULT_PROMPT = 'erp_roles_1'
 
 
 def request_body(context, prompt):

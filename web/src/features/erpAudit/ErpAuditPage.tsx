@@ -29,7 +29,15 @@ import { cn } from '@/lib/cn'
 const SEEDS = [901, 902, 903, 904, 905, 906]
 /** Used blind ledgers of the review-signal test, with injected signal labels (demo). */
 const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
-const TYPES: AuditType[] = ['duplicate_invoice', 'overpayment', 'payment_before_acceptance', 'split_purchase', 'limit_22d', 'missing_documents']
+const TYPES: AuditType[] = [
+  'duplicate_invoice',
+  'overpayment',
+  'payment_before_acceptance',
+  'split_purchase',
+  'limit_22d',
+  'missing_documents',
+  'research_before_approval',
+]
 const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> = {
   duplicate_invoice: { label: 'Mükerrer fatura', hint: 'Aynı belge iki kez kaydedilmiş olabilir', tone: 'serious' },
   overpayment: { label: 'Fazla ödeme', hint: 'Ödenen toplam fatura tutarını aşıyor', tone: 'critical' },
@@ -37,6 +45,7 @@ const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> 
   split_purchase: { label: 'Bölünmüş alım', hint: 'Aynı ihtiyaç 22/d limitinin altında parçalanmış', tone: 'warning' },
   limit_22d: { label: '22/d limit aşımı', hint: 'Tutar işlem tarihindeki limiti aşıyor', tone: 'warning' },
   missing_documents: { label: 'Eksik 22/d belgesi', hint: 'Tam denilen dosyada onay veya fiyat araştırması yok', tone: 'info' },
+  research_before_approval: { label: 'Onaydan önce fiyat araştırması', hint: 'Fiyat araştırması onay belgesinden önce tarihli', tone: 'info' },
 }
 const TYPE_SHORT: Record<AuditType, string> = {
   duplicate_invoice: 'Mükerrer',
@@ -45,6 +54,14 @@ const TYPE_SHORT: Record<AuditType, string> = {
   split_purchase: 'Bölünmüş',
   limit_22d: '22/d',
   missing_documents: 'Belge',
+  research_before_approval: 'Belge sırası',
+}
+
+const HELD_REASON: Partial<Record<AuditType, string>> = {
+  split_purchase:
+    'bölünme adayında aynı ihtiyacın toplamı işlem tarihindeki 22/d limitini aşmıyor ya da o tarih için doğrulanmış limit yok (motorda düşük öncelikli sinyal)',
+  missing_documents: 'eksik belge adayında belge aktarımının tam olmadığı bildirilmiş, bu yüzden eksik referans belgenin yokluğu sayılmaz',
+  research_before_approval: 'belge sırası adayında onay ve fiyat araştırması aynı gün, saat olmadan sıra belirlenemez',
 }
 
 type TriageKey = 'open' | TriageStatus
@@ -187,6 +204,9 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
   const risk = currency ? alerts.reduce((s, a) => s + a.risk_amount, 0) : null
   const by = run.confirmed_by
   const held = Object.values(run.held ?? {}).reduce((s, n) => s + n, 0)
+  const heldNotes = Object.entries(run.held_by_type ?? {})
+    .filter(([, n]) => n)
+    .map(([type, n]) => `${int.format(n ?? 0)} ${HELD_REASON[type as AuditType] ?? 'aday motorca teyit edilmedi'}`)
   return (
     <div className="grid gap-4">
       <Card className="grid grid-cols-2 gap-5 px-5 py-4 lg:grid-cols-5">
@@ -210,7 +230,7 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
           <Stat label="Süre" value={`${(run.seconds ?? 0).toLocaleString('tr-TR')} sn`} hint="Etiket yok; isabet ölçülmedi" />
         )}
       </Card>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6" role="group" aria-label="Uyarı türüne göre süz">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7" role="group" aria-label="Uyarı türüne göre süz">
         {TYPES.map((t) => {
           const row = run.by_type?.[t]
           const active = filter === t
@@ -243,8 +263,8 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
       </div>
       {held > 0 && (
         <p className="text-xs text-muted">
-          {int.format(held)} aday uyarıya yükseltilmedi: aynı ihtiyaçtan yakın tarihli alımların toplamı işlem tarihindeki 22/d limitini
-          aşmıyor ya da o tarih için doğrulanmış limit yok. Bunlar motorda düşük öncelikli sinyal olarak kalır.
+          {int.format(held)} aday uyarıya yükseltilmedi
+          {heldNotes.length ? `: ${heldNotes.join('; ')}.` : '.'} Bunlar uyarı listesinde yer almaz.
         </p>
       )}
     </div>
@@ -297,7 +317,16 @@ function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selec
 const COLUMNS: Record<string, [string, string][]> = {
   invoices: [['invoice_no', 'Belge no'], ['date', 'Tarih'], ['amount', 'Tutar'], ['currency', 'Para'], ['order_id', 'Sipariş'], ['status', 'Durum']],
   payments: [['date', 'Tarih'], ['amount', 'Tutar'], ['currency', 'Para'], ['bank_reference', 'Banka işlem no'], ['kind', 'Tür'], ['status', 'Durum']],
-  orders: [['date', 'Tarih'], ['amount', 'Tutar'], ['currency', 'Para'], ['method', 'Yöntem'], ['need_id', 'İhtiyaç'], ['supplier_id', 'Tedarikçi']],
+  orders: [
+    ['date', 'Tarih'],
+    ['amount', 'Tutar'],
+    ['currency', 'Para'],
+    ['method', 'Yöntem'],
+    ['need_id', 'İhtiyaç'],
+    ['supplier_id', 'Tedarikçi'],
+    ['approval_date', 'Onay'],
+    ['market_research_date', 'Fiyat araşt.'],
+  ],
   receipts: [['date', 'Tarih'], ['order_id', 'Sipariş'], ['accepted', 'Kabul']],
 }
 const TABLE_LABEL: Record<string, string> = { invoices: 'Faturalar', payments: 'Ödemeler', orders: 'Siparişler', receipts: 'Kabuller' }
@@ -477,6 +506,7 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
           )}
           <p className="text-xs text-muted">
             Denetimden geçti: şema, olgu/kaynak bağları, sayılar, koşullu dil, kesin hüküm yasağı · {e.model_identity?.model}
+            {e.prompt ? ` · istem ${e.prompt === 'v3' ? 'V3' : e.prompt === 'erp_roles_1' ? 'V3 + taraf rolleri' : e.prompt}` : ''}
             {e.lint ? ` · ek metin kontrolü (taraf rolleri, çekincesiz ağır ifade, kayıt numaraları): ${e.lint.length ? `${e.lint.length} uyarı` : 'temiz'}` : ''}
           </p>
           {e.text_audit && e.text_audit.warnings.length > 0 && (
@@ -1115,6 +1145,24 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
             hukuki doğruluk ayrıca uzman incelemesi ister.
           </p>
         ))}
+        {(b.prompt_comparisons ?? (b.prompt_comparison ? [b.prompt_comparison] : [])).map((c) => (
+          <p key={c.protocol} className="mt-3 text-xs text-muted">
+            <span className="font-semibold text-ink-2">
+              İstem karşılaştırması ({c.runs[0].seeds.join(', ')}, önceden kayıtlı
+              {c.lint_rule === 'window' ? ', eski rol kontrolüyle' : ', düzeltilmiş rol kontrolüyle'}):
+            </span>{' '}
+            {c.runs
+              .map(
+                (r) =>
+                  `${r.prompt === 'v3' ? 'V3' : 'V3 + taraf rolleri'}: ${r.accepted}/${r.attempts} geçti, ${r.role_warnings} rol uyarısı, ${r.other_warnings} diğer uyarı`,
+              )
+              .join(' · ')}
+            .{' '}
+            {c.criteria_met ? 'Önceden yazılan ölçütler tuttu.' : 'Önceden yazılan ölçütler tutmadı.'}
+            {c.lint_rule === 'window' &&
+              ' Okumada V3 + taraf rolleri istemindeki 38 uyarının hepsi eski kontrolün yanlış alarmıydı; gerçek rol hatası V3’te 12, yeni istemde 0.'}
+          </p>
+        ))}
         <Disclaimer className="mt-3">
           Defterler ve etiketler geliştirici üretecinden gelir (sentetik kamu hastanesi, 2025); kurum verisi veya uzman etiketi değildir. Kural
           türlerinin yüksek isabeti kuralın doğru kodlandığını gösterir. Ocak 2025 alımları için 2024 22/d limiti, resmî KİK karşılaştırma tablosundan
@@ -1189,7 +1237,7 @@ export default function ErpAuditPage() {
         description="Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir."
         eyebrow={
           <span className="inline-flex items-center gap-1">
-            <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti · eksik 22/d belgesi
+            <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti · eksik 22/d belgesi · belge sırası
           </span>
         }
       />
