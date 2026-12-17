@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, Download, FileSearch, Play, Sparkles, Upload } from 'lucide-react'
+import { BookOpen, Download, FileSearch, Play, Search, Sparkles, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge, Card, CardHeader, Disclaimer, NativeSelect, Notice, SectionTitle, Skeleton, Stat } from '@/components/ui/primitives'
+import { Badge, Card, CardHeader, Disclaimer, Input, NativeSelect, Notice, SectionTitle, Skeleton, Stat, Textarea } from '@/components/ui/primitives'
 import { errorMessage } from '@/lib/api/client'
 import {
   ERP_BASE,
@@ -11,12 +11,14 @@ import {
   useExplainAlert,
   useLatestAudit,
   useStartAudit,
+  useTriageAlert,
   type AlertDetail,
   type AuditAlert,
   type AuditRun,
   type AuditType,
   type Benchmark,
   type Rates,
+  type TriageStatus,
 } from '@/lib/api/erpAudit'
 import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
@@ -30,6 +32,24 @@ const TYPE_META: Record<AuditType, { label: string; hint: string; tone: Tone }> 
   split_purchase: { label: 'Bölünmüş alım', hint: 'Aynı ihtiyaç 22/d limitinin altında parçalanmış', tone: 'warning' },
   limit_22d: { label: '22/d limit aşımı', hint: 'Tutar işlem tarihindeki limiti aşıyor', tone: 'warning' },
 }
+const TYPE_SHORT: Record<AuditType, string> = {
+  duplicate_invoice: 'Mükerrer',
+  overpayment: 'Fazla ödeme',
+  payment_before_acceptance: 'Kabulsüz ödeme',
+  split_purchase: 'Bölünmüş',
+  limit_22d: '22/d',
+}
+
+type TriageKey = 'open' | TriageStatus
+const TRIAGE_KEYS: TriageKey[] = ['open', 'reviewed', 'false_alarm', 'escalated']
+const TRIAGE: Record<TriageKey, { label: string; tone: Tone; hint: string }> = {
+  open: { label: 'Açık', tone: 'neutral', hint: 'Henüz karar verilmedi' },
+  reviewed: { label: 'İncelendi', tone: 'good', hint: 'Belgelerle bakıldı, bulgu yerinde' },
+  false_alarm: { label: 'Yanlış alarm', tone: 'neutral', hint: 'Belgeler uyarıyı açıklıyor' },
+  escalated: { label: 'Devredildi', tone: 'serious', hint: 'Yetkili birime iletildi' },
+}
+const triageOf = (a: Pick<AuditAlert, 'triage'>): TriageKey => a.triage?.status ?? 'open'
+
 const FAILURE_SHORT: Record<string, string> = {
   prose_number: 'pakette olmayan sayı',
   prose_verdict: 'kesin hüküm',
@@ -236,6 +256,11 @@ function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selec
               </Badge>
               <span className="tnum text-sm font-semibold text-ink">{money(a.risk_amount, a.currency)}</span>
               <span className="text-xs text-muted">{day(a.date)}</span>
+              {a.triage && (
+                <Badge tone={TRIAGE[a.triage.status].tone} className={a.triage.status === 'false_alarm' ? 'line-through' : undefined}>
+                  {TRIAGE[a.triage.status].label}
+                </Badge>
+              )}
               {a.explanation === 'llm_draft' && (a.lint > 0 ? <Badge tone="warning">Gerekçe · {a.lint} metin uyarısı</Badge> : <Badge tone="good">Gerekçe var</Badge>)}
             </span>
             <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
@@ -446,7 +471,199 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
   )
 }
 
-function Detail({ rid, aid }: { rid: string; aid: string }) {
+function TriagePanel({ rid, detail }: { rid: string; detail: AlertDetail }) {
+  const save = useTriageAlert(rid, detail.alert.id)
+  const current: TriageKey = detail.triage?.status ?? 'open'
+  const saved = detail.triage?.note ?? ''
+  const [note, setNote] = useState(saved)
+  const dirty = note.trim() !== saved
+  const choose = (s: TriageKey) => save.mutate({ status: s === 'open' ? null : s, note: s === 'open' ? '' : note })
+  return (
+    <section aria-label="İnceleme durumu" className="grid gap-2 rounded-lg border border-line bg-surface-2/40 px-4 py-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="eyebrow">Denetçi kararı</p>
+        {detail.triage && <span className="text-xs text-muted">Son değişiklik {detail.triage.updated.slice(0, 16).replace('T', ' ')}</span>}
+      </div>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Uyarının inceleme durumu">
+        {TRIAGE_KEYS.map((s) => (
+          <Button
+            key={s}
+            size="sm"
+            variant={current === s ? 'primary' : 'secondary'}
+            aria-pressed={current === s}
+            title={TRIAGE[s].hint}
+            disabled={save.isPending}
+            onClick={() => current !== s && choose(s)}
+          >
+            {TRIAGE[s].label}
+          </Button>
+        ))}
+      </div>
+      <label className="sr-only" htmlFor={`triage-note-${detail.alert.id}`}>
+        Karar notu
+      </label>
+      <Textarea
+        id={`triage-note-${detail.alert.id}`}
+        className="min-h-16 text-sm"
+        maxLength={1000}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder="Not: hangi belgeye bakıldı, neden yanlış alarm, kime devredildi…"
+      />
+      {dirty && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" variant="secondary" disabled={save.isPending} onClick={() => choose(current === 'open' ? 'reviewed' : current)}>
+            {current === 'open' ? 'Notla birlikte "İncelendi" olarak kaydet' : 'Notu kaydet'}
+          </Button>
+          <span className="text-xs text-muted">Kaydedilmemiş not</span>
+        </div>
+      )}
+      {save.isError && <Notice tone="critical">{errorMessage(save.error)}</Notice>}
+      <p className="text-xs text-muted">
+        Karar bu bilgisayarda saklanır. Aynı defter yeniden tarandığında geri gelir ve CSV raporuna yazılır. "Açık"a dönmek kararı ve notu siler.
+      </p>
+    </section>
+  )
+}
+
+function SupplierCard({
+  alerts,
+  currency,
+  active,
+  onPick,
+}: {
+  alerts: AuditAlert[]
+  currency: string | null
+  active: string | null
+  onPick: (supplier: string | null) => void
+}) {
+  const rows = useMemo(() => {
+    const by = new Map<string, { id: string; alerts: number; open: number; risk: number; types: Set<AuditType> }>()
+    for (const a of alerts) {
+      const row = by.get(a.supplier_id) ?? { id: a.supplier_id, alerts: 0, open: 0, risk: 0, types: new Set<AuditType>() }
+      row.alerts += 1
+      row.open += triageOf(a) === 'open' ? 1 : 0
+      row.risk += a.risk_amount
+      row.types.add(a.type)
+      by.set(a.supplier_id, row)
+    }
+    return [...by.values()].sort((x, y) => (currency ? y.risk - x.risk : 0) || y.alerts - x.alerts || x.id.localeCompare(y.id))
+  }, [alerts, currency])
+  if (rows.length < 2) return null
+  const top = rows.slice(0, 8)
+  const max = Math.max(...top.map((r) => (currency ? r.risk : r.alerts)), 1)
+  const rest = rows.length - top.length
+  return (
+    <Card>
+      <CardHeader
+        title="Tedarikçi bazlı risk"
+        description={`${int.format(rows.length)} tedarikçide uyarı var${currency ? '; risk tutarına göre sıralı' : '; para birimleri farklı, uyarı sayısına göre sıralı'}. Satıra tıklayınca liste o tedarikçiye süzülür.`}
+      />
+      <div className="overflow-x-auto px-5 pb-4">
+        <table className="w-full min-w-[34rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Tedarikçi</th>
+              <th className="py-1 pr-3 font-semibold">Uyarı</th>
+              <th className="py-1 pr-3 font-semibold">Açık</th>
+              <th className="py-1 pr-3 font-semibold">Türler</th>
+              <th className="w-1/3 py-1 font-semibold">{currency ? 'Risk tutarı' : 'Uyarı payı'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {top.map((r) => {
+              const on = active === r.id
+              const share = (currency ? r.risk : r.alerts) / max
+              return (
+                <tr key={r.id} className={cn('border-t border-line', on && 'bg-brass/10')}>
+                  <td className="py-1.5 pr-3">
+                    <button
+                      type="button"
+                      className="whitespace-nowrap font-semibold text-ink underline-offset-2 hover:underline"
+                      aria-pressed={on}
+                      onClick={() => onPick(on ? null : r.id)}
+                    >
+                      {r.id}
+                    </button>
+                  </td>
+                  <td className="tnum py-1.5 pr-3 text-ink">{r.alerts}</td>
+                  <td className="tnum py-1.5 pr-3 text-ink-2">{r.open}</td>
+                  <td className="py-1.5 pr-3">
+                    <span className="text-xs text-ink-2">
+                      {TYPES.filter((t) => r.types.has(t))
+                        .map((t) => TYPE_SHORT[t])
+                        .join(' · ')}
+                    </span>
+                  </td>
+                  <td className="py-1.5">
+                    <span className="flex items-center gap-2">
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+                        <span className="block h-full rounded-full bg-brass" style={{ width: `${Math.max(2, share * 100)}%` }} />
+                      </span>
+                      <span className="tnum w-28 text-right text-xs font-semibold text-ink">{currency ? money(r.risk, currency) : int.format(r.alerts)}</span>
+                    </span>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+        {rest > 0 && <p className="mt-2 text-xs text-muted">Listede olmayan {int.format(rest)} tedarikçi daha var; aramayla bulunabilir.</p>}
+      </div>
+    </Card>
+  )
+}
+
+function ListToolbar({
+  run,
+  status,
+  onStatus,
+  query,
+  onQuery,
+  supplier,
+  onSupplier,
+}: {
+  run: AuditRun
+  status: TriageKey | 'all'
+  onStatus: (s: TriageKey | 'all') => void
+  query: string
+  onQuery: (q: string) => void
+  supplier: string | null
+  onSupplier: (s: string | null) => void
+}) {
+  const counts = run.triage?.counts
+  const options: [string, string][] = [
+    ['all', `Bütün durumlar (${int.format(run.alerts?.length ?? 0)})`],
+    ...TRIAGE_KEYS.map((k): [string, string] => [k, `${TRIAGE[k].label}${counts ? ` (${int.format(counts[k])})` : ''}`]),
+  ]
+  return (
+    <div className="grid gap-2 border-b border-line px-5 pb-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
+        <NativeSelect aria-label="İnceleme durumuna göre süz" value={status} onChange={(v) => onStatus(v as TriageKey | 'all')} options={options} className="h-9 text-sm" />
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" aria-hidden />
+          <Input
+            aria-label="Tedarikçi, kayıt veya uyarı numarası ara"
+            className="h-9 pl-8 text-sm"
+            value={query}
+            onChange={(e) => onQuery(e.target.value)}
+            placeholder="TED-…, I901-…, E000…"
+          />
+        </div>
+      </div>
+      {supplier && (
+        <span className="flex items-center gap-2 text-xs text-muted">
+          Tedarikçi: <Badge tone="brass">{supplier}</Badge>
+          <button type="button" className="inline-flex items-center gap-0.5 font-semibold text-ink-2 hover:text-ink" onClick={() => onSupplier(null)}>
+            <X className="size-3" aria-hidden /> kaldır
+          </button>
+        </span>
+      )}
+    </div>
+  )
+}
+
+function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolean }) {
   const q = useAlertDetail(rid, aid)
   if (q.isLoading) return <Skeleton className="h-96" />
   if (q.isError || !q.data) return <Notice tone="critical">{errorMessage(q.error)}</Notice>
@@ -467,6 +684,7 @@ function Detail({ rid, aid }: { rid: string; aid: string }) {
         <h3 className="text-base font-bold text-ink">{d.finding.title}</h3>
         <p className="text-sm text-ink-2">{d.finding.observation}</p>
       </header>
+      {triage && <TriagePanel key={`${rid}:${d.alert.id}:${d.triage?.updated ?? ''}`} rid={rid} detail={d} />}
       <section className="grid gap-2" aria-label="Hesaplanan olgular">
         <p className="eyebrow">Hesaplanan olgular</p>
         <dl className="grid gap-1.5">
@@ -649,11 +867,17 @@ export default function ErpAuditPage() {
   const latest = useLatestAudit()
   const [rid, setRid] = useState<string | null>(null)
   const [filter, setFilter] = useState<AuditType | null>(null)
+  const [status, setStatus] = useState<TriageKey | 'all'>('all')
+  const [supplier, setSupplier] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
   const [picked, setSelected] = useState<string | null>(null)
   const start = useStartAudit((run) => {
     setRid(run.id)
     setSelected(null)
     setFilter(null)
+    setStatus('all')
+    setSupplier(null)
+    setQuery('')
   })
   useEffect(() => {
     if (!rid && latest.isFetchedAfterMount && latest.data?.run) setRid(latest.data.run.id)
@@ -661,7 +885,17 @@ export default function ErpAuditPage() {
   const run = useAuditRun(rid)
   const bench = useAuditBenchmark()
   const data = run.data
-  const alerts = useMemo(() => (data?.alerts ?? []).filter((a) => !filter || a.type === filter), [data?.alerts, filter])
+  const typed = useMemo(() => (data?.alerts ?? []).filter((a) => !filter || a.type === filter), [data?.alerts, filter])
+  const alerts = useMemo(() => {
+    const q = query.trim().toLocaleUpperCase('tr-TR')
+    return typed.filter(
+      (a) =>
+        (status === 'all' || triageOf(a) === status) &&
+        (!supplier || a.supplier_id === supplier) &&
+        (!q || a.id.includes(q) || a.supplier_id.toLocaleUpperCase('tr-TR').includes(q) || a.records.some((r) => r.includes(q))),
+    )
+  }, [typed, status, supplier, query])
+  const narrowed = status !== 'all' || !!supplier || !!query.trim()
   // Selection follows the filter: an alert hidden by the filter is never shown.
   const selected = data?.state === 'done' ? (alerts.some((a) => a.id === picked) ? picked : (alerts[0]?.id ?? null)) : null
 
@@ -704,11 +938,12 @@ export default function ErpAuditPage() {
             </Notice>
           )}
           <Summary run={data} filter={filter} onFilter={setFilter} />
+          <SupplierCard alerts={typed} currency={data.currency ?? null} active={supplier} onPick={setSupplier} />
           <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
             <Card className="max-h-[28rem] overflow-y-auto xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)]">
               <CardHeader
                 title={filter ? TYPE_META[filter].label : 'Bütün uyarılar'}
-                description="Risk tutarına göre sıralı"
+                description={narrowed ? `${int.format(alerts.length)} / ${int.format(typed.length)} uyarı gösteriliyor` : 'Risk tutarına göre sıralı'}
                 actions={
                   <a
                     className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
@@ -719,9 +954,18 @@ export default function ErpAuditPage() {
                   </a>
                 }
               />
+              <ListToolbar
+                run={data}
+                status={status}
+                onStatus={setStatus}
+                query={query}
+                onQuery={setQuery}
+                supplier={supplier}
+                onSupplier={setSupplier}
+              />
               <AlertList alerts={alerts} selected={selected} onSelect={setSelected} />
             </Card>
-            <Card>{selected ? <Detail rid={data.id} aid={selected} /> : <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>}</Card>
+            <Card>{selected ? <Detail rid={data.id} aid={selected} triage={!!data.triage?.enabled} /> : <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>}</Card>
           </div>
         </>
       )}

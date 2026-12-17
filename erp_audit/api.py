@@ -1,16 +1,18 @@
 """HTTP routes for the ledger audit flow (/api/erp-audit)."""
 import json
 from pathlib import Path
+from typing import Literal, Optional
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from procurement_legal.corpus import CorpusError
 from procurement_rag.retrieval_v2 import NormalizerUnavailable
 
 from . import service
+from .triage import MAX_NOTE, TriageError, TriageStore
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
@@ -22,9 +24,14 @@ class SampleRun(BaseModel):
     seed: int = 901
 
 
-def register(app, model_lock, client_factory):
+class Triage(BaseModel):
+    status: Optional[Literal['reviewed', 'false_alarm', 'escalated']] = None
+    note: str = Field('', max_length=MAX_NOTE)
+
+
+def register(app, model_lock, client_factory, storage=None):
     router = APIRouter(prefix='/api/erp-audit')
-    manager = service.Manager()
+    manager = service.Manager(TriageStore(storage) if storage is not None else None)
     app.state.erp_audit = manager
 
     @router.get('/benchmark')
@@ -137,6 +144,15 @@ def register(app, model_lock, client_factory):
     def alert_detail(rid: str, aid: str):
         run, alert = _alert(rid, aid)
         return _guard(service.detail, manager, run, alert)
+
+    @router.patch('/runs/{rid}/alerts/{aid}/triage')
+    def alert_triage(rid: str, aid: str, body: Triage):
+        run, alert = _alert(rid, aid)
+        try:
+            entry = _guard(service.set_triage, run, alert, body.status, body.note)
+        except TriageError as exc:
+            raise HTTPException(422, str(exc)) from None
+        return {'triage': entry}
 
     @router.post('/runs/{rid}/alerts/{aid}/explain')
     def alert_explain(rid: str, aid: str):

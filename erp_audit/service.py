@@ -20,6 +20,7 @@ from . import VERSION
 from procurement_legal.corpus import CorpusError
 
 from .prose_lint import lint, parties
+from .triage import TriageError, alert_key, fingerprint
 from .detect import TYPES, Matcher, confirm, scan, score
 from .duplicates import PairLimit
 from .synth import generate
@@ -152,6 +153,8 @@ class Run:
         self.started = time.time()
         self.seconds = None
         self.explanations = {}
+        self.fingerprint = None
+        self.triage = None
         self.lock = threading.Lock()
 
     def snapshot(self):
@@ -181,7 +184,8 @@ def _safe_error(exc):
 
 
 class Manager:
-    def __init__(self):
+    def __init__(self, triage=None):
+        self.triage = triage
         self.runs = OrderedDict()
         self.lock = threading.Lock()
         self._resource_lock = threading.Lock()
@@ -200,6 +204,7 @@ class Manager:
 
     def start(self, ledger, source):
         run = Run(ledger, source)
+        run.triage = self.triage
         with self.lock:
             if any(r.snapshot()['state'] == 'running' for r in self.runs.values()):
                 raise Busy('Başka bir defter taranıyor; bitince yeniden deneyin.')
@@ -215,6 +220,9 @@ class Manager:
     def _work(self, run):
         try:
             matcher, corpus = self.resources()
+            ledger_fp = fingerprint(run.ledger)
+            with run.lock:
+                run.fingerprint = ledger_fp
 
             def progress(done, total):
                 with run.lock:
@@ -282,7 +290,10 @@ def status(run):
     for u in result['unconfirmed']:
         key = u['engine']['status']
         held[key] = held.get(key, 0) + 1
-    body.update(candidates=result['candidates'], alerts=[_compact(a, snap['explanations']) for a in alerts], by_type=by_type,
+    decisions = _decisions(run)
+    body.update(candidates=result['candidates'], alerts=[_compact(a, snap['explanations'], decisions) for a in alerts],
+                by_type=by_type, triage={'enabled': run.triage is not None,
+                                         'counts': _triage_counts(alerts, decisions)},
                 currency=single, currencies=currencies,
                 confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model')},
                 held=held, matcher=result['matcher'])
@@ -293,8 +304,34 @@ def status(run):
     return body
 
 
-def _compact(alert, explanations):
+def _decisions(run):
+    if run.triage is None or run.fingerprint is None:
+        return {}
+    try:
+        return run.triage.entries(run.fingerprint)
+    except TriageError:
+        return {}
+
+
+def _triage_counts(alerts, decisions):
+    counts = {'open': 0, 'reviewed': 0, 'false_alarm': 0, 'escalated': 0}
+    for a in alerts:
+        entry = decisions.get(alert_key(a))
+        counts[entry['status'] if entry else 'open'] += 1
+    return counts
+
+
+def set_triage(run, alert, status, note=''):
+    if run.triage is None:
+        raise TriageError('İnceleme kaydı bu kurulumda kapalı.')
+    if run.snapshot()['state'] != 'done' or run.fingerprint is None:
+        raise NotReady('Tarama henüz tamamlanmadı.')
+    return run.triage.set(run.fingerprint, alert_key(alert), status, note)
+
+
+def _compact(alert, explanations, decisions=None):
     explained = explanations.get(alert['id'])
+    decision = (decisions or {}).get(alert_key(alert))
     return {'id': alert['id'], 'type': alert['type'], 'title': alert['title'], 'date': alert['date'],
             'supplier_id': alert['supplier_id'], 'risk_amount': alert['risk_amount'], 'currency': alert['currency'],
             'method': alert['method'], 'confirmed_by': alert['engine'].get('confirmed_by'),
@@ -302,7 +339,8 @@ def _compact(alert, explanations):
             'legal_ready': alert['engine'].get('legal_ready', False),
             'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
             'explanation': explained['status'] if explained else None,
-            'lint': len(explained.get('lint') or []) if explained else 0}
+            'lint': len(explained.get('lint') or []) if explained else 0,
+            'triage': decision}
 
 
 def find_alert(run, aid):
@@ -332,6 +370,7 @@ def detail(manager, run, alert):
     with run.lock:
         explained = deepcopy(run.explanations.get(alert['id']))
     return {'alert': {k: v for k, v in alert.items() if k != 'engine'}, 'engine': verdict,
+            'triage': _decisions(run).get(alert_key(alert)),
             'finding': {k: finding[k] for k in ('id', 'control', 'title', 'status', 'observation', 'missing_information',
                                                 'alternative_explanations', 'legal_verdict')}
             | {'model': finding.get('model'), 'origin': finding.get('origin', 'engine')},
@@ -365,7 +404,7 @@ def explain(manager, run, alert, client_factory):
 
 REPORT_COLUMNS = ['Uyarı', 'Tür', 'Tarih', 'Tedarikçi', 'Risk tutarı', 'Para birimi', 'Teyit', 'Yöntem', 'Model olasılığı',
                   'Kayıtlar', 'Bulgu', 'Gözlem', 'Mevzuat kaynakları', 'Hukuki karar', 'LLM gerekçesi durumu', 'LLM gerekçesi',
-                  'Metin uyarıları']
+                  'Metin uyarıları', 'İnceleme durumu', 'İnceleme notu']
 
 
 def _cell(value):
@@ -374,11 +413,15 @@ def _cell(value):
     return "'" + text if text[:1] in ('=', '+', '-', '@', '\t', '\r') else text
 
 
+TRIAGE_LABELS = {'open': 'Açık', 'reviewed': 'İncelendi', 'false_alarm': 'Yanlış alarm', 'escalated': 'Devredildi'}
+
+
 def report_csv(run):
     """Every alert of a finished run as a semicolon CSV for Excel (UTF-8 with BOM)."""
     snap = run.snapshot()
     if snap['state'] != 'done':
         raise NotReady('Tarama henüz tamamlanmadı veya başarısız oldu.')
+    decisions = _decisions(run)
     out = io.StringIO()
     out.write('\ufeff')
     writer = csv.writer(out, delimiter=';', lineterminator='\r\n')
@@ -399,5 +442,7 @@ def report_csv(run):
             engine.get('finding_title'), engine.get('observation'),
             ' '.join(r['source_id'] for r in engine.get('legal_references', [])),
             'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose,
-            ' | '.join(w['message'] for w in explained.get('lint') or []))])
+            ' | '.join(w['message'] for w in explained.get('lint') or []),
+            TRIAGE_LABELS[(decisions.get(alert_key(a)) or {}).get('status', 'open')],
+            (decisions.get(alert_key(a)) or {}).get('note', ''))])
     return out.getvalue()
