@@ -296,7 +296,7 @@ export default function DatasetPage() {
                 251.734 kalem · 1.595.923 olay · bütün adaylar ve kaynak kanıtları
               </span>
             </span>
-            <span className="flex items-center gap-2 font-semibold text-brass">
+            <span className="flex items-center gap-2 font-semibold text-brass-strong">
               Tam veri taraması <ArrowRight className="size-4" />
             </span>
           </Link>

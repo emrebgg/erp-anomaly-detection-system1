@@ -133,6 +133,7 @@ export function WhatsNew() {
   const open = seen !== WHATS_NEW_VERSION
   const close = () => set({ whatsNewSeen: WHATS_NEW_VERSION })
   const items = [
+    ['Anomali analizi ve ERP denetimi', 'Kart ödemelerinde sahtecilik adaylarını ve bir yıllık satın alma defterindeki mükerrer fatura, fazla ödeme, bölünmüş alım gibi uyarıları kanıtlarıyla gösterir.'],
     ['Önce inceleme', 'Kendi Excel veya JSON dosyanızı yükleyin ya da örnekle deneyin. Her bulgu hesaplanan olgular, ilgili kayıtlar ve işlem tarihinde geçerli mevzuatla gelir.'],
     ['Araştırma ayrı bölümde', 'Model başarımı, veri kütüphanesi ve tam veri taraması menüdeki Araştırma grubunda toplanır; günlük işe karışmaz.'],
     ['Rapor ve takip', 'Kayıtlı incelemelere durum ve not ekleyin; PDF, Word ve Excel çıktıları bu bilgisayarda üretilir.'],
@@ -143,7 +144,7 @@ export function WhatsNew() {
       open={open}
       onOpenChange={(o) => !o && close()}
       title={<span className="wordmark text-3xl">Cerno</span>}
-      description="Satın alma kayıtlarını mevzuat dayanağıyla inceleyen yerel uygulama. Verileriniz bu bilgisayardan çıkmaz."
+      description="Ödeme ve satın alma kayıtlarındaki anomalileri mevzuat dayanağıyla inceleyen yerel uygulama. Verileriniz bu bilgisayardan çıkmaz."
       size="md"
       footer={
         <Button variant="primary" onClick={close}>

@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
-import { CircleCheck, CircleAlert, FileText, RotateCw, ShieldCheck } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router'
+import { CircleCheck, CircleAlert, FileSearch, FileText, Radar, RotateCw, ShieldCheck } from 'lucide-react'
 import { Page, PageHeader } from '@/components/shell/PageSkeleton'
 import { Button } from '@/components/ui/button'
-import { Badge, Card, CardHeader, Notice, Skeleton } from '@/components/ui/primitives'
-import { errorMessage } from '@/lib/api/client'
+import { Badge, Card, CardHeader, EmptyState, Notice, Skeleton } from '@/components/ui/primitives'
+import { ApiError, errorMessage } from '@/lib/api/client'
 import {
   useExplain,
   useFocusCase,
@@ -561,6 +561,43 @@ function Method({ summary }: { summary: FocusSummary }) {
 
 /* ------------------------------------------------------------------ page */
 
+const TRAIN_COMMAND = 'python -m anomaly_focus.model'
+
+/** The server answers 503 with the training command when the focus model has not been built on this computer. */
+function modelMissing(e: unknown) {
+  return e instanceof ApiError && e.status === 503 && e.message.includes(TRAIN_COMMAND)
+}
+
+/** A setup step, not a failure: explain what is missing and keep the rest of the app one click away. */
+function ModelMissing({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) {
+  return (
+    <Card className="mb-6">
+      <EmptyState
+        icon={<Radar />}
+        title="Analiz modeli bu bilgisayarda henüz hazır değil"
+        description={
+          <>
+            Kart ödemesi analizi, modelin bir kez eğitilmesini gerektirir. Proje klasöründe aşağıdaki komutu çalıştırın, bitince yeniden deneyin.
+            <code className="mt-3 block rounded-md border border-line bg-surface-2 px-3 py-2 font-mono text-xs text-ink">{TRAIN_COMMAND}</code>
+          </>
+        }
+        action={
+          <>
+            <Button variant="primary" icon={<RotateCw />} onClick={onRetry} disabled={retrying}>
+              {retrying ? 'Deneniyor…' : 'Yeniden dene'}
+            </Button>
+            <Button asChild variant="secondary">
+              <Link to="/erp-denetimi">
+                <FileSearch aria-hidden /> ERP denetimine geç
+              </Link>
+            </Button>
+          </>
+        }
+      />
+    </Card>
+  )
+}
+
 export default function FocusPage() {
   const summary = useFocusSummary()
   const cases = useFocusCases()
@@ -581,11 +618,14 @@ export default function FocusPage() {
         title="Anomali analizi"
         lead="Gerçek ve etiketli kart ödemelerinde sahtecilik adaylarını bulur. Her uyarıyı kanıtla gösterir ve yerel bir dil modeliyle denetlenmiş bir gerekçe yazar."
       />
-      {summary.isError && (
-        <Notice tone="critical" className="mb-6">
-          {errorMessage(summary.error)}
-        </Notice>
-      )}
+      {summary.isError &&
+        (modelMissing(summary.error) ? (
+          <ModelMissing onRetry={() => void Promise.all([summary.refetch(), cases.refetch()])} retrying={summary.isFetching} />
+        ) : (
+          <Notice tone="critical" className="mb-6">
+            {errorMessage(summary.error)}
+          </Notice>
+        ))}
       {summary.isLoading || cases.isLoading ? (
         <div className="space-y-6">
           <Skeleton className="h-48" />
