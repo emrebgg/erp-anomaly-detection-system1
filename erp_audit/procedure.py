@@ -1,12 +1,14 @@
 """Direct-procurement file checks as engine-confirmed alerts (kept out of the frozen ``detect.py``).
 
-Two alert types for active 22/d and 22/f orders, both grounded in the same official source the single-case
-engine already uses (``TR-DT-4``: onay belgesi and piyasa fiyat araştırması in doğrudan temin):
+One alert type for active 22/d and 22/f orders, grounded in the official source the single-case engine already
+uses (``TR-DT-4``: onay belgesi and piyasa fiyat araştırması in doğrudan temin):
 
-* ``direct_documents``: the order file is declared complete (``procurement_documents_complete``) but the approval
-  or market-research reference is empty. Engine control ``direct_documents``.
 * ``approval_sequence``: both dates are given and the market research is dated before the approval. Engine
   control ``approval_research_sequence``. Same-day dates stay ``insufficient_evidence`` (no time of day).
+
+The missing-document check (engine control ``direct_documents``) started here as ``direct_documents`` and was
+measured in the 931-936 blind run; the frozen pipeline v4 on main now ships it as ``missing_documents``, so it is
+no longer emitted here (one alert per order, not two).
 
 A candidate becomes an alert only when the engine, run on that order alone, returns ``review_candidate`` for the
 control. An incomplete file, a missing date or an unverified source date is held back, never guessed. Alert ids
@@ -19,13 +21,12 @@ from procurement_legal.schemas import ReviewRequest
 
 from . import detect
 
-VERSION = 'erp-procedure-v1'
-TYPES = {'direct_documents': 'Doğrudan temin belgesi eksik',
-         'approval_sequence': 'Onaydan önce fiyat araştırması'}
-CONTROL = {'direct_documents': 'direct_documents', 'approval_sequence': 'approval_research_sequence'}
+VERSION = 'erp-procedure-v2'
+TYPES = {'approval_sequence': 'Onaydan önce fiyat araştırması'}
+CONTROL = {'approval_sequence': 'approval_research_sequence'}
 ALL_TYPES = {**detect.TYPES, **TYPES}
 METHODS = ('direct_22d', 'direct_22f')
-LABEL_KEYS = {'document_orders': 'direct_documents', 'sequence_orders': 'approval_sequence'}
+LABEL_KEYS = {'sequence_orders': 'approval_sequence'}
 
 
 def _alert(kind, order):
@@ -35,13 +36,11 @@ def _alert(kind, order):
 
 
 def candidates(ledger):
-    """Liberal rule pass; the engine decides. Incomplete files are still sent so the hold-back is counted."""
+    """Liberal rule pass; the engine decides."""
     out = []
     for order in ledger['orders']:
         if order.get('status', 'active') != 'active' or order.get('method') not in METHODS:
             continue
-        if not order.get('approval_reference', '').strip() or not order.get('market_research_reference', '').strip():
-            out.append(_alert('direct_documents', order))
         approval, research = order.get('approval_date'), order.get('market_research_date')
         if approval and research and research <= approval:
             out.append(_alert('approval_sequence', order))

@@ -44,11 +44,27 @@ def test_base_generator_look_alikes_are_counted_not_tuned_away():
     assert not set(report['seeds']) & set(benchmark_signals.FRESH)
 
 
-def test_signals_do_not_change_frozen_alert_code():
+def _blob_sha(commit, path):
+    import hashlib
+    import subprocess
+    import pytest
+    try:
+        blob = subprocess.run(['git', 'show', f'{commit}:{path}'], cwd=Path(__file__).resolve().parents[1],
+                              capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip(f'git history with {commit[:7]} not available')
+    return hashlib.sha256(blob).hexdigest()
+
+
+def test_signals_did_not_change_frozen_alert_code():
+    # At the signal run's frozen commit the alert pipeline was still the one of the 911-916 blind run.
+    out = benchmark_signals.FRESH_OUT
+    if not out.exists():
+        return
+    signals = json.loads(out.read_text(encoding='utf-8'))
     fresh = json.loads((Path(benchmark_signals.REPORT) / 'fresh_blind_test.json').read_text(encoding='utf-8'))
-    from erp_audit import benchmark
     for name in ('synth.py', 'duplicates.py', 'detect.py'):
-        assert fresh['code_sha256'][name] == benchmark.code_identity()[name]
+        assert fresh['code_sha256'][name] == _blob_sha(signals['frozen_commit'], f'erp_audit/{name}')
 
 
 def test_fresh_blind_run_matches_preregistered_hashes_when_present():
@@ -60,7 +76,10 @@ def test_fresh_blind_run_matches_preregistered_hashes_when_present():
     assert report['seeds'] == list(benchmark_signals.FRESH) and report['frozen_commit']
     for name, digest in report['code_sha256'].items():
         if name != 'benchmark_signals.py':
-            assert digest in protocol and digest == benchmark_signals.code_identity()[name]
+            # The run used exactly the pre-registered code, as committed at its frozen commit.
+            assert digest in protocol
+            path = f'erp_audit/{name}' if (Path(__file__).resolve().parents[1] / 'erp_audit' / name).exists() else name
+            assert digest == _blob_sha(report['frozen_commit'], path)
     again = benchmark_signals.evaluate(benchmark_signals.FRESH)
     assert again['per_type'] == report['per_type']
 

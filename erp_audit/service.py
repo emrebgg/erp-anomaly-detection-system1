@@ -130,9 +130,9 @@ LABEL_SHAPES = {'duplicate_pairs': (('first', 'invoices'), ('second', 'invoices'
                 'early_payments': (('payment', 'payments'),),
                 'split_orders': (('orders', 'orders'),),
                 'limit_orders': (('order', 'orders'),),
-                'document_orders': (('order', 'orders'),),
+                'missing_documents': (('order', 'orders'),),
                 'sequence_orders': (('order', 'orders'),)}
-OPTIONAL_LABELS = ('document_orders', 'sequence_orders')  # procedure labels, only in injected ledgers
+OPTIONAL_LABELS = ('sequence_orders',)  # procedure labels, only in injected ledgers
 
 
 def _labels(labels, ledger):

@@ -30,6 +30,7 @@ TYPES = {
     'payment_before_acceptance': 'Kabulden önce kesin ödeme',
     'split_purchase': 'Aynı ihtiyacın 22/d alımlarına bölünmesi',
     'limit_22d': '22/d parasal limitini aşan alım',
+    'missing_documents': '22/d dosyasında onay veya fiyat araştırması belgesi eksik',
 }
 # Reviewed for this derived finding only; the engine's invoice_repeat text assumes
 # an identical document number and is not reused here.
@@ -38,7 +39,8 @@ NEAR_DUPLICATE_CONNECTION = ('Fatura tarihi, seri-sıra numarası ve taraf kimli
                              'bir modelin olasılık tahminidir. Aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya '
                              'e-fatura kimliğiyle incelenir; bu hüküm tek başına tekrar ödeme yasağı olarak yorumlanmaz.')
 CONTROL = {'overpayment': 'payment_repeat', 'payment_before_acceptance': 'acceptance_before_payment',
-           'split_purchase': 'split_purchase', 'limit_22d': 'direct_22d_limit', 'duplicate_invoice': 'invoice_repeat'}
+           'split_purchase': 'split_purchase', 'limit_22d': 'direct_22d_limit', 'duplicate_invoice': 'invoice_repeat',
+           'missing_documents': 'direct_documents'}
 
 
 class Matcher:
@@ -91,7 +93,7 @@ def subcase(ledger, invoice_ids=(), order_ids=(), index=None, kind=None, payment
     if kind in (None, 'payment_before_acceptance'):
         until = tables['payments'][payment_id]['date'] if payment_id in tables['payments'] else None
         accepted = [r for o in orders for r in receipts[o] if until is None or r['date'] <= until]
-    if kind in ('split_purchase', 'limit_22d'):
+    if kind in ('split_purchase', 'limit_22d', 'missing_documents'):
         paid = []
     body = {'context': ledger['context'], 'orders': [tables['orders'][o] for o in orders], 'invoices': invoices,
             'receipts': accepted, 'payments': paid,
@@ -260,6 +262,15 @@ def candidates(ledger, matcher, corpus):
             out.append({'type': 'limit_22d', 'invoices': [], 'orders': [order['id']], 'payment': None,
                         'unit': order['id'], 'probability': None, 'method': 'rule', 'risk_amount': float(order['amount']), 'currency': order['currency'],
                         'date': order['date'], 'supplier_id': order['supplier_id']})
+    for order in ledger['orders']:
+        # Liberal: any active direct purchase lacking a reference. The engine decides,
+        # and excludes files whose document transfer is declared incomplete.
+        if (order.get('status', 'active') != 'active' or order.get('method') not in ('direct_22d', 'direct_22f')
+                or (order.get('approval_reference') and order.get('market_research_reference'))):
+            continue
+        out.append({'type': 'missing_documents', 'invoices': [], 'orders': [order['id']], 'payment': None,
+                    'unit': order['id'], 'probability': None, 'method': 'rule', 'risk_amount': float(order['amount']),
+                    'currency': order['currency'], 'date': order['date'], 'supplier_id': order['supplier_id']})
     return out
 
 
@@ -283,7 +294,7 @@ def confirm(ledger, candidate, corpus, index=None):
             finding = next(f for f in result['findings'] if f['id'] == fid)
     elif kind == 'payment_before_acceptance':
         finding = _pick(result, 'acceptance_before_payment', {_ref(result, 'payments', candidate['payment'])})
-    elif kind in ('split_purchase', 'limit_22d'):
+    elif kind in ('split_purchase', 'limit_22d', 'missing_documents'):
         finding = _pick(result, CONTROL[kind], {_ref(result, 'orders', o) for o in candidate['orders']})
     else:
         finding = _pick(result, CONTROL[kind], {_ref(result, 'invoices', i) for i in candidate['invoices']})
@@ -331,7 +342,8 @@ def units(ledger):
             'overpayment': {d['invoice'] for d in labels.get('overpayment_invoices', [])},
             'payment_before_acceptance': {d['payment'] for d in labels.get('early_payments', [])},
             'split_purchase': {o for d in labels.get('split_orders', []) for o in d['orders']},
-            'limit_22d': {d['order'] for d in labels.get('limit_orders', [])}}
+            'limit_22d': {d['order'] for d in labels.get('limit_orders', [])},
+            'missing_documents': {d['order'] for d in labels.get('missing_documents', [])}}
 
 
 def flagged_units(alerts):

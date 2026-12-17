@@ -9,7 +9,7 @@ export type AuditType =
   | 'payment_before_acceptance'
   | 'split_purchase'
   | 'limit_22d'
-  | 'direct_documents'
+  | 'missing_documents'
   | 'approval_sequence'
 
 export interface Rates {
@@ -197,7 +197,7 @@ export interface AlertDetail {
 
 export interface Benchmark {
   seeds: number[]
-  per_type: Record<AuditType, Rates>
+  per_type: Partial<Record<AuditType, Rates>>
   overall: Rates
   duplicate_exact_rule_only: Rates
   split_engine_heuristic_only: Rates
@@ -213,7 +213,7 @@ export interface Benchmark {
   }
   fresh: {
     seeds: number[]
-    per_type: Record<AuditType, Rates>
+    per_type: Partial<Record<AuditType, Rates>>
     overall: Rates
     duplicate_exact_rule_only: Rates
     frozen_commit: string | null
