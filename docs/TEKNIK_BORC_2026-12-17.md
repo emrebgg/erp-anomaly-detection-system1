@@ -160,4 +160,46 @@ python -X utf8 -m erp_audit.llm_eval --seeds 955 956 957 958 --per 4 --prompt er
 
 ## 4. Linux'ta tam Python paketi
 
-Bkz. aşağıdaki §4 (koşu sonucu).
+**Koşu:** `main` `1c2f621`, Linux (bulut kabı, 4 çekirdek, Python 3.13.18), `requirements-lock.txt` + `pytest-xdist`
+ile temiz sanal ortam. Komut:
+
+```
+python -X utf8 -m pytest -q -rs -n 4
+```
+
+**Sonuç:** **3.643 geçti, 0 başarısız, 0 hata, 220 atlandı.** Süre 11 dk 46 sn.
+
+- Önceki bulut koşularında görülen ~12 başarısız / 11 hata (eksik `output/` PDF'leri, anlık görüntüler) bu sürümde
+  yok.
+- Bu daldaki yeni testlerle birlikte `tests/test_erp_audit*.py`: 115 geçti.
+- **GitHub Actions:** aynı commit'te (`1c2f621`, koşu 50080127845) dört Python parçası ve web işi başarılı. En uzun
+  parça 6 dk 40 sn sürdü; 30 dakikalık sınırın çok altında.
+
+**Atlananlar (220, tamamı yerel veri/model gerektiren testler):** her biri depoyla dağıtılmayan bir yayıncı verisi,
+eğitilmiş ağırlık ya da dondurulmuş çıktı paketi arar. Bunlar `D:\tez_data` / yerel `data/` ve `output/` gerektiren
+testlerdir; atlanmış sayılır, başarısızlık değildir. En büyük gruplar:
+
+| Neden (pytest mesajı) | Test |
+|---|---:|
+| context v2 artifacts are not complete yet | 38 |
+| Released ledger artifacts are not available | 17 |
+| source v3 / development / ERPsim kaynak-model paketleri yok | 21 |
+| Dondurulmuş V3, fusion v4, learner v5, grouped v6 paketleri yok | 20 |
+| IEEE v1/v2, kart ödemesi, fatura v1/v2 dondurulmuş paketleri yok | 23 |
+| BPI sekans v2, SAP-IDES, broad v3 gerçek veri çıktıları yok | 13 |
+| `anomaly_focus` modeli bu makinede eğitilmedi | 9 |
+| Diğer yerel kaynak, FinRCA, literatür, ağırlık paketleri | 78 |
+| `web/dist/index.html` derlenmedi (yalnız arayüz paketi testi) | 1 |
+
+Ağ veya Windows'a özgü bir neden yok. Tek ağ istisnası, ayrı indirilen rapor PDF'idir (`test_procurement_report_table.py`).
+
+**Windows tarafı:** bu oturumda Windows'ta koşu yapılamadı. `DEGERLENDIRME` §1'e göre Windows'ta bilinen tek kırık
+(`scale.py` içindeki `import resource`) `2a75c09` ile düzeltildi. Windows'ta tam paketin geçtiği **doğrulanmadı**.
+
+**Uyarılar (11):** üçü dikkat ister, hiçbiri test kırmıyor.
+
+- `starlette.testclient` ile `httpx` kullanımı kullanımdan kalkıyor.
+- `invoice_benchmark/features.py:179`: pandas 3'te `copy=` anahtarı kaldırılacak.
+- `invoice_benchmark/features.py:349`: sayısal taşma (`overflow encountered in scalar divide`).
+
+`invoice_benchmark` dondurulmuş bir çalışmaya ait olabileceği için dokunulmadı.
