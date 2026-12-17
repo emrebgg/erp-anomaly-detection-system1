@@ -185,6 +185,15 @@ class OperationalFeatures:
             out['c1_over_c13'] = (c1 / (c13 + 1.0)) if (math.isfinite(c1) and math.isfinite(c13) and c13 >= 0) else np.nan
             out['c1_over_c2'] = (c1 / (c2 + 1.0)) if (math.isfinite(c1) and math.isfinite(c2) and c2 >= 0) else np.nan
             out['missing_field_count'] = float(sum(1 for f in entry['numeric_fields'] if not math.isfinite(number(v.get(f)))))
+            # Card/address codes and e-mail domains as model inputs (not only as
+            # training-reference keys). The chronological split keeps every
+            # evaluation row later than training; codes can recur across that
+            # boundary, so this partly learns known-entity risk, not only
+            # transferable behaviour.
+            for field in ('card1','addr1'):
+                out['code:'+field]=number(v.get(field))
+            for field in ('P_emaildomain','R_emaildomain'):
+                out['domain:'+field]=str(v.get(field) or '__missing__')
         for field,counts in self.counts.items():
             key=_entity_value(v,field);out['reference_count:'+field]=counts.get(key,0)
             amount=v.get('amount',v.get('bid_price',v.get('TransactionAmt')))

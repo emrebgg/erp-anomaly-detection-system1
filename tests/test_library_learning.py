@@ -159,3 +159,24 @@ def test_eu_cartels_competition_features_fit_only_training_rows():
     assert row['buyer_distinct_bidders'] == 2.0
     assert row['bidder_single_bid_rate'] == 1.0
     assert row['relative_bid_country_year'] == pytest.approx(1.0)
+
+
+def test_ieee_codes_and_domains_are_model_inputs_without_labels():
+    entry = {'id': 'ieee_cis_real', 'numeric_fields': ['TransactionAmt', 'C1', 'C2', 'C13'], 'categorical_fields': []}
+    case = {'id': 'I1', 'group_id': 'G1', 'values': {
+        'TransactionAmt': 10.5, 'C1': 1, 'C2': 1, 'C13': 1, 'card1': '13926', 'addr1': '315',
+        'P_emaildomain': 'gmail.com', 'R_emaildomain': None}}
+    row = OperationalFeatures(entry).fit([case]).row(case)
+    assert row['code:card1'] == 13926.0 and row['code:addr1'] == 315.0
+    assert row['domain:P_emaildomain'] == 'gmail.com'
+    assert row['domain:R_emaildomain'] == '__missing__'
+    assert not any('fraud' in k.lower() or 'label' in k.lower() for k in row)
+
+
+def test_deep_candidates_join_only_listed_sources():
+    from procurement_desktop.dataset_library.learning import DEEP_SPECS, DEEP_DATASETS
+    cases, entry, splits, labels = corpus()
+    development = {cases[i]['id']: labels[cases[i]['id']] for s in ('train', 'calibration') for i in splits[s]}
+    audit, _ = fit_select(cases, entry, splits, development, Event())
+    assert entry['id'] not in DEEP_DATASETS
+    assert not any(k.split('/', 1)[1] in DEEP_SPECS for k in audit['candidates'])
