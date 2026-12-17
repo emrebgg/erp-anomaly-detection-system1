@@ -1,0 +1,472 @@
+{
+  "version": "erp_audit_v1",
+  "kind": "fresh_blind_synthetic_test",
+  "seeds": [
+    931,
+    932,
+    933,
+    934,
+    935,
+    936
+  ],
+  "generated_at": "2026-12-17T09:17:22.268132+00:00",
+  "seconds": 14.6,
+  "per_type": {
+    "duplicate_invoice": {
+      "tp": 143,
+      "fp": 4,
+      "fn": 8,
+      "precision": 0.9727891156462585,
+      "recall": 0.9470198675496688,
+      "f1": 0.959731543624161
+    },
+    "overpayment": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "payment_before_acceptance": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "split_purchase": {
+      "tp": 102,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "limit_22d": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "missing_documents": {
+      "tp": 96,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "research_before_approval": {
+      "tp": 92,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "overall": {
+    "tp": 611,
+    "fp": 4,
+    "fn": 8,
+    "precision": 0.9934959349593496,
+    "recall": 0.9870759289176091,
+    "f1": 0.9902755267423015
+  },
+  "duplicate_exact_rule_only": {
+    "tp": 46,
+    "fp": 0,
+    "fn": 105,
+    "precision": 1.0,
+    "recall": 0.304635761589404,
+    "f1": 0.467005076142132
+  },
+  "split_engine_heuristic_only": {
+    "tp": 102,
+    "fp": 225,
+    "fn": 0,
+    "precision": 0.3119266055045872,
+    "recall": 1.0,
+    "f1": 0.4755244755244756
+  },
+  "ledgers": [
+    {
+      "seed": 931,
+      "invoices": 2294,
+      "payments": 2445,
+      "orders": 1736,
+      "receipts": 2233,
+      "candidates": 145,
+      "alerts": 95,
+      "unconfirmed": 50,
+      "seconds": 2.46,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 24,
+          "fp": 2,
+          "fn": 2
+        },
+        "overpayment": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "missing_documents": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "research_before_approval": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 932,
+      "invoices": 2178,
+      "payments": 2319,
+      "orders": 1642,
+      "receipts": 2114,
+      "candidates": 139,
+      "alerts": 89,
+      "unconfirmed": 50,
+      "seconds": 2.19,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 1
+        },
+        "overpayment": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "missing_documents": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "research_before_approval": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 933,
+      "invoices": 2303,
+      "payments": 2435,
+      "orders": 1735,
+      "receipts": 2234,
+      "candidates": 151,
+      "alerts": 95,
+      "unconfirmed": 56,
+      "seconds": 2.53,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 25,
+          "fp": 1,
+          "fn": 1
+        },
+        "overpayment": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "missing_documents": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "research_before_approval": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 934,
+      "invoices": 2225,
+      "payments": 2367,
+      "orders": 1656,
+      "receipts": 2172,
+      "candidates": 142,
+      "alerts": 91,
+      "unconfirmed": 51,
+      "seconds": 2.31,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 0
+        },
+        "overpayment": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "missing_documents": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "research_before_approval": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 935,
+      "invoices": 2231,
+      "payments": 2372,
+      "orders": 1672,
+      "receipts": 2173,
+      "candidates": 136,
+      "alerts": 89,
+      "unconfirmed": 47,
+      "seconds": 2.15,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 2
+        },
+        "overpayment": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "missing_documents": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "research_before_approval": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "seed": 936,
+      "invoices": 2199,
+      "payments": 2339,
+      "orders": 1662,
+      "receipts": 2128,
+      "candidates": 135,
+      "alerts": 90,
+      "unconfirmed": 45,
+      "seconds": 2.34,
+      "per_type": {
+        "duplicate_invoice": {
+          "tp": 23,
+          "fp": 1,
+          "fn": 2
+        },
+        "overpayment": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "payment_before_acceptance": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "split_purchase": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0
+        },
+        "limit_22d": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0
+        },
+        "missing_documents": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "research_before_approval": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  ],
+  "matcher": {
+    "version": "erp_audit_v1",
+    "features": [
+      "exact_no",
+      "norm_equal",
+      "digits_equal",
+      "edit_distance",
+      "similarity",
+      "transposition",
+      "log_seq_gap",
+      "day_gap",
+      "amount_rel_diff",
+      "vat_ratio",
+      "same_order",
+      "order_overbilled",
+      "extra_invoices",
+      "shape_breaks",
+      "log_same_amount"
+    ],
+    "params": {
+      "objective": "binary",
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_data_in_leaf": 10,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "seed": 20261216,
+      "deterministic": true,
+      "force_row_wise": true,
+      "num_threads": 1,
+      "verbose": -1
+    },
+    "rounds": 300,
+    "threshold": 0.3,
+    "threshold_rule": "max F1 on leave-one-ledger-out predictions, exact-number repeats always flagged",
+    "train_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "test_seeds_used": false,
+    "oof": {
+      "pairs": 3320,
+      "positive_pairs": 201,
+      "tp": 197,
+      "fp": 7,
+      "fn": 4,
+      "precision": 0.9656862745098039,
+      "recall": 0.9800995024875622,
+      "f1": 0.9728395061728394
+    },
+    "oof_exact_rule_only": {
+      "tp": 50,
+      "fp": 1,
+      "fn": 151,
+      "precision": 0.9803921568627451,
+      "recall": 0.24875621890547264,
+      "f1": 0.3968253968253968
+    },
+    "model_sha256": "fc9e6edfaff3f59932e8d05d4f2dd04e9cf7621d117063a600c27cbdab72150e",
+    "code_sha256": {
+      "synth.py": "ab76c0d58a290a4be7fb04470e9a87bdaa6bac536f51d728a83ce381ee8d7707",
+      "duplicates.py": "677254e221bcd64733fff96defd9e6f396be4de38e0fee017475ddc9b6e1c229",
+      "detect.py": "639dd440e069439df386d4d9e6de6484b3a9aa6dfb7fc3b963f7adbe8f487804",
+      "benchmark.py": "5e3a6a5dfe0498fe72e9661ee75983a3a2b4f404c8a075c31221ebaaf9af1464"
+    },
+    "trained_at": "2026-12-16T17:15:17.010476+00:00"
+  },
+  "code_sha256": {
+    "synth.py": "c0faeedc88735a841c98b18e56cf9aae55276541d7b4ede0f329661d5df89851",
+    "duplicates.py": "fc968eac3b942ff080da10e68f0de3fb8d04df8991b10a8497103881c1ab536e",
+    "detect.py": "b16b8b7e7ee0bcc812cfc2c7f86f5fcfe3d2a6792d1da9522227a6d1ba894418",
+    "benchmark.py": "668542e0c90ee4807cc1758956e9ec7156b1d9d08905a134706566f789260886"
+  },
+  "registry_sha256": "9137c70317edf3e77b4c4f70114bc5b8864b9bc8fd1949dc0b2166996ad77d67",
+  "synthetic": true,
+  "labels": "generator injection log (developer-written), not expert or institution labels",
+  "legal_validation": false,
+  "semantic_validation": false,
+  "protocol": "fresh_blind_protocol_v5.md",
+  "frozen_commit": "225d2a7"
+}

@@ -7,19 +7,16 @@ report counts accepted and rejected drafts with the validator's failure code.
 
     python -m erp_audit.llm_eval [--seeds 901 902] [--per 3] [--out llm_rationales.json] [--prompt v3]
 
-Seeds outside the screen's sample list are generated directly (same generator). The used direct-procurement
-blind ledgers 931-936 come with their injected file anomalies, so their approval-sequence alerts are covered:
-
-    python -m erp_audit.llm_eval --seeds 931 932 --per 3 --out llm_rationales_931-932.json
+Seeds outside the screen's sample list are generated directly (same generator).
 """
 import argparse
 import json
 import time
 from pathlib import Path
 
-from .procedure import ALL_TYPES as TYPES
+from .detect import TYPES
 from .rationale import PROMPTS
-from .service import PROCEDURE_SEEDS, Manager, explain, find_alert, sample
+from .service import Manager, explain, find_alert
 from .synth import generate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,16 +37,11 @@ def pick(alerts, per):
     return groups
 
 
-def ledger(seed):
-    """Plain generated ledger; the 931-936 demo ledgers keep their injected procedure anomalies."""
-    return sample(seed) if seed in PROCEDURE_SEEDS else generate(seed)
-
-
 def main(seeds, per, out=OUT, prompt='v3'):
     manager = Manager()
     rows = []
     for seed in seeds:
-        run = manager.start(ledger(seed), {'kind': 'sample', 'seed': seed})
+        run = manager.start(generate(seed), {'kind': 'sample', 'seed': seed})
         while run.snapshot()['state'] == 'running':
             time.sleep(0.2)
         snap = run.snapshot()
@@ -72,7 +64,6 @@ def main(seeds, per, out=OUT, prompt='v3'):
                       flush=True)
                 _write(rows, seeds, per, out, prompt)
     _write(rows, seeds, per, out, prompt)
-    return out
 
 
 def _write(rows, seeds, per, out=OUT, prompt='v3'):

@@ -18,7 +18,12 @@ SEVERE = ('ihlal edilmiş', 'ihlal etmiş', 'ihlal edildiği açık', 'kamu zara
 HEDGES = ('olup olmadığı', 'tek başına', 'doğrulan', 'incelen', 'değerlendiril', 'olabilir', 'ancak', 'işaret',
           'gerekebilir', 'gerektirebilir', 'şüphe', 'olasılı', 'kanıtlamaz', 'yeterli değil')
 RECORD_ID = re.compile(r'\b[IOPR]\d{3}-\d{6}\b')
-WINDOW = 30
+_STEMS = '|'.join(sorted((re.escape(w) for w in BUYER_WORDS + SUPPLIER_WORDS), key=len, reverse=True))
+# The id's own head noun right after it: "TED-1 tedarikçisine", "HASTANE-9 idaresi", "TED-1 tedarikçili".
+_AFTER = re.compile(r"^\)?\s*(?:'\w+\s+)?(" + _STEMS + r")(?:s[ıiuü]|l[ıiuü])\w*")
+# A bare or possessive role noun right before it: "aynı alıcı (TED-1", "Tedarikçi TED-1", "tedarikçisi TED-1".
+# Genitive or case-marked words ("kurumun TED-1'e ödemesi") state a relation, not the id's role.
+_BEFORE = re.compile(r"(?:^|[^\w])(" + _STEMS + r")(?:s[ıiuü])?\s*[(:]?\s*$")
 
 
 def _texts(output):
@@ -29,6 +34,12 @@ def _texts(output):
 
 def _sentences(text):
     return [s for s in re.split(r'(?<=[.!?])\s+', text) if s]
+
+
+def _role(after, before):
+    """The role word that names an id: its head noun after it, else a role noun right before it."""
+    m = _AFTER.match(after) or _BEFORE.search(before)
+    return m.group(1) if m else None
 
 
 def lint(output, suppliers, buyers, records=None):
@@ -46,11 +57,8 @@ def lint(output, suppliers, buyers, records=None):
                                         (buyers, SUPPLIER_WORDS, 'buyer_called_supplier', 'alıcı idare')):
             for pid in ids:
                 for m in re.finditer(re.escape(pid.casefold()), low):
-                    before = low[max(0, m.start() - WINDOW):m.start()]
-                    # The role word closest to the id decides ("hastanenin tedarikçisi TED-1" is fine).
-                    near = max(((before.rfind(w), w) for w in BUYER_WORDS + SUPPLIER_WORDS if w in before), default=None)
-                    hit = near[1] if near and near[1] in wrong else None
-                    if hit:
+                    hit = _role(low[m.end():m.end() + 40], low[max(0, m.start() - 40):m.start()])
+                    if hit in wrong:
                         warnings.append({'code': code, 'where': where, 'id': pid, 'word': hit,
                                          'message': f'{pid} kayıtlarda {label}; metinde “{hit}” olarak anılmış.'})
         for sentence in _sentences(low):
