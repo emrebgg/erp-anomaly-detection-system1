@@ -77,7 +77,7 @@ function Quality({ report, archived }: { report: LibraryReport; archived: boolea
             : 'Precision / recall %80 hedefi doğrulanmadı'}
         </Badge>
       </div>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0}>
         <table className="w-full text-left text-xs" aria-label="Model ve taban karşılaştırması">
           <thead>
             <tr className="text-muted">

@@ -243,7 +243,7 @@ function SelectedResult({ value, runId }: { value: PerformanceDataset; runId: st
               </section>
             </div>
             {value.baseline && (
-              <section className="overflow-x-auto" aria-label="Aynı değerlendirmede taban karşılaştırması">
+              <section className="overflow-x-auto" aria-label="Aynı değerlendirmede taban karşılaştırması" tabIndex={0}>
                 <h3 className="mb-3 text-sm font-bold text-ink">
                   Aynı kayıtlarda önceki taban ve seçilen model
                 </h3>
@@ -318,7 +318,7 @@ function SelectedResult({ value, runId }: { value: PerformanceDataset; runId: st
               Bu oranlar model seçimi için kullanılan doğrulama bölümündendir. Yukarıdaki ayrı değerlendirme
               sonuçlarıyla aynı ölçüm değildir.
             </p>
-            <div className="mt-3 overflow-x-auto">
+            <div className="mt-3 overflow-x-auto" tabIndex={0}>
               <table
                 className="w-full min-w-[650px] text-left text-xs"
                 aria-label="Doğrulama bölümündeki model adayları"
@@ -547,7 +547,7 @@ export default function PerformancePage() {
                 </Button>
               </div>
             </header>
-            <div className="max-h-[32rem] overflow-auto">
+            <div className="max-h-[32rem] overflow-auto" tabIndex={0}>
               <table
                 className="w-full min-w-[900px] text-left text-xs"
                 aria-label="Veri seti bazında model başarımı"

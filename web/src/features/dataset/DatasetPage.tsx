@@ -296,7 +296,7 @@ export default function DatasetPage() {
                 251.734 kalem · 1.595.923 olay · bütün adaylar ve kaynak kanıtları
               </span>
             </span>
-            <span className="flex items-center gap-2 font-semibold text-brass">
+            <span className="flex items-center gap-2 font-semibold text-brass-strong">
               Tam veri taraması <ArrowRight className="size-4" />
             </span>
           </Link>
@@ -315,11 +315,11 @@ export default function DatasetPage() {
                   Gerçek bir işletmenin satın alma süreç olayları. Bu uygulamadaki örneklem, özgün kaynaktan
                   alınan tam kalem geçmişlerini içerir.
                 </p>
-                <dl className="mt-5 grid grid-cols-3 gap-3">
+                <div className="mt-5 grid grid-cols-3 gap-3">
                   <Stat label="İncelenecek kalem" value={fmt.num(data.counts.cases)} />
                   <Stat label="Kaynak olay" value={fmt.num(data.counts.events)} />
                   <Stat label="Satın alma belgesi" value={fmt.num(data.counts.purchase_documents)} />
-                </dl>
+                </div>
                 <p className="mt-4 text-xs text-muted">
                   Tam kaynak: {fmt.num(data.provenance.source_cases)} kalem ·{' '}
                   {fmt.num(data.provenance.source_events)} olay. Analiz aşağıdaki örnekleme uygulanır.
@@ -553,7 +553,7 @@ export default function DatasetPage() {
                   title="Hangi kontrol ne buldu?"
                   description="Bir kalem birden çok kontrolle işaretlenebilir. Uygulanan sayı, o kontrolün akış ve olay koşullarını sağlayan kalemlerdir."
                 />
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" tabIndex={0}>
                   <table className="w-full text-left text-sm">
                     <thead>
                       <tr className="border-b border-line text-xs text-muted">
@@ -598,7 +598,7 @@ export default function DatasetPage() {
                 </Badge>
               }
             />
-            <div className="max-h-72 overflow-auto">
+            <div className="max-h-72 overflow-auto" tabIndex={0}>
               <table className="w-full text-left text-xs">
                 <thead className="sticky top-0 bg-surface-2">
                   <tr>

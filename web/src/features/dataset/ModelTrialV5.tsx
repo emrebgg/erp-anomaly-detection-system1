@@ -63,7 +63,7 @@ export function ModelTrialV5() {
         Bu tablo sabitlenmiş eğitim/doğrulama ayrımından çıkan dondurulmuş değerlendirme sonuçlarıdır; bağımsız
         kör kurum testi veya hukuk/anlam doğruluğu yerine geçmez.
       </Notice>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0}>
         <table
           className="w-full min-w-[920px] text-left text-xs"
           aria-label="V5 model ve gerçek veri değerlendirme tablosu"

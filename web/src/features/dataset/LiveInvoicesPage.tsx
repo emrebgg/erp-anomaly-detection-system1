@@ -412,7 +412,7 @@ export default function LiveInvoicesPage() {
                       {count(rows.data.total)} işlem · {offset + (rows.data.total ? 1 : 0)}–
                       {Math.min(offset + 30, rows.data.total)}
                     </p>
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto" tabIndex={0}>
                       <table className="w-full min-w-[640px] text-left text-sm">
                         <thead>
                           <tr className="border-b border-line">

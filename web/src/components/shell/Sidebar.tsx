@@ -135,7 +135,7 @@ export function Sidebar() {
         collapsed ? 'w-[4.5rem]' : 'w-64',
       )}
     >
-      <Link to="/" className={cn('flex items-center gap-3 px-5 pb-5 pt-5', collapsed && 'justify-center px-0')} aria-label="Cerno — Başlangıç">
+      <Link to="/" className={cn('flex items-center gap-3 px-5 pb-5 pt-5', collapsed && 'justify-center px-0')} aria-label={collapsed ? 'Cerno, ana sayfa' : undefined}>
         <BrandMark className="size-8 shrink-0" />
         {!collapsed && (
           <span className="leading-tight">
