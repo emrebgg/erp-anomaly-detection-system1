@@ -19,6 +19,28 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/locked_test_v3.json'
 LLM_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales.json'
 LLM_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/llm_rationales_v4.json'
+PROMPT_RUNS = (('v3', ROOT / 'docs/benchmarks/erp_audit_v1/llm_prompt_v3_941.json'),
+               ('erp_roles_1', ROOT / 'docs/benchmarks/erp_audit_v1/llm_prompt_roles_941.json'))
+ROLE_CODES = ('supplier_called_buyer', 'buyer_called_supplier')
+
+
+def prompt_comparison():
+    """Pre-registered v3 vs erp_roles_1 comparison on ledgers 941-944 (llm_prompt_protocol.md)."""
+    rows = []
+    for name, path in PROMPT_RUNS:
+        try:
+            llm = json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return None
+        accepted = [r for r in llm['rows'] if r['status'] == 'llm_draft']
+        codes = [w['code'] for r in accepted for w in r.get('lint') or []]
+        rows.append({'prompt': name, 'seeds': llm['seeds'], 'attempts': llm['attempts'], 'accepted': len(accepted),
+                     'role_warnings': sum(c in ROLE_CODES for c in codes),
+                     'other_warnings': sum(c not in ROLE_CODES for c in codes)})
+    base, roles = rows
+    rows_ok = (roles['role_warnings'] < base['role_warnings'] and roles['accepted'] >= base['accepted'] - 3
+               and roles['other_warnings'] <= base['other_warnings'])
+    return {'runs': rows, 'criteria_met': rows_ok, 'protocol': 'llm_prompt_protocol.md'}
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 
@@ -75,6 +97,7 @@ def register(app, model_lock, client_factory, storage=None):
                 continue
             body['llm_runs'].append(row)
         body['llm'] = body['llm_runs'][0] if body['llm_runs'] else None
+        body['prompt_comparison'] = prompt_comparison()
         return body
 
     @router.get('/sample.json')

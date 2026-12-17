@@ -109,6 +109,7 @@ export interface Explanation {
   raw_reply: string | null
   packet_sha256: string
   lint?: LintWarning[]
+  prompt?: string
 }
 
 export interface LintWarning {
@@ -189,6 +190,11 @@ export interface Benchmark {
     lint?: { drafts_with_warnings: number; codes: Record<string, number> } | null
   } | null
   llm_runs?: NonNullable<Benchmark['llm']>[]
+  prompt_comparison?: {
+    runs: { prompt: string; seeds: number[]; attempts: number; accepted: number; role_warnings: number; other_warnings: number }[]
+    criteria_met: boolean
+    protocol: string
+  } | null
 }
 
 const key = {

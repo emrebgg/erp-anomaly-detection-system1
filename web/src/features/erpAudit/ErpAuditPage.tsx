@@ -461,6 +461,7 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
           )}
           <p className="text-xs text-muted">
             Denetimden geçti: şema, olgu/kaynak bağları, sayılar, koşullu dil, kesin hüküm yasağı · {e.model_identity?.model}
+            {e.prompt ? ` · istem ${e.prompt === 'v3' ? 'V3' : e.prompt === 'erp_roles_1' ? 'V3 + taraf rolleri' : e.prompt}` : ''}
             {e.lint ? ` · ek metin kontrolü (taraf rolleri, çekincesiz ağır ifade, kayıt numaraları): ${e.lint.length ? `${e.lint.length} uyarı` : 'temiz'}` : ''}
           </p>
         </div>
@@ -980,6 +981,21 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
             hukuki doğruluk ayrıca uzman incelemesi ister.
           </p>
         ))}
+        {b.prompt_comparison && (
+          <p className="mt-3 text-xs text-muted">
+            <span className="font-semibold text-ink-2">İstem karşılaştırması ({b.prompt_comparison.runs[0].seeds.join(', ')}, önceden kayıtlı):</span>{' '}
+            {b.prompt_comparison.runs
+              .map(
+                (r) =>
+                  `${r.prompt === 'v3' ? 'V3' : 'V3 + taraf rolleri'}: ${r.accepted}/${r.attempts} geçti, ${r.role_warnings} rol uyarısı, ${r.other_warnings} diğer uyarı`,
+              )
+              .join(' · ')}
+            .{' '}
+            {b.prompt_comparison.criteria_met
+              ? 'Önceden yazılan ölçütler tuttu; ekran taraf rolleri paragraflı istemi kullanır.'
+              : 'Önceden yazılan ölçütler tutmadı; ekran V3 istemiyle kalır.'}
+          </p>
+        )}
         <Disclaimer className="mt-3">
           Defterler ve etiketler geliştirici üretecinden gelir (sentetik kamu hastanesi, 2025); kurum verisi veya uzman etiketi değildir. Kural
           türlerinin yüksek isabeti kuralın doğru kodlandığını gösterir. Ocak 2025 alımları için 2024 22/d limiti, resmî KİK karşılaştırma tablosundan

@@ -558,3 +558,13 @@ def test_role_prompt_only_appends_to_the_v3_system_instruction(ledger, matcher, 
     assert rationale.DEFAULT_PROMPT in rationale.PROMPTS
     with pytest.raises(ValueError):
         rationale.generate(result, fid, None, corpus=corpus, prompt='nope')
+
+
+def test_prompt_comparison_follows_preregistered_rule(tmp_path):
+    from procurement_desktop.app import create_app
+    from erp_audit import rationale
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    cmp = body['prompt_comparison']
+    assert [(r['prompt'], r['accepted'], r['role_warnings']) for r in cmp['runs']] == [('v3', 101, 12), ('erp_roles_1', 98, 38)]
+    assert cmp['criteria_met'] is False and rationale.DEFAULT_PROMPT == 'v3'  # rule not met: default unchanged
