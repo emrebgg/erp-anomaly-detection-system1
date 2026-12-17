@@ -28,7 +28,8 @@ def _roles_rule(base, new):
 
 
 def _short_rule(base, new):
-    # llm_prompt_protocol_3.md: strictly more accepted, no more role or other warnings.
+    # llm_prompt_protocol_3.md and _4.md: strictly more accepted, no more role or other warnings.
+    # _4.md adds: no attempt may have failed to reach the model (checked in prompt_comparison).
     return (new['accepted'] > base['accepted'] and new['role_warnings'] <= base['role_warnings']
             and new['other_warnings'] <= base['other_warnings'])
 
@@ -36,6 +37,8 @@ def _short_rule(base, new):
 # Pre-registered prompt comparisons, newest first:
 # (protocol, lint rule, (baseline prompt, file), (candidate prompt, file), decision rule).
 PROMPT_COMPARISONS = (
+    ('llm_prompt_protocol_4.md', 'fixed', ('erp_roles_1', _B / 'llm_prompt_roles1_955.json'),
+     ('erp_roles_2', _B / 'llm_prompt_roles2_955.json'), _short_rule),
     ('llm_prompt_protocol_3.md', 'fixed', ('erp_roles_1', _B / 'llm_prompt_roles1_951.json'),
      ('erp_roles_2', _B / 'llm_prompt_roles2_951.json'), _short_rule),
     ('llm_prompt_protocol_2.md', 'fixed', ('v3', _B / 'llm_prompt_v3_945.json'),
@@ -71,8 +74,9 @@ def prompt_comparison(protocol, lint_rule, base, new, rule):
                      'prose_text': sum(r['failure_code'] == 'prose_text' for r in llm['rows']),
                      'provider_failures': sum(r['failure_code'] in ('provider_unavailable', 'provider_error')
                                               for r in llm['rows'])})
-    return {'runs': rows, 'criteria_met': rule(*rows), 'protocol': protocol, 'lint_rule': lint_rule,
-            'confounded': any(r['provider_failures'] for r in rows)}
+    confounded = any(r['provider_failures'] for r in rows)
+    met = rule(*rows) and not (confounded and protocol >= 'llm_prompt_protocol_4.md')
+    return {'runs': rows, 'criteria_met': met, 'protocol': protocol, 'lint_rule': lint_rule, 'confounded': confounded}
 
 
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
