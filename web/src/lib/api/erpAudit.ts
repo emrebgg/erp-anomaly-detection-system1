@@ -276,26 +276,6 @@ export function useStartAudit(onStarted: (run: AuditRun) => void) {
   })
 }
 
-/** Printable HTML report of the given alerts (with the server-side triage states); opened in a new tab or downloaded. */
-export async function printableReport(rid: string, ids: string[], review: Record<string, string>): Promise<Blob> {
-  const res = await fetch(`${ERP_BASE}/runs/${rid}/report.html`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ids, review }),
-    credentials: 'same-origin',
-  })
-  if (!res.ok) {
-    let message = `Rapor hazırlanamadı (${res.status}).`
-    try {
-      const body = (await res.json()) as { detail?: unknown }
-      if (typeof body.detail === 'string') message = body.detail
-    } catch {
-      /* keep the generic message */
-    }
-    throw new Error(message)
-  }
-  return res.blob()
-}
 
 export const useAlertDetail = (rid: string | null, aid: string | null) =>
   useQuery({
