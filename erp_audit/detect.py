@@ -31,6 +31,7 @@ TYPES = {
     'split_purchase': 'Aynı ihtiyacın 22/d alımlarına bölünmesi',
     'limit_22d': '22/d parasal limitini aşan alım',
     'missing_documents': '22/d dosyasında onay veya fiyat araştırması belgesi eksik',
+    'research_before_approval': 'Piyasa fiyat araştırması onay belgesinden önce tarihli',
 }
 # Reviewed for this derived finding only; the engine's invoice_repeat text assumes
 # an identical document number and is not reused here.
@@ -40,7 +41,10 @@ NEAR_DUPLICATE_CONNECTION = ('Fatura tarihi, seri-sıra numarası ve taraf kimli
                              'e-fatura kimliğiyle incelenir; bu hüküm tek başına tekrar ödeme yasağı olarak yorumlanmaz.')
 CONTROL = {'overpayment': 'payment_repeat', 'payment_before_acceptance': 'acceptance_before_payment',
            'split_purchase': 'split_purchase', 'limit_22d': 'direct_22d_limit', 'duplicate_invoice': 'invoice_repeat',
-           'missing_documents': 'direct_documents'}
+           'missing_documents': 'direct_documents', 'research_before_approval': 'approval_research_sequence'}
+
+
+ORDER_KINDS = ('split_purchase', 'limit_22d', 'missing_documents', 'research_before_approval')
 
 
 class Matcher:
@@ -93,7 +97,7 @@ def subcase(ledger, invoice_ids=(), order_ids=(), index=None, kind=None, payment
     if kind in (None, 'payment_before_acceptance'):
         until = tables['payments'][payment_id]['date'] if payment_id in tables['payments'] else None
         accepted = [r for o in orders for r in receipts[o] if until is None or r['date'] <= until]
-    if kind in ('split_purchase', 'limit_22d', 'missing_documents'):
+    if kind in ORDER_KINDS:
         paid = []
     body = {'context': ledger['context'], 'orders': [tables['orders'][o] for o in orders], 'invoices': invoices,
             'receipts': accepted, 'payments': paid,
@@ -271,6 +275,16 @@ def candidates(ledger, matcher, corpus):
         out.append({'type': 'missing_documents', 'invoices': [], 'orders': [order['id']], 'payment': None,
                     'unit': order['id'], 'probability': None, 'method': 'rule', 'risk_amount': float(order['amount']),
                     'currency': order['currency'], 'date': order['date'], 'supplier_id': order['supplier_id']})
+    for order in ledger['orders']:
+        # Liberal: research on or before approval. Same-day files are candidates too;
+        # the engine abstains on them because the order within a day is unknown.
+        approval, research = order.get('approval_date'), order.get('market_research_date')
+        if (order.get('status', 'active') != 'active' or order.get('method') not in ('direct_22d', 'direct_22f')
+                or not approval or not research or research > approval):
+            continue
+        out.append({'type': 'research_before_approval', 'invoices': [], 'orders': [order['id']], 'payment': None,
+                    'unit': order['id'], 'probability': None, 'method': 'rule', 'risk_amount': float(order['amount']),
+                    'currency': order['currency'], 'date': order['date'], 'supplier_id': order['supplier_id']})
     return out
 
 
@@ -294,7 +308,7 @@ def confirm(ledger, candidate, corpus, index=None):
             finding = next(f for f in result['findings'] if f['id'] == fid)
     elif kind == 'payment_before_acceptance':
         finding = _pick(result, 'acceptance_before_payment', {_ref(result, 'payments', candidate['payment'])})
-    elif kind in ('split_purchase', 'limit_22d', 'missing_documents'):
+    elif kind in ORDER_KINDS:
         finding = _pick(result, CONTROL[kind], {_ref(result, 'orders', o) for o in candidate['orders']})
     else:
         finding = _pick(result, CONTROL[kind], {_ref(result, 'invoices', i) for i in candidate['invoices']})
@@ -343,7 +357,8 @@ def units(ledger):
             'payment_before_acceptance': {d['payment'] for d in labels.get('early_payments', [])},
             'split_purchase': {o for d in labels.get('split_orders', []) for o in d['orders']},
             'limit_22d': {d['order'] for d in labels.get('limit_orders', [])},
-            'missing_documents': {d['order'] for d in labels.get('missing_documents', [])}}
+            'missing_documents': {d['order'] for d in labels.get('missing_documents', [])},
+            'research_before_approval': {d['order'] for d in labels.get('research_before_approval', [])}}
 
 
 def flagged_units(alerts):
