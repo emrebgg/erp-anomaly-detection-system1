@@ -288,17 +288,18 @@ def status(run):
         by_type[a['type']]['alerts'] += 1
         if single:
             by_type[a['type']]['risk_amount'] = round(by_type[a['type']]['risk_amount'] + a['risk_amount'], 2)
-    held = {}
+    held, held_by_type = {}, {}
     for u in result['unconfirmed']:
         key = u['engine']['status']
         held[key] = held.get(key, 0) + 1
+        held_by_type[u['type']] = held_by_type.get(u['type'], 0) + 1
     decisions = _decisions(run)
     body.update(candidates=result['candidates'], alerts=[_compact(a, snap['explanations'], decisions) for a in alerts],
                 by_type=by_type, triage={'enabled': run.triage is not None,
                                          'counts': _triage_counts(alerts, decisions)},
                 currency=single, currencies=currencies,
                 confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model')},
-                held=held, matcher=result['matcher'])
+                held=held, held_by_type=held_by_type, matcher=result['matcher'])
     if result.get('score'):
         per = {k: _rates(v) for k, v in result['score'].items()}
         total = {m: sum(v[m] for v in result['score'].values()) for m in ('tp', 'fp', 'fn')}

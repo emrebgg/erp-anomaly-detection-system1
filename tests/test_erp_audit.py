@@ -516,8 +516,8 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     from procurement_desktop.app import create_app
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    assert [r['version'] for r in body['fresh_runs']] == ['v4', 'v3']
-    assert body['fresh']['seeds'] == list(benchmark.FRESH_V4) and 'missing_documents' in body['fresh']['per_type']
+    assert [r['version'] for r in body['fresh_runs']] == ['v5', 'v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V5) and 'research_before_approval' in body['fresh']['per_type']
 
 
 def test_triage_backup_round_trip_never_overwrites(tmp_path):
@@ -615,3 +615,15 @@ def test_role_check_uses_the_noun_that_names_the_id(text, flagged):
     found = [w for w in lint({'case_summary': text, 'connections': []}, {'TED-1'}, {'HASTANE-9'})
              if w['code'] in ('supplier_called_buyer', 'buyer_called_supplier')]
     assert bool(found) is flagged
+
+
+def test_v5_blind_run_matches_preregistration_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v5.json').read_text(encoding='utf-8'))
+    protocol = (benchmark.REPORT / 'fresh_blind_protocol_v5.md').read_text(encoding='utf-8')
+    assert report['seeds'] == list(benchmark.FRESH_V5) and report['protocol'] == 'fresh_blind_protocol_v5.md'
+    for name in ('synth.py', 'duplicates.py', 'detect.py'):
+        assert report['code_sha256'][name] in protocol
+        assert report['code_sha256'][name] == _blob_sha(report['frozen_commit'], f'erp_audit/{name}')
+    assert report['matcher']['model_sha256'] in protocol
+    assert report['per_type']['research_before_approval']['fp'] == 0
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V5, matcher), report)

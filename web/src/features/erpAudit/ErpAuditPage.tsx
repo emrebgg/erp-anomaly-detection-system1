@@ -53,6 +53,13 @@ const TYPE_SHORT: Record<AuditType, string> = {
   research_before_approval: 'Belge sırası',
 }
 
+const HELD_REASON: Partial<Record<AuditType, string>> = {
+  split_purchase:
+    'bölünme adayında aynı ihtiyacın toplamı işlem tarihindeki 22/d limitini aşmıyor ya da o tarih için doğrulanmış limit yok (motorda düşük öncelikli sinyal)',
+  missing_documents: 'eksik belge adayında belge aktarımının tam olmadığı bildirilmiş, bu yüzden eksik referans belgenin yokluğu sayılmaz',
+  research_before_approval: 'belge sırası adayında onay ve fiyat araştırması aynı gün, saat olmadan sıra belirlenemez',
+}
+
 type TriageKey = 'open' | TriageStatus
 const TRIAGE_KEYS: TriageKey[] = ['open', 'reviewed', 'false_alarm', 'escalated']
 const TRIAGE: Record<TriageKey, { label: string; tone: Tone; hint: string }> = {
@@ -187,6 +194,9 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
   const risk = currency ? alerts.reduce((s, a) => s + a.risk_amount, 0) : null
   const by = run.confirmed_by
   const held = Object.values(run.held ?? {}).reduce((s, n) => s + n, 0)
+  const heldNotes = Object.entries(run.held_by_type ?? {})
+    .filter(([, n]) => n)
+    .map(([type, n]) => `${int.format(n ?? 0)} ${HELD_REASON[type as AuditType] ?? 'aday motorca teyit edilmedi'}`)
   return (
     <div className="grid gap-4">
       <Card className="grid grid-cols-2 gap-5 px-5 py-4 lg:grid-cols-5">
@@ -243,8 +253,8 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
       </div>
       {held > 0 && (
         <p className="text-xs text-muted">
-          {int.format(held)} aday uyarıya yükseltilmedi: aynı ihtiyaçtan yakın tarihli alımların toplamı işlem tarihindeki 22/d limitini
-          aşmıyor ya da o tarih için doğrulanmış limit yok. Bunlar motorda düşük öncelikli sinyal olarak kalır.
+          {int.format(held)} aday uyarıya yükseltilmedi
+          {heldNotes.length ? `: ${heldNotes.join('; ')}.` : '.'} Bunlar uyarı listesinde yer almaz.
         </p>
       )}
     </div>
