@@ -77,13 +77,19 @@ def convert(cases, events, *, max_invoices=60000):
         part = _empty()
         for case_id, group in by_doc[doc]:
             _case(part, case_id, info.get(case_id, {}), group, stats)
-        if chunk['invoices'] and len(chunk['invoices']) + len(part['invoices']) > max_invoices:
+        if any(chunk[t] and len(chunk[t]) + len(part[t]) > cap for t, cap in _caps(max_invoices).items()):
             yield _finish(chunk, context), dict(stats)
             chunk = _empty()
         for t in ('orders', 'invoices', 'receipts', 'payments'):
             chunk[t] += part[t]
     if chunk['orders'] or chunk['invoices']:
         yield _finish(chunk, context), dict(stats)
+
+
+def _caps(max_invoices):
+    """Row caps per table: the upload limits, with the invoice cap lowered to ``max_invoices``."""
+    from .service import MAX_ROWS
+    return {**MAX_ROWS, 'invoices': min(max_invoices, MAX_ROWS['invoices'])}
 
 
 def _empty():

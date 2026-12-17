@@ -1,0 +1,625 @@
+{
+  "version": "erp_audit_bpi_v1",
+  "dataset": "BPI Challenge 2019 (4TU.ResearchData, CC BY 4.0)",
+  "labelled": false,
+  "precision_claim": false,
+  "assumptions": "BPI 2019 (4TU, CC BY 4.0) gerçek SAP satın alma logu; etiket yok. Sipariş = sipariş kalemi; fatura = \"Record Invoice Receipt\"; kabul = mal/hizmet girişi; ödeme = \"Clear Invoice\", fatura tutarıyla. Fatura numarası ve ödeme tutarı kaynakta yok.",
+  "conversion": {
+    "orders": 235349,
+    "invoices": 228645,
+    "cancelled_receipts": 1793,
+    "cancelled_invoices": 4368,
+    "repeat_clearings": 2431,
+    "clearings_without_invoice": 2973,
+    "skipped_items_no_amount": 16385
+  },
+  "note": "Etiket yok: isabet/yakalama ölçülmez. Fatura numarası olmadığı için mükerrer eşleştirici çalışmaz; kural adayları motorla teyit edilir; yabancı veri olduğundan Türk mevzuatı paketi kurulmaz.",
+  "ledgers": [
+    {
+      "ledger": 1,
+      "orders": 39205,
+      "invoices": 44928,
+      "receipts": 79983,
+      "payments": 40368,
+      "seconds": 2.46,
+      "candidates": 471,
+      "alerts": 471,
+      "by_type": {
+        "duplicate_invoice": 0,
+        "overpayment": 452,
+        "payment_before_acceptance": 19,
+        "split_purchase": 0,
+        "limit_22d": 0,
+        "missing_documents": 0,
+        "research_before_approval": 0
+      },
+      "alerts_per_1000_invoices": 10.48,
+      "legal_ready_alerts": 0,
+      "examples": [
+        {
+          "id": "E00326",
+          "type": "overpayment",
+          "date": "2018-07-05",
+          "supplier_id": "vendorID_0201",
+          "risk_amount": 3348498.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507000430_00010:73"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00331",
+          "type": "overpayment",
+          "date": "2018-06-22",
+          "supplier_id": "vendorID_0363",
+          "risk_amount": 2424870.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507007812_00010:36"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00093",
+          "type": "overpayment",
+          "date": "2018-05-25",
+          "supplier_id": "vendorID_0009",
+          "risk_amount": 2159297.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:2000000115_00001:12"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00456",
+          "type": "payment_before_acceptance",
+          "date": "2018-04-26",
+          "supplier_id": "vendorID_0159",
+          "risk_amount": 44442.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507006115_00010:5"
+          ],
+          "orders": [],
+          "payment": "P:4507006115_00010:7"
+        },
+        {
+          "id": "E00465",
+          "type": "payment_before_acceptance",
+          "date": "2018-06-14",
+          "supplier_id": "vendorID_0507",
+          "risk_amount": 21605.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507001259_00010:5"
+          ],
+          "orders": [],
+          "payment": "P:4507001259_00010:6"
+        },
+        {
+          "id": "E00454",
+          "type": "payment_before_acceptance",
+          "date": "2018-04-26",
+          "supplier_id": "vendorID_0621",
+          "risk_amount": 10219.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507001688_00020:5"
+          ],
+          "orders": [],
+          "payment": "P:4507001688_00020:6"
+        }
+      ]
+    },
+    {
+      "ledger": 2,
+      "orders": 42228,
+      "invoices": 42608,
+      "receipts": 79995,
+      "payments": 40617,
+      "seconds": 2.89,
+      "candidates": 614,
+      "alerts": 608,
+      "by_type": {
+        "duplicate_invoice": 0,
+        "overpayment": 566,
+        "payment_before_acceptance": 42,
+        "split_purchase": 0,
+        "limit_22d": 0,
+        "missing_documents": 0,
+        "research_before_approval": 0
+      },
+      "alerts_per_1000_invoices": 14.27,
+      "legal_ready_alerts": 0,
+      "examples": [
+        {
+          "id": "E00129",
+          "type": "overpayment",
+          "date": "2018-05-24",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507017385_00020:33"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00201",
+          "type": "overpayment",
+          "date": "2018-05-31",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507021438_00010:33"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00272",
+          "type": "overpayment",
+          "date": "2018-06-14",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507021438_00020:34"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00601",
+          "type": "payment_before_acceptance",
+          "date": "2018-08-30",
+          "supplier_id": "vendorID_0963",
+          "risk_amount": 31218.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507013748_00020:4"
+          ],
+          "orders": [],
+          "payment": "P:4507013748_00020:6"
+        },
+        {
+          "id": "E00587",
+          "type": "payment_before_acceptance",
+          "date": "2018-06-28",
+          "supplier_id": "vendorID_0166",
+          "risk_amount": 20729.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507019585_00020:3"
+          ],
+          "orders": [],
+          "payment": "P:4507019585_00020:8"
+        },
+        {
+          "id": "E00600",
+          "type": "payment_before_acceptance",
+          "date": "2018-08-23",
+          "supplier_id": "vendorID_0166",
+          "risk_amount": 20729.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507019585_00020:3"
+          ],
+          "orders": [],
+          "payment": "P:4507019585_00020:10"
+        }
+      ]
+    },
+    {
+      "ledger": 3,
+      "orders": 38514,
+      "invoices": 38992,
+      "receipts": 79968,
+      "payments": 37404,
+      "seconds": 2.68,
+      "candidates": 506,
+      "alerts": 505,
+      "by_type": {
+        "duplicate_invoice": 0,
+        "overpayment": 444,
+        "payment_before_acceptance": 61,
+        "split_purchase": 0,
+        "limit_22d": 0,
+        "missing_documents": 0,
+        "research_before_approval": 0
+      },
+      "alerts_per_1000_invoices": 12.95,
+      "legal_ready_alerts": 0,
+      "examples": [
+        {
+          "id": "E00048",
+          "type": "overpayment",
+          "date": "2018-07-19",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507029601_00010:33"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00079",
+          "type": "overpayment",
+          "date": "2018-07-19",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507029601_00020:33"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00188",
+          "type": "overpayment",
+          "date": "2018-08-16",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507036327_00010:34"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00472",
+          "type": "payment_before_acceptance",
+          "date": "2018-08-30",
+          "supplier_id": "vendorID_0194",
+          "risk_amount": 18360.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507030018_00010:4"
+          ],
+          "orders": [],
+          "payment": "P:4507030018_00010:5"
+        },
+        {
+          "id": "E00485",
+          "type": "payment_before_acceptance",
+          "date": "2018-09-06",
+          "supplier_id": "vendorID_0420",
+          "risk_amount": 13463.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507031432_00010:3"
+          ],
+          "orders": [],
+          "payment": "P:4507031432_00010:4"
+        },
+        {
+          "id": "E00487",
+          "type": "payment_before_acceptance",
+          "date": "2018-09-06",
+          "supplier_id": "vendorID_0420",
+          "risk_amount": 12428.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507033019_00020:3"
+          ],
+          "orders": [],
+          "payment": "P:4507033019_00020:4"
+        }
+      ]
+    },
+    {
+      "ledger": 4,
+      "orders": 39219,
+      "invoices": 38340,
+      "receipts": 79872,
+      "payments": 36423,
+      "seconds": 5.37,
+      "candidates": 403,
+      "alerts": 403,
+      "by_type": {
+        "duplicate_invoice": 0,
+        "overpayment": 350,
+        "payment_before_acceptance": 53,
+        "split_purchase": 0,
+        "limit_22d": 0,
+        "missing_documents": 0,
+        "research_before_approval": 0
+      },
+      "alerts_per_1000_invoices": 10.51,
+      "legal_ready_alerts": 0,
+      "examples": [
+        {
+          "id": "E00332",
+          "type": "overpayment",
+          "date": "2019-01-04",
+          "supplier_id": "vendorID_1538",
+          "risk_amount": 2323886.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508042105_00010:40"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00030",
+          "type": "overpayment",
+          "date": "2018-09-28",
+          "supplier_id": "vendorID_1538",
+          "risk_amount": 1161943.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508042105_00010:4"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00116",
+          "type": "overpayment",
+          "date": "2018-09-06",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508042710_00010:34"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00398",
+          "type": "payment_before_acceptance",
+          "date": "2018-11-29",
+          "supplier_id": "vendorID_0194",
+          "risk_amount": 16065.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508050323_00010:5"
+          ],
+          "orders": [],
+          "payment": "P:4508050323_00010:6"
+        },
+        {
+          "id": "E00393",
+          "type": "payment_before_acceptance",
+          "date": "2018-10-26",
+          "supplier_id": "vendorID_0224",
+          "risk_amount": 12470.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508046284_00020:3"
+          ],
+          "orders": [],
+          "payment": "P:4508046284_00020:7"
+        },
+        {
+          "id": "E00371",
+          "type": "payment_before_acceptance",
+          "date": "2018-09-04",
+          "supplier_id": "vendorID_0167",
+          "risk_amount": 10426.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4507039457_00030:6"
+          ],
+          "orders": [],
+          "payment": "P:4507039457_00030:7"
+        }
+      ]
+    },
+    {
+      "ledger": 5,
+      "orders": 39685,
+      "invoices": 37022,
+      "receipts": 79980,
+      "payments": 28500,
+      "seconds": 1.43,
+      "candidates": 248,
+      "alerts": 248,
+      "by_type": {
+        "duplicate_invoice": 0,
+        "overpayment": 223,
+        "payment_before_acceptance": 25,
+        "split_purchase": 0,
+        "limit_22d": 0,
+        "missing_documents": 0,
+        "research_before_approval": 0
+      },
+      "alerts_per_1000_invoices": 6.7,
+      "legal_ready_alerts": 0,
+      "examples": [
+        {
+          "id": "E00052",
+          "type": "overpayment",
+          "date": "2018-11-01",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 435766.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508056385_00010:33"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00196",
+          "type": "overpayment",
+          "date": "2018-12-18",
+          "supplier_id": "vendorID_0479",
+          "risk_amount": 133811.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508051571_00010:13"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00073",
+          "type": "overpayment",
+          "date": "2018-12-07",
+          "supplier_id": "vendorID_0701",
+          "risk_amount": 45033.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508054789_00010:5"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00246",
+          "type": "payment_before_acceptance",
+          "date": "2019-01-04",
+          "supplier_id": "vendorID_0812",
+          "risk_amount": 33396.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508058818_00010:3"
+          ],
+          "orders": [],
+          "payment": "P:4508058818_00010:7"
+        },
+        {
+          "id": "E00248",
+          "type": "payment_before_acceptance",
+          "date": "2019-01-10",
+          "supplier_id": "vendorID_0485",
+          "risk_amount": 10496.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508063395_00010:2"
+          ],
+          "orders": [],
+          "payment": "P:4508063395_00010:5"
+        },
+        {
+          "id": "E00243",
+          "type": "payment_before_acceptance",
+          "date": "2019-01-03",
+          "supplier_id": "vendorID_0527",
+          "risk_amount": 7873.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508055282_00010:7"
+          ],
+          "orders": [],
+          "payment": "P:4508055282_00010:9"
+        }
+      ]
+    },
+    {
+      "ledger": 6,
+      "orders": 36498,
+      "invoices": 26755,
+      "receipts": 60619,
+      "payments": 8032,
+      "seconds": 0.87,
+      "candidates": 158,
+      "alerts": 158,
+      "by_type": {
+        "duplicate_invoice": 0,
+        "overpayment": 148,
+        "payment_before_acceptance": 10,
+        "split_purchase": 0,
+        "limit_22d": 0,
+        "missing_documents": 0,
+        "research_before_approval": 0
+      },
+      "alerts_per_1000_invoices": 5.91,
+      "legal_ready_alerts": 0,
+      "examples": [
+        {
+          "id": "E00065",
+          "type": "overpayment",
+          "date": "2019-01-10",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 409203.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508065972_00010:34"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00005",
+          "type": "overpayment",
+          "date": "2018-11-29",
+          "supplier_id": "vendorID_1080",
+          "risk_amount": 199971.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508065754_00010:24"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00035",
+          "type": "overpayment",
+          "date": "2019-01-10",
+          "supplier_id": "vendorID_0321",
+          "risk_amount": 24185.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508065312_00010:5"
+          ],
+          "orders": [],
+          "payment": null
+        },
+        {
+          "id": "E00150",
+          "type": "payment_before_acceptance",
+          "date": "2019-01-04",
+          "supplier_id": "vendorID_0543",
+          "risk_amount": 8802.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508065889_00010:2"
+          ],
+          "orders": [],
+          "payment": "P:4508065889_00010:4"
+        },
+        {
+          "id": "E00153",
+          "type": "payment_before_acceptance",
+          "date": "2019-01-04",
+          "supplier_id": "vendorID_0660",
+          "risk_amount": 2272.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508069339_00010:2"
+          ],
+          "orders": [],
+          "payment": "P:4508069339_00010:4"
+        },
+        {
+          "id": "E00155",
+          "type": "payment_before_acceptance",
+          "date": "2019-01-04",
+          "supplier_id": "vendorID_0660",
+          "risk_amount": 1652.0,
+          "currency": "EUR",
+          "invoices": [
+            "I:4508071074_00010:2"
+          ],
+          "orders": [],
+          "payment": "P:4508071074_00010:4"
+        }
+      ]
+    }
+  ]
+}

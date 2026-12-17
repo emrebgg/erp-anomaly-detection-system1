@@ -59,3 +59,13 @@ def test_chunks_respect_invoice_limit_on_whole_purchase_documents():
     assert len(chunks) == 2
     assert [len(c[0]['invoices']) for c in chunks] == [2, 2]
     assert {o['need_id'] for o in chunks[0][0]['orders']} == {'PO1'}
+
+
+def test_chunks_respect_every_upload_row_limit(monkeypatch):
+    # Real BPI 2019: a 60,000-invoice chunk carried >80,000 receipts and failed the upload check.
+    from erp_audit import service
+    monkeypatch.setitem(service.MAX_ROWS, 'receipts', 2)
+    chunks = list(ingest_bpi.convert(*frames()))
+    assert len(chunks) == 2 and all(len(c[0]['receipts']) <= 2 for c in chunks)
+    for ledger, _ in chunks:
+        parse_ledger(json.dumps(ledger).encode())
