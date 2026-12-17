@@ -67,7 +67,7 @@ python -X utf8 -m erp_audit.benchmark dev     # geliştirme defterleri, serbest
 cd web && npx tsc --noEmit -p . && npx eslint src/features/erpAudit src/lib/api/erpAudit.ts && npm run build
 ```
 
-Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 20 test dahil), `tsc`/`eslint` temiz, build tamam.
+Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil), `tsc`/`eslint` temiz, build tamam.
 
 ## Öncelikli iş listesi (sırayla; her biri için "bitti" ölçütü var)
 
@@ -89,10 +89,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 20 test dahil
    - Eşleşmeyen alanlar için varsayımları açıkça yaz.
    - Etiket yok: isabet iddiası yok. Yalnız uyarı oranları, örnek uyarılar ve sistemin gerçek veride çöküp çökmediğini raporla.
    - Bitti: içe aktarma testi, belge bölümü.
-3. **LLM gerekçesinde rol karışıklığı.**
-   - Sorun: bir taslak tedarikçiyi "alıcı" diye andı. V3'e dokunmadan `erp_audit` içinde ek bir metin denetimi yaz: taraf kimliği ve rol tutarlılığı, "ihlal/kamu zararı" gibi ifadelerin çekincesiz kullanımı.
-   - Uyarı olarak ekranda göster; taslağı silme.
-   - Bitti: testler, `llm_rationales.json` üzerinde geriye dönük rapor.
+3. **LLM gerekçesinde rol karışıklığı. Yapıldı** (`erp_audit/prose_lint.py`, `llm_prose_lint.json`: 35 taslaktan yalnız 901/E00054 işaretli). Kalan: daha büyük bir LLM grubunda (ör. 903–906, tür başına 8) yeniden ölç; sözcük listesine ancak gerçek kaçırmalar görülürse ekle ve bunu belgeye yaz.
 4. **Arayüz.** Her birinin testi ve tarayıcı doğrulaması olsun:
    - uyarı inceleme durumu (incelendi / yanlış alarm / devredildi; yerel kalıcı),
    - tedarikçi bazlı risk görünümü,
