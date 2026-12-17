@@ -173,6 +173,27 @@ def test_api_sample_run_detail_and_explain_without_model(tmp_path):
     attempt = svc.explain(manager, run, alert, Offline)
     assert attempt['status'] == 'provider_unavailable' and attempt['output'] is None
     assert client.get(f'/api/erp-audit/runs/{rid}/alerts/{aid}').json()['explanation']['status'] == 'provider_unavailable'
+    # An accepted draft that calls the supplier "the buyer" is kept but carries a text warning.
+    import procurement_rag.rationales_v3 as v3
+    original = v3.generate
+    supplier = alert['supplier_id']
+
+    def fake(result, fid, client_factory, profile, corpus):
+        return {'finding_id': fid, 'packet_sha256': 'p', 'request_sha256': 'r', 'generated_at': 'now',
+                'status': 'llm_draft', 'failure_code': None, 'attempts': 1, 'model_identity': None,
+                'reply_sha256': 'x', 'raw_reply': None,
+                'output': {'case_summary': f'Aynı alıcı ({supplier}) iki kayıt.', 'connections': [], 'question_ids': []}}
+    v3.generate = fake
+    try:
+        drafted = svc.explain(manager, run, alert, Offline)
+    finally:
+        v3.generate = original
+    assert drafted['status'] == 'llm_draft' and [w['code'] for w in drafted['lint']] == ['supplier_called_buyer']
+    listed = next(a for a in client.get(f'/api/erp-audit/runs/{rid}').json()['alerts'] if a['id'] == aid)
+    assert listed['lint'] == 1
+    csv_text = client.get(f'/api/erp-audit/runs/{rid}/report.csv').content.decode('utf-8-sig')
+    row = next(line for line in csv_text.splitlines() if line.startswith(aid))
+    assert 'kayıtlarda tedarikçi' in row, row[-300:]
     bad = client.post('/api/erp-audit/runs/upload', files={'file': ('d.json', b'{"x": 1}', 'application/json')})
     assert bad.status_code == 422
 
@@ -288,3 +309,25 @@ def test_fresh_blind_run_matches_preregistration_and_reproduces(matcher):
     assert report['matcher']['model_sha256'] in protocol
     again = benchmark.evaluate(benchmark.FRESH, matcher)
     assert again['per_type'] == report['per_type']
+
+
+def test_prose_lint_flags_roles_unhedged_claims_and_unknown_records():
+    from erp_audit.prose_lint import lint
+    suppliers, buyers = {'TED-0036'}, {'HASTANE-901'}
+
+    def codes(text, records=None):
+        return [w['code'] for w in lint({'case_summary': text, 'connections': []}, suppliers, buyers, records)]
+
+    assert codes('Aynı alıcı (TED-0036) ve aynı ihtiyaç için.') == ['supplier_called_buyer']
+    assert codes('Hastanenin tedarikçisi TED-0036 iki fatura kesti.') == []
+    assert codes('Tedarikçi HASTANE-901 ödeme aldı.') == ['buyer_called_supplier']
+    assert codes('Bu durumda kamu zararı oluşmuştur.') == ['unhedged_severe_claim']
+    assert codes('Kamu zararı oluşmuş olup olmadığı incelenmelidir.') == []
+    assert codes('I901-000001 kaydı.', {'I901-000002'}) == ['unknown_record']
+    assert lint(None, suppliers, buyers) == []
+
+
+def test_prose_lint_retro_report_matches_manual_read():
+    report = json.loads((benchmark.REPORT / 'llm_prose_lint.json').read_text(encoding='utf-8'))
+    assert report['drafts'] == 35 and report['drafts_with_warnings'] == 1
+    assert [(r['seed'], r['alert']) for r in report['rows']] == [(901, 'E00054')]
