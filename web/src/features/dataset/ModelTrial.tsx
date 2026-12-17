@@ -74,7 +74,7 @@ export function ModelTrial() {
         Bu bölüm sürümle gelen kaydedilmiş deney kanıtıdır. Kaynak girdisi bu kurulumda bulunmasa da önceki
         deneyin sonucu görülebilir; burada yeni eğitim başlatılmaz.
       </p>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0}>
         <table
           className="w-full min-w-[850px] text-left text-xs"
           aria-label="Model geliştirme değerlendirme karşılaştırması"
@@ -144,7 +144,7 @@ export function ModelTrial() {
                 Aşağıdaki aday oranları seçimde kullanılan doğrulama bölümüdür; ayrı değerlendirme sonuçları
                 değildir.
               </p>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0}>
                 <table
                   className="w-full min-w-[650px] text-left text-xs"
                   aria-label={`${d.source_name} deney doğrulama adayları`}

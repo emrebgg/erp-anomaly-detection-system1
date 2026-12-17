@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, Download, FileSearch, Play, Printer, Search, Sparkles, Upload, X } from 'lucide-react'
+import { BookOpen, ChevronLeft, ChevronRight, Download, FileSearch, Play, Printer, Search, Sparkles, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, CardHeader, Disclaimer, Input, NativeSelect, Notice, SectionTitle, Skeleton, Stat, Textarea } from '@/components/ui/primitives'
 import { errorMessage } from '@/lib/api/client'
@@ -23,6 +23,8 @@ import {
 } from '@/lib/api/erpAudit'
 import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
+import { useHotkeys } from '@/lib/hotkeys'
+import { PageHeader } from '@/components/shell/PageSkeleton'
 
 const SEEDS = [901, 902, 903, 904, 905, 906]
 const TYPES: AuditType[] = [
@@ -261,14 +263,68 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
   )
 }
 
-function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selected: string | null; onSelect: (id: string) => void }) {
-  if (!alerts.length) return <p className="px-5 py-6 text-sm text-muted">Bu süzgeçte uyarı yok.</p>
+const alertRowId = (id: string) => `erp-alert-${id}`
+const DETAIL_ID = 'erp-alert-detail'
+
+/** Position in the filtered list with previous/next, so an auditor can work through alerts without the list. */
+function AlertPager({ at, total, onStep }: { at: number; total: number; onStep: (by: 1 | -1) => void }) {
   return (
-    <ul className="divide-y divide-line" aria-label="Uyarılar">
+    <nav aria-label="Uyarılar arasında gezin" className="flex items-center justify-between gap-3 border-b border-line px-5 py-2">
+      <span className="tnum text-xs text-muted">
+        Uyarı {int.format(at + 1)} / {int.format(total)}
+        <span className="hidden sm:inline"> · klavyede j ve k</span>
+      </span>
+      <span className="flex items-center gap-1">
+        <Button size="sm" variant="ghost" disabled={at <= 0} onClick={() => onStep(-1)} icon={<ChevronLeft />}>
+          Önceki
+        </Button>
+        <Button size="sm" variant="ghost" disabled={at < 0 || at >= total - 1} onClick={() => onStep(1)}>
+          Sonraki <ChevronRight />
+        </Button>
+      </span>
+    </nav>
+  )
+}
+
+function AlertList({
+  alerts,
+  selected,
+  onSelect,
+  onClear,
+}: {
+  alerts: AuditAlert[]
+  selected: string | null
+  onSelect: (id: string) => void
+  onClear?: () => void
+}) {
+  if (!alerts.length)
+    return (
+      <div className="grid justify-items-start gap-2 px-5 py-6 text-sm text-muted">
+        <p>Bu süzgeçte uyarı yok.</p>
+        {onClear && (
+          <Button size="sm" variant="secondary" onClick={onClear}>
+            Bütün süzgeçleri temizle
+          </Button>
+        )}
+      </div>
+    )
+  // Arrow keys move between alerts like a list box; Tab still leaves the list.
+  const onKeyDown = (e: React.KeyboardEvent<HTMLUListElement>) => {
+    const at = alerts.findIndex((a) => a.id === selected)
+    const keys: Record<string, number> = { ArrowDown: Math.min(at + 1, alerts.length - 1), ArrowUp: Math.max(at - 1, 0), Home: 0, End: alerts.length - 1 }
+    const next = keys[e.key]
+    if (next === undefined || next === at) return
+    e.preventDefault()
+    onSelect(alerts[next].id)
+    document.getElementById(alertRowId(alerts[next].id))?.focus()
+  }
+  return (
+    <ul className="divide-y divide-line" aria-label="Uyarılar" onKeyDown={onKeyDown}>
       {alerts.map((a) => (
         <li key={a.id}>
           <button
             type="button"
+            id={alertRowId(a.id)}
             onClick={() => onSelect(a.id)}
             aria-current={selected === a.id}
             className={cn('grid w-full gap-1 px-5 py-3 text-left hover:bg-surface-2', selected === a.id && 'bg-brass/10')}
@@ -331,7 +387,7 @@ function Records({ records }: { records: AlertDetail['records'] }) {
   return (
     <div className="grid gap-3">
       {tables.map((t) => (
-        <div key={t} className="overflow-x-auto">
+        <div key={t} className="overflow-x-auto" tabIndex={0} role="region" aria-label={TABLE_LABEL[t]}>
           <p className="eyebrow mb-1">{TABLE_LABEL[t]}</p>
           <table className="w-full min-w-[28rem] text-left text-xs">
             <thead className="text-muted">
@@ -649,6 +705,8 @@ function SupplierCard({
 
 type Range = { from: string; to: string; min: string }
 const NO_RANGE: Range = { from: '', to: '', min: '' }
+const SEARCH_ID = 'erp-alert-search'
+const FILTER_LABEL = 'text-[0.6875rem] font-semibold text-muted'
 
 function ListToolbar({
   run,
@@ -679,48 +737,63 @@ function ListToolbar({
   return (
     <div className="grid gap-2 border-b border-line px-5 pb-3">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
-        <NativeSelect aria-label="İnceleme durumuna göre süz" value={status} onChange={(v) => onStatus(v as TriageKey | 'all')} options={options} className="h-9 text-sm" />
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" aria-hidden />
-          <Input
-            aria-label="Tedarikçi, kayıt veya uyarı numarası ara"
-            className="h-9 pl-8 text-sm"
-            value={query}
-            onChange={(e) => onQuery(e.target.value)}
-            placeholder="TED-…, I901-…, E000…"
-          />
-        </div>
+        <label className="grid gap-1">
+          <span className={FILTER_LABEL}>Durum</span>
+          <NativeSelect aria-label="İnceleme durumuna göre süz" value={status} onChange={(v) => onStatus(v as TriageKey | 'all')} options={options} className="h-9 text-sm" />
+        </label>
+        <label className="grid gap-1">
+          <span className={FILTER_LABEL}>Ara</span>
+          <span className="relative">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" aria-hidden />
+            <Input
+              id={SEARCH_ID}
+              aria-label="Tedarikçi, kayıt veya uyarı numarası ara"
+              title="Kısayol: /"
+              className="h-9 pl-8 text-sm"
+              value={query}
+              onChange={(e) => onQuery(e.target.value)}
+              placeholder="TED-…, I901-…, E000…"
+            />
+          </span>
+        </label>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2">
-        <Input
-          type="date"
-          aria-label="Bu tarihten itibaren"
-          title="Bu tarihten itibaren"
-          className="h-9 text-sm"
-          value={range.from}
-          max={range.to || undefined}
-          onChange={(e) => onRange({ ...range, from: e.target.value })}
-        />
-        <Input
-          type="date"
-          aria-label="Bu tarihe kadar"
-          title="Bu tarihe kadar"
-          className="h-9 text-sm"
-          value={range.to}
-          min={range.from || undefined}
-          onChange={(e) => onRange({ ...range, to: e.target.value })}
-        />
-        <Input
-          type="number"
-          inputMode="decimal"
-          min={0}
-          step={1000}
-          aria-label="En düşük risk tutarı"
-          placeholder="En az tutar"
-          className="h-9 text-sm"
-          value={range.min}
-          onChange={(e) => onRange({ ...range, min: e.target.value })}
-        />
+        <label className="grid gap-1">
+          <span className={FILTER_LABEL}>Başlangıç</span>
+          <Input
+            type="date"
+            aria-label="Bu tarihten itibaren"
+            className="h-9 text-sm"
+            value={range.from}
+            max={range.to || undefined}
+            onChange={(e) => onRange({ ...range, from: e.target.value })}
+          />
+        </label>
+        <label className="grid gap-1">
+          <span className={FILTER_LABEL}>Bitiş</span>
+          <Input
+            type="date"
+            aria-label="Bu tarihe kadar"
+            className="h-9 text-sm"
+            value={range.to}
+            min={range.from || undefined}
+            onChange={(e) => onRange({ ...range, to: e.target.value })}
+          />
+        </label>
+        <label className="grid gap-1">
+          <span className={FILTER_LABEL}>En az tutar</span>
+          <Input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step={1000}
+            aria-label="En düşük risk tutarı"
+            placeholder="0"
+            className="h-9 text-sm"
+            value={range.min}
+            onChange={(e) => onRange({ ...range, min: e.target.value })}
+          />
+        </label>
       </div>
       {(range.from || range.to || range.min) && (
         <button type="button" className="inline-flex w-fit items-center gap-0.5 text-xs font-semibold text-ink-2 hover:text-ink" onClick={() => onRange(NO_RANGE)}>
@@ -1094,18 +1167,51 @@ export default function ErpAuditPage() {
   }, [filter, status, supplier, range, data?.id])
   // Selection follows the filter: an alert hidden by the filter is never shown.
   const selected = data?.state === 'done' ? (alerts.some((a) => a.id === picked) ? picked : (alerts[0]?.id ?? null)) : null
+  const at = selected ? alerts.findIndex((a) => a.id === selected) : -1
+  const clearFilters = () => {
+    setFilter(null)
+    setStatus('all')
+    setSupplier(null)
+    setQuery('')
+    setRange(NO_RANGE)
+  }
+  /** Pick an alert; on one-column layouts also bring its detail into view, since it sits below the list. */
+  const choose = (id: string, reveal = false) => {
+    setSelected(id)
+    if (reveal && !matchMedia('(min-width: 80rem)').matches)
+      requestAnimationFrame(() => document.getElementById(DETAIL_ID)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+  const step = (by: 1 | -1) => {
+    const next = alerts[at + by]
+    if (!next) return
+    setSelected(next.id)
+    document.getElementById(alertRowId(next.id))?.scrollIntoView({ block: 'nearest' })
+  }
+  useHotkeys(
+    {
+      j: () => step(1),
+      k: () => step(-1),
+      '/': (e) => {
+        e.preventDefault()
+        document.getElementById(SEARCH_ID)?.focus()
+      },
+    },
+    [alerts, at],
+    data?.state === 'done',
+  )
 
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 md:px-8">
-      <SectionTitle
+    <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 md:px-8 [&>header]:mb-0">
+      <PageHeader
         title="ERP satın alma denetimi"
-        description="Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir."
+        lead="Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir."
         eyebrow={
           <span className="inline-flex items-center gap-1">
             <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti · eksik 22/d belgesi · belge sırası
           </span>
         }
       />
+      <h2 className="sr-only">Defter taraması</h2>
       <Controls busy={start.isPending || data?.state === 'running'} onStart={(input) => start.mutate(input)} />
       {start.isError && <Notice tone="critical">{errorMessage(start.error)}</Notice>}
       {data?.state === 'running' && (
@@ -1136,7 +1242,9 @@ export default function ErpAuditPage() {
           <Summary run={data} filter={filter} onFilter={setFilter} />
           <SupplierCard alerts={typed} currency={data.currency ?? null} active={supplier} onPick={setSupplier} />
           <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-            <Card className="max-h-[28rem] overflow-y-auto xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)]">
+            <Card className="max-h-[32rem] overflow-y-auto xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)]">
+              {/* Title, report links and filters stay pinned while the alerts scroll under them. */}
+              <div className="sticky top-0 z-10 bg-surface">
               <CardHeader
                 title={filter ? TYPE_META[filter].label : 'Bütün uyarılar'}
                 description={narrowed ? `${int.format(alerts.length)} / ${int.format(typed.length)} uyarı gösteriliyor` : 'Risk tutarına göre sıralı'}
@@ -1147,14 +1255,14 @@ export default function ErpAuditPage() {
                       href={printUrl}
                       target="_blank"
                       rel="noopener"
-                      aria-label={`Yazdırılabilir denetim raporunu yeni sekmede aç${printNarrowed ? ' (geçerli tür, durum, tedarikçi, tarih ve tutar süzgeciyle)' : ''}`}
+                      aria-label={`Yazdır: denetim raporunu yeni sekmede aç${printNarrowed ? ' (geçerli tür, durum, tedarikçi, tarih ve tutar süzgeciyle)' : ''}`}
                     >
                       <Printer className="size-3.5" aria-hidden /> Yazdır
                     </a>
                     <a
                       className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
                       href={`${ERP_BASE}/runs/${data.id}/report.csv`}
-                      aria-label="Bütün uyarıları, kaynaklarını ve üretilen gerekçeleri CSV olarak indir"
+                      aria-label="CSV: bütün uyarıları, kaynaklarını ve üretilen gerekçeleri indir"
                     >
                       <Download className="size-3.5" aria-hidden /> CSV
                     </a>
@@ -1172,9 +1280,19 @@ export default function ErpAuditPage() {
                 range={range}
                 onRange={setRange}
               />
-              <AlertList alerts={alerts} selected={selected} onSelect={setSelected} />
+              </div>
+              <AlertList alerts={alerts} selected={selected} onSelect={(id) => choose(id, true)} onClear={narrowed || filter ? clearFilters : undefined} />
             </Card>
-            <Card>{selected ? <Detail rid={data.id} aid={selected} triage={!!data.triage?.enabled} /> : <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>}</Card>
+            <Card id={DETAIL_ID} className="scroll-mt-20">
+              {selected ? (
+                <>
+                  <AlertPager at={at} total={alerts.length} onStep={step} />
+                  <Detail rid={data.id} aid={selected} triage={!!data.triage?.enabled} />
+                </>
+              ) : (
+                <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>
+              )}
+            </Card>
           </div>
           {data.triage?.enabled && <TriageBackupCard />}
         </>
@@ -1183,6 +1301,13 @@ export default function ErpAuditPage() {
         <Notice tone="brass" title="Başlamak için bir defter seçip taramayı başlatın">
           Örnek defter, 2025 yılı için 2.200'ü aşkın fatura ve ödeme içeren sentetik bir kamu hastanesidir; içine bilinen anomaliler yerleştirilmiştir.
         </Notice>
+      )}
+      {bench.data && (
+        <SectionTitle
+          className="mt-4 border-t border-line pt-8"
+          title="Ölçüm kayıtları"
+          description="Sistemin önceden kayıtlı kör testlerde ve geliştirme sürecindeki kilitli testte ölçülen başarımı. Kendi taramanızın sonucundan bağımsızdır."
+        />
       )}
       {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
         <FreshBlindCard key={f.version} f={f} latest={i === 0} />

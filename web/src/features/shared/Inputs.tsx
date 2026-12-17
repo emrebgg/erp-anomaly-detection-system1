@@ -204,6 +204,7 @@ export function ImportPanel({
           ref={ref}
           type="file"
           accept={accepts}
+          aria-label="Dosya seç"
           className="sr-only"
           tabIndex={-1}
           onChange={(e) => {

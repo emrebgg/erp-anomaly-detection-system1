@@ -220,7 +220,7 @@ function EvidenceCard({ value }: { value: ReviewEvidence }) {
             En büyük altı özellik katkısı gösteriliyor. Hesap ham logit skoru içindir; gerçek hile nedeni veya
             hukuki ihlal kanıtı değildir. Bütün 74 katkı kanıt paketindedir.
           </p>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0}>
             <table className="w-full min-w-[560px] text-left text-xs" aria-label="Ölçülmüş model katkıları">
               <thead>
                 <tr className="text-muted">
@@ -258,7 +258,7 @@ function EvidenceCard({ value }: { value: ReviewEvidence }) {
             İlk 250 kaynak kaydı gösteriliyor; bütün kaynak için veri kütüphanesini açın.
           </p>
         )}
-        <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all text-xs">
+        <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all text-xs" tabIndex={0}>
           {text(value.source_records)}
         </pre>
       </details>
@@ -303,7 +303,7 @@ function EvidenceCard({ value }: { value: ReviewEvidence }) {
           . Anlam/hukuk doğruluğu ölçülmedi.
         </p>
         {value.llm.draft_text && (
-          <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-surface-2 p-3 text-xs leading-relaxed">
+          <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-surface-2 p-3 text-xs leading-relaxed" tabIndex={0}>
             {value.llm.draft_text}
           </pre>
         )}
@@ -333,7 +333,7 @@ function FreshValidation({ data }: { data: ResearchEvidence['targeted_validation
         {data.scope} {fmt.num(data.records)} işlem / {fmt.num(data.positive_support)} enjekte hedef. Model ve
         eşikler bu ağlarda ayarlanmadı.
       </Notice>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0}>
         <table
           className="w-full min-w-[800px] text-left text-xs"
           aria-label="Yeni ağların model karşılaştırması"
@@ -491,7 +491,7 @@ export default function ResearchDesk() {
                       {sourceKinds[d.kind] ?? d.kind} · {fmt.num(d.metrics.fp)} yanlış alarm ·{' '}
                       {fmt.num(d.metrics.fn)} kaçırılan hedef.
                     </p>
-                    <div className="max-h-80 overflow-auto">
+                    <div className="max-h-80 overflow-auto" tabIndex={0}>
                       <table
                         className="w-full min-w-[700px] text-left text-xs"
                         aria-label={`${d.name} hata dilimleri`}

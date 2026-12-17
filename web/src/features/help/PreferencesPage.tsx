@@ -52,9 +52,9 @@ export default function PreferencesPage() {
           </Field>
           <Field label={<span className="flex items-center gap-1.5"><Type className="size-3.5" /> Yazı boyutu · %{Math.round(p.fontScale * 100)}</span>}>
             <div className="flex items-center gap-2">
-              <Button size="sm" onClick={() => p.set({ fontScale: Math.max(0.875, +(p.fontScale - 0.0625).toFixed(4)) })} aria-label="Küçült">A−</Button>
+              <Button size="sm" onClick={() => p.set({ fontScale: Math.max(0.875, +(p.fontScale - 0.0625).toFixed(4)) })} aria-label="A− yazıyı küçült">A−</Button>
               <input type="range" min={0.875} max={1.25} step={0.0625} value={p.fontScale} onChange={(e) => p.set({ fontScale: Number(e.target.value) })} className="flex-1 accent-[var(--brass)]" aria-label="Yazı boyutu" />
-              <Button size="sm" onClick={() => p.set({ fontScale: Math.min(1.25, +(p.fontScale + 0.0625).toFixed(4)) })} aria-label="Büyüt">A+</Button>
+              <Button size="sm" onClick={() => p.set({ fontScale: Math.min(1.25, +(p.fontScale + 0.0625).toFixed(4)) })} aria-label="A+ yazıyı büyüt">A+</Button>
             </div>
           </Field>
           <Switch id="pref-motion" checked={p.reducedMotion} onChange={(v) => p.set({ reducedMotion: v })} label="Hareketi azalt" description="Animasyonları ve geçişleri kapatır." />

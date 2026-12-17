@@ -26,6 +26,7 @@ function BackupReminder() {
       <button
         type="button"
         onClick={downloadBackup}
+        aria-label="Yedek al"
         className="hidden h-9 items-center gap-1.5 rounded-md border border-warning/30 bg-warning-soft px-2.5 text-xs font-semibold text-warning transition-colors hover:border-warning/60 md:inline-flex"
       >
         <Archive className="size-3.5" />
