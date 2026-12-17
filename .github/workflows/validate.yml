@@ -8,7 +8,14 @@ on:
 jobs:
   python:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The full suite takes ~26 min serially on 4 local cores; a private-repo
+    # runner has 2 vCPU. Four file shards x 2 xdist workers keep each job short.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    name: python (${{ matrix.shard }}/4)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,8 +23,8 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: requirements-lock.txt
-      - run: python -m pip install -r requirements-lock.txt
-      - run: python -m pytest -q -rs
+      - run: python -m pip install -r requirements-lock.txt pytest-xdist==3.9.0
+      - run: python -m pytest -q -rs -n auto --shard ${{ matrix.shard }}/4 --durations=15
         # Publisher data and trained weights are not redistributed. Artifact
         # tests skip here; a full local run after data/model preparation is required.
   web:

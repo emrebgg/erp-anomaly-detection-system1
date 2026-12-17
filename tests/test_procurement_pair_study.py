@@ -9,10 +9,12 @@ from payables_system2.protocol import canonical, digest
 from payables_system2.client import Client, Settings
 from research_tools import procurement_pair_relations as relation
 from research_tools import procurement_pair_study as study
+from tests.official_report_receipt import pin_receipt_without_report
 
 
 @pytest.fixture
-def plan(tmp_path):
+def plan(tmp_path, monkeypatch):
+    pin_receipt_without_report(monkeypatch)
     return tmp_path, study.prepare(tmp_path)
 
 
