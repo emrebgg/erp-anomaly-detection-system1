@@ -331,3 +331,62 @@ def test_prose_lint_retro_report_matches_manual_read():
     report = json.loads((benchmark.REPORT / 'llm_prose_lint.json').read_text(encoding='utf-8'))
     assert report['drafts'] == 35 and report['drafts_with_warnings'] == 1
     assert [(r['seed'], r['alert']) for r in report['rows']] == [(901, 'E00054')]
+
+
+def test_triage_store_persists_clears_and_keeps_unreadable_file(tmp_path):
+    from erp_audit.triage import TriageError, TriageStore
+
+    store = TriageStore(tmp_path)
+    assert store.entries('fp') == {}
+    entry = store.set('fp', 'duplicate_invoice:I1,I2', 'false_alarm', '  aynı sipariş, iki teslim  ')
+    assert entry['status'] == 'false_alarm' and entry['note'] == 'aynı sipariş, iki teslim'
+    assert TriageStore(tmp_path).entries('fp')['duplicate_invoice:I1,I2']['status'] == 'false_alarm'
+    with pytest.raises(TriageError):
+        store.set('fp', 'k', 'approved')
+    with pytest.raises(TriageError):
+        store.set('fp', 'k', 'reviewed', 'x' * 1001)
+    assert store.set('fp', 'duplicate_invoice:I1,I2', None) is None
+    assert TriageStore(tmp_path).entries('fp') == {}
+    store.path.write_text('{broken', encoding='utf-8')
+    fresh = TriageStore(tmp_path)
+    assert fresh.entries('fp') == {}
+    assert list(store.path.parent.glob('triage.unreadable-*.json'))  # never overwritten silently
+
+
+def test_triage_api_survives_rescan_and_reaches_csv(tmp_path):
+    from procurement_desktop.app import create_app
+
+    client = TestClient(create_app(tmp_path, folder=tmp_path / 'data'))
+
+    def finished(rid):
+        for _ in range(200):
+            body = client.get(f'/api/erp-audit/runs/{rid}').json()
+            if body['state'] != 'running':
+                return body
+            time.sleep(0.1)
+        raise AssertionError('scan did not finish')
+
+    first = finished(client.post('/api/erp-audit/runs/sample', json={'seed': 902}).json()['id'])
+    assert first['triage'] == {'enabled': True, 'counts': {'open': len(first['alerts']), 'reviewed': 0,
+                                                            'false_alarm': 0, 'escalated': 0}}
+    alert = first['alerts'][3]
+    url = f"/api/erp-audit/runs/{first['id']}/alerts/{alert['id']}/triage"
+    assert client.patch(url, json={'status': 'bogus'}).status_code == 422
+    saved = client.patch(url, json={'status': 'escalated', 'note': 'İç denetime gönderildi'}).json()['triage']
+    assert saved['status'] == 'escalated'
+    # A new scan of the same ledger gets new run ids but the same decision.
+    second = finished(client.post('/api/erp-audit/runs/sample', json={'seed': 902}).json()['id'])
+    again = next(a for a in second['alerts'] if a['records'] == alert['records'] and a['type'] == alert['type'])
+    assert again['triage']['note'] == 'İç denetime gönderildi' and second['triage']['counts']['escalated'] == 1
+    detail = client.get(f"/api/erp-audit/runs/{second['id']}/alerts/{again['id']}").json()
+    assert detail['triage']['status'] == 'escalated'
+    csv_text = client.get(f"/api/erp-audit/runs/{second['id']}/report.csv").content.decode('utf-8-sig')
+    row = next(line for line in csv_text.splitlines() if line.startswith(again['id'] + ';'))
+    assert row.endswith('Devredildi;İç denetime gönderildi')
+    # The printable report takes the server-side decision and note, not a client-sent map.
+    page = client.post(f"/api/erp-audit/runs/{second['id']}/report.html",
+                       json={'ids': [again['id']], 'review': {again['id']: 'reviewed'}}).text
+    assert 'İnceleme: Devredildi' in page and 'Denetçi notu: İç denetime gönderildi' in page and 'İnceleme: İncelendi' not in page
+    # Clearing returns the alert to open.
+    assert client.patch(f"/api/erp-audit/runs/{second['id']}/alerts/{again['id']}/triage", json={}).json() == {'triage': None}
+    assert finished(second['id'])['triage']['counts']['escalated'] == 0
