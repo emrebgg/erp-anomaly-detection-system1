@@ -40,7 +40,7 @@ class _Builder:
         self.buyer = f'HASTANE-{seed}'
         self.orders, self.invoices, self.receipts, self.payments = [], [], [], []
         self.labels = {'duplicate_pairs': [], 'overpayment_invoices': [], 'early_payments': [],
-                       'split_orders': [], 'limit_orders': [], 'missing_documents': []}
+                       'split_orders': [], 'limit_orders': [], 'missing_documents': [], 'research_before_approval': []}
         self.ids = {'O': 0, 'I': 0, 'R': 0, 'P': 0, 'N': 0, 'B': 0}
         self.suppliers = [self._supplier(k, 'service' if k < n_service else 'goods') for k in range(n_service + n_goods)]
 
@@ -385,6 +385,38 @@ class _Builder:
             else:
                 order['procurement_documents_complete'] = False
 
+    def sequence(self, rate=0.012, decoy_rate=0.012):
+        """Approval and market-research dates on every 22/d order (generator v3).
+
+        DT Yön. m.4/2: the approval document is issued, then prices are researched.
+        Own random stream, drawn last: no other field or label changes. Normal files
+        have approval 2-20 days before the order and research after approval, no later
+        than the order. Injected files show research 1-7 days before approval. Decoys
+        put both on the same day: without a time of day the order cannot be told and
+        the engine abstains. Only files with both references present are picked.
+        """
+        r = np.random.default_rng([self.seed, 23])
+        pool = []
+        for order in (o for o in self.orders if o['method'] == 'direct_22d'):
+            on = date.fromisoformat(order['date'])
+            lead = int(r.integers(2, 21))
+            approval = on - timedelta(days=lead)
+            research = approval + timedelta(days=int(r.integers(1, lead + 1)))
+            order['approval_date'], order['market_research_date'] = approval.isoformat(), research.isoformat()
+            if order.get('approval_reference') and order.get('market_research_reference') and order.get('status', 'active') == 'active':
+                pool.append(order)
+        n, m = int(round(len(pool) * rate)), int(round(len(pool) * decoy_rate))
+        picked = r.choice(len(pool), size=min(len(pool), n + m), replace=False)
+        for k, index in enumerate(picked):
+            order = pool[int(index)]
+            approval = date.fromisoformat(order['approval_date'])
+            if k < n:
+                gap = int(r.integers(1, 8))
+                order['market_research_date'] = (approval - timedelta(days=gap)).isoformat()
+                self.labels['research_before_approval'].append({'order': order['id'], 'days_before': gap})
+            else:
+                order['market_research_date'] = approval.isoformat()
+
 
 def context(origin='synthetic_demo'):
     return {'country': 'TR', 'institution_type': 'public_hospital', 'procurement_scope': 'included',
@@ -405,8 +437,9 @@ def generate(seed):
     b.overpayments()
     b.early_payments()
     b.documents()
+    b.sequence()
     key = lambda row: (row['date'], row['id'])
-    return {'version': 'erp_audit_synth_v2', 'seed': seed, 'synthetic': True,
+    return {'version': 'erp_audit_synth_v3', 'seed': seed, 'synthetic': True,
             'context': context(), 'receipts_complete': True, 'payments_complete': True,
             'orders': sorted(b.orders, key=key), 'invoices': sorted(b.invoices, key=key),
             'receipts': sorted(b.receipts, key=key), 'payments': sorted(b.payments, key=key),
