@@ -383,10 +383,56 @@ def test_triage_api_survives_rescan_and_reaches_csv(tmp_path):
     csv_text = client.get(f"/api/erp-audit/runs/{second['id']}/report.csv").content.decode('utf-8-sig')
     row = next(line for line in csv_text.splitlines() if line.startswith(again['id'] + ';'))
     assert row.endswith('Devredildi;İç denetime gönderildi')
-    # The printable report takes the server-side decision and note, not a client-sent map.
-    page = client.post(f"/api/erp-audit/runs/{second['id']}/report.html",
-                       json={'ids': [again['id']], 'review': {again['id']: 'reviewed'}}).text
-    assert 'İnceleme: Devredildi' in page and 'Denetçi notu: İç denetime gönderildi' in page and 'İnceleme: İncelendi' not in page
     # Clearing returns the alert to open.
     assert client.patch(f"/api/erp-audit/runs/{second['id']}/alerts/{again['id']}/triage", json={}).json() == {'triage': None}
     assert finished(second['id'])['triage']['counts']['escalated'] == 0
+
+
+def test_printable_report_filters_escapes_and_locks_down_scripts(tmp_path):
+    from procurement_desktop.app import create_app
+
+    client = TestClient(create_app(tmp_path, folder=tmp_path / 'data'))
+    rid = client.post('/api/erp-audit/runs/sample', json={'seed': 903}).json()['id']
+    for _ in range(200):
+        body = client.get(f'/api/erp-audit/runs/{rid}').json()
+        if body['state'] != 'running':
+            break
+        time.sleep(0.1)
+    assert body['state'] == 'done'
+    alert = next(a for a in body['alerts'] if a['type'] == 'limit_22d')
+    client.patch(f"/api/erp-audit/runs/{rid}/alerts/{alert['id']}/triage",
+                 json={'status': 'false_alarm', 'note': '<script>alert(1)</script> ihale dosyası var'})
+    full = client.get(f'/api/erp-audit/runs/{rid}/report.html')
+    assert full.status_code == 200 and full.text.count('class="alert"') == len(body['alerts'])
+    csp = full.headers['content-security-policy']
+    assert "default-src 'none'" in csp and "script-src 'nonce-" in csp
+    assert '<script>alert(1)</script>' not in full.text and '&lt;script&gt;alert(1)&lt;/script&gt;' in full.text
+    assert 'Yanlış alarm' in full.text and 'legal_validation: false' in full.text
+    # Every alert's provisions come with the official excerpt and the dated status.
+    assert full.text.count('<blockquote>') >= len(body['alerts']) and 'işlem tarihinde yürürlükte' in full.text
+    picked = client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'type': 'limit_22d', 'status': 'false_alarm'})
+    assert picked.text.count('class="alert"') == 1 and f'id="{alert["id"]}"' in picked.text
+    by_supplier = client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'supplier': alert['supplier_id']})
+    assert by_supplier.text.count('class="alert"') == sum(a['supplier_id'] == alert['supplier_id'] for a in body['alerts'])
+    assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'status': 'closed'}).status_code == 422
+
+
+def test_printable_report_date_and_amount_filters(tmp_path):
+    from procurement_desktop.app import create_app
+
+    client = TestClient(create_app(tmp_path, folder=tmp_path / 'data'))
+    rid = client.post('/api/erp-audit/runs/sample', json={'seed': 904}).json()['id']
+    for _ in range(200):
+        body = client.get(f'/api/erp-audit/runs/{rid}').json()
+        if body['state'] != 'running':
+            break
+        time.sleep(0.1)
+    alerts = body['alerts']
+    params = {'date_from': '2025-03-01', 'date_to': '2025-06-30', 'min_amount': 500000}
+    expected = [a for a in alerts if '2025-03-01' <= a['date'] <= '2025-06-30' and a['risk_amount'] >= 500000]
+    assert 0 < len(expected) < len(alerts)
+    page = client.get(f'/api/erp-audit/runs/{rid}/report.html', params=params).text
+    assert page.count('class="alert"') == len(expected)
+    assert 'tarih: 01.03.2025 – 30.06.2025' in page and 'risk tutarı en az ₺500.000,00' in page
+    assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'date_from': '2025-13-01'}).status_code == 422
+    assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'min_amount': -1}).status_code == 422

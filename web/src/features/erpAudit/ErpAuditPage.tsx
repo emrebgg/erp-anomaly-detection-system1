@@ -11,7 +11,6 @@ import {
   useExplainAlert,
   useLatestAudit,
   useStartAudit,
-  printableReport,
   useTriageAlert,
   type AlertDetail,
   type AuditAlert,
@@ -25,7 +24,6 @@ import {
 } from '@/lib/api/erpAudit'
 import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
-import { parseAmount } from './review'
 
 const SEEDS = [901, 902, 903, 904, 905, 906]
 /** Used blind ledgers of the review-signal test, with injected signal labels (demo). */
@@ -669,6 +667,9 @@ function SupplierCard({
   )
 }
 
+type Range = { from: string; to: string; min: string }
+const NO_RANGE: Range = { from: '', to: '', min: '' }
+
 function ListToolbar({
   run,
   status,
@@ -677,12 +678,8 @@ function ListToolbar({
   onQuery,
   supplier,
   onSupplier,
-  from,
-  onFrom,
-  to,
-  onTo,
-  minAmount,
-  onMinAmount,
+  range,
+  onRange,
 }: {
   run: AuditRun
   status: TriageKey | 'all'
@@ -691,14 +688,9 @@ function ListToolbar({
   onQuery: (q: string) => void
   supplier: string | null
   onSupplier: (s: string | null) => void
-  from: string
-  onFrom: (v: string) => void
-  to: string
-  onTo: (v: string) => void
-  minAmount: string
-  onMinAmount: (v: string) => void
+  range: Range
+  onRange: (r: Range) => void
 }) {
-  const badAmount = !!minAmount.trim() && parseAmount(minAmount) === null
   const counts = run.triage?.counts
   const options: [string, string][] = [
     ['all', `Bütün durumlar (${int.format(run.alerts?.length ?? 0)})`],
@@ -719,19 +711,42 @@ function ListToolbar({
           />
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-2">
-        <Input type="date" aria-label="Başlangıç tarihi" className="h-9 text-sm" value={from} max={to || undefined} onChange={(e) => onFrom(e.target.value)} />
-        <Input type="date" aria-label="Bitiş tarihi" className="h-9 text-sm" value={to} min={from || undefined} onChange={(e) => onTo(e.target.value)} />
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2">
         <Input
+          type="date"
+          aria-label="Bu tarihten itibaren"
+          title="Bu tarihten itibaren"
+          className="h-9 text-sm"
+          value={range.from}
+          max={range.to || undefined}
+          onChange={(e) => onRange({ ...range, from: e.target.value })}
+        />
+        <Input
+          type="date"
+          aria-label="Bu tarihe kadar"
+          title="Bu tarihe kadar"
+          className="h-9 text-sm"
+          value={range.to}
+          min={range.from || undefined}
+          onChange={(e) => onRange({ ...range, to: e.target.value })}
+        />
+        <Input
+          type="number"
           inputMode="decimal"
-          aria-label="En az risk tutarı"
-          aria-invalid={badAmount || undefined}
-          className={cn('h-9 text-sm', badAmount && 'border-critical')}
-          value={minAmount}
-          onChange={(e) => onMinAmount(e.target.value)}
+          min={0}
+          step={1000}
+          aria-label="En düşük risk tutarı"
           placeholder="En az tutar"
+          className="h-9 text-sm"
+          value={range.min}
+          onChange={(e) => onRange({ ...range, min: e.target.value })}
         />
       </div>
+      {(range.from || range.to || range.min) && (
+        <button type="button" className="inline-flex w-fit items-center gap-0.5 text-xs font-semibold text-ink-2 hover:text-ink" onClick={() => onRange(NO_RANGE)}>
+          <X className="size-3" aria-hidden /> tarih ve tutar süzgecini kaldır
+        </button>
+      )}
       {supplier && (
         <span className="flex items-center gap-2 text-xs text-muted">
           Tedarikçi: <Badge tone="brass">{supplier}</Badge>
@@ -1055,11 +1070,8 @@ export default function ErpAuditPage() {
   const [status, setStatus] = useState<TriageKey | 'all'>('all')
   const [supplier, setSupplier] = useState<string | null>(null)
   const [query, setQuery] = useState('')
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
-  const [minAmount, setMinAmount] = useState('')
+  const [range, setRange] = useState<Range>(NO_RANGE)
   const [picked, setSelected] = useState<string | null>(null)
-  const [printing, setPrinting] = useState<string | null>(null)
   const start = useStartAudit((run) => {
     setRid(run.id)
     setSelected(null)
@@ -1067,9 +1079,7 @@ export default function ErpAuditPage() {
     setStatus('all')
     setSupplier(null)
     setQuery('')
-    setFrom('')
-    setTo('')
-    setMinAmount('')
+    setRange(NO_RANGE)
   })
   useEffect(() => {
     if (!rid && latest.isFetchedAfterMount && latest.data?.run) setRid(latest.data.run.id)
@@ -1080,38 +1090,31 @@ export default function ErpAuditPage() {
   const typed = useMemo(() => (data?.alerts ?? []).filter((a) => !filter || a.type === filter), [data?.alerts, filter])
   const alerts = useMemo(() => {
     const q = query.trim().toLocaleUpperCase('tr-TR')
-    const min = parseAmount(minAmount)
+    const min = Number(range.min)
     return typed.filter(
       (a) =>
+        (!range.from || a.date >= range.from) &&
+        (!range.to || a.date <= range.to) &&
+        (!range.min || !Number.isFinite(min) || a.risk_amount >= min) &&
         (status === 'all' || triageOf(a) === status) &&
         (!supplier || a.supplier_id === supplier) &&
-        (!from || a.date >= from) &&
-        (!to || a.date <= to) &&
-        (min === null || a.risk_amount >= min) &&
         (!q || a.id.includes(q) || a.supplier_id.toLocaleUpperCase('tr-TR').includes(q) || a.records.some((r) => r.includes(q))),
     )
-  }, [typed, status, supplier, query, from, to, minAmount])
-  const narrowed = status !== 'all' || !!supplier || !!query.trim() || !!from || !!to || parseAmount(minAmount) !== null
-  const print = async () => {
-    if (!data) return
-    setPrinting(null)
-    const tab = window.open('', '_blank')
-    try {
-      const blob = await printableReport(data.id, alerts.map((a) => a.id), {})
-      const url = URL.createObjectURL(blob)
-      if (tab) tab.location.href = url
-      else {
-        const link = document.createElement('a')
-        link.href = url
-        link.download = `erp-denetim-raporu-${data.id}.html`
-        link.click()
-      }
-      setTimeout(() => URL.revokeObjectURL(url), 60_000)
-    } catch (e) {
-      tab?.close()
-      setPrinting(errorMessage(e))
-    }
-  }
+  }, [typed, status, supplier, query, range])
+  const ranged = !!(range.from || range.to || range.min)
+  const narrowed = status !== 'all' || !!supplier || !!query.trim() || ranged
+  const printNarrowed = !!filter || status !== 'all' || !!supplier || ranged
+  const printUrl = useMemo(() => {
+    const qs = new URLSearchParams()
+    if (filter) qs.append('type', filter)
+    if (status !== 'all') qs.append('status', status)
+    if (supplier) qs.append('supplier', supplier)
+    if (range.from) qs.append('date_from', range.from)
+    if (range.to) qs.append('date_to', range.to)
+    if (range.min && Number.isFinite(Number(range.min))) qs.append('min_amount', String(Number(range.min)))
+    const s = qs.toString()
+    return `${ERP_BASE}/runs/${data?.id ?? ''}/report.html${s ? `?${s}` : ''}`
+  }, [filter, status, supplier, range, data?.id])
   // Selection follows the filter: an alert hidden by the filter is never shown.
   const selected = data?.state === 'done' ? (alerts.some((a) => a.id === picked) ? picked : (alerts[0]?.id ?? null)) : null
 
@@ -1155,7 +1158,6 @@ export default function ErpAuditPage() {
           )}
           <Summary run={data} filter={filter} onFilter={setFilter} />
           <SupplierCard alerts={typed} currency={data.currency ?? null} active={supplier} onPick={setSupplier} />
-          {printing && <Notice tone="critical">{printing}</Notice>}
           <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
             <Card className="max-h-[28rem] overflow-y-auto xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)]">
               <CardHeader
@@ -1163,22 +1165,22 @@ export default function ErpAuditPage() {
                 description={narrowed ? `${int.format(alerts.length)} / ${int.format(typed.length)} uyarı gösteriliyor` : 'Risk tutarına göre sıralı'}
                 actions={
                   <span className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={print}
-                    disabled={!alerts.length}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline disabled:opacity-50"
-                    aria-label="Süzgeçteki uyarılar için olgular, kaynak alıntıları ve gerekçelerle yazdırılabilir denetim raporu aç"
-                  >
-                    <Printer className="size-3.5" aria-hidden /> Yazdır
-                  </button>
-                  <a
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
-                    href={`${ERP_BASE}/runs/${data.id}/report.csv`}
-                    aria-label="Bütün uyarıları, kaynaklarını ve üretilen gerekçeleri CSV olarak indir"
-                  >
-                    <Download className="size-3.5" aria-hidden /> Rapor (CSV)
-                  </a>
+                    <a
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+                      href={printUrl}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`Yazdırılabilir denetim raporunu yeni sekmede aç${printNarrowed ? ' (geçerli tür, durum, tedarikçi, tarih ve tutar süzgeciyle)' : ''}`}
+                    >
+                      <Printer className="size-3.5" aria-hidden /> Yazdır
+                    </a>
+                    <a
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+                      href={`${ERP_BASE}/runs/${data.id}/report.csv`}
+                      aria-label="Bütün uyarıları, kaynaklarını ve üretilen gerekçeleri CSV olarak indir"
+                    >
+                      <Download className="size-3.5" aria-hidden /> CSV
+                    </a>
                   </span>
                 }
               />
@@ -1190,12 +1192,8 @@ export default function ErpAuditPage() {
                 onQuery={setQuery}
                 supplier={supplier}
                 onSupplier={setSupplier}
-                from={from}
-                onFrom={setFrom}
-                to={to}
-                onTo={setTo}
-                minAmount={minAmount}
-                onMinAmount={setMinAmount}
+                range={range}
+                onRange={setRange}
               />
               <AlertList alerts={alerts} selected={selected} onSelect={setSelected} />
             </Card>
