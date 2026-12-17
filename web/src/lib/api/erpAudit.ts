@@ -32,6 +32,15 @@ export interface AuditAlert {
   /** Supplementary text-audit warnings on an accepted draft (0 when none or no draft). */
   text_warnings?: number
   lint: number
+  triage: TriageEntry | null
+}
+
+export type TriageStatus = 'reviewed' | 'false_alarm' | 'escalated'
+
+export interface TriageEntry {
+  status: TriageStatus
+  note: string
+  updated: string
 }
 
 export interface AuditRun {
@@ -61,6 +70,7 @@ export interface AuditRun {
   confirmed_by?: { engine: number; model: number }
   held?: Record<string, number>
   score?: { per_type: Record<AuditType, Rates>; overall: Rates }
+  triage?: { enabled: boolean; counts: Record<'open' | TriageStatus, number> }
 }
 
 export interface LegalSource {
@@ -144,6 +154,7 @@ export interface AlertDetail {
     packet_sha256: string
   }
   explanation: Explanation | null
+  triage: TriageEntry | null
 }
 
 export interface Benchmark {
@@ -227,7 +238,7 @@ export function useStartAudit(onStarted: (run: AuditRun) => void) {
   })
 }
 
-/** Printable HTML report of the given alerts (with local review states); opened in a new tab or downloaded. */
+/** Printable HTML report of the given alerts (with the server-side triage states); opened in a new tab or downloaded. */
 export async function printableReport(rid: string, ids: string[], review: Record<string, string>): Promise<Blob> {
   const res = await fetch(`${ERP_BASE}/runs/${rid}/report.html`, {
     method: 'POST',
@@ -262,6 +273,18 @@ export function useExplainAlert(rid: string | null, aid: string | null) {
     mutationFn: () => api.post<Explanation>(`${ERP_BASE}/runs/${rid}/alerts/${aid}/explain`, {}),
     onSuccess: (explanation) => {
       client.setQueryData<AlertDetail>(key.alert(rid ?? '', aid ?? ''), (old) => (old ? { ...old, explanation } : old))
+      client.invalidateQueries({ queryKey: key.run(rid ?? '') })
+    },
+  })
+}
+
+export function useTriageAlert(rid: string | null, aid: string | null) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (body: { status: TriageStatus | null; note: string }) =>
+      api.patch<{ triage: TriageEntry | null }>(`${ERP_BASE}/runs/${rid}/alerts/${aid}/triage`, body),
+    onSuccess: ({ triage }) => {
+      client.setQueryData<AlertDetail>(key.alert(rid ?? '', aid ?? ''), (old) => (old ? { ...old, triage } : old))
       client.invalidateQueries({ queryKey: key.run(rid ?? '') })
     },
   })

@@ -2,14 +2,15 @@
 
 For each selected alert: type, records, computed facts, the legal provision in force on the transaction date
 with its official excerpts, the checked LLM rationale if one exists, the supplementary text-audit warnings and
-the reviewer's local status. Every value is escaped; the page loads nothing from outside.
+the auditor's triage status and note (server-side record; a client-sent map is used only when none exists). Every value is escaped; the page loads nothing from outside.
 """
 from datetime import datetime, timezone
 from html import escape
 
 from . import VERSION
 from .detect import TYPES
-from .service import NotReady, detail
+from .service import NotReady, _decisions, detail
+from .triage import alert_key
 
 REVIEW = {'reviewed': 'İncelendi', 'false_alarm': 'Yanlış alarm', 'escalated': 'Devredildi'}
 MAX_ALERTS = 500
@@ -38,14 +39,15 @@ def _money(value, currency):
     return f'{text} {currency}'
 
 
-def _alert_html(d, review):
+def _alert_html(d, review, note=None):
     a, legal, expl = d['alert'], d['legal'], d['explanation'] or {}
     parts = [f"<section class='alert' id='{_e(a['id'])}'>",
              f"<h2>{_e(a['id'])} · {_e(TYPES[a['type']])} · {_e(_money(a['risk_amount'], a['currency']))}</h2>",
              f"<p><span class='tag'>{'Kural motoru teyitli' if d['finding']['origin'] == 'engine' else 'Model adayı'}</span>"
              f"<span class='tag'>Hukuki karar: belirlenmedi (inceleme adayı)</span>"
              + (f"<span class='tag'>İnceleme: {_e(REVIEW[review])}</span>" if review in REVIEW else '')
-             + f"</p><p>{_e(d['finding']['title'])}. {_e(d['finding']['observation'])}</p>",
+             + f"</p><p>{_e(d['finding']['title'])}. {_e(d['finding']['observation'])}</p>"
+             + (f"<p class='muted'>Denetçi notu: {_e(note)}</p>" if note else ''),
              f"<p class='muted'>Tarih {_e(a['date'])} · tedarikçi {_e(a['supplier_id'])}</p>",
              '<h3>Hesaplanan olgular</h3><table>']
     parts += [f"<tr><td>{_e(f['id'])}</td><td>{_e(f['label'])}</td><td>{_e(f['value'])}</td></tr>" for f in d['facts']]
@@ -86,8 +88,18 @@ def report_html(manager, run, ids=None, review=None):
     snap = run.snapshot()
     if snap['state'] != 'done':
         raise NotReady('Tarama henüz tamamlanmadı veya başarısız oldu.')
-    review = review or {}
     alerts = snap['result']['alerts']
+    decisions = _decisions(run)
+    notes = {}
+    if decisions:
+        review = {}
+        for a in alerts:
+            entry = decisions.get(alert_key(a))
+            if entry and entry.get('status') in REVIEW:
+                review[a['id']] = entry['status']
+            if entry and entry.get('note'):
+                notes[a['id']] = entry['note']
+    review = review or {}
     if ids is not None:
         wanted = set(ids)
         alerts = [a for a in alerts if a['id'] in wanted]
@@ -100,13 +112,13 @@ def report_html(manager, run, ids=None, review=None):
             f"<h1>ERP satın alma denetim raporu</h1>"
             f"<p class='muted'>{_e(source)} · {len(run.ledger['invoices'])} fatura · {len(run.ledger['payments'])} ödeme · "
             f"{len(alerts)} uyarı · oluşturma {_e(datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M'))} UTC · {_e(VERSION)}"
-            f" · defter özeti {_e((run.ledger_key or '')[:16])}</p>"
+            f" · defter özeti {_e((run.fingerprint or '')[:16])}</p>"
             f"<p class='note'>Bu rapor inceleme adaylarını listeler; hukuki karar değildir. Mevzuat bağlantıları işlem tarihinde "
             f"yürürlükteki hükme otomatik olarak kurulmuştur. Yerel model gerekçeleri mekanik denetimden geçmiştir, hukuki veya "
             f"anlamsal doğrulukları uzmanca değerlendirilmemiştir (legal_validation: false, semantic_validation: false).</p>"
-            + (f"<p>İnceleme durumu (yerel not): {counts['reviewed']} incelendi · {counts['false_alarm']} yanlış alarm · "
+            + (f"<p>İnceleme durumu: {counts['reviewed']} incelendi · {counts['false_alarm']} yanlış alarm · "
                f"{counts['escalated']} devredildi.</p>" if review else ''))
-    body = ''.join(_alert_html(detail(manager, run, a), review.get(a['id'])) for a in alerts)
+    body = ''.join(_alert_html(detail(manager, run, a), review.get(a['id']), notes.get(a['id'])) for a in alerts)
     if not alerts:
         body = '<p>Seçili süzgeçte uyarı yok.</p>'
     return head + body + '</body></html>'
