@@ -213,7 +213,9 @@ export interface Benchmark {
     generated_at: string
     protocol: string
     invoices: number
+    version: string
   } | null
+  fresh_runs?: NonNullable<Benchmark['fresh']>[]
   llm: {
     attempts: number
     accepted: number
@@ -297,6 +299,28 @@ export function useTriageAlert(rid: string | null, aid: string | null) {
     onSuccess: ({ triage }) => {
       client.setQueryData<AlertDetail>(key.alert(rid ?? '', aid ?? ''), (old) => (old ? { ...old, triage } : old))
       client.invalidateQueries({ queryKey: key.run(rid ?? '') })
+    },
+  })
+}
+
+export interface TriageImportPreview {
+  new: number
+  existing: number
+  conflicts: number
+  total: number
+  ledgers: number
+}
+
+export function useTriageImport() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ file, apply }: { file: File; apply: boolean }) =>
+      api.upload<{ preview?: TriageImportPreview; result?: { added: number; skipped_same: number; kept_existing: number; overwritten: number } }>(
+        `${ERP_BASE}/triage/import${apply ? '?apply=true' : ''}`,
+        file,
+      ),
+    onSuccess: (_, { apply }) => {
+      if (apply) client.invalidateQueries({ queryKey: ['erp-audit'] })
     },
   })
 }
