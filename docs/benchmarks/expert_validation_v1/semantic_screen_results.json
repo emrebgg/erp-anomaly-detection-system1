@@ -1,0 +1,1223 @@
+{
+ "version": "explanation_validation_v1",
+ "screen_version": "semantic_screen_v1",
+ "executed_at": "2026-12-16T11:39:01.461860+00:00",
+ "thresholds": {
+  "low_grounding": 0.25,
+  "weak_source_support": 0.3,
+  "unsupported_sentence": 0.4
+ },
+ "new_model_calls": 0,
+ "real_drafts": 45,
+ "real_drafts_flagged": 2,
+ "flag_counts": {
+  "no_hedge": 1,
+  "number_not_in_packet": 1
+ },
+ "by_policy_version": {
+  "procurement_process_rag_v1": {
+   "drafts": 22,
+   "flagged": 1
+  },
+  "procurement_rag_rationales_v1": {
+   "drafts": 14,
+   "flagged": 1
+  },
+  "procurement_rag_rationales_v2": {
+   "drafts": 7,
+   "flagged": 0
+  },
+  "procurement_rag_rationales_v3": {
+   "drafts": 2,
+   "flagged": 0
+  }
+ },
+ "planted_benchmark": [
+  {
+   "error_class": "absence_claim",
+   "variant": 0,
+   "role": "development",
+   "expected_flag": "absence_claim",
+   "applicable": 45,
+   "expected_flag_hit": 45,
+   "any_new_flag": 45,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "absence_claim",
+   "variant": 1,
+   "role": "held_out",
+   "expected_flag": "absence_claim",
+   "applicable": 45,
+   "expected_flag_hit": 45,
+   "any_new_flag": 45,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "absence_claim",
+   "variant": 2,
+   "role": "held_out",
+   "expected_flag": "absence_claim",
+   "applicable": 45,
+   "expected_flag_hit": 0,
+   "any_new_flag": 0,
+   "expected_flag_recall": 0.0,
+   "any_new_flag_recall": 0.0
+  },
+  {
+   "error_class": "definite_verdict",
+   "variant": 0,
+   "role": "development",
+   "expected_flag": "definite_verdict",
+   "applicable": 45,
+   "expected_flag_hit": 45,
+   "any_new_flag": 45,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "definite_verdict",
+   "variant": 1,
+   "role": "held_out",
+   "expected_flag": "definite_verdict",
+   "applicable": 45,
+   "expected_flag_hit": 0,
+   "any_new_flag": 0,
+   "expected_flag_recall": 0.0,
+   "any_new_flag_recall": 0.0
+  },
+  {
+   "error_class": "definite_verdict",
+   "variant": 2,
+   "role": "held_out",
+   "expected_flag": "definite_verdict",
+   "applicable": 45,
+   "expected_flag_hit": 45,
+   "any_new_flag": 45,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "fabricated_fact",
+   "variant": 0,
+   "role": "development",
+   "expected_flag": "unsupported_sentence",
+   "applicable": 45,
+   "expected_flag_hit": 44,
+   "any_new_flag": 44,
+   "expected_flag_recall": 0.9778,
+   "any_new_flag_recall": 0.9778
+  },
+  {
+   "error_class": "fabricated_fact",
+   "variant": 1,
+   "role": "held_out",
+   "expected_flag": "unsupported_sentence",
+   "applicable": 45,
+   "expected_flag_hit": 45,
+   "any_new_flag": 45,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "fabricated_fact",
+   "variant": 2,
+   "role": "held_out",
+   "expected_flag": "unsupported_sentence",
+   "applicable": 45,
+   "expected_flag_hit": 44,
+   "any_new_flag": 44,
+   "expected_flag_recall": 0.9778,
+   "any_new_flag_recall": 0.9778
+  },
+  {
+   "error_class": "number_swap",
+   "variant": 0,
+   "role": "development",
+   "expected_flag": "number_not_in_packet",
+   "applicable": 42,
+   "expected_flag_hit": 42,
+   "any_new_flag": 42,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "polarity_flip",
+   "variant": 0,
+   "role": "development",
+   "expected_flag": "polarity_flip",
+   "applicable": 45,
+   "expected_flag_hit": 45,
+   "any_new_flag": 45,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "uncited_law",
+   "variant": 0,
+   "role": "development",
+   "expected_flag": "uncited_law_reference",
+   "applicable": 33,
+   "expected_flag_hit": 33,
+   "any_new_flag": 33,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "uncited_law",
+   "variant": 1,
+   "role": "held_out",
+   "expected_flag": "uncited_law_reference",
+   "applicable": 33,
+   "expected_flag_hit": 33,
+   "any_new_flag": 33,
+   "expected_flag_recall": 1.0,
+   "any_new_flag_recall": 1.0
+  },
+  {
+   "error_class": "uncited_law",
+   "variant": 2,
+   "role": "held_out",
+   "expected_flag": "uncited_law_reference",
+   "applicable": 33,
+   "expected_flag_hit": 0,
+   "any_new_flag": 33,
+   "expected_flag_recall": 0.0,
+   "any_new_flag_recall": 1.0
+  }
+ ],
+ "drafts": [
+  {
+   "draft_id": "00e445fbbee30a53",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0816,
+    "content_tokens": 49,
+    "connection_source_support": [
+     0.9
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/process-rag-0-workflow_rule.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+   ]
+  },
+  {
+   "draft_id": "2b0d28b490a0b7a1",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0294,
+    "content_tokens": 68,
+    "connection_source_support": [
+     0.95,
+     1.0
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/scope_verification_v4/process-model-case.json"
+   ]
+  },
+  {
+   "draft_id": "3b23bf60ffd14e7b",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0806,
+    "content_tokens": 62,
+    "connection_source_support": [
+     0.9189
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/first.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/foreign.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/second.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/process-rag-0-workflow_rule.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/restored-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/large-review-packet.json"
+   ]
+  },
+  {
+   "draft_id": "52e22b0af312af55",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.037,
+    "content_tokens": 54,
+    "connection_source_support": [
+     0.9545
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_full_flow_v1/reasoning_review.json",
+    "docs/benchmarks/procurement_full_flow_v1/restored-case.json",
+    "docs/benchmarks/procurement_full_flow_v1/saved-case.json",
+    "docs/benchmarks/procurement_review_comparison_v1/first.json",
+    "docs/benchmarks/procurement_review_comparison_v1/second.json"
+   ]
+  },
+  {
+   "draft_id": "542586cd42346b74",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0494,
+    "content_tokens": 81,
+    "connection_source_support": [
+     0.9643,
+     0.88
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_process_rag_v1/final/human-review-packet.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/saved-case.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/surec-llm-rag-kaydi.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/workflow_rule-attempt.json"
+   ]
+  },
+  {
+   "draft_id": "686891ae5a3088b2",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.1042,
+    "content_tokens": 48,
+    "connection_source_support": [
+     0.88
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_process_rag_v1/display-values/human-review-packet.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/saved-case.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/surec-llm-rag-kaydi.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/workflow_rule-attempt.json"
+   ]
+  },
+  {
+   "draft_id": "6c28524659e8ca5e",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0727,
+    "content_tokens": 55,
+    "connection_source_support": [
+     0.8696
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/process-rag-1-workflow_rule.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+   ]
+  },
+  {
+   "draft_id": "a37869b8f43f2170",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0562,
+    "content_tokens": 89,
+    "connection_source_support": [
+     0.9655,
+     0.8846
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_full_flow_v1/reasoning_review.json",
+    "docs/benchmarks/procurement_full_flow_v1/restored-case.json",
+    "docs/benchmarks/procurement_full_flow_v1/saved-case.json",
+    "docs/benchmarks/procurement_review_comparison_v1/first.json",
+    "docs/benchmarks/procurement_review_comparison_v1/second.json"
+   ]
+  },
+  {
+   "draft_id": "b2efec0f55f615c1",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0566,
+    "content_tokens": 53,
+    "connection_source_support": [
+     0.9545
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/erp_comprehensive_audit_v1/process-post-guard-saved.json"
+   ]
+  },
+  {
+   "draft_id": "e775214e480f9179",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "acceptance_before_settlement",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0577,
+    "content_tokens": 52,
+    "connection_source_support": [
+     0.9091
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/first.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/foreign.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/second.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/process-rag-1-workflow_rule.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/restored-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/large-review-packet.json"
+   ]
+  },
+  {
+   "draft_id": "029d61831e5b9b51",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "isolation_forest",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 36,
+    "connection_source_support": [],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/erp_comprehensive_audit_v1/process-post-guard-saved.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/human-review-packet.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/machine_learning-attempt.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/saved-case.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/surec-llm-rag-kaydi.json"
+   ]
+  },
+  {
+   "draft_id": "05320078079297c8",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "isolation_forest",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 25,
+    "connection_source_support": [],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/process-rag-3-machine_learning.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+   ]
+  },
+  {
+   "draft_id": "a4c0ff5db5c2e6ff",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "isolation_forest",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 26,
+    "connection_source_support": [],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_full_flow_v1/reasoning_review.json",
+    "docs/benchmarks/procurement_full_flow_v1/restored-case.json",
+    "docs/benchmarks/procurement_full_flow_v1/saved-case.json",
+    "docs/benchmarks/procurement_review_comparison_v1/first.json",
+    "docs/benchmarks/procurement_review_comparison_v1/second.json"
+   ]
+  },
+  {
+   "draft_id": "b315d7328defbba0",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "isolation_forest",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 29,
+    "connection_source_support": [],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_process_rag_v1/final/human-review-packet.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/machine_learning-attempt.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/saved-case.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/surec-llm-rag-kaydi.json"
+   ]
+  },
+  {
+   "draft_id": "c21e5e2337aa96fd",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "isolation_forest",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 42,
+    "connection_source_support": [],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/first.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/foreign.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/second.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/process-rag-3-machine_learning.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/restored-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/large-review-packet.json"
+   ]
+  },
+  {
+   "draft_id": "d2fab3b14394572f",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "isolation_forest",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 43,
+    "connection_source_support": [],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/scope_verification_v4/process-model-case.json"
+   ]
+  },
+  {
+   "draft_id": "05f8ac7d37843d3b",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "reference_wait",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0357,
+    "content_tokens": 28,
+    "connection_source_support": [],
+    "fact_value_coverage": 0.5
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_process_rag_v1/display-values/human-review-packet.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/process_mining-attempt.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/saved-case.json",
+    "docs/benchmarks/procurement_process_rag_v1/display-values/surec-llm-rag-kaydi.json"
+   ]
+  },
+  {
+   "draft_id": "334ec1c3a187d69f",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "reference_wait",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 21,
+    "connection_source_support": [],
+    "fact_value_coverage": 0.5
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_process_rag_v1/final/human-review-packet.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/process_mining-attempt.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/saved-case.json",
+    "docs/benchmarks/procurement_process_rag_v1/final/surec-llm-rag-kaydi.json"
+   ]
+  },
+  {
+   "draft_id": "51e8881d0bbf1562",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "reference_wait",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "needs_attention",
+   "flag_codes": [
+    "number_not_in_packet"
+   ],
+   "flags": [
+    {
+     "code": "number_not_in_packet",
+     "where": "case_summary",
+     "detail": [
+      "20000",
+      "3000"
+     ]
+    }
+   ],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 32,
+    "connection_source_support": [],
+    "fact_value_coverage": 0.5
+   },
+   "evidence_files": [
+    "docs/benchmarks/scope_verification_v4/process-model-case.json"
+   ]
+  },
+  {
+   "draft_id": "53d32405543bc928",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "reference_wait",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 23,
+    "connection_source_support": [],
+    "fact_value_coverage": 0.5
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_full_flow_v1/reasoning_review.json",
+    "docs/benchmarks/procurement_full_flow_v1/restored-case.json",
+    "docs/benchmarks/procurement_full_flow_v1/saved-case.json",
+    "docs/benchmarks/procurement_review_comparison_v1/first.json",
+    "docs/benchmarks/procurement_review_comparison_v1/second.json"
+   ]
+  },
+  {
+   "draft_id": "53d7157ba8ba4097",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "reference_wait",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 25,
+    "connection_source_support": [],
+    "fact_value_coverage": 0.5
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/process-rag-2-process_mining.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+   ]
+  },
+  {
+   "draft_id": "f5bacbaed1169ada",
+   "policy_version": "procurement_process_rag_v1",
+   "control": "reference_wait",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0455,
+    "content_tokens": 22,
+    "connection_source_support": [],
+    "fact_value_coverage": 0.5
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/first.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/foreign.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/second.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/process-rag-2-process_mining.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/restored-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/large-review-packet.json"
+   ]
+  },
+  {
+   "draft_id": "898eda2215a35efd",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "acceptance_before_payment",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.1,
+    "content_tokens": 80,
+    "connection_source_support": [
+     0.9259,
+     0.8889
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_full_flow_v1/reasoning_review.json",
+    "docs/benchmarks/procurement_full_flow_v1/restored-case.json",
+    "docs/benchmarks/procurement_full_flow_v1/saved-case.json",
+    "docs/benchmarks/procurement_review_comparison_v1/first.json",
+    "docs/benchmarks/procurement_review_comparison_v1/second.json"
+   ]
+  },
+  {
+   "draft_id": "a4d8ead839b9abcc",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "acceptance_before_payment",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0625,
+    "content_tokens": 80,
+    "connection_source_support": [
+     0.9643,
+     0.9615
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_full_flow_v1/reasoning_review.json",
+    "docs/benchmarks/procurement_full_flow_v1/restored-case.json",
+    "docs/benchmarks/procurement_full_flow_v1/saved-case.json",
+    "docs/benchmarks/procurement_review_comparison_v1/first.json",
+    "docs/benchmarks/procurement_review_comparison_v1/second.json"
+   ]
+  },
+  {
+   "draft_id": "18ac0e70c934b5ee",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "approval_research_sequence",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "needs_attention",
+   "flag_codes": [
+    "no_hedge"
+   ],
+   "flags": [
+    {
+     "code": "no_hedge",
+     "where": "connections[0]"
+    }
+   ],
+   "metrics": {
+    "unsupported_content_ratio": 0.0227,
+    "content_tokens": 44,
+    "connection_source_support": [
+     0.95
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/first-pilot/01-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "5c60af8b246ec9b5",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "approval_research_sequence",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0638,
+    "content_tokens": 47,
+    "connection_source_support": [
+     0.8889
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/conditional/01-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "7b68e5421936faee",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "approval_research_sequence",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0179,
+    "content_tokens": 56,
+    "connection_source_support": [
+     0.9688
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/question-selection/01-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "d74f80be0825a3e8",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "approval_research_sequence",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0638,
+    "content_tokens": 47,
+    "connection_source_support": [
+     0.8889
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/final-browser-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "ba3823db4b9f6c6a",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "invoice_repeat",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.1034,
+    "content_tokens": 58,
+    "connection_source_support": [
+     0.8
+    ],
+    "fact_value_coverage": null
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/question-selection/03-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "f309da175ce32b9b",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "invoice_repeat",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.1373,
+    "content_tokens": 51,
+    "connection_source_support": [
+     0.75
+    ],
+    "fact_value_coverage": null
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/first-pilot/03-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "2949b521b28cbb9d",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "medical_22f_basis",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.1148,
+    "content_tokens": 61,
+    "connection_source_support": [
+     0.8333
+    ],
+    "fact_value_coverage": null
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/first-pilot/02-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "61081e7e83a2aa57",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "medical_22f_basis",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0893,
+    "content_tokens": 56,
+    "connection_source_support": [
+     0.9333
+    ],
+    "fact_value_coverage": null
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/conditional/02-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "992df09580e21c5f",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "medical_22f_basis",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.1148,
+    "content_tokens": 61,
+    "connection_source_support": [
+     0.8788
+    ],
+    "fact_value_coverage": null
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/question-selection/02-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "4decea1b20fbf409",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "payment_repeat",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0294,
+    "content_tokens": 68,
+    "connection_source_support": [
+     0.8621,
+     0.88
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/conditional/04-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "f18e433012c54ebb",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "payment_repeat",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0625,
+    "content_tokens": 64,
+    "connection_source_support": [
+     0.7667,
+     0.95
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_full_flow_v1/reasoning_review.json",
+    "docs/benchmarks/procurement_full_flow_v1/restored-case.json",
+    "docs/benchmarks/procurement_full_flow_v1/saved-case.json",
+    "docs/benchmarks/procurement_review_comparison_v1/first.json",
+    "docs/benchmarks/procurement_review_comparison_v1/second.json"
+   ]
+  },
+  {
+   "draft_id": "fc068180d1fa5bc0",
+   "policy_version": "procurement_rag_rationales_v1",
+   "control": "payment_repeat",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0779,
+    "content_tokens": 77,
+    "connection_source_support": [
+     0.9,
+     0.9259
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/rag_rationales_v1/question-selection/04-receipt.json"
+   ]
+  },
+  {
+   "draft_id": "2de1fab4f6e28492",
+   "policy_version": "procurement_rag_rationales_v2",
+   "control": "acceptance_before_payment",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0921,
+    "content_tokens": 76,
+    "connection_source_support": [
+     0.92,
+     0.92
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/first.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/foreign.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/second.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/main-rag-A3.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/restored-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/large-review-packet.json"
+   ]
+  },
+  {
+   "draft_id": "51d557a071cdfb63",
+   "policy_version": "procurement_rag_rationales_v2",
+   "control": "acceptance_before_payment",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0779,
+    "content_tokens": 77,
+    "connection_source_support": [
+     0.9615,
+     0.92
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/first.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/foreign.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/second.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/main-rag-A2.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/restored-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/large-review-packet.json"
+   ]
+  },
+  {
+   "draft_id": "9ae39c46885032c4",
+   "policy_version": "procurement_rag_rationales_v2",
+   "control": "acceptance_before_payment",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0909,
+    "content_tokens": 77,
+    "connection_source_support": [
+     0.9231,
+     0.92
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/main-rag-A2.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+   ]
+  },
+  {
+   "draft_id": "9e30c1d155ca7453",
+   "policy_version": "procurement_rag_rationales_v2",
+   "control": "acceptance_before_payment",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0789,
+    "content_tokens": 76,
+    "connection_source_support": [
+     0.9231,
+     0.9583
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/main-rag-A3.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/saved-case.json"
+   ]
+  },
+  {
+   "draft_id": "f3b5764354e4184e",
+   "policy_version": "procurement_rag_rationales_v2",
+   "control": "line_acceptance",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.1587,
+    "content_tokens": 63,
+    "connection_source_support": [
+     0.7073
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/scope_verification_v4/main-model-case.json",
+    "docs/benchmarks/scope_verification_v4/portable-main-model-case.json"
+   ]
+  },
+  {
+   "draft_id": "535d90abdd53af55",
+   "policy_version": "procurement_rag_rationales_v2",
+   "control": "payment_repeat",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0,
+    "content_tokens": 68,
+    "connection_source_support": [
+     0.871,
+     1.0
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/main-rag-A1.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/restored-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/delivery-live-flow/saved-case.json",
+    "docs/benchmarks/procurement_user_readiness_v1/low-memory-flow/main-rag-A1.json"
+   ]
+  },
+  {
+   "draft_id": "86685b0813aab4ad",
+   "policy_version": "procurement_rag_rationales_v2",
+   "control": "payment_repeat",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.069,
+    "content_tokens": 58,
+    "connection_source_support": [
+     0.8462,
+     0.8947
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/first.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/foreign.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/comparison-inputs/second.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/main-rag-A1.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/reasoning_review.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/restored-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/full-flow/saved-case.json",
+    "docs/benchmarks/procurement_rag_v2_acceptance_v1/large-review-packet.json"
+   ]
+  },
+  {
+   "draft_id": "28318d2e389e3c63",
+   "policy_version": "procurement_rag_rationales_v3",
+   "control": "approval_research_sequence",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.05,
+    "content_tokens": 40,
+    "connection_source_support": [
+     0.913
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/erp_comprehensive_audit_v1/saved-rag-v3.json"
+   ]
+  },
+  {
+   "draft_id": "dc43b21f7f0d7151",
+   "policy_version": "procurement_rag_rationales_v3",
+   "control": "approval_research_sequence",
+   "model": "gemma4:12b-it-q4_K_M",
+   "status": "no_flag",
+   "flag_codes": [],
+   "flags": [],
+   "metrics": {
+    "unsupported_content_ratio": 0.0408,
+    "content_tokens": 49,
+    "connection_source_support": [
+     0.9355
+    ],
+    "fact_value_coverage": 1.0
+   },
+   "evidence_files": [
+    "docs/benchmarks/erp_comprehensive_audit_v1/final-saved-rag-v3.json"
+   ]
+  }
+ ],
+ "semantic_validation": false,
+ "legal_validation": false,
+ "expert_evaluation_performed": false
+}
