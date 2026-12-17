@@ -42,3 +42,26 @@ yeni, hiç kullanılmamış defterlerle ve yeni bir protokolle ölçülür.
 
 **Sınır.** Rol uyarısı, `prose_lint`'in sözcük temelli kontrolüdür; anlam doğrulaması değildir. Ölçüt, aynı
 kontrolün iki istemde nasıl sonuç verdiğini karşılaştırır.
+
+## Sonuç (koşudan sonra eklendi; yukarıdaki metin değiştirilmedi)
+
+| İstem | Deneme | V3'ten geçen | Rol uyarısı (ek kontrol) | Diğer uyarı | Elle/desenle bulunan gerçek rol hatası |
+|---|---:|---:|---:|---:|---:|
+| `v3` | 107 | 101 | 12 | 0 | 12 |
+| `erp_roles_1` | 107 | 98 | 38 | 0 | 0 |
+
+**Karar: ölçüt tutmadı, varsayılan `v3` kaldı.** Birincil ölçüt (rol uyarısı) 12'den 38'e çıktı. Koruma ölçütü
+tuttu (98 ≥ 101 − 3).
+
+**Ölçütün kendisi yanıltıcı çıktı.** 50 uyarının hepsi okundu:
+
+- `v3`'teki 12 uyarının 12'si gerçek hata: "Aynı alıcı (TED-…)", hepsi bölünmüş alım.
+- `erp_roles_1`'deki 38 uyarının 38'i yanlış alarm. Hepsi doğru cümleler, ör. "HASTANE-943 idaresi tarafından
+  TED-0111 tedarikçisine" veya "Tedarikçi TED-0002 tarafından HASTANE-944 idaresine". Ek kontrol, kimliğin hemen
+  ardındaki rol sözcüğü yerine öndeki sözcüğü esas alıyor. Yeni istem modeli iki tarafı yan yana adlandırmaya
+  yöneltti; bu cümle yapısı da kontrolün zayıf noktasına denk geldi.
+- Kabul edilen bütün taslaklar kaba bir rol deseniyle de tarandı: `v3`'te 12 isabet (aynı 12 hata),
+  `erp_roles_1`'de 0.
+
+Önceden kayıtlı kural gereği bu okuma kararı değiştirmez. Ek kontrol düzeltilip karşılaştırma hiç kullanılmamış
+yeni defterlerde, yeni bir protokolle tekrarlanmalı.

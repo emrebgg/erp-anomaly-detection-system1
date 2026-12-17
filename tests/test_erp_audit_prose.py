@@ -92,12 +92,13 @@ def test_explain_attaches_warnings_and_csv_survives_a_stored_draft(monkeypatch):
     output = draft(f"Aynı alıcı ({alert['supplier_id']}) için alım yapıldı.",
                    OPEN + 'bu işlemin mevzuata aykırı olduğu açıktır.')
 
-    def fake(result, fid, client_factory, profile, corpus):
+    def fake(result, fid, client_factory, *args, **kwargs):
         return {'finding_id': fid, 'packet_sha256': 'p', 'request_sha256': 'r', 'generated_at': 'now',
                 'status': 'llm_draft', 'failure_code': None, 'attempts': 1,
                 'model_identity': {'model': 'test'}, 'reply_sha256': 'x', 'output': output, 'raw_reply': None}
 
-    monkeypatch.setattr(rationales_v3, 'generate', fake)
+    from erp_audit import rationale
+    monkeypatch.setattr(rationale, 'generate', fake)
     kept = service.explain(manager, run, alert, None)
     assert kept['output'] == output  # never rewritten or dropped
     assert [w['code'] for w in kept['text_audit']['warnings']] == ['role', 'verdict']

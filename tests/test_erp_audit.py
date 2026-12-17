@@ -195,20 +195,22 @@ def test_api_sample_run_detail_and_explain_without_model(tmp_path):
     assert attempt['status'] == 'provider_unavailable' and attempt['output'] is None
     assert client.get(f'/api/erp-audit/runs/{rid}/alerts/{aid}').json()['explanation']['status'] == 'provider_unavailable'
     # An accepted draft that calls the supplier "the buyer" is kept but carries a text warning.
-    import procurement_rag.rationales_v3 as v3
-    original = v3.generate
+    from erp_audit import rationale
+    original = rationale.generate
     supplier = alert['supplier_id']
 
-    def fake(result, fid, client_factory, profile, corpus):
+    def fake(result, fid, client_factory, *, corpus, prompt):
+        assert prompt == rationale.DEFAULT_PROMPT
         return {'finding_id': fid, 'packet_sha256': 'p', 'request_sha256': 'r', 'generated_at': 'now',
                 'status': 'llm_draft', 'failure_code': None, 'attempts': 1, 'model_identity': None,
                 'reply_sha256': 'x', 'raw_reply': None,
                 'output': {'case_summary': f'Aynı alıcı ({supplier}) iki kayıt.', 'connections': [], 'question_ids': []}}
-    v3.generate = fake
+    rationale.generate = fake
     try:
         drafted = svc.explain(manager, run, alert, Offline)
     finally:
-        v3.generate = original
+        rationale.generate = original
+    assert drafted['prompt'] == rationale.DEFAULT_PROMPT
     assert drafted['status'] == 'llm_draft' and [w['code'] for w in drafted['lint']] == ['supplier_called_buyer']
     listed = next(a for a in client.get(f'/api/erp-audit/runs/{rid}').json()['alerts'] if a['id'] == aid)
     assert listed['lint'] == 1
@@ -480,6 +482,24 @@ def test_missing_documents_type_flags_complete_files_and_spares_incomplete_trans
     assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
 
 
+def test_research_before_approval_type_flags_reversed_order_and_spares_same_day(matcher, corpus):
+    ledger = generate(DEV)
+    labelled = {d['order'] for d in ledger['labels']['research_before_approval']}
+    direct = [o for o in ledger['orders'] if o['method'] == 'direct_22d']
+    assert all(o['approval_date'] and o['market_research_date'] for o in direct)
+    reversed_ = {o['id'] for o in direct if o['market_research_date'] < o['approval_date']}
+    same_day = {o['id'] for o in direct if o['market_research_date'] == o['approval_date']}
+    assert labelled and same_day and labelled == reversed_
+    assert all(o['approval_date'] < o['date'] for o in direct)  # approval always precedes the order
+    run = scan(ledger, matcher, corpus)
+    found = {a['unit'] for a in run['alerts'] if a['type'] == 'research_before_approval'}
+    assert found == labelled
+    held = {u['unit']: u['engine'] for u in run['unconfirmed'] if u['type'] == 'research_before_approval'}
+    assert set(held) == same_day and all(v['engine_statuses'] == ['insufficient_evidence'] for v in held.values())
+    alert = next(a for a in run['alerts'] if a['type'] == 'research_before_approval')
+    assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
+
+
 def test_v4_blind_run_matches_preregistration_and_reproduces(matcher):
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v4.json').read_text(encoding='utf-8'))
     protocol = (benchmark.REPORT / 'fresh_blind_protocol_v4.md').read_text(encoding='utf-8')
@@ -496,8 +516,8 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     from procurement_desktop.app import create_app
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    assert [r['version'] for r in body['fresh_runs']] == ['v4', 'v3']
-    assert body['fresh']['seeds'] == list(benchmark.FRESH_V4) and 'missing_documents' in body['fresh']['per_type']
+    assert [r['version'] for r in body['fresh_runs']] == ['v5', 'v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V5) and 'research_before_approval' in body['fresh']['per_type']
 
 
 def test_triage_backup_round_trip_never_overwrites(tmp_path):
@@ -558,3 +578,52 @@ def test_role_prompt_only_appends_to_the_v3_system_instruction(ledger, matcher, 
     assert rationale.DEFAULT_PROMPT in rationale.PROMPTS
     with pytest.raises(ValueError):
         rationale.generate(result, fid, None, corpus=corpus, prompt='nope')
+
+
+def test_prompt_comparison_follows_preregistered_rule(tmp_path):
+    from procurement_desktop.app import create_app
+    from erp_audit import rationale
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    cmp = next(c for c in body['prompt_comparisons'] if c['protocol'] == 'llm_prompt_protocol.md')
+    assert cmp['lint_rule'] == 'window'
+    assert [(r['prompt'], r['accepted'], r['role_warnings']) for r in cmp['runs']] == [('v3', 101, 12), ('erp_roles_1', 98, 38)]
+    assert cmp['criteria_met'] is False  # first comparison: rule not met
+    second = next(c for c in body['prompt_comparisons'] if c['protocol'] == 'llm_prompt_protocol_2.md')
+    assert body['prompt_comparisons'][0] is not None and body['prompt_comparisons'][0]['protocol'] == 'llm_prompt_protocol_2.md'
+    assert [(r['prompt'], r['accepted'], r['role_warnings'], r['other_warnings']) for r in second['runs']] == [
+        ('v3', 99, 8, 0), ('erp_roles_1', 96, 0, 0)]
+    assert second['criteria_met'] is True and second['lint_rule'] == 'fixed'
+    assert rationale.DEFAULT_PROMPT == 'erp_roles_1'  # the second protocol's rule decided the default
+
+
+@pytest.mark.parametrize('text, flagged', [
+    ('Aynı alıcı (TED-1) ve aynı ihtiyaç.', True),
+    ('Alıcı TED-1 iki kez ödendi.', True),
+    ('TED-1 idaresi ödeme yaptı.', True),
+    ('Tedarikçi HASTANE-9 fatura kesti.', True),
+    ('Tedarikçi TED-1 tarafından HASTANE-9 idaresine düzenlenen.', False),
+    ('HASTANE-9 idaresi tarafından TED-1 tedarikçisine ödeme.', False),
+    ('HASTANE-9 idareli ve TED-1 tedarikçili işlemler.', False),
+    ('hastanenin tedarikçisi TED-1 iki fatura.', False),
+    ('kurumun TED-1 tedarikçisine ödemesi.', False),
+    ("kurumun TED-1'e ödemesi.", False),
+])
+def test_role_check_uses_the_noun_that_names_the_id(text, flagged):
+    from erp_audit.prose_lint import lint
+
+    found = [w for w in lint({'case_summary': text, 'connections': []}, {'TED-1'}, {'HASTANE-9'})
+             if w['code'] in ('supplier_called_buyer', 'buyer_called_supplier')]
+    assert bool(found) is flagged
+
+
+def test_v5_blind_run_matches_preregistration_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v5.json').read_text(encoding='utf-8'))
+    protocol = (benchmark.REPORT / 'fresh_blind_protocol_v5.md').read_text(encoding='utf-8')
+    assert report['seeds'] == list(benchmark.FRESH_V5) and report['protocol'] == 'fresh_blind_protocol_v5.md'
+    for name in ('synth.py', 'duplicates.py', 'detect.py'):
+        assert report['code_sha256'][name] in protocol
+        assert report['code_sha256'][name] == _blob_sha(report['frozen_commit'], f'erp_audit/{name}')
+    assert report['matcher']['model_sha256'] in protocol
+    assert report['per_type']['research_before_approval']['fp'] == 0
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V5, matcher), report)
