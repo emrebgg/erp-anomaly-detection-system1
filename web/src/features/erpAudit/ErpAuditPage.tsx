@@ -54,6 +54,8 @@ const TYPE_SHORT: Record<AuditType, string> = {
   payment_before_acceptance: 'Kabulsüz ödeme',
   split_purchase: 'Bölünmüş',
   limit_22d: '22/d',
+  direct_documents: '22/d belgesi',
+  approval_sequence: 'Onay sırası',
 }
 
 type TriageKey = 'open' | TriageStatus
