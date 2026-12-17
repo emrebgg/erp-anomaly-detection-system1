@@ -756,6 +756,13 @@ function ListToolbar({
   )
 }
 
+const LINT_SHORT: Record<string, string> = {
+  supplier_called_buyer: 'tedarikçiye "alıcı" denmiş',
+  buyer_called_supplier: 'alıcıya "tedarikçi" denmiş',
+  unhedged_severe_claim: 'çekincesiz ağır ifade',
+  unknown_record: 'uyarıda olmayan kayıt numarası',
+}
+
 function TriageBackupCard() {
   const [file, setFile] = useState<File | null>(null)
   const preview = useTriageImport()
@@ -1095,31 +1102,39 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
           {p(b.post_test_change.first_run_overall.recall)}; v2: {p(b.post_test_change.v2_overall.precision)} /{' '}
           {p(b.post_test_change.v2_overall.recall)}.
         </p>
-        {b.llm && (
-          <p className="mt-3 text-xs text-muted">
-            <span className="font-semibold text-ink-2">Mevzuat gerekçesi denetimi:</span> {b.llm.seeds.join(' ve ')} defterlerinde her türün ilk{' '}
-            {b.llm.per_group} uyarısı (önceden sabit seçim) yerel modelle ({b.llm.models.join(', ')}) yazdırıldı;{' '}
+        {(b.llm_runs ?? (b.llm ? [b.llm] : [])).map((llm) => (
+          <p key={llm.seeds.join('-')} className="mt-3 text-xs text-muted">
+            <span className="font-semibold text-ink-2">Mevzuat gerekçesi denetimi ({llm.seeds.join(', ')}):</span> her türün ilk {llm.per_group} uyarısı
+            (önceden sabit seçim) yerel modelle ({llm.models.join(', ')}) yazdırıldı;{' '}
             <span className="tnum font-semibold text-ink-2">
-              {b.llm.accepted}/{b.llm.attempts}
+              {llm.accepted}/{llm.attempts}
             </span>{' '}
             taslak V3 denetiminden geçti
-            {b.llm.accepted < b.llm.attempts &&
+            {llm.accepted < llm.attempts &&
               ` · reddedilenler: ${Object.entries(
-                Object.values(b.llm.groups).reduce<Record<string, number>>((all, g) => {
+                Object.values(llm.groups).reduce<Record<string, number>>((all, g) => {
                   for (const [code, n] of Object.entries(g.failures)) all[code] = (all[code] ?? 0) + n
                   return all
                 }, {}),
               )
                 .map(([code, n]) => `${n} × ${FAILURE_SHORT[code] ?? code}`)
                 .join(', ')}`}
-            . Denetim biçim ve dayanağı sınar; hukuki
-            doğruluk ayrıca uzman incelemesi ister.
+            {llm.lint &&
+              ` · ek metin kontrolü: ${llm.lint.drafts_with_warnings} kabul edilmiş taslakta uyarı${
+                Object.keys(llm.lint.codes).length
+                  ? ` (${Object.entries(llm.lint.codes)
+                      .map(([code, n]) => `${n} × ${LINT_SHORT[code] ?? code}`)
+                      .join(', ')})`
+                  : ''
+              }`}
+            . Denetim biçim ve dayanağı sınar;
+            hukuki doğruluk ayrıca uzman incelemesi ister.
           </p>
-        )}
+        ))}
         <Disclaimer className="mt-3">
           Defterler ve etiketler geliştirici üretecinden gelir (sentetik kamu hastanesi, 2025); kurum verisi veya uzman etiketi değildir. Kural
-          türlerinin yüksek isabeti kuralın doğru kodlandığını gösterir. Kaçırılan 9 bölünme/limit kaydı Ocak 2025 tarihlidir: 2025 limit tebliği 1
-          Şubat'tan geçerli, 2024 tebliği korpusta yok; motor bu tarihte bilerek çekimser kalır. Hukuki ve anlamsal doğruluk ölçülmedi.
+          türlerinin yüksek isabeti kuralın doğru kodlandığını gösterir. Ocak 2025 alımları için 2024 22/d limiti, resmî KİK karşılaştırma tablosundan
+          yalnız ERP denetimine özel, özeti sabitlenmiş bir ek olarak okunur. Hukuki ve anlamsal doğruluk ölçülmedi.
         </Disclaimer>
       </div>
     </Card>
@@ -1190,7 +1205,7 @@ export default function ErpAuditPage() {
         description="Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir."
         eyebrow={
           <span className="inline-flex items-center gap-1">
-            <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti · doğrudan temin belgeleri
+            <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti · eksik 22/d belgesi · onay sırası
           </span>
         }
       />

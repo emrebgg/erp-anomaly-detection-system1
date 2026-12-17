@@ -39,7 +39,7 @@ Durmadan, kendi muhakemenle geliştir: arayüz, davranış, doğruluk, gerekçe 
 | Taze kör test 911–916 (v3) | %99,5 | %97,0 | önceden kayıtlı (`fresh_blind_protocol.md`, commit `aa1d244`), tek koşu; 911–916 artık kullanıldı |
 | **v4 kör test 921–926 (ekranda ilk kart)** | **%99,4** | **%98,7** | altı tür; önceden kayıtlı (`fresh_blind_protocol_v4.md`, commit `d3682b2`), tek koşu; 921–926 artık kullanıldı |
 
-Mükerrer fatura yakalaması: yalnız birebir numara kuralıyla %28,3, eşleştiriciyle %94,1 (v3). Bölünmüş alım ve 22/d limiti v3'te %100 / %100. LLM: 36 gerekçe taslağının 35'i V3 doğrulayıcısından geçti (`docs/benchmarks/erp_audit_v1/llm_rationales.json`).
+Mükerrer fatura yakalaması: yalnız birebir numara kuralıyla %28,3, eşleştiriciyle %94,1 (v3). Bölünmüş alım ve 22/d limiti v3'te %100 / %100. LLM: 36 gerekçe taslağının 35'i (`llm_rationales.json`), ikinci denemede 903–906'da 108'in 99'u V3 doğrulayıcısından geçti (`llm_rationales_v4.json`); kabul edilen 99 taslağın 10'unda rol karışıklığı uyarısı var, hepsi bölünmüş alım ve hepsi gerçek.
 
 ## Değişmez kurallar
 
@@ -80,7 +80,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
 > - Excel (.xlsx) defter yükleme/indirme ve boş şablon eklendi (§14a).
 > - Ek metin denetimine `citation` kodu: bağlantının kaynağında olmayan kanun/madde atfı uyarısı (§9).
 > - Doğrudan temin dosya uyarıları (TR-DT-4, motor teyitli) eklendi; 931–936 ön kayıtlı kör koşu 72/0/0 (§14b). 931–936 artık kullanıldı. 17 Aralık: eksik belge türü main v4'te `missing_documents` olduğu için `procedure.py` yalnız onay sırası türünü üretir.
-> - Yerelde yapılacak: `python -m erp_audit.llm_eval --seeds 931 932 --per 3` (yeni türlerin gerçek Gemma gerekçeleri; ayrı dosyaya yazılır).
+> - Yerelde yapılacak: `python -m erp_audit.llm_eval --seeds 931 932 --per 3 --out llm_rationales_931-932.json` (onay sırası türünün gerçek Gemma gerekçeleri; ayrı dosyaya yazılır).
 > - **Tohum kullanımı:** 921–926 (#23 sinyal testi, 16 Ara; sonra main v4), 931–936 (#26), 941–946 (#28) kullanıldı. Sonraki boş set **951–956**.
 > - Ayrıntı: `docs/ERP_AUDIT_2026-12-16.md` §9–§14b.
 
@@ -90,7 +90,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
    - Eşleşmeyen alanlar için varsayımları açıkça yaz.
    - Etiket yok: isabet iddiası yok. Yalnız uyarı oranları, örnek uyarılar ve sistemin gerçek veride çöküp çökmediğini raporla.
    - Bitti: içe aktarma testi, belge bölümü.
-3. **LLM gerekçesinde rol karışıklığı. Yapıldı** (`erp_audit/prose_lint.py`, `llm_prose_lint.json`: 35 taslaktan yalnız 901/E00054 işaretli). Kalan: daha büyük bir LLM grubunda (ör. 903–906, tür başına 8) yeniden ölç; sözcük listesine ancak gerçek kaçırmalar görülürse ekle ve bunu belgeye yaz.
+3. **LLM gerekçesinde rol karışıklığı. Yapıldı** (`erp_audit/prose_lint.py`, `llm_prose_lint.json`: 35 taslaktan yalnız 901/E00054 işaretli). 903–906'da yeniden ölçüldü (108 deneme): 10 uyarı, 10'u gerçek, desen taramasında kaçırma yok. Kalan: bölünmüş alım taslaklarında model motorun "aynı alıcı" ifadesini tedarikçiye bağlıyor (15 kabulün 10'u). Düzeltme V3 isteminde olmalı; V3 dosyaları korumalı olduğu için yeni bir istem sürümü (V4) olarak tasarla ve hiç kullanılmamış defterlerde (ör. 941–944; 931–936 bir sonraki kör tespit testine ayrıldı) ölç.
 4. **Arayüz.** Her birinin testi ve tarayıcı doğrulaması olsun:
    - ~~uyarı inceleme durumu~~ **yapıldı** (`erp_audit/triage.py`, veri klasöründe `erp_audit/triage.json`; CSV'de iki sütun). Yedeği ayrı: `/api/erp-audit/triage/export` ve `/triage/import` (önizleme, sonra yalnız ekleme; üzerine yazmaz). Genel yedek biçimine bilerek eklenmedi.
    - ~~tedarikçi bazlı risk görünümü~~ **yapıldı** (ilk 8 tedarikçi; tıklayınca süzer; arama kutusu).
