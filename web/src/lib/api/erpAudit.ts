@@ -31,6 +31,7 @@ export interface AuditAlert {
   explanation: 'llm_draft' | 'rejected' | 'abstained' | 'provider_unavailable' | null
   /** Supplementary text-audit warnings on an accepted draft (0 when none or no draft). */
   text_warnings?: number
+  lint: number
 }
 
 export interface AuditRun {
@@ -121,6 +122,7 @@ export interface Explanation {
   raw_reply: string | null
   packet_sha256: string
   text_audit?: { version: string; warnings: TextWarning[] } | null
+  lint?: LintWarning[]
 }
 
 export interface TextWarning {
@@ -128,6 +130,14 @@ export interface TextWarning {
   field: string
   excerpt: string
   message: string
+}
+
+export interface LintWarning {
+  code: 'supplier_called_buyer' | 'buyer_called_supplier' | 'unhedged_severe_claim' | 'unknown_record'
+  where: string
+  message: string
+  id?: string
+  word?: string
 }
 
 export interface AlertDetail {

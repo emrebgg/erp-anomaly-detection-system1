@@ -106,7 +106,8 @@ def test_explain_attaches_warnings_and_csv_survives_a_stored_draft(monkeypatch):
     assert compact['explanation'] == 'llm_draft' and compact['text_warnings'] == 2
     rows = list(csv.reader(io.StringIO(service.report_csv(run).lstrip('﻿')), delimiter=';'))
     row = next(r for r in rows[1:] if r[0] == alert['id'])
-    assert row[-2].startswith('Aynı alıcı') and row[-1].startswith('role:')
+    cols = service.REPORT_COLUMNS
+    assert row[cols.index('LLM gerekçesi')].startswith('Aynı alıcı') and row[cols.index('Ek metin denetimi')].startswith('role:')
     assert len(row) == len(service.REPORT_COLUMNS)
 
 
