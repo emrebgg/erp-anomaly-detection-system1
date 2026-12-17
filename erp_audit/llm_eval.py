@@ -5,7 +5,7 @@ alerts of every type in alert-id order (duplicates split into exact-number and
 model-candidate). Every attempt goes through the unchanged V3 validator; the
 report counts accepted and rejected drafts with the validator's failure code.
 
-    python -m erp_audit.llm_eval [--seeds 901 902] [--per 3]
+    python -m erp_audit.llm_eval [--seeds 901 902] [--per 3] [--out llm_rationales.json]
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ def pick(alerts, per):
     return groups
 
 
-def main(seeds, per):
+def main(seeds, per, out=OUT):
     manager = Manager()
     rows = []
     for seed in seeds:
@@ -52,15 +52,15 @@ def main(seeds, per):
                        'failure_code': attempt.get('failure_code'), 'seconds': round(time.time() - started, 1),
                        'model': (attempt.get('model_identity') or {}).get('model'),
                        'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
-                       'output': attempt.get('output')}
+                       'output': attempt.get('output'), 'lint': attempt.get('lint', [])}
                 rows.append(row)
                 print(json.dumps({k: row[k] for k in ('seed', 'alert', 'group', 'status', 'failure_code', 'seconds')}),
                       flush=True)
-                _write(rows, seeds, per)
-    _write(rows, seeds, per)
+                _write(rows, seeds, per, out)
+    _write(rows, seeds, per, out)
 
 
-def _write(rows, seeds, per):
+def _write(rows, seeds, per, out=OUT):
     groups = {}
     for r in rows:
         g = groups.setdefault(r['group'], {'attempts': 0, 'accepted': 0, 'failures': {}})
@@ -72,13 +72,27 @@ def _write(rows, seeds, per):
     report = {'seeds': seeds, 'per_group': per, 'selection': 'first alerts by id per type, fixed before generation',
               'validator': 'procurement_rag.rationales_v3 (unchanged)', 'legal_validation': False,
               'groups': groups, 'attempts': len(rows), 'accepted': sum(r['status'] == 'llm_draft' for r in rows),
-              'types': list(TYPES), 'rows': rows}
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+              'types': list(TYPES), 'rows': rows,
+              'lint': {'drafts_with_warnings': sum(bool(r.get('lint')) for r in rows if r['status'] == 'llm_draft'),
+                       'codes': _lint_codes(rows)}}
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
+def _lint_codes(rows):
+    codes = {}
+    for r in rows:
+        for w in r.get('lint') or []:
+            codes[w['code']] = codes.get(w['code'], 0) + 1
+    return codes
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--seeds', type=int, nargs='+', default=[901, 902])
     parser.add_argument('--per', type=int, default=3)
+    parser.add_argument('--out', default=OUT.name, help='file name under docs/benchmarks/erp_audit_v1')
     args = parser.parse_args()
-    main(args.seeds, args.per)
+    target = OUT.parent / Path(args.out).name
+    if target.exists():
+        raise SystemExit(f'{target.name} exists; choose a new --out (batches are never overwritten).')
+    main(args.seeds, args.per, target)

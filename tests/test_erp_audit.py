@@ -530,3 +530,14 @@ def test_triage_backup_round_trip_never_overwrites(tmp_path):
                             'ledgers': {fp: {'k': {'status': 'approved', 'note': '', 'updated': ''}}}}).encode()):
         assert target.post('/api/erp-audit/triage/import', files={'file': ('k.json', bad, 'application/json')}).status_code == 422
     assert mine.entries(fp) == after
+
+
+def test_benchmark_api_lists_llm_batches_newest_first(tmp_path):
+    from procurement_desktop.app import create_app
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    runs = body['llm_runs']
+    assert [r['seeds'] for r in runs] == [[903, 904, 905, 906], [901, 902]] and body['llm'] == runs[0]
+    assert (runs[0]['attempts'], runs[0]['accepted']) == (108, 99) and 'missing_documents' in runs[0]['groups']
+    assert runs[0]['lint'] == {'drafts_with_warnings': 10, 'codes': {'supplier_called_buyer': 10}}
+    assert runs[1]['lint'] is None
