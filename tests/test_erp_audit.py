@@ -568,3 +568,23 @@ def test_prompt_comparison_follows_preregistered_rule(tmp_path):
     cmp = body['prompt_comparison']
     assert [(r['prompt'], r['accepted'], r['role_warnings']) for r in cmp['runs']] == [('v3', 101, 12), ('erp_roles_1', 98, 38)]
     assert cmp['criteria_met'] is False and rationale.DEFAULT_PROMPT == 'v3'  # rule not met: default unchanged
+
+
+@pytest.mark.parametrize('text, flagged', [
+    ('Aynı alıcı (TED-1) ve aynı ihtiyaç.', True),
+    ('Alıcı TED-1 iki kez ödendi.', True),
+    ('TED-1 idaresi ödeme yaptı.', True),
+    ('Tedarikçi HASTANE-9 fatura kesti.', True),
+    ('Tedarikçi TED-1 tarafından HASTANE-9 idaresine düzenlenen.', False),
+    ('HASTANE-9 idaresi tarafından TED-1 tedarikçisine ödeme.', False),
+    ('HASTANE-9 idareli ve TED-1 tedarikçili işlemler.', False),
+    ('hastanenin tedarikçisi TED-1 iki fatura.', False),
+    ('kurumun TED-1 tedarikçisine ödemesi.', False),
+    ("kurumun TED-1'e ödemesi.", False),
+])
+def test_role_check_uses_the_noun_that_names_the_id(text, flagged):
+    from erp_audit.prose_lint import lint
+
+    found = [w for w in lint({'case_summary': text, 'connections': []}, {'TED-1'}, {'HASTANE-9'})
+             if w['code'] in ('supplier_called_buyer', 'buyer_called_supplier')]
+    assert bool(found) is flagged
