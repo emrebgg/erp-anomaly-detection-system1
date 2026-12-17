@@ -80,7 +80,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
    - Bitti: içe aktarma testi, belge bölümü.
 3. **LLM gerekçesinde rol karışıklığı. Yapıldı** (`erp_audit/prose_lint.py`, `llm_prose_lint.json`: 35 taslaktan yalnız 901/E00054 işaretli). Kalan: daha büyük bir LLM grubunda (ör. 903–906, tür başına 8) yeniden ölç; sözcük listesine ancak gerçek kaçırmalar görülürse ekle ve bunu belgeye yaz.
 4. **Arayüz.** Her birinin testi ve tarayıcı doğrulaması olsun:
-   - ~~uyarı inceleme durumu~~ **yapıldı** (`erp_audit/triage.py`, veri klasöründe `erp_audit/triage.json`; CSV'de iki sütun). Kalan: bu dosyayı uygulamanın yedek/geri yükleme akışına eklemek (`procurement_desktop/app.py` `store.backup()`), dikkatli: geri yükleme mevcut kararların üzerine yazmamalı.
+   - ~~uyarı inceleme durumu~~ **yapıldı** (`erp_audit/triage.py`, veri klasöründe `erp_audit/triage.json`; CSV'de iki sütun). Yedeği ayrı: `/api/erp-audit/triage/export` ve `/triage/import` (önizleme, sonra yalnız ekleme; üzerine yazmaz). Genel yedek biçimine bilerek eklenmedi.
    - ~~tedarikçi bazlı risk görünümü~~ **yapıldı** (ilk 8 tedarikçi; tıklayınca süzer; arama kutusu).
    - ~~tarih ve tutar süzgeci~~ **yapıldı** (listede ve yazdırılabilir raporda),
    - ~~yazdırılabilir denetim raporu~~ **yapıldı** (`erp_audit/report.py`, `/runs/{id}/report.html`, süzgeçleri izler).
