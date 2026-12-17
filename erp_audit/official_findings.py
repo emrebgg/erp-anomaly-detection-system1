@@ -249,7 +249,6 @@ def run(path=FINDINGS, out=RESULTS):
 
 
 # ---- local LLM step (not run in the cloud) -------------------------------------------------------------
-LAW_KEYS = (('5018', '5018'), ('4734', '4734'), ('4735', '4735'), ('213', '213'))
 
 
 def prose_keys(output):
