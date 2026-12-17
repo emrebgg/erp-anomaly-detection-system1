@@ -19,6 +19,7 @@ from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 from . import VERSION, prose_audit
 from procurement_legal.corpus import CorpusError
 
+from .prose_lint import lint, parties
 from .detect import TYPES, Matcher, confirm, scan, score
 from .duplicates import PairLimit
 from .synth import generate
@@ -305,7 +306,8 @@ def _compact(alert, explanations):
             'legal_ready': alert['engine'].get('legal_ready', False),
             'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
             'explanation': explained['status'] if explained else None,
-            'text_warnings': len(((explained or {}).get('text_audit') or {}).get('warnings') or [])}
+            'text_warnings': len(((explained or {}).get('text_audit') or {}).get('warnings') or []),
+            'lint': len(explained.get('lint') or []) if explained else 0}
 
 
 def find_alert(run, aid):
@@ -357,6 +359,10 @@ def explain(manager, run, alert, client_factory):
                                     'failure_code', 'attempts', 'model_identity', 'reply_sha256', 'output')}
     keep['raw_reply'] = attempt['raw_reply'] if attempt['status'] != 'llm_draft' else None
     keep['analysis_sha256'] = result['analysis_sha256']
+    # Extra erp_audit text checks (party roles, unhedged severe wording, unknown record ids).
+    # Warnings only: the V3 validator alone decides acceptance.
+    suppliers, buyers, records = parties(result)
+    keep['lint'] = lint(keep['output'], suppliers, buyers, records) if attempt['status'] == 'llm_draft' else []
     # Supplementary surface checks after V3 acceptance: warnings only, the draft is kept as it is.
     keep['text_audit'] = None
     if attempt['status'] == 'llm_draft':
@@ -370,7 +376,7 @@ def explain(manager, run, alert, client_factory):
 
 REPORT_COLUMNS = ['Uyarı', 'Tür', 'Tarih', 'Tedarikçi', 'Risk tutarı', 'Para birimi', 'Teyit', 'Yöntem', 'Model olasılığı',
                   'Kayıtlar', 'Bulgu', 'Gözlem', 'Mevzuat kaynakları', 'Hukuki karar', 'LLM gerekçesi durumu', 'LLM gerekçesi',
-                  'Ek metin denetimi']
+                  'Metin uyarıları', 'Ek metin denetimi']
 
 
 def _cell(value):
@@ -407,5 +413,6 @@ def report_csv(run):
             ' '.join([*a['invoices'], *a['orders'], *([a['payment']] if a['payment'] else [])]),
             engine.get('finding_title'), engine.get('observation'),
             ' '.join(r['source_id'] for r in engine.get('legal_references', [])),
-            'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose, audit_text)])
+            'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose,
+            ' | '.join(w['message'] for w in explained.get('lint') or []), audit_text)])
     return out.getvalue()
