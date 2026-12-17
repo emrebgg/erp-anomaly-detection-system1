@@ -236,7 +236,7 @@ function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selec
               </Badge>
               <span className="tnum text-sm font-semibold text-ink">{money(a.risk_amount, a.currency)}</span>
               <span className="text-xs text-muted">{day(a.date)}</span>
-              {a.explanation === 'llm_draft' && <Badge tone="good">Gerekçe var</Badge>}
+              {a.explanation === 'llm_draft' && (a.lint > 0 ? <Badge tone="warning">Gerekçe · {a.lint} metin uyarısı</Badge> : <Badge tone="good">Gerekçe var</Badge>)}
             </span>
             <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
               <span>{a.supplier_id}</span>
@@ -422,8 +422,18 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
               ))}
             </ul>
           </div>
+          {e.lint && e.lint.length > 0 && (
+            <Notice tone="warning" title="Metin uyarısı: okurken dikkat">
+              <ul className="list-disc pl-5">
+                {e.lint.map((w, i) => (
+                  <li key={i}>{w.message}</li>
+                ))}
+              </ul>
+            </Notice>
+          )}
           <p className="text-xs text-muted">
             Denetimden geçti: şema, olgu/kaynak bağları, sayılar, koşullu dil, kesin hüküm yasağı · {e.model_identity?.model}
+            {e.lint ? ` · ek metin kontrolü (taraf rolleri, çekincesiz ağır ifade, kayıt numaraları): ${e.lint.length ? `${e.lint.length} uyarı` : 'temiz'}` : ''}
           </p>
         </div>
       )}

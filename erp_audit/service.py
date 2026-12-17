@@ -19,6 +19,7 @@ from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 from . import VERSION
 from procurement_legal.corpus import CorpusError
 
+from .prose_lint import lint, parties
 from .detect import TYPES, Matcher, confirm, scan, score
 from .duplicates import PairLimit
 from .synth import generate
@@ -300,7 +301,8 @@ def _compact(alert, explanations):
             'probability': alert['probability'], 'records': [*alert['invoices'], *alert['orders']] + ([alert['payment']] if alert['payment'] else []),
             'legal_ready': alert['engine'].get('legal_ready', False),
             'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
-            'explanation': explained['status'] if explained else None}
+            'explanation': explained['status'] if explained else None,
+            'lint': len(explained.get('lint') or []) if explained else 0}
 
 
 def find_alert(run, aid):
@@ -352,13 +354,18 @@ def explain(manager, run, alert, client_factory):
                                     'failure_code', 'attempts', 'model_identity', 'reply_sha256', 'output')}
     keep['raw_reply'] = attempt['raw_reply'] if attempt['status'] != 'llm_draft' else None
     keep['analysis_sha256'] = result['analysis_sha256']
+    # Extra erp_audit text checks (party roles, unhedged severe wording, unknown record ids).
+    # Warnings only: the V3 validator alone decides acceptance.
+    suppliers, buyers, records = parties(result)
+    keep['lint'] = lint(keep['output'], suppliers, buyers, records) if attempt['status'] == 'llm_draft' else []
     with run.lock:
         run.explanations[alert['id']] = keep
     return keep
 
 
 REPORT_COLUMNS = ['Uyarı', 'Tür', 'Tarih', 'Tedarikçi', 'Risk tutarı', 'Para birimi', 'Teyit', 'Yöntem', 'Model olasılığı',
-                  'Kayıtlar', 'Bulgu', 'Gözlem', 'Mevzuat kaynakları', 'Hukuki karar', 'LLM gerekçesi durumu', 'LLM gerekçesi']
+                  'Kayıtlar', 'Bulgu', 'Gözlem', 'Mevzuat kaynakları', 'Hukuki karar', 'LLM gerekçesi durumu', 'LLM gerekçesi',
+                  'Metin uyarıları']
 
 
 def _cell(value):
@@ -381,9 +388,9 @@ def report_csv(run):
         explained = snap['explanations'].get(a['id']) or {}
         prose = ''
         if explained.get('status') == 'llm_draft' and isinstance(explained.get('output'), dict):
-            out = explained['output']
-            prose = ' '.join([out.get('case_summary', ''), *(f"{c['explanation']} [{', '.join(c['source_ids'])}]"
-                                                          for c in out.get('connections', []))]).strip()
+            draft = explained['output']
+            prose = ' '.join([draft.get('case_summary', ''), *(f"{c['explanation']} [{', '.join(c['source_ids'])}]"
+                                                            for c in draft.get('connections', []))]).strip()
         writer.writerow([_cell(v) for v in (
             a['id'], TYPES[a['type']], a['date'], a['supplier_id'], f"{a['risk_amount']:.2f}".replace('.', ','), a['currency'],
             'Kural motoru' if engine.get('confirmed_by') == 'engine' else 'Model adayı', a['method'],
@@ -391,5 +398,6 @@ def report_csv(run):
             ' '.join([*a['invoices'], *a['orders'], *([a['payment']] if a['payment'] else [])]),
             engine.get('finding_title'), engine.get('observation'),
             ' '.join(r['source_id'] for r in engine.get('legal_references', [])),
-            'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose)])
+            'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose,
+            ' | '.join(w['message'] for w in explained.get('lint') or []))])
     return out.getvalue()

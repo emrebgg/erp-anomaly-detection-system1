@@ -29,6 +29,7 @@ export interface AuditAlert {
   legal_ready: boolean
   sources: string[]
   explanation: 'llm_draft' | 'rejected' | 'abstained' | 'provider_unavailable' | null
+  lint: number
 }
 
 export interface AuditRun {
@@ -91,6 +92,15 @@ export interface Explanation {
   } | null
   raw_reply: string | null
   packet_sha256: string
+  lint?: LintWarning[]
+}
+
+export interface LintWarning {
+  code: 'supplier_called_buyer' | 'buyer_called_supplier' | 'unhedged_severe_claim' | 'unknown_record'
+  where: string
+  message: string
+  id?: string
+  word?: string
 }
 
 export interface AlertDetail {
