@@ -1,5 +1,6 @@
 """Ledger audit: generator, matcher, engine confirmation, legal gating, API and locked-test reproduction."""
 import json
+from pathlib import Path
 import time
 from copy import deepcopy
 
@@ -126,13 +127,33 @@ def test_upload_validation():
         service.parse_ledger(json.dumps({**generate(DEV), 'extra': 1}).encode())
 
 
+def _same_on_published_types(again, report):
+    """Later versions add types; the published types must still come out identical."""
+    keys = list(report['per_type'])
+    assert {k: again['per_type'][k] for k in keys} == report['per_type']
+    total = {m: sum(again['per_type'][k][m] for k in keys) for m in ('tp', 'fp', 'fn')}
+    assert total == {m: report['overall'][m] for m in total}
+    for key in ('duplicate_exact_rule_only', 'split_engine_heuristic_only'):
+        if key in report:
+            assert again[key] == report[key]
+
+
+def _blob_sha(commit, path):
+    import hashlib
+    import subprocess
+    try:
+        blob = subprocess.run(['git', 'show', f'{commit}:{path}'], cwd=Path(__file__).resolve().parents[1],
+                              capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip(f'git history with {commit[:7]} not available')
+    return hashlib.sha256(blob).hexdigest()
+
+
 def test_locked_test_reproduces_the_published_v3(matcher):
     report = json.loads((benchmark.REPORT / 'locked_test_v3.json').read_text(encoding='utf-8'))
     first = json.loads((benchmark.REPORT / 'locked_test_first_run.json').read_text(encoding='utf-8'))
     assert report['post_test_change']['first_run_overall'] == first['overall']
-    again = benchmark.evaluate(benchmark.TEST, matcher)
-    assert again['per_type'] == report['per_type']
-    assert again['overall'] == report['overall']
+    _same_on_published_types(benchmark.evaluate(benchmark.TEST, matcher), report)
     assert report['matcher']['model_sha256'] == matcher.state['model_sha256']
 
 
@@ -305,10 +326,12 @@ def test_fresh_blind_run_matches_preregistration_and_reproduces(matcher):
     protocol = (benchmark.REPORT / 'fresh_blind_protocol.md').read_text(encoding='utf-8')
     assert report['seeds'] == list(benchmark.FRESH) and report['frozen_commit']
     for name in ('synth.py', 'duplicates.py', 'detect.py'):
-        assert report['code_sha256'][name] in protocol and report['code_sha256'][name] == benchmark.code_identity()[name]
+        # The run used exactly the pre-registered code, as committed at the frozen commit.
+        assert report['code_sha256'][name] in protocol
+        assert report['code_sha256'][name] == _blob_sha(report['frozen_commit'], f'erp_audit/{name}')
     assert report['matcher']['model_sha256'] in protocol
-    again = benchmark.evaluate(benchmark.FRESH, matcher)
-    assert again['per_type'] == report['per_type']
+    # Today's code (which may add types) still gives the same result on the published types.
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH, matcher), report)
 
 
 def test_prose_lint_flags_roles_unhedged_claims_and_unknown_records():
@@ -436,3 +459,22 @@ def test_printable_report_date_and_amount_filters(tmp_path):
     assert 'tarih: 01.03.2025 – 30.06.2025' in page and 'risk tutarı en az ₺500.000,00' in page
     assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'date_from': '2025-13-01'}).status_code == 422
     assert client.get(f'/api/erp-audit/runs/{rid}/report.html', params={'min_amount': -1}).status_code == 422
+
+
+def test_missing_documents_type_flags_complete_files_and_spares_incomplete_transfers(matcher, corpus):
+    ledger = generate(DEV)
+    labelled = {d['order'] for d in ledger['labels']['missing_documents']}
+    orders = {o['id']: o for o in ledger['orders']}
+    lacking = {o['id'] for o in ledger['orders'] if o['method'] == 'direct_22d'
+               and not (o['approval_reference'] and o['market_research_reference'])}
+    decoys = lacking - labelled
+    assert labelled and decoys and labelled <= lacking
+    assert all(orders[o]['procurement_documents_complete'] for o in labelled)
+    assert not any(orders[o]['procurement_documents_complete'] for o in decoys)
+    run = scan(ledger, matcher, corpus)
+    found = {a['unit'] for a in run['alerts'] if a['type'] == 'missing_documents'}
+    assert found == labelled
+    held = {u['unit']: u['engine']['status'] for u in run['unconfirmed'] if u['type'] == 'missing_documents'}
+    assert set(held) == decoys and set(held.values()) == {'not_confirmed'}
+    alert = next(a for a in run['alerts'] if a['type'] == 'missing_documents')
+    assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']

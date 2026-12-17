@@ -6,7 +6,8 @@ existing label:
 
 Positives (labelled):
 
-* ``document_orders``: one reference (approval or market research) emptied while the file stays declared complete.
+* ``missing_documents`` (the frozen pipeline's own label key since v4): one reference (approval or market
+  research) emptied while the file stays declared complete. Added to the generator's own list.
 * ``sequence_orders``: market research dated 1-10 days before the approval, both on or before the order date.
 
 Look-alike normals (not labelled; an alert on any of them is a false positive):
@@ -30,13 +31,17 @@ SALT = 104729
 def inject(ledger, seed, per_type=PER_TYPE, normal_dated=NORMAL_DATED):
     ledger = deepcopy(ledger)
     rng = random.Random(seed * SALT)
-    taken = _labelled(ledger)
+    # Generator v2 (main, v4) already blanks references on some 22/d files and marks decoys incomplete:
+    # those orders are left alone so one order never carries two injected stories.
+    taken = _labelled(ledger) | {r['order'] for r in ledger['labels'].get('missing_documents', [])}
     pool = [o for o in ledger['orders'] if o['id'] not in taken and o.get('status', 'active') == 'active'
-            and o.get('method') == 'direct_22d' and o['date'] >= '2025-01-15']
+            and o.get('method') == 'direct_22d' and o['date'] >= '2025-01-15'
+            and o.get('procurement_documents_complete', True)]
     picked = rng.sample(pool, 4 * per_type + normal_dated)
     chunks = [picked[k * per_type:(k + 1) * per_type] for k in range(4)] + [picked[4 * per_type:]]
     missing, incomplete, sequence, same_day, normal = chunks
-    labels = {'document_orders': [], 'sequence_orders': []}
+    labels = {'sequence_orders': []}
+    documents = list(ledger['labels'].get('missing_documents', []))
 
     def blank(order):
         field = rng.choice(('approval_reference', 'market_research_reference'))
@@ -44,7 +49,8 @@ def inject(ledger, seed, per_type=PER_TYPE, normal_dated=NORMAL_DATED):
         return field
 
     for order in missing:
-        labels['document_orders'].append({'order': order['id'], 'field': blank(order)})
+        field = blank(order)
+        documents.append({'order': order['id'], 'kind': 'no_approval' if field == 'approval_reference' else 'no_market_research'})
     for order in incomplete:
         blank(order)
         order['procurement_documents_complete'] = False
@@ -68,7 +74,7 @@ def inject(ledger, seed, per_type=PER_TYPE, normal_dated=NORMAL_DATED):
         order['approval_date'] = order['market_research_date'] = day
     for order in normal:
         dated(order, research_first=False)
-    ledger['labels'] = {**ledger['labels'], **labels}
+    ledger['labels'] = {**ledger['labels'], **labels, 'missing_documents': documents}
     return ledger
 
 
