@@ -274,7 +274,7 @@ def retro(path=RATIONALES):
 
 def evidence(ledger, alert, manager=None, result=None):
     """Keyword arguments for :func:`audit` from an alert and its confirmed sub-case."""
-    from .procedure import confirm
+    from .detect import confirm
     if result is None:
         _, corpus = manager.resources()
         _, result, _ = confirm(ledger, alert, corpus)

@@ -18,13 +18,11 @@ from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 
 from . import VERSION, prose_audit
 from . import signals as review_signals
-from . import procedure
 from procurement_legal.corpus import CorpusError
 
 from .prose_lint import lint, parties
 from .triage import TriageError, alert_key, fingerprint
-from .detect import Matcher, scan, score
-from .procedure import ALL_TYPES as TYPES, confirm
+from .detect import TYPES, Matcher, confirm, scan, score
 from .duplicates import PairLimit
 from .synth import generate
 
@@ -37,8 +35,6 @@ SAMPLE_SEEDS = (901, 902, 903, 904, 905, 906)
 # Already-used blind ledgers of the review-signal test, with the injected signal labels (demo only).
 SIGNAL_SEEDS = (921, 922, 923, 924, 925, 926)
 MAX_SIGNAL_LABELS = 2000
-# Already-used blind ledgers of the direct-procurement file test, with injected labels (demo only).
-PROCEDURE_SEEDS = (931, 932, 933, 934, 935, 936)
 KEEP = 4
 
 
@@ -127,8 +123,7 @@ LABEL_SHAPES = {'duplicate_pairs': (('first', 'invoices'), ('second', 'invoices'
                 'split_orders': (('orders', 'orders'),),
                 'limit_orders': (('order', 'orders'),),
                 'missing_documents': (('order', 'orders'),),
-                'sequence_orders': (('order', 'orders'),)}
-OPTIONAL_LABELS = ('sequence_orders',)  # procedure labels, only in injected ledgers
+                'research_before_approval': (('order', 'orders'),)}
 
 
 def _labels(labels, ledger):
@@ -138,8 +133,6 @@ def _labels(labels, ledger):
     ids = {t: {r['id'] for r in ledger[t]} for t in MODELS}
     out = {}
     for key, fields in LABEL_SHAPES.items():
-        if key in OPTIONAL_LABELS and key not in labels:
-            continue
         rows = labels.get(key, [])
         if type(rows) is not list or len(rows) > MAX_LABELS:
             raise LedgerError(f'labels.{key} en fazla {MAX_LABELS} öğeli liste olmalı.')
@@ -267,14 +260,8 @@ class Manager:
                 with run.lock:
                     run.progress = [done, total]
             result = scan(run.ledger, matcher, corpus, progress)
-            # Direct-procurement file checks (erp_audit/procedure.py): engine-confirmed, D-prefixed alerts.
-            extra = procedure.scan(run.ledger, corpus)
-            procedure.merge(result, extra)
-            labels = run.ledger.get('labels')
-            if labels:
-                result['score'] = score(run.ledger, [a for a in result['alerts'] if a['type'] not in procedure.TYPES])
-                if extra['alerts'] or any(labels.get(k) for k in procedure.LABEL_KEYS):
-                    result['score'].update(procedure.score(run.ledger, result['alerts']))
+            if run.ledger.get('labels'):
+                result['score'] = score(run.ledger, result['alerts'])
             # Review signals: a separate list, never alerts, never sent to the LLM (erp_audit/signals.py).
             result['signals'] = review_signals.scan(run.ledger, corpus)
             if run.ledger.get('signal_labels'):
@@ -302,9 +289,6 @@ class Manager:
 
 
 def sample(seed):
-    if seed in PROCEDURE_SEEDS:
-        from .synth_procedure import generate_with_procedure
-        return generate_with_procedure(seed)
     if seed in SIGNAL_SEEDS:
         from .synth_signals import generate_with_signals
         return generate_with_signals(seed)
@@ -354,17 +338,18 @@ def status(run):
         by_type[a['type']]['alerts'] += 1
         if single:
             by_type[a['type']]['risk_amount'] = round(by_type[a['type']]['risk_amount'] + a['risk_amount'], 2)
-    held = {}
+    held, held_by_type = {}, {}
     for u in result['unconfirmed']:
         key = u['engine']['status']
         held[key] = held.get(key, 0) + 1
+        held_by_type[u['type']] = held_by_type.get(u['type'], 0) + 1
     decisions = _decisions(run)
     body.update(candidates=result['candidates'], alerts=[_compact(a, snap['explanations'], decisions) for a in alerts],
                 by_type=by_type, triage={'enabled': run.triage is not None,
                                          'counts': _triage_counts(alerts, decisions)},
                 currency=single, currencies=currencies,
                 confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model')},
-                held=held, matcher=result['matcher'], signals=_signals(result.get('signals')))
+                held=held, held_by_type=held_by_type, matcher=result['matcher'], signals=_signals(result.get('signals')))
     if result.get('score'):
         per = {k: _rates(v) for k, v in result['score'].items()}
         total = {m: sum(v[m] for v in result['score'].values()) for m in ('tp', 'fp', 'fn')}

@@ -1,0 +1,4292 @@
+{
+  "seeds": [
+    941,
+    942,
+    943,
+    944
+  ],
+  "per_group": 4,
+  "selection": "first alerts by id per type, fixed before generation",
+  "validator": "procurement_rag.rationales_v3 (unchanged)",
+  "prompt": "erp_roles_1",
+  "legal_validation": false,
+  "groups": {
+    "duplicate_invoice:exact_number": {
+      "attempts": 15,
+      "accepted": 15,
+      "failures": {}
+    },
+    "duplicate_invoice:near_duplicate_model": {
+      "attempts": 16,
+      "accepted": 13,
+      "failures": {
+        "prose_text": 3
+      }
+    },
+    "overpayment": {
+      "attempts": 16,
+      "accepted": 15,
+      "failures": {
+        "prose_number": 1
+      }
+    },
+    "payment_before_acceptance": {
+      "attempts": 16,
+      "accepted": 15,
+      "failures": {
+        "prose_number": 1
+      }
+    },
+    "split_purchase": {
+      "attempts": 16,
+      "accepted": 13,
+      "failures": {
+        "prose_number": 3
+      }
+    },
+    "limit_22d": {
+      "attempts": 12,
+      "accepted": 11,
+      "failures": {
+        "prose_number": 1
+      }
+    },
+    "missing_documents": {
+      "attempts": 16,
+      "accepted": 16,
+      "failures": {}
+    }
+  },
+  "attempts": 107,
+  "accepted": 98,
+  "types": [
+    "duplicate_invoice",
+    "overpayment",
+    "payment_before_acceptance",
+    "split_purchase",
+    "limit_22d",
+    "missing_documents"
+  ],
+  "rows": [
+    {
+      "seed": 941,
+      "alert": "E00001",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, HASTANE-941 idareli ve TED-0003 tedarikçili işlemlerde, HVD2025000002320 numaralı fatura için 99752.81 TRY tutarında iki adet ERP kaydı (I1 ve I2) tespit edilmiştir. Bu kayıtlar aynı fatura numarasını, aynı tutarı ve aynı tarafları taşımaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğunu belirler. Mevcut durumda, aynı fatura numarasının iki kez kaydedilmesi, bu maddenin ihlali değil, aynı belgenin sisteme mükerrer aktarılması veya farklı işlemlerin aynı numara altında toplanması ihtimalini doğurur; bu nedenle asıl belgenin fiziksel varlığı ve aktarım günlüğü ile karşılaştırılması gerekmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0003",
+          "word": "idare",
+          "message": "TED-0003 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00005",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0068) tarafından idareye (HASTANE-941) düzenlenen '2025/02643' numaralı fatura için iki farklı ERP kaydı (I1 ve I2) tespit edilmiştir. Bu kayıtlar aynı fatura numarasını ve aynı tarafları taşımakta olup, farklı tarihlerde ve küçük tutar farklarıyla sisteme girilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi ayırt edici unsurların varlığını düzenler. Mevcut durumda, aynı fatura numarasının birden fazla kayıtla eşleşmesi, bu hüküm kapsamında belgenin kimlik bilgilerinin doğruluğunu veya mükerrer aktarım olup olmadığının asıl belgelerle teyit edilmesi gerektiğini gösterir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00011",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0049) tarafından idareye (HASTANE-941) düzenlenen 'gnk2025000003127' numaralı fatura için 126922.39 TRY tutarında iki ayrı ERP kaydı (I1 ve I2) tespit edilmiştir. Bu kayıtlar aynı fatura numarası, aynı tutar ve aynı tarafları içermektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi ayırt edici unsurların varlığını düzenler. Mevcut durumda, aynı fatura numarasının ERP sisteminde mükerrer görünmesi, bu maddenin ihlal edildiğini tek başına kanıtlamaz; bu durum aynı belgenin sisteme iki kez aktarılmasından kaynaklanıyor olabilir. Bu nedenle, kayıtların hukuki uygunluğu için asıl fatura/e-fatura kimliği ve aktarım günlüğünün incelenmesi gerekmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00012",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0116) tarafından idareye (HASTANE-941) düzenlenen 'LML2025000000707' numaralı fatura için 2025-05-24 ve 2025-05-27 tarihlerinde iki adet ERP kaydı tespit edilmiştir. Her iki kayıt da 62915.36 TRY tutarında olup, aynı fatura numarası ve taraf kimlikleri içermektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi ayırt edici unsurların varlığını düzenler. Mevcut durumda aynı fatura numarasının iki kez kaydedilmesi, bu hükmün ihlali değil, aynı belgenin sisteme mükerrer aktarılması veya farklı bir işlem süreci olabilir; bu durumun asıl fatura ile doğrulanması gerekir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00002",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0010 tarafından HASTANE-941 idaresine düzenlenen iki farklı fatura kaydı (I941-000109 ve I941-002270) tespit edilmiştir. Her iki kayıt da 75296.80 TRY tutarında olup, fatura numaraları (CRL2025000002625 ve CRL2025000002624) birbirine çok yakın ve O941-000010 numaralı ortak sipariş kaydı ile ilişkilidir. Fatura tarihleri arasındaki 4 günlük fark ve tutarların birebir aynı olması, aynı belgenin sisteme iki kez kaydedilmiş olabileceği olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası gibi bilgilerin belgenin kimliğini oluşturduğunu belirtir. Kayıtlardaki fatura numaralarının benzerliği ve tutarların aynı olması, bu bilgilerin aynı belgeye mi yoksa farklı belgelere mi ait olduğunun doğrulanması gerektiğini gösterir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerindeki taraf kimlikleri ve seri numarası bilgileri belgenin geçerliliği için esastır. İki kaydın da aynı tedarikçi ve alıcı bilgilerini içermesi, kayıtların aynı belgeye mi yoksa farklı teslimatlara mı ait olduğunun asıl belgelerle teyit edilmesini gerektirir.",
+            "fact_ids": [
+              "D5"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "buyer_called_supplier",
+          "where": "case_summary",
+          "id": "HASTANE-941",
+          "word": "tedarikçi",
+          "message": "HASTANE-941 kayıtlarda alıcı idare; metinde “tedarikçi” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00003",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0029 tarafından HASTANE-941 idaresine düzenlenen iki farklı fatura kaydı (I1 ve I2) incelenmiştir. Kayıtlar 7617.88 TRY tutarında olup, fatura numaraları (ETS2025000002991 ve ETS2025000002919) birebir aynı olmasa da yüksek benzerlik göstermektedir. Fatura tarihleri arasındaki 4 günlük fark ve her iki kaydın da O941-000158 numaralı ortak sipariş kaydıyla ilişkilendirilmesi, aynı belgenin sisteme mükerrer olarak girilmiş olabileceği olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin belgeyi ayırt etme özelliği üzerinde durmaktadır. Mevcut durumda fatura numaraları birebir aynı değildir; ancak tutar ve tarih yakınlığı nedeniyle bu kayıtların aynı belgeyi temsil edip etmediğinin asıl fatura veya e-fatura kimliği (ETTN) üzerinden doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; Hükmün bütün koşulları asıl belgelerle doğrulanırsa, kayıtların aynı sipariş numarası (O941-000158) üzerinden eşleşmesi ve ödeme kayıtlarının (P1) durumu, mükerrer kayıt şüphesinin somut bir ihlale mi yoksa sistemsel bir aktarım hatasına mı dönüştüğünü belirleyecektir.",
+            "fact_ids": [
+              "D5",
+              "D6"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "buyer_called_supplier",
+          "where": "case_summary",
+          "id": "HASTANE-941",
+          "word": "tedarikçi",
+          "message": "HASTANE-941 kayıtlarda alıcı idare; metinde “tedarikçi” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00004",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi (TED-0051) tarafından idareye (HASTANE-941) düzenlenen iki farklı fatura kaydı (I941-000767 ve I941-002265) tespit edilmiştir. Her iki kaydın tutarı 27152.10 TRY olarak aynıdır ve fatura numaraları (TGY2025000001157 ve 2025000001157) birbirine çok yakın yazılmıştır. Kayıtlar arasındaki tarih farkı 2 gündür. Bu benzerlikler, aynı belgenin sisteme mükerrer kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri bir belgenin ayırt edilmesini sağlayan temel unsurlardır. Mevcut durumda, iki kaydın numaraları birebir aynı olmasa da yazım benzerliği ve tutar/tarih yakınlığı, aynı belgenin iki kez aktarılıp aktarılmadığının asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanmasını gerektirmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; Hükmün bütün koşulları asıl belgelerle doğrulanırsa, iki kaydın aynı belgeye ait olup olmadığı ve mükerrer kayıt durumu netleştirilebilir. İnceleme için asıl fatura/e-fatura kimliği ve ERP aktarım günlüğünün kontrol edilmesi gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00006",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi (TED-0115) tarafından idareye (HASTANE-941) düzenlenen iki farklı fatura kaydı (I941-001808 ve I941-002252) tespit edilmiştir. Her iki kayıt da 14849.54 TRY tutarında olup, 3 gün arayla (2025-01-25 ve 2025-01-28) oluşturulmuştur. Fatura numaraları (NBL2025000003871 ve NBLZ025000003871) birebir aynı olmasa da, sadeleştirilmiş biçimleri ve ortak sipariş numarası (O941-001346) üzerinden yapılan analiz, aynı belgenin sisteme iki kez kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde yer alması gereken seri ve sıra numarası ile tarih bilgisi, belgenin kimliğini belirleyen temel unsurlardır. Kayıtlardaki numara benzerliği ve tutar eşitliği, bu bilgilerin doğruluğunu ve mükerrer kayıt riskini incelemek için temel teşkil eder.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; aynı sipariş numarasına (O941-001346) karşılık gelen iki farklı fatura kaydının, mevzuatta belirtilen kimlik bilgilerinin (tarih, seri-sıra no) doğruluğu çerçevesinde tek bir belgeye mi yoksa iki ayrı teslimata mı ait olduğunun netleştirilmesi gerekmektedir.",
+            "fact_ids": [
+              "D5"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00025",
+      "group": "overpayment",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 4.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00026",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek bir banka işlemi (P941-002375) üzerinden gerçekleştirilen ödeme tutarı 2.301.978,40 TRY olarak kaydedilmiştir. Buna karşılık, bu ödemeye bağlı olan fatura (I941-002242) toplam tutarı 230.197,84 TRY olarak görülmektedir. Yapılan hesaplama sonucunda, tek ödeme tutarının bağlı faturanın tutarını aştığı gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığında belirlenen tutardan fazla ödeme yapılması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak bu durumun avans, mahsup veya diğer yükümlülüklere dağıtım olup olmadığı ve m.71/1'deki kusur, hukuka aykırılık ve nedensellik koşullarının sağlanıp sağlanmadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için işin usulüne uygun alınması ve ödeme emri belgesinin hak sahibine ödenmesiyle tamamlanması gerekir; fatura tutarı ile banka işlemi arasındaki farkın avans veya diğer yükümlülükler kaynaklı olup olmadığı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00027",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek bir banka işlemi (P941-000635) üzerinden gerçekleştirilen ödeme tutarı 187.787,70 TRY olarak kaydedilmiştir. Buna karşılık, bu ödemeye bağlı olan fatura (I941-000593) tutarı 18.778,77 TRY olarak görünmektedir. Yapılan hesaplama sonucunda, tek ödeme tutarının bağlı fatura tutarını aştığı gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tutarının fatura tutarını aşması m.71/2(a) kapsamında iş, mal veya hizmet karşılığı belirlenen tutardan fazla ödeme yapılması ölçütüyle ilişkilendirilebilir; ancak kamu zararı için kusur, hukuka aykırılık ve kamu kaynağı kaybı gibi ek koşulların doğrulanması gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile banka ödemesi arasındaki fark, giderin usulüne uygun alınması ve gerçekleştirme belgelerinin düzenlenmesi şartı (m.33) kapsamında incelenmelidir; avans, mahsup veya diğer yükümlülüklere dağıtım gibi alternatifler bu farkı açıklayabilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00028",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek ödemenin tutarı (175.286,10 TRY), bağlı faturanın toplam tutarını (17.528,61 TRY) aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ile banka ödemeleri arasındaki aşım m.71/2(a) ölçütüyle ilişkilidir; ancak aynı borcun gerçek banka hareketi, avans veya mahsup durumları ve m.71/1 kapsamındaki kusur, hukuka aykırılık ve nedensellik koşulları ayrıca incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile banka işlemlerinin toplamı arasındaki fark, gider belgeleri ve hak sahibine ödeme zincirinin incelenmesini gerektirir; avans, mahsup veya diğer yükümlülüklere dağıtım gibi durumlar bu farkın nedenini açıklayabilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00039",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-25 tarihinde HASTANE-941 idaresi tarafından TED-0068 tedarikçisine 30437.78 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, ödeme tarihine kadar olan süreçte tam olduğu bildirilen belgelerde olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir unsurdur; ödeme karşılığında teslimatın gerçekleşip gerçekleşmediği incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin yapılabilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadarki teslim ve kabul dayanağının bu belgelerle uyumu kontrol edilmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0068",
+          "word": "idare",
+          "message": "TED-0068 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00040",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, 2025-04-18 tarihli 864.281,60 TRY tutarlı fatura (I941-000229) karşılığında, 2025-05-03 tarihinde ödeme (P941-000256) gerçekleştirildiği görülmektedir. Ancak, ödeme tarihine kadar olan süreçte, mal veya hizmetin alındığını teyit eden olumlu bir kabul kaydı sistemde tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca bir giderin yapılabilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar teslim ve kabul dayanağının bulunup bulunmadığı bu kapsamda incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı kapsamında değerlendirilebilir; ancak ERP kaydındaki kabul eksikliği tek başına malın alınmadığını kanıtlamaz, fiili teslim ve diğer belgelerle doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00041",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-05-04 tarihinde HASTANE-941 tarafından TED-0118 tedarikçisine 67311.72 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, ödeme tarihine kadar olan süreçte tam olduğu bildirilen belgelerde olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir unsurdur; ancak ERP sistemindeki kabul kaydının eksikliği tek başına teslimin yapılmadığını kanıtlamaz ve fiili teslimin gerçekleşip gerçekleşmediği ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadarki teslim ve kabul dayanağının varlığı bu belgelerle ilişkilidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0118",
+          "word": "hastane",
+          "message": "TED-0118 kayıtlarda tedarikçi; metinde “hastane” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00042",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, 2025-05-04 tarihli 211.473,95 TRY tutarlı fatura (I941-000810) karşılığında 2025-05-21 tarihinde ödeme (P941-000861) gerçekleştirildiği görülmektedir. Ancak, ödeme tarihine kadar olan süreçte mal veya hizmetin teslim edildiğini gösteren olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca bir giderin yapılabilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar teslim ve kabul dayanağının bulunmaması bu belgelerin eksikliği açısından incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı kapsamında değerlendirilebilir; ancak ERP kaydındaki kabul belgesi eksikliği tek başına fiili teslimin gerçekleşmediğini kanıtlamaz ve avans veya kısmi kabul gibi alternatifler doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00053",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-941 idaresi tarafından IHT-01468 ihtiyaç kodu kapsamında, aynı tedarikçiden (TED-0063) 2025-01-13 ve 2025-01-15 tarihlerinde iki ayrı doğrudan temin alımı yapılmıştır. Bu alımların toplam tutarı 762.619,72 TRY olup, kurumun bulunduğu bölge için belirlenen 622.756,00 TRY'lik standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; bu bağlamda aynı ihtiyaç için kısa aralıkla yapılan alımların bölünme amacı taşıyıp taşımadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekir ve limitlerin altında kalacak şekilde bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00054",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-941 idareli kurum tarafından IHT-01473 ihtiyaç kodu kapsamında, TED-0070 tedarikçisinden 2025-01-14, 2025-01-16 ve 2025-01-18 tarihlerinde toplam 4 adet doğrudan temin (22/d) alımı gerçekleştirilmiştir. Bu alımların toplam tutarı 926114.53 TRY olup, kurumun bulunduğu bölge için belirlenen 622756.00 TRY'lik standart parasal limiti aşmaktadır. Alımlar arasındaki gün farkı 4 gündür.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca, mal veya hizmet alımları eşik değerlerin altında kalmak amacıyla kısımlara bölünemez; ancak mevcut alımların toplam tutarı (926114.53 TRY) kurumun parasal limitini (622756.00 TRY) aştığı için bu durumun bir bölünme amacı taşıyıp taşımadığı veya bağımsız ihtiyaçlar kapsamında olup olmadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekir ve limitlerin altında kalacak şekilde adet veya gruplara bölünerek temin edilemez; bu bağlamda aynı ihtiyaç (IHT-01473) için yapılan alımların toplamının limit aşımı yaratıp yaratmadığı ve bölünme yasağına aykırılık teşkil edip etmediği kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00058",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-941 idaresi tarafından IHT-01471 ihtiyaç kodu kapsamında, TED-0024 tedarikçisinden 2025-04-01 ile 2025-04-08 tarihleri arasında 4 adet doğrudan temin (22/d) alımı yapılmıştır. Bu alımların toplam tutarı 1.202.633,64 TRY olarak hesaplanmıştır. Yapılan alımlar arasındaki süre 7 gündür ve toplam tutar, idarenin bulunduğu bölge için geçerli olan 800.366,00 TRY'lik standart 22/d parasal limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca, mal veya hizmet alımları eşik değerlerin altında kalmak amacıyla kısımlara bölünemez; ancak bu durumun bölünme amacı taşıyıp taşımadığı idarenin yıllık ihtiyaç planı ve bağımsız ihtiyaç gerekçeleri ile doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, ihale usulüyle temin edilmesi gereken ihtiyaçlar, parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00060",
+      "group": "split_purchase",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00078",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Kayıtlara göre, HASTANE-941 idaresi tarafından 2025-08-03 tarihinde TED-0028 tedarikçisinden gerçekleştirilen doğrudan temin (direct_22d) yöntemiyle yapılan alımın KDV hariç tutarı 1.037.731,13 TRY olarak bildirilmiştir. İşlem tarihindeki standart 22/d parasal limiti ise 800.366,00 TRY olarak tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.037.731,13 TRY tutarındaki alım, idarenin işlem tarihindeki 800.366,00 TRY standart 22/d parasal limitini aşmaktadır; bu durumun ihale usulü gerektiren bir alım olup olmadığı veya özel limit/istisna belgelerinin varlığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D",
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00079",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "O941-001705 numaralı işlemde, HASTANE-941 idaresi tarafından 2025-08-05 tarihinde TED-0105 tedarikçisinden gerçekleştirilen alımın KDV hariç tutarı 1.433.768,22 TRY olarak kaydedilmiştir. Bu tutar, işlem tarihinde idare sınıfına uygulanan 800.366,00 TRY tutarındaki standart 22/d parasal limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.433.768,22 TRY tutarın 800.366,00 TRY olan standart 22/d limitini aşması durumunda, ihtiyacın Kanun hükümlerine göre ihale yoluyla temin edilmesi gerekmektedir; alım/fiyat araştırması belgeleri ve idarenin özel limit durumları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14",
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00080",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "O941-001704 numaralı kayıt kapsamında, HASTANE-941 idaresi tarafından 2025-08-10 tarihinde gerçekleştirilen doğrudan temin işlemi için bildirilen KDV hariç alım tutarı 1.156.544,28 TRY olarak tespit edilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d parasal limiti ise 800.366,00 TRY olarak belirlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.156.544,28 TRY tutarındaki alım, idarenin işlem tarihindeki 800.366,00 TRY'lik standart 22/d parasal limitini aşmaktadır; bu durum alımın ihale usulüyle temin edilmesi gerekliliğini veya limit aşımına dair özel bir istisna olup olmadığının incelenmesini gerektirmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının parasal limiti aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımın parçalara bölünerek limit altında kalacak şekilde temin edilip edilemediği mevzuat çerçevesinde değerlendirilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 941,
+      "alert": "E00081",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-02 tarihinde HASTANE-941 idaresi tarafından TED-0053 tedarikçisinden gerçekleştirilen 223.158,77 TRY tutarlı doğrudan temin alımında, sistem üzerinde alım dosyasının tam olduğu beyan edilmesine rağmen zorunlu onay belgesi ve fiyat araştırması belgeleri için herhangi bir referans bulunmamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım dosyasında onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunluluğu, mevcut kayıttaki belge referansı eksikliği ile ilişkilendirilmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0053",
+          "word": "idare",
+          "message": "TED-0053 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00083",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-09 tarihinde HASTANE-941 idaresi tarafından TED-0056 tedarikçisinden 22.945,86 TRY tutarında doğrudan temin yöntemiyle (direct_22d) gerçekleştirilen alımda, dosyanın tam olduğu bildirilmesine rağmen piyasa fiyat araştırması ve dayanak belgelerine ilişkin referanslar eksik olarak gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesinin düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu araştırmaya ilişkin belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; gözlemlenen eksik referans bu zorunluluğun karşılanıp karşılanmadığının incelenmesi gerektiğini göstermektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0056",
+          "word": "idare",
+          "message": "TED-0056 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00084",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-01 tarihinde HASTANE-941 idaresi tarafından TED-0089 tedarikçisinden gerçekleştirilen 12309.74 TRY tutarlı doğrudan temin (direct_22d) işlemi, sistem üzerinde 'procurement_documents_complete: true' olarak kaydedilmiştir. Ancak, alım dosyası üzerinde zorunlu onay belgesi ve piyasa fiyat araştırması dayanak belgelerine ilişkin referanslar eksik görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; eksik referansların varlığı ve içeriği bu hüküm kapsamında incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0089",
+          "word": "idare",
+          "message": "TED-0089 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 941,
+      "alert": "E00087",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-09 tarihinde HASTANE-941 idaresi tarafından TED-0059 tedarikçisinden 305.474,29 TRY tutarında doğrudan temin yöntemiyle (direct_22d) bir alım gerçekleştirilmiştir. Kayıtlarda alım dosyasının tam olduğu (procurement_documents_complete: true) beyan edilmesine rağmen, piyasa fiyat araştırması ve dayanak belgelerine ilişkin referanslar eksik olarak gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesinin düzenlenmesi, harcama yetkilisi tarafından piyasa fiyat araştırması yapılması ve bu araştırmaya ilişkin belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; gözlemlenen eksik referanslar bu zorunluluğun karşılanıp karşılanmadığının incelenmesini gerektirmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0059",
+          "word": "idare",
+          "message": "TED-0059 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00001",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0017 tarafından HASTANE-942 idaresine düzenlenen iki farklı fatura kaydı (I942-000199 ve I942-002215) incelenmiştir. Her iki kayıt da 2025-07-02 tarihinde, 63101.36 TRY tutarında ve aynı sipariş numarası (O942-000017) üzerinden düzenlenmiştir. Fatura numaraları (MAV2025000000629 ve MAV2025000000269) birebir aynı olmasa da, tutar ve tarihin tamamen örtüşmesi, aynı belgenin sisteme mükerrer kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; Fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. Kayıtlardaki fatura numaraları birebir aynı değildir; ancak tutar ve tarih yakınlığı bir modelin olasılık tahminidir. Aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenir; bu hüküm tek başına tekrar ödeme yasağı olarak yorumlanmaz.",
+            "fact_ids": [
+              "D1",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "buyer_called_supplier",
+          "where": "case_summary",
+          "id": "HASTANE-942",
+          "word": "tedarikçi",
+          "message": "HASTANE-942 kayıtlarda alıcı idare; metinde “tedarikçi” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00003",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0044 tarafından idare HASTANE-942 adına düzenlenen iki farklı fatura kaydı (I1 ve I2) tespit edilmiştir. Kayıtlar 2025-03-04 ve 2025-03-05 tarihlerinde, 48206.56 TRY tutarında ve aynı sipariş numarası (O942-000404) ile oluşturulmuştur. Fatura numaraları (2025000003390 ve YLT2025000003390) birebir aynı olmasa da, sadeleştirilmiş biçimlerinin benzerliği, tutarların eşleşmesi ve tarih yakınlığı, aynı belgenin sisteme mükerrer kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir; aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenmelidir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Kayıtlardaki numara benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir; aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenmelidir.",
+            "fact_ids": [
+              "D5",
+              "D6"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00004",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "rejected",
+      "failure_code": "prose_text",
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00006",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi (TED-0023) tarafından idareye (HASTANE-942) düzenlenen iki farklı fatura kaydı (I942-000307 ve I942-002214) tespit edilmiştir. Kayıtlar 5695.47 TRY tutarında olup, 2025-09-18 ve 2025-09-19 tarihlerinde, aynı sipariş numarası (O942-000095) üzerinden oluşturulmuştur. Fatura numaraları (H-005571 ve H-5571) birebir aynı olmasa da yazım benzerliği, tutar eşitliği ve tarih yakınlığı nedeniyle aynı belgenin mükerrer kaydedilmiş olma olasılığı yüksek görülmektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Mevcut durumda fatura numaraları arasındaki yazım benzerliği ve tutar/tarih yakınlığı, aynı belgenin iki kez aktarılıp aktarılmadığının asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanmasını gerektirmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00002",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0004) tarafından idareye (HASTANE-942) düzenlenen ve 'LJL2025000000633' seri/numarasını taşıyan, 53253.19 TRY tutarlı iki farklı ERP fatura kaydı (I1 ve I2) tespit edilmiştir. Bu durum, aynı belge kimliğine bağlı birden çok kaydın varlığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; Vergi Usul Kanunu'nun 230. maddesi uyarınca faturada seri ve sıra numarası gibi ayırt edici bilgilerin bulunması zorunludur. Tespit edilen mükerrer kayıtların aynı belgenin sisteme iki kez aktarılması mı yoksa farklı işlemler mi olduğu, asıl fatura/e-fatura kimliği ve aktarım günlüğü ile doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00005",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0118) tarafından idareye (HASTANE-942) düzenlenen 'MPS2025000003345' numaralı fatura için iki farklı ERP kaydı (I942-001829 ve I942-002216) tespit edilmiştir. Her iki kayıt da 51425.40 TRY tutarında olup, aynı fatura numarası ve taraf kimliklerini taşımaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi ayırt edici unsurların aynı belgede yer alması esastır. Mevcut durumda aynı fatura numarasının iki kez kaydedilmesi, bu hükmün ihlali değil, aynı belgenin sisteme mükerrer aktarılması veya farklı bir işlem süreci olabilir; bu durumun asıl fatura ile doğrulanması gerekir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00009",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0031) tarafından aynı fatura numarası (2025/02038) ile düzenlenen ancak farklı tutarlara (45134.82 TRY ve 44687.94 TRY) sahip iki ayrı ERP kaydı tespit edilmiştir. Bu durum, aynı belge kimliğine bağlı birden çok fatura kaydının varlığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde yer alan seri, sıra numarası ve tarih gibi bilgiler belgenin kimliğini oluşturur. Tespit edilen mükerrer fatura numarası, bu bilgilerin aynı belgeye işaret edip etmediğinin asıl fatura ile doğrulanmasını gerektirir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00012",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0062) tarafından idareye (HASTANE-942) düzenlenen 'TDA2025000003400' numaralı fatura için iki farklı ERP kaydı (I942-000935 ve I942-002213) tespit edilmiştir. Bu kayıtlar, aynı belge kimliğine bağlı birden çok ERP faturası girişinin varlığını göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; faturada bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Mevcut durumda aynı fatura numarasının ERP sisteminde iki kez yer alması, bu maddenin ihlal edildiğini tek başına kanıtlamaz; durumun aynı belgenin iki kez aktarılması mı yoksa ayrı belgeler mi olduğu asıl fatura ile incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00024",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı (2466832.80 TRY), bağlı faturanın toplam tutarını (1233416.40 TRY) aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım gibi durumların ve m.71/1'deki kusur/ihmal unsurlarının bağımsız delillerle incelenmesi gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için ödeme emri belgesinin düzenlenmesi ve tutarın hak sahibine ödenmesi süreci, fatura tutarı ile banka ödemeleri arasındaki farkın gider belgeleri ve ödeme zinciri açısından incelenmesini gerektirir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00025",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı bağlı fatura tutarını aşıyor. Kayıtlarda, I942-001431 numaralı faturanın tutarı 1.565.297,84 TRY iken, bu fatura ile ilişkilendirilen P942-001517 ve P942-002373 numaralı iki ayrı banka işleminin toplamı 3.130.595,68 TRY olarak hesaplanmıştır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak bu durumun kusur, hukuka aykırılık ve nedensellik gibi diğer m.71/1 koşullarıyla birleşip birleşmediği ve avans/mahsup gibi alternatif ödeme yöntemlerinin varlığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için gerekli olan ödeme emri belgesi ve hak sahibine ödeme zincirinin doğruluğu, fatura tutarı ile banka işlemleri arasındaki farkın kaynağını belirlemek için incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00026",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek bir banka işlemi (P942-000972) üzerinden gerçekleştirilen ödeme tutarı 302.128,40 TRY olarak kaydedilmiştir. Bu ödemeye dayanak teşkil eden bağlı fatura (I942-000899) tutarı ise 30.212,84 TRY olarak görülmektedir. Yapılan hesaplama sonucunda, ödenen tutarın fatura tutarını aştığı gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödenen tutarın fatura tutarını aşması 5018 sayılı Kanun m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak bu durumun avans, mahsup veya diğer yükümlülüklere dağıtım gibi alternatif ödeme yöntemlerinden kaynaklanıp kaynaklanmadığı ve m.71/1 kapsamındaki kusur/ihmal unsurları ayrıca incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için gerekli olan mal/hizmetin usulüne uygun alınması ve ödeme emri belgelerinin doğruluğu, fatura tutarı ile banka işlemi arasındaki farkın kaynağını belirlemek için incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00027",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı (4.667.093,72 TRY), bağlı faturanın toplam tutarını (2.333.546,86 TRY) aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığında belirlenen tutardan fazla ödeme yapılması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım gibi alternatiflerin doğrulanması ve m.71/1'deki kusur, hukuka aykırılık ve nedensellik koşullarının incelenmesi gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için işin usulüne uygun alınması ve ödeme emri belgesinin hak sahibine ödenmesi süreci, fatura tutarı ile banka ödemeleri arasındaki farkın gider belgeleri ve ödeme zinciri açısından incelenmesini gerektirir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00037",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-04-19 tarihinde HASTANE-942 idaresi tarafından TED-0129 tedarikçisine 64374.19 TRY tutarında bir ödeme gerçekleştirilmiştir. Söz konusu ödeme, 2025-03-10 tarihli ZNM2025000003131 numaralı fatura ve 2025-02-20 tarihli O942-001514 numaralı doğrudan temin siparişi ile ilişkilidir. Yapılan incelemede, ödeme tarihine kadar olan süreçte sistem üzerinde olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca bir giderin yapılabilmesi için iş, mal veya hizmetin usulüne uygun alındığının görevli kişilerce onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar teslim ve kabul dayanağının varlığı bu belgelerle ilişkilidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı kapsamında değerlendirilir; ancak ERP kayıtlarındaki kabul belgesi eksikliği tek başına malın alınmadığını kanıtlamaz ve fiili teslimin gerçekleşip gerçekleşmediği ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0129",
+          "word": "idare",
+          "message": "TED-0129 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00038",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-04-21 tarihinde HASTANE-942 idaresi tarafından TED-0020 tedarikçisine 47356.01 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, ödeme tarihine kadar sistem üzerinde tam olduğu bildirilen belgelerde olumlu bir kabul kaydı bulunmadığı gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir unsurdur; sistemdeki kabul kaydının eksikliği teslimin gerçekleşmediği anlamına gelmeyebilir ve fiili teslim durumu ayrıca incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihindeki kabul dayanağının eksikliği, avans veya özel ödeme usulü gibi alternatiflerin doğrulanması gerektiren bir inceleme işaretidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0020",
+          "word": "idare",
+          "message": "TED-0020 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00039",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-04-27 tarihinde HASTANE-942 idaresi tarafından TED-0130 tedarikçisine 43176.66 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, ödeme tarihine kadar olan süreçte tam olduğu bildirilen belgeler arasında olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir unsurdur; ancak ERP kayıtlarındaki eksiklik tek başına teslimin yapılmadığını kanıtlamaz ve fiili teslimin gerçekleşip gerçekleşmediği ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadarki teslim ve kabul dayanağının varlığı bu belgelerle ilişkilidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0130",
+          "word": "idare",
+          "message": "TED-0130 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00040",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, 2025-06-10 tarihinde HASTANE-942 idaresi tarafından TED-0078 tedarikçisine 1.881.353,15 TRY tutarında bir ödeme gerçekleştirildiği görülmektedir. Ancak, bu ödeme tarihine kadar olan süreçte, ilgili sipariş (O942-000843) için tam olduğu bildirilen belgelerde olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca bir giderin yapılabilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar teslim ve kabul dayanağının bulunup bulunmadığı bu kapsamda incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı kapsamında değerlendirilebilir; ancak ERP kaydındaki kabul belgesi eksikliği tek başına malın alınmadığını kanıtlamaz, fiili teslim ve diğer mevzuat koşulları doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0078",
+          "word": "idare",
+          "message": "TED-0078 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00050",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-942 idaresi tarafından IHT-01425 ihtiyaç kodu kapsamında, aynı tedarikçiden (TED-0073) 2025-01-01 ve 2025-01-03 tarihlerinde iki ayrı doğrudan temin alımı yapılmıştır. Bu iki alımın toplam tutarı 751668.75 TRY olup, kurumun bulunduğu bölge için belirlenen 622756.00 TRY'lik standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; bu bağlamda aynı ihtiyaç için kısa aralıkla yapılan alımların bölünme amacı taşıyıp taşımadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekir ve limitlerin altında kalacak şekilde bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00052",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-942 idaresi tarafından IHT-01428 ihtiyaç kodu kapsamında, aynı tedarikçiden (TED-0097) 2025-01-09, 2025-01-11 ve 2025-01-14 tarihlerinde üç ayrı doğrudan temin (22/d) alımı yapılmıştır. Bu alımların toplam tutarı 1.048.663,95 TRY olup, kurumun bulunduğu bölge için belirlenen 622.756,00 TRY'lik standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca, mal veya hizmet alımları eşik değerlerin altında kalmak amacıyla kısımlara bölünemez; bu alımların bölünme amacı ve bağımsız ihtiyaç gerekçeleri incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, ihale usulüyle temin edilmesi gereken ihtiyaçlar parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünerek temin edilemez; toplam tutarın limit aşımı ve alımların bölünme niteliği kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00053",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-942 idaresi tarafından IHT-01426 ihtiyaç kodu kapsamında, TED-0027 tedarikçisinden 2025-01-17 ile 2025-01-24 tarihleri arasında 4 adet doğrudan temin (22/d) alımı gerçekleştirilmiştir. Bu alımların toplam tutarı 877.678,79 TRY olup, kurumun büyükşehir belediyesi mücavir alanı içindeki konumu nedeniyle uygulanan 622.756,00 TRY'lik standart parasal limitin üzerinde kalmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; ancak bu durumun somut olayda bir bölünme amacı taşıyıp taşımadığı yıllık ihtiyaç planı ve bağımsız ihtiyaç gerekçeleri ile doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, ihale usulüyle temin edilmesi gereken ihtiyaçlar parasal limitlerin altında kalacak şekilde adet veya gruplara bölünerek temin edilemez; bu bağlamda toplam tutarın limiti aşması ve alımların yakın tarihlerde parçalı yapılması incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00055",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-942 idareli kurum tarafından IHT-01427 ihtiyaç kodu kapsamında, aynı tedarikçiden (TED-0048) 2025-03-15 ve 2025-03-16 tarihlerinde iki ayrı doğrudan temin (22/d) alımı yapılmıştır. Bu iki alımın toplam tutarı 905713.81 TRY olup, ilgili dönem ve idare sınıfı için belirlenen 800366.00 TRY standart limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; aynı ihtiyaca bağlı yakın tarihli alımların bu amaçla yapılıp yapılmadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Tebliği'nin 14. maddesi uyarınca ihale usulüyle temin edilmesi gereken ihtiyaçlar, parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00077",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Kayıtlara göre, HASTANE-942 idaresi tarafından 2025-04-20 tarihinde TED-0127 tedarikçisinden gerçekleştirilen doğrudan temin işlemi için bildirilen KDV hariç alım tutarı 966.533,81 TRY olarak tespit edilmiştir. İşlem tarihindeki mevzuat uyarınca bu idare sınıfı için uygulanan standart 22/d parasal limiti ise 800.366,00 TRY olarak hesaplanmıştır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 966.533,81 TRY tutarındaki alım, idarenin tabi olduğu 800.366,00 TRY'lik standart 22/d parasal limitini aşmaktadır; bu durum alımın doğrudan temin yöntemi yerine ihale usulüyle temin edilmesini gerektirebilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının parasal limiti aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımın parçalara bölünerek limit altında kalacak şekilde temin edilemeyeceği hususları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00078",
+      "group": "limit_22d",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00079",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "Kayıtlara göre, HASTANE-942 idaresi tarafından 2025-11-27 tarihinde TED-0032 tedarikçisinden gerçekleştirilen doğrudan temin (22/d) yöntemiyle yapılan alımın KDV hariç tutarı 1.245.489,88 TRY olarak bildirilmiştir. İşlem tarihindeki standart 22/d parasal limiti ise 800.366,00 TRY olarak tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.245.489,88 TRY tutarlı alım, işlem tarihindeki 800.366,00 TRY olan standart 22/d parasal limitini aşmaktadır; bu durum alımın ihale usulüyle temin edilmesi gerekliliğini veya özel limit/istisna durumlarının varlığını inceleme konusu yapmaktadır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının parasal limiti aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımın parçalara bölünerek limit altında kalacak şekilde temin edilip edilemediği kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 942,
+      "alert": "E00080",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-20 tarihinde HASTANE-942 idaresi tarafından TED-0044 tedarikçisinden gerçekleştirilen 44819.09 TRY tutarlı doğrudan temin alımında, dosyanın tam olduğu bildirilmesine rağmen zorunlu onay belgesi ve piyasa fiyat araştırması dayanak belgeleri eksik görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; kayıtlarda bu belgelerin referanslarının eksikliği bu hükümle ilişkilendirilmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0044",
+          "word": "idare",
+          "message": "TED-0044 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00081",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-21 tarihinde HASTANE-942 idaresi tarafından TED-0106 tedarikçisinden gerçekleştirilen 77.976,79 TRY tutarlı doğrudan temin alımında, sistem üzerinde 'procurement_documents_complete' alanı 'true' olarak işaretlenmiş olmasına rağmen, onay belgesi ve fiyat araştırması dayanakları eksik görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; ancak mevcut kayıtta bu belgelerin referansları eksik görünmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0106",
+          "word": "idare",
+          "message": "TED-0106 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00082",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-24 tarihinde HASTANE-942 idaresi tarafından TED-0084 tedarikçisinden 29.777,12 TRY tutarında doğrudan temin yöntemiyle (direct_22d) gerçekleştirilen alım kaydında, dosyanın tam olduğu bildirilmesine rağmen onay belgesi ve piyasa fiyat araştırması dayanak belgeleri için herhangi bir referans bulunmamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; kayıtta bu belgelerin referanslarının eksikliği bu hükümle ilişkilendirilebilir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0084",
+          "word": "idare",
+          "message": "TED-0084 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 942,
+      "alert": "E00084",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-13 tarihinde HASTANE-942 idaresi tarafından TED-0093 tedarikçisinden gerçekleştirilen 31.026,03 TRY tutarlı doğrudan temin (direct_22d) işlemi, sistem üzerinde 'procurement_documents_complete: true' olarak işaretlenmiş olmasına rağmen, onay belgesi ve piyasa fiyat araştırması dayanak belgelerine ilişkin referans bilgileri eksik olarak gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; somut olayda bu belgelerin referanslarının eksikliği, mevzuatın öngördüğü zorunlu dokümantasyon sürecinin tamamlanıp tamamlanmadığının incelenmesini gerektirmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0093",
+          "word": "idare",
+          "message": "TED-0093 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00001",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi (TED-0001) tarafından idareye (HASTANE-943) düzenlenen iki farklı fatura kaydı (I943-000007 ve I943-002240) tespit edilmiştir. Her iki kaydın tutarı 118480.70 TRY olarak aynıdır ve fatura tarihleri (2025-07-01 ve 2025-07-02) birbirine sadece 1 gün uzaklıktadır. Fatura numaraları (2025/03493 ve 2025/03943) birebir aynı olmasa da yazım benzerliği ve diğer verilerin örtüşmesi, aynı belgenin sisteme mükerrer kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası gibi bilgilerin belgeyi ayırt etmede temel kriterler olduğunu belirtir. Mevcut durumda fatura numaraları birebir aynı değildir; ancak tutar ve tarih yakınlığı nedeniyle, bu kayıtların aynı belgeye mi yoksa farklı teslimlere mi ait olduğunun asıl fatura veya e-fatura kimliği (ETTN) üzerinden doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; Hükmün bütün koşulları asıl belgelerle doğrulanırsa, kayıtların mükerrer olup olmadığı veya farklı teslimleri temsil edip etmediği netleşecektir. İdareye yapılan ödemelerin iade veya mahsup durumu gibi ek finansal verilerin kontrol edilmesi, olası bir mükerrer ödeme riskinin analizi için gereklidir.",
+            "fact_ids": [
+              "D5"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00002",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0117 tarafından HASTANE-943 idaresine düzenlenen iki farklı fatura kaydı (I943-001844 ve I943-002228) incelenmiştir. Her iki kayıt da 13598.62 TRY tutarında olup, 2025-11-12 tarihinde aynı sipariş numarası (O943-001388) üzerinden düzenlenmiştir. Fatura numaraları (FAS2025000004447 ve FAS20254447) birebir aynı olmasa da, sadeleştirilmiş biçimlerinin (FA52025000004447) ve diğer verilerin benzerliği, aynı belgenin sisteme mükerrer kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarayan temel unsurlardır. Kayıtlardaki fatura numaraları birebir aynı olmasa da, tutar ve tarih benzerliği nedeniyle bu kayıtların aynı belgeye ait olup olmadığının asıl fatura veya e-fatura kimliği (ETTN) üzerinden doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "buyer_called_supplier",
+          "where": "case_summary",
+          "id": "HASTANE-943",
+          "word": "tedarikçi",
+          "message": "HASTANE-943 kayıtlarda alıcı idare; metinde “tedarikçi” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00003",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi (TED-0059) tarafından idareye (HASTANE-943) düzenlenen iki farklı fatura kaydı (I943-000903 ve I943-002229) tespit edilmiştir. Her iki kaydın tutarı 5999.49 TRY olarak aynıdır ve fatura numaraları (LMA2025000004310 ve 2025000004310) birbirine çok yakın yazılmıştır. Kayıtlar arasındaki tarih farkı 7 gündür ve her iki kayıt için de ödemeler tamamlanmıştır. Bu veriler, aynı belgenin sisteme iki kez kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası gibi bilgilerin belgeyi ayırt etmede temel kriterler olduğunu belirtir. Mevcut durumda, iki kaydın numaraları birebir aynı olmasa da yazım benzerliği ve tutar eşitliği nedeniyle, bu hüküm kapsamında belgelerin özgünlüğünün ve mükerrer kayıt olup olmadığının asıl fatura veya e-fatura kimliği (ETTN) üzerinden doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00004",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0064 tarafından HASTANE-943 idaresine düzenlenen iki farklı fatura kaydı (I1 ve I2) incelenmiştir. Her iki kayıt da 871308.13 TRY tutarında olup, aynı sipariş numarası (O943-000660) ile ilişkilendirilmiştir. Fatura numaraları (2025/02128 ve 2025/2128) birebir aynı olmasa da, sadeleştirilmiş biçimlerinin benzerliği ve tutarların eşleşmesi, aynı belgenin sisteme mükerrer kaydedilmiş olabileceği olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası gibi unsurların belgeyi ayırt etmede temel kriterler olduğunu belirtir. Kayıtlardaki numara benzerliği ve tutar eşitliği, bu kriterlerin mükerrer kayıt riskini değerlendirmede kullanılacağını gösterir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerindeki taraf kimlikleri ve tarih bilgileri belgenin doğruluğu için esastır. İki kaydın aynı tedarikçi ve alıcı bilgilerini taşıması, belgenin özgünlüğünün asıl belgelerle doğrulanması gerektiğini ortaya koyar.",
+            "fact_ids": [
+              "D4",
+              "D5"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "buyer_called_supplier",
+          "where": "case_summary",
+          "id": "HASTANE-943",
+          "word": "tedarikçi",
+          "message": "HASTANE-943 kayıtlarda alıcı idare; metinde “tedarikçi” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00007",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0040) tarafından idareye (HASTANE-943) düzenlenen '2025/00291' numaralı fatura için iki farklı ERP kaydı (I943-000558 ve I943-002225) tespit edilmiştir. Bu kayıtlar aynı yıl, aynı fatura numarası ve aynı tarafları içermekle birlikte, işlem tarihlerinde (2025-09-03 ve 2025-09-06) ve tutarlarda (210025.53 ve 210025.52) küçük farklılıklar barındırmaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; 213 sayılı Vergi Usul Kanunu'nun 230. maddesi faturada bulunması gereken zorunlu bilgileri (tarih, seri/sıra no, tarafların kimlik bilgileri) tanımlar. Tespit edilen mükerrer fatura numarası, bu maddenin teknik gereklilikleri açısından incelenmeli; ancak aynı belgenin sisteme iki kez aktarılıp aktarılmadığı veya farklı belgelerin aynı numarayı kullanıp kullanmadığı asıl belgelerle doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00009",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, HASTANE-943 idareli ve TED-0072 tedarikçili işlemler arasında, KAC2025000002318 fatura numarasına ve 3.277.461,41 TRY tutarına sahip iki farklı ERP kaydı (I1 ve I2) tespit edilmiştir. Bu kayıtlar aynı fatura numarasını ve tarafları taşımaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların varlığını düzenler. Mevcut durumda aynı fatura numarasının iki kez kaydedilmesi, bu maddenin ihlal edildiğini tek başına kanıtlamaz; durumun aynı belgenin iki kez aktarımı mı yoksa farklı belgeler mi olduğu asıl fatura ile incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0072",
+          "word": "idare",
+          "message": "TED-0072 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00010",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0020) tarafından idareye (HASTANE-943) düzenlenen, aynı tarih (2025-10-21) ve aynı fatura numarası (FTZ2025000003695) taşıyan ancak farklı ERP kayıt numaralarına (I943-000235 ve I943-002242) sahip iki adet 72146.65 TRY tutarlı fatura kaydı tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; Vergi Usul Kanunu'nun 230. maddesi uyarınca faturada seri ve sıra numarası gibi kimlik bilgilerinin bulunması zorunludur. Tespit edilen mükerrer kayıtların aynı belge kimliğine sahip olması, bu hüküm kapsamında belgenin kimlik bilgilerinin doğruluğunu ifade eder; ancak bu durumun tek bir belgenin sisteme iki kez aktarılması mı yoksa iki ayrı belgenin mi olduğu hususu asıl belgelerle incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00019",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0033) tarafından idareye (HASTANE-943) düzenlenen '2025/02377' numaralı fatura için iki farklı ERP kaydı (I943-000438 ve I943-002237) tespit edilmiştir. Her iki kayıt da 26984.62 TRY tutarında olup, aynı fatura numarası ve taraf kimliklerini taşımaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi ayırt edici unsurların varlığını düzenler. Tespit edilen mükerrer kayıtların aynı belgenin sisteme iki kez aktarılması mı yoksa farklı belgelerin aynı numarayı taşıması mı olduğu, asıl fatura/e-fatura kimliği ve aktarım günlüğü ile doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00026",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı (139946.68 TRY), bağlı faturanın toplam tutarını (69973.34 TRY) aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında bir kamu zararı ölçütüyle ilişkilendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım gibi durumların netleştirilmesi ve m.71/1'deki kusur, hukuka aykırılık ve nedensellik koşullarının incelenmesi gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için işin usulüne uygun alınması ve ödeme emri belgesinin hak sahibine ödenmesi süreci, fatura tutarı ile banka ödemeleri arasındaki farkın gider belgeleri ve ödeme zinciri üzerinden doğrulanmasını gerektirir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00027",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Fatura ID I943-001945 için düzenlenen 1797.69 TRY tutarındaki belge karşılığında, farklı banka referansları (TR943B00002076 ve TR943B00002393) üzerinden gerçekleştirilen iki ayrı ödemenin toplamı 3595.38 TRY olarak hesaplanmıştır. Bu toplam tutar, bağlı faturanın toplam tutarını aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığında belirlenen tutardan fazla ödeme yapılması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilidir; ödemelerin avans, mahsup veya farklı yükümlülüklere dağıtım olup olmadığı ve kamu kaynağı kaybı koşulları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için işin usulüne uygun alınması ve ödeme emri belgesinin hak sahibine ödenmesi gerekir; fatura tutarı ile banka ödemeleri arasındaki farkın gider belgeleri ve ödeme zinciri üzerinden doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00028",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "İlgili fatura (I943-001865) için düzenlenen ödemeler incelendiğinde, ayrı banka referanslı iki farklı işlemin (P943-001992 ve P943-002390) toplam tutarının 68.786,68 TRY olduğu, ancak bağlı faturanın toplam tutarının 34.393,34 TRY olduğu tespit edilmiştir. Yapılan ödemelerin toplamı, fatura tutarını aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen toplam tutarın belirlenen tutarı aşması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak bu durumun kusur, hukuka aykırılık ve kamu kaynağı kaybı gibi diğer m.71/1 koşullarıyla birlikte değerlendirilmesi ve avans/mahsup gibi alternatif ödeme yöntemlerinin doğrulanması gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için gerekli olan ödeme emri belgesi, hak sahibine ödeme zinciri ve gerçekleştirme belgelerinin usulüne uygunluğu, fatura tutarı ile banka ödemeleri arasındaki farkın kaynağını belirlemek için incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00029",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Fatura ID I943-000561 için düzenlenen 700.000,00 TRY tutarındaki belge karşılığında, farklı banka referans numaralarına (TR943B00000615 ve TR943B00002392) sahip iki ayrı ödeme işlemi gerçekleştirilmiştir. Bu iki ödemenin toplamı olan 1.400.000,00 TRY, bağlı faturanın toplam tutarını aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarını aşan ödemeler m.71/2(a) kapsamında kamu zararı teşkil edebilir; ancak bu durumun kesinleşmesi için ödemelerin avans, mahsup veya farklı yükümlülüklere dağıtım olup olmadığı ve kamu görevlilerinin kusur/ihmali gibi ek koşulların doğrulanması gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için düzenlenen ödeme emri belgeleri ve hak sahibine yapılan ödeme zincirinin, fatura tutarı ile banka hareketleri arasındaki farkı açıklayıp açıklamadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00039",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-28 tarihinde HASTANE-943 tarafından TED-0038 tedarikçisine 225.193,33 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, söz konusu ödeme tarihine kadar sistem üzerinde olumlu bir kabul kaydı bulunmadığı gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir unsurdur; ancak ERP kaydındaki eksiklik tek başına teslimin yapılmadığını kanıtlamaz ve fiili teslimin doğrulanması gerekir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadarki teslim ve kabul dayanağının bu belgelerle uyumu incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0038",
+          "word": "hastane",
+          "message": "TED-0038 kayıtlarda tedarikçi; metinde “hastane” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00040",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "HASTANE-943 idareli kurumun, TED-0096 tedarikçisine 2025-04-21 tarihli GME2025000004745 numaralı fatura karşılığında 14513.06 TRY tutarında ödeme yaptığı tespit edilmiştir. Yapılan ödeme 2025-05-05 tarihinde tamamlanmıştır. Ancak, ödeme tarihine kadar olan süreçte sistem üzerinde tam olduğu bildirilen belgelerde olumlu bir kabul kaydı bulunmamaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca bir giderin yapılabilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar teslim ve kabul dayanağının bulunmaması bu belgelerin eksikliği veya usulsüzlüğü açısından incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı teşkil eder; ancak ERP kaydındaki kabul belgesi eksikliği tek başına malın alınmadığını kanıtlamaz, fiili teslimat ve diğer belgelerle doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0096",
+          "word": "kurum",
+          "message": "TED-0096 kayıtlarda tedarikçi; metinde “kurum” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00041",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-05-12 tarihinde HASTANE-943 idaresi tarafından TED-0111 tedarikçisine 3.662.474,15 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, ödeme tarihine kadar olan süreçte tam olduğu bildirilen belgeler arasında olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; bu durum 5018 sayılı Kanun m.33 kapsamında giderin gerçekleştirilmesi şartıyla ilişkilidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, mal veya hizmet karşılığında ödeme yapılması m.71/2(b) kapsamında kamu zararı kriteriyle ilişkilidir; ancak ERP kaydındaki eksiklik tek başına teslimin yapılmadığını kanıtlamaz.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0111",
+          "word": "idare",
+          "message": "TED-0111 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00042",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-05-26 tarihinde HASTANE-943 idaresi tarafından TED-0100 tedarikçisine 26194.07 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, ödeme tarihine kadar olan süreçte tam olduğu bildirilen belgeler arasında olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının değerlendirilmesi için kritik bir unsurdur; ancak ERP kabul kaydının eksikliği tek başına teslimin yapılmadığını kanıtlamaz ve fiili teslimin doğrulanması gerekir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadarki teslim ve kabul dayanağının bu belgelerle uyumu incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0100",
+          "word": "idare",
+          "message": "TED-0100 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00052",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-943 idaresi tarafından IHT-01451 ihtiyaç kodu kapsamında, aynı gün (2025-01-03) ve aynı tedarikçiden (TED-0126) gerçekleştirilen iki adet doğrudan temin (22/d) alımı tespit edilmiştir. Bu alımların toplam tutarı 666.885,00 TRY olup, kurumun bulunduğu bölge için geçerli olan 622.756,00 TRY'lik standart parasal limiti aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; aynı ihtiyaç için yapılan yakın tarihli alımların bu amaçla yapılıp yapılmadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, ihale usulüyle temin edilmesi gereken ihtiyaçlar parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00054",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-943 idareli kurum tarafından, IHT-01450 ihtiyaç kodu kapsamında, aynı tedarikçiden (TED-0060) 2025-02-18 ve 2025-02-19 tarihlerinde iki ayrı doğrudan temin (22/d) alımı yapılmıştır. Bu iki alımın toplam tutarı 1.206.203,53 TRY olarak hesaplanmıştır. Yapılan alımlar arasındaki süre 1 gündür ve toplam tutar, kurumun işlem tarihindeki 800.366,00 TRY'lik standart 22/d limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; aynı ihtiyaca bağlı yakın tarihli alımların bölünme amacı doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, ihale usulüyle temin edilmesi gereken ihtiyaçlar parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00059",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-943 idaresi tarafından IHT-01452 ihtiyaç kodu kapsamında, TED-0032 tedarikçisinden 2025-06-02 ile 2025-06-07 tarihleri arasında 4 adet doğrudan temin (22/d) alımı gerçekleştirilmiştir. Bu alımların toplam tutarı 919463.24 TRY olarak hesaplanmıştır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; ancak bu durumun tespiti için alımların aynı ihtiyaca yönelik olup olmadığı ve bölünme amacının somut belgelerle kanıtlanması gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 14. maddesi uyarınca ihale usulüyle temin edilmesi gereken ihtiyaçlar, parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00061",
+      "group": "split_purchase",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 4.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00079",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "İdare (HASTANE-943) tarafından 2025-02-09 tarihinde gerçekleştirilen doğrudan temin işlemi kapsamında, KDV hariç 1.283.891,77 TRY tutarında bir alım yapılmıştır. İşlem tarihindeki standart 22/d parasal limiti 800.366,00 TRY olarak tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.283.891,77 TRY tutarındaki alım, işlem tarihindeki 800.366,00 TRY olan standart 22/d parasal limitini aşmaktadır; bu durum alımın ihale usulüyle temin edilmesi gerekliliğini veya özel limit/istisna durumlarının varlığını incelemeyi gerektirmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının parasal limiti aşması durumunda ihtiyacın ihale yoluyla temin edilmesi gerekliliği ve alımın parçalara bölünerek limit altında kalacak şekilde temin edilip edilemediği kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00080",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "O943-001708 numaralı kayıt kapsamında, HASTANE-943 idaresi tarafından 2025-05-01 tarihinde TED-0052 tedarikçisinden gerçekleştirilen alımın KDV hariç tutarı 985.893,99 TRY olarak bildirilmiştir. İşlem tarihinde idare sınıfına uygulanan standart 22/d parasal limiti ise 800.366,00 TRY olarak tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 985.893,99 TRY tutarın, işlem tarihindeki 800.366,00 TRY standart limitini aşması durumunda, alımın ihale usulüyle temin edilmesi gerekliliği veya alımın bölünerek parçalara ayrılıp ayrılmadığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, idarenin büyükşehir belediyesi mücavir alan sınırları içerisindeki konumu ve adına alım yapılan idare bilgileri, uygulanan parasal limitin doğruluğunu teyit etmek için kontrol edilmelidir.",
+            "fact_ids": [
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00081",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "O943-001710 numaralı kayıt kapsamında, HASTANE-943 idaresi tarafından 2025-09-04 tarihinde TED-0027 tedarikçisinden gerçekleştirilen alımın KDV hariç tutarı 1.075.475,85 TRY olarak bildirilmiştir. İşlem tarihindeki standart 22/d parasal limiti ise 800.366,00 TRY olarak tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.075.475,85 TRY tutarın, işlem tarihindeki 800.366,00 TRY standart limitini aşması durumunda, ihtiyacın Kanun hükümlerine göre ihale yoluyla temin edilmesi gerekliliği ve alımın parçalara bölünerek limit altında kalacak şekilde temin edilip edilemediği incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, idarenin büyükşehir belediyesi mücavir alan sınırları içerisindeki konumu ve adına alım yapılan idare bilgileri, uygulanacak parasal limitin doğruluğunu teyit etmek için kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 943,
+      "alert": "E00084",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-23 tarihinde HASTANE-943 idaresi tarafından TED-0032 tedarikçisinden gerçekleştirilen 45679.51 TRY tutarlı doğrudan temin (direct_22d) işlemi, sistem üzerinde 'procurement_documents_complete: true' olarak işaretlenmiş olmasına rağmen, onay belgesi ve görevlendirme dayanağına ilişkin somut belge referansları eksiktir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; ancak mevcut kayıtta bu belgelerin referansları bulunmamaktadır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0032",
+          "word": "idare",
+          "message": "TED-0032 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00085",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-09 tarihinde HASTANE-943 idaresi tarafından TED-0051 tedarikçisinden 130.358,81 TRY tutarında doğrudan temin yöntemiyle (direct_22d) gerçekleştirilen alımda, sistem üzerinde 'procurement_documents_complete' alanı 'true' olarak işaretlenmiş olmasına rağmen, zorunlu onay belgesi ve fiyat araştırması dayanakları eksik görünmektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; ancak mevcut kayıtta bu belgelerin referansları bulunmadığı için inceleme gerekmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0051",
+          "word": "idare",
+          "message": "TED-0051 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00087",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-03-29 tarihinde HASTANE-943 idaresi tarafından TED-0036 tedarikçisinden gerçekleştirilen 128.235,49 TRY tutarlı doğrudan temin (direct_22d) işlemi kayıt altına alınmıştır. Kayıtlarda alım dosyasının tam olduğu (procurement_documents_complete: true) beyan edilmesine rağmen, piyasa fiyat araştırması ve dayanak belgelerine ilişkin referans bilgileri eksik olarak gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesinin düzenlenmesi, harcama yetkilisi tarafından piyasa fiyat araştırması yapılması ve bu araştırmaya ilişkin belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; ancak mevcut kayıtta bu belgelerin referansları bulunmamaktadır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0036",
+          "word": "idare",
+          "message": "TED-0036 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 943,
+      "alert": "E00089",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-04-10 tarihinde HASTANE-943 idaresi tarafından TED-0124 tedarikçisinden gerçekleştirilen 101004.02 TRY tutarlı doğrudan temin alımında, sistem üzerinde 'procurement_documents_complete' alanı 'true' olarak işaretlenmiş olmasına rağmen, onay belgesi ve piyasa fiyat araştırması dayanak belgelerine ilişkin referanslar eksik olarak gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; mevcut kayıtta bu belgelerin referanslarının eksikliği bu hükümle ilişkilendirilmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0124",
+          "word": "idare",
+          "message": "TED-0124 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00001",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0002 tarafından HASTANE-944 idaresine düzenlenen iki farklı fatura kaydı (I944-000022 ve I944-002266) tespit edilmiştir. Her iki kayıt da 81563.18 TRY tutarında olup, fatura numaraları (N-002392 ve N-2392) ve tarihleri (2025-10-04 ve 2025-10-11) birbirine oldukça yakın ve benzerdir. Bu iki kayıt aynı sipariş numarası (O944-000002) altında görünmekte ve her iki kayıt için de ayrı ayrı ödemeler gerçekleştirilmiştir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri ve sıra numarası ile taraf kimliklerinin belgenin ayırt edilmesinde temel unsurlar olduğunu belirtir. Mevcut durumda, iki kaydın fatura numaraları birebir aynı olmasa da yazım benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir. Bu kayıtların aynı belgenin iki kez aktarılıp aktarılmadığı, asıl fatura veya e-fatura kimliği (ETTN) ile doğrulanmalıdır.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          },
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; aynı sipariş numarası (O944-000002) altında yer alan ve benzer numaralara sahip bu iki kaydın, mevzuatta belirtilen fatura kimlik bilgilerinin doğruluğu çerçevesinde incelenmesi gerekir. Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bu kayıtların farklı teslimatlara ait gerçek belgeler mi yoksa mükerrer kayıtlar mı olduğu netleştirilmelidir.",
+            "fact_ids": [
+              "D5",
+              "D6"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "buyer_called_supplier",
+          "where": "case_summary",
+          "id": "HASTANE-944",
+          "word": "tedarikçi",
+          "message": "HASTANE-944 kayıtlarda alıcı idare; metinde “tedarikçi” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00002",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Tedarikçi TED-0011 tarafından HASTANE-944 idaresine düzenlenen iki farklı fatura kaydı (I1 ve I2) incelenmiştir. Her iki kaydın tutarı 74262.40 TRY olarak aynıdır ve fatura numaraları (2025/01402 ve 01402) birbirine çok yakın/benzerdir. Kayıtların tarihleri arasında 6 gün fark bulunmaktadır ve her iki kayıt da O944-000011 numaralı ortak sipariş kaydı ile ilişkilendirilmiştir. Bu veriler, aynı belgenin sisteme iki kez kaydedilmiş olma olasılığını ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura tarihi, seri-sıra numarası ve taraf kimliklerinin aynı belgeyi ayırt etmeye yaradığı belirtilmektedir. Mevcut durumda, iki kaydın numaraları birebir aynı olmasa da yazım benzerliği, tutar ve tarih yakınlığı bir modelin olasılık tahminidir. Aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenmelidir.",
+            "fact_ids": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "buyer_called_supplier",
+          "where": "case_summary",
+          "id": "HASTANE-944",
+          "word": "tedarikçi",
+          "message": "HASTANE-944 kayıtlarda alıcı idare; metinde “tedarikçi” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00003",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "rejected",
+      "failure_code": "prose_text",
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00004",
+      "group": "duplicate_invoice:near_duplicate_model",
+      "status": "rejected",
+      "failure_code": "prose_text",
+      "seconds": 4.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00006",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0032) tarafından idareye (HASTANE-944) düzenlenen 'T-004204' numaralı fatura için iki farklı ERP kaydı (I944-000431 ve I944-002285) tespit edilmiştir. Bu kayıtlar aynı fatura numarasını ve taraf kimliklerini taşımakta olup, aynı belge kimliğine bağlı birden çok ERP kaydı oluşturmaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; faturada bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların aynı belgeyi ayırt etmeye yarayan temel nitelikler olduğunu belirtir. Mevcut durumda aynı fatura numarasının ERP içinde birden çok bulunması, bu maddenin ihlal edildiğini tek başına kanıtlamaz; zira bu durum aynı belgenin sisteme iki kez aktarılmasından kaynaklanıyor olabilir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00014",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, aynı tedarikçi (TED-0028) tarafından idareye (HASTANE-944) düzenlenen 'L-001225' numaralı fatura için iki farklı ERP kaydı (I944-000360 ve I944-002267) tespit edilmiştir. Bu kayıtlar, aynı fatura numarasına sahip ancak farklı tutarlarda (3.526.243,18 TRY ve 3.878.867,50 TRY) iki adet girişin mevcut olduğunu göstermektedir.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde yer alması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğunu belirler. Mevcut durumda, aynı fatura numarasının iki farklı kayıtla eşleşmesi, bu hüküm kapsamında fatura kimliğinin teknik olarak tanımlanabildiğini ancak bu durumun tek başına bir mevzuat ihlali veya mükerrer ödeme kanıtı oluşturmadığını gösterir; asıl belgelerle kayıtların doğruluğu incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00023",
+      "group": "duplicate_invoice:exact_number",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-213-230"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, HASTANE-944 idareli ve TED-0075 tedarikçili işlemlerde, EVN2025000003959 fatura numarasına ve 7569.04 TRY tutarına sahip iki farklı ERP kaydı (I1 ve I2) tespit edilmiştir. Aynı fatura numarası ve taraf kimlikleri taşıyan bu mükerrer kayıtlar, aynı belgenin sisteme iki kez aktarılmış olma ihtimalini ortaya koymaktadır.",
+        "connections": [
+          {
+            "explanation": "Bu hüküm yalnız fatura kimliği için bağlam sağlar; fatura üzerinde bulunması gereken seri, sıra numarası ve taraf kimlikleri gibi unsurların doğruluğunu düzenler. Mevcut durumda, aynı fatura kimliğine sahip iki farklı ERP kaydının bulunması, bu kimlik bilgilerinin sisteme nasıl işlendiğinin ve asıl belgenin sisteme kaç kez aktarıldığının incelenmesini gerektirmektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-213-230"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0075",
+          "word": "idare",
+          "message": "TED-0075 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00026",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.5,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Ayrı banka referanslı birden çok ödemenin toplamı (109905.24 TRY), bağlı faturanın toplam tutarını (54952.62 TRY) aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ödenen tutarın belirlenen miktarı aşması m.71/2(a) kapsamında değerlendirilebilir; ancak avans, mahsup veya diğer yükümlülüklere dağıtım gibi alternatiflerin doğrulanması ve m.71/1 kapsamındaki kusur, hukuka aykırılık ve nedensellik gibi unsurların incelenmesi gerekmektedir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için ödeme emri belgesinin düzenlenmesi ve tutarın hak sahibine ödenmesi süreci, fatura tutarı ile banka ödemeleri arasındaki farkın kaynağını (avans, mahsup vb.) netleştirmek için incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00027",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Kayıtlarda, I944-000807 numaralı faturanın tutarı 1.695.330,29 TRY olarak görülürken, bu fatura ile ilişkilendirilen P944-000877 numaralı banka işlemi üzerinden yapılan ödemenin 16.953.302,90 TRY olduğu tespit edilmiştir. Tamamlanmış tek ödemenin tutarı, bağlı faturanın toplam tutarını aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığı ile banka ödemeleri arasındaki aşım m.71/2(a) ölçütüyle ilişkilidir; ancak aynı borcun gerçek banka hareketi, avans veya mahsup durumları doğrulanmalı ve m.71/1 kapsamındaki kusur, hukuka aykırılık, nedensellik ve kamu kaynağı kaybı koşulları ayrıca incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile banka işlemlerinin toplamı arasındaki fark, gider belgeleri ve hak sahibine ödeme zincirinin incelenmesini gerektirir; avans, mahsup veya diğer yükümlülüklere dağıtım gibi durumlar bu farkın nedenini açıklayabilir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00028",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "İlgili idare (HASTANE-944) tarafından tedarikçi (TED-0057) adına düzenlenen I944-000818 numaralı faturanın toplam tutarı 92434.84 TRY olarak kaydedilmiştir. Ancak, bu fatura numarasına bağlı olarak gerçekleştirilen iki ayrı banka işlemi (P944-000890 ve P944-002429) sonucunda yapılan toplam ödeme 184869.68 TRY olarak hesaplanmıştır. Yapılan ödemelerin toplamı, bağlı faturanın tutarını aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura karşılığında yapılan ödemelerin toplamının fatura tutarını aşması m.71/2(a) kapsamında iş, mal veya hizmet karşılığı olarak belirlenen tutardan fazla ödeme yapılması ölçütüyle ilişkilidir; ödemenin avans, mahsup veya diğer yükümlülüklere dağıtım olup olmadığı ve kamu kaynağı kaybı koşulları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile banka ödemeleri arasındaki farkın gider belgeleri, hak sahibi doğrulama ve ödeme emri zinciri üzerinden m.33 kapsamında giderin usulüne uygun gerçekleştirilip gerçekleştirilmediği kontrol edilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00029",
+      "group": "overpayment",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Tamamlanmış tek bir banka ödemesi (P944-002366), bağlı olduğu faturanın (I944-002217) toplam tutarını aşmaktadır. Fatura tutarı 2.716.763,93 TRY iken, gerçekleştirilen ödeme 27.167.639,30 TRY olarak kaydedilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tutarının fatura tutarını aşması m.71/2(a) kapsamında kamu zararı ölçütüyle ilişkilendirilebilir; ancak bu durumun avans, mahsup veya diğer yükümlülüklere dağıtım olup olmadığı ve m.71/1 kapsamındaki kusur, hukuka aykırılık ve nedensellik unsurları ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, fatura tutarı ile banka ödemesi arasındaki fark, giderin usulüne uygun alınıp alınmadığını ve ödeme emri belgesinin hak sahibine doğru şekilde ödenip ödenmediğini içeren gerçekleştirme belgelerinin incelenmesini gerektirir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00040",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.9,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "HASTANE-944 idareli kurumun, TED-0061 tedarikçisine 2025-03-02 tarihinde gerçekleştirdiği 129480.58 TRY tutarlı ödeme işlemi incelenmiştir. Yapılan gözlemde, ödeme tarihine kadar sistem üzerinde olumlu bir kabul kaydı bulunmadığı tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca bir giderin yapılabilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar teslim ve kabul dayanağının varlığı bu belgelerle ilişkilidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı kapsamında değerlendirilebilir; ancak ERP kabul kaydının eksikliği tek başına teslimin yapılmadığını kanıtlamaz ve avans veya özel ödeme usulü gibi alternatifler ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0061",
+          "word": "kurum",
+          "message": "TED-0061 kayıtlarda tedarikçi; metinde “kurum” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00041",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "2025-03-21 tarihinde HASTANE-944 idaresi tarafından TED-0132 tedarikçisine 66346.34 TRY tutarında bir ödeme gerçekleştirilmiştir. Yapılan incelemede, ödeme tarihine kadar olan süreçte tam olduğu bildirilen belgeler arasında olumlu bir kabul kaydı tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, ödeme tarihine kadar mal veya hizmetin fiilen alınmış olması m.71/2(b) kapsamında kamu zararı oluşup oluşmadığının belirlenmesi için kritik bir unsurdur; ancak ERP kayıtlarındaki eksiklik tek başına teslimin yapılmadığını kanıtlamaz ve fiili teslimin gerçekleşip gerçekleşmediği ayrıca doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, giderin gerçekleştirilmesi için iş, mal veya hizmetin usulüne uygun alındığının onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadarki teslim ve kabul dayanağının bu belgelerle uyumu incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0132",
+          "word": "idare",
+          "message": "TED-0132 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00042",
+      "group": "payment_before_acceptance",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 4.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00043",
+      "group": "payment_before_acceptance",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-5018-33",
+        "TR-5018-71"
+      ],
+      "output": {
+        "case_summary": "Sistem kayıtlarında, 2025-04-03 tarihli 1.701.755,99 TRY tutarlı fatura (I944-001143) karşılığında, 2025-04-13 tarihinde aynı tutarda bir ödeme (P944-001235) gerçekleştirildiği görülmektedir. Ancak, ödeme tarihine kadar olan süreçte, mal veya hizmetin teslim edildiğini teyit eden olumlu bir kabul kaydı sistemde tespit edilememiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.33 uyarınca bir giderin yapılabilmesi için işin veya malın alındığının görevlendirilmiş kişilerce onaylanması ve gerçekleştirme belgelerinin düzenlenmiş olması gerekir; ödeme tarihine kadar kabul kaydının bulunmaması bu belgelerin eksikliği veya usulsüzlüğü açısından incelenmelidir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-33"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 5018 sayılı Kanun m.71/2(b) uyarınca mal alınmadan ödeme yapılması kamu zararı teşkil eder; ancak ERP kaydındaki kabul belgesi eksikliği tek başına malın alınmadığını kanıtlamaz, fiili teslimat ve diğer belgelerle doğrulanmalıdır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-5018-71"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00057",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-944 idaresi tarafından IHT-01467 ihtiyaç kodu kapsamında, TED-0101 tedarikçisinden 2025-03-31 ile 2025-04-04 tarihleri arasında 4 adet doğrudan temin (22/d) alımı yapılmıştır. Bu alımların toplam tutarı 1.123.774,69 TRY olup, kurumun büyükşehir belediyesi mücavir alanı içindeki konumu nedeniyle uygulanan 800.366,00 TRY'lik standart 22/d parasal limitini aşmaktadır. Alımlar arasındaki gün farkı 4 gündür.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca, mal veya hizmet alımları eşik değerlerin altında kalmak amacıyla kısımlara bölünemez; bu bağlamda aynı ihtiyaç için kısa aralıklarla yapılan alımların bölünme amacı yönünden incelenmesi gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 14. maddesi uyarınca, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekir ve limitlerin altında kalacak şekilde adet veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00058",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-944 idaresi tarafından IHT-01468 ihtiyacı için 2025-04-01 ile 2025-04-07 tarihleri arasında TED-0099 tedarikçisinden 4 adet doğrudan temin (22/d) alımı yapılmıştır. Bu alımların toplam tutarı 1.194.715,44 TRY olup, ilgili dönem ve idare sınıfı için belirlenen 800.366,00 TRY tutarındaki standart 22/d limiti aşılmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca alımların eşik değerlerin altında kalmak amacıyla kısımlara bölünmesi yasaktır; ancak bu durumun ihlal edildiği iddiası için alımların aynı ihtiyaca yönelik olduğu ve bölünme amacının somut olarak kanıtlanması gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, parasal limitlerin aşılacağının tespit edilmesi halinde ihtiyacın ihale yoluyla temin edilmesi gerekir; mevcut alımların toplamı 1.194.715,44 TRY ile belirlenen limiti aşmaktadır.",
+            "fact_ids": [
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00059",
+      "group": "split_purchase",
+      "status": "rejected",
+      "failure_code": "prose_number",
+      "seconds": 5.0,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": null,
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00060",
+      "group": "split_purchase",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 5.3,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-4734-5",
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "HASTANE-944 idaresi tarafından IHT-01464 ihtiyaç kodu kapsamında, aynı tedarikçiden (TED-0105) 2025-06-23 ile 2025-06-30 tarihleri arasında 4 adet doğrudan temin (22/d) alımı yapılmıştır. Bu alımların toplam tutarı 1.052.299,05 TRY olarak hesaplanmıştır. Yapılan alımlar arasındaki süre 7 gündür ve toplam tutar, idarenin bulunduğu bölge için geçerli olan 800.366,00 TRY'lik standart 22/d parasal limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, 4734 sayılı Kanun'un 5. maddesi uyarınca mal veya hizmet alımları, eşik değerlerin altında kalmak amacıyla kısımlara bölünemez; bu bağlamda aynı ihtiyaç için kısa aralıklarla yapılan alımların bölünme amacı yönünden incelenmesi gerekir.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "source_ids": [
+              "TR-4734-5"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ'in 14. maddesi uyarınca, ihale usulüyle temin edilmesi gereken ihtiyaçlar, parasal limitlerin altında kalacak şekilde adet, kısım veya gruplara bölünerek temin edilemez.",
+            "fact_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00077",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 3.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "O944-001732 numaralı kayıt kapsamında, HASTANE-944 idaresi tarafından 2025-02-14 tarihinde TED-0039 tedarikçisinden gerçekleştirilen alımın KDV hariç tutarı 921406.65 TRY olarak bildirilmiştir. Bu tutar, işlem tarihindeki idare sınıfına uygulanan 800366.00 TRY tutarındaki standart 22/d parasal limitini aşmaktadır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 921406.65 TRY tutarın 800366.00 TRY olan standart 22/d limitini aşması durumunda, ihtiyacın Kanun hükümlerine göre ihale yoluyla temin edilmesi gerekebilir; alım/fiyat araştırması belgeleri ve idarenin özel limit durumları incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14",
+              "TR-LIMIT-22D"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00078",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.1,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "O944-001733 numaralı kayıt kapsamında, HASTANE-944 idaresi tarafından 2025-03-11 tarihinde gerçekleştirilen doğrudan temin işlemi için bildirilen KDV hariç alım tutarı 945.301,10 TRY olarak tespit edilmiştir. İşlem tarihindeki mevzuat uyarınca bu idare sınıfı için uygulanan standart 22/d parasal limiti ise 800.366,00 TRY olarak hesaplanmıştır.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 945.301,10 TRY tutarındaki alım, TR-LIMIT-22D kaynağında belirtilen 800.366,00 TRY'lik standart 22/d parasal limitini aşmaktadır; bu durumun ihale usulü gerektiren bir durum olup olmadığı veya özel limit/istisna belgelerinin varlığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının parasal limiti aşması durumunda TR-DT-14 kapsamında ihtiyacın ihale yoluyla temin edilmesi veya alımın parçalara bölünerek limit altında kalacak şekilde yapılmaması gerekliliği, idarenin tabi olduğu limitin doğru tespiti ve fiyat araştırması sonuçlarıyla ilişkilidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00079",
+      "group": "limit_22d",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 4.2,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-14",
+        "TR-LIMIT-22D"
+      ],
+      "output": {
+        "case_summary": "O944-001731 numaralı kayıt kapsamında, HASTANE-944 idaresi tarafından 2025-11-14 tarihinde TED-0034 tedarikçisinden gerçekleştirilen alımda, KDV hariç bildirilen tutar 1.432.063,18 TRY olarak kaydedilmiştir. İşlem tarihindeki standart 22/d parasal limiti ise 800.366,00 TRY olarak tespit edilmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, bildirilen 1.432.063,18 TRY tutarındaki alım, TR-LIMIT-22D kaynağında belirtilen 800.366,00 TRY olan standart 22/d parasal limitini aşmaktadır; bu durumun ihale usulü gerektiren bir durum olup olmadığı veya özel limit/istisna belgelerinin varlığı incelenmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-LIMIT-22D"
+            ]
+          },
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, alım tutarının parasal limiti aşması durumunda TR-DT-14 kapsamında ihtiyacın ihale yoluyla temin edilmesi veya alımın parçalara bölünerek limit altında kalacak şekilde yapılmaması gerekliliği, idarenin tabi olduğu limit ve alım yapılan idare kriterleri çerçevesinde değerlendirilmelidir.",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "source_ids": [
+              "TR-DT-14"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": []
+    },
+    {
+      "seed": 944,
+      "alert": "E00080",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.6,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-09 tarihinde HASTANE-944 idaresi tarafından TED-0135 tedarikçisinden gerçekleştirilen 13587.36 TRY tutarlı doğrudan temin (direct_22d) işlemi, sistem üzerinde 'procurement_documents_complete: true' olarak işaretlenmiş olmasına rağmen, onay belgesi ve piyasa fiyat araştırması dayanak belgeleri için herhangi bir referans içermemektedir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesi düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; ancak mevcut kayıtta bu belgelerin referansları eksiktir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1",
+          "Q2"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0135",
+          "word": "idare",
+          "message": "TED-0135 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00081",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.4,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-11 tarihinde HASTANE-944 idaresi tarafından TED-0106 tedarikçisinden gerçekleştirilen 6695.13 TRY tutarlı doğrudan temin alımında, dosya tam olarak bildirildiği halde piyasa fiyat araştırması ve dayanak belgelerine ilişkin referanslar eksiktir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesinin düzenlenmesi, harcama yetkilisi tarafından piyasa fiyat araştırması yapılması ve bu araştırmaya ilişkin belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; ancak mevcut kayıtta bu belgelerin referansı bulunmamaktadır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0106",
+          "word": "idare",
+          "message": "TED-0106 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00082",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.8,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-01-12 tarihinde HASTANE-944 idaresi tarafından TED-0135 tedarikçisinden gerçekleştirilen 15.734,40 TRY tutarlı doğrudan temin alımında, sistem üzerinde 'procurement_documents_complete' alanı 'true' olarak işaretlenmiş olmasına rağmen, piyasa fiyat araştırması ve dayanak belgelerine ilişkin referanslar eksik olarak gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesinin düzenlenmesi, harcama yetkilisi tarafından görevlendirilen kişilerce piyasa fiyat araştırması yapılması ve bu araştırmaya ilişkin belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; somut olayda 'procurement_documents_complete' beyanına rağmen bu belgelerin referanslarının bulunmaması, mevzuatın öngördüğü zorunlu belgelerin varlığının doğrulanması gerekliliğini ortaya koymaktadır.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0135",
+          "word": "idare",
+          "message": "TED-0135 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    },
+    {
+      "seed": 944,
+      "alert": "E00087",
+      "group": "missing_documents",
+      "status": "llm_draft",
+      "failure_code": null,
+      "seconds": 2.7,
+      "model": "gemma4:12b-it-q4_K_M",
+      "sources": [
+        "TR-DT-4"
+      ],
+      "output": {
+        "case_summary": "2025-02-17 tarihinde HASTANE-944 idaresi tarafından TED-0104 tedarikçisinden gerçekleştirilen 37.559,83 TRY tutarlı doğrudan temin (direct_22d) işlemi kayıt altına alınmıştır. Kayıtlarda alım dosyasının tam olduğu (procurement_documents_complete: true) beyan edilmesine rağmen, piyasa fiyat araştırması ve dayanak belgelerine ilişkin referanslar eksik olarak gözlemlenmiştir.",
+        "connections": [
+          {
+            "explanation": "Hükmün bütün koşulları asıl belgelerle doğrulanırsa, Tebliğ m.4/2 uyarınca alımlar için onay belgesinin düzenlenmesi, harcama yetkilisi tarafından piyasa fiyat araştırması yapılması ve bu araştırmaya ilişkin belgelerin dayanaklarıyla birlikte onay belgesine eklenmesi zorunludur; gözlemlenen eksik referans bu zorunluluğun karşılanıp karşılanmadığının incelenmesi gerektiğini göstermektedir.",
+            "fact_ids": [
+              "F1"
+            ],
+            "source_ids": [
+              "TR-DT-4"
+            ]
+          }
+        ],
+        "question_ids": [
+          "Q1"
+        ]
+      },
+      "lint": [
+        {
+          "code": "supplier_called_buyer",
+          "where": "case_summary",
+          "id": "TED-0104",
+          "word": "idare",
+          "message": "TED-0104 kayıtlarda tedarikçi; metinde “idare” olarak anılmış."
+        }
+      ]
+    }
+  ],
+  "lint": {
+    "drafts_with_warnings": 38,
+    "codes": {
+      "supplier_called_buyer": 31,
+      "buyer_called_supplier": 7
+    }
+  }
+}

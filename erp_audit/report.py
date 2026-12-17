@@ -10,13 +10,14 @@ import secrets
 import time
 from html import escape
 
-from .procedure import ALL_TYPES as TYPES
+from .detect import TYPES
 from .service import TRIAGE_LABELS, NotReady, _decisions, alert_key, detail
 
 MAX_ALERTS = 300
 STATUSES = ('open', 'reviewed', 'false_alarm', 'escalated')
 RECORD_FIELDS = {
-    'orders': (('need_id', 'İhtiyaç'), ('method', 'Yöntem'), ('limit_location', 'Limit yeri')),
+    'orders': (('need_id', 'İhtiyaç'), ('method', 'Yöntem'), ('limit_location', 'Limit yeri'),
+               ('approval_date', 'Onay tarihi'), ('market_research_date', 'Fiyat araştırması tarihi')),
     'invoices': (('invoice_no', 'Belge no'), ('order_id', 'Sipariş'), ('status', 'Durum')),
     'payments': (('invoice_id', 'Fatura'), ('bank_reference', 'Banka işlem no'), ('kind', 'Tür'), ('status', 'Durum')),
     'receipts': (('order_id', 'Sipariş'), ('accepted', 'Kabul')),

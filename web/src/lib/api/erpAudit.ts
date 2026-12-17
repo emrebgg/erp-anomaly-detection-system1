@@ -10,7 +10,7 @@ export type AuditType =
   | 'split_purchase'
   | 'limit_22d'
   | 'missing_documents'
-  | 'approval_sequence'
+  | 'research_before_approval'
 
 export interface Rates {
   tp: number
@@ -76,6 +76,7 @@ export interface AuditRun {
   currencies?: string[]
   confirmed_by?: { engine: number; model: number }
   held?: Record<string, number>
+  held_by_type?: Partial<Record<AuditType, number>>
   score?: { per_type: Record<AuditType, Rates>; overall: Rates }
   triage?: { enabled: boolean; counts: Record<'open' | TriageStatus, number> }
   signals?: ReviewSignals | null
@@ -140,6 +141,7 @@ export interface Explanation {
   packet_sha256: string
   text_audit?: { version: string; warnings: TextWarning[] } | null
   lint?: LintWarning[]
+  prompt?: string
 }
 
 export interface TextWarning {
@@ -227,6 +229,8 @@ export interface Benchmark {
     lint?: { drafts_with_warnings: number; codes: Record<string, number> } | null
   } | null
   llm_runs?: NonNullable<Benchmark['llm']>[]
+  prompt_comparison?: PromptComparison | null
+  prompt_comparisons?: PromptComparison[]
 }
 
 const key = {
@@ -326,4 +330,11 @@ export function useTriageImport() {
       if (apply) client.invalidateQueries({ queryKey: ['erp-audit'] })
     },
   })
+}
+
+export interface PromptComparison {
+  runs: { prompt: string; seeds: number[]; attempts: number; accepted: number; role_warnings: number; other_warnings: number }[]
+  criteria_met: boolean
+  protocol: string
+  lint_rule: 'window' | 'fixed'
 }
