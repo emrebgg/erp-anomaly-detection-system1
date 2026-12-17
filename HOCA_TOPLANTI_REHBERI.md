@@ -10,9 +10,10 @@ Kenar çubuğunda **ERP denetimi** (`g e`). Ollama'da `gemma4:12b-it-q4_K_M` aç
 3. **Gerekçe üret (yerel model)** (~60 sn): taslak olgu (D1…) ve kaynak (VUK m.230) kimliklerine bağlı, koşullu dille; "Denetimden geçti" satırı. Pakette olmayan sayı/kaynak ya da kesin hüküm içeren taslak reddedilir ve nedeni yazılır.
    - Kabul edilen taslağa ek metin kontrolü: tedarikçiye "alıcı" denmesi gibi rol karışıklığı veya çekincesiz "kamu zararı oluşmuş" gibi ifade sarı uyarı olarak görünür.
    - **Denetçi kararı** düğmeleri (İncelendi / Yanlış alarm / Devredildi + not): karar bu bilgisayarda kalır, yeniden taramada geri gelir, CSV'ye yazılır. **Tedarikçi bazlı risk** tablosunda bir tedarikçiye tıklayınca liste ona süzülür.
+   - Listenin başındaki **Yazdır**: seçili uyarıların olgu, kayıt, tarihli mevzuat alıntısı, gerekçe ve karar içeren A4 raporu (PDF olarak kaydedilebilir).
 4. Sayfa sonu, önce **Önceden kayıtlı kör test** kartı: hiç görülmemiş 6 yeni defter, protokol koşudan önce git'e kaydedildi, tek koşu — **isabet %99,5, yakalama %97,0**. Altındaki geliştirme testi (901–906, kör değil): v3 isabet %99,1, yakalama %97,9 (ilk koşu %99,3 / %94,5 ve v2 %99,5 / %95,4 aynı kartta). Bölünmüş alım ve 22/d limiti artık %100 / %100. Karşılaştırma: yalnız birebir numara kuralı mükerrerlerin %28,3'ünü bulur, eşleştirici %94,1'ini; motorun ham bölünme sezgisinin isabeti %28,4, tarihli limit süzgeciyle %100. Kartın altında: 36 uyarıda yerel LLM gerekçesinin 35'i V3 denetiminden geçti.
 
-5. (İsteğe bağlı) Süzgeç çubuğunda tarih ve "en az risk tutarı" girin; altta **Tedarikçi bazlı risk** tablosundan bir tedarikçiye tıklayın. Seçili uyarıda *Yanlış alarm / İncelendi / Devredildi* işaretleyin (bu bilgisayarda kalır). Liste başındaki **Yazdır** süzgeçteki uyarılar için olgu, hüküm alıntısı ve gerekçeli raporu yeni sekmede açar (Ctrl+P ile PDF).
+5. (İsteğe bağlı) Listede tarih aralığı ve en az risk tutarı girin; **Yazdır** raporu bu süzgeçleri izler (Ctrl+P ile PDF).
 
 **"LLM yanlış bir şey yazarsa?"** V3 reddetmezse taslak ayrıca ek metin denetiminden geçer: tedarikçiyi "alıcı" diye anma, "mevzuata aykırı olduğu açıktır" gibi kesin hüküm, "20.000 gün" gibi sayı hatası sarı uyarı olarak gösterilir; taslak silinmez. Kayıtlı 35 taslakta 1 uyarı çıktı (rol karışıklığı).
 
