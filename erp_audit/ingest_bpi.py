@@ -1,0 +1,221 @@
+"""BPI Challenge 2019 (real SAP purchase-to-pay log, 4TU, CC BY 4.0) to ``erp_audit`` ledgers. Unlabelled.
+
+Input is the normalised log that ``python bpi2019.py`` already writes (``data/bpi2019/normalized/cases.parquet`` and
+``events.parquet``, publisher MD5 checked). The log has no labels, so nothing here measures precision: the run
+reports alert rates, example alerts and whether the scan completes on real data.
+
+Mapping (assumptions are written into every ledger under ``context.scope_reference`` and in the report):
+
+* **Order** = one purchase-order *item* (a BPI case). Buyer = ``Company``, supplier = ``Vendor``, date = first
+  "Create Purchase Order Item" (else the first event), amount = cumulative net worth (EUR) at that event,
+  need = the purchase document (items of one PO share it). "Delete Purchase Order Item" marks it cancelled.
+  The procurement method is unknown, so no 22/d rule can apply.
+* **Invoice** = each "Record Invoice Receipt" event; amount = cumulative net worth at that event. BPI has no
+  invoice numbers, so ``invoice_no`` is empty and the near-duplicate matcher (which needs a number) cannot run.
+  "Cancel Invoice Receipt" cancels the latest open invoice of the item.
+* **Receipt** = each "Record Goods Receipt" / "Record Service Entry Sheet" (accepted). "Cancel Goods Receipt"
+  removes the latest receipt of the item. Items without the Goods Receipt flag get no receipt requirement,
+  so they are left out of the payment-before-acceptance check by not exporting their payments as settlements.
+* **Payment** = each "Clear Invoice"; it settles the latest uncleared invoice of the item with that invoice's
+  amount (BPI records no paid amount). A second clearing of an already cleared invoice becomes a second payment.
+
+Context: ``country: foreign`` (the source is a Dutch multinational). Findings are still engine-confirmed, but no
+Turkish law packet is built and no model is called.
+
+    python -m erp_audit.ingest_bpi [--data data/bpi2019/normalized] [--company ...] [--start 2018-01-01] [--end 2018-12-31]
+                                   [--max-invoices 60000] [--write]
+"""
+import argparse
+from collections import Counter, defaultdict
+from datetime import date
+import json
+from pathlib import Path
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data/bpi2019/normalized'
+OUT = ROOT / 'docs/benchmarks/erp_audit_v1/bpi2019_unlabelled.json'
+CREATE = 'Create Purchase Order Item'
+DELETE = 'Delete Purchase Order Item'
+INVOICE = 'Record Invoice Receipt'
+CANCEL_INVOICE = 'Cancel Invoice Receipt'
+RECEIPTS = ('Record Goods Receipt', 'Record Service Entry Sheet')
+CANCEL_RECEIPT = 'Cancel Goods Receipt'
+CLEAR = 'Clear Invoice'
+ASSUMPTIONS = ('BPI 2019 (4TU, CC BY 4.0) gerçek SAP satın alma logu; etiket yok. Sipariş = sipariş kalemi; fatura = '
+               '"Record Invoice Receipt"; kabul = mal/hizmet girişi; ödeme = "Clear Invoice", fatura tutarıyla. '
+               'Fatura numarası ve ödeme tutarı kaynakta yok.')
+
+
+def _id(text):
+    """Identifier-safe form of a BPI key (keeps letters, digits, '-', '_', '.', ':')."""
+    out = ''.join(c if c.isalnum() or c in '-_.:' else '_' for c in str(text))
+    return out[:120] or 'UNKNOWN'
+
+
+def _money(value):
+    try:
+        v = round(float(value), 2)
+    except (TypeError, ValueError):
+        return None
+    return v if v > 0 else None
+
+
+def convert(cases, events, *, max_invoices=60000):
+    """Yield ledgers (dicts) of at most ``max_invoices`` invoices each, in purchase-document order.
+
+    ``cases`` and ``events`` are pandas frames in the ``procurement.ingest.normalize`` schema.
+    """
+    from .synth import context
+    info = cases.set_index('case_id').to_dict('index')
+    events = events.sort_values(['case_id', 'source_order'])
+    stats = Counter()
+    chunk, by_doc = _empty(), defaultdict(list)
+    for case_id, group in events.groupby('case_id', sort=False):
+        by_doc[info.get(case_id, {}).get('purchase_document', case_id)].append((case_id, group))
+    for doc in sorted(by_doc):
+        part = _empty()
+        for case_id, group in by_doc[doc]:
+            _case(part, case_id, info.get(case_id, {}), group, stats)
+        if chunk['invoices'] and len(chunk['invoices']) + len(part['invoices']) > max_invoices:
+            yield _finish(chunk, context), dict(stats)
+            chunk = _empty()
+        for t in ('orders', 'invoices', 'receipts', 'payments'):
+            chunk[t] += part[t]
+    if chunk['orders'] or chunk['invoices']:
+        yield _finish(chunk, context), dict(stats)
+
+
+def _empty():
+    return {'orders': [], 'invoices': [], 'receipts': [], 'payments': []}
+
+
+def _finish(chunk, context):
+    dates = [r['date'] for t in ('orders', 'invoices', 'receipts', 'payments') for r in chunk[t]]
+    ctx = context('user_supplied')
+    ctx.update(country='foreign', institution_type='private_company', procurement_scope='unknown',
+               budget_scope='unknown', acceptance_scope='unknown', scope_reference=ASSUMPTIONS[:500],
+               acceptance_scope_reference='BPI: mal girişi gerektiren kalemlerde kabul kaydı aranır.',
+               audit_date=max(dates))
+    key = lambda r: (r['date'], r['id'])
+    return {'context': ctx, 'receipts_complete': True, 'payments_complete': True,
+            **{t: sorted(chunk[t], key=key) for t in ('orders', 'invoices', 'receipts', 'payments')}}
+
+
+def _case(part, case_id, case, group, stats):
+    cid = _id(case_id)
+    rows = list(group.itertuples(index=False))
+    create = next((r for r in rows if r.activity == CREATE), rows[0])
+    amount = _money(create.cumulative_net)
+    buyer, supplier = _id(case.get('company', 'UNKNOWN')), _id(case.get('vendor', 'UNKNOWN'))
+    if amount is None:
+        stats['skipped_items_no_amount'] += 1
+        return
+    order = {'id': f'O:{cid}', 'buyer_id': buyer, 'supplier_id': supplier, 'date': _day(create.timestamp),
+             'amount': amount, 'currency': 'EUR', 'need_id': _id(case.get('purchase_document', cid)),
+             'method': 'unknown', 'status': 'active'}
+    part['orders'].append(order)
+    stats['orders'] += 1
+    gr_required = bool(case.get('goods_receipt_required', True))
+    invoices, receipts, cleared = [], [], set()
+    for n, r in enumerate(rows):
+        day = _day(r.timestamp)
+        if r.activity == DELETE:
+            order['status'] = 'cancelled'
+        elif r.activity == INVOICE:
+            value = _money(r.cumulative_net) or amount
+            inv = {'id': f'I:{cid}:{n}', 'buyer_id': buyer, 'supplier_id': supplier, 'date': day, 'amount': value,
+                   'currency': 'EUR', 'order_id': order['id'], 'status': 'issued'}
+            invoices.append(inv)
+        elif r.activity == CANCEL_INVOICE:
+            live = [i for i in invoices if i['status'] == 'issued' and i['id'] not in cleared]
+            if live:
+                live[-1]['status'] = 'cancelled'
+                stats['cancelled_invoices'] += 1
+        elif r.activity in RECEIPTS:
+            receipts.append({'id': f'R:{cid}:{n}', 'order_id': order['id'], 'date': day, 'accepted': True})
+        elif r.activity == CANCEL_RECEIPT and receipts:
+            receipts.pop()
+            stats['cancelled_receipts'] += 1
+        elif r.activity == CLEAR:
+            issued = [i for i in invoices if i['status'] == 'issued']
+            if not issued:
+                stats['clearings_without_invoice'] += 1
+                continue
+            target = next((i for i in reversed(issued) if i['id'] not in cleared), issued[-1])
+            if target['id'] in cleared:
+                stats['repeat_clearings'] += 1
+            cleared.add(target['id'])
+            part['payments'].append({'id': f'P:{cid}:{n}', 'invoice_id': target['id'], 'date': day,
+                                     'amount': target['amount'], 'currency': 'EUR', 'bank_reference': f'BPI:{cid}:{n}',
+                                     'status': 'completed', 'kind': 'settlement' if gr_required else 'unknown'})
+    part['invoices'] += invoices
+    part['receipts'] += receipts
+    stats['invoices'] += len(invoices)
+
+
+def _day(ts):
+    return (ts.date() if hasattr(ts, 'date') else date.fromisoformat(str(ts)[:10])).isoformat()
+
+
+def load(data=DATA, company=None, start=None, end=None):
+    import pandas as pd
+    cases = pd.read_parquet(Path(data) / 'cases.parquet')
+    events = pd.read_parquet(Path(data) / 'events.parquet')
+    if company:
+        cases = cases[cases.company == company]
+        events = events[events.case_id.isin(set(cases.case_id))]
+    if start or end:
+        first = events.groupby('case_id').timestamp.min()
+        keep = first[(first >= pd.Timestamp(start or '1900-01-01', tz='UTC')) &
+                     (first <= pd.Timestamp(end or '2100-01-01', tz='UTC') + pd.Timedelta(days=1))].index
+        cases, events = cases[cases.case_id.isin(keep)], events[events.case_id.isin(set(keep))]
+    return cases, events
+
+
+def run(cases, events, *, max_invoices=60000, examples=3, max_ledgers=None):
+    """Scan each ledger chunk; unlabelled report with alert rates and examples."""
+    from .detect import TYPES, Matcher, scan
+    from .legal_supplement import SupplementedCorpus
+    from .service import parse_ledger
+    matcher, corpus = Matcher(), SupplementedCorpus()
+    rows, stats = [], {}
+    for n, (ledger, stats) in enumerate(convert(cases, events, max_invoices=max_invoices)):
+        if max_ledgers is not None and n >= max_ledgers:
+            break
+        parse_ledger(json.dumps(ledger).encode())  # the same validation an upload gets
+        started = time.time()
+        result = scan(ledger, matcher, corpus)
+        by = Counter(a['type'] for a in result['alerts'])
+        rows.append({'ledger': n + 1, **{t: len(ledger[t]) for t in ('orders', 'invoices', 'receipts', 'payments')},
+                     'seconds': round(time.time() - started, 2), 'candidates': result['candidates'],
+                     'alerts': len(result['alerts']), 'by_type': {k: by.get(k, 0) for k in TYPES},
+                     'alerts_per_1000_invoices': round(1000 * len(result['alerts']) / max(1, len(ledger['invoices'])), 2),
+                     'legal_ready_alerts': sum(bool(a['engine'].get('legal_ready')) for a in result['alerts']),
+                     'examples': [{k: a[k] for k in ('id', 'type', 'date', 'supplier_id', 'risk_amount', 'currency',
+                                                     'invoices', 'orders', 'payment')}
+                                  for t in TYPES for a in [x for x in result['alerts'] if x['type'] == t][:examples]]})
+    return {'version': 'erp_audit_bpi_v1', 'dataset': 'BPI Challenge 2019 (4TU.ResearchData, CC BY 4.0)',
+            'labelled': False, 'precision_claim': False, 'assumptions': ASSUMPTIONS, 'conversion': stats,
+            'note': 'Etiket yok: isabet/yakalama ölçülmez. Fatura numarası olmadığı için mükerrer eşleştirici çalışmaz; '
+                    'kural adayları motorla teyit edilir; yabancı veri olduğundan Türk mevzuatı paketi kurulmaz.',
+            'ledgers': rows}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--data', default=str(DATA))
+    parser.add_argument('--company')
+    parser.add_argument('--start')
+    parser.add_argument('--end')
+    parser.add_argument('--max-invoices', type=int, default=60000)
+    parser.add_argument('--max-ledgers', type=int)
+    parser.add_argument('--write', action='store_true')
+    args = parser.parse_args()
+    report = run(*load(args.data, args.company, args.start, args.end), max_invoices=args.max_invoices,
+                 max_ledgers=args.max_ledgers)
+    print(json.dumps({k: v for k, v in report.items() if k != 'ledgers'}, ensure_ascii=False, indent=1))
+    for row in report['ledgers']:
+        print(json.dumps({k: v for k, v in row.items() if k != 'examples'}, ensure_ascii=False))
+    if args.write:
+        OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

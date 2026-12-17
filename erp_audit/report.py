@@ -48,6 +48,7 @@ th { font-weight: 600; color: #5b5750; font-size: 8.5pt; }
 td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 blockquote { margin: 1mm 0; padding: 1mm 3mm; border-left: 2px solid #b89a4e; font-size: 9.5pt; }
 .alert { border-top: 2px solid #1c1b19; padding-top: 3mm; margin-top: 6mm; break-inside: avoid-page; }
+.signals { border-top: 2px solid #1c1b19; padding-top: 3mm; margin-top: 6mm; }
 .tag { display: inline-block; border: 1px solid #c9c2b2; border-radius: 9px; padding: 0 2mm; font-size: 8.5pt; margin-right: 1mm; }
 .toolbar { position: sticky; top: 0; background: #fff; padding: 2mm 0; border-bottom: 1px solid #e6e1d6; margin-bottom: 3mm; }
 .toolbar button { font: inherit; padding: 1.5mm 4mm; cursor: pointer; }
@@ -135,6 +136,11 @@ def _alert_section(d, alert):
         if ex.get('lint'):
             parts.append('<div class="box warn"><strong>Metin uyarısı:</strong><ul>'
                          + ''.join(f'<li>{_e(w["message"])}</li>' for w in ex['lint']) + '</ul></div>')
+        audit = (ex.get('text_audit') or {}).get('warnings') or []
+        if audit:
+            parts.append('<div class="box warn"><strong>Ek metin denetimi:</strong><ul>'
+                         + ''.join(f'<li>{_e(w["message"])} <span class="muted">“{_e(w["excerpt"])}”</span></li>' for w in audit)
+                         + '</ul></div>')
     else:
         parts.append(f'<p class="muted">Gerekçe üretilmedi{f" (son deneme: {_e(ex.get("status"))})" if ex else ""}.</p>')
     finding = d['finding']
@@ -201,9 +207,31 @@ def report_html(manager, run, types=None, statuses=None, supplier=None, date_fro
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>ERP denetim raporu · {_e(run.id)}</title><style nonce="{nonce}">{CSS}</style></head><body>'
             '<div class="toolbar"><button type="button" id="print">Yazdır / PDF olarak kaydet</button></div>'
-            + head + ''.join(sections)
+            + head + ''.join(sections) + _signals_html(snap['result'].get('signals'))
             + f'<script nonce="{nonce}">document.getElementById("print").addEventListener("click",()=>window.print());</script>'
             '</body></html>')
     csp = (f"default-src 'none'; style-src 'nonce-{nonce}'; script-src 'nonce-{nonce}'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'")
     return page, csp
+
+
+def _signals_html(block):
+    """Review signals (not alerts) as one table; they never reach the local model."""
+    rows = (block or {}).get('signals') or []
+    if not rows:
+        return ''
+    out = [f'<section class="signals"><h2>İnceleme işaretleri ({len(rows)})</h2>'
+           '<p class="muted">Uyarı değildir ve yerel modele gönderilmez. Siparişten önce tarihli fatura için kural motorunda '
+           'kontrol ve korpusta hüküm eşlemesi yoktur; diğer türlerde motor eksik belgeyi yazar, hüküm vermez. '
+           'Süzgeçler bu tabloya uygulanmaz.</p><table>'
+           '<tr><th>İşaret</th><th>Tür</th><th>Tarih</th><th>Tedarikçi</th><th>Tutar</th><th>Kayıtlar</th><th>Motor</th></tr>']
+    for s in rows[:MAX_ALERTS]:
+        engine = s['engine']
+        missing = (engine.get('missing_information') or [''])[0]
+        out.append(f'<tr><td>{_e(s["id"])}</td><td>{_e(s["title"])}</td><td>{_e(s["date"])}</td><td>{_e(s["supplier_id"])}</td>'
+                   f'<td class="n">{_e(money(s["amount"], s["currency"]))}</td>'
+                   f'<td>{_e(" ".join([*s["invoices"], *s["orders"], *s["payments"]]))}</td>'
+                   f'<td>{_e(engine.get("status"))}{"; " + _e(missing) if missing else ""}</td></tr>')
+    if len(rows) > MAX_ALERTS:
+        out.append(f'<tr><td colspan="7" class="muted">İlk {MAX_ALERTS} işaret gösterildi; tamamı işaret CSV dosyasında.</td></tr>')
+    return ''.join(out) + '</table></section>'

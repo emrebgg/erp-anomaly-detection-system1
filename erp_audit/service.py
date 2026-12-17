@@ -16,7 +16,9 @@ from payables_system2.protocol import digest
 from erp_audit.legal_supplement import SupplementedCorpus
 from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 
-from . import VERSION
+from . import VERSION, prose_audit
+from . import signals as review_signals
+from . import signals_supplier
 from procurement_legal.corpus import CorpusError
 
 from .prose_lint import lint, parties
@@ -26,11 +28,17 @@ from .duplicates import PairLimit
 from .synth import generate
 
 logger = logging.getLogger(__name__)
-MAX_BYTES = 24 * 1024 * 1024
+MAX_BYTES = 64 * 1024 * 1024  # a 60.000-invoice ledger is about 54 MB of JSON (docs: scale.json)
 MAX_LABELS = 20000
 MAX_ROWS = {'orders': 60000, 'invoices': 60000, 'receipts': 80000, 'payments': 80000}
 MODELS = {'orders': Order, 'invoices': Invoice, 'receipts': Receipt, 'payments': Payment}
 SAMPLE_SEEDS = (901, 902, 903, 904, 905, 906)
+# Already-used blind ledgers of the review-signal test, with the injected signal labels (demo only).
+SIGNAL_SEEDS = (921, 922, 923, 924, 925, 926)
+MAX_SIGNAL_LABELS = 2000
+SIGNAL_TYPES = {**review_signals.TYPES, **signals_supplier.TYPES}
+# Already-used blind ledgers of the supplier-signal test, with injected labels (demo only).
+SUPPLIER_SEEDS = (941, 942, 943, 944, 945, 946)
 KEEP = 4
 
 
@@ -41,7 +49,7 @@ class LedgerError(ValueError):
 def parse_ledger(raw):
     """Validate a ledger JSON upload with the same record schema as single cases."""
     if not raw or len(raw) > MAX_BYTES:
-        raise LedgerError('Dosya boş veya 24 MB sınırını aşıyor.')
+        raise LedgerError('Dosya boş veya 64 MB sınırını aşıyor.')
     try:
         value = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):
@@ -49,7 +57,7 @@ def parse_ledger(raw):
     if type(value) is not dict:
         raise LedgerError('Dosya bir JSON nesnesi olmalı: context, orders, invoices, receipts, payments.')
     unknown = set(value) - {'context', 'orders', 'invoices', 'receipts', 'payments', 'receipts_complete',
-                            'payments_complete', 'labels', 'version', 'seed', 'synthetic'}
+                            'payments_complete', 'labels', 'signal_labels', 'version', 'seed', 'synthetic'}
     if unknown:
         raise LedgerError('Tanınmayan alan: ' + ', '.join(sorted(unknown))[:200])
     try:
@@ -84,7 +92,33 @@ def parse_ledger(raw):
     labels = value.get('labels')
     if labels is not None:
         ledger['labels'] = _labels(labels, ledger)
+    if value.get('signal_labels') is not None:
+        ledger['signal_labels'] = _signal_labels(value['signal_labels'])
     return ledger
+
+
+def parse_any(raw):
+    """JSON or .xlsx upload, both through the same record validation."""
+    if raw and len(raw) <= MAX_BYTES:
+        from . import excel_ledger
+        if excel_ledger.is_xlsx(raw):
+            from procurement_legal.imports import ImportErrorDetail
+            try:
+                raw = excel_ledger.to_json(raw)
+            except ImportErrorDetail as exc:
+                raise LedgerError(str(exc)) from None
+            try:
+                return parse_ledger(raw)
+            except LedgerError as exc:
+                raise LedgerError('Excel: ' + str(exc)) from None
+    return parse_ledger(raw)
+
+
+def example_workbook(seed, empty=False):
+    """The sample ledger (or an empty template) as .xlsx; labels stay JSON-only."""
+    from . import excel_ledger
+    ledger = parse_ledger(json.dumps(sample(seed), ensure_ascii=False).encode('utf-8'))
+    return excel_ledger.write(ledger, empty=empty)
 
 
 LABEL_SHAPES = {'duplicate_pairs': (('first', 'invoices'), ('second', 'invoices')),
@@ -232,6 +266,15 @@ class Manager:
             result = scan(run.ledger, matcher, corpus, progress)
             if run.ledger.get('labels'):
                 result['score'] = score(run.ledger, result['alerts'])
+            # Review signals: a separate list, never alerts, never sent to the LLM (erp_audit/signals.py).
+            result['signals'] = review_signals.scan(run.ledger, corpus)
+            supplier = signals_supplier.scan(run.ledger, corpus)
+            labelled = run.ledger.get('signal_labels') or {}
+            if labelled:
+                result['signals']['score'] = review_signals.score(run.ledger, result['signals']['signals'])
+            scored = (signals_supplier.score(run.ledger, supplier['signals'])
+                      if any(labelled.get(t) for t in signals_supplier.TYPES) else None)
+            signals_supplier.merge(result['signals'], supplier, scored)
             with run.lock:
                 run.result = result
                 run.seconds = round(time.time() - run.started, 2)
@@ -255,9 +298,28 @@ class Manager:
 
 
 def sample(seed):
+    if seed in SUPPLIER_SEEDS:
+        from .synth_supplier import generate_with_supplier_signals
+        return generate_with_supplier_signals(seed)
+    if seed in SIGNAL_SEEDS:
+        from .synth_signals import generate_with_signals
+        return generate_with_signals(seed)
     if seed not in SAMPLE_SEEDS:
         raise LedgerError('Örnek defter yalnız kilitli test defterlerinden seçilebilir.')
     return generate(seed)
+
+
+def _signal_labels(value):
+    """Optional injected review-signal labels: known types, each a list of {unit: str, ...}."""
+    if type(value) is not dict or set(value) - set(SIGNAL_TYPES):
+        raise LedgerError('signal_labels alanı örnek defterdeki yapıda olmalı.')
+    out = {}
+    for key, rows in value.items():
+        if type(rows) is not list or len(rows) > MAX_SIGNAL_LABELS or any(
+                type(r) is not dict or type(r.get('unit')) is not str or not 0 < len(r['unit']) <= 120 for r in rows):
+            raise LedgerError(f'signal_labels.{key} en fazla {MAX_SIGNAL_LABELS} öğeli, unit alanlı liste olmalı.')
+        out[key] = [dict(r) for r in rows]
+    return out
 
 
 def _rates(row):
@@ -272,7 +334,7 @@ def status(run):
     snap = run.snapshot()
     body = {'id': run.id, 'state': snap['state'], 'progress': snap['progress'], 'error': snap['error'], 'source': run.source,
             'seconds': snap['seconds'], 'version': VERSION,
-            'ledger': {'context': ledger['context'], 'receipts_complete': ledger.get('receipts_complete', False),
+            'ledger': {'key': run.fingerprint, 'context': ledger['context'], 'receipts_complete': ledger.get('receipts_complete', False),
                        'payments_complete': ledger.get('payments_complete', False), 'labelled': bool(ledger.get('labels')),
                        **{t: len(ledger[t]) for t in MODELS}},
             'legal_validation': False, 'semantic_validation': False}
@@ -299,12 +361,23 @@ def status(run):
                                          'counts': _triage_counts(alerts, decisions)},
                 currency=single, currencies=currencies,
                 confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model')},
-                held=held, held_by_type=held_by_type, matcher=result['matcher'])
+                held=held, held_by_type=held_by_type, matcher=result['matcher'], signals=_signals(result.get('signals')))
     if result.get('score'):
         per = {k: _rates(v) for k, v in result['score'].items()}
         total = {m: sum(v[m] for v in result['score'].values()) for m in ('tp', 'fp', 'fn')}
         body['score'] = {'per_type': per, 'overall': _rates(total)}
     return body
+
+
+def _signals(block):
+    if not block:
+        return None
+    keep = ('id', 'type', 'title', 'date', 'supplier_id', 'amount', 'currency', 'invoices', 'orders', 'payments', 'detail')
+    rows = [{**{k: s[k] for k in keep}, 'engine': {k: s['engine'].get(k) for k in
+                                                   ('status', 'control', 'observation', 'missing_information', 'note')},
+             'sources': [r['source_id'] for r in s['engine'].get('sources', [])]} for s in block['signals']]
+    return {'version': block['version'], 'by_type': block['by_type'], 'items': rows, 'score': block.get('score'),
+            'types': SIGNAL_TYPES}
 
 
 def _decisions(run):
@@ -342,6 +415,7 @@ def _compact(alert, explanations, decisions=None):
             'legal_ready': alert['engine'].get('legal_ready', False),
             'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
             'explanation': explained['status'] if explained else None,
+            'text_warnings': len(((explained or {}).get('text_audit') or {}).get('warnings') or []),
             'lint': len(explained.get('lint') or []) if explained else 0,
             'triage': decision}
 
@@ -401,6 +475,12 @@ def explain(manager, run, alert, client_factory, prompt=None):
     # Warnings only: the V3 validator alone decides acceptance.
     suppliers, buyers, records = parties(result)
     keep['lint'] = lint(keep['output'], suppliers, buyers, records) if attempt['status'] == 'llm_draft' else []
+    # Supplementary surface checks after V3 acceptance: warnings only, the draft is kept as it is.
+    keep['text_audit'] = None
+    if attempt['status'] == 'llm_draft':
+        keep['text_audit'] = {'version': prose_audit.VERSION,
+                              'warnings': prose_audit.audit(attempt.get('output'),
+                                                            **prose_audit.evidence(run.ledger, alert, result=result))}
     with run.lock:
         run.explanations[alert['id']] = keep
     return keep
@@ -408,13 +488,36 @@ def explain(manager, run, alert, client_factory, prompt=None):
 
 REPORT_COLUMNS = ['Uyarı', 'Tür', 'Tarih', 'Tedarikçi', 'Risk tutarı', 'Para birimi', 'Teyit', 'Yöntem', 'Model olasılığı',
                   'Kayıtlar', 'Bulgu', 'Gözlem', 'Mevzuat kaynakları', 'Hukuki karar', 'LLM gerekçesi durumu', 'LLM gerekçesi',
-                  'Metin uyarıları', 'İnceleme durumu', 'İnceleme notu']
+                  'Metin uyarıları', 'Ek metin denetimi', 'İnceleme durumu', 'İnceleme notu']
 
 
 def _cell(value):
     """Neutralise spreadsheet formulas in exported text (CSV injection)."""
     text = '' if value is None else str(value)
     return "'" + text if text[:1] in ('=', '+', '-', '@', '\t', '\r') else text
+
+
+SIGNAL_COLUMNS = ['İşaret', 'Tür', 'Tarih', 'Tedarikçi', 'Tutar', 'Para birimi', 'Kayıtlar', 'Motor durumu',
+                  'Motorun bağladığı kaynak', 'Gerekli belge', 'Hukuki karar']
+
+
+def signals_csv(run):
+    """Review signals of a finished run as a semicolon CSV (UTF-8 with BOM)."""
+    snap = run.snapshot()
+    if snap['state'] != 'done':
+        raise NotReady('Tarama henüz tamamlanmadı veya başarısız oldu.')
+    buffer = io.StringIO()
+    buffer.write('\ufeff')
+    writer = csv.writer(buffer, delimiter=';', lineterminator='\r\n')
+    writer.writerow(SIGNAL_COLUMNS)
+    for s in (snap['result'].get('signals') or {}).get('signals', []):
+        engine = s['engine']
+        writer.writerow([_cell(v) for v in (
+            s['id'], SIGNAL_TYPES[s['type']], s['date'], s['supplier_id'], f"{s['amount']:.2f}".replace('.', ','),
+            s['currency'], ' '.join([*s['invoices'], *s['orders'], *s['payments']]), engine.get('status'),
+            ' '.join(r['source_id'] for r in engine.get('sources', [])), ' | '.join(engine.get('missing_information') or []),
+            'Belirlenmedi (inceleme işareti)')])
+    return buffer.getvalue()
 
 
 TRIAGE_LABELS = {'open': 'Açık', 'reviewed': 'İncelendi', 'false_alarm': 'Yanlış alarm', 'escalated': 'Devredildi'}
@@ -438,6 +541,10 @@ def report_csv(run):
             draft = explained['output']
             prose = ' '.join([draft.get('case_summary', ''), *(f"{c['explanation']} [{', '.join(c['source_ids'])}]"
                                                             for c in draft.get('connections', []))]).strip()
+        warnings = ((explained.get('text_audit') or {}).get('warnings')) or []
+        audit_text = ' | '.join(f"{w['code']}: {w['excerpt']}" for w in warnings) if prose else ''
+        if prose and not warnings:
+            audit_text = 'Uyarı yok (yüzey denetimi)'
         writer.writerow([_cell(v) for v in (
             a['id'], TYPES[a['type']], a['date'], a['supplier_id'], f"{a['risk_amount']:.2f}".replace('.', ','), a['currency'],
             'Kural motoru' if engine.get('confirmed_by') == 'engine' else 'Model adayı', a['method'],
@@ -446,7 +553,7 @@ def report_csv(run):
             engine.get('finding_title'), engine.get('observation'),
             ' '.join(r['source_id'] for r in engine.get('legal_references', [])),
             'Belirlenmedi (inceleme adayı)', explained.get('status') or 'üretilmedi', prose,
-            ' | '.join(w['message'] for w in explained.get('lint') or []),
+            ' | '.join(w['message'] for w in explained.get('lint') or []), audit_text,
             TRIAGE_LABELS[(decisions.get(alert_key(a)) or {}).get('status', 'open')],
             (decisions.get(alert_key(a)) or {}).get('note', ''))])
     return out.getvalue()

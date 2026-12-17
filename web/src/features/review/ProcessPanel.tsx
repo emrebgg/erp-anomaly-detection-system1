@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Switch, Tip } from '@/components/ui/overlay'
 import { findingStatus, learningStatus, processActivity } from '@/lib/labels'
 import { latestRag, rationaleText } from '@/lib/findings'
+import { PROSE_WARNING_TEXT, proseWarnings } from '@/lib/proseWarnings'
 import { fmt } from '@/lib/format'
 import { cn } from '@/lib/cn'
 import { LongTaskBar } from '@/features/shared/Findings'
@@ -245,6 +246,7 @@ export function ProcessPanel({ result, readOnly = false }: { result: AnalysisRes
                   const s = findingStatus[f.status]
                   const r = latestRag(result, f.id, true)
                   const txt = r?.status === 'llm_draft' ? rationaleText(r) : null
+                  const warnings = proseWarnings(txt)
                   const eventIds = new Set(f.event_ids)
                   const events = processesById.get(f.process_id)?.events.filter((event) => eventIds.has(event.id)) ?? []
                   const cited = new Set((r?.output?.connections ?? []).flatMap((connection: { source_ids?: string[] }) => connection.source_ids ?? []))
@@ -269,6 +271,17 @@ export function ProcessPanel({ result, readOnly = false }: { result: AnalysisRes
                       </div>
                       {busy?.key === `prag:${f.id}` && <div className="mt-3"><LongTaskBar startedAt={busy.at} label="Süreç bulgusu açıklanıyor…" onCancel={() => busy.ctrl.abort()} /></div>}
                       {txt && <p className="mt-3 whitespace-pre-wrap rounded-md bg-brass-soft/40 p-3 text-sm text-ink-2 [overflow-wrap:anywhere]">{txt}</p>}
+                      {warnings.length > 0 && (
+                        <Notice tone="warning" title="Ek metin denetimi uyarısı" className="mt-2">
+                          <ul className="list-disc space-y-1 pl-4">
+                            {warnings.map((w, i) => (
+                              <li key={i}>
+                                {PROSE_WARNING_TEXT[w.code]} <span className="text-muted">“{w.excerpt}”</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </Notice>
+                      )}
                       {txt && r?.packet?.reasoning_mode === 'evidence_only' && <p className="mt-2 text-xs text-muted">Yalnız süreç olguları açıklanır; hukuki dayanak eşleştirilmedi.</p>}
                       {r && !txt && <p className="mt-2 text-xs text-muted">Son deneme: {r.status === 'abstained' ? 'hukuki dayanak tamamlanmadı; olgusal açıklama' : r.status}</p>}
                       {!!events.length && (

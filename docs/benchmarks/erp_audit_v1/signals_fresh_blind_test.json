@@ -1,0 +1,235 @@
+{
+  "version": "erp_audit_signals_v1",
+  "seeds": [
+    921,
+    922,
+    923,
+    924,
+    925,
+    926
+  ],
+  "per_type": {
+    "invoice_before_order": {
+      "tp": 48,
+      "fp": 24,
+      "fn": 0,
+      "overlap_existing_labels": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0
+    },
+    "payment_without_order": {
+      "tp": 51,
+      "fp": 0,
+      "fn": 0,
+      "overlap_existing_labels": 25,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "shared_bank_reference": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "overlap_existing_labels": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "overall": {
+    "tp": 147,
+    "fp": 24,
+    "fn": 0,
+    "overlap_existing_labels": 25,
+    "precision": 0.8596491228070176,
+    "recall": 1.0
+  },
+  "engine_status": {
+    "invoice_before_order": {
+      "no_engine_control": 72
+    },
+    "payment_without_order": {
+      "insufficient_evidence": 76
+    },
+    "shared_bank_reference": {
+      "insufficient_evidence": 48
+    }
+  },
+  "ledgers": [
+    {
+      "seed": 921,
+      "invoices": 2192,
+      "payments": 2329,
+      "signals": 29,
+      "seconds": 0.1,
+      "per_type": {
+        "invoice_before_order": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        },
+        "payment_without_order": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 4
+        },
+        "shared_bank_reference": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        }
+      }
+    },
+    {
+      "seed": 922,
+      "invoices": 2319,
+      "payments": 2434,
+      "signals": 33,
+      "seconds": 0.09,
+      "per_type": {
+        "invoice_before_order": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        },
+        "payment_without_order": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 4
+        },
+        "shared_bank_reference": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        }
+      }
+    },
+    {
+      "seed": 923,
+      "invoices": 2239,
+      "payments": 2382,
+      "signals": 38,
+      "seconds": 0.1,
+      "per_type": {
+        "invoice_before_order": {
+          "tp": 8,
+          "fp": 7,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        },
+        "payment_without_order": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 5
+        },
+        "shared_bank_reference": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        }
+      }
+    },
+    {
+      "seed": 924,
+      "invoices": 2348,
+      "payments": 2489,
+      "signals": 32,
+      "seconds": 0.13,
+      "per_type": {
+        "invoice_before_order": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        },
+        "payment_without_order": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 4
+        },
+        "shared_bank_reference": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        }
+      }
+    },
+    {
+      "seed": 925,
+      "invoices": 2281,
+      "payments": 2450,
+      "signals": 33,
+      "seconds": 0.07,
+      "per_type": {
+        "invoice_before_order": {
+          "tp": 8,
+          "fp": 5,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        },
+        "payment_without_order": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 4
+        },
+        "shared_bank_reference": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        }
+      }
+    },
+    {
+      "seed": 926,
+      "invoices": 2351,
+      "payments": 2480,
+      "signals": 31,
+      "seconds": 0.07,
+      "per_type": {
+        "invoice_before_order": {
+          "tp": 8,
+          "fp": 3,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        },
+        "payment_without_order": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 4
+        },
+        "shared_bank_reference": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "overlap_existing_labels": 0
+        }
+      }
+    }
+  ],
+  "seconds": 1.51,
+  "code_sha256": {
+    "signals.py": "cde3c6a9e7f6ec92cb3f4294d257de1630fa5e771183ef6b50003ba22be250cd",
+    "synth_signals.py": "c1b624c6591e7f54e8d34c9af9bd6182cefbb456f7c812da2ad4eed67f340bbd",
+    "synth.py": "a1252343fb20e429358908e5a535dfb0f3eac57caa3f313e7021fbbcdb9e1e51",
+    "detect.py": "639dd440e069439df386d4d9e6de6484b3a9aa6dfb7fc3b963f7adbe8f487804",
+    "benchmark_signals.py": "c2c2f1e85cdfc7ca1342819bc9415f4e911d5fe6f8123fa681e45773b8493fd2"
+  },
+  "labels": "synth_signals.inject (developer-written, synthetic)",
+  "synthetic": true,
+  "legal_validation": false,
+  "semantic_validation": false,
+  "generated_at": "2026-12-16T18:16:20.369398+00:00",
+  "frozen_commit": "e4e2f5658c1ac512df4ca7dfe23b53f9793bcbde",
+  "protocol": "docs/benchmarks/erp_audit_v1/signals_blind_protocol.md"
+}

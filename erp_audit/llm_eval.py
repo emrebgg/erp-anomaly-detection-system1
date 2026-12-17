@@ -80,7 +80,9 @@ def main(seeds, per, out=OUT, prompt='v3'):
                        'failure_code': attempt.get('failure_code'), 'seconds': round(time.time() - started, 1),
                        'model': (attempt.get('model_identity') or {}).get('model'),
                        'sources': [r['source_id'] for r in alert['engine'].get('legal_references', [])],
-                       'output': attempt.get('output'), 'lint': attempt.get('lint', [])}
+                       'output': attempt.get('output'), 'lint': attempt.get('lint', []),
+                       # supplementary surface warnings on accepted drafts (erp_audit.prose_audit), never a rejection
+                       'text_warnings': [w['code'] for w in (attempt.get('text_audit') or {}).get('warnings', [])]}
                 rows.append(row)
                 print(json.dumps({k: row[k] for k in ('seed', 'alert', 'group', 'status', 'failure_code', 'seconds')}),
                       flush=True)
@@ -95,10 +97,13 @@ def _write(rows, seeds, per, out=OUT, prompt='v3'):
         g['attempts'] += 1
         if r['status'] == 'llm_draft':
             g['accepted'] += 1
+            if r.get('text_warnings'):
+                g['flagged_by_text_audit'] = g.get('flagged_by_text_audit', 0) + 1
         elif r['failure_code']:
             g['failures'][r['failure_code']] = g['failures'].get(r['failure_code'], 0) + 1
     report = {'seeds': seeds, 'per_group': per, 'selection': 'first alerts by id per type, fixed before generation',
-              'validator': 'procurement_rag.rationales_v3 (unchanged)', 'prompt': prompt, 'legal_validation': False,
+              'validator': 'procurement_rag.rationales_v3 (unchanged)', 'prompt': prompt,
+              'text_audit': 'erp_audit.prose_audit (warnings only)', 'legal_validation': False,
               'groups': groups, 'attempts': len(rows), 'accepted': sum(r['status'] == 'llm_draft' for r in rows),
               'types': list(TYPES), 'rows': rows,
               'lint': {'drafts_with_warnings': sum(bool(r.get('lint')) for r in rows if r['status'] == 'llm_draft'),

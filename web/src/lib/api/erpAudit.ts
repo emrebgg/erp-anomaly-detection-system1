@@ -36,6 +36,8 @@ export interface AuditAlert {
   legal_ready: boolean
   sources: string[]
   explanation: 'llm_draft' | 'rejected' | 'abstained' | 'provider_unavailable' | null
+  /** Supplementary text-audit warnings on an accepted draft (0 when none or no draft). */
+  text_warnings?: number
   lint: number
   triage: TriageEntry | null
 }
@@ -56,6 +58,8 @@ export interface AuditRun {
   seconds: number | null
   source: { kind: 'sample'; seed: number } | { kind: 'upload'; name: string }
   ledger: {
+    /** Content digest of the ledger; null while the scan is starting. */
+    key?: string | null
     context: Record<string, string>
     receipts_complete: boolean
     payments_complete: boolean
@@ -75,6 +79,37 @@ export interface AuditRun {
   held_by_type?: Partial<Record<AuditType, number>>
   score?: { per_type: Record<AuditType, Rates>; overall: Rates }
   triage?: { enabled: boolean; counts: Record<'open' | TriageStatus, number> }
+  signals?: ReviewSignals | null
+}
+
+export type SignalType =
+  | 'invoice_before_order'
+  | 'payment_without_order'
+  | 'shared_bank_reference'
+  | 'near_limit_cluster'
+  | 'supplier_concentration'
+  | 'ghost_supplier'
+export interface ReviewSignal {
+  id: string
+  type: SignalType
+  title: string
+  date: string
+  supplier_id: string
+  amount: number
+  currency: string
+  invoices: string[]
+  orders: string[]
+  payments: string[]
+  detail: Record<string, string | number | boolean | null | number[]>
+  engine: { status: string; control: string | null; observation: string | null; missing_information: string[] | null; note: string | null }
+  sources: string[]
+}
+export interface ReviewSignals {
+  version: string
+  by_type: Record<SignalType, number>
+  types: Record<SignalType, string>
+  items: ReviewSignal[]
+  score: Partial<Record<SignalType, { tp: number; fp: number; fn: number; overlap_existing_labels: number }>> | null
 }
 
 export interface LegalSource {
@@ -110,8 +145,16 @@ export interface Explanation {
   } | null
   raw_reply: string | null
   packet_sha256: string
+  text_audit?: { version: string; warnings: TextWarning[] } | null
   lint?: LintWarning[]
   prompt?: string
+}
+
+export interface TextWarning {
+  code: 'role' | 'verdict' | 'unhedged' | 'number' | 'citation'
+  field: string
+  excerpt: string
+  message: string
 }
 
 export interface LintWarning {
@@ -240,6 +283,7 @@ export function useStartAudit(onStarted: (run: AuditRun) => void) {
     },
   })
 }
+
 
 export const useAlertDetail = (rid: string | null, aid: string | null) =>
   useQuery({

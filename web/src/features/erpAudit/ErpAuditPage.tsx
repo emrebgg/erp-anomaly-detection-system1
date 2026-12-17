@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, Download, FileSearch, Play, Printer, Search, Sparkles, Upload, X } from 'lucide-react'
+import { AlertTriangle, BookOpen, Download, FileSearch, Play, Printer, Search, Sparkles, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, CardHeader, Disclaimer, Input, NativeSelect, Notice, SectionTitle, Skeleton, Stat, Textarea } from '@/components/ui/primitives'
 import { errorMessage } from '@/lib/api/client'
@@ -19,12 +19,19 @@ import {
   type AuditType,
   type Benchmark,
   type Rates,
+  type ReviewSignal,
+  type ReviewSignals,
+  type SignalType,
   type TriageStatus,
 } from '@/lib/api/erpAudit'
 import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
 
 const SEEDS = [901, 902, 903, 904, 905, 906]
+/** Used blind ledgers of the review-signal test, with injected signal labels (demo). */
+const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
+/** Used blind ledgers of the supplier-signal test (941–946), with injected labels (demo). */
+const SUPPLIER_SEEDS = [941, 942, 943, 944, 945, 946]
 const TYPES: AuditType[] = [
   'duplicate_invoice',
   'overpayment',
@@ -147,7 +154,11 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <input type="radio" name="erp-source" className="mt-1" checked={source === 'sample'} onChange={() => setSource('sample')} />
             <span>
               <span className="font-semibold text-ink">Örnek hastane defteri</span>
-              <span className="block text-muted">Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır.</span>
+              <span className="block text-muted">
+                Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır. "İşaretli" defterlere inceleme işareti türleri de
+                enjekte edilmiştir (921–926 kör testinin defterleri); "tedarikçi örüntüsü" örneklerinde limit altı yığılma, yoğunlaşma ve kabulsüz
+                ödeme alan tedarikçi vardır (941–946).
+              </span>
             </span>
           </label>
           {source === 'sample' && (
@@ -157,10 +168,17 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
                 value={String(seed)}
                 onChange={(v) => setSeed(Number(v))}
                 className="w-64"
-                options={SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string])}
+                options={[
+                  ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
+                  ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
+                  ...SUPPLIER_SEEDS.map((s, i) => [String(s), `Tedarikçi örüntüsü ${i + 1} · defter ${s}`] as [string, string]),
+                ]}
               />
               <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${seed}`}>
                 <Download className="size-3.5" aria-hidden /> Defteri indir (JSON)
+              </a>
+              <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.xlsx?seed=${seed}`}>
+                <Download className="size-3.5" aria-hidden /> Excel
               </a>
             </div>
           )}
@@ -169,14 +187,18 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <span>
               <span className="font-semibold text-ink">Kendi defterimi yükle</span>
               <span className="block text-muted">
-                JSON: context, orders, invoices, receipts, payments (örnek defterle aynı alanlar; en fazla 60.000 fatura, 24 MB).
+                Excel (.xlsx) veya JSON: Kullanim, Siparisler, Faturalar, Kabuller, Odemeler sayfaları (örnek defterle aynı
+                alanlar; en fazla 60.000 fatura, 64 MB).{' '}
+                <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.xlsx?seed=${SEEDS[0]}&empty=true`}>
+                  Boş Excel şablonu
+                </a>
               </span>
             </span>
           </label>
           {source === 'upload' && (
             <input
               type="file"
-              accept="application/json,.json"
+              accept="application/json,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx"
               aria-label="Defter dosyası"
               className="ml-6 text-sm file:mr-3 file:rounded-md file:border file:border-line file:bg-surface-2 file:px-3 file:py-1.5 file:text-sm"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
@@ -291,6 +313,12 @@ function AlertList({ alerts, selected, onSelect }: { alerts: AuditAlert[]; selec
                 </Badge>
               )}
               {a.explanation === 'llm_draft' && (a.lint > 0 ? <Badge tone="warning">Gerekçe · {a.lint} metin uyarısı</Badge> : <Badge tone="good">Gerekçe var</Badge>)}
+              {!!a.text_warnings && (
+                <Badge tone="warning" title="Ek metin denetimi uyarısı">
+                  <AlertTriangle className="size-3" aria-hidden /> {a.text_warnings}
+                  <span className="sr-only"> metin uyarısı</span>
+                </Badge>
+              )}
             </span>
             <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
               <span>{a.supplier_id}</span>
@@ -499,6 +527,21 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
             {e.prompt ? ` · istem ${PROMPT_LABEL[e.prompt] ?? e.prompt}` : ''}
             {e.lint ? ` · ek metin kontrolü (taraf rolleri, çekincesiz ağır ifade, kayıt numaraları): ${e.lint.length ? `${e.lint.length} uyarı` : 'temiz'}` : ''}
           </p>
+          {e.text_audit && e.text_audit.warnings.length > 0 && (
+            <Notice tone="warning" title="Ek metin denetimi: taslağı okurken dikkat">
+              <ul className="grid gap-1">
+                {e.text_audit.warnings.map((w, i) => (
+                  <li key={i}>
+                    {w.message} <span className="text-muted">“{w.excerpt}”</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1 text-xs text-muted">Taslak silinmedi; uyarılar yüzey sezgisidir, hukuki değerlendirme değildir.</p>
+            </Notice>
+          )}
+          {e.text_audit && e.text_audit.warnings.length === 0 && (
+            <p className="text-xs text-muted">Ek metin denetimi (taraf rolü, kesin hüküm, binlik ayraçlı sayı): uyarı yok. Bu, hukuki doğruluk anlamına gelmez.</p>
+          )}
         </div>
       )}
       {e && e.status !== 'llm_draft' && (
@@ -874,6 +917,130 @@ function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolea
   )
 }
 
+const ENGINE_STATUS: Record<string, string> = {
+  insufficient_evidence: 'Motor: kanıt yetersiz, belge gerekli',
+  no_engine_control: 'Motorda kontrol yok',
+  no_engine_finding: 'Motor bulgu üretmedi',
+  review_candidate: 'Motor: inceleme adayı (hüküm değil)',
+  subcase_limit: 'Kayıt sınırı aşıldı',
+  invalid_records: 'Kayıtlar doğrulanamadı',
+}
+
+function recordList(ids: string[]) {
+  return ids.length > 6 ? `${ids.slice(0, 6).join(' · ')} … (${ids.length} kayıt)` : ids.join(' · ')
+}
+
+function signalDetail(s: ReviewSignal): string | null {
+  const d = s.detail
+  const pct = (v: unknown) => `%${(Number(v) * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`
+  if (s.type === 'near_limit_cluster' && Array.isArray(d.ratios)) {
+    return `${d.orders} sipariş · ${d.days} gün içinde · limitin ${d.ratios.map(pct).join(', ')}'i`
+  }
+  if (s.type === 'supplier_concentration') return `22/d harcamasının ${pct(d.share)}'i · ${d.orders} sipariş · ${d.suppliers} tedarikçi arasında`
+  if (s.type === 'ghost_supplier') return `${d.payments} ödeme · ${d.invoices} fatura · hiç kabul kaydı yok · ilk ödeme ${day(String(d.first_payment))}`
+  return null
+}
+
+function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency: string | null; rid: string }) {
+  const [type, setType] = useState<SignalType | null>(null)
+  const [all, setAll] = useState(false)
+  const items = block.items.filter((s) => !type || s.type === type)
+  const shown = all ? items : items.slice(0, 10)
+  const kinds = Object.keys(block.types) as SignalType[]
+  return (
+    <Card>
+      <CardHeader
+        title="İnceleme işaretleri"
+        actions={
+          <a
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+            href={`${ERP_BASE}/runs/${rid}/signals.csv`}
+            aria-label="İnceleme işaretlerini CSV olarak indir"
+          >
+            <Download className="size-3.5" aria-hidden /> İşaretler (CSV)
+          </a>
+        }
+        description="Uyarı listesinden ayrı tutulur ve yerel modele gönderilmez. Bu türlerin hiçbiri korpustaki bir kuralı tek başına çiğnemez: limitin hemen altında kalmak, büyük tedarikçi payı veya başka sistemde tutulan kabul meşru olabilir. Motorda kontrolü olan türlerde kural motoru kayıtları yeniden okur ve hangi belgenin eksik olduğunu yazar; hüküm vermez, mevzuat uydurulmaz."
+      />
+      <div className="flex flex-wrap gap-2 px-5" role="group" aria-label="İnceleme işareti türüne göre süz">
+        {kinds.map((k) => (
+          <Button key={k} size="sm" variant={type === k ? 'primary' : 'secondary'} aria-pressed={type === k} onClick={() => setType(type === k ? null : k)}>
+            {block.types[k]} · {block.by_type[k]}
+          </Button>
+        ))}
+      </div>
+      {block.score && (
+        <p className="tnum px-5 pt-2 text-xs text-muted">
+          Enjekte etiketlerle:{' '}
+          {kinds
+            .filter((k) => block.score![k])
+            .map((k) => {
+              const r = block.score![k]!
+              return `${block.types[k]} ${r.tp} doğru / ${r.fp} yanlış / ${r.fn} kaçırılan${r.overlap_existing_labels ? ` (${r.overlap_existing_labels} mevcut uyarıyla çakışan)` : ''}`
+            })
+            .join(' · ')}
+          . Etiketler sentetiktir.
+        </p>
+      )}
+      {!items.length ? (
+        <p className="px-5 py-4 text-sm text-muted">Bu türde işaret yok.</p>
+      ) : (
+        <div className="overflow-x-auto px-5 py-3">
+          <table className="w-full min-w-[44rem] text-left text-sm">
+            <thead className="text-xs text-muted">
+              <tr>
+                <th className="py-1 pr-3 font-semibold">Tür</th>
+                <th className="py-1 pr-3 font-semibold">Tarih</th>
+                <th className="py-1 pr-3 font-semibold">Tedarikçi</th>
+                <th className="py-1 pr-3 text-right font-semibold">Tutar</th>
+                <th className="py-1 pr-3 font-semibold">Kayıtlar</th>
+                <th className="py-1 font-semibold">Motor ve eksik belge</th>
+              </tr>
+            </thead>
+            <tbody className="tnum align-top">
+              {shown.map((s) => (
+                <tr key={s.id} className="border-t border-line">
+                  <td className="py-1.5 pr-3 font-semibold text-ink">{s.title}</td>
+                  <td className="py-1.5 pr-3">{day(s.date)}</td>
+                  <td className="py-1.5 pr-3">{s.supplier_id}</td>
+                  <td className="py-1.5 pr-3 text-right">{money(s.amount, currency ?? s.currency)}</td>
+                  <td className="py-1.5 pr-3 text-xs text-muted">
+                    {recordList([...s.invoices, ...s.orders, ...s.payments])}
+                    {signalDetail(s) && <span className="block">{signalDetail(s)}</span>}
+                    {s.type === 'invoice_before_order' && (
+                      <span className="block">
+                        fatura {day(String(s.detail.invoice_date))} · sipariş {day(String(s.detail.order_date))}
+                      </span>
+                    )}
+                    {s.type === 'shared_bank_reference' && <span className="block">banka işlem no {String(s.detail.bank_reference)}</span>}
+                  </td>
+                  <td className="py-1.5 text-xs text-ink-2">
+                    {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
+                      ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
+                      : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
+                    {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
+                    {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
+                      <span key={m} className="block text-muted">
+                        Gerekli: {m}
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {items.length > 10 && (
+            <Button size="sm" variant="ghost" className="mt-2" onClick={() => setAll(!all)}>
+              {all ? 'İlk 10 işareti göster' : `Bütün işaretleri göster (${items.length})`}
+            </Button>
+          )}
+        </div>
+      )}
+    </Card>
+  )
+}
+
+
 /* ------------------------------------------------------------------ benchmark */
 
 function Row({ label, r, note }: { label: string; r: Rates; note?: string }) {
@@ -1184,6 +1351,7 @@ export default function ErpAuditPage() {
             </Card>
             <Card>{selected ? <Detail rid={data.id} aid={selected} triage={!!data.triage?.enabled} /> : <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>}</Card>
           </div>
+          {data.signals && <SignalsCard block={data.signals} currency={data.currency ?? null} rid={data.id} />}
           {data.triage?.enabled && <TriageBackupCard />}
         </>
       )}

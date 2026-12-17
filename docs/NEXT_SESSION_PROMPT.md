@@ -73,6 +73,19 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
 
 ## Öncelikli iş listesi (sırayla; her biri için "bitti" ölçütü var)
 
+> **Durum (16 Aralık 2026, bulut oturumu):**
+> - 3 (ek metin denetimi), 4 (inceleme durumu, tedarikçi görünümü, tarih/tutar süzgeci, yazdırılabilir rapor),
+>   6 (kalibrasyon ve eşik analizi; eşik değişmedi) ve 7 (ölçek; yükleme sınırı 64 MB) yapıldı.
+> - 2 (BPI içe aktarıcı) kodlandı ve test edildi; gerçek log yerelde koşulmalı: `python -m erp_audit.ingest_bpi --write`.
+> - 5 (yeni anomali türleri): üç tür ayrı modülde inceleme işareti olarak eklendi (`erp_audit/signals.py`). 921–926 ön kayıtlı kör testte yakalama %100; isabet: siparişten önce fatura %66,7, diğer ikisi %100. 921–926 artık kullanıldı; sonraki ölçüm yeni tohumlarla (ör. 931–936).
+> - Excel (.xlsx) defter yükleme/indirme ve boş şablon eklendi (§14a).
+> - Ek metin denetimine `citation` kodu: bağlantının kaynağında olmayan kanun/madde atfı uyarısı (§9).
+> - Doğrudan temin dosya uyarıları önce ayrı modülde yapıldı (931–936 kör 72/0/0); main v4/v5 aynı iki türü dondurulmuş boru hattına ekleyince modül kaldırıldı (§14b).
+> - Tedarikçi düzeyi inceleme işaretleri (limit altı yığılma, yoğunlaşma, hayalet tedarikçi) eklendi; 941–946 ön kayıtlı kör koşu 54/0/0 (§14c). 941–946 artık kullanıldı; sonraki ölçüm yeni tohumlarla (ör. 951–956).
+> - **Tohum kullanımı:** 921–926 (#23 sinyal testi, 16 Ara; sonra main v4), 931–936 (#26 doğrudan temin testi, sonra main v5), 941–946 (#28 tedarikçi testi; 941–948 sonra LLM denemelerinde) kullanıldı. Sonraki boş set: **961–966**.
+> - Ayrıntı: `docs/ERP_AUDIT_2026-12-16.md` §9–§14c.
+
+
 1. **Kör testler yapıldı (911–916 v3, 921–926 v4, 931–936 v5).** Bundan sonraki her model, eşik, kural veya üreteç değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 961–966; 941–948 LLM denemelerinde kullanıldı) ölçülür. `fresh_blind_protocol_v5.md`'yi ve `benchmark.py fresh-v5` komutunu örnek al. Eski türlerin yayımlanmış sonuçları yeni kodda birebir aynı kalmalı: `_same_on_published_types` testleri bunu denetler. Hash kaydı LF baytlarıyla yapılmalı; koşudan önce çalışma kopyasını `git show HEAD:<dosya>` ile karşılaştır.
 2. **Gerçek veriyle etiketsiz deneme.** README'deki BPI Challenge 2019 (4TU, CC BY 4.0) satın alma logunu `erp_audit` defter biçimine dönüştüren bir içe aktarıcı yaz (`erp_audit/ingest_bpi.py`).
    - Siparişleri, faturaları, kabulleri ve ödemeleri olaylardan türet.

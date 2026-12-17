@@ -1,0 +1,61 @@
+"""BPI 2019 import: mapping on a tiny frame in the normalised-log schema (the real log is not in the repo)."""
+import json
+
+import pandas as pd
+
+from erp_audit import ingest_bpi
+from erp_audit.service import parse_ledger
+
+
+def frames():
+    cases = pd.DataFrame([
+        {'case_id': 'A_1', 'purchase_document': 'PO1', 'company': 'C1', 'vendor': 'V1', 'goods_receipt_required': True},
+        {'case_id': 'A_2', 'purchase_document': 'PO1', 'company': 'C1', 'vendor': 'V1', 'goods_receipt_required': True},
+        {'case_id': 'B_1', 'purchase_document': 'PO2', 'company': 'C1', 'vendor': 'V 2/x', 'goods_receipt_required': True},
+        {'case_id': 'Z_1', 'purchase_document': 'PO3', 'company': 'C1', 'vendor': 'V3', 'goods_receipt_required': True},
+    ])
+    ev = []
+
+    def add(case, *steps):
+        for n, (activity, day, net) in enumerate(steps):
+            ev.append({'event_id': f'{case}:{n}', 'case_id': case, 'activity': activity,
+                       'timestamp': pd.Timestamp(day, tz='UTC'), 'cumulative_net': net, 'source_order': n})
+    add('A_1', ('Create Purchase Order Item', '2018-01-02', 100.0), ('Record Goods Receipt', '2018-01-05', 100.0),
+        ('Record Invoice Receipt', '2018-01-06', 100.0), ('Clear Invoice', '2018-01-20', 100.0))
+    # paid before any goods receipt, then cleared twice
+    add('A_2', ('Create Purchase Order Item', '2018-01-02', 50.0), ('Record Invoice Receipt', '2018-01-03', 50.0),
+        ('Clear Invoice', '2018-01-04', 50.0), ('Clear Invoice', '2018-01-09', 50.0),
+        ('Record Goods Receipt', '2018-01-10', 50.0))
+    add('B_1', ('Create Purchase Order Item', '2018-02-01', 70.0), ('Record Invoice Receipt', '2018-02-02', 70.0),
+        ('Cancel Invoice Receipt', '2018-02-03', 70.0), ('Record Invoice Receipt', '2018-02-04', 70.0),
+        ('Record Goods Receipt', '2018-02-05', 70.0), ('Clear Invoice', '2018-02-20', 70.0))
+    add('Z_1', ('Create Purchase Order Item', '2018-03-01', 0.0))  # no amount: skipped
+    return cases, pd.DataFrame(ev)
+
+
+def test_mapping_is_valid_upload_and_keeps_assumptions():
+    (ledger, stats), = list(ingest_bpi.convert(*frames()))
+    parse_ledger(json.dumps(ledger).encode())
+    assert ledger['context']['country'] == 'foreign' and 'etiket yok' in ledger['context']['scope_reference']
+    assert len(ledger['orders']) == 3 and stats['skipped_items_no_amount'] == 1
+    assert {o['need_id'] for o in ledger['orders']} == {'PO1', 'PO2'}
+    assert all(i.get('invoice_no') is None for i in ledger['invoices'])
+    assert [i['status'] for i in ledger['invoices'] if i['order_id'] == 'O:B_1'] == ['cancelled', 'issued']
+    assert stats['repeat_clearings'] == 1 and stats['cancelled_invoices'] == 1
+    assert next(o for o in ledger['orders'] if o['id'] == 'O:B_1')['supplier_id'] == 'V_2_x'
+
+
+def test_unlabelled_run_finds_rule_alerts_without_turkish_law():
+    report = ingest_bpi.run(*frames())
+    assert report['labelled'] is False and report['precision_claim'] is False
+    row, = report['ledgers']
+    assert row['by_type']['overpayment'] == 1 and row['by_type']['payment_before_acceptance'] >= 1
+    assert row['by_type']['duplicate_invoice'] == 0  # no invoice numbers in BPI
+    assert row['legal_ready_alerts'] == 0
+
+
+def test_chunks_respect_invoice_limit_on_whole_purchase_documents():
+    chunks = list(ingest_bpi.convert(*frames(), max_invoices=2))
+    assert len(chunks) == 2
+    assert [len(c[0]['invoices']) for c in chunks] == [2, 2]
+    assert {o['need_id'] for o in chunks[0][0]['orders']} == {'PO1'}

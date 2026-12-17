@@ -149,6 +149,16 @@ def register(app, model_lock, client_factory, storage=None):
         return Response(json.dumps(ledger, ensure_ascii=False), media_type='application/json',
                         headers={'Content-Disposition': f'attachment; filename="ornek-hastane-defteri-{seed}.json"'})
 
+    @router.get('/sample.xlsx')
+    def sample_xlsx(seed: int = Query(901), empty: bool = Query(False)):
+        try:
+            body = service.example_workbook(seed, empty)
+        except service.LedgerError as exc:
+            raise HTTPException(422, str(exc)) from None
+        name = 'bos-defter-sablonu.xlsx' if empty else f'ornek-hastane-defteri-{seed}.xlsx'
+        return Response(body, media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                        headers={'Content-Disposition': f'attachment; filename="{name}"'})
+
     @router.post('/runs/sample')
     def run_sample(body: SampleRun):
         try:
@@ -161,7 +171,7 @@ def register(app, model_lock, client_factory, storage=None):
     async def run_upload(file: UploadFile = File(...)):
         try:
             raw = await file.read(service.MAX_BYTES + 1)
-            ledger = await run_in_threadpool(service.parse_ledger, raw)
+            ledger = await run_in_threadpool(service.parse_any, raw)
         except service.LedgerError as exc:
             raise HTTPException(422, str(exc)) from None
         finally:
@@ -213,6 +223,13 @@ def register(app, model_lock, client_factory, storage=None):
         body = _guard(service.report_csv, run)
         return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
                         headers={'Content-Disposition': f'attachment; filename="erp-denetim-{rid}.csv"'})
+
+    @router.get('/runs/{rid}/signals.csv')
+    def run_signals(rid: str):
+        run = _run(rid)
+        body = _guard(service.signals_csv, run)
+        return Response(body.encode('utf-8'), media_type='text/csv; charset=utf-8',
+                        headers={'Content-Disposition': f'attachment; filename="erp-inceleme-isaretleri-{rid}.csv"'})
 
     def _triage_store():
         if manager.triage is None:
