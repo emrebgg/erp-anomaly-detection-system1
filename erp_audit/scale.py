@@ -8,11 +8,18 @@ record ids are already unique per seed. Every size runs in a fresh process so pe
 """
 import argparse
 import json
-import resource
+try:
+    import resource
+except ImportError:  # Windows has no resource module; peak memory is then reported as null
+    resource = None
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+def _peak_rss_mb():
+    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1) if resource else None
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/benchmarks/erp_audit_v1/scale.json'
@@ -52,7 +59,7 @@ def one(target, single_buyer=False):
     started = time.time()
     ledger = merged(target, single_buyer)
     built = time.time() - started
-    rss_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    rss_before = _peak_rss_mb()
     matcher, corpus = Matcher(), SupplementedCorpus()
     t0 = time.time()
     pairs = len(candidate_pairs(ledger)[0])
@@ -66,8 +73,8 @@ def one(target, single_buyer=False):
             'candidate_pairs': pairs, 'max_pairs': MAX_PAIRS, 'pairs_seconds': round(t1 - t0, 2),
             'candidates': result['candidates'], 'alerts': len(result['alerts']),
             'scan_seconds': round(scan_s, 2), 'build_seconds': round(built, 2),
-            'peak_rss_mb': round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
-            'rss_after_build_mb': round(rss_before / 1024, 1),
+            'peak_rss_mb': _peak_rss_mb(),
+            'rss_after_build_mb': rss_before,
             'precision': round(tp / (tp + fp), 4) if tp + fp else None, 'recall': round(tp / (tp + fn), 4) if tp + fn else None}
 
 
