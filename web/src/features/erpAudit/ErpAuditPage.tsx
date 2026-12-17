@@ -12,6 +12,7 @@ import {
   useLatestAudit,
   useStartAudit,
   useTriageAlert,
+  useTriageImport,
   type AlertDetail,
   type AuditAlert,
   type AuditRun,
@@ -729,6 +730,68 @@ function ListToolbar({
   )
 }
 
+function TriageBackupCard() {
+  const [file, setFile] = useState<File | null>(null)
+  const preview = useTriageImport()
+  const apply = useTriageImport()
+  const p = preview.data?.preview
+  const r = apply.data?.result
+  return (
+    <Card>
+      <CardHeader
+        title="Denetçi kararlarının yedeği"
+        description="Kararlar bu bilgisayarda tutulur. Başka bir bilgisayara taşımak veya saklamak için dışa aktarın. İçe aktarma yalnız eksik kararları ekler; var olan bir kararın üzerine yazmaz."
+        actions={
+          <a
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline"
+            href={`${ERP_BASE}/triage/export`}
+          >
+            <Download className="size-3.5" aria-hidden /> Dışa aktar
+          </a>
+        }
+      />
+      <div className="grid gap-3 px-5 pb-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="sr-only" htmlFor="triage-import">
+            Karar yedeği dosyası
+          </label>
+          <input
+            id="triage-import"
+            type="file"
+            accept="application/json,.json"
+            className="text-sm"
+            onChange={(e) => {
+              const f = e.target.files?.[0] ?? null
+              setFile(f)
+              apply.reset()
+              if (f) preview.mutate({ file: f, apply: false })
+              else preview.reset()
+            }}
+          />
+        </div>
+        {preview.isError && <Notice tone="critical">{errorMessage(preview.error)}</Notice>}
+        {p && !r && (
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <span className="text-ink-2">
+              {int.format(p.total)} karar · eklenecek <strong className="text-ink">{int.format(p.new)}</strong> · zaten aynı {int.format(p.existing)} · burada farklı
+              karar olduğu için korunacak {int.format(p.conflicts)}
+            </span>
+            <Button size="sm" variant="primary" disabled={!file || !p.new || apply.isPending} onClick={() => file && apply.mutate({ file, apply: true })}>
+              {p.new ? `${int.format(p.new)} kararı ekle` : 'Eklenecek karar yok'}
+            </Button>
+          </div>
+        )}
+        {apply.isError && <Notice tone="critical">{errorMessage(apply.error)}</Notice>}
+        {r && (
+          <Notice tone="good" title={`${int.format(r.added)} karar eklendi`}>
+            {int.format(r.kept_existing)} karar bu bilgisayardaki farklı kararla çakıştığı için olduğu gibi bırakıldı; hiçbir kararın üzerine yazılmadı.
+          </Notice>
+        )}
+      </div>
+    </Card>
+  )
+}
+
 function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolean }) {
   const q = useAlertDetail(rid, aid)
   if (q.isLoading) return <Skeleton className="h-96" />
@@ -807,11 +870,15 @@ function Row({ label, r, note }: { label: string; r: Rates; note?: string }) {
   )
 }
 
-function FreshBlindCard({ f }: { f: NonNullable<Benchmark['fresh']> }) {
+function FreshBlindCard({ f, latest }: { f: NonNullable<Benchmark['fresh']>; latest: boolean }) {
   return (
     <Card>
       <CardHeader
-        title="Önceden kayıtlı kör test: 6 yeni hastane-yılı"
+        title={
+          latest
+            ? `Önceden kayıtlı kör test (${f.version}): 6 yeni hastane-yılı`
+            : `Önceki kör test (${f.version}): ${Object.keys(f.per_type).length} tür`
+        }
         description={`${int.format(f.invoices)} fatura · defterler ${f.seeds[0]}–${f.seeds[f.seeds.length - 1]} · tek koşu`}
         actions={<Badge tone="good">Kör</Badge>}
       />
@@ -1067,6 +1134,7 @@ export default function ErpAuditPage() {
             </Card>
             <Card>{selected ? <Detail rid={data.id} aid={selected} triage={!!data.triage?.enabled} /> : <p className="px-5 py-6 text-sm text-muted">Bir uyarı seçin.</p>}</Card>
           </div>
+          {data.triage?.enabled && <TriageBackupCard />}
         </>
       )}
       {!data && !latest.isLoading && (
@@ -1074,7 +1142,9 @@ export default function ErpAuditPage() {
           Örnek defter, 2025 yılı için 2.200'ü aşkın fatura ve ödeme içeren sentetik bir kamu hastanesidir; içine bilinen anomaliler yerleştirilmiştir.
         </Notice>
       )}
-      {bench.data?.fresh && <FreshBlindCard f={bench.data.fresh} />}
+      {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
+        <FreshBlindCard key={f.version} f={f} latest={i === 0} />
+      ))}
       {bench.data && <BenchmarkCard b={bench.data} />}
     </div>
   )
