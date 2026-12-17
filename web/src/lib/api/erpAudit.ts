@@ -224,7 +224,9 @@ export interface Benchmark {
     seeds: number[]
     per_group: number
     groups: Record<string, { attempts: number; accepted: number; failures: Record<string, number> }>
+    lint?: { drafts_with_warnings: number; codes: Record<string, number> } | null
   } | null
+  llm_runs?: NonNullable<Benchmark['llm']>[]
 }
 
 const key = {

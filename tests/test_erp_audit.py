@@ -530,3 +530,31 @@ def test_triage_backup_round_trip_never_overwrites(tmp_path):
                             'ledgers': {fp: {'k': {'status': 'approved', 'note': '', 'updated': ''}}}}).encode()):
         assert target.post('/api/erp-audit/triage/import', files={'file': ('k.json', bad, 'application/json')}).status_code == 422
     assert mine.entries(fp) == after
+
+
+def test_benchmark_api_lists_llm_batches_newest_first(tmp_path):
+    from procurement_desktop.app import create_app
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    runs = body['llm_runs']
+    assert [r['seeds'] for r in runs] == [[903, 904, 905, 906], [901, 902]] and body['llm'] == runs[0]
+    assert (runs[0]['attempts'], runs[0]['accepted']) == (108, 99) and 'missing_documents' in runs[0]['groups']
+    assert runs[0]['lint'] == {'drafts_with_warnings': 10, 'codes': {'supplier_called_buyer': 10}}
+    assert runs[1]['lint'] is None
+
+
+def test_role_prompt_only_appends_to_the_v3_system_instruction(ledger, matcher, corpus):
+    from erp_audit import rationale
+    import procurement_rag.rationales_v3 as v3
+
+    run = scan(ledger, matcher, corpus)
+    alert = next(a for a in run['alerts'] if a['type'] == 'split_purchase')
+    _, result, fid = confirm(ledger, alert, corpus)
+    context = v3.packet(result, fid, corpus)
+    base, roles = v3.request_body(context, 'standard'), rationale.request_body(context, 'erp_roles_1')
+    assert rationale.request_body(context, 'v3') == base
+    assert roles['messages'][1] == base['messages'][1] and roles['format'] == base['format'] and roles['options'] == base['options']
+    assert roles['messages'][0]['content'] == base['messages'][0]['content'] + '\n' + rationale.ROLE_NOTE
+    assert rationale.DEFAULT_PROMPT in rationale.PROMPTS
+    with pytest.raises(ValueError):
+        rationale.generate(result, fid, None, corpus=corpus, prompt='nope')
