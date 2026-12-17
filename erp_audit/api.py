@@ -56,6 +56,7 @@ def prompt_comparison(protocol, lint_rule, base_path, roles_path):
     return {'runs': rows, 'criteria_met': rows_ok, 'protocol': protocol, 'lint_rule': lint_rule}
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
+FRESH_V5_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v5.json'
 
 
 class SampleRun(BaseModel):
@@ -87,7 +88,7 @@ def register(app, model_lock, client_factory, storage=None):
             raise HTTPException(503, 'Kilitli test raporu okunamadı.') from None
         # Pre-registered single blind runs, newest first (python -m erp_audit.benchmark fresh / fresh-v4).
         body['fresh_runs'] = []
-        for label, path in (('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
+        for label, path in (('v5', FRESH_V5_REPORT), ('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
             try:
                 fresh = json.loads(path.read_text(encoding='utf-8'))
                 row = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',

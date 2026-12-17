@@ -10,6 +10,7 @@ export type AuditType =
   | 'split_purchase'
   | 'limit_22d'
   | 'missing_documents'
+  | 'research_before_approval'
 
 export interface Rates {
   tp: number
@@ -71,6 +72,7 @@ export interface AuditRun {
   currencies?: string[]
   confirmed_by?: { engine: number; model: number }
   held?: Record<string, number>
+  held_by_type?: Partial<Record<AuditType, number>>
   score?: { per_type: Record<AuditType, Rates>; overall: Rates }
   triage?: { enabled: boolean; counts: Record<'open' | TriageStatus, number> }
 }

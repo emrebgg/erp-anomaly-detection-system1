@@ -482,6 +482,24 @@ def test_missing_documents_type_flags_complete_files_and_spares_incomplete_trans
     assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
 
 
+def test_research_before_approval_type_flags_reversed_order_and_spares_same_day(matcher, corpus):
+    ledger = generate(DEV)
+    labelled = {d['order'] for d in ledger['labels']['research_before_approval']}
+    direct = [o for o in ledger['orders'] if o['method'] == 'direct_22d']
+    assert all(o['approval_date'] and o['market_research_date'] for o in direct)
+    reversed_ = {o['id'] for o in direct if o['market_research_date'] < o['approval_date']}
+    same_day = {o['id'] for o in direct if o['market_research_date'] == o['approval_date']}
+    assert labelled and same_day and labelled == reversed_
+    assert all(o['approval_date'] < o['date'] for o in direct)  # approval always precedes the order
+    run = scan(ledger, matcher, corpus)
+    found = {a['unit'] for a in run['alerts'] if a['type'] == 'research_before_approval'}
+    assert found == labelled
+    held = {u['unit']: u['engine'] for u in run['unconfirmed'] if u['type'] == 'research_before_approval'}
+    assert set(held) == same_day and all(v['engine_statuses'] == ['insufficient_evidence'] for v in held.values())
+    alert = next(a for a in run['alerts'] if a['type'] == 'research_before_approval')
+    assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
+
+
 def test_v4_blind_run_matches_preregistration_and_reproduces(matcher):
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v4.json').read_text(encoding='utf-8'))
     protocol = (benchmark.REPORT / 'fresh_blind_protocol_v4.md').read_text(encoding='utf-8')
@@ -498,8 +516,8 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     from procurement_desktop.app import create_app
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    assert [r['version'] for r in body['fresh_runs']] == ['v4', 'v3']
-    assert body['fresh']['seeds'] == list(benchmark.FRESH_V4) and 'missing_documents' in body['fresh']['per_type']
+    assert [r['version'] for r in body['fresh_runs']] == ['v5', 'v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V5) and 'research_before_approval' in body['fresh']['per_type']
 
 
 def test_triage_backup_round_trip_never_overwrites(tmp_path):
@@ -597,3 +615,29 @@ def test_role_check_uses_the_noun_that_names_the_id(text, flagged):
     found = [w for w in lint({'case_summary': text, 'connections': []}, {'TED-1'}, {'HASTANE-9'})
              if w['code'] in ('supplier_called_buyer', 'buyer_called_supplier')]
     assert bool(found) is flagged
+
+
+def test_v5_blind_run_matches_preregistration_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v5.json').read_text(encoding='utf-8'))
+    protocol = (benchmark.REPORT / 'fresh_blind_protocol_v5.md').read_text(encoding='utf-8')
+    assert report['seeds'] == list(benchmark.FRESH_V5) and report['protocol'] == 'fresh_blind_protocol_v5.md'
+    for name in ('synth.py', 'duplicates.py', 'detect.py'):
+        assert report['code_sha256'][name] in protocol
+        assert report['code_sha256'][name] == _blob_sha(report['frozen_commit'], f'erp_audit/{name}')
+    assert report['matcher']['model_sha256'] in protocol
+    assert report['per_type']['research_before_approval']['fp'] == 0
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V5, matcher), report)
+
+
+def test_short_summary_prompt_extends_the_role_prompt(ledger, matcher, corpus):
+    from erp_audit import rationale
+    import procurement_rag.rationales_v3 as v3
+
+    run = scan(ledger, matcher, corpus)
+    alert = next(a for a in run['alerts'] if a['type'] == 'overpayment')
+    _, result, fid = confirm(ledger, alert, corpus)
+    context = v3.packet(result, fid, corpus)
+    base = v3.request_body(context, 'standard')
+    short = rationale.request_body(context, 'erp_roles_2')
+    assert short['messages'][0]['content'] == base['messages'][0]['content'] + '\n' + rationale.ROLE_NOTE + '\n' + rationale.SHORT_NOTE
+    assert short['format'] == base['format'] and short['messages'][1] == base['messages'][1]

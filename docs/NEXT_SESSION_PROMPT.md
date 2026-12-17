@@ -37,7 +37,8 @@ Durmadan, kendi muhakemenle geliştir: arayüz, davranış, doğruluk, gerekçe 
 | v2 | %99,5 | %95,4 | `no_order` üreteç kalıntısı çıkarıldı |
 | v3 | %99,1 | %97,9 | 2024 limit eki + tarihli etiketler; eşik 0,30 |
 | Taze kör test 911–916 (v3) | %99,5 | %97,0 | önceden kayıtlı (`fresh_blind_protocol.md`, commit `aa1d244`), tek koşu; 911–916 artık kullanıldı |
-| **v4 kör test 921–926 (ekranda ilk kart)** | **%99,4** | **%98,7** | altı tür; önceden kayıtlı (`fresh_blind_protocol_v4.md`, commit `d3682b2`), tek koşu; 921–926 artık kullanıldı |
+| v4 kör test 921–926 | %99,4 | %98,7 | altı tür; önceden kayıtlı (`fresh_blind_protocol_v4.md`, commit `d3682b2`), tek koşu; 921–926 artık kullanıldı |
+| **v5 kör test 931–936 (ekranda ilk kart)** | **%99,3** | **%98,7** | yedi tür; önceden kayıtlı (`fresh_blind_protocol_v5.md`, commit `225d2a7`), tek koşu; 931–936 artık kullanıldı |
 
 Mükerrer fatura yakalaması: yalnız birebir numara kuralıyla %28,3, eşleştiriciyle %94,1 (v3). Bölünmüş alım ve 22/d limiti v3'te %100 / %100. LLM: 36 gerekçe taslağının 35'i (`llm_rationales.json`), ikinci denemede 903–906'da 108'in 99'u V3 doğrulayıcısından geçti (`llm_rationales_v4.json`); kabul edilen 99 taslağın 10'unda rol karışıklığı uyarısı var, hepsi bölünmüş alım ve hepsi gerçek.
 
@@ -72,7 +73,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
 
 ## Öncelikli iş listesi (sırayla; her biri için "bitti" ölçütü var)
 
-1. **Kör testler yapıldı (911–916 v3, 921–926 v4).** Bundan sonraki her model, eşik, kural veya üreteç değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 931–936) ölçülür. `fresh_blind_protocol_v4.md`'yi ve `benchmark.py fresh-v4` komutunu örnek al. Eski türlerin yayımlanmış sonuçları yeni kodda birebir aynı kalmalı: `_same_on_published_types` testleri bunu denetler. Hash kaydı LF baytlarıyla yapılmalı; koşudan önce çalışma kopyasını `git show HEAD:<dosya>` ile karşılaştır.
+1. **Kör testler yapıldı (911–916 v3, 921–926 v4, 931–936 v5).** Bundan sonraki her model, eşik, kural veya üreteç değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 961–966; 941–948 LLM denemelerinde kullanıldı) ölçülür. `fresh_blind_protocol_v5.md`'yi ve `benchmark.py fresh-v5` komutunu örnek al. Eski türlerin yayımlanmış sonuçları yeni kodda birebir aynı kalmalı: `_same_on_published_types` testleri bunu denetler. Hash kaydı LF baytlarıyla yapılmalı; koşudan önce çalışma kopyasını `git show HEAD:<dosya>` ile karşılaştır.
 2. **Gerçek veriyle etiketsiz deneme.** README'deki BPI Challenge 2019 (4TU, CC BY 4.0) satın alma logunu `erp_audit` defter biçimine dönüştüren bir içe aktarıcı yaz (`erp_audit/ingest_bpi.py`).
    - Siparişleri, faturaları, kabulleri ve ödemeleri olaylardan türet.
    - Eşleşmeyen alanlar için varsayımları açıkça yaz.
@@ -84,7 +85,7 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
    - ~~tedarikçi bazlı risk görünümü~~ **yapıldı** (ilk 8 tedarikçi; tıklayınca süzer; arama kutusu).
    - ~~tarih ve tutar süzgeci~~ **yapıldı** (listede ve yazdırılabilir raporda),
    - ~~yazdırılabilir denetim raporu~~ **yapıldı** (`erp_audit/report.py`, `/runs/{id}/report.html`, süzgeçleri izler).
-5. **Yeni anomali türleri.** (v4'te eklendi: eksik 22/d belgesi, `direct_documents`.) Sıradakiler: Yalnız korpusta resmî dayanağı olanlar ve önce eğitim/geliştirme defterlerinde ölçülenler:
+5. **Yeni anomali türleri.** (v4'te eklendi: eksik 22/d belgesi, `direct_documents`; v5'te: onaydan önce fiyat araştırması, `approval_research_sequence`.) Sıradakiler: Yalnız korpusta resmî dayanağı olanlar ve önce eğitim/geliştirme defterlerinde ölçülenler:
    - siparişten önce tarihli fatura,
    - siparişsiz faturaya ödeme,
    - aynı banka referansıyla iki ödeme,
