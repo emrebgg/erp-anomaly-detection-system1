@@ -627,3 +627,17 @@ def test_v5_blind_run_matches_preregistration_and_reproduces(matcher):
     assert report['matcher']['model_sha256'] in protocol
     assert report['per_type']['research_before_approval']['fp'] == 0
     _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V5, matcher), report)
+
+
+def test_short_summary_prompt_extends_the_role_prompt(ledger, matcher, corpus):
+    from erp_audit import rationale
+    import procurement_rag.rationales_v3 as v3
+
+    run = scan(ledger, matcher, corpus)
+    alert = next(a for a in run['alerts'] if a['type'] == 'overpayment')
+    _, result, fid = confirm(ledger, alert, corpus)
+    context = v3.packet(result, fid, corpus)
+    base = v3.request_body(context, 'standard')
+    short = rationale.request_body(context, 'erp_roles_2')
+    assert short['messages'][0]['content'] == base['messages'][0]['content'] + '\n' + rationale.ROLE_NOTE + '\n' + rationale.SHORT_NOTE
+    assert short['format'] == base['format'] and short['messages'][1] == base['messages'][1]

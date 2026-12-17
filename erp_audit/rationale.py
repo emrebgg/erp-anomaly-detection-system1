@@ -23,7 +23,13 @@ ROLE_NOTE = (
     'Bir kimliği anarken kayıttaki alanına uygun rolü kullan: supplier_id değerine alıcı, idare veya kurum deme; '
     'buyer_id değerine tedarikçi, satıcı veya firma deme.'
 )
-PROMPTS = {'v3': None, 'erp_roles_1': ROLE_NOTE}
+# With both parties named, summaries ran into the schema's 500-character limit and
+# were cut mid-sentence (prose_text) in comparison 2.
+SHORT_NOTE = (
+    'case_summary en fazla üç kısa cümle olsun ve 350 karakteri geçmesin; her cümle nokta ile bitsin. '
+    'Tutar ve tarihleri yalnız gerekli olduğunda ve verilen biçimde yaz.'
+)
+PROMPTS = {'v3': None, 'erp_roles_1': ROLE_NOTE, 'erp_roles_2': ROLE_NOTE + '\n' + SHORT_NOTE}
 # Set by the decision rule of the pre-registered comparison on unused ledgers 945-948
 # (docs/benchmarks/erp_audit_v1/llm_prompt_protocol_2.md): all criteria met. The first
 # comparison (941-944, llm_prompt_protocol.md) did not meet its rule and left 'v3'.
