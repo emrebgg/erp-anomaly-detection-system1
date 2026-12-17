@@ -36,7 +36,8 @@ Durmadan, kendi muhakemenle geliştir: arayüz, davranış, doğruluk, gerekçe 
 | İlk koşu | %99,3 | %94,5 | kör |
 | v2 | %99,5 | %95,4 | `no_order` üreteç kalıntısı çıkarıldı |
 | v3 | %99,1 | %97,9 | 2024 limit eki + tarihli etiketler; eşik 0,30 |
-| **Taze kör test 911–916 (ekranda ilk kart)** | **%99,5** | **%97,0** | önceden kayıtlı (`fresh_blind_protocol.md`, commit `aa1d244`), tek koşu; 911–916 artık kullanıldı |
+| Taze kör test 911–916 (v3) | %99,5 | %97,0 | önceden kayıtlı (`fresh_blind_protocol.md`, commit `aa1d244`), tek koşu; 911–916 artık kullanıldı |
+| **v4 kör test 921–926 (ekranda ilk kart)** | **%99,4** | **%98,7** | altı tür; önceden kayıtlı (`fresh_blind_protocol_v4.md`, commit `d3682b2`), tek koşu; 921–926 artık kullanıldı |
 
 Mükerrer fatura yakalaması: yalnız birebir numara kuralıyla %28,3, eşleştiriciyle %94,1 (v3). Bölünmüş alım ve 22/d limiti v3'te %100 / %100. LLM: 36 gerekçe taslağının 35'i V3 doğrulayıcısından geçti (`docs/benchmarks/erp_audit_v1/llm_rationales.json`).
 
@@ -81,9 +82,10 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
 > - Doğrudan temin dosya uyarıları (TR-DT-4, motor teyitli) eklendi; 931–936 ön kayıtlı kör koşu 72/0/0 (§14b). 931–936 artık kullanıldı. 17 Aralık: eksik belge türü main v4'te `missing_documents` olduğu için `procedure.py` yalnız onay sırası türünü üretir.
 > - Yerelde yapılacak: `python -m erp_audit.llm_eval --seeds 931 932 --per 3` (yeni türlerin gerçek Gemma gerekçeleri; ayrı dosyaya yazılır).
 > - Tedarikçi düzeyi inceleme işaretleri (limit altı yığılma, yoğunlaşma, hayalet tedarikçi) eklendi; 941–946 ön kayıtlı kör koşu 54/0/0 (§14c). 941–946 artık kullanıldı; sonraki ölçüm yeni tohumlarla (ör. 951–956).
+> - **Tohum kullanımı:** 921–926 (#23 sinyal testi, 16 Ara; sonra main v4), 931–936 (#26), 941–946 (#28) kullanıldı. Sonraki boş set **951–956**.
 > - Ayrıntı: `docs/ERP_AUDIT_2026-12-16.md` §9–§14c.
 
-1. **Kör test yapıldı (911–916).** Bundan sonraki her model, eşik veya kural değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 921–926) ve aynı protokolle ölçülür. `fresh_blind_protocol.md`'yi örnek al; `benchmark.py`'ye yeni bir tek koşuluk komut ekle. 911–916'ya bakarak hiçbir şey ayarlama.
+1. **Kör testler yapıldı (911–916 v3, 921–926 v4).** Bundan sonraki her model, eşik, kural veya üreteç değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 951–956; 931–946 bulut PR'larında kullanıldı) ölçülür. `fresh_blind_protocol_v4.md`'yi ve `benchmark.py fresh-v4` komutunu örnek al. Eski türlerin yayımlanmış sonuçları yeni kodda birebir aynı kalmalı: `_same_on_published_types` testleri bunu denetler. Hash kaydı LF baytlarıyla yapılmalı; koşudan önce çalışma kopyasını `git show HEAD:<dosya>` ile karşılaştır.
 2. **Gerçek veriyle etiketsiz deneme.** README'deki BPI Challenge 2019 (4TU, CC BY 4.0) satın alma logunu `erp_audit` defter biçimine dönüştüren bir içe aktarıcı yaz (`erp_audit/ingest_bpi.py`).
    - Siparişleri, faturaları, kabulleri ve ödemeleri olaylardan türet.
    - Eşleşmeyen alanlar için varsayımları açıkça yaz.
@@ -91,11 +93,11 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
    - Bitti: içe aktarma testi, belge bölümü.
 3. **LLM gerekçesinde rol karışıklığı. Yapıldı** (`erp_audit/prose_lint.py`, `llm_prose_lint.json`: 35 taslaktan yalnız 901/E00054 işaretli). Kalan: daha büyük bir LLM grubunda (ör. 903–906, tür başına 8) yeniden ölç; sözcük listesine ancak gerçek kaçırmalar görülürse ekle ve bunu belgeye yaz.
 4. **Arayüz.** Her birinin testi ve tarayıcı doğrulaması olsun:
-   - ~~uyarı inceleme durumu~~ **yapıldı** (`erp_audit/triage.py`, veri klasöründe `erp_audit/triage.json`; CSV'de iki sütun). Kalan: bu dosyayı uygulamanın yedek/geri yükleme akışına eklemek (`procurement_desktop/app.py` `store.backup()`), dikkatli: geri yükleme mevcut kararların üzerine yazmamalı.
+   - ~~uyarı inceleme durumu~~ **yapıldı** (`erp_audit/triage.py`, veri klasöründe `erp_audit/triage.json`; CSV'de iki sütun). Yedeği ayrı: `/api/erp-audit/triage/export` ve `/triage/import` (önizleme, sonra yalnız ekleme; üzerine yazmaz). Genel yedek biçimine bilerek eklenmedi.
    - ~~tedarikçi bazlı risk görünümü~~ **yapıldı** (ilk 8 tedarikçi; tıklayınca süzer; arama kutusu).
    - ~~tarih ve tutar süzgeci~~ **yapıldı** (listede ve yazdırılabilir raporda),
    - ~~yazdırılabilir denetim raporu~~ **yapıldı** (`erp_audit/report.py`, `/runs/{id}/report.html`, süzgeçleri izler).
-5. **Yeni anomali türleri.** Yalnız korpusta resmî dayanağı olanlar ve önce eğitim/geliştirme defterlerinde ölçülenler:
+5. **Yeni anomali türleri.** (v4'te eklendi: eksik 22/d belgesi, `direct_documents`.) Sıradakiler: Yalnız korpusta resmî dayanağı olanlar ve önce eğitim/geliştirme defterlerinde ölçülenler:
    - siparişten önce tarihli fatura,
    - siparişsiz faturaya ödeme,
    - aynı banka referansıyla iki ödeme,
