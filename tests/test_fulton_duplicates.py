@@ -19,9 +19,13 @@ def frame():
         ('2023', 'V2', '7788', 'D3', 80.0, 'Paid', '2023-02-08', '2023-01-20'),
         ('2023', 'V3', None, 'D4', 10.0, 'Paid', '2023-03-01', None),
         ('2023', 'V3', 'CR-1', 'D5', -5.0, 'Paid', '2023-03-02', '2023-03-01'),
+        ('2023', 'V5', 'X-1', 'D6', 300.0, 'Paid', '2023-05-01', '2023-05-01'),
+        ('2023', 'V5', 'X-2', 'D7', 300.0, 'Paid', '2023-05-10', '2023-05-10'),
     ] + [('2023', 'V4', f'A{n:04d}', f'E{n}', 200.0 + 37 * n, 'Paid', f'2023-04-{n + 1:02d}', f'2023-04-{n + 1:02d}') for n in range(20)]
-    return pd.DataFrame(rows, columns=['fiscal_year', 'vendor_code', 'vendor_invoice_no', 'dis_doc_id', 'amount',
-                                       'check_status', 'disb_date', 'vendor_invoice_date'])
+    df = pd.DataFrame(rows, columns=['fiscal_year', 'vendor_code', 'vendor_invoice_no', 'dis_doc_id', 'amount',
+                                     'check_status', 'disb_date', 'vendor_invoice_date'])
+    df['fy_period'] = df['disb_date'].str[5:7].astype(int).astype(str)
+    return df
 
 
 def test_mapping_groups_lines_and_marks_cancelled_checks():
@@ -52,3 +56,11 @@ def test_injected_duplicates_are_scored_and_reviewed():
     pays = {i: [p for p in ledger['payments'] if p['invoice_id'] == i] for i in inv}
     c = [i for i in inv if inv[i]['invoice_no'] == '7788']
     assert review({'invoices': c}, inv, pays, {}) == 'iptal_yeniden_odeme'
+
+
+def test_year_over_pair_limit_is_split_into_quarters(monkeypatch):
+    from erp_audit import duplicates
+    monkeypatch.setattr(duplicates, 'MAX_PAIRS', -1)  # any pair at all exceeds it
+    chunks = list(convert(frame()))
+    assert [c[0] for c in chunks] == ['2023-Q1', '2023-Q2']
+    assert chunks[-1][2]['years_split_into_quarters'] == 1

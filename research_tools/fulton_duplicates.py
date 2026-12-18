@@ -51,32 +51,47 @@ def _day(text):
 
 
 def convert(df):
-    """Yield (fiscal_year, ledger, stats) per fiscal year, split further only if an upload row limit would be exceeded."""
+    """Yield (chunk label, ledger, stats): one ledger per fiscal year; a year whose candidate pairs exceed the matcher's
+    memory bound (``PairLimit``) is split into fiscal quarters (protocol amendment 1)."""
+    from erp_audit.duplicates import PairLimit, candidate_pairs
     stats = Counter()
     for year, part in sorted(df.groupby('fiscal_year'), key=lambda kv: kv[0]):
-        invoices, payments = [], []
-        for (vendor, number, doc), g in part.groupby(['vendor_code', 'vendor_invoice_no', 'dis_doc_id'], dropna=False, sort=True):
-            if not isinstance(number, str) or not number.strip():
-                stats['skipped_no_number'] += 1
-                continue
-            total = round(float(g['amount'].sum()), 2)
-            if total <= 0:
-                stats['skipped_non_positive'] += 1
-                continue
-            cancelled = bool((g['check_status'] == 'Cancelled').all())
-            pay_day = _day(g['disb_date'].iloc[0])
-            inv_day = _day(g['vendor_invoice_date'].dropna().iloc[0]) if g['vendor_invoice_date'].notna().any() else pay_day
-            iid = ingest_bpi._id(f'I:{vendor}:{doc}:{number}')
-            invoices.append({'id': iid, 'buyer_id': 'FULTON', 'supplier_id': ingest_bpi._id(vendor), 'invoice_no': number.strip()[:60],
-                             'date': min(inv_day, pay_day), 'amount': total, 'currency': 'USD', 'order_id': None,
-                             'status': 'cancelled' if cancelled else 'issued'})
-            payments.append({'id': ingest_bpi._id(f'P:{doc}:{vendor}:{number}'), 'invoice_id': iid, 'date': pay_day,
-                             'amount': total, 'currency': 'USD', 'bank_reference': ingest_bpi._id(f'F:{doc}'),
-                             'status': 'reversed' if cancelled else 'completed', 'kind': 'unknown'})
-            stats['invoices'] += 1
-        cap = min(MAX_ROWS['invoices'], MAX_ROWS['payments'])
-        for k in range(0, len(invoices), cap):
-            yield year, _ledger(invoices[k:k + cap], payments[k:k + cap]), dict(stats)
+        ledgers = list(_records(part, stats, str(year)))
+        try:
+            for _, ledger in ledgers:
+                candidate_pairs(ledger)
+        except PairLimit:
+            stats['years_split_into_quarters'] += 1
+            quarter = (part['fy_period'].astype(int) - 1) // 3 + 1
+            ledgers = [x for q, sub in sorted(part.groupby(quarter)) for x in _records(sub, Counter(), f'{year}-Q{q}')]
+        for label, ledger in ledgers:
+            yield label, ledger, dict(stats)
+
+
+def _records(part, stats, label):
+    invoices, payments = [], []
+    for (vendor, number, doc), g in part.groupby(['vendor_code', 'vendor_invoice_no', 'dis_doc_id'], dropna=False, sort=True):
+        if not isinstance(number, str) or not number.strip():
+            stats['skipped_no_number'] += 1
+            continue
+        total = round(float(g['amount'].sum()), 2)
+        if total <= 0:
+            stats['skipped_non_positive'] += 1
+            continue
+        cancelled = bool((g['check_status'] == 'Cancelled').all())
+        pay_day = _day(g['disb_date'].iloc[0])
+        inv_day = _day(g['vendor_invoice_date'].dropna().iloc[0]) if g['vendor_invoice_date'].notna().any() else pay_day
+        iid = ingest_bpi._id(f'I:{vendor}:{doc}:{number}')
+        invoices.append({'id': iid, 'buyer_id': 'FULTON', 'supplier_id': ingest_bpi._id(vendor), 'invoice_no': number.strip()[:60],
+                         'date': min(inv_day, pay_day), 'amount': total, 'currency': 'USD', 'order_id': None,
+                         'status': 'cancelled' if cancelled else 'issued'})
+        payments.append({'id': ingest_bpi._id(f'P:{doc}:{vendor}:{number}'), 'invoice_id': iid, 'date': pay_day,
+                         'amount': total, 'currency': 'USD', 'bank_reference': ingest_bpi._id(f'F:{doc}'),
+                         'status': 'reversed' if cancelled else 'completed', 'kind': 'unknown'})
+        stats['invoices'] += 1
+    cap = min(MAX_ROWS['invoices'], MAX_ROWS['payments'])
+    for k in range(0, len(invoices), cap):
+        yield (label if k == 0 else f'{label}-{k // cap + 1}'), _ledger(invoices[k:k + cap], payments[k:k + cap])
 
 
 def _ledger(invoices, payments):
@@ -159,7 +174,7 @@ def run(seed=1001, per_ledger=60, only_year=None):
     matcher, corpus = Matcher(), SupplementedCorpus()
     rows, n = [], 0
     for year, ledger, stats in convert(df):
-        if only_year and str(year) != str(only_year):
+        if only_year and not str(year).startswith(str(only_year)):
             continue
         started = time.time()
         base = scan(ledger, matcher, corpus)
