@@ -57,3 +57,11 @@ grubu; tutar = satırlar toplamı (≤ 0 ise atlanır); tarih = fatura tarihi (�
 Ek 1'deki gibi çeyreklere bölünür (dönem 1–3, 4–6, 7–9, 10–12). Enjeksiyon ve örnek ölçütü Fulton ile aynı.
 
 Ölçüt tutmazsa sonuç olduğu gibi yazılır; ayar yapılmaz.
+
+## Ek 1 (18.12.2026, Montgomery koşusundan hiçbir parça sonucu üretilmeden önce)
+
+Montgomery kilitli koşusu ilk parçada `PairLimit` ile durdu: çeyrekler de eşleştiricinin bellek sınırını aşıyor.
+Yalnız aday çift sayıları (algılama sonucu değil) sayıldı: mali dönem (ay) başına 36 parçadan biri (2024 dönem 12)
+yine sınırı aşıyor. Bu yüzden M1'in parçası **mali dönem (ay)** olur; sınırı aşan ay fatura tarihine göre
+**1–15 ve 16–son gün** diye ikiye bölünür. Tohumlar 1021'den parça sırasıyla ardışık devam eder; başka hiçbir şey
+değişmez. Fulton (B) aynen `fulton_v1` parçalarıyla koşulur.
