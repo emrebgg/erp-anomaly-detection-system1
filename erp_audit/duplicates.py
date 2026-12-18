@@ -83,6 +83,35 @@ def numbers_related(a, b):
     return len(short) >= 4 and (long_.startswith(short) or long_.endswith(short))
 
 
+def letters(number):
+    return re.sub(r'[^A-Z]', '', number.upper())
+
+
+def numbers_related_v3(a, b, dense=lambda: False):
+    """Matcher v3 gate (docs/benchmarks/matcher_v3/protocol.md): v2 with two rules narrowed.
+
+    Same digits now also needs compatible letter parts (equal, one empty, or one a prefix/suffix of the other):
+    CHARLES-2022/FRANKS-2022 and ...MAR24/...APR24 are different documents. An adjacent transposition no longer
+    counts inside a dense numbering series (``dense()``), where it matches by chance.
+    """
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    unzero = lambda t: re.sub(r'(?<![0-9])0+(?=[0-9])', '', t)
+    if na == nb or unzero(na) == unzero(nb):
+        return True
+    la, lb = letters(a), letters(b)
+    compatible = (la == lb or not la or not lb or la.startswith(lb) or lb.startswith(la)
+                  or la.endswith(lb) or lb.endswith(la))
+    da = digits(a)
+    if len(da) >= 4 and da == digits(b) and compatible:
+        return True
+    short, long_ = sorted((na, nb), key=len)
+    if len(short) >= 4 and (long_.startswith(short) or long_.endswith(short)):
+        return True
+    return _is_transposition(na, nb) and not dense()
+
+
 def _is_transposition(a, b):
     if len(a) != len(b):
         return False
@@ -104,11 +133,32 @@ class LedgerIndex:
         for r in ledger['receipts']:
             if r.get('accepted'):
                 self.receipts[r['order_id']] += 1
+        self.series = defaultdict(list)
+        for i in self.invoices:
+            self.series[i['supplier_id']].append(i)
         self.shapes = defaultdict(lambda: defaultdict(int))
         self.amounts = defaultdict(int)
         for i in self.invoices:
             self.shapes[i['supplier_id']][shape(i['invoice_no'])] += 1
             self.amounts[(i['supplier_id'], i['amount'])] += 1
+
+    def dense(self, x, y, days=3, span=100, others=3):
+        """v3: does the supplier number densely around x (>= `others` further invoices within +-days, tail +-span)?"""
+        tail = tail_number(x['invoice_no'])
+        if tail is None:
+            return False
+        near = {date.fromisoformat(r['date']).toordinal() for r in (x, y)}
+        count = 0
+        for r in self.series[x['supplier_id']]:
+            if r['id'] in (x['id'], y['id']):
+                continue
+            t = tail_number(r['invoice_no'])
+            d = date.fromisoformat(r['date']).toordinal()
+            if t is not None and abs(t - tail) <= span and any(abs(d - n) <= days for n in near):
+                count += 1
+                if count >= others:
+                    return True
+        return False
 
     def usual_shape(self, supplier):
         counts = self.shapes[supplier]

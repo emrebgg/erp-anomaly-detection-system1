@@ -263,6 +263,25 @@ export interface MatcherV2Run {
   }
 }
 
+export interface MatcherV3Side {
+  recall: number | null
+  natural_model_alerts: number
+  model_alerts_per_1000_invoices: number
+  sample_n: number
+  likely_duplicate_share: number
+  likely_duplicate_ci95: [number, number] | null
+}
+
+export interface MatcherV3Run {
+  source: 'college_station' | 'fulton' | 'montgomery'
+  dataset: string
+  invoices: number
+  seeds: number[]
+  sample_seed: number
+  v2: MatcherV3Side
+  v3: MatcherV3Side
+}
+
 export interface RealDataRun {
   version: string
   dataset: string
@@ -313,6 +332,7 @@ export interface Benchmark {
   /** Duplicate invoices on the real Fulton County payment ledger. */
   real_duplicate_run?: RealDuplicateRun | null
   matcher_v2_runs?: MatcherV2Run[]
+  matcher_v3_runs?: MatcherV3Run[]
   llm: {
     attempts: number
     accepted: number

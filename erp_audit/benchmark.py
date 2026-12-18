@@ -32,6 +32,7 @@ FRESH = tuple(range(911, 917))
 FRESH_V4 = tuple(range(921, 927))  # pre-registered in fresh_blind_protocol_v4.md
 FRESH_V5 = tuple(range(931, 937))  # pre-registered in fresh_blind_protocol_v5.md
 FRESH_V6 = tuple(range(961, 967))  # matcher v2 gate, pre-registered in matcher_v2/protocol.md
+FRESH_V7 = tuple(range(1101, 1107))  # matcher v3 gate, pre-registered in matcher_v3/protocol.md
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1'
 PARAMS = {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 15, 'min_data_in_leaf': 10,
           'feature_fraction': 1.0, 'bagging_fraction': 1.0, 'seed': 20261216, 'deterministic': True,
@@ -176,6 +177,15 @@ if __name__ == '__main__':
             raise SystemExit('fresh_blind_test_v6.json already exists; the blind set is run once only.')
         report = evaluate(FRESH_V6)
         report.update(kind='fresh_blind_synthetic_test', protocol='../matcher_v2/protocol.md',
+                      frozen_commit=sys.argv[2] if len(sys.argv) > 2 else None)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+        print(json.dumps({k: report[k] for k in ('per_type', 'overall', 'duplicate_exact_rule_only', 'seconds')}, indent=2))
+    elif command == 'fresh-v7':
+        out = REPORT / 'fresh_blind_test_v7.json'
+        if out.exists():
+            raise SystemExit('fresh_blind_test_v7.json already exists; the blind set is run once only.')
+        report = evaluate(FRESH_V7)
+        report.update(kind='fresh_blind_synthetic_test', protocol='../matcher_v3/protocol.md',
                       frozen_commit=sys.argv[2] if len(sys.argv) > 2 else None)
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps({k: report[k] for k in ('per_type', 'overall', 'duplicate_exact_rule_only', 'seconds')}, indent=2))

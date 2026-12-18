@@ -19,6 +19,7 @@ import {
   type AuditType,
   type Benchmark,
   type MatcherV2Run,
+  type MatcherV3Run,
   type RealDataRun,
   type RealDuplicateRun,
   type Rates,
@@ -1266,6 +1267,71 @@ function RealDuplicateCard({ r }: { r: RealDuplicateRun }) {
 
 const LEDGER_NAME: Record<MatcherV2Run['source'], string> = { fulton: 'Fulton County (GA)', montgomery: 'Montgomery County (MD)' }
 
+const V3_LEDGER: Record<MatcherV3Run['source'], string> = {
+  college_station: 'College Station (TX) · yeni',
+  fulton: 'Fulton County (GA) · tasarım verisi',
+  montgomery: 'Montgomery County (MD) · tasarım verisi',
+}
+
+function MatcherV3Card({ runs }: { runs: MatcherV3Run[] }) {
+  const share = (s: MatcherV3Run['v2']) =>
+    s.sample_n < 20 ? `${s.sample_n} uyarı` : `${p(s.likely_duplicate_share)} (n=${s.sample_n})`
+  return (
+    <Card>
+      <CardHeader
+        title="Eşleştirici v3 denemesi: daha az ama daha isabetli uyarı (varsayılan değil)"
+        description="v2 ile aynı parçalar · ön kayıt matcher_v3/protocol.md · sentetik kör test 1101–1106"
+        actions={<Badge tone="warning">Ölçüt çoğunda tutmadı</Badge>}
+      />
+      <div className="overflow-x-auto px-5 py-4">
+        <table className="w-full min-w-[36rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Defter</th>
+              <th className="py-1 pr-3 font-semibold">Eklenen mükerrer yakalama</th>
+              <th className="py-1 pr-3 font-semibold">Model uyarısı / 1.000 fatura</th>
+              <th className="py-1 pr-3 font-semibold">Örnekte olası mükerrer</th>
+            </tr>
+          </thead>
+          <tbody>
+            {runs.map((r) => (
+              <tr key={r.source} className="border-t border-line">
+                <td className="py-1.5 pr-3 text-ink">
+                  {V3_LEDGER[r.source]}
+                  <div className="text-xs text-muted">
+                    {int.format(r.invoices)} fatura{r.seeds.length ? ` · tohum ${r.seeds[0]}–${r.seeds[r.seeds.length - 1]}` : ' · yalnız okuma'}
+                  </div>
+                </td>
+                <td className="tnum py-1.5 pr-3">
+                  {r.v3.recall == null || r.v2.recall == null ? '—' : (
+                    <>
+                      {p(r.v2.recall)} → <span className="font-semibold text-ink">{p(r.v3.recall)}</span>
+                    </>
+                  )}
+                </td>
+                <td className="tnum py-1.5 pr-3">
+                  {r.v2.model_alerts_per_1000_invoices.toLocaleString('tr-TR')} → <span className="font-semibold text-ink">{r.v3.model_alerts_per_1000_invoices.toLocaleString('tr-TR')}</span>
+                </td>
+                <td className="tnum py-1.5 pr-3">
+                  {share(r.v2)} → <span className="font-semibold text-ink">{share(r.v3)}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs text-muted">
+          v3, v2'nin iki sızıntısını kapatır: aynı rakamlı numaralarda harf kısmı da uyuşmalı (CHARLES-2022 / FRANKS-2022 artık uyarı
+          değil) ve sıkı numaralı toplu seride rakam yer değiştirmesi sayılmaz. Uyarılar daha isabetli oldu ama ön kayıtlı ölçütlerin çoğu
+          tutmadı: sentetik kör testte mükerrer yakalama %74,3 (v2 de bu tohumlarda aynı), College Station'da %78,3 (ölçüt %80),
+          Montgomery okumasında olası mükerrer %35 (ölçüt %50). Bu yüzden uygulama v2 ile çalışmaya devam ediyor. College Station'da kalan
+          6 uyarının 6'sı aynı iç numaranın aynı tutarla haftalar arayla iki ayrı çekle ödenmesi. Okumayı yazılı ölçütle Claude yaptı, insan
+          denetçi değil.
+        </p>
+      </div>
+    </Card>
+  )
+}
+
 function MatcherV2Card({ runs }: { runs: MatcherV2Run[] }) {
   const passed = runs.every((r) => r.gate_on.recall >= 0.8 && r.gate_on.precision_injection >= 0.95 && r.model_alert_reduction >= 0.8)
   return (
@@ -1693,6 +1759,7 @@ export default function ErpAuditPage() {
       {(bench.data?.real_data_runs ?? []).map((r, i) => (
         <RealDataCard key={r.version} r={r} latest={i === 0} />
       ))}
+      {!!bench.data?.matcher_v3_runs?.length && <MatcherV3Card runs={bench.data.matcher_v3_runs} />}
       {!!bench.data?.matcher_v2_runs?.length && <MatcherV2Card runs={bench.data.matcher_v2_runs} />}
       {bench.data?.real_duplicate_run && <RealDuplicateCard r={bench.data.real_duplicate_run} />}
       {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
