@@ -527,8 +527,8 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     from procurement_desktop.app import create_app
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    assert [r['version'] for r in body['fresh_runs']] == ['v6 · eşleştirici v2', 'v5', 'v4', 'v3']
-    assert body['fresh']['seeds'] == list(benchmark.FRESH_V6) and 'research_before_approval' in body['fresh']['per_type']
+    assert [r['version'] for r in body['fresh_runs']] == ['v7 · eşleştirici v3', 'v6 · eşleştirici v2', 'v5', 'v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V7) and 'research_before_approval' in body['fresh']['per_type']
 
 
 def test_v6_blind_run_is_the_gated_matcher_and_reproduces():
@@ -541,6 +541,19 @@ def test_v6_blind_run_is_the_gated_matcher_and_reproduces():
     _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V6, matcher), report)
 
 
+def test_v7_blind_run_is_the_v3_matcher_and_reproduces(matcher):
+    assert matcher.gate == 2  # v3 missed its criteria; the default stays v2
+    matcher = Matcher()
+    matcher.gate = 3
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v7.json').read_text(encoding='utf-8'))
+    assert report['seeds'] == list(benchmark.FRESH_V7)
+    assert report['protocol'] == '../matcher_v3/protocol.md'
+    assert report['code_sha256']['duplicates.py'] == _blob_sha(report['frozen_commit'], 'erp_audit/duplicates.py')
+    # Pre-registered criterion (duplicate recall >= 80%) was not met; the result stays as published.
+    assert report['per_type']['duplicate_invoice']['recall'] < 0.8 and report['per_type']['duplicate_invoice']['fp'] == 0
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V7, matcher), report)
+
+
 def test_benchmark_api_reports_matcher_v2_on_two_real_ledgers(tmp_path):
     from procurement_desktop.app import create_app
 
@@ -550,6 +563,17 @@ def test_benchmark_api_reports_matcher_v2_on_two_real_ledgers(tmp_path):
         assert r['gate_on']['recall'] >= 0.8 and r['model_alert_reduction'] >= 0.8
         assert r['gate_on']['natural_by_relation'] == {'iliskili': r['gate_on']['natural_model_alerts']}
     assert runs[1]['seeds'][0] == 1021 and runs[1]['sample']['seed'] == 967
+
+
+def test_benchmark_api_reports_matcher_v3_on_three_real_ledgers(tmp_path):
+    from procurement_desktop.app import create_app
+
+    runs = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()['matcher_v3_runs']
+    assert [r['source'] for r in runs] == ['college_station', 'fulton', 'montgomery']
+    for r in runs:
+        assert r['v3']['natural_model_alerts'] <= r['v2']['natural_model_alerts']
+    assert runs[0]['seeds'] == [1201, 1202, 1203] and runs[0]['v3']['recall'] < 0.8
+    assert runs[2]['v3']['recall'] is None and runs[2]['v3']['likely_duplicate_share'] < 0.5
 
 
 def test_triage_backup_round_trip_never_overwrites(tmp_path):

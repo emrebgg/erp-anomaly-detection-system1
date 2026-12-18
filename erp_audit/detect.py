@@ -57,9 +57,10 @@ class Matcher:
             raise ValueError('erp_matcher_feature_mismatch')
         self.state = state
         self.threshold = state['threshold']
-        # Number-relation gate on model matches: False = v1 (none), 2 = v2 (numbers_related),
-        # 3 = v3 (numbers_related_v3, docs/benchmarks/matcher_v3/protocol.md).
-        self.gate = 3
+        # Number-relation gate on model matches: False = v1 (none), 2 = v2 (numbers_related, default),
+        # 3 = v3 (numbers_related_v3). v3 missed most of its pre-registered criteria
+        # (docs/benchmarks/matcher_v3/protocol.md), so the default stays v2.
+        self.gate = 2
         self.booster = lgb.Booster(model_file=str(Path(directory) / 'dup_lgbm.txt'))
 
     def score(self, matrix):
