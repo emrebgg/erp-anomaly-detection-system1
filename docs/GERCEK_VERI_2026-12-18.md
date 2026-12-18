@@ -9,7 +9,13 @@
    kabulden-önce-ödeme uyarılarının **85/85'i** ham logda gerçek bir 3 yollu eşleme sapması; kalan 15 fazla ödeme uyarısı
    belirsiz (logda ödeme tutarı yok).
 
-Bu sonuçlar ödeme tarafı iki türle sınırlıdır. Mükerrer fatura ve 22/d türleri bu veride ölçülemez (fatura numarası ve
+3. **Mükerrer fatura, gerçek kamu ödeme defterinde** (Fulton County, ABD; 206.869 fatura kaydı; tohum 1001–1008):
+   480 enjekte mükerrerin **421'i** bulundu (yakalama %87,7; ön kayıtlı ölçüt ≥ %90 **tutmadı**), enjeksiyonun yanlış
+   uyarısı 9 (isabet %97,9). Ama defterde kendiliğinden **16.783** mükerrer uyarısı çıktı; örnek okuması öğrenen
+   eşleştiricinin gerçek fatura numaralarında **çok fazla yanlış alarm** verdiğini gösteriyor (§6). Bu, sistemin gerçek
+   veride ölçülmüş en önemli zayıflığıdır.
+
+Ödeme tarafı sonuçları (1–2) iki türle sınırlıdır. Mükerrer fatura ve 22/d türleri bu veride ölçülemez (fatura numarası ve
 alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık bir veri bulunamadı (§4).
 
 ## 0. Hocaya gösterilecek tablo (eşleme v3, ön kayıt `protocol_v3.md`, commit `6b5252a`)
@@ -84,8 +90,9 @@ alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık 
 > "Sistem gerçek bir SAP satın alma logunda çalıştı. Bu loga bilinen 600 ödeme anomalisi eklendiğinde hepsini buldu ve
 > eklemeden kaynaklanan hiç yanlış uyarı vermedi. Logda kendiliğinden bulduğu kabulden-önce-ödeme uyarılarından örneklenen
 > 85'inin hepsi ham kayıtta gerçek bir kontrol sapması. Fazla ödeme uyarıları bu kaynakta doğrulanamıyor, çünkü logda ödeme
-> tutarı yok. Mükerrer fatura ve 22/d türlerinin gerçek veride ölçümü için etiketli veri yok; bunlar sentetik kör testle
-> (P %99,3 / R %98,7) ölçüldü."
+> tutarı yok. Mükerrer fatura gerçek bir ABD ilçe ödeme defterinde sınandı: eklenen mükerrerlerin %88'ini buluyor, ama
+> gerçek fatura numaralarında çok fazla yanlış alarm veriyor; bu türün gerçek veride iyileştirilmesi gerekiyor. 22/d
+> türleri için gerçek etiketli veri yok; sentetik kör testle (P %99,3 / R %98,7) ölçüldü."
 
 Söylenmemesi gereken: "gerçek veride %100 doğruluk" (yalnız iki tür, enjeksiyonlu; örnek sınıflamasını Claude yaptı),
 "fazla ödeme gerçek veride doğrulandı", "Türk hastane verisinde ölçüldü".
@@ -109,13 +116,59 @@ Veri: `data/bpi2019/normalized` (repo dışında; SHA-256'lar sonuç dosyasında
   22/d limit ve bölünmüş alım için yetersiz.
 - Önceki tur (Prozorro, SECOP, Opentender, TED): `GERCEK_VERI_2026-12-17.md` §1.
 
-## 5. Sıradaki adımlar (önem sırasıyla)
+## 5. Sıradaki adımlar
 
-1. **İnsan denetçi doğrulaması.** Örnek sınıflamasını Claude yaptı. 963 örneğinin 100 uyarısı (olay izleriyle,
-   `bpi2019_alert_sample_v3.json`) bir denetçiye veya hocaya kör olarak sınıflatılır; Claude ile uyum (Cohen kappa)
-   raporlanır. Protokol taslağı: `EXPERT_VALIDATION_PROTOCOL_2026-12-16.md`.
-2. **Türk kurumundan gerçek defter.** Mükerrer fatura ve 22/d türleri için tek yol: bir idareden (ör. hastane) anonim
-   bir yıllık satın alma-ödeme dökümü. Sistem bu biçimi zaten okuyor (JSON/Excel yükleme). Etiket, kurumun kendi
-   iç denetim/Sayıştay bulgularından gelir.
-3. ~~**Arayüzde gösterim.**~~ yapıldı: ERP denetimi → Ölçüm kayıtları, "Gerçek veri" kartları.
-4. ~~Yeni tohumla tekrar~~ yapıldı (§0, tohum 991–996, örnek 964). Bir sonraki ölçüm için: enjeksiyon 1001–1006, örnek 965.
+1. ~~Arayüzde gösterim~~ yapıldı: ERP denetimi → Ölçüm kayıtları, "Gerçek veri" kartları.
+2. ~~Yeni tohumlarla tekrar~~ yapıldı (§0, tohum 991–996, örnek 964).
+3. **Mükerrer eşleştirici v2 (en önemli iş).** Gerçek veride ölçülen hata kaynağına göre bir kapı: numaralar
+   ilişkisizse (rakamlar ortak değil, düzenleme uzaklığı büyük) veya ardışık seri numarasıysa model adayı uyarıya
+   dönüşmez; aynı numaralı farklı tutarlar "kısmi ödeme" olarak ayrılır. Ölçüm: yeni ön kayıt, Fulton'da kullanılmamış
+   tohumlar (1011–1018, örnek 966) **ve** sentetik regresyon için yeni kör set (961–966). Fulton verisi bu ölçümden sonra
+   bir kez daha kullanılırsa yeni bir gerçek veri kaynağı da eklenmeli (ör. Los Angeles Controller faturaları veya
+   Chicago satıcı ödemeleri), çünkü kapı Fulton'a bakılarak tasarlanmış olacak.
+4. Fazla ödeme türü hâlâ gerçek veride doğrulanmadı (BPI'da tutar yok; Fulton'da fatura tutarı ödeme tutarından türetiliyor).
+
+## 6. Mükerrer fatura: Fulton County gerçek ödeme defteri
+
+Ön kayıt `docs/benchmarks/fulton_v1/protocol.md` (commit `efa3764`; Ek 1 `0f61f93`: eşleştiricinin bellek sınırına
+takılan 2025 mali yılı çeyreklere bölündü, karar sonuç görülmeden verildi). Kaynak: Fulton County (Georgia) "Vendor
+Payments", `data.fultoncountyga.gov` `mxhc-krcg`, CC BY 4.0, 236.351 satır (2022–2026). Eşleme F1: fatura = satıcı +
+satıcı fatura no + ödeme belgesi. Sonuç: `result_v1.json`, örnek `natural_sample_965.json`. Dedektör ve eşleştirici
+modeli (sentetik eğitim) değiştirilmedi.
+
+**Enjeksiyon** (8 parça × 60, sentetik üretecin mükerrer dağılımı aynen):
+
+| | Değer [%95 GA] |
+|---|---|
+| Yakalama | **421/480 = %87,7** [84,5–90,4] (ölçüt ≥ %90: tutmadı) |
+| Enjeksiyon kaynaklı isabet | %97,9 [96,1–98,9] (9 yeni yanlış uyarı) |
+| Yalnız birebir numara kuralı | %41,0 |
+| Katı alt sınır isabet (doğal uyarılar yanlış sayılırsa) | %2,4 |
+
+Numara biçimine göre: exact 194/194, ocr 63/63, separator 40/40, strip_zeros 16/16, case 7/7, strip_prefix 51/57,
+transpose 36/62, **digit 14/41**. Kaçırılan 59 kaydın 25'inde numara bir tarih veya dönem taşıyor (`05-2025`,
+`MARCH_2026`, `RYW-03-2026`); bir rakamı değişince geçerli başka bir dönemin fatura numarası oluyor. Bu kopyalar
+gerçek defterde ayrı bir aylık fatura ile ayırt edilemez; sentetik numaralarda bu durum yoktu.
+
+**Doğal uyarılar.** Enjeksiyonsuz taramada 16.783 mükerrer uyarısı (1.000 faturada 81): 15.226'sı öğrenen
+eşleştiriciden, 1.549'u birebir numara kuralından. Ön kayıtlı ölçütle 100 uyarılık örnek (tohum 965, okuyan Claude):
+
+| Sınıf (ön kayıtlı ölçüt) | Birebir numara (12) | Öğrenen model (88) |
+|---|---:|---:|
+| İade ile doğrulanan | 1 | 11 |
+| Mükerrer ödeme adayı (tutar eşit, ikisi de ödenmiş) | 1 | 59 |
+| Kısmi ödeme (aynı numara, farklı tutar; meşru) | 10 | — |
+| Farklı belge (yanlış alarm) | — | 18 |
+
+Ön kayıtlı ölçüte göre yanlış alarm payı %28 [20–37]. **Ama bu ölçüt fazla cömert çıktı:** "tutar eşit, ikisi de
+ödenmiş" sınıfı, aynı tutarlı tekrarlayan hizmet faturalarını da mükerrer aday sayıyor. Koşudan sonra numaralara
+bakıldı (ön kayıtta yok, açıkça koşu sonrası): 88 model uyarısının yalnız **5'inde** numaralar ilişkili (aynı rakamlar
+veya biri ötekini içeriyor, ör. `2000216741` / `INV2000216741`, 107.967,99 USD aynı gün); **27'si** ardışık
+numaralı aynı tutarlı faturalar (`48627`/`48628`), **56'sının** numaraları ilgisiz (`009998`/`084120`). Bu okuma ile
+öğrenen modelin gerçek veride isabeti yaklaşık **%6** [2–13]. İade sınıfı da zayıf bir kanıt: aynı tutarlı iade,
+tekrarlayan aynı tutarlı faturalarda tesadüfen de bulunur.
+
+**Yorum.** Sentetik kör testte mükerrer fatura isabet/yakalama %98,6/%92,8 idi. Gerçek numaralandırmada model aynı
+tutar + yakın tarih + biçimce benzer numara görünce mükerrer diyor; gerçek defterde bu desen tekrarlayan normal
+faturalarda çok yaygın. Birebir numara kuralı ise çoğunlukla kısmi ödemeleri yakalıyor. **Mükerrer fatura için gerçek
+veride yüksek doğruluk iddiası yapılamaz;** düzeltme yeni sürüm ve yeni ölçüm gerektirir (§5).
