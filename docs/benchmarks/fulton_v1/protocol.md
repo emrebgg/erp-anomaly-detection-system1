@@ -71,3 +71,12 @@ Raporlanan: sınıf sayıları; "yanlış alarm" payı = (iptal_yeniden_odeme + 
 
 `erp_audit/detect.py`, `erp_audit/duplicates.py`, motor, eşleştirici modeli değişmez. Yeni kod yalnız içe aktarıcı ve
 ölçüm aracıdır. Geliştirme için yalnız **tohum 99, yalnız 2022 parçası** kullanılabilir.
+
+## Ek 1 (18.12.2026, kilitli sonuç görülmeden)
+
+Doğal örnek koşusu bir mali yılda eşleştiricinin bellek sınırına (`PairLimit`: aynı tedarikçide 250.000'den fazla aday
+çift) takılıp durdu; kilitli enjeksiyon koşusu da aynı yılda duracağı için sonucu okunmadan durduruldu (dosya
+yazılmadı). Sistemin kendi hata mesajındaki çözüm uygulanır: `PairLimit` veren mali yıl, mali dönemlere göre çeyreklere
+(`fy_period` 1–3, 4–6, 7–9, 10–12) bölünür; diğer yıllar bölünmez. Tohumlar parça sırasıyla 1001'den ardışık verilir
+(parça 6'yı aşarsa 1007, 1008, … kullanılır). Çeyrek sınırını aşan doğal çiftler görülmez; bu raporlanır.
+Enjeksiyon, metrikler ve ölçütler değişmez.
