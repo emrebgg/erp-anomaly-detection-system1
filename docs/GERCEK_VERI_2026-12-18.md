@@ -14,6 +14,10 @@
    uyarısı 9 (isabet %97,9). Ama defterde kendiliğinden **16.783** mükerrer uyarısı çıktı; örnek okuması öğrenen
    eşleştiricinin gerçek fatura numaralarında **çok fazla yanlış alarm** verdiğini gösteriyor (§6). Bu, sistemin gerçek
    veride ölçülmüş en önemli zayıflığıdır.
+4. **Eşleştirici v2** (ön kayıt `matcher_v2/protocol.md`, §7): numara ilişkisi kapısıyla model uyarıları iki gerçek
+   defterde **%96–97** azaldı (Fulton 15.226 → 605; Montgomery 79.278 → 2.538), eklenen mükerrerleri yakalama
+   %82,7 / %81,6, enjeksiyon isabeti %99,0 / %99,3; sentetik kör test 961–966 genel %99,7 / %95,7. Ön kayıtlı ölçütler
+   üçünde de tuttu. Ama kalan model uyarılarının koşu sonrası okumayla yalnız ~%10–16'sı olası mükerrer.
 
 Ödeme tarafı sonuçları (1–2) iki türle sınırlıdır. Mükerrer fatura ve 22/d türleri bu veride ölçülemez (fatura numarası ve
 alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık bir veri bulunamadı (§4).
@@ -120,7 +124,7 @@ Veri: `data/bpi2019/normalized` (repo dışında; SHA-256'lar sonuç dosyasında
 
 1. ~~Arayüzde gösterim~~ yapıldı: ERP denetimi → Ölçüm kayıtları, "Gerçek veri" kartları.
 2. ~~Yeni tohumlarla tekrar~~ yapıldı (§0, tohum 991–996, örnek 964).
-3. **Mükerrer eşleştirici v2 (en önemli iş).** Gerçek veride ölçülen hata kaynağına göre bir kapı: numaralar
+3. ~~Mükerrer eşleştirici v2~~ yapıldı (§7). Öneri metni: Gerçek veride ölçülen hata kaynağına göre bir kapı: numaralar
    ilişkisizse (rakamlar ortak değil, düzenleme uzaklığı büyük) veya ardışık seri numarasıysa model adayı uyarıya
    dönüşmez; aynı numaralı farklı tutarlar "kısmi ödeme" olarak ayrılır. Ölçüm: yeni ön kayıt, Fulton'da kullanılmamış
    tohumlar (1011–1018, örnek 966) **ve** sentetik regresyon için yeni kör set (961–966). Fulton verisi bu ölçümden sonra
@@ -172,3 +176,73 @@ tekrarlayan aynı tutarlı faturalarda tesadüfen de bulunur.
 tutar + yakın tarih + biçimce benzer numara görünce mükerrer diyor; gerçek defterde bu desen tekrarlayan normal
 faturalarda çok yaygın. Birebir numara kuralı ise çoğunlukla kısmi ödemeleri yakalıyor. **Mükerrer fatura için gerçek
 veride yüksek doğruluk iddiası yapılamaz;** düzeltme yeni sürüm ve yeni ölçüm gerektirir (§5).
+
+## 7. Mükerrer eşleştirici v2: numara ilişkisi kapısı
+
+Ön kayıt `docs/benchmarks/matcher_v2/protocol.md` (commit `27e1bd7`; Montgomery için Ek 1 `6c76a1d`, Ek 2 `36c7247`,
+ikisi de sonuç görülmeden). Değişiklik tek: öğrenen modelin adayı ancak numaralar **ilişkiliyse** uyarı olur
+(aynı metin, baştaki sıfır, önek/sonek, iki komşu karakterin yer değiştirmesi; `duplicates.numbers_related`).
+Birebir numara kuralı, model, öznitelikler ve eşik değişmedi; kapı kapatılınca v1 aynen çıkar ve yayımlanmış v1–v5
+sonuçlarını üreten testler artık kapıyı kapalı tutar. Bilinen bedel önceden yazıldı: tek karakteri değişmiş numaralar
+(sentetikte %10) model yolundan yakalanmaz; gerçek defterde ardışık seri ve dönem numarasından ayırt edilemiyor.
+
+**A. Sentetik kör test, tohum 961–966** (tek koşu, dondurulmuş commit `747bccd`): genel isabet **%99,7**, yakalama
+**%95,7**; mükerrer fatura isabet **%98,4**, yakalama **%82,5** (v5: %97,3/%94,7). Diğer altı tür kusursuz.
+Ölçüt (≥ %99 / ≥ %95; mükerrer ≥ %95 / ≥ %80) **tuttu**.
+
+**B. Fulton County, tohum 1011–1018, örnek 966** (aynı parçalar kapı kapalı/açık):
+
+| | v1 (kapı kapalı) | **v2 (kapı açık)** |
+|---|---|---|
+| Eklenen 480 mükerrerden bulunan | 429 (%89,4) | **397 (%82,7 [79,1–85,8])** |
+| Eklemeden doğan yanlış uyarı | 9 (isabet %97,9) | **4 (isabet %99,0)** |
+| Defterin kendi uyarısı (toplam / model) | 16.775 / 15.226 | **2.154 / 605** |
+| Model uyarılarında numara ilişkisi | ilişkili 529, ardışık 4.330, ilgisiz 10.367 | ilişkili 605 |
+
+Model uyarıları **%96** azaldı. Ölçüt (yakalama ≥ %80, enjeksiyon isabeti ≥ %95, model uyarısı ≥ %80 az) **tuttu**.
+Türlere göre kayıp beklenen yerde: tek rakam 22/52 → 0/52; önek 56 → 50/59; baştaki sıfır 18 → 14/20; diğerleri aynı.
+
+Örnek 966 (100 uyarı, okuyan Claude, yazılı ölçüt): ön kayıtlı yanlış alarm payı **%68** [58–76] ama bunun nedeni
+artık model değil: 62 uyarı **birebir numara kuralından** gelen, aynı numaralı farklı tutarlı **kısmi ödeme**
+(kural v1'den beri değişmedi). Okunan 31 model uyarısının **24'ü** aynı tutarlı ve ikisi de ödenmiş mükerrer ödeme
+adayı, 1'i sonraki iadeyle doğrulanan, 6'sı farklı belge; hepsinde numaralar ilişkili. v1'de model uyarılarının
+yaklaşık %6'sı ilişkiliydi.
+
+Ön kayıttaki **iade sinyali beklentisi tutmadı**: aynı tutarlı sonraki iade bulunan uyarıların payı %8,6 → %2,8.
+Sinyal zayıf: tekrarlayan aynı tutarlı faturalar, aynı tutarlı iadelerle de tesadüfen eşleşiyor.
+
+**C. Montgomery County (MD), mali yıl 2024–2026, eşleme M1, tohum 1021–1057, örnek 967.** Kaynak
+`data.montgomerycountymd.gov` `vpf9-6irq` (lisans belirtilmemiş; ham veri depoda yok, SHA-256'lar sonuç dosyasında).
+744.533 satır → 638.708 fatura; 37 parça (mali ay; 2024/12 yarıya bölündü, Ek 1). Kapı bu defter taranmadan tasarlandı;
+tasarımdan önce yalnız alan adları ve 12 örnek satır görüldü.
+
+| | v1 (kapı kapalı) | **v2 (kapı açık)** |
+|---|---|---|
+| Eklenen 2.220 mükerrerden bulunan | 1.942 (%87,5) | **1.811 (%81,6 [79,9–83,1])** |
+| Eklemeden doğan yanlış uyarı | 36 (isabet %98,2) | **13 (isabet %99,3)** |
+| Defterin kendi model uyarısı | 79.278 (1.000 faturada 124) | **2.538 (1.000 faturada 4)** |
+| Model uyarılarında numara ilişkisi | ilişkili 1.825, ardışık 14.699, ilgisiz 62.754 | ilişkili 2.538 |
+
+Model uyarıları **%96,8** azaldı; ölçüt **tuttu**. Kayıp yine tek rakam (94/216 → 0/216) ve baştaki sıfır/önekte.
+Örnek 967'de ön kayıtlı yanlış alarm payı %22 [15–31]; 76 uyarı "aynı tutar, ikisi de ödenmiş" sınıfında.
+
+**Koşu sonrası okuma (ön kayıtta yok; iki defterin örneğindeki bütün model uyarıları satır satır):** ön kayıtlı
+ölçüt yine fazla cömert. Montgomery'deki 99 model uyarısının **54'ü** aynı gün, aynı tutarlı (503 $) toplu
+`HHS|1-…` ödeme serisinde iki komşu rakamı yer değiştirmiş numaralar: sıkı numaralı bir seride bu tesadüfen tutuyor.
+**19'u** yalnız dönem etiketi farklı aylık faturalar (`…MAR24`/`…APR24`), 12'sinde tutar farklı. Olası mükerrer
+görünen yalnız **~10** (ör. `WO-11312962`/`WO-11312962-1`, `021225`/`021225A`, aynı gün aynı tutar). Fulton'daki 31
+model uyarısının çoğu harf kısmı bambaşka kişi/kod adı taşıyan aynı yıllı numaralar (`CHARLES-2022`/`FRANKS-2022`);
+olası mükerrer **~5** (`404 M88-7948 948-0524`/`404M88-7948 948-0524`, `8DB8BV`/`8DB8BV-A`, `507548`/`507458`).
+
+**Yorum.** v2, gerçek defterde iş yükünü 1.000 faturada 70–124 uyarıdan 4–10'a indirdi ve enjeksiyonların %82'sini
+korudu; ölçütler iki gerçek defterde ve sentetik kör testte tuttu. Ama kalan model uyarılarının gerçek isabeti hâlâ
+düşük (koşu sonrası okuma: Fulton ~%16, Montgomery ~%10). İki kapı kuralı delik bırakıyor: (1) "rakamlar aynı" kuralı
+harf kısmı ilgisiz numaraları (kişi adı + yıl, ay adı + hesap no) geçiriyor; (2) yer değiştirme kuralı sıkı numaralı
+toplu seride tesadüfen tutuyor. **Mükerrer fatura için gerçek veride "yüksek isabet" iddiası hâlâ yapılamaz;**
+yapılabilecek doğru iddia "v1'in aşırı uyarısı %96 azaltıldı, kalan uyarı inceleme listesi olarak makul boyutta".
+
+**Sıradaki iş (v3, yeni ön kayıt ve üçüncü bir gerçek defterle).** (1) "Rakamlar aynı" kuralı yalnız harf kısımları
+da ilişkiliyse (biri boş veya ötekinin öneki) geçerli olsun; ay/dönem adı farkı ilişkisiz sayılsın. (2) Yer değiştirme
+yalnız satıcının aynı gün ±100 numara aralığında başka faturası yoksa geçerli olsun. (3) Fulton'da birebir numara
+kuralından gelen aynı numaralı farklı tutarlı kayıtlar çoğunlukla kısmi/parçalı ödeme. Bunları mükerrerden ayırmak (ör. tutar toplamı fatura tutarını aşmıyorsa
+kısmi ödeme) yeni sürüm ve yeni ön kayıt ister; bu turda yapılmadı.

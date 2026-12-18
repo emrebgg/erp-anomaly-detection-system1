@@ -21,7 +21,7 @@ from procurement_legal.schemas import Context, ReviewRequest
 from procurement_legal.sources import applicability, catalog
 
 from . import VERSION
-from .duplicates import FEATURES, candidate_pairs, features, norm
+from .duplicates import FEATURES, candidate_pairs, features, norm, numbers_related
 
 MODEL_DIR = Path(__file__).parent / 'model'
 TYPES = {
@@ -57,6 +57,8 @@ class Matcher:
             raise ValueError('erp_matcher_feature_mismatch')
         self.state = state
         self.threshold = state['threshold']
+        # v2: a model match also needs related invoice numbers (numbers_related); False reproduces v1.
+        self.gate = True
         self.booster = lgb.Booster(model_file=str(Path(directory) / 'dup_lgbm.txt'))
 
     def score(self, matrix):
@@ -215,7 +217,8 @@ def candidates(ledger, matcher, corpus):
         if exact_pair[k]:
             keep.add(k)
             used.update((x['id'], y['id']))
-        elif scores[k] >= matcher.threshold and x['id'] not in used and y['id'] not in used:
+        elif (scores[k] >= matcher.threshold and x['id'] not in used and y['id'] not in used
+              and (not getattr(matcher, 'gate', False) or numbers_related(x['invoice_no'], y['invoice_no']))):
             keep.add(k)
             used.update((x['id'], y['id']))
     for k in sorted(keep):

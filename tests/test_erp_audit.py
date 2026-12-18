@@ -30,6 +30,14 @@ def matcher():
 
 
 @pytest.fixture(scope='module')
+def matcher_v1():
+    """Published v1-v5 results predate the matcher v2 gate; they are reproduced with it off."""
+    m = Matcher()
+    m.gate = False
+    return m
+
+
+@pytest.fixture(scope='module')
 def ledger():
     return generate(DEV)
 
@@ -149,7 +157,8 @@ def _blob_sha(commit, path):
     return hashlib.sha256(blob).hexdigest()
 
 
-def test_locked_test_reproduces_the_published_v3(matcher):
+def test_locked_test_reproduces_the_published_v3(matcher_v1):
+    matcher = matcher_v1
     report = json.loads((benchmark.REPORT / 'locked_test_v3.json').read_text(encoding='utf-8'))
     first = json.loads((benchmark.REPORT / 'locked_test_first_run.json').read_text(encoding='utf-8'))
     assert report['post_test_change']['first_run_overall'] == first['overall']
@@ -323,7 +332,8 @@ def test_generator_labels_follow_dated_limit():
             assert float(o['amount']) <= limit_on(day.fromisoformat(o['date']))
 
 
-def test_fresh_blind_run_matches_preregistration_and_reproduces(matcher):
+def test_fresh_blind_run_matches_preregistration_and_reproduces(matcher_v1):
+    matcher = matcher_v1
     report = json.loads((benchmark.REPORT / 'fresh_blind_test.json').read_text(encoding='utf-8'))
     protocol = (benchmark.REPORT / 'fresh_blind_protocol.md').read_text(encoding='utf-8')
     assert report['seeds'] == list(benchmark.FRESH) and report['frozen_commit']
@@ -500,7 +510,8 @@ def test_research_before_approval_type_flags_reversed_order_and_spares_same_day(
     assert [r['source_id'] for r in alert['engine']['legal_references']] == ['TR-DT-4'] and alert['engine']['legal_ready']
 
 
-def test_v4_blind_run_matches_preregistration_and_reproduces(matcher):
+def test_v4_blind_run_matches_preregistration_and_reproduces(matcher_v1):
+    matcher = matcher_v1
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v4.json').read_text(encoding='utf-8'))
     protocol = (benchmark.REPORT / 'fresh_blind_protocol_v4.md').read_text(encoding='utf-8')
     assert report['seeds'] == list(benchmark.FRESH_V4) and report['protocol'] == 'fresh_blind_protocol_v4.md'
@@ -516,8 +527,27 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     from procurement_desktop.app import create_app
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    assert [r['version'] for r in body['fresh_runs']] == ['v5', 'v4', 'v3']
-    assert body['fresh']['seeds'] == list(benchmark.FRESH_V5) and 'research_before_approval' in body['fresh']['per_type']
+    assert [r['version'] for r in body['fresh_runs']] == ['v6 · eşleştirici v2', 'v5', 'v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V6) and 'research_before_approval' in body['fresh']['per_type']
+
+
+def test_v6_blind_run_is_the_gated_matcher_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v6.json').read_text(encoding='utf-8'))
+    assert report['seeds'] == list(benchmark.FRESH_V6) and matcher.gate
+    assert report['protocol'] == '../matcher_v2/protocol.md'
+    assert report['code_sha256']['duplicates.py'] == _blob_sha(report['frozen_commit'], 'erp_audit/duplicates.py')
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V6, matcher), report)
+
+
+def test_benchmark_api_reports_matcher_v2_on_two_real_ledgers(tmp_path):
+    from procurement_desktop.app import create_app
+
+    runs = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()['matcher_v2_runs']
+    assert [r['source'] for r in runs] == ['fulton', 'montgomery']
+    for r in runs:
+        assert r['gate_on']['recall'] >= 0.8 and r['model_alert_reduction'] >= 0.8
+        assert r['gate_on']['natural_by_relation'] == {'iliskili': r['gate_on']['natural_model_alerts']}
+    assert runs[1]['seeds'][0] == 1021 and runs[1]['sample']['seed'] == 967
 
 
 def test_triage_backup_round_trip_never_overwrites(tmp_path):
@@ -616,7 +646,8 @@ def test_role_check_uses_the_noun_that_names_the_id(text, flagged):
     assert bool(found) is flagged
 
 
-def test_v5_blind_run_matches_preregistration_and_reproduces(matcher):
+def test_v5_blind_run_matches_preregistration_and_reproduces(matcher_v1):
+    matcher = matcher_v1
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v5.json').read_text(encoding='utf-8'))
     protocol = (benchmark.REPORT / 'fresh_blind_protocol_v5.md').read_text(encoding='utf-8')
     assert report['seeds'] == list(benchmark.FRESH_V5) and report['protocol'] == 'fresh_blind_protocol_v5.md'

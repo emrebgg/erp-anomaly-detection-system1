@@ -1,0 +1,6347 @@
+{
+ "version": "matcher_v2_eval",
+ "source": "montgomery",
+ "dataset": "Montgomery County (MD) County Spending, vpf9-6irq, FY2024-2026, mapping M1 (licence unstated)",
+ "dev": false,
+ "protocol": "matcher_v2/protocol.md",
+ "protocol_sha256": "d54e5e3cb63376fb2e6eef930ce202ac548abbe863697dfb02aa724c3e6fbec3",
+ "code_sha256": {
+  "erp_audit/detect.py": "bfcb4f3697dbff0900ac6ba206a5862d657721dfd5f7838c853bd33c654024ba",
+  "erp_audit/duplicates.py": "e819ff6e69a725cadfa91b756b5e5c7a002c93d1cd176f88a0274df1311a523f",
+  "research_tools/fulton_duplicates.py": "43512fe60618d9bb934df5016ea4e2d85d7ad97281f719803d3de01e0aa631de",
+  "research_tools/matcher_v2_eval.py": "e94a52b6c11f4f524488c0d72ffeb00e464e56e1222a0f4912267fe516cb0f02"
+ },
+ "model_sha256": "fc9e6edfaff3f59932e8d05d4f2dd04e9cf7621d117063a600c27cbdab72150e",
+ "threshold": 0.3,
+ "data_sha256": [
+  "91b4c942c1d64913804cbe249e856a127cdc5e9cc12bd58480dce48d9c7a34ae *fy2024_0.csv",
+  "fb788ce6eebc3c6672c18497d85f9717fb0a2024d10913f9fb3ae699fc11601f *fy2024_100000.csv",
+  "9f65774f6268b5319da6b37cad64c23ca0879ca6bd7fe777495308634a203284 *fy2024_200000.csv",
+  "6159368d0ea08c5f3656e6f5b0d85d3e92e263f461b0b6494eeba4f425d6eefb *fy2025_0.csv",
+  "baf026e862a967501ff7bb37a873dd92c608ea93a3a83559d18130c0fa26ba0e *fy2025_100000.csv",
+  "0fe409e945ad8f5e9390a04aea283b161678a7b03dfbd58d9f0c328781400789 *fy2025_200000.csv",
+  "b03aac74dd58255f17fadaaf9706e66a19e364f5ecc95c62012e081acea681b1 *fy2026_0.csv",
+  "319b1919bc42ad60dd81c9a7ef75cd22d609989352c006ae7e61b97103995f6b *fy2026_100000.csv",
+  "4085cff247e07b790b604fe7f3c8b6b4b173e1a7aa8a77cf18ca0ecfee80e1da *fy2026_200000.csv",
+  ""
+ ],
+ "conversion": {
+  "invoices": 638708,
+  "skipped_non_positive": 5343,
+  "months_split_in_half": 1
+ },
+ "total": {
+  "gate_on": {
+   "injected": 2220,
+   "tp": 1811,
+   "fn": 409,
+   "recall": 0.8158,
+   "recall_ci95": [
+    0.7991,
+    0.8313
+   ],
+   "new_false_alerts": 13,
+   "precision_injection": 0.9929,
+   "precision_injection_ci95": [
+    0.9878,
+    0.9958
+   ],
+   "natural_alerts": 2546,
+   "natural_model_alerts": 2538,
+   "natural_by_relation": {
+    "iliskili": 2538
+   },
+   "refund_share": 0.0306,
+   "refund_share_ci95": [
+    0.0246,
+    0.0381
+   ],
+   "by_typo": {
+    "case": {
+     "found": 55,
+     "missed": 0
+    },
+    "digit": {
+     "found": 0,
+     "missed": 216
+    },
+    "exact": {
+     "found": 824,
+     "missed": 0
+    },
+    "ocr": {
+     "found": 265,
+     "missed": 0
+    },
+    "separator": {
+     "found": 219,
+     "missed": 0
+    },
+    "strip_prefix": {
+     "found": 257,
+     "missed": 39
+    },
+    "strip_zeros": {
+     "found": 30,
+     "missed": 20
+    },
+    "transpose": {
+     "found": 161,
+     "missed": 134
+    }
+   }
+  },
+  "gate_off": {
+   "injected": 2220,
+   "tp": 1942,
+   "fn": 278,
+   "recall": 0.8748,
+   "recall_ci95": [
+    0.8604,
+    0.8879
+   ],
+   "new_false_alerts": 36,
+   "precision_injection": 0.9818,
+   "precision_injection_ci95": [
+    0.9749,
+    0.9868
+   ],
+   "natural_alerts": 79286,
+   "natural_model_alerts": 79278,
+   "natural_by_relation": {
+    "ardisik": 14699,
+    "iliskili": 1825,
+    "ilgisiz": 62754
+   },
+   "refund_share": 0.0371,
+   "refund_share_ci95": [
+    0.0358,
+    0.0385
+   ],
+   "by_typo": {
+    "case": {
+     "found": 55,
+     "missed": 0
+    },
+    "digit": {
+     "found": 94,
+     "missed": 122
+    },
+    "exact": {
+     "found": 824,
+     "missed": 0
+    },
+    "ocr": {
+     "found": 265,
+     "missed": 0
+    },
+    "separator": {
+     "found": 219,
+     "missed": 0
+    },
+    "strip_prefix": {
+     "found": 275,
+     "missed": 21
+    },
+    "strip_zeros": {
+     "found": 49,
+     "missed": 1
+    },
+    "transpose": {
+     "found": 161,
+     "missed": 134
+    }
+   }
+  },
+  "model_alert_reduction": 0.968
+ },
+ "chunks": [
+  {
+   "chunk": "2024-M01",
+   "seed": 1021,
+   "invoices": 10788,
+   "injected": 60,
+   "gate_on": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 1,
+    "natural": 14,
+    "natural_model": 13,
+    "by_typo": {
+     "digit": [
+      0,
+      3
+     ],
+     "strip_zeros": [
+      0,
+      1
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "ocr": [
+      9,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "transpose": [
+      5,
+      5
+     ],
+     "strip_prefix": [
+      10,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 1,
+    "natural": 1185,
+    "natural_model": 1184,
+    "by_typo": {
+     "digit": [
+      0,
+      3
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "ocr": [
+      9,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "transpose": [
+      5,
+      5
+     ],
+     "strip_prefix": [
+      10,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 117.5
+  },
+  {
+   "chunk": "2024-M02",
+   "seed": 1022,
+   "invoices": 18240,
+   "injected": 60,
+   "gate_on": {
+    "tp": 46,
+    "fn": 14,
+    "new_false": 0,
+    "natural": 30,
+    "natural_model": 30,
+    "by_typo": {
+     "exact": [
+      24,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      2
+     ],
+     "digit": [
+      0,
+      8
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 50,
+    "fn": 10,
+    "new_false": 0,
+    "natural": 2260,
+    "natural_model": 2260,
+    "by_typo": {
+     "exact": [
+      24,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      2
+     ],
+     "digit": [
+      4,
+      4
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 289.6
+  },
+  {
+   "chunk": "2024-M03",
+   "seed": 1023,
+   "invoices": 16282,
+   "injected": 60,
+   "gate_on": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 0,
+    "natural": 33,
+    "natural_model": 33,
+    "by_typo": {
+     "strip_prefix": [
+      7,
+      3
+     ],
+     "exact": [
+      20,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      1
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "case": [
+      3,
+      0
+     ],
+     "digit": [
+      0,
+      2
+     ],
+     "transpose": [
+      7,
+      2
+     ],
+     "ocr": [
+      8,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 55,
+    "fn": 5,
+    "new_false": 1,
+    "natural": 2200,
+    "natural_model": 2200,
+    "by_typo": {
+     "strip_prefix": [
+      8,
+      2
+     ],
+     "exact": [
+      20,
+      0
+     ],
+     "strip_zeros": [
+      3,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "case": [
+      3,
+      0
+     ],
+     "digit": [
+      1,
+      1
+     ],
+     "transpose": [
+      7,
+      2
+     ],
+     "ocr": [
+      8,
+      0
+     ]
+    }
+   },
+   "seconds": 262.8
+  },
+  {
+   "chunk": "2024-M04",
+   "seed": 1024,
+   "invoices": 18091,
+   "injected": 60,
+   "gate_on": {
+    "tp": 46,
+    "fn": 14,
+    "new_false": 1,
+    "natural": 45,
+    "natural_model": 45,
+    "by_typo": {
+     "ocr": [
+      10,
+      0
+     ],
+     "transpose": [
+      6,
+      3
+     ],
+     "exact": [
+      13,
+      0
+     ],
+     "strip_prefix": [
+      7,
+      1
+     ],
+     "separator": [
+      9,
+      0
+     ],
+     "digit": [
+      0,
+      9
+     ],
+     "strip_zeros": [
+      1,
+      1
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 50,
+    "fn": 10,
+    "new_false": 1,
+    "natural": 2478,
+    "natural_model": 2478,
+    "by_typo": {
+     "ocr": [
+      10,
+      0
+     ],
+     "transpose": [
+      6,
+      3
+     ],
+     "exact": [
+      13,
+      0
+     ],
+     "strip_prefix": [
+      7,
+      1
+     ],
+     "separator": [
+      9,
+      0
+     ],
+     "digit": [
+      3,
+      6
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ]
+    }
+   },
+   "seconds": 270.8
+  },
+  {
+   "chunk": "2024-M05",
+   "seed": 1025,
+   "invoices": 17922,
+   "injected": 60,
+   "gate_on": {
+    "tp": 44,
+    "fn": 16,
+    "new_false": 0,
+    "natural": 28,
+    "natural_model": 28,
+    "by_typo": {
+     "strip_prefix": [
+      6,
+      2
+     ],
+     "digit": [
+      0,
+      9
+     ],
+     "exact": [
+      22,
+      0
+     ],
+     "transpose": [
+      5,
+      5
+     ],
+     "separator": [
+      3,
+      0
+     ],
+     "ocr": [
+      8,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 48,
+    "fn": 12,
+    "new_false": 0,
+    "natural": 2353,
+    "natural_model": 2353,
+    "by_typo": {
+     "strip_prefix": [
+      8,
+      0
+     ],
+     "digit": [
+      2,
+      7
+     ],
+     "exact": [
+      22,
+      0
+     ],
+     "transpose": [
+      5,
+      5
+     ],
+     "separator": [
+      3,
+      0
+     ],
+     "ocr": [
+      8,
+      0
+     ]
+    }
+   },
+   "seconds": 286.5
+  },
+  {
+   "chunk": "2024-M06",
+   "seed": 1026,
+   "invoices": 17655,
+   "injected": 60,
+   "gate_on": {
+    "tp": 47,
+    "fn": 13,
+    "new_false": 0,
+    "natural": 18,
+    "natural_model": 18,
+    "by_typo": {
+     "strip_prefix": [
+      6,
+      2
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "transpose": [
+      2,
+      5
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 2410,
+    "natural_model": 2410,
+    "by_typo": {
+     "strip_prefix": [
+      7,
+      1
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "digit": [
+      1,
+      5
+     ],
+     "transpose": [
+      2,
+      5
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 307.0
+  },
+  {
+   "chunk": "2024-M07",
+   "seed": 1027,
+   "invoices": 18709,
+   "injected": 60,
+   "gate_on": {
+    "tp": 46,
+    "fn": 14,
+    "new_false": 0,
+    "natural": 19,
+    "natural_model": 18,
+    "by_typo": {
+     "separator": [
+      2,
+      0
+     ],
+     "digit": [
+      0,
+      9
+     ],
+     "exact": [
+      26,
+      0
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "ocr": [
+      2,
+      0
+     ],
+     "strip_prefix": [
+      9,
+      1
+     ],
+     "case": [
+      2,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 1,
+    "natural": 2242,
+    "natural_model": 2241,
+    "by_typo": {
+     "separator": [
+      2,
+      0
+     ],
+     "digit": [
+      5,
+      4
+     ],
+     "exact": [
+      26,
+      0
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "ocr": [
+      2,
+      0
+     ],
+     "strip_prefix": [
+      10,
+      0
+     ],
+     "case": [
+      2,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ]
+    }
+   },
+   "seconds": 231.3
+  },
+  {
+   "chunk": "2024-M08",
+   "seed": 1028,
+   "invoices": 17587,
+   "injected": 60,
+   "gate_on": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 0,
+    "natural": 16,
+    "natural_model": 16,
+    "by_typo": {
+     "transpose": [
+      12,
+      0
+     ],
+     "strip_prefix": [
+      11,
+      1
+     ],
+     "exact": [
+      18,
+      0
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "digit": [
+      0,
+      7
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "ocr": [
+      4,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 56,
+    "fn": 4,
+    "new_false": 0,
+    "natural": 2104,
+    "natural_model": 2104,
+    "by_typo": {
+     "transpose": [
+      12,
+      0
+     ],
+     "strip_prefix": [
+      12,
+      0
+     ],
+     "exact": [
+      18,
+      0
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "digit": [
+      3,
+      4
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "ocr": [
+      4,
+      0
+     ]
+    }
+   },
+   "seconds": 252.5
+  },
+  {
+   "chunk": "2024-M09",
+   "seed": 1029,
+   "invoices": 19818,
+   "injected": 60,
+   "gate_on": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 0,
+    "natural": 25,
+    "natural_model": 25,
+    "by_typo": {
+     "strip_prefix": [
+      7,
+      1
+     ],
+     "digit": [
+      0,
+      4
+     ],
+     "transpose": [
+      4,
+      3
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 56,
+    "fn": 4,
+    "new_false": 0,
+    "natural": 2509,
+    "natural_model": 2509,
+    "by_typo": {
+     "strip_prefix": [
+      8,
+      0
+     ],
+     "digit": [
+      3,
+      1
+     ],
+     "transpose": [
+      4,
+      3
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ]
+    }
+   },
+   "seconds": 230.3
+  },
+  {
+   "chunk": "2024-M10",
+   "seed": 1030,
+   "invoices": 19631,
+   "injected": 60,
+   "gate_on": {
+    "tp": 46,
+    "fn": 14,
+    "new_false": 0,
+    "natural": 21,
+    "natural_model": 21,
+    "by_typo": {
+     "transpose": [
+      5,
+      7
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "ocr": [
+      4,
+      0
+     ],
+     "exact": [
+      13,
+      0
+     ],
+     "strip_prefix": [
+      9,
+      1
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "separator": [
+      12,
+      0
+     ],
+     "case": [
+      2,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 48,
+    "fn": 12,
+    "new_false": 0,
+    "natural": 2629,
+    "natural_model": 2629,
+    "by_typo": {
+     "transpose": [
+      5,
+      7
+     ],
+     "digit": [
+      1,
+      5
+     ],
+     "ocr": [
+      4,
+      0
+     ],
+     "exact": [
+      13,
+      0
+     ],
+     "strip_prefix": [
+      10,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "separator": [
+      12,
+      0
+     ],
+     "case": [
+      2,
+      0
+     ]
+    }
+   },
+   "seconds": 256.2
+  },
+  {
+   "chunk": "2024-M11",
+   "seed": 1031,
+   "invoices": 19690,
+   "injected": 60,
+   "gate_on": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 101,
+    "natural_model": 101,
+    "by_typo": {
+     "exact": [
+      21,
+      0
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "strip_prefix": [
+      8,
+      0
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "separator": [
+      8,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      1
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 54,
+    "fn": 6,
+    "new_false": 0,
+    "natural": 2893,
+    "natural_model": 2893,
+    "by_typo": {
+     "exact": [
+      21,
+      0
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "strip_prefix": [
+      8,
+      0
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "digit": [
+      4,
+      2
+     ],
+     "separator": [
+      8,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ]
+    }
+   },
+   "seconds": 256.9
+  },
+  {
+   "chunk": "2024-M12a",
+   "seed": 1032,
+   "invoices": 12366,
+   "injected": 60,
+   "gate_on": {
+    "tp": 48,
+    "fn": 12,
+    "new_false": 0,
+    "natural": 20,
+    "natural_model": 20,
+    "by_typo": {
+     "separator": [
+      9,
+      0
+     ],
+     "strip_prefix": [
+      8,
+      2
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      2
+     ],
+     "digit": [
+      0,
+      4
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "ocr": [
+      3,
+      0
+     ],
+     "case": [
+      3,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 0,
+    "natural": 1755,
+    "natural_model": 1755,
+    "by_typo": {
+     "separator": [
+      9,
+      0
+     ],
+     "strip_prefix": [
+      10,
+      0
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      1
+     ],
+     "digit": [
+      2,
+      2
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "ocr": [
+      3,
+      0
+     ],
+     "case": [
+      3,
+      0
+     ]
+    }
+   },
+   "seconds": 143.0
+  },
+  {
+   "chunk": "2024-M12b",
+   "seed": 1033,
+   "invoices": 14065,
+   "injected": 60,
+   "gate_on": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 58,
+    "natural_model": 57,
+    "by_typo": {
+     "strip_prefix": [
+      9,
+      1
+     ],
+     "exact": [
+      19,
+      0
+     ],
+     "digit": [
+      0,
+      8
+     ],
+     "ocr": [
+      11,
+      0
+     ],
+     "transpose": [
+      6,
+      2
+     ],
+     "case": [
+      3,
+      0
+     ],
+     "separator": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 0,
+    "natural": 1827,
+    "natural_model": 1826,
+    "by_typo": {
+     "strip_prefix": [
+      9,
+      1
+     ],
+     "exact": [
+      19,
+      0
+     ],
+     "digit": [
+      3,
+      5
+     ],
+     "ocr": [
+      11,
+      0
+     ],
+     "transpose": [
+      6,
+      2
+     ],
+     "case": [
+      3,
+      0
+     ],
+     "separator": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 158.1
+  },
+  {
+   "chunk": "2025-M01",
+   "seed": 1034,
+   "invoices": 12990,
+   "injected": 60,
+   "gate_on": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 22,
+    "natural_model": 21,
+    "by_typo": {
+     "digit": [
+      0,
+      9
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "strip_prefix": [
+      10,
+      0
+     ],
+     "transpose": [
+      3,
+      1
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      1
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 54,
+    "fn": 6,
+    "new_false": 1,
+    "natural": 1444,
+    "natural_model": 1443,
+    "by_typo": {
+     "digit": [
+      5,
+      4
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "strip_prefix": [
+      9,
+      1
+     ],
+     "transpose": [
+      3,
+      1
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "strip_zeros": [
+      3,
+      0
+     ]
+    }
+   },
+   "seconds": 121.2
+  },
+  {
+   "chunk": "2025-M02",
+   "seed": 1035,
+   "invoices": 16530,
+   "injected": 60,
+   "gate_on": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 45,
+    "natural_model": 45,
+    "by_typo": {
+     "exact": [
+      28,
+      0
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "transpose": [
+      8,
+      3
+     ],
+     "strip_prefix": [
+      3,
+      2
+     ],
+     "case": [
+      1,
+      0
+     ],
+     "ocr": [
+      5,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 0,
+    "natural": 2181,
+    "natural_model": 2181,
+    "by_typo": {
+     "exact": [
+      28,
+      0
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "digit": [
+      3,
+      3
+     ],
+     "transpose": [
+      8,
+      3
+     ],
+     "strip_prefix": [
+      4,
+      1
+     ],
+     "case": [
+      1,
+      0
+     ],
+     "ocr": [
+      5,
+      0
+     ]
+    }
+   },
+   "seconds": 164.0
+  },
+  {
+   "chunk": "2025-M03",
+   "seed": 1036,
+   "invoices": 16717,
+   "injected": 60,
+   "gate_on": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 1,
+    "natural": 26,
+    "natural_model": 25,
+    "by_typo": {
+     "transpose": [
+      2,
+      2
+     ],
+     "separator": [
+      11,
+      0
+     ],
+     "strip_prefix": [
+      5,
+      2
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "strip_zeros": [
+      0,
+      1
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "digit": [
+      0,
+      3
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 55,
+    "fn": 5,
+    "new_false": 1,
+    "natural": 2257,
+    "natural_model": 2256,
+    "by_typo": {
+     "transpose": [
+      2,
+      2
+     ],
+     "separator": [
+      11,
+      0
+     ],
+     "strip_prefix": [
+      5,
+      2
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "digit": [
+      2,
+      1
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 202.5
+  },
+  {
+   "chunk": "2025-M04",
+   "seed": 1037,
+   "invoices": 18259,
+   "injected": 60,
+   "gate_on": {
+    "tp": 48,
+    "fn": 12,
+    "new_false": 0,
+    "natural": 10,
+    "natural_model": 10,
+    "by_typo": {
+     "transpose": [
+      5,
+      3
+     ],
+     "exact": [
+      22,
+      0
+     ],
+     "digit": [
+      0,
+      7
+     ],
+     "strip_prefix": [
+      4,
+      0
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "ocr": [
+      10,
+      0
+     ],
+     "strip_zeros": [
+      0,
+      2
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 0,
+    "natural": 2425,
+    "natural_model": 2425,
+    "by_typo": {
+     "transpose": [
+      5,
+      3
+     ],
+     "exact": [
+      22,
+      0
+     ],
+     "digit": [
+      3,
+      4
+     ],
+     "strip_prefix": [
+      4,
+      0
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "ocr": [
+      10,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 190.6
+  },
+  {
+   "chunk": "2025-M05",
+   "seed": 1038,
+   "invoices": 16808,
+   "injected": 60,
+   "gate_on": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 1,
+    "natural": 28,
+    "natural_model": 28,
+    "by_typo": {
+     "digit": [
+      0,
+      4
+     ],
+     "exact": [
+      30,
+      0
+     ],
+     "strip_prefix": [
+      7,
+      0
+     ],
+     "transpose": [
+      2,
+      3
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 1,
+    "natural": 2127,
+    "natural_model": 2127,
+    "by_typo": {
+     "digit": [
+      0,
+      4
+     ],
+     "exact": [
+      30,
+      0
+     ],
+     "strip_prefix": [
+      7,
+      0
+     ],
+     "transpose": [
+      2,
+      3
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 175.5
+  },
+  {
+   "chunk": "2025-M06",
+   "seed": 1039,
+   "invoices": 16967,
+   "injected": 60,
+   "gate_on": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 98,
+    "natural_model": 98,
+    "by_typo": {
+     "separator": [
+      4,
+      0
+     ],
+     "exact": [
+      28,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "digit": [
+      0,
+      5
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "transpose": [
+      4,
+      5
+     ],
+     "strip_prefix": [
+      5,
+      1
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 0,
+    "natural": 1986,
+    "natural_model": 1986,
+    "by_typo": {
+     "separator": [
+      4,
+      0
+     ],
+     "exact": [
+      28,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "digit": [
+      3,
+      2
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "transpose": [
+      4,
+      5
+     ],
+     "strip_prefix": [
+      5,
+      1
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 161.8
+  },
+  {
+   "chunk": "2025-M07",
+   "seed": 1040,
+   "invoices": 18900,
+   "injected": 60,
+   "gate_on": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 1,
+    "natural": 99,
+    "natural_model": 99,
+    "by_typo": {
+     "exact": [
+      16,
+      0
+     ],
+     "ocr": [
+      11,
+      0
+     ],
+     "strip_prefix": [
+      7,
+      1
+     ],
+     "separator": [
+      9,
+      0
+     ],
+     "transpose": [
+      4,
+      4
+     ],
+     "digit": [
+      0,
+      4
+     ],
+     "case": [
+      4,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 2,
+    "natural": 2393,
+    "natural_model": 2393,
+    "by_typo": {
+     "exact": [
+      16,
+      0
+     ],
+     "ocr": [
+      11,
+      0
+     ],
+     "strip_prefix": [
+      8,
+      0
+     ],
+     "separator": [
+      9,
+      0
+     ],
+     "transpose": [
+      4,
+      4
+     ],
+     "digit": [
+      1,
+      3
+     ],
+     "case": [
+      4,
+      0
+     ]
+    }
+   },
+   "seconds": 191.1
+  },
+  {
+   "chunk": "2025-M08",
+   "seed": 1041,
+   "invoices": 17087,
+   "injected": 60,
+   "gate_on": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 0,
+    "natural": 100,
+    "natural_model": 100,
+    "by_typo": {
+     "ocr": [
+      7,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      1
+     ],
+     "exact": [
+      25,
+      0
+     ],
+     "digit": [
+      0,
+      5
+     ],
+     "separator": [
+      11,
+      0
+     ],
+     "transpose": [
+      1,
+      2
+     ],
+     "strip_zeros": [
+      0,
+      1
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 55,
+    "fn": 5,
+    "new_false": 0,
+    "natural": 2091,
+    "natural_model": 2091,
+    "by_typo": {
+     "ocr": [
+      7,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      1
+     ],
+     "exact": [
+      25,
+      0
+     ],
+     "digit": [
+      3,
+      2
+     ],
+     "separator": [
+      11,
+      0
+     ],
+     "transpose": [
+      1,
+      2
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 172.5
+  },
+  {
+   "chunk": "2025-M09",
+   "seed": 1042,
+   "invoices": 17996,
+   "injected": 60,
+   "gate_on": {
+    "tp": 47,
+    "fn": 13,
+    "new_false": 0,
+    "natural": 101,
+    "natural_model": 101,
+    "by_typo": {
+     "ocr": [
+      9,
+      0
+     ],
+     "digit": [
+      0,
+      9
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "separator": [
+      3,
+      0
+     ],
+     "transpose": [
+      9,
+      3
+     ],
+     "case": [
+      1,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      1
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 0,
+    "natural": 2189,
+    "natural_model": 2189,
+    "by_typo": {
+     "ocr": [
+      9,
+      0
+     ],
+     "digit": [
+      4,
+      5
+     ],
+     "exact": [
+      21,
+      0
+     ],
+     "separator": [
+      3,
+      0
+     ],
+     "transpose": [
+      9,
+      3
+     ],
+     "case": [
+      1,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      1
+     ]
+    }
+   },
+   "seconds": 159.9
+  },
+  {
+   "chunk": "2025-M10",
+   "seed": 1043,
+   "invoices": 17731,
+   "injected": 60,
+   "gate_on": {
+    "tp": 52,
+    "fn": 8,
+    "new_false": 0,
+    "natural": 115,
+    "natural_model": 115,
+    "by_typo": {
+     "digit": [
+      0,
+      3
+     ],
+     "strip_prefix": [
+      7,
+      2
+     ],
+     "transpose": [
+      7,
+      2
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "exact": [
+      25,
+      0
+     ],
+     "strip_zeros": [
+      0,
+      1
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 55,
+    "fn": 5,
+    "new_false": 0,
+    "natural": 2340,
+    "natural_model": 2340,
+    "by_typo": {
+     "digit": [
+      1,
+      2
+     ],
+     "strip_prefix": [
+      8,
+      1
+     ],
+     "transpose": [
+      7,
+      2
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "exact": [
+      25,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 158.1
+  },
+  {
+   "chunk": "2025-M11",
+   "seed": 1044,
+   "invoices": 18179,
+   "injected": 60,
+   "gate_on": {
+    "tp": 50,
+    "fn": 10,
+    "new_false": 0,
+    "natural": 134,
+    "natural_model": 134,
+    "by_typo": {
+     "transpose": [
+      5,
+      4
+     ],
+     "exact": [
+      20,
+      0
+     ],
+     "digit": [
+      0,
+      5
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "strip_prefix": [
+      8,
+      1
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 1,
+    "natural": 2248,
+    "natural_model": 2248,
+    "by_typo": {
+     "transpose": [
+      5,
+      4
+     ],
+     "exact": [
+      20,
+      0
+     ],
+     "digit": [
+      0,
+      5
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "strip_prefix": [
+      9,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 159.2
+  },
+  {
+   "chunk": "2025-M12",
+   "seed": 1045,
+   "invoices": 22697,
+   "injected": 60,
+   "gate_on": {
+    "tp": 46,
+    "fn": 14,
+    "new_false": 0,
+    "natural": 135,
+    "natural_model": 135,
+    "by_typo": {
+     "ocr": [
+      11,
+      0
+     ],
+     "digit": [
+      0,
+      8
+     ],
+     "case": [
+      5,
+      0
+     ],
+     "exact": [
+      18,
+      0
+     ],
+     "transpose": [
+      2,
+      5
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "strip_prefix": [
+      5,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      1
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 2,
+    "natural": 2354,
+    "natural_model": 2354,
+    "by_typo": {
+     "ocr": [
+      11,
+      0
+     ],
+     "digit": [
+      5,
+      3
+     ],
+     "case": [
+      5,
+      0
+     ],
+     "exact": [
+      18,
+      0
+     ],
+     "transpose": [
+      2,
+      5
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      1
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ]
+    }
+   },
+   "seconds": 149.9
+  },
+  {
+   "chunk": "2026-M01",
+   "seed": 1046,
+   "invoices": 13943,
+   "injected": 60,
+   "gate_on": {
+    "tp": 50,
+    "fn": 10,
+    "new_false": 0,
+    "natural": 109,
+    "natural_model": 109,
+    "by_typo": {
+     "case": [
+      1,
+      0
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "exact": [
+      22,
+      0
+     ],
+     "strip_prefix": [
+      12,
+      0
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 55,
+    "fn": 5,
+    "new_false": 1,
+    "natural": 1878,
+    "natural_model": 1878,
+    "by_typo": {
+     "case": [
+      1,
+      0
+     ],
+     "transpose": [
+      3,
+      4
+     ],
+     "digit": [
+      5,
+      1
+     ],
+     "exact": [
+      22,
+      0
+     ],
+     "strip_prefix": [
+      12,
+      0
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "ocr": [
+      7,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 128.3
+  },
+  {
+   "chunk": "2026-M02",
+   "seed": 1047,
+   "invoices": 15632,
+   "injected": 60,
+   "gate_on": {
+    "tp": 48,
+    "fn": 12,
+    "new_false": 0,
+    "natural": 87,
+    "natural_model": 87,
+    "by_typo": {
+     "transpose": [
+      6,
+      7
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "strip_prefix": [
+      7,
+      2
+     ],
+     "exact": [
+      19,
+      0
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "digit": [
+      0,
+      3
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 50,
+    "fn": 10,
+    "new_false": 0,
+    "natural": 1844,
+    "natural_model": 1844,
+    "by_typo": {
+     "transpose": [
+      6,
+      7
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "strip_prefix": [
+      9,
+      0
+     ],
+     "exact": [
+      19,
+      0
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "digit": [
+      0,
+      3
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 119.8
+  },
+  {
+   "chunk": "2026-M03",
+   "seed": 1048,
+   "invoices": 16966,
+   "injected": 60,
+   "gate_on": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 1,
+    "natural": 100,
+    "natural_model": 100,
+    "by_typo": {
+     "exact": [
+      27,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      1
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "case": [
+      2,
+      0
+     ],
+     "digit": [
+      0,
+      2
+     ],
+     "transpose": [
+      7,
+      4
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 54,
+    "fn": 6,
+    "new_false": 1,
+    "natural": 2074,
+    "natural_model": 2074,
+    "by_typo": {
+     "exact": [
+      27,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      1
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "case": [
+      2,
+      0
+     ],
+     "digit": [
+      1,
+      1
+     ],
+     "transpose": [
+      7,
+      4
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 134.1
+  },
+  {
+   "chunk": "2026-M04",
+   "seed": 1049,
+   "invoices": 17904,
+   "injected": 60,
+   "gate_on": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 1,
+    "natural": 94,
+    "natural_model": 93,
+    "by_typo": {
+     "strip_prefix": [
+      6,
+      2
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "transpose": [
+      5,
+      3
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "digit": [
+      0,
+      4
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 2,
+    "natural": 2060,
+    "natural_model": 2059,
+    "by_typo": {
+     "strip_prefix": [
+      5,
+      3
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "transpose": [
+      5,
+      3
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ],
+     "ocr": [
+      5,
+      0
+     ],
+     "separator": [
+      7,
+      0
+     ],
+     "digit": [
+      3,
+      1
+     ]
+    }
+   },
+   "seconds": 136.6
+  },
+  {
+   "chunk": "2026-M05",
+   "seed": 1050,
+   "invoices": 15592,
+   "injected": 60,
+   "gate_on": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 0,
+    "natural": 74,
+    "natural_model": 74,
+    "by_typo": {
+     "transpose": [
+      4,
+      3
+     ],
+     "exact": [
+      28,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      0
+     ],
+     "case": [
+      3,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 53,
+    "fn": 7,
+    "new_false": 0,
+    "natural": 1856,
+    "natural_model": 1856,
+    "by_typo": {
+     "transpose": [
+      4,
+      3
+     ],
+     "exact": [
+      28,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "digit": [
+      2,
+      4
+     ],
+     "separator": [
+      6,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      0
+     ],
+     "case": [
+      3,
+      0
+     ]
+    }
+   },
+   "seconds": 152.6
+  },
+  {
+   "chunk": "2026-M06",
+   "seed": 1051,
+   "invoices": 16579,
+   "injected": 60,
+   "gate_on": {
+    "tp": 54,
+    "fn": 6,
+    "new_false": 0,
+    "natural": 84,
+    "natural_model": 84,
+    "by_typo": {
+     "exact": [
+      26,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      0
+     ],
+     "ocr": [
+      10,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "transpose": [
+      4,
+      2
+     ],
+     "case": [
+      4,
+      0
+     ],
+     "digit": [
+      0,
+      4
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 55,
+    "fn": 5,
+    "new_false": 0,
+    "natural": 1804,
+    "natural_model": 1804,
+    "by_typo": {
+     "exact": [
+      26,
+      0
+     ],
+     "strip_prefix": [
+      4,
+      0
+     ],
+     "ocr": [
+      10,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "transpose": [
+      4,
+      2
+     ],
+     "case": [
+      4,
+      0
+     ],
+     "digit": [
+      1,
+      3
+     ],
+     "strip_zeros": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 138.0
+  },
+  {
+   "chunk": "2026-M07",
+   "seed": 1052,
+   "invoices": 15774,
+   "injected": 60,
+   "gate_on": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 71,
+    "natural_model": 71,
+    "by_typo": {
+     "digit": [
+      0,
+      7
+     ],
+     "strip_prefix": [
+      8,
+      0
+     ],
+     "ocr": [
+      9,
+      0
+     ],
+     "separator": [
+      8,
+      0
+     ],
+     "exact": [
+      17,
+      0
+     ],
+     "transpose": [
+      4,
+      4
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 54,
+    "fn": 6,
+    "new_false": 0,
+    "natural": 1755,
+    "natural_model": 1755,
+    "by_typo": {
+     "digit": [
+      5,
+      2
+     ],
+     "strip_prefix": [
+      8,
+      0
+     ],
+     "ocr": [
+      9,
+      0
+     ],
+     "separator": [
+      8,
+      0
+     ],
+     "exact": [
+      17,
+      0
+     ],
+     "transpose": [
+      4,
+      4
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 135.9
+  },
+  {
+   "chunk": "2026-M08",
+   "seed": 1053,
+   "invoices": 16986,
+   "injected": 60,
+   "gate_on": {
+    "tp": 51,
+    "fn": 9,
+    "new_false": 1,
+    "natural": 108,
+    "natural_model": 108,
+    "by_typo": {
+     "separator": [
+      6,
+      0
+     ],
+     "exact": [
+      24,
+      0
+     ],
+     "ocr": [
+      4,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "strip_prefix": [
+      9,
+      2
+     ],
+     "case": [
+      3,
+      0
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "transpose": [
+      3,
+      1
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 56,
+    "fn": 4,
+    "new_false": 1,
+    "natural": 1935,
+    "natural_model": 1935,
+    "by_typo": {
+     "separator": [
+      6,
+      0
+     ],
+     "exact": [
+      24,
+      0
+     ],
+     "ocr": [
+      4,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "strip_prefix": [
+      10,
+      1
+     ],
+     "case": [
+      3,
+      0
+     ],
+     "digit": [
+      4,
+      2
+     ],
+     "transpose": [
+      3,
+      1
+     ]
+    }
+   },
+   "seconds": 154.4
+  },
+  {
+   "chunk": "2026-M09",
+   "seed": 1054,
+   "invoices": 18022,
+   "injected": 60,
+   "gate_on": {
+    "tp": 43,
+    "fn": 17,
+    "new_false": 2,
+    "natural": 100,
+    "natural_model": 98,
+    "by_typo": {
+     "ocr": [
+      7,
+      0
+     ],
+     "digit": [
+      0,
+      10
+     ],
+     "exact": [
+      23,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      0
+     ],
+     "transpose": [
+      1,
+      6
+     ],
+     "strip_zeros": [
+      1,
+      1
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 48,
+    "fn": 12,
+    "new_false": 14,
+    "natural": 2013,
+    "natural_model": 2011,
+    "by_typo": {
+     "ocr": [
+      7,
+      0
+     ],
+     "digit": [
+      4,
+      6
+     ],
+     "exact": [
+      23,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      0
+     ],
+     "transpose": [
+      1,
+      6
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 177.4
+  },
+  {
+   "chunk": "2026-M10",
+   "seed": 1055,
+   "invoices": 17429,
+   "injected": 60,
+   "gate_on": {
+    "tp": 46,
+    "fn": 14,
+    "new_false": 0,
+    "natural": 118,
+    "natural_model": 118,
+    "by_typo": {
+     "transpose": [
+      2,
+      5
+     ],
+     "exact": [
+      15,
+      0
+     ],
+     "strip_zeros": [
+      1,
+      1
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "case": [
+      4,
+      0
+     ],
+     "digit": [
+      0,
+      8
+     ],
+     "ocr": [
+      13,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 49,
+    "fn": 11,
+    "new_false": 0,
+    "natural": 2303,
+    "natural_model": 2303,
+    "by_typo": {
+     "transpose": [
+      2,
+      5
+     ],
+     "exact": [
+      15,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      0
+     ],
+     "separator": [
+      5,
+      0
+     ],
+     "case": [
+      4,
+      0
+     ],
+     "digit": [
+      2,
+      6
+     ],
+     "ocr": [
+      13,
+      0
+     ],
+     "strip_prefix": [
+      6,
+      0
+     ]
+    }
+   },
+   "seconds": 227.1
+  },
+  {
+   "chunk": "2026-M11",
+   "seed": 1056,
+   "invoices": 18087,
+   "injected": 60,
+   "gate_on": {
+    "tp": 46,
+    "fn": 14,
+    "new_false": 1,
+    "natural": 135,
+    "natural_model": 135,
+    "by_typo": {
+     "strip_prefix": [
+      7,
+      2
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "digit": [
+      0,
+      5
+     ],
+     "transpose": [
+      2,
+      3
+     ],
+     "strip_zeros": [
+      0,
+      4
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 56,
+    "fn": 4,
+    "new_false": 2,
+    "natural": 2321,
+    "natural_model": 2321,
+    "by_typo": {
+     "strip_prefix": [
+      9,
+      0
+     ],
+     "separator": [
+      4,
+      0
+     ],
+     "ocr": [
+      6,
+      0
+     ],
+     "exact": [
+      27,
+      0
+     ],
+     "digit": [
+      4,
+      1
+     ],
+     "transpose": [
+      2,
+      3
+     ],
+     "strip_zeros": [
+      4,
+      0
+     ]
+    }
+   },
+   "seconds": 210.6
+  },
+  {
+   "chunk": "2026-M12",
+   "seed": 1057,
+   "invoices": 24089,
+   "injected": 60,
+   "gate_on": {
+    "tp": 44,
+    "fn": 16,
+    "new_false": 2,
+    "natural": 125,
+    "natural_model": 125,
+    "by_typo": {
+     "strip_prefix": [
+      10,
+      2
+     ],
+     "transpose": [
+      4,
+      7
+     ],
+     "digit": [
+      0,
+      6
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "strip_zeros": [
+      2,
+      1
+     ],
+     "exact": [
+      16,
+      0
+     ],
+     "separator": [
+      3,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "gate_off": {
+    "tp": 48,
+    "fn": 12,
+    "new_false": 3,
+    "natural": 2563,
+    "natural_model": 2563,
+    "by_typo": {
+     "strip_prefix": [
+      12,
+      0
+     ],
+     "transpose": [
+      4,
+      7
+     ],
+     "digit": [
+      1,
+      5
+     ],
+     "ocr": [
+      8,
+      0
+     ],
+     "strip_zeros": [
+      3,
+      0
+     ],
+     "exact": [
+      16,
+      0
+     ],
+     "separator": [
+      3,
+      0
+     ],
+     "case": [
+      1,
+      0
+     ]
+    }
+   },
+   "seconds": 223.2
+  }
+ ],
+ "natural_sample": {
+  "seed": 967,
+  "n": 100,
+  "reviewer": "Claude (yazılı ölçüt, fulton_v1/protocol.md); insan denetçi değil",
+  "categories": {
+   "farkli_belge": 22,
+   "mukerrer_odeme_adayi": 76,
+   "iade_ile_dogrulanan": 2
+  },
+  "false_alarm_share": 0.22,
+  "false_alarm_ci95": [
+   0.15,
+   0.3107
+  ],
+  "by_method": {
+   "exact_number": {
+    "mukerrer_odeme_adayi": 1
+   },
+   "near_duplicate_model": {
+    "farkli_belge": 22,
+    "mukerrer_odeme_adayi": 75,
+    "iade_ile_dogrulanan": 2
+   }
+  },
+  "model_by_relation": {
+   "iliskili": 99
+  },
+  "rows": [
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2761511:HHS_1-414629897",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-414629897",
+      "date": "2026-03-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2761541:HHS_1-414629987",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-414629987",
+      "date": "2026-03-16",
+      "amount": 419.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:788143:4598932214001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4598932214001",
+      "date": "2024-08-17",
+      "amount": 149.9,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:788143:4598932241001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4598932241001",
+      "date": "2024-08-18",
+      "amount": 150.75,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2714607:HHS_1-373599061",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-373599061",
+      "date": "2025-03-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2715321:HHS_1-373599601",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-373599601",
+      "date": "2025-03-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2744483:HHS_1-402734786",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402734786",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2744513:HHS_1-402734876",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402734876",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M05"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2765328:HHS_1-418654290",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654290",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2765392:HHS_1-418654209",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654209",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:771939:50028855778APR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50028855778APR24",
+      "date": "2024-04-17",
+      "amount": 25.03,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:774178:50028855778MAY24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50028855778MAY24",
+      "date": "2024-05-17",
+      "amount": 25.32,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:37257:6112863:012026-TA",
+      "buyer_id": "FULTON",
+      "supplier_id": "37257",
+      "invoice_no": "012026-TA",
+      "date": "2026-02-09",
+      "amount": 3195.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:37257:6112864:12026-MH",
+      "buyer_id": "FULTON",
+      "supplier_id": "37257",
+      "invoice_no": "12026-MH",
+      "date": "2026-02-09",
+      "amount": 3195.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:10272:2654972:131170-7468936OCT2023",
+      "buyer_id": "FULTON",
+      "supplier_id": "10272",
+      "invoice_no": "131170-7468936OCT2023",
+      "date": "2023-10-20",
+      "amount": 95.41,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:10272:2657705:131170-7468936NOV2023",
+      "buyer_id": "FULTON",
+      "supplier_id": "10272",
+      "invoice_no": "131170-7468936NOV2023",
+      "date": "2023-11-20",
+      "amount": 95.41,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M05"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:38755:2653766:101923A",
+      "buyer_id": "FULTON",
+      "supplier_id": "38755",
+      "invoice_no": "101923A",
+      "date": "2023-10-19",
+      "amount": 10.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:38755:2653768:101923C",
+      "buyer_id": "FULTON",
+      "supplier_id": "38755",
+      "invoice_no": "101923C",
+      "date": "2023-10-19",
+      "amount": 10.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M04"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:838009:50023325751MAR25",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50023325751MAR25",
+      "date": "2025-04-02",
+      "amount": 66.27,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:838009:50023325751APR25",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50023325751APR25",
+      "date": "2025-04-30",
+      "amount": 66.64,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "iade_ile_dogrulanan",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:780546:4522500671001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4522500671001",
+      "date": "2024-06-19",
+      "amount": 10.59,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:780546:4522500761001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4522500761001",
+      "date": "2024-06-19",
+      "amount": 10.59,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M12b"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:9863:821720:HHS_1-381586268",
+      "buyer_id": "FULTON",
+      "supplier_id": "9863",
+      "invoice_no": "HHS|1-381586268",
+      "date": "2025-05-16",
+      "amount": 413.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:9863:821720:HHS_1-381586628",
+      "buyer_id": "FULTON",
+      "supplier_id": "9863",
+      "invoice_no": "HHS|1-381586628",
+      "date": "2025-05-16",
+      "amount": 413.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:10272:2695016:0304315604001_JUL24",
+      "buyer_id": "FULTON",
+      "supplier_id": "10272",
+      "invoice_no": "0304315604001_JUL24",
+      "date": "2024-07-10",
+      "amount": 374.34,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:10272:2695015:0304315604001_AUG24",
+      "buyer_id": "FULTON",
+      "supplier_id": "10272",
+      "invoice_no": "0304315604001_AUG24",
+      "date": "2024-08-10",
+      "amount": 378.47,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M04"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2768471:HHS_1-423695474",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695474",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2769606:HHS_1-423695744",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695744",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2765141:HHS_1-418654782",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654782",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2765171:HHS_1-418654872",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654872",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:829425:4998606542001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4998606542001",
+      "date": "2025-06-11",
+      "amount": 235.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:829425:4998606524001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4998606524001",
+      "date": "2025-06-12",
+      "amount": 195.86,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M01"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2703269:HHS_1-364264646",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-364264646",
+      "date": "2024-12-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2703333:HHS_1-364264466",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-364264466",
+      "date": "2024-12-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M06"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2773678:HHS_1-427076745",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427076745",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2773791:HHS_1-427076475",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427076475",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2768490:HHS_1-423695405",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695405",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2768594:HHS_1-423695045",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695045",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2768607:HHS_1-423695084",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695084",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2769521:HHS_1-423695804",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695804",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2738135:HHS_1-394382937",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394382937",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2738291:HHS_1-394382397",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394382397",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2710564:HHS_1-370692292",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-370692292",
+      "date": "2025-02-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2711292:HHS_1-370692922",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-370692922",
+      "date": "2025-02-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2706302:HHS_1-367393466",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-367393466",
+      "date": "2025-01-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2706932:HHS_1-367394366",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-367394366",
+      "date": "2025-01-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M07"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2765325:HHS_1-418654428",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654428",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2765405:HHS_1-418654248",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654248",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2738183:HHS_1-394382745",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394382745",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2738205:HHS_1-394382475",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394382475",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2740915:HHS_1-398425410",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-398425410",
+      "date": "2025-10-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2741175:HHS_1-398424510",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-398424510",
+      "date": "2025-10-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M04"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:788143:4609030009001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4609030009001",
+      "date": "2024-08-22",
+      "amount": 30.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:788143:4609030090001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4609030090001",
+      "date": "2024-08-24",
+      "amount": 29.99,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2710800:HHS_1-370691464",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-370691464",
+      "date": "2025-02-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2710848:HHS_1-370691644",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-370691644",
+      "date": "2025-02-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:28467:828413:552025-GIC",
+      "buyer_id": "FULTON",
+      "supplier_id": "28467",
+      "invoice_no": "552025-GIC",
+      "date": "2025-05-05",
+      "amount": 15670.36,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:28467:828413:552025-RIC",
+      "buyer_id": "FULTON",
+      "supplier_id": "28467",
+      "invoice_no": "552025-RIC",
+      "date": "2025-05-05",
+      "amount": 15670.36,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:773370:50005930800MAR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50005930800MAR24",
+      "date": "2024-05-03",
+      "amount": 14.75,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:774178:50005930800APR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50005930800APR24",
+      "date": "2024-05-13",
+      "amount": 14.75,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2773140:HHS_1-426929976",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-426929976",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2773192:HHS_1-426929796",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-426929796",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2768493:HHS_1-423695414",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695414",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2768585:HHS_1-423695144",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695144",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:9863:808629:HHS_1-370691488",
+      "buyer_id": "FULTON",
+      "supplier_id": "9863",
+      "invoice_no": "HHS|1-370691488",
+      "date": "2025-02-18",
+      "amount": 413.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:9863:808629:HHS_1-370691848",
+      "buyer_id": "FULTON",
+      "supplier_id": "9863",
+      "invoice_no": "HHS|1-370691848",
+      "date": "2025-02-18",
+      "amount": 413.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2765243:HHS_1-418654434",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654434",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2765346:HHS_1-418654344",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654344",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:15338:2763551:003980892875_OCT2025",
+      "buyer_id": "FULTON",
+      "supplier_id": "15338",
+      "invoice_no": "003980892875_OCT2025",
+      "date": "2025-10-13",
+      "amount": 7.59,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:15338:2763551:003980892875_NOV2025",
+      "buyer_id": "FULTON",
+      "supplier_id": "15338",
+      "invoice_no": "003980892875_NOV2025",
+      "date": "2025-11-12",
+      "amount": 7.59,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:60205:770354:554730871000156APR2024",
+      "buyer_id": "FULTON",
+      "supplier_id": "60205",
+      "invoice_no": "554730871000156APR2024",
+      "date": "2024-04-27",
+      "amount": 129.99,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:60205:774430:554730871000156MAY2024",
+      "buyer_id": "FULTON",
+      "supplier_id": "60205",
+      "invoice_no": "554730871000156MAY2024",
+      "date": "2024-05-27",
+      "amount": 129.99,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2765217:HHS_1-418654629",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654629",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2765300:HHS_1-418654269",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654269",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2714807:HHS_1-373745924",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-373745924",
+      "date": "2025-03-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2715038:HHS_1-373745294",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-373745294",
+      "date": "2025-03-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:96195:824492:895135APR25",
+      "buyer_id": "FULTON",
+      "supplier_id": "96195",
+      "invoice_no": "895135APR25",
+      "date": "2025-05-21",
+      "amount": 20390.84,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:96195:827794:895135MAY25",
+      "buyer_id": "FULTON",
+      "supplier_id": "96195",
+      "invoice_no": "895135MAY25",
+      "date": "2025-06-18",
+      "amount": 20587.45,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2761237:HHS_1-414631091",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-414631091",
+      "date": "2026-03-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2761385:HHS_1-414630191",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-414630191",
+      "date": "2026-03-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2711256:HHS_1-370692793",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-370692793",
+      "date": "2025-02-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2711307:HHS_1-370692973",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-370692973",
+      "date": "2025-02-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:799927:4741303046001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4741303046001",
+      "date": "2024-11-22",
+      "amount": 113.84,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:799927:4741303064001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4741303064001",
+      "date": "2024-11-22",
+      "amount": 113.97,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M06"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2773497:HHS_1-427077435",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427077435",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2773528:HHS_1-427077345",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427077345",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M12"
+   },
+   {
+    "method": "exact_number",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:84265:2694472:FY-11577-CNR-AMJ-2024",
+      "buyer_id": "FULTON",
+      "supplier_id": "84265",
+      "invoice_no": "FY-11577-CNR-AMJ-2024",
+      "date": "2024-07-31",
+      "amount": 145.12,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:84265:2747021:FY-11577-CNR-AMJ-2024",
+      "buyer_id": "FULTON",
+      "supplier_id": "84265",
+      "invoice_no": "FY-11577-CNR-AMJ-2024",
+      "date": "2024-07-31",
+      "amount": 145.12,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2756636:HHS_1-411463295",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-411463295",
+      "date": "2026-02-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2757162:HHS_1-411463925",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-411463925",
+      "date": "2026-02-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2773831:HHS_1-427076238",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427076238",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2773861:HHS_1-427076328",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427076328",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2744505:HHS_1-402734852",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402734852",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2744616:HHS_1-402734582",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402734582",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M05"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2744838:HHS_1-402732955",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402732955",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2744942:HHS_1-402732595",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402732595",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M05"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:773370:50010707987MAR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50010707987MAR24",
+      "date": "2024-05-03",
+      "amount": 14.97,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:774178:50010707987APR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50010707987APR24",
+      "date": "2024-05-13",
+      "amount": 14.97,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:38782:2752092:BOD-121825",
+      "buyer_id": "FULTON",
+      "supplier_id": "38782",
+      "invoice_no": "BOD-121825",
+      "date": "2025-12-18",
+      "amount": 10.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:38782:2752093:BOD-121825A",
+      "buyer_id": "FULTON",
+      "supplier_id": "38782",
+      "invoice_no": "BOD-121825A",
+      "date": "2025-12-18",
+      "amount": 10.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M06"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:4874:2643967:220005098474JUL23",
+      "buyer_id": "FULTON",
+      "supplier_id": "4874",
+      "invoice_no": "220005098474JUL23",
+      "date": "2023-07-17",
+      "amount": 24.72,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:4874:2647939:220005098474AUG23",
+      "buyer_id": "FULTON",
+      "supplier_id": "4874",
+      "invoice_no": "220005098474AUG23",
+      "date": "2023-08-14",
+      "amount": 25.45,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M02"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:786460:50010640832MAY24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50010640832MAY24",
+      "date": "2024-06-06",
+      "amount": 14.99,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:786460:50010640832JUN24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50010640832JUN24",
+      "date": "2024-07-10",
+      "amount": 15.26,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M02"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2765196:HHS_1-418654713",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654713",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2765380:HHS_1-418654173",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654173",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:4874:824668:220003877259MAY25",
+      "buyer_id": "FULTON",
+      "supplier_id": "4874",
+      "invoice_no": "220003877259MAY25",
+      "date": "2025-05-19",
+      "amount": 24.16,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:4874:827282:220003877259JUN25",
+      "buyer_id": "FULTON",
+      "supplier_id": "4874",
+      "invoice_no": "220003877259JUN25",
+      "date": "2025-06-18",
+      "amount": 24.16,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2773672:HHS_1-427076727",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427076727",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2773844:HHS_1-427076277",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-427076277",
+      "date": "2026-06-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:767244:4427362545001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4427362545001",
+      "date": "2024-03-22",
+      "amount": 53.47,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:767244:4427362455001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4427362455001",
+      "date": "2024-03-24",
+      "amount": 54.35,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:66192:2668874:RTC-03-2024-967981",
+      "buyer_id": "FULTON",
+      "supplier_id": "66192",
+      "invoice_no": "RTC-03-2024-967981",
+      "date": "2024-03-04",
+      "amount": 500.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:66192:2668907:RTC-03-2024-967918",
+      "buyer_id": "FULTON",
+      "supplier_id": "66192",
+      "invoice_no": "RTC-03-2024-967918",
+      "date": "2024-03-04",
+      "amount": 500.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34954:822107:WO-11312962",
+      "buyer_id": "FULTON",
+      "supplier_id": "34954",
+      "invoice_no": "WO-11312962",
+      "date": "2025-05-15",
+      "amount": 423.92,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34954:823523:WO-11312962-1",
+      "buyer_id": "FULTON",
+      "supplier_id": "34954",
+      "invoice_no": "WO-11312962-1",
+      "date": "2025-05-22",
+      "amount": 423.92,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2719857:HHS_1-377051836",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377051836",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2730542:HHS_1-377051386",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377051386",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:38782:2749160:BOD-112025",
+      "buyer_id": "FULTON",
+      "supplier_id": "38782",
+      "invoice_no": "BOD-112025",
+      "date": "2025-11-20",
+      "amount": 10.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:38782:2749161:BOD-112025A",
+      "buyer_id": "FULTON",
+      "supplier_id": "38782",
+      "invoice_no": "BOD-112025A",
+      "date": "2025-11-20",
+      "amount": 10.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M05"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:8187:828222:27400-W4",
+      "buyer_id": "FULTON",
+      "supplier_id": "8187",
+      "invoice_no": "27400-W4",
+      "date": "2025-06-01",
+      "amount": 329.82,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:8187:829538:27400-X4",
+      "buyer_id": "FULTON",
+      "supplier_id": "8187",
+      "invoice_no": "27400-X4",
+      "date": "2025-06-30",
+      "amount": 329.82,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2728270:HHS_1-384658602",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-384658602",
+      "date": "2025-06-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2728415:HHS_1-384658062",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-384658062",
+      "date": "2025-06-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2744775:HHS_1-402733102",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402733102",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2744857:HHS_1-402733012",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402733012",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M05"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "iade_ile_dogrulanan",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:780546:4522500635001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4522500635001",
+      "date": "2024-06-19",
+      "amount": 15.89,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:780546:4522500653001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4522500653001",
+      "date": "2024-06-19",
+      "amount": 15.89,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M12b"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:5485:1106463:021225A",
+      "buyer_id": "FULTON",
+      "supplier_id": "5485",
+      "invoice_no": "021225A",
+      "date": "2025-02-12",
+      "amount": 5520.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:5485:807920:021225",
+      "buyer_id": "FULTON",
+      "supplier_id": "5485",
+      "invoice_no": "021225",
+      "date": "2025-02-12",
+      "amount": 5520.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:11618:2758497:S62-919",
+      "buyer_id": "FULTON",
+      "supplier_id": "11618",
+      "invoice_no": "S62-919",
+      "date": "2026-01-02",
+      "amount": 43.06,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:11618:2758727:S62-991",
+      "buyer_id": "FULTON",
+      "supplier_id": "11618",
+      "invoice_no": "S62-991",
+      "date": "2026-01-08",
+      "amount": 43.06,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2741119:HHS_1-398424678",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-398424678",
+      "date": "2025-10-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2741149:HHS_1-398424768",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-398424768",
+      "date": "2025-10-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M04"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:780546:4509730073001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4509730073001",
+      "date": "2024-06-06",
+      "amount": 223.98,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:780546:4509730037001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4509730037001",
+      "date": "2024-06-07",
+      "amount": 203.52,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M12a"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:767244:4422126812001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4422126812001",
+      "date": "2024-03-18",
+      "amount": 135.14,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:767244:4422126821001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4422126821001",
+      "date": "2024-03-19",
+      "amount": 134.61,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:784134:4563410179001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4563410179001",
+      "date": "2024-07-22",
+      "amount": 35.4,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:784134:4563410197001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4563410197001",
+      "date": "2024-07-22",
+      "amount": 34.88,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M02"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:811085:4846084712001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4846084712001",
+      "date": "2025-02-18",
+      "amount": 56.43,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:811085:4846084721001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4846084721001",
+      "date": "2025-02-19",
+      "amount": 56.52,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2764804:HHS_1-418650690",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418650690",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2764861:HHS_1-418650609",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418650609",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:9863:817669:HHS_1-377051236",
+      "buyer_id": "FULTON",
+      "supplier_id": "9863",
+      "invoice_no": "HHS|1-377051236",
+      "date": "2025-04-16",
+      "amount": 413.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:9863:817669:HHS_1-377052136",
+      "buyer_id": "FULTON",
+      "supplier_id": "9863",
+      "invoice_no": "HHS|1-377052136",
+      "date": "2025-04-16",
+      "amount": 413.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2731774:HHS_1-387792789",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-387792789",
+      "date": "2025-07-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2731804:HHS_1-387792879",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-387792879",
+      "date": "2025-07-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M01"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:52279:2684491:110-084-679-445JUN24",
+      "buyer_id": "FULTON",
+      "supplier_id": "52279",
+      "invoice_no": "110-084-679-445JUN24",
+      "date": "2024-06-20",
+      "amount": 5.1,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:52279:2687987:110-084-679-445JUL24",
+      "buyer_id": "FULTON",
+      "supplier_id": "52279",
+      "invoice_no": "110-084-679-445JUL24",
+      "date": "2024-07-22",
+      "amount": 5.25,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M01"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:838009:50023869022JUN25",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50023869022JUN25",
+      "date": "2025-07-02",
+      "amount": 122.57,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:838009:50023869022JUL25",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50023869022JUL25",
+      "date": "2025-08-01",
+      "amount": 134.79,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2737951:HHS_1-394383309",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394383309",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2738057:HHS_1-394383039",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394383039",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2723684:HHS_1-381587213",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-381587213",
+      "date": "2025-05-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2723727:HHS_1-381587123",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-381587123",
+      "date": "2025-05-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2757156:HHS_1-411464201",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-411464201",
+      "date": "2026-02-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2757194:HHS_1-411464021",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-411464021",
+      "date": "2026-02-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:861335:5341589213001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "5341589213001",
+      "date": "2026-02-13",
+      "amount": 148.94,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:861335:5341589231001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "5341589231001",
+      "date": "2026-02-15",
+      "amount": 149.85,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:75526:827507:TCSMAY2025SS",
+      "buyer_id": "FULTON",
+      "supplier_id": "75526",
+      "invoice_no": "TCSMAY2025SS",
+      "date": "2025-06-12",
+      "amount": 21244.6,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:75526:828850:TCSJUNE2025SS",
+      "buyer_id": "FULTON",
+      "supplier_id": "75526",
+      "invoice_no": "TCSJUNE2025SS",
+      "date": "2025-06-30",
+      "amount": 21244.6,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M12"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:89533:2757367:12357-1",
+      "buyer_id": "FULTON",
+      "supplier_id": "89533",
+      "invoice_no": "12357-1",
+      "date": "2026-01-15",
+      "amount": 525.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:89533:2757367:12375-1",
+      "buyer_id": "FULTON",
+      "supplier_id": "89533",
+      "invoice_no": "12375-1",
+      "date": "2026-01-17",
+      "amount": 525.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M08"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:38755:2751812:121825",
+      "buyer_id": "FULTON",
+      "supplier_id": "38755",
+      "invoice_no": "121825",
+      "date": "2025-12-18",
+      "amount": 20.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:38755:2751813:121825A",
+      "buyer_id": "FULTON",
+      "supplier_id": "38755",
+      "invoice_no": "121825A",
+      "date": "2025-12-18",
+      "amount": 20.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M06"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:742679:4234506902001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4234506902001",
+      "date": "2023-09-20",
+      "amount": 359.01,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:742679:4234506920001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4234506920001",
+      "date": "2023-09-20",
+      "amount": 299.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M04"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:773370:50005495622MAR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50005495622MAR24",
+      "date": "2024-05-03",
+      "amount": 16.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:774178:50005495622APR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "50005495622APR24",
+      "date": "2024-05-13",
+      "amount": 16.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:34863:772182:55013630011JAN24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "55013630011JAN24",
+      "date": "2024-04-22",
+      "amount": 12.82,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:34863:773370:55013630011MAR24",
+      "buyer_id": "FULTON",
+      "supplier_id": "34863",
+      "invoice_no": "55013630011MAR24",
+      "date": "2024-05-03",
+      "amount": 12.82,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:35640:2680604:018920MAY24",
+      "buyer_id": "FULTON",
+      "supplier_id": "35640",
+      "invoice_no": "018920MAY24",
+      "date": "2024-05-15",
+      "amount": 1483.64,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:35640:2683788:018920JUN24",
+      "buyer_id": "FULTON",
+      "supplier_id": "35640",
+      "invoice_no": "018920JUN24",
+      "date": "2024-06-15",
+      "amount": 1483.64,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M12a"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:66723:774973:MAY2024",
+      "buyer_id": "FULTON",
+      "supplier_id": "66723",
+      "invoice_no": "MAY2024",
+      "date": "2024-05-30",
+      "amount": 5120.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:66723:779317:JUNE2024",
+      "buyer_id": "FULTON",
+      "supplier_id": "66723",
+      "invoice_no": "JUNE2024",
+      "date": "2024-06-27",
+      "amount": 5120.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M12b"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2769332:HHS_1-423696581",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423696581",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2769501:HHS_1-423695681",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-423695681",
+      "date": "2026-05-18",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M11"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2706706:HHS_1-367395122",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-367395122",
+      "date": "2025-01-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2706725:HHS_1-367395212",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-367395212",
+      "date": "2025-01-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M07"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2719630:HHS_1-377052709",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377052709",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2719793:HHS_1-377052079",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377052079",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2744670:HHS_1-402733123",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402733123",
+      "date": "2025-11-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2744700:HHS_1-402733213",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-402733213",
+      "date": "2025-11-17",
+      "amount": 419.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M05"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2750554:HHS_1-405633410",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-405633410",
+      "date": "2025-12-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2750674:HHS_1-405633140",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-405633140",
+      "date": "2025-12-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M06"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2737867:HHS_1-394383435",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394383435",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2737970:HHS_1-394383345",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-394383345",
+      "date": "2025-09-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M03"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2714885:HHS_1-373745639",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-373745639",
+      "date": "2025-03-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2714975:HHS_1-373745369",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-373745369",
+      "date": "2025-03-17",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2750596:HHS_1-405633242",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-405633242",
+      "date": "2025-12-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2750856:HHS_1-405632342",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-405632342",
+      "date": "2025-12-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M06"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2765183:HHS_1-418654908",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654908",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2765355:HHS_1-418654098",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-418654098",
+      "date": "2026-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2026-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2719765:HHS_1-377051956",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377051956",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2719898:HHS_1-377051596",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377051596",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M10"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "farkli_belge",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:50766:761920:4366425923001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4366425923001",
+      "date": "2024-01-25",
+      "amount": 21.98,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:50766:761920:4366425932001",
+      "buyer_id": "FULTON",
+      "supplier_id": "50766",
+      "invoice_no": "4366425932001",
+      "date": "2024-01-25",
+      "amount": 22.5,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2024-M09"
+   },
+   {
+    "method": "near_duplicate_model",
+    "category": "mukerrer_odeme_adayi",
+    "relation": "iliskili",
+    "records": [
+     {
+      "id": "I:67704:2719599:HHS_1-377052646",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377052646",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     },
+     {
+      "id": "I:67704:2719662:HHS_1-377052466",
+      "buyer_id": "FULTON",
+      "supplier_id": "67704",
+      "invoice_no": "HHS|1-377052466",
+      "date": "2025-04-16",
+      "amount": 503.0,
+      "currency": "USD",
+      "order_id": null,
+      "status": "issued"
+     }
+    ],
+    "chunk": "2025-M10"
+   }
+  ]
+ }
+}

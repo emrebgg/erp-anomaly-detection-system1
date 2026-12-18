@@ -243,6 +243,9 @@ def retro(path=RATIONALES):
     import time
     report = json.loads(Path(path).read_text(encoding='utf-8'))
     manager = Manager()
+    # The stored drafts were written on matcher v1; re-scan with the v2 gate off so alerts match.
+    matcher, _ = manager.resources()
+    matcher.gate = False
     runs = {}
     rows = []
     for row in report['rows']:
