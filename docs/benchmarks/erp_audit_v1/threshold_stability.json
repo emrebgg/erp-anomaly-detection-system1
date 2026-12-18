@@ -1,0 +1,58 @@
+{
+  "version": "erp_audit_threshold_stability_v1",
+  "train_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "test_seeds_used": false,
+  "draws": 2000,
+  "rng_seed": 20261217,
+  "full_sample": {
+    "argmax_f1": 0.3,
+    "plateau_middle": 0.56,
+    "precision_floor": 0.72
+  },
+  "bootstrap": {
+    "argmax_f1": {
+      "undefined_draws": 0,
+      "p05": 0.07,
+      "median": 0.3,
+      "p95": 0.79,
+      "sd": 0.282,
+      "distinct_values": 6
+    },
+    "plateau_middle": {
+      "undefined_draws": 0,
+      "p05": 0.3,
+      "median": 0.54,
+      "p95": 0.84,
+      "sd": 0.141,
+      "distinct_values": 26
+    },
+    "precision_floor": {
+      "undefined_draws": 586,
+      "p05": 0.05,
+      "median": 0.3,
+      "p95": 0.79,
+      "sd": 0.311,
+      "distinct_values": 8
+    }
+  },
+  "pairs_between_030_and_072_per_ledger": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "note": "Yalnız eğitim defterleri (101–108), defter-dışı skorlar sabit; defterler yerine konarak yeniden örneklendi."
+}

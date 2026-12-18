@@ -82,8 +82,9 @@ Bu oturumun sonunda bütün bunlar geçiyordu (`test_erp_audit.py` 22 test dahil
 > - Ek metin denetimine `citation` kodu: bağlantının kaynağında olmayan kanun/madde atfı uyarısı (§9).
 > - Doğrudan temin dosya uyarıları önce ayrı modülde yapıldı (931–936 kör 72/0/0); main v4/v5 aynı iki türü dondurulmuş boru hattına ekleyince modül kaldırıldı (§14b).
 > - Tedarikçi düzeyi inceleme işaretleri (limit altı yığılma, yoğunlaşma, hayalet tedarikçi) eklendi; 941–946 ön kayıtlı kör koşu 54/0/0 (§14c). 941–946 artık kullanıldı; sonraki ölçüm yeni tohumlarla (ör. 951–956).
-> - **Tohum kullanımı:** 921–926 (#23 sinyal testi, 16 Ara; sonra main v4), 931–936 (#26 doğrudan temin testi, sonra main v5), 941–946 (#28 tedarikçi testi; 941–948 sonra LLM denemelerinde) kullanıldı. Sonraki boş set: **961–966**.
+> - **Tohum kullanımı:** 921–926 (#23 sinyal testi, 16 Ara; sonra main v4), 931–936 (#26 doğrudan temin testi, sonra main v5), 941–946 (#28 tedarikçi testi; 941–948 sonra LLM denemelerinde) kullanıldı. Sonraki boş set: **961–966**. 1201–1240 eşik karşılaştırması için ayrıldı (`threshold_blind_protocol.md`, koşulmadı).
 > - Ayrıntı: `docs/ERP_AUDIT_2026-12-16.md` §9–§14c.
+> - Teknik borç (17 Ara): metin denetçilerinin çakışması, eşik kararlılığı, karşılaştırma 4 hazırlığı, Linux paketi: `docs/TEKNIK_BORC_2026-12-17.md`.
 
 
 1. **Kör testler yapıldı (911–916 v3, 921–926 v4, 931–936 v5).** Bundan sonraki her model, eşik, kural veya üreteç değişikliği yeni bir önceden kayıtlı tohum setiyle (ör. 961–966; 941–948 LLM denemelerinde kullanıldı) ölçülür. `fresh_blind_protocol_v5.md`'yi ve `benchmark.py fresh-v5` komutunu örnek al. Eski türlerin yayımlanmış sonuçları yeni kodda birebir aynı kalmalı: `_same_on_published_types` testleri bunu denetler. Hash kaydı LF baytlarıyla yapılmalı; koşudan önce çalışma kopyasını `git show HEAD:<dosya>` ile karşılaştır.

@@ -14,6 +14,7 @@ Adopting either alternative is a model change: it must be pre-registered and mea
 (e.g. 921-926), as ``fresh_blind_protocol.md`` prescribes. Test ledgers (901-906, 911-916) are never read here.
 
     python -m erp_audit.calibration [--write]
+    python -m erp_audit.calibration --stability [--write]   # ledger bootstrap of the three threshold rules
 """
 import argparse
 import json
@@ -32,6 +33,7 @@ BINS = 10
 PLATEAU = 0.005
 PRECISION_FLOOR = 0.97
 FROZEN_THRESHOLD = 0.30
+STABILITY = REPORT / 'threshold_stability.json'
 
 
 def oof_scores():
@@ -125,6 +127,47 @@ def analyse():
     return report
 
 
+def rules(scores, labels, exact, truth):
+    """Threshold chosen by each rule on one sample: arg-max F1, plateau middle, lowest with precision >= floor."""
+    rows = curve(scores, labels, exact, truth)
+    best = max(rows, key=lambda r: (r['f1'], -r['threshold']))
+    plateau = [r['threshold'] for r in rows if r['f1'] >= best['f1'] - PLATEAU]
+    floor = next((r['threshold'] for r in rows if (r['precision'] or 0) >= PRECISION_FLOOR), None)
+    return {'argmax_f1': best['threshold'], 'plateau_middle': float(np.round(np.median(plateau), 2)),
+            'precision_floor': floor}
+
+
+def stability(blocks, per_ledger, draws=2000, seed=20261217):
+    """Resample training ledgers with replacement (OOF scores fixed) and record each rule's threshold.
+
+    Measures how far a rule's choice moves when the training ledgers change; no model is refit and no test ledger
+    is read. A rule that has no threshold on a draw (precision never reaches the floor) is counted as undefined.
+    """
+    labels = [b[2].astype(float) for b in blocks]
+    exact = [b[1][:, 0] == 1.0 for b in blocks]
+    rng = np.random.default_rng(seed)
+    picks = {k: [] for k in ('argmax_f1', 'plateau_middle', 'precision_floor')}
+    for _ in range(draws):
+        idx = rng.integers(0, len(blocks), len(blocks))
+        chosen = rules(np.concatenate([per_ledger[i] for i in idx]), np.concatenate([labels[i] for i in idx]),
+                       np.concatenate([exact[i] for i in idx]), sum(blocks[i][3] for i in idx))
+        for k, v in chosen.items():
+            picks[k].append(v)
+    out = {}
+    for k, values in picks.items():
+        ok = np.array([v for v in values if v is not None])
+        out[k] = {'undefined_draws': len(values) - len(ok), 'p05': round(float(np.percentile(ok, 5)), 2),
+                  'median': round(float(np.median(ok)), 2), 'p95': round(float(np.percentile(ok, 95)), 2),
+                  'sd': round(float(ok.std()), 3), 'distinct_values': len(set(ok.round(2)))}
+    # Pairs whose decision differs between the frozen 0.30 and the 0.72 alternative, per training ledger.
+    between = [int(((~e) & (s >= FROZEN_THRESHOLD) & (s < 0.72)).sum()) for e, s in zip(exact, per_ledger)]
+    return {'version': 'erp_audit_threshold_stability_v1', 'train_seeds': [b[0] for b in blocks],
+            'test_seeds_used': False, 'draws': draws, 'rng_seed': seed, 'full_sample': rules(
+                np.concatenate(per_ledger), np.concatenate(labels), np.concatenate(exact), sum(b[3] for b in blocks)),
+            'bootstrap': out, 'pairs_between_030_and_072_per_ledger': between,
+            'note': 'Yalnız eğitim defterleri (101–108), defter-dışı skorlar sabit; defterler yerine konarak yeniden örneklendi.'}
+
+
 def figure(report, path=FIGURE):
     import matplotlib
     matplotlib.use('Agg')
@@ -160,7 +203,14 @@ def figure(report, path=FIGURE):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--stability', action='store_true')
     args = parser.parse_args()
+    if args.stability:
+        out = stability(*oof_scores())
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+        if args.write:
+            STABILITY.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        raise SystemExit
     out = analyse()
     print(json.dumps({k: out[k] for k in ('raw', 'raw_non_exact_pairs', 'platt_crossfit')}, ensure_ascii=False)[:1500])
     print(json.dumps(out['threshold'], ensure_ascii=False, indent=1))
