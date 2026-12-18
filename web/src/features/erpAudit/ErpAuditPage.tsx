@@ -19,6 +19,7 @@ import {
   type AuditType,
   type Benchmark,
   type RealDataRun,
+  type RealDuplicateRun,
   type Rates,
   type ReviewSignal,
   type ReviewSignals,
@@ -1235,6 +1236,33 @@ function RealDataCard({ r, latest }: { r: RealDataRun; latest: boolean }) {
   )
 }
 
+function RealDuplicateCard({ r }: { r: RealDuplicateRun }) {
+  const model = Object.values(r.sample.by_method.near_duplicate_model ?? {}).reduce((s, n) => s + n, 0)
+  return (
+    <Card>
+      <CardHeader
+        title="Gerçek veri: mükerrer fatura, Fulton County (ABD) ödeme defteri"
+        description={`${int.format(r.invoices)} fatura kaydı · tohum ${r.seeds[0]}–${r.seeds[r.seeds.length - 1]} · ön kayıt ${r.protocol}`}
+        actions={<Badge tone="warning">Zayıf yan</Badge>}
+      />
+      <div className="px-5 py-4">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Stat label="Bulunan / eklenen mükerrer" value={`${int.format(r.tp)} / ${int.format(r.injected)}`} hint={`Yakalama ${p(r.recall)}${r.recall_ci95 ? ` [${p(r.recall_ci95[0])}–${p(r.recall_ci95[1])}]` : ''}`} />
+          <Stat label="Eklemeden doğan yanlış uyarı" value={int.format(r.new_false_alerts)} hint={`Enjeksiyon isabeti ${p(r.precision_injection)}`} />
+          <Stat label="Defterin kendi mükerrer uyarısı" value={int.format(r.natural_alerts_unlabelled)} hint="Gerçek numaralarda aşırı uyarı" />
+        </div>
+        <p className="mt-3 text-xs text-muted">
+          Gerçek bir ilçe yönetiminin 2022–2026 satıcı ödemeleri (CC BY 4.0) üzerine, sentetik üretecin dağılımıyla mükerrer faturalar eklendi.
+          Yalnız birebir numara kuralı eklenenlerin {p(r.exact_rule_recall)} kadarını bulur. Kaçırılanların bir kısmında (59'un 25'i) numara bir dönem taşıyor
+          (ör. 05-2025): bir rakamı değişince başka ayın geçerli faturası oluyor. Defterin kendi uyarılarından {r.sample.n} tanesi okundu
+          (tohum {r.sample.seed}, okuyan Claude); öğrenen modelin {model} uyarısının çoğu ardışık veya ilgisiz numaralı, aynı tutarlı tekrarlayan
+          faturalardı. Bu türde gerçek veride yüksek doğruluk iddiası yapılmaz; eşleştiricinin gerçek numaralara göre yeniden ayarlanması gerekiyor.
+        </p>
+      </div>
+    </Card>
+  )
+}
+
 function FreshBlindCard({ f, latest }: { f: NonNullable<Benchmark['fresh']>; latest: boolean }) {
   return (
     <Card>
@@ -1596,6 +1624,7 @@ export default function ErpAuditPage() {
       {(bench.data?.real_data_runs ?? []).map((r, i) => (
         <RealDataCard key={r.version} r={r} latest={i === 0} />
       ))}
+      {bench.data?.real_duplicate_run && <RealDuplicateCard r={bench.data.real_duplicate_run} />}
       {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
         <FreshBlindCard key={f.version} f={f} latest={i === 0} />
       ))}

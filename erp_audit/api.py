@@ -108,6 +108,25 @@ def real_data_runs():
     return out
 
 
+FULTON = ('fulton_v1/result_v1.json', 'fulton_v1/natural_sample_965.json')
+
+
+def real_duplicate_run():
+    """Duplicate invoices on the real Fulton County payment ledger (research_tools.fulton_duplicates), or None."""
+    try:
+        r = json.loads((ROOT / 'docs/benchmarks' / FULTON[0]).read_text(encoding='utf-8'))
+        v = json.loads((ROOT / 'docs/benchmarks' / FULTON[1]).read_text(encoding='utf-8'))
+        t = r['total']
+        return {'dataset': r['dataset'], 'protocol': 'fulton_v1/protocol.md', 'seeds': [x['seed'] for x in r['ledgers']],
+                'invoices': sum(x['invoices'] for x in r['ledgers']),
+                **{k: t[k] for k in ('injected', 'tp', 'fn', 'recall', 'recall_ci95', 'precision_injection',
+                                     'new_false_alerts', 'natural_alerts_unlabelled', 'exact_rule_recall', 'by_typo')},
+                'sample': {'seed': v['seed'], 'n': v['n'], 'population': v['population_alerts'],
+                           'by_method': v['by_method'], 'false_alarm_share': v['false_alarm_share']}}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 class SampleRun(BaseModel):
     seed: int = 901
 
@@ -148,6 +167,7 @@ def register(app, model_lock, client_factory, storage=None):
             body['fresh_runs'].append(row)
         body['fresh'] = body['fresh_runs'][0] if body['fresh_runs'] else None
         body['real_data_runs'] = real_data_runs()
+        body['real_duplicate_run'] = real_duplicate_run()
         # Optional rationale batches (python -m erp_audit.llm_eval), newest first.
         body['llm_runs'] = []
         for path in (LLM_V4_REPORT, LLM_REPORT):

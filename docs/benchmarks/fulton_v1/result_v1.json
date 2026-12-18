@@ -1,0 +1,956 @@
+{
+ "version": "fulton_duplicates_v1",
+ "protocol": "protocol.md",
+ "protocol_sha256": "fb20ccfba6aab79cddd6a810352d4599d910b74be2f076dd14be6e50dc354205",
+ "code_sha256": {
+  "erp_audit/detect.py": "b16b8b7e7ee0bcc812cfc2c7f86f5fcfe3d2a6792d1da9522227a6d1ba894418",
+  "erp_audit/duplicates.py": "fc968eac3b942ff080da10e68f0de3fb8d04df8991b10a8497103881c1ab536e",
+  "research_tools/fulton_duplicates.py": "43512fe60618d9bb934df5016ea4e2d85d7ad97281f719803d3de01e0aa631de"
+ },
+ "model_sha256": "fc9e6edfaff3f59932e8d05d4f2dd04e9cf7621d117063a600c27cbdab72150e",
+ "threshold": 0.3,
+ "data_sha256": [
+  "f68f6ba343e71477d2f9b37d594b0347c75f10dfcc0b8ac93161afa9b1afb8a0 *part_0.csv",
+  "90f42625f77358937e91861a5fe0061636a6855aab657a2eb20ed30f561b9d6e *part_100000.csv",
+  "535073bf52a76ecd281014050c5c2757086238323d9ffc6caf4a3d9b0c4af42c *part_150000.csv",
+  "a646df9185a064a0206973981e214aad005b26f91fb0a5e29a3130bc234e1535 *part_200000.csv",
+  "4fb8488dd574a2bd6bc84ff2bbe4ddfeb1ac0d8efa9878a73a7cd2d29218d958 *part_50000.csv",
+  ""
+ ],
+ "dataset": "Fulton County (GA) Vendor Payments, data.fultoncountyga.gov mxhc-krcg, CC BY 4.0, mapping F1",
+ "seed_first": 1001,
+ "per_ledger": 60,
+ "conversion": {
+  "invoices": 206824,
+  "skipped_non_positive": 4457,
+  "skipped_no_number": 25,
+  "years_split_into_quarters": 1
+ },
+ "total": {
+  "injected": 480,
+  "tp": 421,
+  "fn": 59,
+  "recall": 0.8771,
+  "recall_ci95": [
+   0.8447,
+   0.9035
+  ],
+  "precision_injection": 0.9791,
+  "precision_injection_ci95": [
+   0.9607,
+   0.989
+  ],
+  "new_false_alerts": 9,
+  "natural_alerts_unlabelled": 16783,
+  "precision_strict": 0.0245,
+  "precision_strict_ci95": [
+   0.0223,
+   0.0269
+  ],
+  "exact_rule_recall": 0.4104,
+  "by_typo": {
+   "case": {
+    "found": 7,
+    "missed": 0
+   },
+   "digit": {
+    "found": 14,
+    "missed": 27
+   },
+   "exact": {
+    "found": 194,
+    "missed": 0
+   },
+   "ocr": {
+    "found": 63,
+    "missed": 0
+   },
+   "separator": {
+    "found": 40,
+    "missed": 0
+   },
+   "strip_prefix": {
+    "found": 51,
+    "missed": 6
+   },
+   "strip_zeros": {
+    "found": 16,
+    "missed": 0
+   },
+   "transpose": {
+    "found": 36,
+    "missed": 26
+   }
+  }
+ },
+ "ledgers": [
+  {
+   "fiscal_year": "2022",
+   "seed": 1001,
+   "invoices": 43220,
+   "pool": 36177,
+   "injected": 60,
+   "tp": 57,
+   "fn": 3,
+   "natural_before": 3510,
+   "natural_after": 3510,
+   "new_false": 0,
+   "exact_rule_tp": 32,
+   "by_typo": {
+    "case": [
+     1,
+     0
+    ],
+    "digit": [
+     2,
+     0
+    ],
+    "exact": [
+     31,
+     0
+    ],
+    "ocr": [
+     8,
+     0
+    ],
+    "separator": [
+     5,
+     0
+    ],
+    "strip_prefix": [
+     3,
+     0
+    ],
+    "strip_zeros": [
+     3,
+     0
+    ],
+    "transpose": [
+     4,
+     3
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:c25ade6635b56bc1:EFT02102200000000333:4878806|INJ042:I:c25ade6635b56bc1:EFT02102200000000333:4878806",
+     "first": "I:c25ade6635b56bc1:EFT02102200000000333:4878806",
+     "second": "INJ042:I:c25ade6635b56bc1:EFT02102200000000333:4878806",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 7
+    },
+    {
+     "unit": "I:c4c486aece0e6c9c:AD123022000000013240:55019770|INJ056:I:c4c486aece0e6c9c:AD123022000000013240:55019770",
+     "first": "I:c4c486aece0e6c9c:AD123022000000013240:55019770",
+     "second": "INJ056:I:c4c486aece0e6c9c:AD123022000000013240:55019770",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 32
+    },
+    {
+     "unit": "I:eebefa1b9ac6d16c:AD121322000000012315:SVC_1266717|INJ011:I:eebefa1b9ac6d16c:AD121322000000012315:SVC_1266717",
+     "first": "I:eebefa1b9ac6d16c:AD121322000000012315:SVC_1266717",
+     "second": "INJ011:I:eebefa1b9ac6d16c:AD121322000000012315:SVC_1266717",
+     "typo": "transpose",
+     "amount_kind": "rounding",
+     "day_gap": 2
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 211.3
+  },
+  {
+   "fiscal_year": "2023",
+   "seed": 1002,
+   "invoices": 42643,
+   "pool": 36213,
+   "injected": 60,
+   "tp": 55,
+   "fn": 5,
+   "natural_before": 3202,
+   "natural_after": 3203,
+   "new_false": 1,
+   "exact_rule_tp": 23,
+   "by_typo": {
+    "case": [
+     2,
+     0
+    ],
+    "digit": [
+     3,
+     4
+    ],
+    "exact": [
+     23,
+     0
+    ],
+    "ocr": [
+     7,
+     0
+    ],
+    "separator": [
+     5,
+     0
+    ],
+    "strip_prefix": [
+     10,
+     0
+    ],
+    "strip_zeros": [
+     1,
+     0
+    ],
+    "transpose": [
+     4,
+     1
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:45309336c1d265de:AD100323000000009192:112-0031709-8057850|INJ019:I:45309336c1d265de:AD100323000000009192:112-0031709-8057850",
+     "first": "I:45309336c1d265de:AD100323000000009192:112-0031709-8057850",
+     "second": "INJ019:I:45309336c1d265de:AD100323000000009192:112-0031709-8057850",
+     "typo": "digit",
+     "amount_kind": "rounding",
+     "day_gap": 7
+    },
+    {
+     "unit": "I:9d818814eb25b3ac:AD052323000000004295:2477911383|INJ027:I:9d818814eb25b3ac:AD052323000000004295:2477911383",
+     "first": "I:9d818814eb25b3ac:AD052323000000004295:2477911383",
+     "second": "INJ027:I:9d818814eb25b3ac:AD052323000000004295:2477911383",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 4
+    },
+    {
+     "unit": "I:a1c9e4ed2adf9ce6:AD121223000000012278:MT68352|INJ036:I:a1c9e4ed2adf9ce6:AD121223000000012278:MT68352",
+     "first": "I:a1c9e4ed2adf9ce6:AD121223000000012278:MT68352",
+     "second": "INJ036:I:a1c9e4ed2adf9ce6:AD121223000000012278:MT68352",
+     "typo": "digit",
+     "amount_kind": "vat",
+     "day_gap": 38
+    },
+    {
+     "unit": "I:bd11e9a4351a415e:AD042623000000003330:10172|INJ056:I:bd11e9a4351a415e:AD042623000000003330:10172",
+     "first": "I:bd11e9a4351a415e:AD042623000000003330:10172",
+     "second": "INJ056:I:bd11e9a4351a415e:AD042623000000003330:10172",
+     "typo": "transpose",
+     "amount_kind": "rounding",
+     "day_gap": 6
+    },
+    {
+     "unit": "I:c2b98cf1ec5a445d:AD121823000000012836:174914-0|INJ024:I:c2b98cf1ec5a445d:AD121823000000012836:174914-0",
+     "first": "I:c2b98cf1ec5a445d:AD121823000000012836:174914-0",
+     "second": "INJ024:I:c2b98cf1ec5a445d:AD121823000000012836:174914-0",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 2
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 201.4
+  },
+  {
+   "fiscal_year": "2024",
+   "seed": 1003,
+   "invoices": 39949,
+   "pool": 33192,
+   "injected": 60,
+   "tp": 48,
+   "fn": 12,
+   "natural_before": 4301,
+   "natural_after": 4302,
+   "new_false": 1,
+   "exact_rule_tp": 23,
+   "by_typo": {
+    "case": [
+     1,
+     0
+    ],
+    "digit": [
+     3,
+     6
+    ],
+    "exact": [
+     22,
+     0
+    ],
+    "ocr": [
+     6,
+     0
+    ],
+    "separator": [
+     3,
+     0
+    ],
+    "strip_prefix": [
+     8,
+     2
+    ],
+    "transpose": [
+     5,
+     4
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:017cf8930c43ce37:AD072524000000005795:874589|INJ052:I:017cf8930c43ce37:AD072524000000005795:874589",
+     "first": "I:017cf8930c43ce37:AD072524000000005795:874589",
+     "second": "INJ052:I:017cf8930c43ce37:AD072524000000005795:874589",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 13
+    },
+    {
+     "unit": "I:1fbe4bb2a4e54971:AD011824000000000269:B6719921|INJ027:I:1fbe4bb2a4e54971:AD011824000000000269:B6719921",
+     "first": "I:1fbe4bb2a4e54971:AD011824000000000269:B6719921",
+     "second": "INJ027:I:1fbe4bb2a4e54971:AD011824000000000269:B6719921",
+     "typo": "digit",
+     "amount_kind": "rounding",
+     "day_gap": 8
+    },
+    {
+     "unit": "I:2533b2d02838a5e3:AD032824000000001659:2646377|INJ018:I:2533b2d02838a5e3:AD032824000000001659:2646377",
+     "first": "I:2533b2d02838a5e3:AD032824000000001659:2646377",
+     "second": "INJ018:I:2533b2d02838a5e3:AD032824000000001659:2646377",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 32
+    },
+    {
+     "unit": "I:27bca0ec3d79e93d:AD031424000000001140:KATHY_CREWS_ACE_2024|INJ020:I:27bca0ec3d79e93d:AD031424000000001140:KATHY_CREWS_ACE_2024",
+     "first": "I:27bca0ec3d79e93d:AD031424000000001140:KATHY_CREWS_ACE_2024",
+     "second": "INJ020:I:27bca0ec3d79e93d:AD031424000000001140:KATHY_CREWS_ACE_2024",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 6
+    },
+    {
+     "unit": "I:558be95084457269:AD121224000000011090:16450703|INJ013:I:558be95084457269:AD121224000000011090:16450703",
+     "first": "I:558be95084457269:AD121224000000011090:16450703",
+     "second": "INJ013:I:558be95084457269:AD121224000000011090:16450703",
+     "typo": "strip_prefix",
+     "amount_kind": "same",
+     "day_gap": 34
+    },
+    {
+     "unit": "I:9afff53fbade4844:AD060624000000004087:CHALL_05_30_2024-003|INJ041:I:9afff53fbade4844:AD060624000000004087:CHALL_05_30_2024-003",
+     "first": "I:9afff53fbade4844:AD060624000000004087:CHALL_05_30_2024-003",
+     "second": "INJ041:I:9afff53fbade4844:AD060624000000004087:CHALL_05_30_2024-003",
+     "typo": "digit",
+     "amount_kind": "vat",
+     "day_gap": 2
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD080624000000006101:B03E9D9E-0001|INJ055:I:c4a87693df30370c:AD080624000000006101:B03E9D9E-0001",
+     "first": "I:c4a87693df30370c:AD080624000000006101:B03E9D9E-0001",
+     "second": "INJ055:I:c4a87693df30370c:AD080624000000006101:B03E9D9E-0001",
+     "typo": "transpose",
+     "amount_kind": "rounding",
+     "day_gap": 19
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD103024000000009031:944784|INJ019:I:c4a87693df30370c:AD103024000000009031:944784",
+     "first": "I:c4a87693df30370c:AD103024000000009031:944784",
+     "second": "INJ019:I:c4a87693df30370c:AD103024000000009031:944784",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 6
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD103024000000009034:5Y8E20J|INJ014:I:c4a87693df30370c:AD103024000000009034:5Y8E20J",
+     "first": "I:c4a87693df30370c:AD103024000000009034:5Y8E20J",
+     "second": "INJ014:I:c4a87693df30370c:AD103024000000009034:5Y8E20J",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 21
+    },
+    {
+     "unit": "I:d8a04b4a34c6ac44:AD103124000000009184:005858|INJ053:I:d8a04b4a34c6ac44:AD103124000000009184:005858",
+     "first": "I:d8a04b4a34c6ac44:AD103124000000009184:005858",
+     "second": "INJ053:I:d8a04b4a34c6ac44:AD103124000000009184:005858",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 18
+    },
+    {
+     "unit": "I:f8b83256e0f9f3ce:AD060624000000004050:060824|INJ022:I:f8b83256e0f9f3ce:AD060624000000004050:060824",
+     "first": "I:f8b83256e0f9f3ce:AD060624000000004050:060824",
+     "second": "INJ022:I:f8b83256e0f9f3ce:AD060624000000004050:060824",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 24
+    },
+    {
+     "unit": "I:ffa43a4155cefa29:EFT12312400000005311:038240|INJ017:I:ffa43a4155cefa29:EFT12312400000005311:038240",
+     "first": "I:ffa43a4155cefa29:EFT12312400000005311:038240",
+     "second": "INJ017:I:ffa43a4155cefa29:EFT12312400000005311:038240",
+     "typo": "strip_prefix",
+     "amount_kind": "same",
+     "day_gap": 17
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 481.9
+  },
+  {
+   "fiscal_year": "2025-Q1",
+   "seed": 1004,
+   "invoices": 7539,
+   "pool": 6560,
+   "injected": 60,
+   "tp": 56,
+   "fn": 4,
+   "natural_before": 479,
+   "natural_after": 480,
+   "new_false": 2,
+   "exact_rule_tp": 21,
+   "by_typo": {
+    "digit": [
+     2,
+     2
+    ],
+    "exact": [
+     22,
+     0
+    ],
+    "ocr": [
+     12,
+     0
+    ],
+    "separator": [
+     6,
+     0
+    ],
+    "strip_prefix": [
+     8,
+     0
+    ],
+    "strip_zeros": [
+     1,
+     0
+    ],
+    "transpose": [
+     5,
+     2
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:95982a48ccf94fd9:EFT01162500000000111:CT0313|INJ024:I:95982a48ccf94fd9:EFT01162500000000111:CT0313",
+     "first": "I:95982a48ccf94fd9:EFT01162500000000111:CT0313",
+     "second": "INJ024:I:95982a48ccf94fd9:EFT01162500000000111:CT0313",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 7
+    },
+    {
+     "unit": "I:9e845fabef3e1e4f:AD030625000000001250:AMAPP_02-28-25-3|INJ049:I:9e845fabef3e1e4f:AD030625000000001250:AMAPP_02-28-25-3",
+     "first": "I:9e845fabef3e1e4f:AD030625000000001250:AMAPP_02-28-25-3",
+     "second": "INJ049:I:9e845fabef3e1e4f:AD030625000000001250:AMAPP_02-28-25-3",
+     "typo": "transpose",
+     "amount_kind": "vat",
+     "day_gap": 18
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD012925000000000373:112-3029008-5541011|INJ032:I:c4a87693df30370c:AD012925000000000373:112-3029008-5541011",
+     "first": "I:c4a87693df30370c:AD012925000000000373:112-3029008-5541011",
+     "second": "INJ032:I:c4a87693df30370c:AD012925000000000373:112-3029008-5541011",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 30
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD032525000000001767:426665|INJ031:I:c4a87693df30370c:AD032525000000001767:426665",
+     "first": "I:c4a87693df30370c:AD032525000000001767:426665",
+     "second": "INJ031:I:c4a87693df30370c:AD032525000000001767:426665",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 2
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 41.7
+  },
+  {
+   "fiscal_year": "2025-Q2",
+   "seed": 1005,
+   "invoices": 11878,
+   "pool": 9865,
+   "injected": 60,
+   "tp": 49,
+   "fn": 11,
+   "natural_before": 985,
+   "natural_after": 985,
+   "new_false": 0,
+   "exact_rule_tp": 24,
+   "by_typo": {
+    "digit": [
+     2,
+     6
+    ],
+    "exact": [
+     24,
+     0
+    ],
+    "ocr": [
+     7,
+     0
+    ],
+    "separator": [
+     5,
+     0
+    ],
+    "strip_prefix": [
+     3,
+     1
+    ],
+    "strip_zeros": [
+     4,
+     0
+    ],
+    "transpose": [
+     4,
+     4
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:1409a19fe82ecb05:EFT05082500000001973:24RFP140569K-08|INJ001:I:1409a19fe82ecb05:EFT05082500000001973:24RFP140569K-08",
+     "first": "I:1409a19fe82ecb05:EFT05082500000001973:24RFP140569K-08",
+     "second": "INJ001:I:1409a19fe82ecb05:EFT05082500000001973:24RFP140569K-08",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 6
+    },
+    {
+     "unit": "I:26f33ae55f86409e:EFT06202500000002776:9-1251022|INJ004:I:26f33ae55f86409e:EFT06202500000002776:9-1251022",
+     "first": "I:26f33ae55f86409e:EFT06202500000002776:9-1251022",
+     "second": "INJ004:I:26f33ae55f86409e:EFT06202500000002776:9-1251022",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 24
+    },
+    {
+     "unit": "I:2b519c30c166e538:EFT04242500000001696:64138|INJ036:I:2b519c30c166e538:EFT04242500000001696:64138",
+     "first": "I:2b519c30c166e538:EFT04242500000001696:64138",
+     "second": "INJ036:I:2b519c30c166e538:EFT04242500000001696:64138",
+     "typo": "strip_prefix",
+     "amount_kind": "same",
+     "day_gap": 37
+    },
+    {
+     "unit": "I:3d478eac570a2fa6:EFT06202500000002780:1-GS59489|INJ016:I:3d478eac570a2fa6:EFT06202500000002780:1-GS59489",
+     "first": "I:3d478eac570a2fa6:EFT06202500000002780:1-GS59489",
+     "second": "INJ016:I:3d478eac570a2fa6:EFT06202500000002780:1-GS59489",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 13
+    },
+    {
+     "unit": "I:52e5ec566e1a9430:EFT06122500000002625:05-2025|INJ051:I:52e5ec566e1a9430:EFT06122500000002625:05-2025",
+     "first": "I:52e5ec566e1a9430:EFT06122500000002625:05-2025",
+     "second": "INJ051:I:52e5ec566e1a9430:EFT06122500000002625:05-2025",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 5
+    },
+    {
+     "unit": "I:7af0ca956b0bcbc2:EFT06122500000002639:RYW-04-2025|INJ053:I:7af0ca956b0bcbc2:EFT06122500000002639:RYW-04-2025",
+     "first": "I:7af0ca956b0bcbc2:EFT06122500000002639:RYW-04-2025",
+     "second": "INJ053:I:7af0ca956b0bcbc2:EFT06122500000002639:RYW-04-2025",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 1
+    },
+    {
+     "unit": "I:839017ca7e2dcac4:EFT04032500000001309:FSBEN12312024V|INJ047:I:839017ca7e2dcac4:EFT04032500000001309:FSBEN12312024V",
+     "first": "I:839017ca7e2dcac4:EFT04032500000001309:FSBEN12312024V",
+     "second": "INJ047:I:839017ca7e2dcac4:EFT04032500000001309:FSBEN12312024V",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 8
+    },
+    {
+     "unit": "I:a3729dd41dbf25a5:AD052925000000003442:JMOORE_5_27_2025-1|INJ059:I:a3729dd41dbf25a5:AD052925000000003442:JMOORE_5_27_2025-1",
+     "first": "I:a3729dd41dbf25a5:AD052925000000003442:JMOORE_5_27_2025-1",
+     "second": "INJ059:I:a3729dd41dbf25a5:AD052925000000003442:JMOORE_5_27_2025-1",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 26
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD062425000000004087:112-1244927-1441842|INJ043:I:c4a87693df30370c:AD062425000000004087:112-1244927-1441842",
+     "first": "I:c4a87693df30370c:AD062425000000004087:112-1244927-1441842",
+     "second": "INJ043:I:c4a87693df30370c:AD062425000000004087:112-1244927-1441842",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 35
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD062425000000004087:INV-16650-2|INJ032:I:c4a87693df30370c:AD062425000000004087:INV-16650-2",
+     "first": "I:c4a87693df30370c:AD062425000000004087:INV-16650-2",
+     "second": "INJ032:I:c4a87693df30370c:AD062425000000004087:INV-16650-2",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 0
+    },
+    {
+     "unit": "I:ed1ea80c0988dc50:EFT04102500000001460:110-0325|INJ024:I:ed1ea80c0988dc50:EFT04102500000001460:110-0325",
+     "first": "I:ed1ea80c0988dc50:EFT04102500000001460:110-0325",
+     "second": "INJ024:I:ed1ea80c0988dc50:EFT04102500000001460:110-0325",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 14
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 142.4
+  },
+  {
+   "fiscal_year": "2025-Q3",
+   "seed": 1006,
+   "invoices": 11769,
+   "pool": 9969,
+   "injected": 60,
+   "tp": 55,
+   "fn": 5,
+   "natural_before": 897,
+   "natural_after": 897,
+   "new_false": 0,
+   "exact_rule_tp": 27,
+   "by_typo": {
+    "case": [
+     1,
+     0
+    ],
+    "digit": [
+     1,
+     1
+    ],
+    "exact": [
+     27,
+     0
+    ],
+    "ocr": [
+     10,
+     0
+    ],
+    "separator": [
+     5,
+     0
+    ],
+    "strip_prefix": [
+     5,
+     0
+    ],
+    "strip_zeros": [
+     3,
+     0
+    ],
+    "transpose": [
+     3,
+     4
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:24495b3ff098bd28:EFT08282500000004190:3310133914476_08_21_2025|INJ045:I:24495b3ff098bd28:EFT08282500000004190:3310133914476_08_21_2025",
+     "first": "I:24495b3ff098bd28:EFT08282500000004190:3310133914476_08_21_2025",
+     "second": "INJ045:I:24495b3ff098bd28:EFT08282500000004190:3310133914476_08_21_2025",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 28
+    },
+    {
+     "unit": "I:2b85d640eb39b3e8:EFT09182500000004708:BOE07_25|INJ044:I:2b85d640eb39b3e8:EFT09182500000004708:BOE07_25",
+     "first": "I:2b85d640eb39b3e8:EFT09182500000004708:BOE07_25",
+     "second": "INJ044:I:2b85d640eb39b3e8:EFT09182500000004708:BOE07_25",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 1
+    },
+    {
+     "unit": "I:6a728fda042ff805:EFT09182500000004700:2-24ITB100324K-JA|INJ013:I:6a728fda042ff805:EFT09182500000004700:2-24ITB100324K-JA",
+     "first": "I:6a728fda042ff805:EFT09182500000004700:2-24ITB100324K-JA",
+     "second": "INJ013:I:6a728fda042ff805:EFT09182500000004700:2-24ITB100324K-JA",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 7
+    },
+    {
+     "unit": "I:814390d761e99dce:AD092525000000006550:24-0710|INJ018:I:814390d761e99dce:AD092525000000006550:24-0710",
+     "first": "I:814390d761e99dce:AD092525000000006550:24-0710",
+     "second": "INJ018:I:814390d761e99dce:AD092525000000006550:24-0710",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 18
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD092425000000006473:113-4129139-1368269|INJ030:I:c4a87693df30370c:AD092425000000006473:113-4129139-1368269",
+     "first": "I:c4a87693df30370c:AD092425000000006473:113-4129139-1368269",
+     "second": "INJ030:I:c4a87693df30370c:AD092425000000006473:113-4129139-1368269",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 1
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 119.8
+  },
+  {
+   "fiscal_year": "2025-Q4",
+   "seed": 1007,
+   "invoices": 13992,
+   "pool": 11939,
+   "injected": 60,
+   "tp": 52,
+   "fn": 8,
+   "natural_before": 1019,
+   "natural_after": 1021,
+   "new_false": 2,
+   "exact_rule_tp": 24,
+   "by_typo": {
+    "case": [
+     1,
+     0
+    ],
+    "digit": [
+     1,
+     3
+    ],
+    "exact": [
+     23,
+     0
+    ],
+    "ocr": [
+     8,
+     0
+    ],
+    "separator": [
+     5,
+     0
+    ],
+    "strip_prefix": [
+     7,
+     1
+    ],
+    "strip_zeros": [
+     1,
+     0
+    ],
+    "transpose": [
+     6,
+     4
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:4af2f984688bf040:AD121125000000008788:120225|INJ029:I:4af2f984688bf040:AD121125000000008788:120225",
+     "first": "I:4af2f984688bf040:AD121125000000008788:120225",
+     "second": "INJ029:I:4af2f984688bf040:AD121125000000008788:120225",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 19
+    },
+    {
+     "unit": "I:52c1a96cfef84448:EFT10162500000005450:91920|INJ033:I:52c1a96cfef84448:EFT10162500000005450:91920",
+     "first": "I:52c1a96cfef84448:EFT10162500000005450:91920",
+     "second": "INJ033:I:52c1a96cfef84448:EFT10162500000005450:91920",
+     "typo": "strip_prefix",
+     "amount_kind": "same",
+     "day_gap": 5
+    },
+    {
+     "unit": "I:55e4f5f860fdcdf8:EFT11042500000005924:00002214|INJ013:I:55e4f5f860fdcdf8:EFT11042500000005924:00002214",
+     "first": "I:55e4f5f860fdcdf8:EFT11042500000005924:00002214",
+     "second": "INJ013:I:55e4f5f860fdcdf8:EFT11042500000005924:00002214",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 6
+    },
+    {
+     "unit": "I:814390d761e99dce:AD103025000000007551:25-1795|INJ046:I:814390d761e99dce:AD103025000000007551:25-1795",
+     "first": "I:814390d761e99dce:AD103025000000007551:25-1795",
+     "second": "INJ046:I:814390d761e99dce:AD103025000000007551:25-1795",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 23
+    },
+    {
+     "unit": "I:8ebf367eaf9b0ec4:AD101625000000007183:032715997|INJ051:I:8ebf367eaf9b0ec4:AD101625000000007183:032715997",
+     "first": "I:8ebf367eaf9b0ec4:AD101625000000007183:032715997",
+     "second": "INJ051:I:8ebf367eaf9b0ec4:AD101625000000007183:032715997",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 1
+    },
+    {
+     "unit": "I:b709cbb4da011e8a:AD120925000000008731:2169|INJ000:I:b709cbb4da011e8a:AD120925000000008731:2169",
+     "first": "I:b709cbb4da011e8a:AD120925000000008731:2169",
+     "second": "INJ000:I:b709cbb4da011e8a:AD120925000000008731:2169",
+     "typo": "digit",
+     "amount_kind": "rounding",
+     "day_gap": 36
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD123025000000009306:0062377878711|INJ011:I:c4a87693df30370c:AD123025000000009306:0062377878711",
+     "first": "I:c4a87693df30370c:AD123025000000009306:0062377878711",
+     "second": "INJ011:I:c4a87693df30370c:AD123025000000009306:0062377878711",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 37
+    },
+    {
+     "unit": "I:d5bce820e24eac84:AD112025000000008273:10-2025|INJ028:I:d5bce820e24eac84:AD112025000000008273:10-2025",
+     "first": "I:d5bce820e24eac84:AD112025000000008273:10-2025",
+     "second": "INJ028:I:d5bce820e24eac84:AD112025000000008273:10-2025",
+     "typo": "transpose",
+     "amount_kind": "rounding",
+     "day_gap": 15
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 136.7
+  },
+  {
+   "fiscal_year": "2026",
+   "seed": 1008,
+   "invoices": 35879,
+   "pool": 31117,
+   "injected": 60,
+   "tp": 49,
+   "fn": 11,
+   "natural_before": 2382,
+   "natural_after": 2385,
+   "new_false": 3,
+   "exact_rule_tp": 23,
+   "by_typo": {
+    "case": [
+     1,
+     0
+    ],
+    "digit": [
+     0,
+     5
+    ],
+    "exact": [
+     22,
+     0
+    ],
+    "ocr": [
+     5,
+     0
+    ],
+    "separator": [
+     6,
+     0
+    ],
+    "strip_prefix": [
+     7,
+     2
+    ],
+    "strip_zeros": [
+     3,
+     0
+    ],
+    "transpose": [
+     5,
+     4
+    ]
+   },
+   "missed": [
+    {
+     "unit": "I:0d7f96879519419d:EFT11052600000006732:43312|INJ055:I:0d7f96879519419d:EFT11052600000006732:43312",
+     "first": "I:0d7f96879519419d:EFT11052600000006732:43312",
+     "second": "INJ055:I:0d7f96879519419d:EFT11052600000006732:43312",
+     "typo": "strip_prefix",
+     "amount_kind": "same",
+     "day_gap": 34
+    },
+    {
+     "unit": "I:215147da3fa4304b:AD100826000000005649:26-100156|INJ011:I:215147da3fa4304b:AD100826000000005649:26-100156",
+     "first": "I:215147da3fa4304b:AD100826000000005649:26-100156",
+     "second": "INJ011:I:215147da3fa4304b:AD100826000000005649:26-100156",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 0
+    },
+    {
+     "unit": "I:3809b844f4af9a88:AD031926000000001316:263072|INJ025:I:3809b844f4af9a88:AD031926000000001316:263072",
+     "first": "I:3809b844f4af9a88:AD031926000000001316:263072",
+     "second": "INJ025:I:3809b844f4af9a88:AD031926000000001316:263072",
+     "typo": "transpose",
+     "amount_kind": "rounding",
+     "day_gap": 1
+    },
+    {
+     "unit": "I:7bdd1f3df883e3d3:AD022626000000000794:IN2190140|INJ034:I:7bdd1f3df883e3d3:AD022626000000000794:IN2190140",
+     "first": "I:7bdd1f3df883e3d3:AD022626000000000794:IN2190140",
+     "second": "INJ034:I:7bdd1f3df883e3d3:AD022626000000000794:IN2190140",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 6
+    },
+    {
+     "unit": "I:9b9fdfce0a30f7dd:EFT04232600000002026:1178|INJ018:I:9b9fdfce0a30f7dd:EFT04232600000002026:1178",
+     "first": "I:9b9fdfce0a30f7dd:EFT04232600000002026:1178",
+     "second": "INJ018:I:9b9fdfce0a30f7dd:EFT04232600000002026:1178",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 8
+    },
+    {
+     "unit": "I:c12d114f57215218:EFT05142600000002503:RYW-03-2026|INJ036:I:c12d114f57215218:EFT05142600000002503:RYW-03-2026",
+     "first": "I:c12d114f57215218:EFT05142600000002503:RYW-03-2026",
+     "second": "INJ036:I:c12d114f57215218:EFT05142600000002503:RYW-03-2026",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 26
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD021326000000000586:1183_CIQ511_569|INJ030:I:c4a87693df30370c:AD021326000000000586:1183_CIQ511_569",
+     "first": "I:c4a87693df30370c:AD021326000000000586:1183_CIQ511_569",
+     "second": "INJ030:I:c4a87693df30370c:AD021326000000000586:1183_CIQ511_569",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 4
+    },
+    {
+     "unit": "I:c4a87693df30370c:AD061626000000003251:31101820|INJ045:I:c4a87693df30370c:AD061626000000003251:31101820",
+     "first": "I:c4a87693df30370c:AD061626000000003251:31101820",
+     "second": "INJ045:I:c4a87693df30370c:AD061626000000003251:31101820",
+     "typo": "transpose",
+     "amount_kind": "same",
+     "day_gap": 4
+    },
+    {
+     "unit": "I:e1ad4f2d407b236f:AD080626000000004393:07-2026|INJ004:I:e1ad4f2d407b236f:AD080626000000004393:07-2026",
+     "first": "I:e1ad4f2d407b236f:AD080626000000004393:07-2026",
+     "second": "INJ004:I:e1ad4f2d407b236f:AD080626000000004393:07-2026",
+     "typo": "strip_prefix",
+     "amount_kind": "same",
+     "day_gap": 20
+    },
+    {
+     "unit": "I:ef9d4932c4f9a558:EFT08062600000004393:FC08032026|INJ050:I:ef9d4932c4f9a558:EFT08062600000004393:FC08032026",
+     "first": "I:ef9d4932c4f9a558:EFT08062600000004393:FC08032026",
+     "second": "INJ050:I:ef9d4932c4f9a558:EFT08062600000004393:FC08032026",
+     "typo": "digit",
+     "amount_kind": "same",
+     "day_gap": 28
+    },
+    {
+     "unit": "I:efd9de3cd19fb358:AD042326000000002082:MARCH_2026|INJ024:I:efd9de3cd19fb358:AD042326000000002082:MARCH_2026",
+     "first": "I:efd9de3cd19fb358:AD042326000000002082:MARCH_2026",
+     "second": "INJ024:I:efd9de3cd19fb358:AD042326000000002082:MARCH_2026",
+     "typo": "transpose",
+     "amount_kind": "vat",
+     "day_gap": 39
+    }
+   ],
+   "other_types_after": {},
+   "seconds": 300.7
+  }
+ ]
+}
