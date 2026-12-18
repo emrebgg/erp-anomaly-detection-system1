@@ -18,6 +18,9 @@
    defterde **%96–97** azaldı (Fulton 15.226 → 605; Montgomery 79.278 → 2.538), eklenen mükerrerleri yakalama
    %82,7 / %81,6, enjeksiyon isabeti %99,0 / %99,3; sentetik kör test 961–966 genel %99,7 / %95,7. Ön kayıtlı ölçütler
    üçünde de tuttu. Ama kalan model uyarılarının koşu sonrası okumayla yalnız ~%10–16'sı olası mükerrer.
+5. **Eşleştirici v3 denemesi** (§8): kalan uyarılar daha isabetli (okumada olası mükerrer %8–22 → %35–64; yeni
+   College Station defterinde model uyarısı 65 → 6) ama yakalama 1–5 puan düştü ve ön kayıtlı ölçütlerin çoğu
+   tutmadı. Varsayılan v2'de kaldı.
 
 Ödeme tarafı sonuçları (1–2) iki türle sınırlıdır. Mükerrer fatura ve 22/d türleri bu veride ölçülemez (fatura numarası ve
 alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık bir veri bulunamadı (§4).
@@ -246,3 +249,41 @@ da ilişkiliyse (biri boş veya ötekinin öneki) geçerli olsun; ay/dönem adı
 yalnız satıcının aynı gün ±100 numara aralığında başka faturası yoksa geçerli olsun. (3) Fulton'da birebir numara
 kuralından gelen aynı numaralı farklı tutarlı kayıtlar çoğunlukla kısmi/parçalı ödeme. Bunları mükerrerden ayırmak (ör. tutar toplamı fatura tutarını aşmıyorsa
 kısmi ödeme) yeni sürüm ve yeni ön kayıt ister; bu turda yapılmadı.
+
+## 8. Mükerrer eşleştirici v3 denemesi (varsayılan olmadı)
+
+Ön kayıt `docs/benchmarks/matcher_v3/protocol.md` (commit `56e4ad9`), kod dondurma `efa9c1c`. v2'nin §7'de bulunan
+iki sızıntısı kapatıldı: (1) aynı rakamlı numaralarda harf kısımları da uyumlu olmalı; (2) komşu rakam yer
+değiştirmesi, satıcının ±3 gün ve ±100 numara içinde 3+ başka faturası varsa (sıkı seri) ilişki sayılmaz. Model,
+eşik, birebir numara kuralı değişmedi. Okuma ölçütü bu kez önceden yazıldı (sınıflar: `tutar_farkli`, `toplu_seri`,
+`etiket_farkli`, `olasi_mukerrer`; sınıf 3'ün v3 kuralıyla tanım gereği örtüştüğü önceden belirtildi).
+
+| Ölçüm | Ölçüt | v2 | **v3** | Sonuç |
+|---|---|---|---|---|
+| A. Sentetik kör 1101–1106, mükerrer yakalama | ≥ %80 | %74,3 | **%74,3** (isabet %100, 0 yanlış) | tutmadı |
+| A. Genel yakalama | ≥ %95 | — | **%93,8** (isabet %100) | tutmadı |
+| B. College Station (yeni), yakalama | ≥ %80 | %83,9 | **%78,3** [71,8–83,7] | tutmadı |
+| B. Enjeksiyon isabeti | ≥ %95 | %98,1 | **%97,9** | tuttu |
+| B. Doğal model uyarısı | v3 ≤ v2 | 65 | **6** | tuttu |
+| B. Okuma | ≥ %50 (n ≥ 20) | %11 (n=65) | 6/6 (n=6) | karar verilemez |
+| C. Fulton (tasarım verisi), yakalama | ≥ %80 | %82,7 | **%81,7** | tuttu |
+| C. Okuma, olası mükerrer | ≥ %50 | %22 | **%64** [54–73] | tuttu |
+| D. Montgomery (tasarım verisi), okuma | ≥ %50 | %8 | **%35** [26–45] | tutmadı |
+
+**A'daki düşüş v3'ten değil:** 1101–1106'da v2 ve v3 aynı uyarıları veriyor (koşu sonrası tanı); v2 bu tohumlarda da
+%74,3 bulur (v1 %92,8). v2'nin 961–966'daki %82,5'i olumlu bir tohum kümesiydi; v2 kapısının sentetik bedeli
+sanıldığından büyük (tek rakam türü artık hiç yakalanmıyor).
+
+**B'de** (`invoice_number` kurumun iç kayıt numarası) v3 kalan 6 model uyarısının 6'sı aynı iç numara + aynı tutarın
+haftalar arayla iki ayrı çekle ödenmesi; yıl sonunu aştıkları için birebir numara kuralı (aynı takvim yılı şartı)
+bunları kaçırıyor. Kaynakta çek iptali bilgisi olmadığı için kesin mükerrer ödeme denemez. Yakalama kaybı sıkı iç
+numara serisinde yer değiştirme türünden (22 → 12 / 27).
+
+**D'de** kalan gürültü 13 haneli sipariş numaralarında serinin ortasındaki yer değiştirmeler (`4508084237001`/
+`4508084273001`): son sayı grubu farkı ±100'ü aştığı için "sıkı seri" sayılmıyor; bunların çoğunda tutar da farklı.
+
+**Karar.** Ön kayıtlı ölçütlerin çoğu tutmadığı için varsayılan eşleştirici **v2'de kaldı** (projedeki kural:
+ölçüt tutmayan değişiklik varsayılan olmaz). v3 `Matcher.gate = 3` ile kodda duruyor. Ölçüm şunu gösteriyor: v3
+uyarıları belirgin biçimde daha isabetli (gerçek okumada %8–22 → %35–64) ama yakalamadan 1–5 puan veriyor; hangisinin
+seçileceği denetçinin iş yüküne göre bir tercihtir. Bu turda tohumlar kullanıldı: sentetik 1101–1106, College Station
+1201–1203 + örnek 971, Fulton 1111–1118 + örnek 969, Montgomery örnek 970.

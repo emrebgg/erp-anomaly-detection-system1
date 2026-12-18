@@ -1,0 +1,4173 @@
+{
+ "version": "matcher_v3_eval",
+ "source": "montgomery",
+ "dataset": "Montgomery County (MD) County Spending, vpf9-6irq, FY2024-2026, mapping M1",
+ "protocol": "matcher_v3/protocol.md",
+ "protocol_sha256": "36f829c3ca530b0f173427c3418bc38195f349bcf71e3e1f2959ca64a4281c57",
+ "code_sha256": {
+  "erp_audit/detect.py": "88eddacda79f6a953280bed4e2070300bc14e067ea27de8b0d9274787f71a965",
+  "erp_audit/duplicates.py": "299e22151fb9d15df30f0ff9f176f5c4a48e3accd56345886b7e14cf200cf70b",
+  "research_tools/fulton_duplicates.py": "43512fe60618d9bb934df5016ea4e2d85d7ad97281f719803d3de01e0aa631de",
+  "research_tools/matcher_v2_eval.py": "a359dab738d7082a5ffb252d40ff1fa32a87b1dc5bf8db71ee3834831071816b",
+  "research_tools/matcher_v3_eval.py": "ce03def2807ac272e3d597253b646215ae658cf69c0c0d523f7bed0b4ce47c54"
+ },
+ "model_sha256": "fc9e6edfaff3f59932e8d05d4f2dd04e9cf7621d117063a600c27cbdab72150e",
+ "threshold": 0.3,
+ "invoices": 638708,
+ "data_sha256": [
+  "91b4c942c1d64913804cbe249e856a127cdc5e9cc12bd58480dce48d9c7a34ae *fy2024_0.csv",
+  "fb788ce6eebc3c6672c18497d85f9717fb0a2024d10913f9fb3ae699fc11601f *fy2024_100000.csv",
+  "9f65774f6268b5319da6b37cad64c23ca0879ca6bd7fe777495308634a203284 *fy2024_200000.csv",
+  "6159368d0ea08c5f3656e6f5b0d85d3e92e263f461b0b6494eeba4f425d6eefb *fy2025_0.csv",
+  "baf026e862a967501ff7bb37a873dd92c608ea93a3a83559d18130c0fa26ba0e *fy2025_100000.csv",
+  "0fe409e945ad8f5e9390a04aea283b161678a7b03dfbd58d9f0c328781400789 *fy2025_200000.csv",
+  "b03aac74dd58255f17fadaaf9706e66a19e364f5ecc95c62012e081acea681b1 *fy2026_0.csv",
+  "319b1919bc42ad60dd81c9a7ef75cd22d609989352c006ae7e61b97103995f6b *fy2026_100000.csv",
+  "4085cff247e07b790b604fe7f3c8b6b4b173e1a7aa8a77cf18ca0ecfee80e1da *fy2026_200000.csv",
+  ""
+ ],
+ "conversion": {
+  "invoices": 638708,
+  "skipped_non_positive": 5343,
+  "months_split_in_half": 1
+ },
+ "total": {
+  "v2": {
+   "natural_alerts": 2546,
+   "natural_model_alerts": 2538,
+   "model_alerts_per_1000_invoices": 3.97,
+   "model_reading_all": {
+    "tutar_farkli": 466,
+    "etiket_farkli": 258,
+    "toplu_seri": 1615,
+    "olasi_mukerrer": 199
+   },
+   "sample": {
+    "seed": 970,
+    "n": 100,
+    "reading": {
+     "toplu_seri": 64,
+     "tutar_farkli": 20,
+     "olasi_mukerrer": 8,
+     "etiket_farkli": 8
+    },
+    "likely_duplicate_share": 0.08,
+    "likely_duplicate_ci95": [
+     0.0411,
+     0.15
+    ],
+    "rows": [
+     {
+      "chunk": "2025-M11",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-381586742",
+       "HHS|1-381587642"
+      ],
+      "amounts": [
+       413.0,
+       413.0
+      ],
+      "dates": [
+       "2025-05-16",
+       "2025-05-16"
+      ],
+      "supplier": "9863"
+     },
+     {
+      "chunk": "2025-M02",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "352391836000171_JUN24",
+       "352391836000171_JUL24"
+      ],
+      "amounts": [
+       219.63,
+       217.43
+      ],
+      "dates": [
+       "2024-06-27",
+       "2024-07-27"
+      ],
+      "supplier": "60205"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4523848568001",
+       "4523848586001"
+      ],
+      "amounts": [
+       21.19,
+       21.19
+      ],
+      "dates": [
+       "2024-06-20",
+       "2024-06-20"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M11",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-423695456",
+       "HHS|1-423695546"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-05-18",
+       "2026-05-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M06",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "7345-1",
+       "7354-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2024-12-02",
+       "2024-12-03"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-370691947",
+       "HHS|1-370691497"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-02-18",
+       "2025-02-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4219478323001",
+       "4219478332001"
+      ],
+      "amounts": [
+       59.0,
+       59.9
+      ],
+      "dates": [
+       "2023-09-08",
+       "2023-09-09"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M01",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "OUTREACH25-12A",
+       "MHFA25-12"
+      ],
+      "amounts": [
+       15751.86,
+       14321.81
+      ],
+      "dates": [
+       "2025-06-30",
+       "2025-07-15"
+      ],
+      "supplier": "66989"
+     },
+     {
+      "chunk": "2024-M05",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "20180414E",
+       "20180414MM"
+      ],
+      "amounts": [
+       82.5,
+       82.5
+      ],
+      "dates": [
+       "2023-10-27",
+       "2023-10-27"
+      ],
+      "supplier": "9692"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-370692787",
+       "HHS|1-370692877"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-02-18",
+       "2025-02-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-373745213",
+       "HHS|1-373745123"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-03-17",
+       "2025-03-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M04",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-398424792",
+       "HHS|1-398424972"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-10-16",
+       "2025-10-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-384657294",
+       "HHS|1-384657924"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-06-17",
+       "2025-06-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M02",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-390974426",
+       "HHS|1-390974246"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-08-18",
+       "2025-08-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "6999422285APR21",
+       "6999422285MAY21"
+      ],
+      "amounts": [
+       17.31,
+       18.14
+      ],
+      "dates": [
+       "2021-04-23",
+       "2021-05-24"
+      ],
+      "supplier": "3806"
+     },
+     {
+      "chunk": "2026-M11",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5453506036001",
+       "5453506063001"
+      ],
+      "amounts": [
+       26.98,
+       27.78
+      ],
+      "dates": [
+       "2026-04-24",
+       "2026-04-25"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-418284566",
+       "HHS|1-418284656"
+      ],
+      "amounts": [
+       219.3,
+       219.3
+      ],
+      "dates": [
+       "2026-04-14",
+       "2026-04-14"
+      ],
+      "supplier": "2917"
+     },
+     {
+      "chunk": "2024-M11",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "50001041958MAR24",
+       "50001041958APR24"
+      ],
+      "amounts": [
+       71.55,
+       71.94
+      ],
+      "dates": [
+       "2024-05-03",
+       "2024-05-17"
+      ],
+      "supplier": "34863"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "11107-1",
+       "11170-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2025-10-09",
+       "2025-10-15"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2025-M06",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-364264118",
+       "HHS|1-364264181"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2024-12-16",
+       "2024-12-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-377052679",
+       "HHS|1-377052769"
+      ],
+      "amounts": [
+       413.0,
+       413.0
+      ],
+      "dates": [
+       "2025-04-16",
+       "2025-04-16"
+      ],
+      "supplier": "9863"
+     },
+     {
+      "chunk": "2026-M01",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-387792624",
+       "HHS|1-387792264"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-07-16",
+       "2025-07-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M11",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-423695405",
+       "HHS|1-423695045"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-05-18",
+       "2026-05-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M11",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "46398MP",
+       "46398EC"
+      ],
+      "amounts": [
+       625.0,
+       625.0
+      ],
+      "dates": [
+       "2024-05-01",
+       "2024-05-01"
+      ],
+      "supplier": "75170"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-402734732",
+       "HHS|1-402734372"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-11-17",
+       "2025-11-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-414630248",
+       "HHS|1-414630428"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-03-16",
+       "2026-03-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-394383465",
+       "HHS|1-394383645"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-09-16",
+       "2025-09-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M07",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-367394120",
+       "HHS|1-367394210"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-01-16",
+       "2025-01-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "351319321000118_MAR25",
+       "351319321000118_APR25"
+      ],
+      "amounts": [
+       54178.31,
+       54119.05
+      ],
+      "dates": [
+       "2025-03-27",
+       "2025-04-27"
+      ],
+      "supplier": "60205"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-402734567",
+       "HHS|1-402734657"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-11-17",
+       "2025-11-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M03",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "BOD-071824-091924",
+       "BOD-071824-091924A"
+      ],
+      "amounts": [
+       30.0,
+       30.0
+      ],
+      "dates": [
+       "2024-09-19",
+       "2024-09-19"
+      ],
+      "supplier": "38782"
+     },
+     {
+      "chunk": "2026-M11",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-423696410",
+       "HHS|1-423696140"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-05-18",
+       "2026-05-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M05",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4667571737001",
+       "4667571773001"
+      ],
+      "amounts": [
+       83.64,
+       83.32
+      ],
+      "dates": [
+       "2024-10-03",
+       "2024-10-03"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M07",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-367393484",
+       "HHS|1-367394384"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-01-16",
+       "2025-01-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M07",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-367394612",
+       "HHS|1-367394162"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-01-16",
+       "2025-01-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M06",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-405633533",
+       "HHS|1-405633353"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-12-16",
+       "2025-12-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-377052931",
+       "HHS|1-377052391"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-04-16",
+       "2025-04-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M03",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "50023869022APR25",
+       "50023869022MAY25"
+      ],
+      "amounts": [
+       105.56,
+       104.46
+      ],
+      "dates": [
+       "2025-04-30",
+       "2025-06-03"
+      ],
+      "supplier": "34863"
+     },
+     {
+      "chunk": "2025-M05",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4676269998001",
+       "4676269989001"
+      ],
+      "amounts": [
+       90.0,
+       89.0
+      ],
+      "dates": [
+       "2024-10-08",
+       "2024-10-09"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M10",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4425980013001",
+       "4425980103001"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2024-03-21",
+       "2024-03-21"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-343189818",
+       "HHS|1-343189881"
+      ],
+      "amounts": [
+       400.0,
+       400.0
+      ],
+      "dates": [
+       "2024-06-27",
+       "2024-06-27"
+      ],
+      "supplier": "6410"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "734013",
+       "734103"
+      ],
+      "amounts": [
+       44070.0,
+       44070.0
+      ],
+      "dates": [
+       "2025-10-20",
+       "2025-10-27"
+      ],
+      "supplier": "75107"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5363148807001",
+       "5363148870001"
+      ],
+      "amounts": [
+       44.0,
+       43.26
+      ],
+      "dates": [
+       "2026-02-26",
+       "2026-02-28"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M08",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "12304-1",
+       "12340-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2026-01-12",
+       "2026-01-14"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2026-M12",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "110 087 447 626May26",
+       "110 087 447 626Jun26"
+      ],
+      "amounts": [
+       39.5,
+       35.93
+      ],
+      "dates": [
+       "2026-05-20",
+       "2026-06-17"
+      ],
+      "supplier": "52279"
+     },
+     {
+      "chunk": "2026-M11",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-423696566",
+       "HHS|1-423696656"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-05-18",
+       "2026-05-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M02",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-390974504",
+       "HHS|1-390974054"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-08-18",
+       "2025-08-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M07",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "211331143",
+       "211331143-017"
+      ],
+      "amounts": [
+       165.0,
+       165.0
+      ],
+      "dates": [
+       "2023-11-24",
+       "2023-12-22"
+      ],
+      "supplier": "10735"
+     },
+     {
+      "chunk": "2024-M11",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "50011621708MAR24",
+       "50011621708APR24"
+      ],
+      "amounts": [
+       14.63,
+       14.63
+      ],
+      "dates": [
+       "2024-05-03",
+       "2024-05-13"
+      ],
+      "supplier": "34863"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4843208401001",
+       "4843208410001"
+      ],
+      "amounts": [
+       532.96,
+       532.96
+      ],
+      "dates": [
+       "2025-02-16",
+       "2025-02-16"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-373745852",
+       "HHS|1-373745582"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-03-17",
+       "2025-03-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M10",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "220000865216MAR24",
+       "220000865216APR24"
+      ],
+      "amounts": [
+       21.78,
+       21.78
+      ],
+      "dates": [
+       "2024-03-14",
+       "2024-04-12"
+      ],
+      "supplier": "4874"
+     },
+     {
+      "chunk": "2024-M09",
+      "reading": "olasi_mukerrer",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "15365277",
+       "15365727"
+      ],
+      "amounts": [
+       1750.4,
+       1750.4
+      ],
+      "dates": [
+       "2024-03-15",
+       "2024-03-22"
+      ],
+      "supplier": "4732"
+     },
+     {
+      "chunk": "2025-M06",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-364264139",
+       "HHS|1-364264319"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2024-12-16",
+       "2024-12-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M02",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-390973532",
+       "HHS|1-390973352"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-08-18",
+       "2025-08-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M07",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4327764293001",
+       "4327764239001"
+      ],
+      "amounts": [
+       76.65,
+       76.94
+      ],
+      "dates": [
+       "2023-12-12",
+       "2023-12-13"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M11",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "850080224000151APR2024",
+       "850080224000151MAY2024"
+      ],
+      "amounts": [
+       55.07,
+       55.07
+      ],
+      "dates": [
+       "2024-04-25",
+       "2024-05-25"
+      ],
+      "supplier": "60205"
+     },
+     {
+      "chunk": "2026-M12",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "220001967466May26",
+       "220001967466Jun26"
+      ],
+      "amounts": [
+       24.33,
+       24.33
+      ],
+      "dates": [
+       "2026-05-27",
+       "2026-06-24"
+      ],
+      "supplier": "4874"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-402732808",
+       "HHS|1-402732880"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-11-17",
+       "2025-11-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-394382796",
+       "HHS|1-394382976"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-09-16",
+       "2025-09-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M07",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-367393466",
+       "HHS|1-367394366"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-01-16",
+       "2025-01-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "HHS|1-384658518",
+       "HHS|1-384658158"
+      ],
+      "amounts": [
+       419.0,
+       503.0
+      ],
+      "dates": [
+       "2025-06-17",
+       "2025-06-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M04",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "SV1356228",
+       "SVI356228"
+      ],
+      "amounts": [
+       120.0,
+       120.0
+      ],
+      "dates": [
+       "2025-09-22",
+       "2025-09-22"
+      ],
+      "supplier": "14672"
+     },
+     {
+      "chunk": "2026-M01",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "HHS|1-387792864",
+       "HHS|1-387792684"
+      ],
+      "amounts": [
+       457.0,
+       503.0
+      ],
+      "dates": [
+       "2025-07-16",
+       "2025-07-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-418653984",
+       "HHS|1-418653894"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-04-16",
+       "2026-04-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-418654866",
+       "HHS|1-418654686"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-04-16",
+       "2026-04-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M11",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-381587612",
+       "HHS|1-381586712"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-05-16",
+       "2025-05-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M02",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5039295030001",
+       "5039295003001"
+      ],
+      "amounts": [
+       100.0,
+       99.99
+      ],
+      "dates": [
+       "2025-07-11",
+       "2025-07-14"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-373744973",
+       "HHS|1-373744793"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-03-17",
+       "2025-03-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M04",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5131927513001",
+       "5131927531001"
+      ],
+      "amounts": [
+       103.34,
+       113.64
+      ],
+      "dates": [
+       "2025-09-16",
+       "2025-09-16"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-370692268",
+       "HHS|1-370692628"
+      ],
+      "amounts": [
+       413.0,
+       413.0
+      ],
+      "dates": [
+       "2025-02-18",
+       "2025-02-18"
+      ],
+      "supplier": "9863"
+     },
+     {
+      "chunk": "2026-M02",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "732819",
+       "732891"
+      ],
+      "amounts": [
+       44070.0,
+       44070.0
+      ],
+      "dates": [
+       "2025-07-25",
+       "2025-07-30"
+      ],
+      "supplier": "75107"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-402734432",
+       "HHS|1-402734342"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-11-17",
+       "2025-11-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M06",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-364264136",
+       "HHS|1-364264316"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2024-12-16",
+       "2024-12-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "3660797713OCT20",
+       "3660797713NOV20"
+      ],
+      "amounts": [
+       52.78,
+       47.94
+      ],
+      "dates": [
+       "2020-10-05",
+       "2020-11-03"
+      ],
+      "supplier": "3806"
+     },
+     {
+      "chunk": "2026-M07",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-408415483",
+       "HHS|1-408415843"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-01-16",
+       "2026-01-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-414630608",
+       "HHS|1-414630068"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-03-16",
+       "2026-03-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-377051521",
+       "HHS|1-377051251"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-04-16",
+       "2025-04-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-377051899",
+       "HHS|1-377051989"
+      ],
+      "amounts": [
+       413.0,
+       413.0
+      ],
+      "dates": [
+       "2025-04-16",
+       "2025-04-16"
+      ],
+      "supplier": "9863"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-418654032",
+       "HHS|1-418650432"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-04-16",
+       "2026-04-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M12",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-426930012",
+       "HHS|1-426930102"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-06-16",
+       "2026-06-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M07",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-367393583",
+       "HHS|1-367393853"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-01-16",
+       "2025-01-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "10202023-GIC",
+       "10202023-RIC"
+      ],
+      "amounts": [
+       14770.82,
+       14770.82
+      ],
+      "dates": [
+       "2023-10-20",
+       "2023-10-20"
+      ],
+      "supplier": "28467"
+     },
+     {
+      "chunk": "2025-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-377052145",
+       "HHS|1-377051245"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-04-16",
+       "2025-04-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-394382640",
+       "HHS|1-394382460"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-09-16",
+       "2025-09-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M07",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4334769857001",
+       "4334769875001"
+      ],
+      "amounts": [
+       184.0,
+       185.0
+      ],
+      "dates": [
+       "2023-12-19",
+       "2023-12-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-373599529",
+       "HHS|1-373599259"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-03-17",
+       "2025-03-17"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "2025-1923",
+       "2025-1932"
+      ],
+      "amounts": [
+       5520.0,
+       4600.0
+      ],
+      "dates": [
+       "2025-03-10",
+       "2025-03-17"
+      ],
+      "supplier": "67131"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-370692856",
+       "HHS|1-370692586"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-02-18",
+       "2025-02-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-414631085",
+       "HHS|1-414630185"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2026-03-16",
+       "2026-03-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M04",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-398425518",
+       "HHS|1-398425581"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-10-16",
+       "2025-10-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M10",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-377051623",
+       "HHS|1-377051263"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-04-16",
+       "2025-04-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "220004296335MAY25",
+       "220004296335JUN25"
+      ],
+      "amounts": [
+       24.16,
+       24.16
+      ],
+      "dates": [
+       "2025-05-12",
+       "2025-06-11"
+      ],
+      "supplier": "4874"
+     },
+     {
+      "chunk": "2026-M01",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-387792963",
+       "HHS|1-387792693"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-07-16",
+       "2025-07-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M06",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-405632807",
+       "HHS|1-405632870"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-12-16",
+       "2025-12-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4522500714001",
+       "4522500741001"
+      ],
+      "amounts": [
+       10.59,
+       10.59
+      ],
+      "dates": [
+       "2024-06-19",
+       "2024-06-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M12",
+      "reading": "etiket_farkli",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "TCSMAY2026SS",
+       "TCSJUNE2026SS"
+      ],
+      "amounts": [
+       21244.6,
+       21244.6
+      ],
+      "dates": [
+       "2026-06-04",
+       "2026-06-30"
+      ],
+      "supplier": "75526"
+     },
+     {
+      "chunk": "2026-M01",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-387792969",
+       "HHS|1-387792699"
+      ],
+      "amounts": [
+       503.0,
+       503.0
+      ],
+      "dates": [
+       "2025-07-16",
+       "2025-07-16"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2024-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "RTC-03-2024-967980",
+       "RTC-03-2024-967908"
+      ],
+      "amounts": [
+       500.0,
+       500.0
+      ],
+      "dates": [
+       "2024-03-04",
+       "2024-03-04"
+      ],
+      "supplier": "66192"
+     },
+     {
+      "chunk": "2026-M08",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "RTC-02-2026-1097409",
+       "RTC-02-2026-1097490"
+      ],
+      "amounts": [
+       500.0,
+       500.0
+      ],
+      "dates": [
+       "2026-02-19",
+       "2026-02-19"
+      ],
+      "supplier": "66192"
+     }
+    ]
+   }
+  },
+  "v3": {
+   "natural_alerts": 488,
+   "natural_model_alerts": 480,
+   "model_alerts_per_1000_invoices": 0.75,
+   "model_reading_all": {
+    "tutar_farkli": 197,
+    "olasi_mukerrer": 163,
+    "toplu_seri": 120
+   },
+   "sample": {
+    "seed": 970,
+    "n": 100,
+    "reading": {
+     "tutar_farkli": 37,
+     "olasi_mukerrer": 35,
+     "toplu_seri": 28
+    },
+    "likely_duplicate_share": 0.35,
+    "likely_duplicate_ci95": [
+     0.2636,
+     0.4475
+    ],
+    "rows": [
+     {
+      "chunk": "2026-M08",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5289205069001",
+       "5289205096001"
+      ],
+      "amounts": [
+       250.0,
+       300.0
+      ],
+      "dates": [
+       "2026-01-08",
+       "2026-01-08"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M12a",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4508084237001",
+       "4508084273001"
+      ],
+      "amounts": [
+       22.77,
+       23.25
+      ],
+      "dates": [
+       "2024-06-06",
+       "2024-06-07"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M02",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "10156-1",
+       "10165-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2025-07-26",
+       "2025-07-27"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "092123",
+       "092123A"
+      ],
+      "amounts": [
+       20.0,
+       20.0
+      ],
+      "dates": [
+       "2023-09-21",
+       "2023-09-21"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2026-M09",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5339687852001",
+       "5339687825001"
+      ],
+      "amounts": [
+       105.0,
+       104.26
+      ],
+      "dates": [
+       "2026-02-11",
+       "2026-02-12"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4203354812001",
+       "4203354821001"
+      ],
+      "amounts": [
+       357.65,
+       357.65
+      ],
+      "dates": [
+       "2023-08-25",
+       "2023-08-25"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M02",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "9735-1",
+       "9753-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2025-06-24",
+       "2025-06-26"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "HHS|1-373905836",
+       "HHS|1-373950836"
+      ],
+      "amounts": [
+       3000.0,
+       3000.0
+      ],
+      "dates": [
+       "2025-03-18",
+       "2025-03-18"
+      ],
+      "supplier": "67704"
+     },
+     {
+      "chunk": "2026-M12",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5468208468001",
+       "5468208486001"
+      ],
+      "amounts": [
+       64.02,
+       63.85
+      ],
+      "dates": [
+       "2026-05-04",
+       "2026-05-04"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M05",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "111623",
+       "111623B"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2023-11-16",
+       "2023-11-16"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2024-M07",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4331768899001",
+       "4331768989001"
+      ],
+      "amounts": [
+       9.03,
+       9.45
+      ],
+      "dates": [
+       "2023-12-14",
+       "2023-12-14"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "5A10-1",
+       "5A10"
+      ],
+      "amounts": [
+       9915.56,
+       9915.56
+      ],
+      "dates": [
+       "2023-07-03",
+       "2023-07-05"
+      ],
+      "supplier": "27100"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5363148807001",
+       "5363148870001"
+      ],
+      "amounts": [
+       44.0,
+       43.26
+      ],
+      "dates": [
+       "2026-02-26",
+       "2026-02-28"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4523848578001",
+       "4523848587001"
+      ],
+      "amounts": [
+       21.19,
+       21.19
+      ],
+      "dates": [
+       "2024-06-20",
+       "2024-06-20"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4200241978001",
+       "4200241987001"
+      ],
+      "amounts": [
+       411.43,
+       411.43
+      ],
+      "dates": [
+       "2023-08-22",
+       "2023-08-22"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5391691810001",
+       "5391691801001"
+      ],
+      "amounts": [
+       202.56,
+       184.34
+      ],
+      "dates": [
+       "2026-03-17",
+       "2026-03-17"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "05302025",
+       "#05302025"
+      ],
+      "amounts": [
+       255.0,
+       340.0
+      ],
+      "dates": [
+       "2025-05-30",
+       "2025-05-30"
+      ],
+      "supplier": "90352"
+     },
+     {
+      "chunk": "2026-M08",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "5289205089001",
+       "5289205098001"
+      ],
+      "amounts": [
+       8.0,
+       7.99
+      ],
+      "dates": [
+       "2026-01-09",
+       "2026-01-09"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "103179036",
+       "103179036A"
+      ],
+      "amounts": [
+       135.0,
+       135.0
+      ],
+      "dates": [
+       "2025-11-11",
+       "2025-11-11"
+      ],
+      "supplier": "89110"
+     },
+     {
+      "chunk": "2024-M08",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4341539152001",
+       "4341539125001"
+      ],
+      "amounts": [
+       94.9,
+       95.0
+      ],
+      "dates": [
+       "2023-12-29",
+       "2024-01-01"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M09",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "030724",
+       "030724C"
+      ],
+      "amounts": [
+       20.0,
+       20.0
+      ],
+      "dates": [
+       "2024-03-07",
+       "2024-03-07"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2025-M03",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4609030009001",
+       "4609030090001"
+      ],
+      "amounts": [
+       30.0,
+       29.99
+      ],
+      "dates": [
+       "2024-08-22",
+       "2024-08-24"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4490565349001",
+       "4490565439001"
+      ],
+      "amounts": [
+       39.09,
+       38.11
+      ],
+      "dates": [
+       "2024-05-22",
+       "2024-05-22"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M08",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "12460-1",
+       "12640-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2026-01-25",
+       "2026-01-29"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4522500668001",
+       "4522500686001"
+      ],
+      "amounts": [
+       10.59,
+       10.59
+      ],
+      "dates": [
+       "2024-06-19",
+       "2024-06-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "582280",
+       "582280-AUG"
+      ],
+      "amounts": [
+       2976.0,
+       2976.0
+      ],
+      "dates": [
+       "2023-09-01",
+       "2023-09-01"
+      ],
+      "supplier": "29844"
+     },
+     {
+      "chunk": "2026-M01",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "5000330304001",
+       "5000330340001"
+      ],
+      "amounts": [
+       100.0,
+       100.0
+      ],
+      "dates": [
+       "2025-06-12",
+       "2025-06-12"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M10",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4858898682001",
+       "4858898628001"
+      ],
+      "amounts": [
+       179.67,
+       149.85
+      ],
+      "dates": [
+       "2025-03-01",
+       "2025-03-02"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "022025",
+       "022025C"
+      ],
+      "amounts": [
+       20.0,
+       20.0
+      ],
+      "dates": [
+       "2025-02-20",
+       "2025-02-20"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2026-M03",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "5065624745001",
+       "5065624754001"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2025-07-30",
+       "2025-07-30"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4193075814001",
+       "4193075841001"
+      ],
+      "amounts": [
+       18.4,
+       18.4
+      ],
+      "dates": [
+       "2023-08-17",
+       "2023-08-17"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M04",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4644899778001",
+       "4644899787001"
+      ],
+      "amounts": [
+       303.38,
+       303.39
+      ],
+      "dates": [
+       "2024-09-18",
+       "2024-09-18"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M06",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "NOV23",
+       "NOV 23"
+      ],
+      "amounts": [
+       12800.0,
+       12800.0
+      ],
+      "dates": [
+       "2023-11-30",
+       "2023-11-30"
+      ],
+      "supplier": "74285"
+     },
+     {
+      "chunk": "2024-M11",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "0000055466",
+       "0000055646"
+      ],
+      "amounts": [
+       794813.4,
+       787152.01
+      ],
+      "dates": [
+       "2024-05-04",
+       "2024-05-11"
+      ],
+      "supplier": "10759"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4522500608001",
+       "4522500680001"
+      ],
+      "amounts": [
+       15.89,
+       15.89
+      ],
+      "dates": [
+       "2024-06-18",
+       "2024-06-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4849319128001",
+       "4849319182001"
+      ],
+      "amounts": [
+       90.43,
+       99.36
+      ],
+      "dates": [
+       "2025-02-20",
+       "2025-02-21"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M01",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5000330239001",
+       "5000330329001"
+      ],
+      "amounts": [
+       83.25,
+       100.0
+      ],
+      "dates": [
+       "2025-06-12",
+       "2025-06-12"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4193075812001",
+       "4193075821001"
+      ],
+      "amounts": [
+       18.4,
+       18.4
+      ],
+      "dates": [
+       "2023-08-17",
+       "2023-08-17"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "455",
+       "#455"
+      ],
+      "amounts": [
+       195.0,
+       195.0
+      ],
+      "dates": [
+       "2025-05-16",
+       "2025-06-27"
+      ],
+      "supplier": "18727"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "040906C",
+       "040906"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2026-04-09",
+       "2026-04-09"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "07012025-09302025A",
+       "07012025-09302025"
+      ],
+      "amounts": [
+       70680.0,
+       70680.0
+      ],
+      "dates": [
+       "2025-06-30",
+       "2025-06-30"
+      ],
+      "supplier": "52650"
+     },
+     {
+      "chunk": "2026-M11",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5449501869001",
+       "5449501896001"
+      ],
+      "amounts": [
+       38.35,
+       38.99
+      ],
+      "dates": [
+       "2026-04-21",
+       "2026-04-23"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4954082717001",
+       "4954082771001"
+      ],
+      "amounts": [
+       55.25,
+       54.99
+      ],
+      "dates": [
+       "2025-05-09",
+       "2025-05-09"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M07",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4757132126001",
+       "4757132162001"
+      ],
+      "amounts": [
+       6.41,
+       6.79
+      ],
+      "dates": [
+       "2024-12-05",
+       "2024-12-05"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "BOD-062524",
+       "BOD-062524A"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2024-06-25",
+       "2024-06-25"
+      ],
+      "supplier": "38782"
+     },
+     {
+      "chunk": "2024-M07",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "211331143",
+       "211331143-017"
+      ],
+      "amounts": [
+       165.0,
+       165.0
+      ],
+      "dates": [
+       "2023-11-24",
+       "2023-12-22"
+      ],
+      "supplier": "10735"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "olasi_mukerrer",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4526134749001",
+       "4526134794001"
+      ],
+      "amounts": [
+       750.0,
+       750.0
+      ],
+      "dates": [
+       "2024-06-21",
+       "2024-06-21"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M04",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "021PB371807",
+       "21PB371807"
+      ],
+      "amounts": [
+       48.23,
+       48.23
+      ],
+      "dates": [
+       "2024-09-24",
+       "2024-09-25"
+      ],
+      "supplier": "63172"
+     },
+     {
+      "chunk": "2024-M05",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4272135031001",
+       "4272135013001"
+      ],
+      "amounts": [
+       80.22,
+       79.96
+      ],
+      "dates": [
+       "2023-10-20",
+       "2023-10-21"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M07",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "WO-11331963-1",
+       "WO- 11331963-1"
+      ],
+      "amounts": [
+       28.62,
+       6.44
+      ],
+      "dates": [
+       "2026-01-13",
+       "2026-01-13"
+      ],
+      "supplier": "34954"
+     },
+     {
+      "chunk": "2025-M11",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4895137113001",
+       "4895137131001"
+      ],
+      "amounts": [
+       40.93,
+       40.0
+      ],
+      "dates": [
+       "2025-03-27",
+       "2025-03-27"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "OE-302327",
+       "OE-302327-1"
+      ],
+      "amounts": [
+       32.76,
+       32.76
+      ],
+      "dates": [
+       "2025-02-28",
+       "2025-03-11"
+      ],
+      "supplier": "34954"
+     },
+     {
+      "chunk": "2024-M05",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4260597656001",
+       "4260597665001"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2023-10-11",
+       "2023-10-11"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "RRS-05-25",
+       "RRS-TAY-05-25"
+      ],
+      "amounts": [
+       15446.62,
+       14044.15
+      ],
+      "dates": [
+       "2025-05-31",
+       "2025-05-31"
+      ],
+      "supplier": "30812"
+     },
+     {
+      "chunk": "2024-M06",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4290371878001",
+       "4290371887001"
+      ],
+      "amounts": [
+       6.0,
+       6.0
+      ],
+      "dates": [
+       "2023-11-07",
+       "2023-11-07"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M07",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4334769857001",
+       "4334769875001"
+      ],
+      "amounts": [
+       184.0,
+       185.0
+      ],
+      "dates": [
+       "2023-12-19",
+       "2023-12-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M12",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "060525",
+       "060525A"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2025-06-05",
+       "2025-06-05"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2025-M05",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "7089-1",
+       "7098-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2024-11-01",
+       "2024-11-04"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2024-M10",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "158760",
+       "157860"
+      ],
+      "amounts": [
+       380.0,
+       380.0
+      ],
+      "dates": [
+       "2024-02-05",
+       "2024-02-11"
+      ],
+      "supplier": "14069"
+     },
+     {
+      "chunk": "2025-M02",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4551461046001",
+       "4551461064001"
+      ],
+      "amounts": [
+       26.22,
+       23.86
+      ],
+      "dates": [
+       "2024-07-12",
+       "2024-07-12"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M08",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "5301065202001",
+       "5301065220001"
+      ],
+      "amounts": [
+       22.0,
+       22.0
+      ],
+      "dates": [
+       "2026-01-16",
+       "2026-01-18"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4193075802001",
+       "4193075820001"
+      ],
+      "amounts": [
+       18.4,
+       18.4
+      ],
+      "dates": [
+       "2023-08-17",
+       "2023-08-17"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M04",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5127111670001",
+       "5127111760001"
+      ],
+      "amounts": [
+       135.24,
+       122.97
+      ],
+      "dates": [
+       "2025-09-12",
+       "2025-09-13"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4203354801001",
+       "4203354810001"
+      ],
+      "amounts": [
+       357.65,
+       357.65
+      ],
+      "dates": [
+       "2023-08-25",
+       "2023-08-25"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M04",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4617088123001",
+       "4617088132001"
+      ],
+      "amounts": [
+       593.19,
+       593.19
+      ],
+      "dates": [
+       "2024-08-28",
+       "2024-08-28"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4810757713001",
+       "4810757731001"
+      ],
+      "amounts": [
+       10.59,
+       10.59
+      ],
+      "dates": [
+       "2025-01-22",
+       "2025-01-22"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M06",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "VN11272024",
+       "VN11272024-1"
+      ],
+      "amounts": [
+       240.0,
+       240.0
+      ],
+      "dates": [
+       "2024-11-27",
+       "2024-12-27"
+      ],
+      "supplier": "76111"
+     },
+     {
+      "chunk": "2025-M11",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4418",
+       "4481"
+      ],
+      "amounts": [
+       138.0,
+       138.0
+      ],
+      "dates": [
+       "2025-05-06",
+       "2025-05-09"
+      ],
+      "supplier": "98388"
+     },
+     {
+      "chunk": "2025-M09",
+      "reading": "olasi_mukerrer",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4825457249001",
+       "4825457294001"
+      ],
+      "amounts": [
+       50.0,
+       49.99
+      ],
+      "dates": [
+       "2025-02-03",
+       "2025-02-04"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4522500667001",
+       "4522500676001"
+      ],
+      "amounts": [
+       10.59,
+       10.59
+      ],
+      "dates": [
+       "2024-06-19",
+       "2024-06-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4168596789001",
+       "4168596798001"
+      ],
+      "amounts": [
+       109.62,
+       99.68
+      ],
+      "dates": [
+       "2023-07-27",
+       "2023-07-30"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M06",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "11-24-25",
+       "112425"
+      ],
+      "amounts": [
+       3573.0,
+       1120.0
+      ],
+      "dates": [
+       "2025-11-24",
+       "2025-11-24"
+      ],
+      "supplier": "8517"
+     },
+     {
+      "chunk": "2024-M04",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "092823",
+       "092823A"
+      ],
+      "amounts": [
+       1075.0,
+       1075.0
+      ],
+      "dates": [
+       "2023-09-28",
+       "2023-09-28"
+      ],
+      "supplier": "85706"
+     },
+     {
+      "chunk": "2024-M08",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4363686614001",
+       "4363686641001"
+      ],
+      "amounts": [
+       9.85,
+       9.99
+      ],
+      "dates": [
+       "2024-01-23",
+       "2024-01-24"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M09",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4397171103001",
+       "4397171013001"
+      ],
+      "amounts": [
+       88.08,
+       73.42
+      ],
+      "dates": [
+       "2024-02-23",
+       "2024-02-26"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "4193075804001",
+       "4193075840001"
+      ],
+      "amounts": [
+       18.4,
+       18.4
+      ],
+      "dates": [
+       "2023-08-17",
+       "2023-08-17"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4190064343001",
+       "4190064334001"
+      ],
+      "amounts": [
+       20.12,
+       19.99
+      ],
+      "dates": [
+       "2023-08-14",
+       "2023-08-16"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5367085365001",
+       "5367085356001"
+      ],
+      "amounts": [
+       190.89,
+       188.88
+      ],
+      "dates": [
+       "2026-03-02",
+       "2026-03-03"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "BOD-112025",
+       "BOD-112025A"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2025-11-20",
+       "2025-11-20"
+      ],
+      "supplier": "38782"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4522500678001",
+       "4522500687001"
+      ],
+      "amounts": [
+       10.59,
+       10.59
+      ],
+      "dates": [
+       "2024-06-19",
+       "2024-06-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M03",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4185941115001",
+       "4185941151001"
+      ],
+      "amounts": [
+       60.0,
+       59.95
+      ],
+      "dates": [
+       "2023-08-11",
+       "2023-08-12"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M10",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "55014818599MAR26A",
+       "55014818599Mar26"
+      ],
+      "amounts": [
+       60.75,
+       60.75
+      ],
+      "dates": [
+       "2026-04-07",
+       "2026-04-07"
+      ],
+      "supplier": "34863"
+     },
+     {
+      "chunk": "2026-M07",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5243346524001",
+       "5243346542001"
+      ],
+      "amounts": [
+       250.0,
+       300.0
+      ],
+      "dates": [
+       "2025-12-02",
+       "2025-12-03"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M04",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "101724",
+       "101724C"
+      ],
+      "amounts": [
+       20.0,
+       20.0
+      ],
+      "dates": [
+       "2024-10-17",
+       "2024-10-17"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2025-M02",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4554234472001",
+       "4554234427001"
+      ],
+      "amounts": [
+       96.89,
+       97.96
+      ],
+      "dates": [
+       "2024-07-15",
+       "2024-07-16"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M12",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "COM-052726-061026",
+       "COM-052726-061026A"
+      ],
+      "amounts": [
+       20.0,
+       20.0
+      ],
+      "dates": [
+       "2026-06-10",
+       "2026-06-10"
+      ],
+      "supplier": "38782"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4523848545001",
+       "4523848554001"
+      ],
+      "amounts": [
+       21.19,
+       21.19
+      ],
+      "dates": [
+       "2024-06-20",
+       "2024-06-20"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2025-M03",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "4588987589001",
+       "4588987598001"
+      ],
+      "amounts": [
+       10.0,
+       9.97
+      ],
+      "dates": [
+       "2024-08-09",
+       "2024-08-11"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "062024",
+       "062024A"
+      ],
+      "amounts": [
+       20.0,
+       20.0
+      ],
+      "dates": [
+       "2024-06-20",
+       "2024-06-20"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "8009-1",
+       "8090-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2025-01-30",
+       "2025-02-06"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2025-M08",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "08-35410",
+       "0835410"
+      ],
+      "amounts": [
+       339.0,
+       339.0
+      ],
+      "dates": [
+       "2025-01-09",
+       "2025-01-09"
+      ],
+      "supplier": "3808"
+     },
+     {
+      "chunk": "2024-M11",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "WO-11282983-1",
+       "WO- 11282983-1"
+      ],
+      "amounts": [
+       451.4,
+       5.43
+      ],
+      "dates": [
+       "2024-05-10",
+       "2024-05-10"
+      ],
+      "supplier": "34954"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4522500701001",
+       "4522500710001"
+      ],
+      "amounts": [
+       10.59,
+       10.59
+      ],
+      "dates": [
+       "2024-06-19",
+       "2024-06-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M11",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "5417848756001",
+       "5417848765001"
+      ],
+      "amounts": [
+       450.0,
+       450.0
+      ],
+      "dates": [
+       "2026-04-02",
+       "2026-04-02"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M05",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "11339-1",
+       "11393-1"
+      ],
+      "amounts": [
+       525.0,
+       525.0
+      ],
+      "dates": [
+       "2025-10-28",
+       "2025-10-31"
+      ],
+      "supplier": "89533"
+     },
+     {
+      "chunk": "2024-M08",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "BOD-100523-122123",
+       "BOD-100523-122123A"
+      ],
+      "amounts": [
+       50.0,
+       50.0
+      ],
+      "dates": [
+       "2023-12-21",
+       "2023-12-21"
+      ],
+      "supplier": "38782"
+     },
+     {
+      "chunk": "2024-M12b",
+      "reading": "toplu_seri",
+      "category": "iade_ile_dogrulanan",
+      "numbers": [
+       "4522500656001",
+       "4522500665001"
+      ],
+      "amounts": [
+       15.89,
+       15.89
+      ],
+      "dates": [
+       "2024-06-19",
+       "2024-06-19"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M09",
+      "reading": "toplu_seri",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "5317054656001",
+       "5317054665001"
+      ],
+      "amounts": [
+       494.02,
+       494.02
+      ],
+      "dates": [
+       "2026-01-27",
+       "2026-01-27"
+      ],
+      "supplier": "50766"
+     },
+     {
+      "chunk": "2026-M07",
+      "reading": "olasi_mukerrer",
+      "category": "mukerrer_odeme_adayi",
+      "numbers": [
+       "011526",
+       "011526A"
+      ],
+      "amounts": [
+       10.0,
+       10.0
+      ],
+      "dates": [
+       "2026-01-15",
+       "2026-01-15"
+      ],
+      "supplier": "38755"
+     },
+     {
+      "chunk": "2026-M06",
+      "reading": "tutar_farkli",
+      "category": "farkli_belge",
+      "numbers": [
+       "5215781656001",
+       "5215781665001"
+      ],
+      "amounts": [
+       89.82,
+       74.85
+      ],
+      "dates": [
+       "2025-11-13",
+       "2025-11-13"
+      ],
+      "supplier": "50766"
+     }
+    ]
+   }
+  }
+ },
+ "chunks": [
+  {
+   "chunk": "2024-M01",
+   "invoices": 10788,
+   "v2": {
+    "natural": 14,
+    "natural_model": 13
+   },
+   "v3": {
+    "natural": 3,
+    "natural_model": 2
+   },
+   "seconds": 19.5
+  },
+  {
+   "chunk": "2024-M02",
+   "invoices": 18240,
+   "v2": {
+    "natural": 30,
+    "natural_model": 30
+   },
+   "v3": {
+    "natural": 10,
+    "natural_model": 10
+   },
+   "seconds": 59.0
+  },
+  {
+   "chunk": "2024-M03",
+   "invoices": 16282,
+   "v2": {
+    "natural": 33,
+    "natural_model": 33
+   },
+   "v3": {
+    "natural": 27,
+    "natural_model": 27
+   },
+   "seconds": 52.6
+  },
+  {
+   "chunk": "2024-M04",
+   "invoices": 18091,
+   "v2": {
+    "natural": 45,
+    "natural_model": 45
+   },
+   "v3": {
+    "natural": 20,
+    "natural_model": 20
+   },
+   "seconds": 53.4
+  },
+  {
+   "chunk": "2024-M05",
+   "invoices": 17922,
+   "v2": {
+    "natural": 28,
+    "natural_model": 28
+   },
+   "v3": {
+    "natural": 12,
+    "natural_model": 12
+   },
+   "seconds": 51.0
+  },
+  {
+   "chunk": "2024-M06",
+   "invoices": 17655,
+   "v2": {
+    "natural": 18,
+    "natural_model": 18
+   },
+   "v3": {
+    "natural": 14,
+    "natural_model": 14
+   },
+   "seconds": 55.0
+  },
+  {
+   "chunk": "2024-M07",
+   "invoices": 18709,
+   "v2": {
+    "natural": 19,
+    "natural_model": 18
+   },
+   "v3": {
+    "natural": 15,
+    "natural_model": 14
+   },
+   "seconds": 47.3
+  },
+  {
+   "chunk": "2024-M08",
+   "invoices": 17587,
+   "v2": {
+    "natural": 16,
+    "natural_model": 16
+   },
+   "v3": {
+    "natural": 9,
+    "natural_model": 9
+   },
+   "seconds": 43.0
+  },
+  {
+   "chunk": "2024-M09",
+   "invoices": 19818,
+   "v2": {
+    "natural": 25,
+    "natural_model": 25
+   },
+   "v3": {
+    "natural": 9,
+    "natural_model": 9
+   },
+   "seconds": 56.6
+  },
+  {
+   "chunk": "2024-M10",
+   "invoices": 19631,
+   "v2": {
+    "natural": 21,
+    "natural_model": 21
+   },
+   "v3": {
+    "natural": 13,
+    "natural_model": 13
+   },
+   "seconds": 78.1
+  },
+  {
+   "chunk": "2024-M11",
+   "invoices": 19690,
+   "v2": {
+    "natural": 101,
+    "natural_model": 101
+   },
+   "v3": {
+    "natural": 8,
+    "natural_model": 8
+   },
+   "seconds": 71.3
+  },
+  {
+   "chunk": "2024-M12a",
+   "invoices": 12366,
+   "v2": {
+    "natural": 20,
+    "natural_model": 20
+   },
+   "v3": {
+    "natural": 11,
+    "natural_model": 11
+   },
+   "seconds": 37.1
+  },
+  {
+   "chunk": "2024-M12b",
+   "invoices": 14065,
+   "v2": {
+    "natural": 58,
+    "natural_model": 57
+   },
+   "v3": {
+    "natural": 47,
+    "natural_model": 46
+   },
+   "seconds": 43.2
+  },
+  {
+   "chunk": "2025-M01",
+   "invoices": 12990,
+   "v2": {
+    "natural": 22,
+    "natural_model": 21
+   },
+   "v3": {
+    "natural": 3,
+    "natural_model": 2
+   },
+   "seconds": 33.0
+  },
+  {
+   "chunk": "2025-M02",
+   "invoices": 16530,
+   "v2": {
+    "natural": 45,
+    "natural_model": 45
+   },
+   "v3": {
+    "natural": 6,
+    "natural_model": 6
+   },
+   "seconds": 50.7
+  },
+  {
+   "chunk": "2025-M03",
+   "invoices": 16717,
+   "v2": {
+    "natural": 26,
+    "natural_model": 25
+   },
+   "v3": {
+    "natural": 13,
+    "natural_model": 12
+   },
+   "seconds": 53.7
+  },
+  {
+   "chunk": "2025-M04",
+   "invoices": 18259,
+   "v2": {
+    "natural": 10,
+    "natural_model": 10
+   },
+   "v3": {
+    "natural": 7,
+    "natural_model": 7
+   },
+   "seconds": 51.5
+  },
+  {
+   "chunk": "2025-M05",
+   "invoices": 16808,
+   "v2": {
+    "natural": 28,
+    "natural_model": 28
+   },
+   "v3": {
+    "natural": 18,
+    "natural_model": 18
+   },
+   "seconds": 50.5
+  },
+  {
+   "chunk": "2025-M06",
+   "invoices": 16967,
+   "v2": {
+    "natural": 98,
+    "natural_model": 98
+   },
+   "v3": {
+    "natural": 14,
+    "natural_model": 14
+   },
+   "seconds": 48.1
+  },
+  {
+   "chunk": "2025-M07",
+   "invoices": 18900,
+   "v2": {
+    "natural": 99,
+    "natural_model": 99
+   },
+   "v3": {
+    "natural": 14,
+    "natural_model": 14
+   },
+   "seconds": 53.9
+  },
+  {
+   "chunk": "2025-M08",
+   "invoices": 17087,
+   "v2": {
+    "natural": 100,
+    "natural_model": 100
+   },
+   "v3": {
+    "natural": 17,
+    "natural_model": 17
+   },
+   "seconds": 50.6
+  },
+  {
+   "chunk": "2025-M09",
+   "invoices": 17996,
+   "v2": {
+    "natural": 101,
+    "natural_model": 101
+   },
+   "v3": {
+    "natural": 14,
+    "natural_model": 14
+   },
+   "seconds": 54.0
+  },
+  {
+   "chunk": "2025-M10",
+   "invoices": 17731,
+   "v2": {
+    "natural": 115,
+    "natural_model": 115
+   },
+   "v3": {
+    "natural": 11,
+    "natural_model": 11
+   },
+   "seconds": 51.8
+  },
+  {
+   "chunk": "2025-M11",
+   "invoices": 18179,
+   "v2": {
+    "natural": 134,
+    "natural_model": 134
+   },
+   "v3": {
+    "natural": 11,
+    "natural_model": 11
+   },
+   "seconds": 53.4
+  },
+  {
+   "chunk": "2025-M12",
+   "invoices": 22697,
+   "v2": {
+    "natural": 135,
+    "natural_model": 135
+   },
+   "v3": {
+    "natural": 15,
+    "natural_model": 15
+   },
+   "seconds": 45.5
+  },
+  {
+   "chunk": "2026-M01",
+   "invoices": 13943,
+   "v2": {
+    "natural": 109,
+    "natural_model": 109
+   },
+   "v3": {
+    "natural": 20,
+    "natural_model": 20
+   },
+   "seconds": 41.3
+  },
+  {
+   "chunk": "2026-M02",
+   "invoices": 15632,
+   "v2": {
+    "natural": 87,
+    "natural_model": 87
+   },
+   "v3": {
+    "natural": 10,
+    "natural_model": 10
+   },
+   "seconds": 35.5
+  },
+  {
+   "chunk": "2026-M03",
+   "invoices": 16966,
+   "v2": {
+    "natural": 100,
+    "natural_model": 100
+   },
+   "v3": {
+    "natural": 8,
+    "natural_model": 8
+   },
+   "seconds": 41.2
+  },
+  {
+   "chunk": "2026-M04",
+   "invoices": 17904,
+   "v2": {
+    "natural": 94,
+    "natural_model": 93
+   },
+   "v3": {
+    "natural": 15,
+    "natural_model": 14
+   },
+   "seconds": 39.8
+  },
+  {
+   "chunk": "2026-M05",
+   "invoices": 15592,
+   "v2": {
+    "natural": 74,
+    "natural_model": 74
+   },
+   "v3": {
+    "natural": 10,
+    "natural_model": 10
+   },
+   "seconds": 37.6
+  },
+  {
+   "chunk": "2026-M06",
+   "invoices": 16579,
+   "v2": {
+    "natural": 84,
+    "natural_model": 84
+   },
+   "v3": {
+    "natural": 10,
+    "natural_model": 10
+   },
+   "seconds": 34.1
+  },
+  {
+   "chunk": "2026-M07",
+   "invoices": 15774,
+   "v2": {
+    "natural": 71,
+    "natural_model": 71
+   },
+   "v3": {
+    "natural": 12,
+    "natural_model": 12
+   },
+   "seconds": 36.4
+  },
+  {
+   "chunk": "2026-M08",
+   "invoices": 16986,
+   "v2": {
+    "natural": 108,
+    "natural_model": 108
+   },
+   "v3": {
+    "natural": 11,
+    "natural_model": 11
+   },
+   "seconds": 38.5
+  },
+  {
+   "chunk": "2026-M09",
+   "invoices": 18022,
+   "v2": {
+    "natural": 100,
+    "natural_model": 98
+   },
+   "v3": {
+    "natural": 13,
+    "natural_model": 11
+   },
+   "seconds": 44.4
+  },
+  {
+   "chunk": "2026-M10",
+   "invoices": 17429,
+   "v2": {
+    "natural": 118,
+    "natural_model": 118
+   },
+   "v3": {
+    "natural": 12,
+    "natural_model": 12
+   },
+   "seconds": 66.4
+  },
+  {
+   "chunk": "2026-M11",
+   "invoices": 18087,
+   "v2": {
+    "natural": 135,
+    "natural_model": 135
+   },
+   "v3": {
+    "natural": 15,
+    "natural_model": 15
+   },
+   "seconds": 62.8
+  },
+  {
+   "chunk": "2026-M12",
+   "invoices": 24089,
+   "v2": {
+    "natural": 125,
+    "natural_model": 125
+   },
+   "v3": {
+    "natural": 11,
+    "natural_model": 11
+   },
+   "seconds": 59.6
+  }
+ ]
+}
