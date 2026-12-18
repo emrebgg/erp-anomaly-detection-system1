@@ -213,6 +213,23 @@ export interface AlertDetail {
   triage: TriageEntry | null
 }
 
+export interface RealDuplicateRun {
+  dataset: string
+  protocol: string
+  seeds: number[]
+  invoices: number
+  injected: number
+  tp: number
+  fn: number
+  recall: number
+  recall_ci95: [number, number] | null
+  precision_injection: number
+  new_false_alerts: number
+  natural_alerts_unlabelled: number
+  exact_rule_recall: number
+  sample: { seed: number; n: number; population: number; by_method: Record<string, Record<string, number>>; false_alarm_share: number }
+}
+
 export interface RealDataRun {
   version: string
   dataset: string
@@ -260,6 +277,8 @@ export interface Benchmark {
   fresh_runs?: NonNullable<Benchmark['fresh']>[]
   /** Real BPI 2019 SAP log with known payments injected into the real background; newest first. */
   real_data_runs?: RealDataRun[]
+  /** Duplicate invoices on the real Fulton County payment ledger. */
+  real_duplicate_run?: RealDuplicateRun | null
   llm: {
     attempts: number
     accepted: number

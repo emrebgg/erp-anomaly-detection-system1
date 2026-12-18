@@ -675,3 +675,11 @@ def test_benchmark_api_lists_real_data_runs(tmp_path):
     assert v3['seeds'] == list(range(981, 987)) and v3['protocol'] == 'protocol_v3.md'
     assert v3['per_type']['overpayment']['injected'] == 300 and v3['sample']['seed'] == 963
     assert v3['sample']['by_type']['payment_before_acceptance'] == {'gercek_anomali': 48, 'belge_eksikligi': 37}
+
+
+def test_benchmark_api_reports_real_duplicate_run(tmp_path):
+    from procurement_desktop.app import create_app
+
+    run = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()['real_duplicate_run']
+    assert run['injected'] == 480 and run['tp'] == 421 and run['sample']['seed'] == 965
+    assert run['natural_alerts_unlabelled'] > 10000  # the documented weakness stays visible
