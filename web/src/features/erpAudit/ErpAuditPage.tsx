@@ -18,6 +18,7 @@ import {
   type AuditRun,
   type AuditType,
   type Benchmark,
+  type RealDataRun,
   type Rates,
   type ReviewSignal,
   type ReviewSignals,
@@ -1173,6 +1174,67 @@ function Row({ label, r, note }: { label: string; r: Rates; note?: string }) {
   )
 }
 
+const REAL_TYPES = ['overpayment', 'payment_before_acceptance'] as const
+
+function RealDataCard({ r, latest }: { r: RealDataRun; latest: boolean }) {
+  const pba = r.sample.by_type.payment_before_acceptance ?? {}
+  const pbaReal = (pba.gercek_anomali ?? 0) + (pba.belge_eksikligi ?? 0)
+  const pbaAll = Object.values(pba).reduce((s, n) => s + n, 0)
+  const over = Object.values(r.sample.by_type.overpayment ?? {}).reduce((s, n) => s + n, 0)
+  return (
+    <Card>
+      <CardHeader
+        title={`Gerçek veri (${r.version}): BPI 2019 SAP satın alma logu`}
+        description={`${int.format(r.orders)} sipariş kalemi · ${int.format(r.invoices)} fatura · tohum ${r.seeds[0]}–${r.seeds[r.seeds.length - 1]} · ön kayıt ${r.protocol}`}
+        actions={<Badge tone={latest ? 'good' : 'neutral'}>Gerçek arka plan</Badge>}
+      />
+      <div className="overflow-x-auto px-5 py-4">
+        <table className="w-full min-w-[30rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Anomali türü</th>
+              <th className="py-1 pr-3 font-semibold">Bulunan / eklenen</th>
+              <th className="py-1 pr-3 font-semibold">Yakalama [%95 GA]</th>
+              <th className="py-1 pr-3 font-semibold">Eklemeden doğan yanlış uyarı</th>
+              <th className="py-1 pr-3 font-semibold">Logun kendi uyarısı</th>
+            </tr>
+          </thead>
+          <tbody>
+            {REAL_TYPES.map((t) => {
+              const x = r.per_type[t]
+              return x ? (
+                <tr key={t} className="border-t border-line">
+                  <td className="py-1.5 pr-3 text-ink">{TYPE_META[t].label}</td>
+                  <td className="tnum py-1.5 pr-3">
+                    {int.format(x.tp)} / {int.format(x.injected)}
+                  </td>
+                  <td className="tnum py-1.5 pr-3">
+                    {p(x.recall)}
+                    {x.recall_ci95 && <span className="text-muted"> [{p(x.recall_ci95[0])}–{p(x.recall_ci95[1])}]</span>}
+                  </td>
+                  <td className="tnum py-1.5 pr-3">{int.format(x.new_false_alerts)}</td>
+                  <td className="tnum py-1.5 pr-3 text-muted">{int.format(x.natural_alerts_unlabelled)}</td>
+                </tr>
+              ) : null
+            })}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs text-muted">
+          Arka plan gerçek bir şirketin SAP logudur (4TU, CC BY 4.0); bilinen ödeme anomalileri bu loga eklendi ve sistem değiştirilmeden tek
+          koşuda tarandı. Logun kendi {int.format(r.sample.population)} uyarısından rastgele {r.sample.n} tanesi (tohum {r.sample.seed}) ham
+          olay iziyle okundu: kabulden önce ödeme uyarılarının{' '}
+          <span className="tnum font-semibold text-ink-2">
+            {pbaReal}/{pbaAll}
+          </span>{' '}
+          tanesi gerçek 3 yollu eşleme sapması; {over} fazla ödeme uyarısı doğrulanamadı (logda ödeme tutarı yok). Okuyan: Claude, insan denetçi
+          değil. Mükerrer fatura ve 22/d türleri bu logda ölçülemez (fatura numarası ve alım yöntemi yok). Bilinen bedel:{' '}
+          {int.format(r.unrecorded_invoice_clearings)} ödeme, logda kaydı olmayan tedarikçi faturasına bağlandı.
+        </p>
+      </div>
+    </Card>
+  )
+}
+
 function FreshBlindCard({ f, latest }: { f: NonNullable<Benchmark['fresh']>; latest: boolean }) {
   return (
     <Card>
@@ -1528,9 +1590,12 @@ export default function ErpAuditPage() {
         <SectionTitle
           className="mt-4 border-t border-line pt-8"
           title="Ölçüm kayıtları"
-          description="Sistemin önceden kayıtlı kör testlerde ve geliştirme sürecindeki kilitli testte ölçülen başarımı. Kendi taramanızın sonucundan bağımsızdır."
+          description="Sistemin gerçek SAP logunda, önceden kayıtlı kör testlerde ve geliştirme sürecindeki kilitli testte ölçülen başarımı. Kendi taramanızın sonucundan bağımsızdır."
         />
       )}
+      {(bench.data?.real_data_runs ?? []).map((r, i) => (
+        <RealDataCard key={r.version} r={r} latest={i === 0} />
+      ))}
       {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
         <FreshBlindCard key={f.version} f={f} latest={i === 0} />
       ))}

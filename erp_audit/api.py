@@ -82,6 +82,30 @@ def prompt_comparison(protocol, lint_rule, base, new, rule):
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 FRESH_V5_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v5.json'
+# Real BPI 2019 SAP log, known payments injected into the real background (research_tools.bpi_injection), newest first.
+REAL_RUNS = (('v3 · tekrar', 'bpi_injection_v1/result_v3_replication.json', 'erp_audit_v1/bpi2019_alert_review_v3_964.json'),
+             ('v3', 'bpi_injection_v1/result_v3.json', 'erp_audit_v1/bpi2019_alert_review_v3.json'))
+
+
+def real_data_runs():
+    out = []
+    for label, result, review in REAL_RUNS:
+        try:
+            r = json.loads((ROOT / 'docs/benchmarks' / result).read_text(encoding='utf-8'))
+            v = json.loads((ROOT / 'docs/benchmarks' / review).read_text(encoding='utf-8'))
+            row = {'version': label, 'dataset': r['dataset'],
+                   'protocol': r.get('replication_protocol') or r['protocol'],
+                   'seeds': [x['seed'] for x in r['ledgers']],
+                   'orders': sum(x['orders'] for x in r['ledgers']), 'invoices': sum(x['invoices'] for x in r['ledgers']),
+                   'per_type': {k: {m: t[m] for m in ('injected', 'tp', 'fn', 'recall', 'recall_ci95', 'new_false_alerts',
+                                                      'natural_alerts_unlabelled')} for k, t in r['total'].items()},
+                   'unrecorded_invoice_clearings': r['conversion'].get('unrecorded_invoice_clearings', 0),
+                   'sample': {'seed': v['sample_seed'], 'n': v['n'], 'population': v['population_alerts'],
+                              'by_type': v['by_type'], 'reviewer': v['reviewer']}}
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        out.append(row)
+    return out
 
 
 class SampleRun(BaseModel):
@@ -123,6 +147,7 @@ def register(app, model_lock, client_factory, storage=None):
             row.update(version=label, invoices=sum(r['invoices'] for r in fresh['ledgers']))
             body['fresh_runs'].append(row)
         body['fresh'] = body['fresh_runs'][0] if body['fresh_runs'] else None
+        body['real_data_runs'] = real_data_runs()
         # Optional rationale batches (python -m erp_audit.llm_eval), newest first.
         body['llm_runs'] = []
         for path in (LLM_V4_REPORT, LLM_REPORT):

@@ -665,3 +665,13 @@ def test_comparison_3_is_confounded_and_left_the_default(tmp_path):
     assert [(r['prompt'], r['accepted'], r['provider_failures'], r['prose_text']) for r in third['runs']] == [
         ('erp_roles_1', 116, 0, 5), ('erp_roles_2', 107, 14, 0)]
     assert rationale.DEFAULT_PROMPT == 'erp_roles_1'
+
+
+def test_benchmark_api_lists_real_data_runs(tmp_path):
+    from procurement_desktop.app import create_app
+
+    body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
+    v3 = next(r for r in body['real_data_runs'] if r['version'] == 'v3')
+    assert v3['seeds'] == list(range(981, 987)) and v3['protocol'] == 'protocol_v3.md'
+    assert v3['per_type']['overpayment']['injected'] == 300 and v3['sample']['seed'] == 963
+    assert v3['sample']['by_type']['payment_before_acceptance'] == {'gercek_anomali': 48, 'belge_eksikligi': 37}
