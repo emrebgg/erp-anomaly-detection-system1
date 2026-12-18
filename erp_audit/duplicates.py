@@ -65,6 +65,24 @@ def damerau(a, b):
     return rows[-1][-1]
 
 
+def numbers_related(a, b):
+    """Matcher v2 gate: could two invoice numbers be one document keyed twice?
+
+    Same normalised text (also after dropping leading zeros of digit runs), same digits (>= 4), one a prefix/suffix of the other (shorter >= 4), or one adjacent
+    transposition. A single changed character is not enough: on real ledgers it is a sequential or period
+    number (48627/48628, 05-2025/05-2026). Pre-registered in docs/benchmarks/matcher_v2/protocol.md.
+    """
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    unzero = lambda t: re.sub(r'(?<![0-9])0+(?=[0-9])', '', t)
+    da = digits(a)
+    if na == nb or unzero(na) == unzero(nb) or (len(da) >= 4 and da == digits(b)) or _is_transposition(na, nb):
+        return True
+    short, long_ = sorted((na, nb), key=len)
+    return len(short) >= 4 and (long_.startswith(short) or long_.endswith(short))
+
+
 def _is_transposition(a, b):
     if len(a) != len(b):
         return False
