@@ -531,7 +531,9 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     assert body['fresh']['seeds'] == list(benchmark.FRESH_V6) and 'research_before_approval' in body['fresh']['per_type']
 
 
-def test_v6_blind_run_is_the_gated_matcher_and_reproduces(matcher):
+def test_v6_blind_run_is_the_gated_matcher_and_reproduces():
+    matcher = Matcher()
+    matcher.gate = 2
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v6.json').read_text(encoding='utf-8'))
     assert report['seeds'] == list(benchmark.FRESH_V6) and matcher.gate
     assert report['protocol'] == '../matcher_v2/protocol.md'

@@ -104,6 +104,7 @@ def run(source, dev=False):
     credits = credits_of(df)
     on, off, corpus = Matcher(), Matcher(), SupplementedCorpus()
     off.gate = False
+    on.gate = 2  # v2 results; the default is now v3
     seed = 98 if dev else cfg['seed']
     rows, pool_on, pool_off, n, stats = [], [], [], 0, {}
     for label, ledger, stats in (convert_monthly(df) if source == 'montgomery' else convert(df)):

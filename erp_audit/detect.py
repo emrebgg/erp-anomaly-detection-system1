@@ -21,7 +21,7 @@ from procurement_legal.schemas import Context, ReviewRequest
 from procurement_legal.sources import applicability, catalog
 
 from . import VERSION
-from .duplicates import FEATURES, candidate_pairs, features, norm, numbers_related
+from .duplicates import FEATURES, candidate_pairs, features, norm, numbers_related, numbers_related_v3
 
 MODEL_DIR = Path(__file__).parent / 'model'
 TYPES = {
@@ -57,14 +57,23 @@ class Matcher:
             raise ValueError('erp_matcher_feature_mismatch')
         self.state = state
         self.threshold = state['threshold']
-        # v2: a model match also needs related invoice numbers (numbers_related); False reproduces v1.
-        self.gate = True
+        # Number-relation gate on model matches: False = v1 (none), 2 = v2 (numbers_related),
+        # 3 = v3 (numbers_related_v3, docs/benchmarks/matcher_v3/protocol.md).
+        self.gate = 3
         self.booster = lgb.Booster(model_file=str(Path(directory) / 'dup_lgbm.txt'))
 
     def score(self, matrix):
         if not len(matrix):
             return np.zeros(0)
         return self.booster.predict(matrix)
+
+
+def _gate(gate, x, y, index):
+    if not gate:
+        return True
+    if gate == 2:
+        return numbers_related(x['invoice_no'], y['invoice_no'])
+    return numbers_related_v3(x['invoice_no'], y['invoice_no'], lambda: index.dense(x, y))
 
 
 def _index(ledger):
@@ -218,7 +227,7 @@ def candidates(ledger, matcher, corpus):
             keep.add(k)
             used.update((x['id'], y['id']))
         elif (scores[k] >= matcher.threshold and x['id'] not in used and y['id'] not in used
-              and (not getattr(matcher, 'gate', False) or numbers_related(x['invoice_no'], y['invoice_no']))):
+              and _gate(getattr(matcher, 'gate', False), x, y, index)):
             keep.add(k)
             used.update((x['id'], y['id']))
     for k in sorted(keep):
