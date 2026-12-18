@@ -1442,7 +1442,12 @@ export default function ErpAuditPage() {
         </Card>
       )}
       {data?.state === 'failed' && <Notice tone="critical" title="Tarama tamamlanamadı">{data.error}</Notice>}
-      {run.isError && (
+      {run.isError && data?.state === 'done' && (
+        <Notice tone="warning" title="Sunucuyla bağlantı koptu">
+          Aşağıdaki sonuç son alınan sonuçtur. {errorMessage(run.error)}
+        </Notice>
+      )}
+      {run.isError && data?.state !== 'done' && (
         <Notice tone="critical" title="Tarama durumu alınamadı">
           {errorMessage(run.error)} Uygulama yeniden başlatıldıysa taramayı yeniden başlatın.
         </Notice>

@@ -280,6 +280,9 @@ export const useAuditRun = (id: string | null) =>
     queryKey: key.run(id ?? ''),
     queryFn: ({ signal }) => api.get<AuditRun>(`${ERP_BASE}/runs/${id}`, { signal }),
     enabled: !!id,
+    // A finished run never changes: do not refetch it on window focus, where a
+    // briefly unreachable server would put an error over a valid result.
+    staleTime: (q) => (q.state.data && q.state.data.state !== 'running' ? Infinity : 0),
     // Stop polling on an error too (e.g. the server restarted and forgot the run).
     refetchInterval: (q) => (q.state.status !== 'error' && q.state.data?.state === 'running' ? 300 : false),
     retry: false,
