@@ -246,6 +246,7 @@ def retro(path=RATIONALES):
     # The stored drafts were written on matcher v1; re-scan with the v2 gate off so alerts match.
     matcher, _ = manager.resources()
     matcher.gate = False
+    matcher.cross_year = False
     runs = {}
     rows = []
     for row in report['rows']:

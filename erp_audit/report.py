@@ -89,7 +89,7 @@ def _alert_section(d, alert):
              f'<h2>{_e(a["id"])} · {_e(TYPES[a["type"]])}</h2>',
              f'<p><span class="tag">{_e(money(a["risk_amount"], a["currency"]))}</span>'
              f'<span class="tag">{_e(day(a["date"]))}</span><span class="tag">Tedarikçi {_e(a["supplier_id"])}</span>'
-             f'<span class="tag">{"Kural motoru teyit etti" if d["finding"]["origin"] == "engine" else "Model adayı"}'
+             f'<span class="tag">{ {"engine": "Kural motoru teyit etti", "rule_candidate": "ERP kuralı adayı"}.get(d["finding"]["origin"], "Model adayı")}'
              + (f' · olasılık {a["probability"]:.3f}' if a.get('probability') is not None else '') + '</span>'
              '<span class="tag">Hukuki hüküm verilmedi</span></p>']
     triage = d.get('triage')

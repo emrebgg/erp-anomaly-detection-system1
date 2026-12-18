@@ -29,8 +29,8 @@ export interface AuditAlert {
   supplier_id: string
   risk_amount: number
   currency: string
-  confirmed_by: 'engine' | 'model' | null
-  method: 'rule' | 'exact_number' | 'near_duplicate_model'
+  confirmed_by: 'engine' | 'model' | 'rule' | null
+  method: 'rule' | 'exact_number' | 'exact_number_cross_year' | 'near_duplicate_model'
   probability: number | null
   records: string[]
   legal_ready: boolean
@@ -89,7 +89,7 @@ export interface AuditRun {
   by_type?: Record<AuditType, { title: string; alerts: number; risk_amount: number | null }>
   currency?: string | null
   currencies?: string[]
-  confirmed_by?: { engine: number; model: number }
+  confirmed_by?: { engine: number; model: number; rule?: number }
   held?: Record<string, number>
   held_by_type?: Partial<Record<AuditType, number>>
   held_items?: HeldItem[]
@@ -196,7 +196,7 @@ export interface AlertDetail {
     missing_information: string[]
     alternative_explanations: string[]
     model: { kind: string; probability: number } | null
-    origin: 'engine' | 'model_candidate'
+    origin: 'engine' | 'model_candidate' | 'rule_candidate'
   }
   facts: Fact[]
   records: { id: string; table: 'orders' | 'invoices' | 'receipts' | 'payments'; record: Record<string, unknown> }[]

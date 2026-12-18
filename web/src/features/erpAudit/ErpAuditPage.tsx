@@ -137,6 +137,7 @@ function methodText(a: Pick<AuditAlert, 'method' | 'probability'>) {
   if (a.method === 'near_duplicate_model')
     return `Model · ${a.probability !== null && a.probability > 0.999 ? '%99,9 üstü' : p(a.probability)}`
   if (a.method === 'exact_number') return 'Birebir numara'
+  if (a.method === 'exact_number_cross_year') return 'Birebir numara · yıl sonu'
   return 'Kural'
 }
 
@@ -238,7 +239,7 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
         <Stat
           label="Uyarı"
           value={int.format(alerts.length)}
-          hint={by ? `${int.format(by.engine)} kural motoru teyitli · ${int.format(by.model)} model adayı` : undefined}
+          hint={by ? `${int.format(by.engine)} kural motoru teyitli · ${int.format(by.model)} model adayı${by.rule ? ` · ${int.format(by.rule)} ERP kuralı adayı` : ''}` : undefined}
         />
         <Stat
           label="Risk altındaki tutar"
@@ -989,7 +990,11 @@ function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolea
           </Badge>
           <Badge tone="neutral">{methodText(d.alert)}</Badge>
           <Badge tone={d.finding.origin === 'engine' ? 'good' : 'info'}>
-            {d.finding.origin === 'engine' ? 'Kural motoru teyit etti' : 'Model adayı · motorda karşılığı yok'}
+            {d.finding.origin === 'engine'
+              ? 'Kural motoru teyit etti'
+              : d.finding.origin === 'rule_candidate'
+                ? 'ERP kuralı adayı · motor yıl bazlı bakar'
+                : 'Model adayı · motorda karşılığı yok'}
           </Badge>
           <Badge tone="info">Hukuki hüküm verilmedi</Badge>
         </div>
@@ -1324,7 +1329,8 @@ function MatcherV3Card({ runs }: { runs: MatcherV3Run[] }) {
           değil) ve sıkı numaralı toplu seride rakam yer değiştirmesi sayılmaz. Uyarılar daha isabetli oldu ama ön kayıtlı ölçütlerin çoğu
           tutmadı: sentetik kör testte mükerrer yakalama %74,3 (v2 de bu tohumlarda aynı), College Station'da %78,3 (ölçüt %80),
           Montgomery okumasında olası mükerrer %35 (ölçüt %50). Bu yüzden uygulama v2 ile çalışmaya devam ediyor. College Station'da kalan
-          6 uyarının 6'sı aynı iç numaranın aynı tutarla haftalar arayla iki ayrı çekle ödenmesi. Okumayı yazılı ölçütle Claude yaptı, insan
+          6 uyarının 6'sı aynı iç numaranın aynı tutarla, yıl sonunu aşarak iki ayrı çekle ödenmesi; birebir numara kuralı artık bunları
+          yıl sınırına takılmadan "ERP kuralı adayı" olarak gösteriyor (ön kayıt cross_year_v1: yıl sonu enjeksiyonunda 90/90, yeni yanlış 0). Okumayı yazılı ölçütle Claude yaptı, insan
           denetçi değil.
         </p>
       </div>

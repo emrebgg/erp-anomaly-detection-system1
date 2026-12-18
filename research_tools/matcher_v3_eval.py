@@ -112,6 +112,7 @@ def run(source):
     for g in cfg['modes']:
         matchers[g] = Matcher()
         matchers[g].gate = g
+        matchers[g].cross_year = False  # results predate the cross-year rule
     pools = {g: [] for g in cfg['modes']}
     acc = {g: {'tp': 0, 'fn': 0, 'new': 0, 'typos': defaultdict(lambda: [0, 0])} for g in cfg['modes']}
     rows, n, stats = [], 0, {}

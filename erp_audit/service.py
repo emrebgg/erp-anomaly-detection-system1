@@ -378,7 +378,7 @@ def status(run):
                 by_type=by_type, triage={'enabled': run.triage is not None,
                                          'counts': _triage_counts(alerts, decisions)},
                 currency=single, currencies=currencies,
-                confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model')},
+                confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model', 'rule')},
                 held=held, held_by_type=held_by_type, held_items=_held_items(ledger, result['unconfirmed']), matcher=result['matcher'], signals=_signals(result.get('signals')))
     if result.get('score'):
         per = {k: _rates(v) for k, v in result['score'].items()}
@@ -565,7 +565,7 @@ def report_csv(run):
             audit_text = 'Uyarı yok (yüzey denetimi)'
         writer.writerow([_cell(v) for v in (
             a['id'], TYPES[a['type']], a['date'], a['supplier_id'], f"{a['risk_amount']:.2f}".replace('.', ','), a['currency'],
-            'Kural motoru' if engine.get('confirmed_by') == 'engine' else 'Model adayı', a['method'],
+            {'engine': 'Kural motoru', 'rule': 'ERP kuralı adayı'}.get(engine.get('confirmed_by'), 'Model adayı'), a['method'],
             '' if a['probability'] is None else f"{a['probability']:.4f}".replace('.', ','),
             ' '.join([*a['invoices'], *a['orders'], *([a['payment']] if a['payment'] else [])]),
             engine.get('finding_title'), engine.get('observation'),

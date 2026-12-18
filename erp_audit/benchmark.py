@@ -33,6 +33,7 @@ FRESH_V4 = tuple(range(921, 927))  # pre-registered in fresh_blind_protocol_v4.m
 FRESH_V5 = tuple(range(931, 937))  # pre-registered in fresh_blind_protocol_v5.md
 FRESH_V6 = tuple(range(961, 967))  # matcher v2 gate, pre-registered in matcher_v2/protocol.md
 FRESH_V7 = tuple(range(1101, 1107))  # matcher v3 gate, pre-registered in matcher_v3/protocol.md
+FRESH_V8 = tuple(range(1301, 1307))  # cross-year exact rule, pre-registered in cross_year_v1/protocol.md
 REPORT = ROOT / 'docs/benchmarks/erp_audit_v1'
 PARAMS = {'objective': 'binary', 'learning_rate': 0.05, 'num_leaves': 15, 'min_data_in_leaf': 10,
           'feature_fraction': 1.0, 'bagging_fraction': 1.0, 'seed': 20261216, 'deterministic': True,
@@ -189,6 +190,22 @@ if __name__ == '__main__':
                       frozen_commit=sys.argv[2] if len(sys.argv) > 2 else None)
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps({k: report[k] for k in ('per_type', 'overall', 'duplicate_exact_rule_only', 'seconds')}, indent=2))
+    elif command == 'fresh-v8':
+        out = REPORT / 'fresh_blind_test_v8.json'
+        if out.exists():
+            raise SystemExit('fresh_blind_test_v8.json already exists; the blind set is run once only.')
+        report = evaluate(FRESH_V8)
+        old = Matcher()
+        old.cross_year = False
+        before = evaluate(FRESH_V8, old)
+        report.update(kind='fresh_blind_synthetic_test', protocol='../cross_year_v1/protocol.md',
+                      frozen_commit=sys.argv[2] if len(sys.argv) > 2 else None,
+                      paired_old_rule={k: before[k] for k in ('per_type', 'overall')})
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+        print(json.dumps({'new': report['per_type']['duplicate_invoice'], 'old': before['per_type']['duplicate_invoice'],
+                          'same_other_types': all(report['per_type'][k] == before['per_type'][k]
+                                                  for k in report['per_type'] if k != 'duplicate_invoice'),
+                          'overall': report['overall']}, indent=2))
     elif command in ('test', 'dev'):
         seeds = TEST if command == 'test' else DEV
         report = evaluate(seeds)

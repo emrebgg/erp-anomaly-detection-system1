@@ -39,6 +39,11 @@ NEAR_DUPLICATE_CONNECTION = ('Fatura tarihi, seri-sıra numarası ve taraf kimli
                              'Bu iki kaydın numaraları birebir aynı değildir; yazım benzerliği, tutar ve tarih yakınlığı '
                              'bir modelin olasılık tahminidir. Aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya '
                              'e-fatura kimliğiyle incelenir; bu hüküm tek başına tekrar ödeme yasağı olarak yorumlanmaz.')
+CROSS_YEAR_CONNECTION = ('Fatura tarihi, seri-sıra numarası ve taraf kimlikleri aynı belgeyi ayırt etmeye yarar. '
+                         'Bu iki kaydın numaraları birebir aynıdır ama tarihleri farklı takvim yıllarındadır; sıra '
+                         'numarası yıl başında yeniden başlayabildiğinden aynı numara tek başına aynı belge demek değildir. '
+                         'Aynı belgenin iki kez aktarılıp aktarılmadığı asıl fatura veya e-fatura kimliğiyle incelenir; '
+                         'bu hüküm tek başına tekrar ödeme yasağı olarak yorumlanmaz.')
 CONTROL = {'overpayment': 'payment_repeat', 'payment_before_acceptance': 'acceptance_before_payment',
            'split_purchase': 'split_purchase', 'limit_22d': 'direct_22d_limit', 'duplicate_invoice': 'invoice_repeat',
            'missing_documents': 'direct_documents', 'research_before_approval': 'approval_research_sequence'}
@@ -61,6 +66,9 @@ class Matcher:
         # 3 = v3 (numbers_related_v3). v3 missed most of its pre-registered criteria
         # (docs/benchmarks/matcher_v3/protocol.md), so the default stays v2.
         self.gate = 2
+        # Same number + same amount across a calendar-year end is an exact duplicate too
+        # (docs/benchmarks/cross_year_v1/protocol.md); False reproduces the old same-year-only rule.
+        self.cross_year = True
         self.booster = lgb.Booster(model_file=str(Path(directory) / 'dup_lgbm.txt'))
 
     def score(self, matrix):
@@ -124,7 +132,17 @@ def _ref(result, table, record_id, default=None):
     return next((e['id'] for e in result['evidence'] if e['table'] == table and e['record']['id'] == record_id), default)
 
 
-def near_duplicate_result(result, x, y, probability, corpus):
+def _exact_kind(same_no, x, y, cross_year):
+    if not same_no:
+        return None
+    if x['date'][:4] == y['date'][:4]:
+        return 'exact_number'
+    if cross_year and abs(float(x['amount']) - float(y['amount'])) <= 0.01:
+        return 'exact_number_cross_year'
+    return None
+
+
+def near_duplicate_result(result, x, y, probability, corpus, cross_year=False):
     """Add one review finding for a near-duplicate pair to an engine result.
 
     The engine has no control for differently spelled numbers and forbids model
@@ -159,20 +177,36 @@ def near_duplicate_result(result, x, y, probability, corpus):
         ids.append(fact('İki kayda yapılan tamamlanmış ödemelerin toplamı', f'{total:.2f} {x["currency"]}', [*refs, *(e['id'] for e in paid)]))
     context = Context.model_validate(result['context'])
     dates = [date.fromisoformat(x['date']), date.fromisoformat(y['date'])]
-    finding = {'id': 'D1', 'control': 'invoice_repeat', 'title': 'Benzer numaralı olası mükerrer fatura',
+    identical = x['invoice_no'].casefold() == y['invoice_no'].casefold()
+    if cross_year:
+        title, origin, kind = 'Yıl sonunu aşan aynı numaralı, aynı tutarlı fatura', 'rule_candidate', 'cross_year_exact'
+        observation = ('Aynı tedarikçinin iki fatura kaydı birebir aynı belge numarasını ve aynı tutarı taşıyor; tarihleri '
+                       'farklı takvim yıllarında olduğu için kural motorunun yıl bazlı tekrar kontrolüne girmiyor.')
+        connection, alternatives = CROSS_YEAR_CONNECTION, [
+            'Sıra numarası yeni yılda yeniden başlamış olabilir; aynı numara yeni yılın ayrı faturası olabilir.',
+            'Tekrarlayan aynı tutarlı bir hizmetin iki dönemine ait iki gerçek belge olabilir.']
+    else:
+        title, origin, kind = 'Benzer numaralı olası mükerrer fatura', 'model_candidate', 'near_duplicate_gbdt'
+        observation = ('Aynı tedarikçinin iki fatura kaydı birebir aynı belge numarasını taşıyor ama farklı takvim '
+                       'yıllarında ve farklı tutarlı; ' if identical else
+                       'Aynı tedarikçinin iki fatura kaydının belge numaraları birebir aynı değil ama benzer yazılmış; ') + \
+            'numara benzerliği, tutar ve tarih yakınlığı birlikte değerlendirildiğinde eşleştirme modeli aynı belgenin iki kez kaydedilmiş olabileceğini yüksek olasılıkla tahmin ediyor.'
+        connection = CROSS_YEAR_CONNECTION if identical else NEAR_DUPLICATE_CONNECTION
+        alternatives = ['Ayrı teslimlere ait iki gerçek belge olabilir; numara benzerliği tek başına tekrar kanıtı değildir.']
+    finding = {'id': 'D1', 'control': 'invoice_repeat', 'title': title,
                'status': 'review_candidate',
-               'observation': 'Aynı tedarikçinin iki fatura kaydının belge numaraları birebir aynı değil ama benzer yazılmış; numara benzerliği, tutar ve tarih yakınlığı birlikte değerlendirildiğinde eşleştirme modeli aynı belgenin iki kez kaydedilmiş olabileceğini yüksek olasılıkla tahmin ediyor.',
+               'observation': observation,
                'fact_ids': ids,
-               'legal_references': [{'source_id': 'TR-213-230', 'connection': NEAR_DUPLICATE_CONNECTION,
+               'legal_references': [{'source_id': 'TR-213-230', 'connection': connection,
                                      'applicability': applicability(sources['TR-213-230'], context, dates, corpus)}],
                'missing_information': ['Asıl fatura/e-fatura kimliği (ETTN) ve ERP aktarım günlüğü',
                                        'İki kayda yapılan ödemelerin iade veya mahsup durumu'],
-               'alternative_explanations': ['Ayrı teslimlere ait iki gerçek belge olabilir; numara benzerliği tek başına tekrar kanıtı değildir.'],
-               'legal_verdict': 'not_determined', 'origin': 'model_candidate',
-               'model': {'kind': 'near_duplicate_gbdt', 'probability': round(float(probability), 4)}}
+               'alternative_explanations': alternatives,
+               'legal_verdict': 'not_determined', 'origin': origin,
+               'model': {'kind': kind, 'probability': None if cross_year else round(float(probability), 4)}}
     result['facts'].extend(facts)
     result['findings'].append(finding)
-    result['method'] = {**result['method'], 'derived_findings': [{'id': 'D1', 'kind': 'near_duplicate_gbdt',
+    result['method'] = {**result['method'], 'derived_findings': [{'id': 'D1', 'kind': kind,
                                                                   'engine_control': False, 'promoted_by_engine': False}]}
     result['derived_from_analysis_sha256'] = result['analysis_sha256']
     result['analysis_sha256'] = digest({'base': result['analysis_sha256'], 'derived': finding, 'facts': facts, 'version': VERSION})
@@ -219,7 +253,9 @@ def candidates(ledger, matcher, corpus):
     scores = matcher.score(matrix)
     # One keyed document has one twin: a model match is kept only if neither
     # record already has a stronger match (exact-number groups always stay).
-    exact_pair = [matrix[k][0] == 1.0 and x['date'][:4] == y['date'][:4] for k, (x, y) in enumerate(pairs)]
+    cross = getattr(matcher, 'cross_year', False)
+    kinds = [_exact_kind(matrix[k][0] == 1.0, x, y, cross) for k, (x, y) in enumerate(pairs)]
+    exact_pair = [kind is not None for kind in kinds]
     order = sorted(range(len(pairs)), key=lambda k: (-float(exact_pair[k]), -float(scores[k]), k))
     used, keep = set(), set()
     for k in order:
@@ -233,12 +269,12 @@ def candidates(ledger, matcher, corpus):
             used.update((x['id'], y['id']))
     for k in sorted(keep):
         (x, y), p, row = pairs[k], scores[k], matrix[k]
-        exact = row[0] == 1.0 and x['date'][:4] == y['date'][:4]
+        exact = exact_pair[k]
         if exact or p >= matcher.threshold:
             later = max((x, y), key=lambda r: (r['date'], r['id']))
             out.append({'type': 'duplicate_invoice', 'invoices': [x['id'], y['id']], 'orders': [], 'payment': None,
                         'unit': '|'.join(sorted((x['id'], y['id']))), 'probability': round(float(p), 4),
-                        'method': 'exact_number' if exact else 'near_duplicate_model',
+                        'method': kinds[k] if exact else 'near_duplicate_model',
                         'risk_amount': float(later['amount']), 'currency': later['currency'], 'date': later['date'], 'supplier_id': x['supplier_id']})
     for invoice in ledger['invoices']:
         if invoice.get('status', 'issued') != 'issued':
@@ -314,10 +350,11 @@ def confirm(ledger, candidate, corpus, index=None):
     finding = None
     if kind == 'duplicate_invoice':
         finding = _pick(result, 'invoice_repeat', {_ref(result, 'invoices', i) for i in candidate['invoices']})
-        if finding is None and candidate['method'] == 'near_duplicate_model':
+        if finding is None and candidate['method'] in ('near_duplicate_model', 'exact_number_cross_year'):
             x, y = (next(e['record'] for e in result['evidence'] if e['table'] == 'invoices' and e['record']['id'] == i)
                     for i in candidate['invoices'])
-            result, fid = near_duplicate_result(result, x, y, candidate['probability'], corpus)
+            result, fid = near_duplicate_result(result, x, y, candidate['probability'], corpus,
+                                                cross_year=candidate['method'] == 'exact_number_cross_year')
             finding = next(f for f in result['findings'] if f['id'] == fid)
     elif kind == 'payment_before_acceptance':
         finding = _pick(result, 'acceptance_before_payment', {_ref(result, 'payments', candidate['payment'])})
@@ -338,7 +375,7 @@ def confirm(ledger, candidate, corpus, index=None):
     origin = finding.get('origin', 'engine')
     refs = [{'source_id': r['source_id'], 'eligibility': r['applicability']['eligibility'],
              'temporal_status': r['applicability']['temporal_status']} for r in finding['legal_references']]
-    return {'status': 'confirmed', 'confirmed_by': 'engine' if origin == 'engine' else 'model',
+    return {'status': 'confirmed', 'confirmed_by': {'engine': 'engine', 'rule_candidate': 'rule'}.get(origin, 'model'),
             'control': finding['control'], 'finding_title': finding['title'],
             'observation': finding['observation'], 'legal_references': refs,
             'legal_ready': any(r['eligibility'] == 'candidate' and r['temporal_status'] == 'verified' for r in refs)}, result, finding['id']
