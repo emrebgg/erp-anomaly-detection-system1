@@ -46,6 +46,25 @@ def load(source):
     return df
 
 
+def convert_monthly(df):
+    """Montgomery M1 chunks (amendment 1): one ledger per fiscal month; a month over PairLimit is split at day 15."""
+    from erp_audit.duplicates import PairLimit, candidate_pairs
+    from research_tools.fulton_duplicates import _records
+    stats = Counter()
+    month = df['fy_period'].astype(int)
+    for (year, m), part in sorted(df.groupby(['fiscal_year', month])):
+        ledgers = list(_records(part, stats, f'{year}-M{m:02d}'))
+        try:
+            for _, ledger in ledgers:
+                candidate_pairs(ledger)
+        except PairLimit:
+            stats['months_split_in_half'] += 1
+            day = part['vendor_invoice_date'].fillna(part['disb_date']).str[8:10].astype(int)
+            ledgers = [x for h, sub in sorted(part.groupby(day > 15)) for x in _records(sub, Counter(), f'{year}-M{m:02d}{"b" if h else "a"}')]
+        for label, ledger in ledgers:
+            yield label, ledger, dict(stats)
+
+
 def relation(x, y):
     if numbers_related(x, y):
         return 'iliskili'
@@ -85,7 +104,7 @@ def run(source, dev=False):
     off.gate = False
     seed = 98 if dev else cfg['seed']
     rows, pool_on, pool_off, n, stats = [], [], [], 0, {}
-    for label, ledger, stats in convert(df):
+    for label, ledger, stats in (convert_monthly(df) if source == 'montgomery' else convert(df)):
         started = time.time()
         base_off, base_on = scan(ledger, off, corpus), scan(ledger, on, corpus)
         injected, pool = inject(ledger, base_off['alerts'], random.Random(seed + n), 60)
