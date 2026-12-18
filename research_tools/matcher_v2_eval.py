@@ -43,6 +43,8 @@ def load(source):
                             'payment_status': 'check_status', 'payment_date': 'disb_date', 'inv_date': 'vendor_invoice_date',
                             'fiscal_year_period': 'fy_period'})
     df['amount'] = df['amount'].astype(float)
+    # amendment 2: whitespace runs (incl. line breaks) in invoice numbers become one space
+    df['vendor_invoice_no'] = df['vendor_invoice_no'].map(lambda v: ' '.join(v.split())[:60].strip() if isinstance(v, str) else v)
     return df
 
 

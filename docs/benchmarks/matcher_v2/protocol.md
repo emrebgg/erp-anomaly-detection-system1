@@ -65,3 +65,11 @@ Yalnız aday çift sayıları (algılama sonucu değil) sayıldı: mali dönem (
 yine sınırı aşıyor. Bu yüzden M1'in parçası **mali dönem (ay)** olur; sınırı aşan ay fatura tarihine göre
 **1–15 ve 16–son gün** diye ikiye bölünür. Tohumlar 1021'den parça sırasıyla ardışık devam eder; başka hiçbir şey
 değişmez. Fulton (B) aynen `fulton_v1` parçalarıyla koşulur.
+
+## Ek 2 (18.12.2026, Montgomery koşusundan hiçbir algılama sonucu okunmadan önce)
+
+Ek 1 ile başlatılan koşu 2025 dönem 12 parçasında enjeksiyonlu defterin şema kontrolünde durdu: kaynakta 4 fatura
+numarası satır sonu içeriyor (`1181807⏎-17` gibi); uygulamanın ayrıştırıcısı böyle bir defteri zaten reddeder.
+Koşunun yalnız parça süreleri görüldü, sonuç dosyası oluşmadı. M1'e ekleme: fatura numarasındaki her boşluk dizisi
+(satır sonu dahil) tek boşluğa indirilir, sonra 60 karaktere kesilip kırpılır. Koşu aynı tohumlarla (1021'den,
+parça sırasıyla) ve aynı örnek tohumuyla (967) baştan yapılır. Fulton bu eklemeden etkilenmez.
