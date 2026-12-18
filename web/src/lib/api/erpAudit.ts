@@ -50,6 +50,21 @@ export interface TriageEntry {
   updated: string
 }
 
+/** A candidate the rule engine did not confirm: listed with the reason instead of dropped. */
+export interface HeldItem {
+  id: string
+  type: AuditType
+  title: string
+  invoices: string[]
+  orders: string[]
+  supplier_id: string
+  date: string
+  risk_amount: number
+  currency: string
+  engine_status: string
+  reason: string
+}
+
 export interface AuditRun {
   id: string
   state: 'running' | 'done' | 'failed'
@@ -77,6 +92,7 @@ export interface AuditRun {
   confirmed_by?: { engine: number; model: number }
   held?: Record<string, number>
   held_by_type?: Partial<Record<AuditType, number>>
+  held_items?: HeldItem[]
   score?: { per_type: Record<AuditType, Rates>; overall: Rates }
   triage?: { enabled: boolean; counts: Record<'open' | TriageStatus, number> }
   signals?: ReviewSignals | null

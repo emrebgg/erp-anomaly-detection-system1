@@ -287,8 +287,37 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
           {heldNotes.length ? `: ${heldNotes.join('; ')}.` : '.'} Bunlar uyarı listesinde yer almaz.
         </p>
       )}
+      {(run.held_items?.length ?? 0) > 0 && (
+        <details className="rounded-lg border border-line bg-surface px-4 py-3 text-sm">
+          <summary className="cursor-pointer font-semibold text-ink">Tutulan adaylar ({int.format(run.held_items?.length ?? 0)})</summary>
+          <ul className="mt-3 grid gap-3">
+            {run.held_items?.map((h) => (
+              <li key={h.id} className="grid gap-0.5 border-t border-line pt-3 first:border-t-0 first:pt-0">
+                <span className="font-semibold text-ink">
+                  {h.title} · {[...h.invoices, ...h.orders].join(', ')} · {money(h.risk_amount, h.currency)}
+                </span>
+                <span className="text-xs text-muted">{h.reason}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   )
+}
+
+/** Whole seconds since `active` turned true; 0 while idle. */
+function useElapsed(active: boolean) {
+  const [seconds, setSeconds] = useState(0)
+  useEffect(() => {
+    if (!active) {
+      setSeconds(0)
+      return
+    }
+    const timer = setInterval(() => setSeconds((n) => n + 1), 1000)
+    return () => clearInterval(timer)
+  }, [active])
+  return seconds
 }
 
 const alertRowId = (id: string) => `erp-alert-${id}`
@@ -463,6 +492,12 @@ function Sources({ detail }: { detail: AlertDetail }) {
     return (
       <Notice tone="warning" title="Mevzuat paketi kurulmadı">
         {FAILURE[legal.abstention_reason ?? ''] ?? legal.abstention_reason}
+        {legal.abstention_reason === 'no_verified_retrieval' && (
+          <span className="mt-1 block">
+            Defterin kurum bağlamında kamu ihale, bütçe ve mal kabul kapsamı "Kapsamda" değilse veya "Kapsam belgesi" ile "Mal kabul dayanağı" boşsa
+            hüküm bağlanmaz; Excel şablonunun Kullanim sayfasından doldurun.
+          </span>
+        )}
       </Notice>
     )
   return (
@@ -517,6 +552,7 @@ function Sources({ detail }: { detail: AlertDetail }) {
 
 function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
   const explain = useExplainAlert(rid, detail.alert.id)
+  const waited = useElapsed(explain.isPending)
   const e = detail.explanation
   const sources = new Map(detail.legal.sources.map((s) => [s.source_id, `${s.law.split(' ')[0]} m.${s.article.split(' ')[0]}`]))
   const facts = new Map(detail.facts.map((f) => [f.id, f.label]))
@@ -532,6 +568,11 @@ function Explanation({ rid, detail }: { rid: string; detail: AlertDetail }) {
           {explain.isPending ? 'Yerel model yazıyor…' : e ? 'Yeniden üret' : 'Gerekçe üret (yerel model)'}
         </Button>
       </div>
+      {explain.isPending && (
+        <p role="status" className="text-sm text-muted">
+          Yerel model çalışıyor ({waited} sn). İlk çağrıda model belleğe yüklenir; bu bir dakikayı bulabilir.
+        </p>
+      )}
       {explain.isPending && <Skeleton className="h-24" />}
       {explain.isError && <Notice tone="critical">{errorMessage(explain.error)}</Notice>}
       {!e && !explain.isPending && (

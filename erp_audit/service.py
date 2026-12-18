@@ -329,6 +329,24 @@ def _rates(row):
     return {**row, 'precision': p, 'recall': r}
 
 
+def _held_reason(ledger, u):
+    """Why the rule engine could not confirm a candidate, in words an auditor can act on."""
+    status = u['engine']['status']
+    if u['type'] == 'overpayment' and status == 'not_confirmed':
+        done = [p for p in ledger['payments'] if p['invoice_id'] in u['invoices'] and p['status'] == 'completed']
+        if any(not p.get('bank_reference') for p in done):
+            return ('Ödemelerden en az birinde banka referansı yok. Motor tekrar ödeme kararını her ödemenin referansıyla verir; '
+                    'referansı doldurup yeniden tarayın.')
+    return f"Motor bu aday için yeterli kanıt bulamadı (durum: {u['engine'].get('engine_statuses') or [status]})."
+
+
+def _held_items(ledger, unconfirmed, limit=100):
+    return [{'id': u['id'], 'type': u['type'], 'title': u['title'], 'invoices': u['invoices'], 'orders': u['orders'],
+             'supplier_id': u['supplier_id'], 'date': u['date'], 'risk_amount': u['risk_amount'], 'currency': u['currency'],
+             'engine_status': (u['engine'].get('engine_statuses') or [u['engine']['status']])[0],
+             'reason': _held_reason(ledger, u)} for u in unconfirmed[:limit]]
+
+
 def status(run):
     ledger = run.ledger
     snap = run.snapshot()
@@ -361,7 +379,7 @@ def status(run):
                                          'counts': _triage_counts(alerts, decisions)},
                 currency=single, currencies=currencies,
                 confirmed_by={k: sum(1 for a in alerts if a['engine'].get('confirmed_by') == k) for k in ('engine', 'model')},
-                held=held, held_by_type=held_by_type, matcher=result['matcher'], signals=_signals(result.get('signals')))
+                held=held, held_by_type=held_by_type, held_items=_held_items(ledger, result['unconfirmed']), matcher=result['matcher'], signals=_signals(result.get('signals')))
     if result.get('score'):
         per = {k: _rates(v) for k, v in result['score'].items()}
         total = {m: sum(v[m] for v in result['score'].values()) for m in ('tp', 'fp', 'fn')}
