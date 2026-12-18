@@ -42,6 +42,8 @@ CANCEL_INVOICE = 'Cancel Invoice Receipt'
 RECEIPTS = ('Record Goods Receipt', 'Record Service Entry Sheet')
 CANCEL_RECEIPT = 'Cancel Goods Receipt'
 CLEAR = 'Clear Invoice'
+# Documents SAP also clears against an invoice; with ``netting`` a repeat clearing is matched to them first.
+OFFSETS = ('Cancel Invoice Receipt', 'Vendor creates debit memo', 'Record Subsequent Invoice', 'Cancel Subsequent Invoice')
 ASSUMPTIONS = ('BPI 2019 (4TU, CC BY 4.0) gerçek SAP satın alma logu; etiket yok. Sipariş = sipariş kalemi; fatura = '
                '"Record Invoice Receipt"; kabul = mal/hizmet girişi; ödeme = "Clear Invoice", fatura tutarıyla. '
                'Fatura numarası ve ödeme tutarı kaynakta yok.')
@@ -61,10 +63,12 @@ def _money(value):
     return v if v > 0 else None
 
 
-def convert(cases, events, *, max_invoices=60000):
+def convert(cases, events, *, max_invoices=60000, netting=False):
     """Yield ledgers (dicts) of at most ``max_invoices`` invoices each, in purchase-document order.
 
     ``cases`` and ``events`` are pandas frames in the ``procurement.ingest.normalize`` schema.
+    ``netting`` (mapping v2): a clearing with no open invoice is an SAP offset, not a payment, while the item has
+    unmatched cancellations, debit memos or subsequent invoices (``OFFSETS``); v1 (default) counts it as a payment.
     """
     from .synth import context
     info = cases.set_index('case_id').to_dict('index')
@@ -76,7 +80,7 @@ def convert(cases, events, *, max_invoices=60000):
     for doc in sorted(by_doc):
         part = _empty()
         for case_id, group in by_doc[doc]:
-            _case(part, case_id, info.get(case_id, {}), group, stats)
+            _case(part, case_id, info.get(case_id, {}), group, stats, netting)
         if any(chunk[t] and len(chunk[t]) + len(part[t]) > cap for t, cap in _caps(max_invoices).items()):
             yield _finish(chunk, context), dict(stats)
             chunk = _empty()
@@ -108,7 +112,7 @@ def _finish(chunk, context):
             **{t: sorted(chunk[t], key=key) for t in ('orders', 'invoices', 'receipts', 'payments')}}
 
 
-def _case(part, case_id, case, group, stats):
+def _case(part, case_id, case, group, stats, netting=False):
     cid = _id(case_id)
     rows = list(group.itertuples(index=False))
     create = next((r for r in rows if r.activity == CREATE), rows[0])
@@ -123,9 +127,11 @@ def _case(part, case_id, case, group, stats):
     part['orders'].append(order)
     stats['orders'] += 1
     gr_required = bool(case.get('goods_receipt_required', True))
-    invoices, receipts, cleared = [], [], set()
+    invoices, receipts, cleared, offsets = [], [], set(), 0
     for n, r in enumerate(rows):
         day = _day(r.timestamp)
+        if r.activity in OFFSETS:
+            offsets += 1
         if r.activity == DELETE:
             order['status'] = 'cancelled'
         elif r.activity == INVOICE:
@@ -149,6 +155,10 @@ def _case(part, case_id, case, group, stats):
                 stats['clearings_without_invoice'] += 1
                 continue
             target = next((i for i in reversed(issued) if i['id'] not in cleared), issued[-1])
+            if netting and target['id'] in cleared and offsets:
+                offsets -= 1
+                stats['netting_clearings'] += 1
+                continue
             if target['id'] in cleared:
                 stats['repeat_clearings'] += 1
             cleared.add(target['id'])
@@ -179,14 +189,14 @@ def load(data=DATA, company=None, start=None, end=None):
     return cases, events
 
 
-def run(cases, events, *, max_invoices=60000, examples=3, max_ledgers=None):
+def run(cases, events, *, max_invoices=60000, examples=3, max_ledgers=None, netting=False):
     """Scan each ledger chunk; unlabelled report with alert rates and examples."""
     from .detect import TYPES, Matcher, scan
     from .legal_supplement import SupplementedCorpus
     from .service import parse_ledger
     matcher, corpus = Matcher(), SupplementedCorpus()
     rows, stats = [], {}
-    for n, (ledger, stats) in enumerate(convert(cases, events, max_invoices=max_invoices)):
+    for n, (ledger, stats) in enumerate(convert(cases, events, max_invoices=max_invoices, netting=netting)):
         if max_ledgers is not None and n >= max_ledgers:
             break
         parse_ledger(json.dumps(ledger).encode())  # the same validation an upload gets
@@ -201,7 +211,7 @@ def run(cases, events, *, max_invoices=60000, examples=3, max_ledgers=None):
                      'examples': [{k: a[k] for k in ('id', 'type', 'date', 'supplier_id', 'risk_amount', 'currency',
                                                      'invoices', 'orders', 'payment')}
                                   for t in TYPES for a in [x for x in result['alerts'] if x['type'] == t][:examples]]})
-    return {'version': 'erp_audit_bpi_v1', 'dataset': 'BPI Challenge 2019 (4TU.ResearchData, CC BY 4.0)',
+    return {'version': 'erp_audit_bpi_v2' if netting else 'erp_audit_bpi_v1', 'netting': netting, 'dataset': 'BPI Challenge 2019 (4TU.ResearchData, CC BY 4.0)',
             'labelled': False, 'precision_claim': False, 'assumptions': ASSUMPTIONS, 'conversion': stats,
             'note': 'Etiket yok: isabet/yakalama ölçülmez. Fatura numarası olmadığı için mükerrer eşleştirici çalışmaz; '
                     'kural adayları motorla teyit edilir; yabancı veri olduğundan Türk mevzuatı paketi kurulmaz.',
@@ -216,12 +226,13 @@ if __name__ == '__main__':
     parser.add_argument('--end')
     parser.add_argument('--max-invoices', type=int, default=60000)
     parser.add_argument('--max-ledgers', type=int)
+    parser.add_argument('--netting', action='store_true', help='mapping v2: SAP offsets are not payments')
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     report = run(*load(args.data, args.company, args.start, args.end), max_invoices=args.max_invoices,
-                 max_ledgers=args.max_ledgers)
+                 max_ledgers=args.max_ledgers, netting=args.netting)
     print(json.dumps({k: v for k, v in report.items() if k != 'ledgers'}, ensure_ascii=False, indent=1))
     for row in report['ledgers']:
         print(json.dumps({k: v for k, v in row.items() if k != 'examples'}, ensure_ascii=False))
     if args.write:
-        OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        (OUT.with_name('bpi2019_unlabelled_v2.json') if args.netting else OUT).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

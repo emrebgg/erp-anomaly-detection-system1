@@ -1,6 +1,6 @@
 """Draw a fixed random sample of real BPI 2019 alerts and dump each alert with its case event trace for manual review.
 
-    python -m research_tools.bpi2019_alert_sample [--n 100] [--seed 961]
+    python -m research_tools.bpi2019_alert_sample [--n 100] [--seed 961] [--netting --out FILE]
 Writes docs/benchmarks/erp_audit_v1/bpi2019_alert_sample.json (alert + trace); review labels live in a separate file.
 """
 import argparse
@@ -24,11 +24,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--n', type=int, default=100)
     ap.add_argument('--seed', type=int, default=961)
+    ap.add_argument('--netting', action='store_true', help='importer mapping v2')
+    ap.add_argument('--out', default=str(OUT))
     args = ap.parse_args()
     cases, events = ingest_bpi.load()
     matcher, corpus = Matcher(), SupplementedCorpus()
     alerts = []
-    for n, (ledger, _) in enumerate(ingest_bpi.convert(cases, events)):
+    for n, (ledger, _) in enumerate(ingest_bpi.convert(cases, events, netting=args.netting)):
         for a in scan(ledger, matcher, corpus)['alerts']:
             alerts.append({'ledger': n + 1, **{k: a[k] for k in ('id', 'type', 'date', 'supplier_id', 'risk_amount',
                                                                   'invoices', 'orders', 'payment')}})
@@ -45,7 +47,7 @@ def main():
         rows.append({**a, 'case_id': cid, 'item_type': c.get('item_type'), 'item_category': c.get('item_category'),
                      'goods_receipt_required': c.get('goods_receipt_required'),
                      'gr_based_invoice': c.get('gr_based_invoice'), 'document_type': c.get('document_type'), 'trace': trace})
-    OUT.write_text(json.dumps({'population_alerts': len(alerts), 'seed': args.seed, 'sample': rows},
+    Path(args.out).write_text(json.dumps({'population_alerts': len(alerts), 'seed': args.seed, 'netting': args.netting, 'sample': rows},
                               ensure_ascii=False, indent=1, default=str), encoding='utf-8')
     print(len(alerts), 'alerts; sampled', len(rows))
 

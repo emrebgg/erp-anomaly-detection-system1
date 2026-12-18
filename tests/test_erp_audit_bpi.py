@@ -69,3 +69,27 @@ def test_chunks_respect_every_upload_row_limit(monkeypatch):
     assert len(chunks) == 2 and all(len(c[0]['receipts']) <= 2 for c in chunks)
     for ledger, _ in chunks:
         parse_ledger(json.dumps(ledger).encode())
+
+
+def netting_frames():
+    cases, events = frames()
+    cases = pd.concat([cases, pd.DataFrame([{'case_id': 'N_1', 'purchase_document': 'PO4', 'company': 'C1',
+                                             'vendor': 'V4', 'goods_receipt_required': True}])])
+    steps = [('Create Purchase Order Item', '2018-04-01', 90.0), ('Record Goods Receipt', '2018-04-02', 90.0),
+             ('Record Invoice Receipt', '2018-04-03', 90.0), ('Cancel Invoice Receipt', '2018-04-04', 90.0),
+             ('Record Invoice Receipt', '2018-04-05', 90.0), ('Clear Invoice', '2018-04-20', 90.0),
+             ('Clear Invoice', '2018-04-20', 90.0)]
+    rows = [{'event_id': f'N_1:{n}', 'case_id': 'N_1', 'activity': a, 'timestamp': pd.Timestamp(d, tz='UTC'),
+             'cumulative_net': v, 'source_order': n} for n, (a, d, v) in enumerate(steps)]
+    return cases, pd.concat([events, pd.DataFrame(rows)], ignore_index=True)
+
+
+def test_netting_v2_counts_sap_offsets_not_as_payments():
+    # SAP clears a cancelled invoice against its reversal; v1 counted that clearing as a second payment.
+    (v1, s1), = list(ingest_bpi.convert(*netting_frames()))
+    (v2, s2), = list(ingest_bpi.convert(*netting_frames(), netting=True))
+    paid = lambda ledger: [p for p in ledger['payments'] if p['invoice_id'].startswith('I:N_1')]
+    assert len(paid(v1)) == 2 and len(paid(v2)) == 1 and s2['netting_clearings'] == 1
+    # A repeat clearing with no cancellation, debit memo or subsequent invoice stays a second payment (A_2).
+    assert len([p for p in v2['payments'] if p['invoice_id'].startswith('I:A_2')]) == 2
+    parse_ledger(json.dumps(v2).encode())
