@@ -1,8 +1,10 @@
 """Known anomalies injected into the real BPI 2019 SAP log (pre-registered: docs/benchmarks/bpi_injection_v1/protocol.md).
 
-The background stays real (importer mapping v2, ``netting=True``); only the injected payments are labelled.
+The background stays real (importer mapping v2 or v3); only the injected payments are labelled.
+Mapping 2 (seeds 971-976) writes result_v1.json under protocol.md; mapping 3 (seeds 981-986) writes result_v3.json
+under protocol_v3.md.
 
-    python -m research_tools.bpi_injection [--per-type 50] [--seed 971] [--max-ledgers N] [--write]
+    python -m research_tools.bpi_injection [--mapping 2] [--per-type 50] [--seed 971] [--max-ledgers N] [--write]
 """
 import argparse
 from collections import defaultdict
@@ -92,11 +94,12 @@ def inject(ledger, base_alerts, rng, per_type):
     return out, counts
 
 
-def run(per_type=50, seed=971, max_ledgers=None):
+def run(per_type=50, seed=971, max_ledgers=None, mapping=2):
     cases, events = ingest_bpi.load()
     matcher, corpus = Matcher(), SupplementedCorpus()
     rows = []
-    for n, (ledger, _) in enumerate(ingest_bpi.convert(cases, events, netting=True)):
+    conversion = {}
+    for n, (ledger, conversion) in enumerate(ingest_bpi.convert(cases, events, mapping=mapping)):
         if max_ledgers is not None and n >= max_ledgers:
             break
         started = time.time()
@@ -131,21 +134,24 @@ def run(per_type=50, seed=971, max_ledgers=None):
                     'natural_alerts_unlabelled': nat,
                     'precision_injection': round(tp / max(1, tp + new), 4), 'precision_injection_ci95': wilson(tp, tp + new),
                     'new_false_alerts': new}
-    return {'version': 'bpi_injection_v1', 'protocol_sha256': sha(DOCS / 'protocol.md'),
+    protocol = 'protocol.md' if mapping == 2 else f'protocol_v{mapping}.md'
+    return {'version': f'bpi_injection_mapping_v{mapping}', 'protocol': protocol, 'protocol_sha256': sha(DOCS / protocol),
+            'conversion': conversion,
             'code_sha256': {p: sha(ROOT / p) for p in CODE},
             'data_sha256': {p: sha(ingest_bpi.DATA / p) for p in ('cases.parquet', 'events.parquet')},
-            'dataset': 'BPI Challenge 2019 (4TU.ResearchData, CC BY 4.0), importer mapping v2 (netting)',
+            'dataset': f'BPI Challenge 2019 (4TU.ResearchData, CC BY 4.0), importer mapping v{mapping}',
             'per_type': per_type, 'seed_first': seed, 'total': total, 'ledgers': rows}
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
+    ap.add_argument('--mapping', type=int, choices=(2, 3), default=2)
     ap.add_argument('--per-type', type=int, default=50)
     ap.add_argument('--seed', type=int, default=971)
     ap.add_argument('--max-ledgers', type=int)
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
-    report = run(args.per_type, args.seed, args.max_ledgers)
+    report = run(args.per_type, args.seed, args.max_ledgers, args.mapping)
     print(json.dumps(report['total'], indent=1))
     if args.write:
-        (DOCS / 'result_v1.json').write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        (DOCS / ('result_v1.json' if args.mapping == 2 else f'result_v{args.mapping}.json')).write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

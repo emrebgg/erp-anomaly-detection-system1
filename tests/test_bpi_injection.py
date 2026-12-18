@@ -8,7 +8,7 @@ from tests.test_erp_audit_bpi import frames
 
 
 def test_inject_labels_are_found_and_natural_alerts_untouched():
-    (ledger, _), = list(ingest_bpi.convert(*frames(), netting=True))
+    (ledger, _), = list(ingest_bpi.convert(*frames(), mapping=2))
     base = scan(ledger, Matcher())
     out, counts = inject(ledger, base['alerts'], random.Random(1), 5)
     natural = {r for a in base['alerts'] for r in a['invoices']}

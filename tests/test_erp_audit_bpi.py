@@ -87,9 +87,46 @@ def netting_frames():
 def test_netting_v2_counts_sap_offsets_not_as_payments():
     # SAP clears a cancelled invoice against its reversal; v1 counted that clearing as a second payment.
     (v1, s1), = list(ingest_bpi.convert(*netting_frames()))
-    (v2, s2), = list(ingest_bpi.convert(*netting_frames(), netting=True))
+    (v2, s2), = list(ingest_bpi.convert(*netting_frames(), mapping=2))
     paid = lambda ledger: [p for p in ledger['payments'] if p['invoice_id'].startswith('I:N_1')]
     assert len(paid(v1)) == 2 and len(paid(v2)) == 1 and s2['netting_clearings'] == 1
     # A repeat clearing with no cancellation, debit memo or subsequent invoice stays a second payment (A_2).
     assert len([p for p in v2['payments'] if p['invoice_id'].startswith('I:A_2')]) == 2
     parse_ledger(json.dumps(v2).encode())
+
+
+def v3_frames():
+    cases, events = netting_frames()
+    cases = pd.concat([cases, pd.DataFrame([
+        {'case_id': 'R_1', 'purchase_document': 'PO5', 'company': 'C1', 'vendor': 'V5', 'goods_receipt_required': True},
+        {'case_id': 'G_1', 'purchase_document': 'PO6', 'company': 'C1', 'vendor': 'V6', 'goods_receipt_required': True}])])
+    traces = {
+        # deleted, then reactivated: the order is live again
+        'R_1': [('Create Purchase Order Item', '2018-05-01', 40.0), ('Delete Purchase Order Item', '2018-05-01', 40.0),
+                ('Reactivate Purchase Order Item', '2018-05-01', 40.0), ('Record Invoice Receipt', '2018-05-02', 40.0),
+                ('Record Goods Receipt', '2018-05-03', 40.0), ('Clear Invoice', '2018-05-10', 40.0)],
+        # two vendor invoices, one recorded receipt, two clearings: the log lacks the second invoice's receipt
+        'G_1': [('Create Purchase Order Item', '2018-06-01', 30.0), ('Vendor creates invoice', '2018-06-02', 30.0),
+                ('Record Goods Receipt', '2018-06-03', 30.0), ('Record Invoice Receipt', '2018-06-04', 30.0),
+                ('Clear Invoice', '2018-06-10', 30.0), ('Vendor creates invoice', '2018-06-12', 30.0),
+                ('Clear Invoice', '2018-06-20', 30.0)],
+    }
+    rows = [{'event_id': f'{c}:{n}', 'case_id': c, 'activity': a, 'timestamp': pd.Timestamp(d, tz='UTC'),
+             'cumulative_net': v, 'source_order': n} for c, steps in traces.items() for n, (a, d, v) in enumerate(steps)]
+    return cases, pd.concat([events, pd.DataFrame(rows)], ignore_index=True)
+
+
+def test_mapping_v3_reactivation_and_unrecorded_vendor_invoice():
+    (v2, _), = list(ingest_bpi.convert(*v3_frames(), mapping=2))
+    (v3, s3), = list(ingest_bpi.convert(*v3_frames(), mapping=3))
+    status = lambda ledger: next(o for o in ledger['orders'] if o['id'] == 'O:R_1')['status']
+    assert status(v2) == 'cancelled' and status(v3) == 'active'
+    g = lambda ledger, t: [r for r in ledger[t] if r['id'].startswith(f"{'I' if t == 'invoices' else 'P'}:G_1")]
+    assert len(g(v2, 'invoices')) == 1 and len(g(v2, 'payments')) == 2  # v2: second clearing = overpayment
+    assert len(g(v3, 'invoices')) == 2 and len(g(v3, 'payments')) == 2
+    assert {p['invoice_id'] for p in g(v3, 'payments')} == {i['id'] for i in g(v3, 'invoices')}
+    assert next(i for i in g(v3, 'invoices') if i['id'].endswith(':u'))['date'] == '2018-06-12'
+    assert s3['unrecorded_invoice_clearings'] == 1 and s3['netting_clearings'] == 1
+    # A_2 (cleared twice, one recorded invoice, no vendor invoice event) stays a second payment.
+    assert len([p for p in v3['payments'] if p['invoice_id'].startswith('I:A_2')]) == 2
+    parse_ledger(json.dumps(v3).encode())
