@@ -1,0 +1,285 @@
+{
+ "version": "cross_year_eval_v1",
+ "protocol": "cross_year_v1/protocol.md",
+ "protocol_sha256": "2e7154722cc17b4071d6c42267b5dfcc964108ffd5d2c07c8f3441f018471454",
+ "dataset": "College Station (TX) Open Checkbook, y2v6-fvti, checks FY2024-2026, mapping C1 (invoice_number is an internal record number; licence unstated)",
+ "code_sha256": {
+  "erp_audit/detect.py": "9280c2e53368af97066fa3eb6ad2a14ea63327c10de0d9c72ed1a9bde759d6bd",
+  "erp_audit/duplicates.py": "299e22151fb9d15df30f0ff9f176f5c4a48e3accd56345886b7e14cf200cf70b",
+  "research_tools/matcher_v3_eval.py": "dbfb40c4b639b2639d3a66dbc95bda38fb74015caf7409138b28d78ad9937e1e",
+  "research_tools/cross_year_eval.py": "4ac8f32d6be5091a00faf2b02ea3737647a986e0426a97b98f10343ace4b3b3a"
+ },
+ "injection": "December issued invoices untouched by either base scan; copy with same number and amount on start + randint(max(5, days to 1 Jan), 40), capped at the audit date; 55% get a completed payment",
+ "data_sha256": [
+  "1042e0291858910f4903551d60b627017dd76b6ac9f2b4bdf0fd4489df335cd8 *checks_0.csv",
+  "303b9f097e1f2a68af35c85ec73a320307e33b5b6d69385b48083f47330cffdc *checks_60000.csv",
+  ""
+ ],
+ "total": {
+  "new": {
+   "injected": 90,
+   "found": 90,
+   "recall": 1.0,
+   "recall_ci95": [
+    0.9591,
+    1.0
+   ],
+   "new_false_alerts": 0
+  },
+  "old": {
+   "injected": 90,
+   "found": 90,
+   "recall": 1.0,
+   "recall_ci95": [
+    0.9591,
+    1.0
+   ],
+   "new_false_alerts": 0
+  }
+ },
+ "chunks": [
+  {
+   "chunk": "2024",
+   "seed": 1311,
+   "invoices": 15975,
+   "injected": 30,
+   "new": {
+    "found": 30,
+    "new_false": 0,
+    "found_by_method": {
+     "exact_number_cross_year": 30
+    }
+   },
+   "old": {
+    "found": 30,
+    "new_false": 0,
+    "found_by_method": {
+     "near_duplicate_model": 30
+    }
+   },
+   "natural_cross_year_new": 4,
+   "natural_duplicates": {
+    "new": 63,
+    "old": 63
+   },
+   "seconds": 35.8
+  },
+  {
+   "chunk": "2025",
+   "seed": 1312,
+   "invoices": 18261,
+   "injected": 30,
+   "new": {
+    "found": 30,
+    "new_false": 0,
+    "found_by_method": {
+     "exact_number_cross_year": 30
+    }
+   },
+   "old": {
+    "found": 30,
+    "new_false": 0,
+    "found_by_method": {
+     "near_duplicate_model": 30
+    }
+   },
+   "natural_cross_year_new": 2,
+   "natural_duplicates": {
+    "new": 91,
+    "old": 91
+   },
+   "seconds": 75.3
+  },
+  {
+   "chunk": "2026",
+   "seed": 1313,
+   "invoices": 18678,
+   "injected": 30,
+   "new": {
+    "found": 30,
+    "new_false": 0,
+    "found_by_method": {
+     "exact_number_cross_year": 30
+    }
+   },
+   "old": {
+    "found": 30,
+    "new_false": 0,
+    "found_by_method": {
+     "near_duplicate_model": 30
+    }
+   },
+   "natural_cross_year_new": 0,
+   "natural_duplicates": {
+    "new": 62,
+    "old": 62
+   },
+   "seconds": 69.5
+  }
+ ],
+ "natural_cross_year": {
+  "n": 6,
+  "categories": {
+   "mukerrer_odeme_adayi": 6
+  },
+  "reviewer": "Claude (fulton_v1 yazılı ölçütü); insan denetçi değil",
+  "rows": [
+   {
+    "chunk": "2024",
+    "category": "mukerrer_odeme_adayi",
+    "numbers": [
+     "309899",
+     "309899"
+    ],
+    "amounts": [
+     1064.47,
+     1064.47
+    ],
+    "dates": [
+     "2023-11-30",
+     "2024-01-18"
+    ],
+    "supplier": "4972",
+    "payments": [
+     [
+      "completed"
+     ],
+     [
+      "completed"
+     ]
+    ],
+    "engine": "rule"
+   },
+   {
+    "chunk": "2024",
+    "category": "mukerrer_odeme_adayi",
+    "numbers": [
+     "309754",
+     "309754"
+    ],
+    "amounts": [
+     487.5,
+     487.5
+    ],
+    "dates": [
+     "2023-11-30",
+     "2024-01-18"
+    ],
+    "supplier": "4972",
+    "payments": [
+     [
+      "completed"
+     ],
+     [
+      "completed"
+     ]
+    ],
+    "engine": "rule"
+   },
+   {
+    "chunk": "2024",
+    "category": "mukerrer_odeme_adayi",
+    "numbers": [
+     "312456",
+     "312456"
+    ],
+    "amounts": [
+     368.0,
+     368.0
+    ],
+    "dates": [
+     "2023-12-21",
+     "2024-02-08"
+    ],
+    "supplier": "222",
+    "payments": [
+     [
+      "completed"
+     ],
+     [
+      "completed"
+     ]
+    ],
+    "engine": "rule"
+   },
+   {
+    "chunk": "2024",
+    "category": "mukerrer_odeme_adayi",
+    "numbers": [
+     "312727",
+     "312727"
+    ],
+    "amounts": [
+     93.83,
+     93.83
+    ],
+    "dates": [
+     "2023-12-21",
+     "2024-02-08"
+    ],
+    "supplier": "777",
+    "payments": [
+     [
+      "completed"
+     ],
+     [
+      "completed"
+     ]
+    ],
+    "engine": "rule"
+   },
+   {
+    "chunk": "2025",
+    "category": "mukerrer_odeme_adayi",
+    "numbers": [
+     "348030",
+     "348030"
+    ],
+    "amounts": [
+     2400.0,
+     2400.0
+    ],
+    "dates": [
+     "2024-12-19",
+     "2025-01-09"
+    ],
+    "supplier": "3608",
+    "payments": [
+     [
+      "completed"
+     ],
+     [
+      "completed"
+     ]
+    ],
+    "engine": "rule"
+   },
+   {
+    "chunk": "2025",
+    "category": "mukerrer_odeme_adayi",
+    "numbers": [
+     "345662",
+     "345662"
+    ],
+    "amounts": [
+     348.93,
+     348.93
+    ],
+    "dates": [
+     "2024-11-26",
+     "2025-01-02"
+    ],
+    "supplier": "6200",
+    "payments": [
+     [
+      "completed"
+     ],
+     [
+      "completed"
+     ]
+    ],
+    "engine": "rule"
+   }
+  ]
+ }
+}

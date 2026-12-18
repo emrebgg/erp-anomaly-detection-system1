@@ -1329,7 +1329,8 @@ function MatcherV3Card({ runs }: { runs: MatcherV3Run[] }) {
           değil) ve sıkı numaralı toplu seride rakam yer değiştirmesi sayılmaz. Uyarılar daha isabetli oldu ama ön kayıtlı ölçütlerin çoğu
           tutmadı: sentetik kör testte mükerrer yakalama %74,3 (v2 de bu tohumlarda aynı), College Station'da %78,3 (ölçüt %80),
           Montgomery okumasında olası mükerrer %35 (ölçüt %50). Bu yüzden uygulama v2 ile çalışmaya devam ediyor. College Station'da kalan
-          6 uyarının 6'sı aynı iç numaranın aynı tutarla haftalar arayla iki ayrı çekle ödenmesi. Okumayı yazılı ölçütle Claude yaptı, insan
+          6 uyarının 6'sı aynı iç numaranın aynı tutarla, yıl sonunu aşarak iki ayrı çekle ödenmesi; birebir numara kuralı artık bunları
+          yıl sınırına takılmadan "ERP kuralı adayı" olarak gösteriyor (ön kayıt cross_year_v1: yıl sonu enjeksiyonunda 90/90, yeni yanlış 0). Okumayı yazılı ölçütle Claude yaptı, insan
           denetçi değil.
         </p>
       </div>

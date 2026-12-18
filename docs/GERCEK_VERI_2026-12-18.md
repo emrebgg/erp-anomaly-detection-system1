@@ -287,3 +287,26 @@ numara serisinde yer değiştirme türünden (22 → 12 / 27).
 uyarıları belirgin biçimde daha isabetli (gerçek okumada %8–22 → %35–64) ama yakalamadan 1–5 puan veriyor; hangisinin
 seçileceği denetçinin iş yüküne göre bir tercihtir. Bu turda tohumlar kullanıldı: sentetik 1101–1106, College Station
 1201–1203 + örnek 971, Fulton 1111–1118 + örnek 969, Montgomery örnek 970.
+
+## 9. Birebir numara kuralı: yıl sınırı düzeltmesi
+
+Ön kayıt `docs/benchmarks/cross_year_v1/protocol.md` (commit `dcb4e2b`), kod dondurma `9f2c9a0`. Değiştirilmeyen
+mevzuat motoru tekrar faturayı taraf + numara + **yıl** üzerinden gruplar (sıra numarası her yıl yeniden başlar);
+ERP katmanı da bunu izliyordu. Yeni kural: aynı tedarikçi, birebir aynı numara, **aynı tutar** ve yıl sonunu aşan
+(≤ 60 gün) iki kayıt, model puanından bağımsız uyarı olur (`exact_number_cross_year`, `origin: rule_candidate`,
+kendi bağlantı metni ve "sıra numarası yeni yılda yeniden başlamış olabilir" alternatif açıklaması). Model yolundan
+gelen birebir aynı numaralı çiftlerin metni de artık "numaralar birebir aynı değil" demiyor.
+
+| Ölçüm | Ölçüt | Eski kural | **Yeni kural** | Sonuç |
+|---|---|---|---|---|
+| A. Sentetik kör 1301–1306: diğer altı tür | aynı kalmalı | — | aynı | tuttu |
+| A. Mükerrer isabet / FP artışı | ≥ %95 / ≤ 2 | %100 (110/0/42) | %100 (110/0/42), artış 0 | tuttu |
+| B. College Station, yıl sonu enjeksiyonu (tohum 1311–1313, 90) | ≥ %95, yeni yanlış ≤ 3 | 90/90 (model yolu) | **90/90** (kural yolu), yanlış 0 | tuttu |
+| C. College Station doğal yıl sonu uyarıları | betimleyici | 6 (model adayı, yanlış metin) | 6 (ERP kuralı adayı) | — |
+
+**Dürüst yorum.** Ölçütler tuttu ama düzeltme **yakalamayı artırmadı**: aynı numara + aynı tutar modelin de çok
+güvendiği bir çift olduğundan eski sistem bunları model yolundan zaten buluyordu (sentetik üreteç ise yıl sonunu aşan
+aynı numara hiç üretmiyor; A'da hiçbir şey değişmedi). Kazanç doğruluk ve açıklanabilirlik: bu uyarılar artık modele
+bağlı değil, kuralla ve olguyla tutarlı metinle çıkıyor. C'deki 6 gerçek uyarının hepsinde iki kayıt da ödenmiş
+(College Station iç kayıt numaraları; çek iptali bilgisi kaynakta yok, kesin mükerrer ödeme denemez). A'da mükerrer
+yakalama %72,4: v2 numara kapısının sentetik bedeli (§8), bu düzeltmeyle ilgisiz.
