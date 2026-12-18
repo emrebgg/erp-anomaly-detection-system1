@@ -137,6 +137,7 @@ function methodText(a: Pick<AuditAlert, 'method' | 'probability'>) {
   if (a.method === 'near_duplicate_model')
     return `Model · ${a.probability !== null && a.probability > 0.999 ? '%99,9 üstü' : p(a.probability)}`
   if (a.method === 'exact_number') return 'Birebir numara'
+  if (a.method === 'exact_number_cross_year') return 'Birebir numara · yıl sonu'
   return 'Kural'
 }
 
@@ -238,7 +239,7 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
         <Stat
           label="Uyarı"
           value={int.format(alerts.length)}
-          hint={by ? `${int.format(by.engine)} kural motoru teyitli · ${int.format(by.model)} model adayı` : undefined}
+          hint={by ? `${int.format(by.engine)} kural motoru teyitli · ${int.format(by.model)} model adayı${by.rule ? ` · ${int.format(by.rule)} ERP kuralı adayı` : ''}` : undefined}
         />
         <Stat
           label="Risk altındaki tutar"
@@ -989,7 +990,11 @@ function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolea
           </Badge>
           <Badge tone="neutral">{methodText(d.alert)}</Badge>
           <Badge tone={d.finding.origin === 'engine' ? 'good' : 'info'}>
-            {d.finding.origin === 'engine' ? 'Kural motoru teyit etti' : 'Model adayı · motorda karşılığı yok'}
+            {d.finding.origin === 'engine'
+              ? 'Kural motoru teyit etti'
+              : d.finding.origin === 'rule_candidate'
+                ? 'ERP kuralı adayı · motor yıl bazlı bakar'
+                : 'Model adayı · motorda karşılığı yok'}
           </Badge>
           <Badge tone="info">Hukuki hüküm verilmedi</Badge>
         </div>

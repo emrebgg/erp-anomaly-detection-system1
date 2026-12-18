@@ -105,6 +105,7 @@ def run(source, dev=False):
     on, off, corpus = Matcher(), Matcher(), SupplementedCorpus()
     off.gate = False
     on.gate = 2  # v2 results, pinned
+    on.cross_year = off.cross_year = False  # results predate the cross-year rule
     seed = 98 if dev else cfg['seed']
     rows, pool_on, pool_off, n, stats = [], [], [], 0, {}
     for label, ledger, stats in (convert_monthly(df) if source == 'montgomery' else convert(df)):

@@ -34,6 +34,7 @@ def matcher_v1():
     """Published v1-v5 results predate the matcher v2 gate; they are reproduced with it off."""
     m = Matcher()
     m.gate = False
+    m.cross_year = False
     return m
 
 
@@ -534,6 +535,7 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
 def test_v6_blind_run_is_the_gated_matcher_and_reproduces():
     matcher = Matcher()
     matcher.gate = 2
+    matcher.cross_year = False
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v6.json').read_text(encoding='utf-8'))
     assert report['seeds'] == list(benchmark.FRESH_V6) and matcher.gate
     assert report['protocol'] == '../matcher_v2/protocol.md'
@@ -545,6 +547,7 @@ def test_v7_blind_run_is_the_v3_matcher_and_reproduces(matcher):
     assert matcher.gate == 2  # v3 missed its criteria; the default stays v2
     matcher = Matcher()
     matcher.gate = 3
+    matcher.cross_year = False
     report = json.loads((benchmark.REPORT / 'fresh_blind_test_v7.json').read_text(encoding='utf-8'))
     assert report['seeds'] == list(benchmark.FRESH_V7)
     assert report['protocol'] == '../matcher_v3/protocol.md'
