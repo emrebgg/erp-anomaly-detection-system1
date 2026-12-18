@@ -1,0 +1,455 @@
+{
+ "protocol": "docs/benchmarks/prozorro_dasu_v1/protocol.md (+Amendment 1)",
+ "rows_sha256": "7cb00f4fa8db4e048f533e7e774e1efe70ba73881d4fc4637a68df7e2dc9d978",
+ "rows_downloaded": 21491,
+ "dropped": {
+  "no_conclusion": 0,
+  "no_tender": 0
+ },
+ "used": 21491,
+ "split_sizes": {
+  "train": 10494,
+  "val": 3034,
+  "test": 7963
+ },
+ "split_positive_rate": {
+  "y1": {
+   "train": 0.05431675242995998,
+   "val": 0.007251153592617007,
+   "test": 0.0038930051488132614
+  },
+  "y2": {
+   "train": 0.8036020583190394,
+   "val": 0.6430454845088991,
+   "test": 0.6199924651513249
+  }
+ },
+ "results": {
+  "y1": {
+   "R1_rule": {
+    "cut_uah": 44574,
+    "trainval_f1": 0.32407407407407407,
+    "test": {
+     "n": 7963,
+     "positives": 31,
+     "tp": 23,
+     "fp": 925,
+     "fn": 8,
+     "tn": 7007,
+     "precision": 0.024261603375527425,
+     "recall": 0.7419354838709677,
+     "f1": 0.04698672114402451,
+     "ap": 0.016107701303418723,
+     "ci95": {
+      "precision": [
+       0.014957264957264958,
+       0.034482758620689655
+      ],
+      "recall": [
+       0.5833333333333334,
+       0.8918918918918919
+      ],
+      "f1": [
+       0.029354207436399212,
+       0.06618407445708377
+      ],
+      "ap": [
+       0.009083898833893088,
+       0.02451185802475894
+      ]
+     },
+     "by_method": {
+      "aboveThreshold": {
+       "n": 6708,
+       "tp": 0,
+       "fp": 0,
+       "fn": 1,
+       "tn": 6707,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "reporting": {
+       "n": 930,
+       "tp": 20,
+       "fp": 908,
+       "fn": 0,
+       "tn": 2,
+       "precision": 0.021551724137931036,
+       "recall": 1,
+       "f1": 0.042194092827004225
+      },
+      "belowThreshold": {
+       "n": 297,
+       "tp": 0,
+       "fp": 0,
+       "fn": 7,
+       "tn": 290,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "negotiation": {
+       "n": 16,
+       "tp": 3,
+       "fp": 13,
+       "fn": 0,
+       "tn": 0,
+       "precision": 0.1875,
+       "recall": 1,
+       "f1": 0.3157894736842105
+      },
+      "aboveThresholdEU": {
+       "n": 4,
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "tn": 4,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "negotiation.quick": {
+       "n": 4,
+       "tp": 0,
+       "fp": 4,
+       "fn": 0,
+       "tn": 0,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "aboveThresholdUA": {
+       "n": 4,
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "tn": 4,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      }
+     }
+    }
+   },
+   "logreg": {
+    "threshold": 0.22794664105203374,
+    "val_f1": 0.20408163265306123,
+    "val_ap": 0.06850428277481589,
+    "test": {
+     "n": 7963,
+     "positives": 31,
+     "tp": 13,
+     "fp": 201,
+     "fn": 18,
+     "tn": 7731,
+     "precision": 0.06074766355140187,
+     "recall": 0.41935483870967744,
+     "f1": 0.10612244897959183,
+     "ap": 0.060531508067342185,
+     "ci95": {
+      "precision": [
+       0.030973451327433628,
+       0.09268292682926829
+      ],
+      "recall": [
+       0.2413793103448276,
+       0.6
+      ],
+      "f1": [
+       0.05555555555555555,
+       0.15966386554621848
+      ],
+      "ap": [
+       0.024819296861574514,
+       0.13433825797567076
+      ]
+     },
+     "by_method": {
+      "aboveThreshold": {
+       "n": 6708,
+       "tp": 0,
+       "fp": 12,
+       "fn": 1,
+       "tn": 6695,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "reporting": {
+       "n": 930,
+       "tp": 13,
+       "fp": 152,
+       "fn": 7,
+       "tn": 758,
+       "precision": 0.07878787878787878,
+       "recall": 0.65,
+       "f1": 0.14054054054054055
+      },
+      "belowThreshold": {
+       "n": 297,
+       "tp": 0,
+       "fp": 27,
+       "fn": 7,
+       "tn": 263,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "negotiation": {
+       "n": 16,
+       "tp": 0,
+       "fp": 8,
+       "fn": 3,
+       "tn": 5,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "aboveThresholdEU": {
+       "n": 4,
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "tn": 4,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "negotiation.quick": {
+       "n": 4,
+       "tp": 0,
+       "fp": 2,
+       "fn": 0,
+       "tn": 2,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      },
+      "aboveThresholdUA": {
+       "n": 4,
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "tn": 4,
+       "precision": 0,
+       "recall": 0,
+       "f1": 0
+      }
+     }
+    }
+   },
+   "flag_all": {
+    "test": {
+     "precision": 0.0038930051488132614,
+     "recall": 1,
+     "f1": 0.007755816862646985,
+     "positive_rate": 0.0038930051488132614
+    }
+   }
+  },
+  "y2": {
+   "logreg": {
+    "threshold": 0.33161079030604534,
+    "val_f1": 0.7870445344129555,
+    "val_ap": 0.7970531287849797,
+    "test": {
+     "n": 7963,
+     "positives": 4937,
+     "tp": 4812,
+     "fp": 2885,
+     "fn": 125,
+     "tn": 141,
+     "precision": 0.6251786410289724,
+     "recall": 0.9746809803524408,
+     "f1": 0.7617539971505461,
+     "ap": 0.681183989358226,
+     "ci95": {
+      "precision": [
+       0.6145724713242962,
+       0.6347531587859842
+      ],
+      "recall": [
+       0.9702747027470274,
+       0.9787494891704127
+      ],
+      "f1": [
+       0.753435602428891,
+       0.7689155107187893
+      ],
+      "ap": [
+       0.6669382127765361,
+       0.6949717007560938
+      ]
+     },
+     "by_method": {
+      "aboveThreshold": {
+       "n": 6708,
+       "tp": 4208,
+       "fp": 2447,
+       "fn": 28,
+       "tn": 25,
+       "precision": 0.6323065364387679,
+       "recall": 0.9933899905571294,
+       "f1": 0.7727481406666055
+      },
+      "reporting": {
+       "n": 930,
+       "tp": 480,
+       "fp": 300,
+       "fn": 70,
+       "tn": 80,
+       "precision": 0.6153846153846154,
+       "recall": 0.8727272727272727,
+       "f1": 0.7218045112781956
+      },
+      "belowThreshold": {
+       "n": 297,
+       "tp": 106,
+       "fp": 135,
+       "fn": 21,
+       "tn": 35,
+       "precision": 0.43983402489626555,
+       "recall": 0.8346456692913385,
+       "f1": 0.576086956521739
+      },
+      "negotiation": {
+       "n": 16,
+       "tp": 10,
+       "fp": 1,
+       "fn": 4,
+       "tn": 1,
+       "precision": 0.9090909090909091,
+       "recall": 0.7142857142857143,
+       "f1": 0.8
+      },
+      "aboveThresholdEU": {
+       "n": 4,
+       "tp": 3,
+       "fp": 0,
+       "fn": 1,
+       "tn": 0,
+       "precision": 1,
+       "recall": 0.75,
+       "f1": 0.8571428571428571
+      },
+      "negotiation.quick": {
+       "n": 4,
+       "tp": 2,
+       "fp": 2,
+       "fn": 0,
+       "tn": 0,
+       "precision": 0.5,
+       "recall": 1,
+       "f1": 0.6666666666666666
+      },
+      "aboveThresholdUA": {
+       "n": 4,
+       "tp": 3,
+       "fp": 0,
+       "fn": 1,
+       "tn": 0,
+       "precision": 1,
+       "recall": 0.75,
+       "f1": 0.8571428571428571
+      }
+     }
+    }
+   },
+   "flag_all": {
+    "test": {
+     "precision": 0.6199924651513249,
+     "recall": 1,
+     "f1": 0.7654263565891473,
+     "positive_rate": 0.6199924651513249
+    }
+   }
+  }
+ },
+ "run": {
+  "date": "2026-12-17",
+  "where": "user desktop browser pane, page https://audit-api.prozorro.gov.ua",
+  "script": "research_tools/prozorro_dasu_v1.js",
+  "script_sha256": "33ef59b0b83fec2005879e3edcf9862a7c6c5678567eb90e4da8f79349b4ee07",
+  "analysis_commit": "b2d95be",
+  "protocol_commit": "dbc8e7e"
+ },
+ "post_hoc_observations": {
+  "note": "Test koşusundan SONRA bakıldı; ölçümü değiştirmez, v2 önerisinin gerekçesidir.",
+  "status_counts": {
+   "declined": 3942,
+   "addressed": 13864,
+   "completed": 1457,
+   "closed": 2228
+  },
+  "violation_type_counts": {
+   "corruptionDescription": 307,
+   "corruptionBiddingDocuments": 4368,
+   "corruptionPublicDisclosure": 2108,
+   "corruptionProcurementMethodType": 623,
+   "other": 7584,
+   "corruptionAwarded": 4082,
+   "documentsForm": 1498,
+   "corruptionContracting": 497,
+   "corruptionCancelled": 1424,
+   "corruptionChanges": 327,
+   "corruptionFailureDocuments": 530,
+   "corruptionUntimely": 57,
+   "rejectionOfBidsNotByLaw": 116,
+   "corruptionConsideration": 83,
+   "corruptionBidSecurity": 32,
+   "notComplyDecisionACU": 24,
+   "deadlineForThePublicationDocumentation": 13,
+   "useProceduresNotByLaw": 39,
+   "servicesWithoutProcurementProcedure": 18,
+   "contractsWithoutProcurement": 24
+  },
+  "by_monitoring_year": {
+   "2018": {
+    "n": 100,
+    "violation": 71,
+    "T1": 8
+   },
+   "2019": {
+    "n": 2181,
+    "violation": 2032,
+    "T1": 152
+   },
+   "2020": {
+    "n": 2515,
+    "violation": 2233,
+    "T1": 240
+   },
+   "2021": {
+    "n": 2640,
+    "violation": 2105,
+    "T1": 101
+   },
+   "2022": {
+    "n": 3058,
+    "violation": 1992,
+    "T1": 69
+   },
+   "2023": {
+    "n": 3034,
+    "violation": 1951,
+    "T1": 22
+   },
+   "2024": {
+    "n": 2691,
+    "violation": 1611,
+    "T1": 31
+   },
+   "2025": {
+    "n": 2783,
+    "violation": 1785,
+    "T1": 0
+   },
+   "2026": {
+    "n": 2489,
+    "violation": 1541,
+    "T1": 0
+   }
+  }
+ }
+}
