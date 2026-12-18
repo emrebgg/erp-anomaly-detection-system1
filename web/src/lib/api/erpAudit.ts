@@ -230,6 +230,39 @@ export interface RealDuplicateRun {
   sample: { seed: number; n: number; population: number; by_method: Record<string, Record<string, number>>; false_alarm_share: number }
 }
 
+export interface MatcherV2Side {
+  injected: number
+  tp: number
+  recall: number
+  recall_ci95: [number, number] | null
+  new_false_alerts: number
+  precision_injection: number
+  natural_alerts: number
+  natural_model_alerts: number
+  natural_by_relation: Record<string, number>
+  refund_share: number
+}
+
+export interface MatcherV2Run {
+  source: 'fulton' | 'montgomery'
+  dataset: string
+  protocol: string
+  seeds: number[]
+  invoices: number
+  gate_on: MatcherV2Side
+  gate_off: MatcherV2Side
+  model_alert_reduction: number
+  sample: {
+    seed: number
+    n: number
+    categories: Record<string, number>
+    false_alarm_share: number
+    false_alarm_ci95: [number, number] | null
+    model_by_relation: Record<string, number>
+    reviewer: string
+  }
+}
+
 export interface RealDataRun {
   version: string
   dataset: string
@@ -279,6 +312,7 @@ export interface Benchmark {
   real_data_runs?: RealDataRun[]
   /** Duplicate invoices on the real Fulton County payment ledger. */
   real_duplicate_run?: RealDuplicateRun | null
+  matcher_v2_runs?: MatcherV2Run[]
   llm: {
     attempts: number
     accepted: number

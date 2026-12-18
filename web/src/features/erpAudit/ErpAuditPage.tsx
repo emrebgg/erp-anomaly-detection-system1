@@ -18,6 +18,7 @@ import {
   type AuditRun,
   type AuditType,
   type Benchmark,
+  type MatcherV2Run,
   type RealDataRun,
   type RealDuplicateRun,
   type Rates,
@@ -1256,7 +1257,75 @@ function RealDuplicateCard({ r }: { r: RealDuplicateRun }) {
           Yalnız birebir numara kuralı eklenenlerin {p(r.exact_rule_recall)} kadarını bulur. Kaçırılanların bir kısmında (59'un 25'i) numara bir dönem taşıyor
           (ör. 05-2025): bir rakamı değişince başka ayın geçerli faturası oluyor. Defterin kendi uyarılarından {r.sample.n} tanesi okundu
           (tohum {r.sample.seed}, okuyan Claude); öğrenen modelin {model} uyarısının çoğu ardışık veya ilgisiz numaralı, aynı tutarlı tekrarlayan
-          faturalardı. Bu türde gerçek veride yüksek doğruluk iddiası yapılmaz; eşleştiricinin gerçek numaralara göre yeniden ayarlanması gerekiyor.
+          faturalardı. Bu türde gerçek veride yüksek doğruluk iddiası yapılmaz; düzeltme yukarıdaki eşleştirici v2 kartında.
+        </p>
+      </div>
+    </Card>
+  )
+}
+
+const LEDGER_NAME: Record<MatcherV2Run['source'], string> = { fulton: 'Fulton County (GA)', montgomery: 'Montgomery County (MD)' }
+
+function MatcherV2Card({ runs }: { runs: MatcherV2Run[] }) {
+  const passed = runs.every((r) => r.gate_on.recall >= 0.8 && r.gate_on.precision_injection >= 0.95 && r.model_alert_reduction >= 0.8)
+  return (
+    <Card>
+      <CardHeader
+        title="Eşleştirici v2: numara ilişkisi kapısı, iki gerçek ödeme defteri"
+        description="Aynı parçalar kapı kapalı (v1) ve açık (v2) tarandı · ön kayıt matcher_v2/protocol.md"
+        actions={<Badge tone="warning">{passed ? 'Ölçüt tuttu · isabet düşük' : 'Ölçüt tutmadı'}</Badge>}
+      />
+      <div className="overflow-x-auto px-5 py-4">
+        <table className="w-full min-w-[36rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Defter</th>
+              <th className="py-1 pr-3 font-semibold">Eklenen mükerrer yakalama</th>
+              <th className="py-1 pr-3 font-semibold">Eklemeden yanlış uyarı</th>
+              <th className="py-1 pr-3 font-semibold">Defterin kendi model uyarısı</th>
+              <th className="py-1 pr-3 font-semibold">Örnekte yanlış alarm</th>
+            </tr>
+          </thead>
+          <tbody>
+            {runs.map((r) => (
+              <tr key={r.source} className="border-t border-line">
+                <td className="py-1.5 pr-3 text-ink">
+                  {LEDGER_NAME[r.source]}
+                  <div className="text-xs text-muted">
+                    {int.format(r.invoices)} fatura · tohum {r.seeds[0]}–{r.seeds[r.seeds.length - 1]}
+                  </div>
+                </td>
+                <td className="tnum py-1.5 pr-3">
+                  {p(r.gate_off.recall)} → <span className="font-semibold text-ink">{p(r.gate_on.recall)}</span>
+                  <div className="text-xs text-muted">
+                    {int.format(r.gate_on.tp)} / {int.format(r.gate_on.injected)}
+                  </div>
+                </td>
+                <td className="tnum py-1.5 pr-3">
+                  {r.gate_off.new_false_alerts} → <span className="font-semibold text-ink">{r.gate_on.new_false_alerts}</span>
+                </td>
+                <td className="tnum py-1.5 pr-3">
+                  {int.format(r.gate_off.natural_model_alerts)} → <span className="font-semibold text-ink">{int.format(r.gate_on.natural_model_alerts)}</span>
+                  <div className="text-xs text-muted">%{Math.round(r.model_alert_reduction * 100)} az</div>
+                </td>
+                <td className="tnum py-1.5 pr-3">
+                  {p(r.sample.false_alarm_share)}
+                  <div className="text-xs text-muted">
+                    n={r.sample.n}, tohum {r.sample.seed}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs text-muted">
+          v1'in gerçek defterdeki hatası ardışık veya ilgisiz numaralı, aynı tutarlı tekrarlayan faturaları mükerrer saymasıydı. v2'de öğrenen
+          modelin adayı ancak numaralar ilişkiliyse (aynı metin, baştaki sıfır, önek/sonek, iki komşu rakamın yer değiştirmesi) uyarı olur;
+          birebir numara kuralı, model ve eşik değişmedi. Tek rakamı değişmiş numaralar artık model yolundan yakalanmaz: gerçek defterde ardışık
+          seri numarasından ayırt edilemez. Kapı yalnız Fulton bulgusuna göre tasarlandı; Montgomery'den tasarım öncesi yalnız alan adları ve 12 örnek satır görüldü, defter
+          bir kez tarandı. Örneği okuyan Claude, insan denetçi değil. Ön kayıtlı ölçüt cömert: koşu sonrası satır satır okumada kalan model
+          uyarılarının yalnız ~%10–16'sı olası mükerrer (çoğu aynı yıllı farklı kişi adı, ay etiketi farklı aylık fatura veya toplu ödeme
+          serisinde tesadüfi yer değiştirme). Doğru iddia: aşırı uyarı %96 azaldı; mükerrer fatura için gerçek veride yüksek isabet hâlâ yok.
         </p>
       </div>
     </Card>
@@ -1624,6 +1693,7 @@ export default function ErpAuditPage() {
       {(bench.data?.real_data_runs ?? []).map((r, i) => (
         <RealDataCard key={r.version} r={r} latest={i === 0} />
       ))}
+      {!!bench.data?.matcher_v2_runs?.length && <MatcherV2Card runs={bench.data.matcher_v2_runs} />}
       {bench.data?.real_duplicate_run && <RealDuplicateCard r={bench.data.real_duplicate_run} />}
       {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
         <FreshBlindCard key={f.version} f={f} latest={i === 0} />

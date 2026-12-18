@@ -527,8 +527,27 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     from procurement_desktop.app import create_app
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    assert [r['version'] for r in body['fresh_runs']] == ['v5', 'v4', 'v3']
-    assert body['fresh']['seeds'] == list(benchmark.FRESH_V5) and 'research_before_approval' in body['fresh']['per_type']
+    assert [r['version'] for r in body['fresh_runs']] == ['v6 · eşleştirici v2', 'v5', 'v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V6) and 'research_before_approval' in body['fresh']['per_type']
+
+
+def test_v6_blind_run_is_the_gated_matcher_and_reproduces(matcher):
+    report = json.loads((benchmark.REPORT / 'fresh_blind_test_v6.json').read_text(encoding='utf-8'))
+    assert report['seeds'] == list(benchmark.FRESH_V6) and matcher.gate
+    assert report['protocol'] == '../matcher_v2/protocol.md'
+    assert report['code_sha256']['duplicates.py'] == _blob_sha(report['frozen_commit'], 'erp_audit/duplicates.py')
+    _same_on_published_types(benchmark.evaluate(benchmark.FRESH_V6, matcher), report)
+
+
+def test_benchmark_api_reports_matcher_v2_on_two_real_ledgers(tmp_path):
+    from procurement_desktop.app import create_app
+
+    runs = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()['matcher_v2_runs']
+    assert [r['source'] for r in runs] == ['fulton', 'montgomery']
+    for r in runs:
+        assert r['gate_on']['recall'] >= 0.8 and r['model_alert_reduction'] >= 0.8
+        assert r['gate_on']['natural_by_relation'] == {'iliskili': r['gate_on']['natural_model_alerts']}
+    assert runs[1]['seeds'][0] == 1021 and runs[1]['sample']['seed'] == 967
 
 
 def test_triage_backup_round_trip_never_overwrites(tmp_path):

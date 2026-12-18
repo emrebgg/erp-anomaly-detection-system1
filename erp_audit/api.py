@@ -82,6 +82,7 @@ def prompt_comparison(protocol, lint_rule, base, new, rule):
 FRESH_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test.json'
 FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 FRESH_V5_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v5.json'
+FRESH_V6_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v6.json'
 # Real BPI 2019 SAP log, known payments injected into the real background (research_tools.bpi_injection), newest first.
 REAL_RUNS = (('v3 · tekrar', 'bpi_injection_v1/result_v3_replication.json', 'erp_audit_v1/bpi2019_alert_review_v3_964.json'),
              ('v3', 'bpi_injection_v1/result_v3.json', 'erp_audit_v1/bpi2019_alert_review_v3.json'))
@@ -127,6 +128,30 @@ def real_duplicate_run():
         return None
 
 
+MATCHER_V2 = ('fulton', 'montgomery')
+
+
+def matcher_v2_runs():
+    """Matcher v2 gate on vs off on real payment ledgers (research_tools.matcher_v2_eval)."""
+    out = []
+    for source in MATCHER_V2:
+        try:
+            r = json.loads((ROOT / 'docs/benchmarks/matcher_v2' / f'result_{source}.json').read_text(encoding='utf-8'))
+            keep = ('injected', 'tp', 'recall', 'recall_ci95', 'new_false_alerts', 'precision_injection', 'natural_alerts',
+                    'natural_model_alerts', 'natural_by_relation', 'refund_share')
+            s = r['natural_sample']
+            out.append({'source': source, 'dataset': r['dataset'], 'protocol': r['protocol'],
+                        'seeds': [x['seed'] for x in r['chunks']], 'invoices': sum(x['invoices'] for x in r['chunks']),
+                        'gate_on': {k: r['total']['gate_on'][k] for k in keep},
+                        'gate_off': {k: r['total']['gate_off'][k] for k in keep},
+                        'model_alert_reduction': r['total']['model_alert_reduction'],
+                        'sample': {k: s[k] for k in ('seed', 'n', 'categories', 'false_alarm_share', 'false_alarm_ci95',
+                                                     'model_by_relation', 'reviewer')}})
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return out
+
+
 class SampleRun(BaseModel):
     seed: int = 901
 
@@ -156,7 +181,7 @@ def register(app, model_lock, client_factory, storage=None):
             raise HTTPException(503, 'Kilitli test raporu okunamadı.') from None
         # Pre-registered single blind runs, newest first (python -m erp_audit.benchmark fresh / fresh-v4).
         body['fresh_runs'] = []
-        for label, path in (('v5', FRESH_V5_REPORT), ('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
+        for label, path in (('v6 · eşleştirici v2', FRESH_V6_REPORT), ('v5', FRESH_V5_REPORT), ('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
             try:
                 fresh = json.loads(path.read_text(encoding='utf-8'))
                 row = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',
@@ -168,6 +193,7 @@ def register(app, model_lock, client_factory, storage=None):
         body['fresh'] = body['fresh_runs'][0] if body['fresh_runs'] else None
         body['real_data_runs'] = real_data_runs()
         body['real_duplicate_run'] = real_duplicate_run()
+        body['matcher_v2_runs'] = matcher_v2_runs()
         # Optional rationale batches (python -m erp_audit.llm_eval), newest first.
         body['llm_runs'] = []
         for path in (LLM_V4_REPORT, LLM_REPORT):
