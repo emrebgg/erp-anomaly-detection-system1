@@ -1,18 +1,36 @@
 # Gerçek veride ölçüm II · 18 Aralık 2026
 
-**Kısa sonuç (hocaya gösterilecek tablo §1).** Gerçek SAP satın alma logu (BPI Challenge 2019; 251.734 sipariş kalemi,
-1,6 M olay) üzerinde iki ölçüm yapıldı:
+**Kısa sonuç (hocaya gösterilecek tablo §0).** Gerçek SAP satın alma logu (BPI Challenge 2019; 251.734 sipariş kalemi,
+1,6 M olay) üzerinde, her biri koşudan önce kayda alınmış iki eşleme sürümüyle ölçüm yapıldı. Son sürüm (v3):
 
-1. **Gerçek arka plan + bilinen enjeksiyon** (ön kayıtlı, tek koşu, tohum 971–976): 600 enjekte anomalinin **599'u**
-   bulundu; enjeksiyonun doğurduğu **yanlış uyarı 0**.
-2. **Gerçek veride kendiliğinden çıkan uyarılar** (yeni içe aktarma eşlemesi v2): uyarı sayısı **2.393 → 453**
-   (%81 azalma). Rastgele 100 uyarıda kabulden-önce-ödeme uyarılarının **39/39'u** ham logda gerçek bir 3 yollu eşleme
-   sapmasına karşılık geliyor; fazla ödeme uyarılarının ise hiçbiri doğrulanamadı (kaynakta ödeme tutarı yok).
+1. **Gerçek arka plan + bilinen enjeksiyon** (tohum 981–986, tek koşu): 600 enjekte anomalinin **600'ü** bulundu;
+   enjeksiyonun doğurduğu **yanlış uyarı 0**.
+2. **Gerçek veride kendiliğinden çıkan uyarılar:** **2.393 → 453 (v2) → 218 (v3)**. Rastgele 100 uyarıda
+   kabulden-önce-ödeme uyarılarının **85/85'i** ham logda gerçek bir 3 yollu eşleme sapması; kalan 15 fazla ödeme uyarısı
+   belirsiz (logda ödeme tutarı yok).
 
 Bu sonuçlar ödeme tarafı iki türle sınırlıdır. Mükerrer fatura ve 22/d türleri bu veride ölçülemez (fatura numarası ve
 alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık bir veri bulunamadı (§4).
 
-## 1. Ana tablo
+## 0. Hocaya gösterilecek tablo (eşleme v3, ön kayıt `protocol_v3.md`, commit `6b5252a`)
+
+| Tür | Enjekte | Bulunan | Yakalama [%95 GA] | Enjeksiyonun yanlış uyarısı | Gerçek veride kendi uyarısı | Örnekte doğrulanan |
+|---|---:|---:|---|---:|---:|---|
+| Fatura tutarını aşan ödeme | 300 | 300 | %100 [98,7–100] | 0 | 30 | 0/15 doğrulanamaz (belirsiz) |
+| Kabulden önce kesin ödeme | 300 | 300 | %100 [98,7–100] | 0 | 188 | **85/85** gerçek sapma [95,7–100] |
+
+- Gerçek veride kendiliğinden çıkan uyarılar yanlış sayılırsa (katı alt sınır) isabet: fazla ödeme %90,9, kabulden önce
+  ödeme %61,5. Örnek, kabulden önce ödeme uyarılarının yanlış olmadığını gösteriyor (85'in 48'inde ödeme mal girişinden
+  önce, 37'sinde hiç mal girişi yok); yani bu alt sınır gerçek isabeti çok düşük gösteriyor.
+- Ön kayıtlı üç ölçütün üçü de tuttu: yakalama ve enjeksiyon isabeti ≥ %95; belirsiz fazla ödeme 15 ≤ 30; kabulden önce
+  ödemede meşru süreç 0. Sonuç: `docs/benchmarks/bpi_injection_v1/result_v3.json`, örnek `bpi2019_alert_review_v3.json`.
+- **v3'ün bedeli (önceden yazıldı):** 258 denkleştirme, logda kaydı olmayan tedarikçi faturasına bağlandı. Tedarikçi aynı
+  faturayı iki kez gönderip iki kez ödenmişse bu artık uyarı vermez; kaynakta fatura numarası ve ödeme tutarı olmadığından
+  ayırt edilemez. Enjeksiyon ölçümü bu bedeli göremez.
+- Kalan 15 belirsiz fazla ödemenin 11'i aynı desende: tek fatura, tek tedarikçi faturası, iptal/dekont yok, iki denkleştirme.
+  Bunlar denetçinin bakacağı gerçek çift ödeme adaylarıdır; kanıt değildir.
+
+## 1. Eşleme v2 sonucu (ilk ön kayıt; v3'ün gerekçesi)
 
 **Ölçüm A — gerçek SAP defteri arka planında bilinen anomaliler.** Protokol: `docs/benchmarks/bpi_injection_v1/protocol.md`
 (SHA-256 `b1d82cd9…16a8d2`, koşudan önce yazıldı; Ek 1 yalnız geliştirme tohumu 101'i tanımlar). Sonuç:
@@ -32,7 +50,7 @@ alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık 
 - **Kaçırılan 1 kayıt** (`P:4507026116_00020:7`): motor "kanıt yetersiz" deyip çekimser kaldı. Koşudan sonra bakıldı:
   kalem önce silinmiş, sonra yeniden etkinleştirilmiş ("Reactivate Purchase Order Item"); içe aktarıcı yeniden
   etkinleştirmeyi işlemiyor, sipariş iptal sayılıyor, motor da iptal siparişte kabul zinciri kurmuyor. Bu bir
-  **içe aktarıcı hatasıdır**; protokol gereği bu sürümde düzeltilmedi (düzeltme = eşleme v3, yeni tohumlarla, ör. 981–986).
+  **içe aktarıcı hatasıdır**; v2 sürümünde düzeltilmedi; v3 ile düzeltildi (§0).
 
 **Ölçüm B — gerçek veride kendiliğinden çıkan uyarılar** (etiket yok; gözden geçiren Claude, yazılı ölçütle,
 `research_tools/bpi2019_alert_review.py`; **insan denetçi değil**).
@@ -56,25 +74,25 @@ alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık 
 
 ## 2. Hocaya söylenecek doğru cümle
 
-> "Sistem gerçek bir SAP satın alma logunda çalıştı. Bu loga bilinen 600 ödeme anomalisi eklendiğinde 599'unu buldu ve
+> "Sistem gerçek bir SAP satın alma logunda çalıştı. Bu loga bilinen 600 ödeme anomalisi eklendiğinde hepsini buldu ve
 > eklemeden kaynaklanan hiç yanlış uyarı vermedi. Logda kendiliğinden bulduğu kabulden-önce-ödeme uyarılarından örneklenen
-> 39'unun hepsi ham kayıtta gerçek bir kontrol sapması. Fazla ödeme uyarıları bu kaynakta doğrulanamıyor, çünkü logda ödeme
+> 85'inin hepsi ham kayıtta gerçek bir kontrol sapması. Fazla ödeme uyarıları bu kaynakta doğrulanamıyor, çünkü logda ödeme
 > tutarı yok. Mükerrer fatura ve 22/d türlerinin gerçek veride ölçümü için etiketli veri yok; bunlar sentetik kör testle
 > (P %99,3 / R %98,7) ölçüldü."
 
-Söylenmemesi gereken: "gerçek veride %99 doğruluk" (yalnız iki tür, enjeksiyonlu), "fazla ödeme gerçek veride
-doğrulandı", "Türk hastane verisinde ölçüldü".
+Söylenmemesi gereken: "gerçek veride %100 doğruluk" (yalnız iki tür, enjeksiyonlu; örnek sınıflamasını Claude yaptı),
+"fazla ödeme gerçek veride doğrulandı", "Türk hastane verisinde ölçüldü".
 
 ## 3. Yeniden üretim
 
 ```
-python -m research_tools.bpi_injection --write                     # Ölçüm A (~10 dk)
-python -m research_tools.bpi2019_alert_sample --seed 962 --netting --out docs/benchmarks/erp_audit_v1/bpi2019_alert_sample_v2.json
-python -m research_tools.bpi2019_alert_review --sample docs/benchmarks/erp_audit_v1/bpi2019_alert_sample_v2.json --out docs/benchmarks/erp_audit_v1/bpi2019_alert_review_v2.json
+python -m research_tools.bpi_injection --mapping 3 --seed 981 --write   # v3 (~10 dk); v2: --mapping 2 --seed 971
+python -m research_tools.bpi2019_alert_sample --seed 963 --mapping 3 --out docs/benchmarks/erp_audit_v1/bpi2019_alert_sample_v3.json
+python -m research_tools.bpi2019_alert_review --sample docs/benchmarks/erp_audit_v1/bpi2019_alert_sample_v3.json --out docs/benchmarks/erp_audit_v1/bpi2019_alert_review_v3.json
 ```
 
 Veri: `data/bpi2019/normalized` (repo dışında; SHA-256'lar sonuç dosyasında). Testler: `tests/test_erp_audit_bpi.py`,
-`tests/test_bpi_injection.py`.
+`tests/test_bpi_injection.py`. Kullanılan tohumlar: enjeksiyon 971–976, 981–986 (geliştirme 101, 102); örnek 962, 963.
 
 ## 4. Bu turda aranan diğer kaynaklar
 
@@ -84,8 +102,14 @@ Veri: `data/bpi2019/normalized` (repo dışında; SHA-256'lar sonuç dosyasında
   22/d limit ve bölünmüş alım için yetersiz.
 - Önceki tur (Prozorro, SECOP, Opentender, TED): `GERCEK_VERI_2026-12-17.md` §1.
 
-## 5. Sıradaki adım (önerilen)
+## 5. Sıradaki adımlar (önem sırasıyla)
 
-Eşleme v3 (yeni ön kayıt, tohum 981–986): "Reactivate Purchase Order Item" siparişi yeniden etkinleştirir; fatura kaydı
-eksik denkleştirmeler "Vendor creates invoice" sayısına kadar log boşluğu sayılır. Ölçüt: Ölçüm A sonucunun korunması ve
-yeni 100 uyarılık örnekte açıklanamayan fazla ödeme payının düşmesi.
+1. **İnsan denetçi doğrulaması.** Örnek sınıflamasını Claude yaptı. 963 örneğinin 100 uyarısı (olay izleriyle,
+   `bpi2019_alert_sample_v3.json`) bir denetçiye veya hocaya kör olarak sınıflatılır; Claude ile uyum (Cohen kappa)
+   raporlanır. Protokol taslağı: `EXPERT_VALIDATION_PROTOCOL_2026-12-16.md`.
+2. **Türk kurumundan gerçek defter.** Mükerrer fatura ve 22/d türleri için tek yol: bir idareden (ör. hastane) anonim
+   bir yıllık satın alma-ödeme dökümü. Sistem bu biçimi zaten okuyor (JSON/Excel yükleme). Etiket, kurumun kendi
+   iç denetim/Sayıştay bulgularından gelir.
+3. **Arayüzde gösterim.** ERP denetimi ekranına bu tablonun (v3) bir "gerçek veri" kartı eklenir; hoca sunumda
+   sentetik test sonucu ile gerçek veri sonucunu yan yana görür.
+4. Sonraki gerçek veri ölçümü yeni tohumla yapılır (enjeksiyon 991–996, örnek 964).
