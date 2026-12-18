@@ -31,3 +31,14 @@ Yerel model: Ollama `gemma4:12b-it-q4_K_M`. Bu belge yalnız gözlemi yazar; yen
 
 **Sonuç:** uygulamanın uçtan uca akışı çalışıyor. "Gerçek ERP/satın alma verisinde yüksek doğruluk" ve "resmî gerekçeyle uyumlu mevzuat bağı" iddiaları bugün **desteklenmiyor**;
 tek gerçek veri sonucu kart sahtekârlığıdır (ERP değil).
+
+## Düzeltmeler (dal `feat/held-candidates`)
+
+- **Tutulan adaylar listesi:** `service.status` artık `held_items` döndürür (kayıt kimlikleri, tutar, motor durumu, neden). Banka referansı eksik fazla ödeme için neden açıkça yazılır. Ekranda "Tutulan adaylar (N)" açılır listesi. Motor ve `detect.py` değişmedi. Testler: `tests/test_erp_audit_held.py`.
+- **Model bekleme göstergesi:** gerekçe üretilirken geçen süre ve "İlk çağrıda model belleğe yüklenir; bu bir dakikayı bulabilir" notu. Tarayıcıda doğrulandı.
+- **Ek bulgu (uyarı metni eklendi):** kullanıcı defterinde kurum bağlamı varsayılan bırakılırsa (`kapsam: bilinmiyor`, kapsam belgesi boş) hiçbir uyarıya mevzuat hükmü bağlanmaz ve model çağrılmaz.
+  Bu tasarım gereğidir (`procurement_legal/sources.py`: belge referansı eksik), ama ekran nedenini söylemiyordu. Artık "kamu ihale, bütçe ve mal kabul kapsamı Kapsamda olmalı; Kapsam belgesi ve Mal kabul dayanağı dolu olmalı" diye yönlendirir.
+  Alanlar doldurulunca aynı defterde kabulden önce ödeme uyarısına 5018 m.71/2(b) ve m.33 bağlandı ve yerel model şartlı dille gerekçe yazdı.
+- Çözülmeyen: 700 px genişlikte özet kartı taşması.
+- `test_comparison_3_is_confounded_and_left_the_default` bu makinede başarısız: `docs/benchmarks/erp_audit_v1/` altında izlenmeyen `llm_prompt_roles1_955.json` ve `llm_prompt_roles2_955.json` (karşılaştırma 4 çıktıları) uç noktayı değiştiriyor. Bu değişikliğin nedeni değil; karşılaştırma 4 commit'lenince test güncellenmeli.
+
