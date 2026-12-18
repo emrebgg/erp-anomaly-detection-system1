@@ -39,8 +39,13 @@ def review(a):
     return 'belirsiz', 'Kural yok.'
 
 
-def main():
-    d = json.loads((DOCS / 'bpi2019_alert_sample.json').read_text(encoding='utf-8'))
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--sample', default=str(DOCS / 'bpi2019_alert_sample.json'))
+    ap.add_argument('--out', default=str(DOCS / 'bpi2019_alert_review.json'))
+    args = ap.parse_args(argv)
+    d = json.loads(Path(args.sample).read_text(encoding='utf-8'))
     rows = [{'id': a['id'], 'ledger': a['ledger'], 'type': a['type'], 'case_id': a['case_id'],
              **dict(zip(('category', 'reason'), review(a)))} for a in d['sample']]
     by = Counter(r['category'] for r in rows)
@@ -48,7 +53,7 @@ def main():
     out = {'reviewer': 'Claude (olay izini okuyarak, yazılı ölçüte göre); insan denetçi değil',
            'population_alerts': d['population_alerts'], 'sample_seed': d['seed'], 'n': len(rows),
            'categories': dict(by), 'by_type': by_type, 'rows': rows}
-    (DOCS / 'bpi2019_alert_review.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps({k: out[k] for k in ('n', 'categories', 'by_type')}, ensure_ascii=False))
 
 

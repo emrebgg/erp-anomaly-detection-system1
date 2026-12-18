@@ -213,6 +213,23 @@ export interface AlertDetail {
   triage: TriageEntry | null
 }
 
+export interface RealDataRun {
+  version: string
+  dataset: string
+  protocol: string
+  seeds: number[]
+  orders: number
+  invoices: number
+  per_type: Partial<
+    Record<
+      'overpayment' | 'payment_before_acceptance',
+      { injected: number; tp: number; fn: number; recall: number; recall_ci95: [number, number] | null; new_false_alerts: number; natural_alerts_unlabelled: number }
+    >
+  >
+  unrecorded_invoice_clearings: number
+  sample: { seed: number; n: number; population: number; by_type: Record<string, Record<string, number>>; reviewer: string }
+}
+
 export interface Benchmark {
   seeds: number[]
   per_type: Partial<Record<AuditType, Rates>>
@@ -241,6 +258,8 @@ export interface Benchmark {
     version: string
   } | null
   fresh_runs?: NonNullable<Benchmark['fresh']>[]
+  /** Real BPI 2019 SAP log with known payments injected into the real background; newest first. */
+  real_data_runs?: RealDataRun[]
   llm: {
     attempts: number
     accepted: number
@@ -280,6 +299,9 @@ export const useAuditRun = (id: string | null) =>
     queryKey: key.run(id ?? ''),
     queryFn: ({ signal }) => api.get<AuditRun>(`${ERP_BASE}/runs/${id}`, { signal }),
     enabled: !!id,
+    // A finished run never changes: do not refetch it on window focus, where a
+    // briefly unreachable server would put an error over a valid result.
+    staleTime: (q) => (q.state.data && q.state.data.state !== 'running' ? Infinity : 0),
     // Stop polling on an error too (e.g. the server restarted and forgot the run).
     refetchInterval: (q) => (q.state.status !== 'error' && q.state.data?.state === 'running' ? 300 : false),
     retry: false,

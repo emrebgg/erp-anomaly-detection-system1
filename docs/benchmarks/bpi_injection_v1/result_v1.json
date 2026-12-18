@@ -1,0 +1,315 @@
+{
+ "version": "bpi_injection_v1",
+ "protocol_sha256": "b1d82cd9b4bc0c1ce6f21d0f0b24ffdac7dabc96e49b8481de7475e7fd16a8d2",
+ "code_sha256": {
+  "erp_audit/detect.py": "b16b8b7e7ee0bcc812cfc2c7f86f5fcfe3d2a6792d1da9522227a6d1ba894418",
+  "erp_audit/ingest_bpi.py": "7645089cb9c5f48a7f3c1f6094f9b0aecfec1eac207b1dc9a32387f25bc37261",
+  "erp_audit/duplicates.py": "fc968eac3b942ff080da10e68f0de3fb8d04df8991b10a8497103881c1ab536e",
+  "research_tools/bpi_injection.py": "0059dfb3594520be697e96bf5d1b031e0360ce0df89d01c41caeb335497ab947"
+ },
+ "data_sha256": {
+  "cases.parquet": "a6dedcab98d18032bc6ec7798fa3d3e57fae82d40fbc0f420877f03e1f1cbe5d",
+  "events.parquet": "152d7c6131450854a3546597e97d112092596e3526ffd0f7dc71ed33397eb1fb"
+ },
+ "dataset": "BPI Challenge 2019 (4TU.ResearchData, CC BY 4.0), importer mapping v2 (netting)",
+ "per_type": 50,
+ "seed_first": 971,
+ "total": {
+  "overpayment": {
+   "injected": 300,
+   "tp": 300,
+   "fn": 0,
+   "recall": 1.0,
+   "recall_ci95": [
+    0.9874,
+    1.0
+   ],
+   "precision_strict": 0.53,
+   "precision_strict_ci95": [
+    0.4889,
+    0.5708
+   ],
+   "natural_alerts_unlabelled": 266,
+   "precision_injection": 1.0,
+   "precision_injection_ci95": [
+    0.9874,
+    1.0
+   ],
+   "new_false_alerts": 0
+  },
+  "payment_before_acceptance": {
+   "injected": 300,
+   "tp": 299,
+   "fn": 1,
+   "recall": 0.9967,
+   "recall_ci95": [
+    0.9814,
+    0.9994
+   ],
+   "precision_strict": 0.6152,
+   "precision_strict_ci95": [
+    0.5712,
+    0.6574
+   ],
+   "natural_alerts_unlabelled": 187,
+   "precision_injection": 1.0,
+   "precision_injection_ci95": [
+    0.9873,
+    1.0
+   ],
+   "new_false_alerts": 0
+  }
+ },
+ "ledgers": [
+  {
+   "ledger": 1,
+   "seed": 971,
+   "injected": {
+    "overpayment": 50,
+    "payment_before_acceptance": 50,
+    "overpayment_pool": 39765,
+    "early_pool": 1473
+   },
+   "seconds": 9.7,
+   "orders": 39205,
+   "invoices": 44928,
+   "receipts": 79983,
+   "payments": 39910,
+   "types": {
+    "overpayment": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 62,
+     "natural_after": 62,
+     "new_false": 0
+    },
+    "payment_before_acceptance": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 17,
+     "natural_after": 17,
+     "new_false": 0
+    }
+   },
+   "missed": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "missed_engine_verdicts": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "other_types_after": {}
+  },
+  {
+   "ledger": 2,
+   "seed": 972,
+   "injected": {
+    "overpayment": 50,
+    "payment_before_acceptance": 50,
+    "overpayment_pool": 39883,
+    "early_pool": 1860
+   },
+   "seconds": 8.9,
+   "orders": 42228,
+   "invoices": 42608,
+   "receipts": 79995,
+   "payments": 40021,
+   "types": {
+    "overpayment": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 51,
+     "natural_after": 51,
+     "new_false": 0
+    },
+    "payment_before_acceptance": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 36,
+     "natural_after": 36,
+     "new_false": 0
+    }
+   },
+   "missed": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "missed_engine_verdicts": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "other_types_after": {}
+  },
+  {
+   "ledger": 3,
+   "seed": 973,
+   "injected": {
+    "overpayment": 50,
+    "payment_before_acceptance": 50,
+    "overpayment_pool": 36780,
+    "early_pool": 1238
+   },
+   "seconds": 9.3,
+   "orders": 38514,
+   "invoices": 38992,
+   "receipts": 79968,
+   "payments": 36972,
+   "types": {
+    "overpayment": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 70,
+     "natural_after": 70,
+     "new_false": 0
+    },
+    "payment_before_acceptance": {
+     "tp": 49,
+     "fn": 1,
+     "natural_before": 49,
+     "natural_after": 49,
+     "new_false": 0
+    }
+   },
+   "missed": {
+    "overpayment": [],
+    "payment_before_acceptance": [
+     "P:4507026116_00020:7"
+    ]
+   },
+   "missed_engine_verdicts": {
+    "overpayment": [],
+    "payment_before_acceptance": [
+     {
+      "unit": "P:4507026116_00020:7",
+      "status": "not_confirmed",
+      "engine_statuses": [
+       "insufficient_evidence"
+      ]
+     }
+    ]
+   },
+   "other_types_after": {}
+  },
+  {
+   "ledger": 4,
+   "seed": 974,
+   "injected": {
+    "overpayment": 50,
+    "payment_before_acceptance": 50,
+    "overpayment_pool": 35955,
+    "early_pool": 753
+   },
+   "seconds": 12.2,
+   "orders": 39219,
+   "invoices": 38340,
+   "receipts": 79872,
+   "payments": 36097,
+   "types": {
+    "overpayment": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 45,
+     "natural_after": 45,
+     "new_false": 0
+    },
+    "payment_before_acceptance": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 50,
+     "natural_after": 50,
+     "new_false": 0
+    }
+   },
+   "missed": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "missed_engine_verdicts": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "other_types_after": {}
+  },
+  {
+   "ledger": 5,
+   "seed": 975,
+   "injected": {
+    "overpayment": 50,
+    "payment_before_acceptance": 50,
+    "overpayment_pool": 28214,
+    "early_pool": 882
+   },
+   "seconds": 6.9,
+   "orders": 39685,
+   "invoices": 37022,
+   "receipts": 79980,
+   "payments": 28298,
+   "types": {
+    "overpayment": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 29,
+     "natural_after": 29,
+     "new_false": 0
+    },
+    "payment_before_acceptance": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 25,
+     "natural_after": 25,
+     "new_false": 0
+    }
+   },
+   "missed": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "missed_engine_verdicts": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "other_types_after": {}
+  },
+  {
+   "ledger": 6,
+   "seed": 976,
+   "injected": {
+    "overpayment": 50,
+    "payment_before_acceptance": 50,
+    "overpayment_pool": 7863,
+    "early_pool": 333
+   },
+   "seconds": 4.7,
+   "orders": 36498,
+   "invoices": 26755,
+   "receipts": 60619,
+   "payments": 7891,
+   "types": {
+    "overpayment": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 9,
+     "natural_after": 9,
+     "new_false": 0
+    },
+    "payment_before_acceptance": {
+     "tp": 50,
+     "fn": 0,
+     "natural_before": 10,
+     "natural_after": 10,
+     "new_false": 0
+    }
+   },
+   "missed": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "missed_engine_verdicts": {
+    "overpayment": [],
+    "payment_before_acceptance": []
+   },
+   "other_types_after": {}
+  }
+ ]
+}
