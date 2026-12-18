@@ -27,6 +27,13 @@ alım yöntemi kaynakta yok). Bu türler için gerçek, etiketli, kamuya açık 
 - **v3'ün bedeli (önceden yazıldı):** 258 denkleştirme, logda kaydı olmayan tedarikçi faturasına bağlandı. Tedarikçi aynı
   faturayı iki kez gönderip iki kez ödenmişse bu artık uyarı vermez; kaynakta fatura numarası ve ödeme tutarı olmadığından
   ayırt edilemez. Enjeksiyon ölçümü bu bedeli göremez.
+- **Bağımsız tekrar** (ön kayıt `protocol_v3_replication.md`, commit `6a6af15`; tohum 991–996, örnek 964; dedektör ve
+  içe aktarıcı kod özetleri v3 koşusuyla birebir aynı): enjeksiyon yine **600/600**, enjeksiyonun yanlış uyarısı **0**;
+  örnek 964'te kabulden önce ödeme **86/86** gerçek sapma [95,7–100], 14 fazla ödeme belirsiz. Ölçütlerin üçü yine tuttu.
+  İki örnek 45 uyarıda çakışıyor; birlikte 218 doğal uyarının **155'ini** kapsıyor: kabulden önce ödemenin 131'i
+  (188'den) okundu ve hepsi gerçek sapma (68 ödeme mal girişinden önce, 63 hiç mal girişi yok), fazla ödemenin 24'ü
+  (30'dan) okundu ve hepsi belirsiz. Koşu sırasında yalnız `erp_audit/api.py` değişti (ekran kartı; taramayı etkilemez).
+  Sonuç: `result_v3_replication.json`, `bpi2019_alert_review_v3_964.json`.
 - Kalan 15 belirsiz fazla ödemenin 11'i aynı desende: tek fatura, tek tedarikçi faturası, iptal/dekont yok, iki denkleştirme.
   Bunlar denetçinin bakacağı gerçek çift ödeme adaylarıdır; kanıt değildir.
 
@@ -110,6 +117,5 @@ Veri: `data/bpi2019/normalized` (repo dışında; SHA-256'lar sonuç dosyasında
 2. **Türk kurumundan gerçek defter.** Mükerrer fatura ve 22/d türleri için tek yol: bir idareden (ör. hastane) anonim
    bir yıllık satın alma-ödeme dökümü. Sistem bu biçimi zaten okuyor (JSON/Excel yükleme). Etiket, kurumun kendi
    iç denetim/Sayıştay bulgularından gelir.
-3. **Arayüzde gösterim.** ERP denetimi ekranına bu tablonun (v3) bir "gerçek veri" kartı eklenir; hoca sunumda
-   sentetik test sonucu ile gerçek veri sonucunu yan yana görür.
-4. Sonraki gerçek veri ölçümü yeni tohumla yapılır (enjeksiyon 991–996, örnek 964).
+3. ~~**Arayüzde gösterim.**~~ yapıldı: ERP denetimi → Ölçüm kayıtları, "Gerçek veri" kartları.
+4. ~~Yeni tohumla tekrar~~ yapıldı (§0, tohum 991–996, örnek 964). Bir sonraki ölçüm için: enjeksiyon 1001–1006, örnek 965.
