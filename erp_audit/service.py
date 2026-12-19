@@ -18,7 +18,7 @@ from procurement_legal.schemas import Context, Invoice, Order, Payment, Receipt
 
 from . import VERSION, prose_audit
 from . import signals as review_signals
-from . import signals_supplier
+from . import signals_control, signals_supplier, trail
 from procurement_legal.corpus import CorpusError
 
 from .prose_lint import lint, parties
@@ -36,7 +36,7 @@ SAMPLE_SEEDS = (901, 902, 903, 904, 905, 906)
 # Already-used blind ledgers of the review-signal test, with the injected signal labels (demo only).
 SIGNAL_SEEDS = (921, 922, 923, 924, 925, 926)
 MAX_SIGNAL_LABELS = 2000
-SIGNAL_TYPES = {**review_signals.TYPES, **signals_supplier.TYPES}
+SIGNAL_TYPES = {**review_signals.TYPES, **signals_supplier.TYPES, **signals_control.TYPES}
 # Already-used blind ledgers of the supplier-signal test, with injected labels (demo only).
 SUPPLIER_SEEDS = (941, 942, 943, 944, 945, 946)
 KEEP = 4
@@ -57,7 +57,8 @@ def parse_ledger(raw):
     if type(value) is not dict:
         raise LedgerError('Dosya bir JSON nesnesi olmalı: context, orders, invoices, receipts, payments.')
     unknown = set(value) - {'context', 'orders', 'invoices', 'receipts', 'payments', 'receipts_complete',
-                            'payments_complete', 'labels', 'signal_labels', 'version', 'seed', 'synthetic'}
+                            'payments_complete', 'labels', 'signal_labels', 'control_labels', 'trail',
+                            'version', 'seed', 'synthetic'}
     if unknown:
         raise LedgerError('Tanınmayan alan: ' + ', '.join(sorted(unknown))[:200])
     try:
@@ -89,11 +90,18 @@ def parse_ledger(raw):
             raise LedgerError(f'{flag} TRUE/FALSE olmalı.')
         ledger[flag] = value.get(flag, False)
     _cross_checks(ledger, audit)
+    if value.get('trail') is not None:
+        try:
+            ledger['trail'] = trail.parse_trail(value['trail'], ledger, audit)
+        except trail.TrailError as exc:
+            raise LedgerError(str(exc)) from None
     labels = value.get('labels')
     if labels is not None:
         ledger['labels'] = _labels(labels, ledger)
     if value.get('signal_labels') is not None:
         ledger['signal_labels'] = _signal_labels(value['signal_labels'])
+    if value.get('control_labels') is not None:
+        ledger['control_labels'] = _signal_labels(value['control_labels'], signals_control.TYPES, 'control_labels')
     return ledger
 
 
@@ -275,6 +283,11 @@ class Manager:
             scored = (signals_supplier.score(run.ledger, supplier['signals'])
                       if any(labelled.get(t) for t in signals_supplier.TYPES) else None)
             signals_supplier.merge(result['signals'], supplier, scored)
+            if run.ledger.get('trail'):
+                control = signals_control.scan(run.ledger)
+                control_scored = (signals_control.score(run.ledger, control['signals'])
+                                  if run.ledger.get('control_labels') else None)
+                signals_control.merge(result['signals'], control, control_scored)
             with run.lock:
                 run.result = result
                 run.seconds = round(time.time() - run.started, 2)
@@ -309,15 +322,15 @@ def sample(seed):
     return generate(seed)
 
 
-def _signal_labels(value):
+def _signal_labels(value, allowed=SIGNAL_TYPES, name='signal_labels'):
     """Optional injected review-signal labels: known types, each a list of {unit: str, ...}."""
-    if type(value) is not dict or set(value) - set(SIGNAL_TYPES):
-        raise LedgerError('signal_labels alanı örnek defterdeki yapıda olmalı.')
+    if type(value) is not dict or set(value) - set(allowed):
+        raise LedgerError(f'{name} alanı örnek defterdeki yapıda olmalı.')
     out = {}
     for key, rows in value.items():
         if type(rows) is not list or len(rows) > MAX_SIGNAL_LABELS or any(
                 type(r) is not dict or type(r.get('unit')) is not str or not 0 < len(r['unit']) <= 120 for r in rows):
-            raise LedgerError(f'signal_labels.{key} en fazla {MAX_SIGNAL_LABELS} öğeli, unit alanlı liste olmalı.')
+            raise LedgerError(f'{name}.{key} en fazla {MAX_SIGNAL_LABELS} öğeli, unit alanlı liste olmalı.')
         out[key] = [dict(r) for r in rows]
     return out
 
@@ -387,12 +400,21 @@ def status(run):
     return body
 
 
+def _signal_engine(engine):
+    out = {k: engine.get(k) for k in ('status', 'control', 'observation', 'missing_information', 'note')}
+    if engine.get('status') == 'control_standard':
+        # Internal-control signals carry the pinned Standard 9 text (erp_audit/control_sources.py).
+        out['sources'] = [{k: r.get(k) for k in ('source_id', 'title', 'instrument', 'temporal_status',
+                                                 'temporal_basis', 'excerpts', 'eligibility')}
+                          for r in engine.get('sources', [])]
+    return out
+
+
 def _signals(block):
     if not block:
         return None
     keep = ('id', 'type', 'title', 'date', 'supplier_id', 'amount', 'currency', 'invoices', 'orders', 'payments', 'detail')
-    rows = [{**{k: s[k] for k in keep}, 'engine': {k: s['engine'].get(k) for k in
-                                                   ('status', 'control', 'observation', 'missing_information', 'note')},
+    rows = [{**{k: s[k] for k in keep}, 'engine': _signal_engine(s['engine']),
              'sources': [r['source_id'] for r in s['engine'].get('sources', [])]} for s in block['signals']]
     return {'version': block['version'], 'by_type': block['by_type'], 'items': rows, 'score': block.get('score'),
             'types': SIGNAL_TYPES}
@@ -464,7 +486,8 @@ def detail(manager, run, alert):
                for s in context.get('sources', [])]
     with run.lock:
         explained = deepcopy(run.explanations.get(alert['id']))
-    return {'alert': {k: v for k, v in alert.items() if k != 'engine'}, 'engine': verdict,
+    from .finding_form import build as audit_finding
+    out = {'alert': {k: v for k, v in alert.items() if k != 'engine'}, 'engine': verdict,
             'triage': _decisions(run).get(alert_key(alert)),
             'finding': {k: finding[k] for k in ('id', 'control', 'title', 'status', 'observation', 'missing_information',
                                                 'alternative_explanations', 'legal_verdict')}
@@ -475,6 +498,8 @@ def detail(manager, run, alert):
                       'questions': context.get('questions', []), 'analysis_sha256': result['analysis_sha256'],
                       'packet_sha256': digest(context)},
             'explanation': explained, 'legal_validation': False, 'semantic_validation': False}
+    out['audit_finding'] = audit_finding(out)
+    return out
 
 
 def explain(manager, run, alert, client_factory, prompt=None):

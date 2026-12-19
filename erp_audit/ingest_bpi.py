@@ -44,6 +44,7 @@ CANCEL_RECEIPT = 'Cancel Goods Receipt'
 REACTIVATE = 'Reactivate Purchase Order Item'
 VENDOR_INVOICE = 'Vendor creates invoice'
 CLEAR = 'Clear Invoice'
+CHANGE_PRICE = 'Change Price'
 # Documents SAP also clears against an invoice; with ``netting`` a repeat clearing is matched to them first.
 OFFSETS = ('Cancel Invoice Receipt', 'Vendor creates debit memo', 'Record Subsequent Invoice', 'Cancel Subsequent Invoice')
 ASSUMPTIONS = ('BPI 2019 (4TU, CC BY 4.0) gerçek SAP satın alma logu; etiket yok. Sipariş = sipariş kalemi; fatura = '
@@ -65,7 +66,23 @@ def _money(value):
     return v if v > 0 else None
 
 
-def convert(cases, events, *, max_invoices=60000, mapping=1):
+def _user_actor(row):
+    raw = getattr(row, 'user', None)
+    if raw is None:
+        return 'NONE', 'system'
+    try:
+        is_na = bool(raw != raw)
+    except TypeError:
+        is_na = True
+    if is_na:
+        return 'NONE', 'system'
+    text = str(raw).strip()
+    if not text or text == 'NONE' or text.startswith('batch'):
+        return (text or 'NONE')[:120], 'system'
+    return text[:120], 'person'
+
+
+def convert(cases, events, *, max_invoices=60000, mapping=1, trail=False):
     """Yield ledgers (dicts) of at most ``max_invoices`` invoices each, in purchase-document order.
 
     ``cases`` and ``events`` are pandas frames in the ``procurement.ingest.normalize`` schema.
@@ -80,48 +97,60 @@ def convert(cases, events, *, max_invoices=60000, mapping=1):
     info = cases.set_index('case_id').to_dict('index')
     events = events.sort_values(['case_id', 'source_order'])
     stats = Counter()
-    chunk, by_doc = _empty(), defaultdict(list)
+    chunk, by_doc = _empty(trail), defaultdict(list)
     for case_id, group in events.groupby('case_id', sort=False):
         by_doc[info.get(case_id, {}).get('purchase_document', case_id)].append((case_id, group))
     for doc in sorted(by_doc):
-        part = _empty()
+        part = _empty(trail)
         for case_id, group in by_doc[doc]:
-            _case(part, case_id, info.get(case_id, {}), group, stats, mapping)
-        if any(chunk[t] and len(chunk[t]) + len(part[t]) > cap for t, cap in _caps(max_invoices).items()):
+            _case(part, case_id, info.get(case_id, {}), group, stats, mapping, trail=trail)
+        if any(chunk[t] and len(chunk[t]) + len(part[t]) > cap for t, cap in _caps(max_invoices, trail).items()):
             yield _finish(chunk, context), dict(stats)
-            chunk = _empty()
-        for t in ('orders', 'invoices', 'receipts', 'payments'):
+            chunk = _empty(trail)
+        for t in part:
             chunk[t] += part[t]
     if chunk['orders'] or chunk['invoices']:
         yield _finish(chunk, context), dict(stats)
 
 
-def _caps(max_invoices):
+def _caps(max_invoices, trail=False):
     """Row caps per table: the upload limits, with the invoice cap lowered to ``max_invoices``."""
     from .service import MAX_ROWS
-    return {**MAX_ROWS, 'invoices': min(max_invoices, MAX_ROWS['invoices'])}
+    caps = {**MAX_ROWS, 'invoices': min(max_invoices, MAX_ROWS['invoices'])}
+    if trail:
+        from .trail import MAX_ROWS as MAX_TRAIL
+        caps['trail'] = MAX_TRAIL
+    return caps
 
 
-def _empty():
-    return {'orders': [], 'invoices': [], 'receipts': [], 'payments': []}
+def _empty(trail=False):
+    out = {'orders': [], 'invoices': [], 'receipts': [], 'payments': []}
+    if trail:
+        out['trail'] = []
+    return out
 
 
 def _finish(chunk, context):
-    dates = [r['date'] for t in ('orders', 'invoices', 'receipts', 'payments') for r in chunk[t]]
+    tables = ('orders', 'invoices', 'receipts', 'payments')
+    all_tables = (*tables, 'trail') if 'trail' in chunk else tables
+    dates = [r['date'] for t in all_tables for r in chunk[t]]
     ctx = context('user_supplied')
     ctx.update(country='foreign', institution_type='private_company', procurement_scope='unknown',
                budget_scope='unknown', acceptance_scope='unknown', scope_reference=ASSUMPTIONS[:500],
                acceptance_scope_reference='BPI: mal girişi gerektiren kalemlerde kabul kaydı aranır.',
                audit_date=max(dates))
     key = lambda r: (r['date'], r['id'])
-    return {'context': ctx, 'receipts_complete': True, 'payments_complete': True,
-            **{t: sorted(chunk[t], key=key) for t in ('orders', 'invoices', 'receipts', 'payments')}}
+    out = {'context': ctx, 'receipts_complete': True, 'payments_complete': True,
+           **{t: sorted(chunk[t], key=key) for t in tables}}
+    if 'trail' in chunk:
+        out['trail'] = sorted(chunk['trail'], key=key)
+    return out
 
 
-def _case(part, case_id, case, group, stats, mapping=1):
+def _case(part, case_id, case, group, stats, mapping=1, trail=False):
     cid = _id(case_id)
     rows = list(group.itertuples(index=False))
-    create = next((r for r in rows if r.activity == CREATE), rows[0])
+    create_idx, create = next(((n, r) for n, r in enumerate(rows) if r.activity == CREATE), (None, rows[0]))
     amount = _money(create.cumulative_net)
     buyer, supplier = _id(case.get('company', 'UNKNOWN')), _id(case.get('vendor', 'UNKNOWN'))
     if amount is None:
@@ -132,6 +161,12 @@ def _case(part, case_id, case, group, stats, mapping=1):
              'method': 'unknown', 'status': 'active'}
     part['orders'].append(order)
     stats['orders'] += 1
+    trail_rows = [] if trail else None
+    dropped_receipts = set() if trail else None
+    if trail and create_idx is not None:
+        u, actor = _user_actor(create)
+        trail_rows.append({'id': f'T:{cid}:{create_idx}', 'table': 'orders', 'record_id': order['id'],
+                           'action': 'created', 'user': u, 'actor': actor, 'date': _day(create.timestamp)})
     gr_required = bool(case.get('goods_receipt_required', True))
     invoices, receipts, cleared, offsets, vendor_days = [], [], set(), 0, []
     for n, r in enumerate(rows):
@@ -149,16 +184,31 @@ def _case(part, case_id, case, group, stats, mapping=1):
             inv = {'id': f'I:{cid}:{n}', 'buyer_id': buyer, 'supplier_id': supplier, 'date': day, 'amount': value,
                    'currency': 'EUR', 'order_id': order['id'], 'status': 'issued'}
             invoices.append(inv)
+            if trail:
+                u, actor = _user_actor(r)
+                trail_rows.append({'id': f'T:{cid}:{n}', 'table': 'invoices', 'record_id': inv['id'],
+                                   'action': 'created', 'user': u, 'actor': actor, 'date': day})
         elif r.activity == CANCEL_INVOICE:
             live = [i for i in invoices if i['status'] == 'issued' and i['id'] not in cleared]
             if live:
                 live[-1]['status'] = 'cancelled'
                 stats['cancelled_invoices'] += 1
         elif r.activity in RECEIPTS:
-            receipts.append({'id': f'R:{cid}:{n}', 'order_id': order['id'], 'date': day, 'accepted': True})
+            rec = {'id': f'R:{cid}:{n}', 'order_id': order['id'], 'date': day, 'accepted': True}
+            receipts.append(rec)
+            if trail:
+                u, actor = _user_actor(r)
+                trail_rows.append({'id': f'T:{cid}:{n}', 'table': 'receipts', 'record_id': rec['id'],
+                                   'action': 'created', 'user': u, 'actor': actor, 'date': day})
         elif r.activity == CANCEL_RECEIPT and receipts:
-            receipts.pop()
+            dropped = receipts.pop()
+            if trail:
+                dropped_receipts.add(dropped['id'])
             stats['cancelled_receipts'] += 1
+        elif r.activity == CHANGE_PRICE and trail:
+            u, actor = _user_actor(r)
+            trail_rows.append({'id': f'T:{cid}:{n}', 'table': 'orders', 'record_id': order['id'],
+                               'action': 'price_changed', 'user': u, 'actor': actor, 'date': day})
         elif r.activity == CLEAR:
             issued = [i for i in invoices if i['status'] == 'issued']
             target = next((i for i in reversed(issued) if i['id'] not in cleared), issued[-1] if issued else None)
@@ -179,11 +229,19 @@ def _case(part, case_id, case, group, stats, mapping=1):
             if target['id'] in cleared:
                 stats['repeat_clearings'] += 1
             cleared.add(target['id'])
-            part['payments'].append({'id': f'P:{cid}:{n}', 'invoice_id': target['id'], 'date': day,
-                                     'amount': target['amount'], 'currency': 'EUR', 'bank_reference': f'BPI:{cid}:{n}',
-                                     'status': 'completed', 'kind': 'settlement' if gr_required else 'unknown'})
+            pay = {'id': f'P:{cid}:{n}', 'invoice_id': target['id'], 'date': day,
+                   'amount': target['amount'], 'currency': 'EUR', 'bank_reference': f'BPI:{cid}:{n}',
+                   'status': 'completed', 'kind': 'settlement' if gr_required else 'unknown'}
+            part['payments'].append(pay)
+            if trail:
+                u, actor = _user_actor(r)
+                trail_rows.append({'id': f'T:{cid}:{n}', 'table': 'payments', 'record_id': pay['id'],
+                                   'action': 'created', 'user': u, 'actor': actor, 'date': day})
     part['invoices'] += invoices
     part['receipts'] += receipts
+    if trail:
+        part['trail'] += [t for t in trail_rows
+                          if not (t['table'] == 'receipts' and t['record_id'] in dropped_receipts)]
     stats['invoices'] += len(invoices)
 
 
@@ -206,14 +264,14 @@ def load(data=DATA, company=None, start=None, end=None):
     return cases, events
 
 
-def run(cases, events, *, max_invoices=60000, examples=3, max_ledgers=None, mapping=1):
+def run(cases, events, *, max_invoices=60000, examples=3, max_ledgers=None, mapping=1, trail=False):
     """Scan each ledger chunk; unlabelled report with alert rates and examples."""
     from .detect import TYPES, Matcher, scan
     from .legal_supplement import SupplementedCorpus
     from .service import parse_ledger
     matcher, corpus = Matcher(), SupplementedCorpus()
     rows, stats = [], {}
-    for n, (ledger, stats) in enumerate(convert(cases, events, max_invoices=max_invoices, mapping=mapping)):
+    for n, (ledger, stats) in enumerate(convert(cases, events, max_invoices=max_invoices, mapping=mapping, trail=trail)):
         if max_ledgers is not None and n >= max_ledgers:
             break
         parse_ledger(json.dumps(ledger).encode())  # the same validation an upload gets
@@ -233,6 +291,46 @@ def run(cases, events, *, max_invoices=60000, examples=3, max_ledgers=None, mapp
             'note': 'Etiket yok: isabet/yakalama ölçülmez. Fatura numarası olmadığı için mükerrer eşleştirici çalışmaz; '
                     'kural adayları motorla teyit edilir; yabancı veri olduğundan Türk mevzuatı paketi kurulmaz.',
             'ledgers': rows}
+
+
+def control_report(cases, events, *, max_invoices=60000, examples=5):
+    """Scan BPI chunks with audit trail (mapping 3) for internal-control review signals (unlabelled)."""
+    from . import signals_control
+    from .service import parse_ledger
+    totals = {t: 0 for t in signals_control.TYPES}
+    picked = {t: [] for t in signals_control.TYPES}
+    persons = set()
+    rows = []
+    for n, (ledger, _) in enumerate(convert(cases, events, max_invoices=max_invoices, mapping=3, trail=True)):
+        parsed = parse_ledger(json.dumps(ledger).encode())
+        for tr in parsed.get('trail', ()):
+            if tr['actor'] == 'person':
+                persons.add(tr['user'])
+        started = time.time()
+        result = signals_control.scan(parsed)
+        seconds = round(time.time() - started, 2)
+        for t, count in result['by_type'].items():
+            totals[t] += count
+        for s in result['signals']:
+            bucket = picked[s['type']]
+            if len(bucket) < examples:
+                d = s['detail']
+                if s['type'] == 'sod_order_receipt':
+                    ex = {'unit': s['unit'], 'user': d['user'], 'order_created': d['order_created'],
+                          'date': s['date'], 'receipt_ids': d['receipt_ids']}
+                elif s['type'] == 'sod_invoice_payment':
+                    ex = {'unit': s['unit'], 'user': d['user'], 'invoice_recorded': d['invoice_recorded'],
+                          'date': s['date']}
+                else:
+                    ex = {'unit': s['unit'], 'user': d['changed_by'], 'change_date': d['change_date'],
+                          'first_receipt': d['first_receipt'], 'first_invoice': d['first_invoice'],
+                          'same_user_as_receipt': d['same_user_as_receipt']}
+                bucket.append(ex)
+        rows.append({'ledger': n + 1,
+                     **{t: len(parsed[t]) for t in ('orders', 'invoices', 'receipts', 'payments', 'trail')},
+                     'seconds': seconds, 'by_type': result['by_type']})
+    return {'version': signals_control.VERSION, 'ledgers': rows, 'by_type': totals,
+            'persons': len(persons), 'examples': picked}
 
 
 if __name__ == '__main__':

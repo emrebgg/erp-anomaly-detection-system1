@@ -45,6 +45,7 @@ p { margin: 1mm 0; }
 table { width: 100%; border-collapse: collapse; margin: 1mm 0; font-size: 9.5pt; }
 th, td { text-align: left; padding: 1mm 2mm 1mm 0; border-bottom: 1px solid #e6e1d6; vertical-align: top; }
 th { font-weight: 600; color: #5b5750; font-size: 8.5pt; }
+.finding-table th { width: 22mm; white-space: nowrap; }
 td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 blockquote { margin: 1mm 0; padding: 1mm 3mm; border-left: 2px solid #b89a4e; font-size: 9.5pt; }
 .alert { border-top: 2px solid #1c1b19; padding-top: 3mm; margin-top: 6mm; break-inside: avoid-page; }
@@ -86,12 +87,33 @@ def _source_label(run):
 def _alert_section(d, alert):
     a = d['alert']
     parts = [f'<section class="alert" id="{_e(a["id"])}">',
-             f'<h2>{_e(a["id"])} · {_e(TYPES[a["type"]])}</h2>',
-             f'<p><span class="tag">{_e(money(a["risk_amount"], a["currency"]))}</span>'
-             f'<span class="tag">{_e(day(a["date"]))}</span><span class="tag">Tedarikçi {_e(a["supplier_id"])}</span>'
-             f'<span class="tag">{ {"engine": "Kural motoru teyit etti", "rule_candidate": "ERP kuralı adayı"}.get(d["finding"]["origin"], "Model adayı")}'
-             + (f' · olasılık {a["probability"]:.3f}' if a.get('probability') is not None else '') + '</span>'
-             '<span class="tag">Hukuki hüküm verilmedi</span></p>']
+             f'<h2>{_e(a["id"])} · {_e(TYPES[a["type"]])}</h2>']
+    af = d.get('audit_finding')
+    if af:
+        if af.get('criteria'):
+            criteria_html = '<br>'.join(
+                f'{_e(c["law"])} m.{_e(c["article"])} · {_e(c["title"])}' for c in af['criteria']
+            )
+        else:
+            criteria_html = _e(af.get('criteria_note') or '—')
+        eff = af['effect']
+        effect_html = f'{_e(eff["label"])}: {_e(money(eff["amount"], eff["currency"]))}'
+        rationale_text = 'yerel model gerekçesi aşağıda' if af.get('rationale_status') == 'accepted' else 'henüz yazılmadı'
+        parts.append(
+            '<div class="box"><h3>Denetim bulgusu</h3><table class="finding-table">'
+            f'<tr><th>Tespit</th><td>{_e(af.get("condition"))}</td></tr>'
+            f'<tr><th>Kriter</th><td>{criteria_html}</td></tr>'
+            f'<tr><th>Etki</th><td>{effect_html}</td></tr>'
+            f'<tr><th>Neden</th><td>{_e(af.get("cause"))}</td></tr>'
+            f'<tr><th>Öneri</th><td>{_e(af.get("recommendation"))}</td></tr>'
+            '</table>'
+            f'<p class="muted">Bulgu taslağıdır; hukuki karar değildir. Gerekçe: {rationale_text}</p></div>'
+        )
+    parts.append(f'<p><span class="tag">{_e(money(a["risk_amount"], a["currency"]))}</span>'
+                 f'<span class="tag">{_e(day(a["date"]))}</span><span class="tag">Tedarikçi {_e(a["supplier_id"])}</span>'
+                 f'<span class="tag">{ {"engine": "Kural motoru teyit etti", "rule_candidate": "ERP kuralı adayı"}.get(d["finding"]["origin"], "Model adayı")}'
+                 + (f' · olasılık {a["probability"]:.3f}' if a.get('probability') is not None else '') + '</span>'
+                 '<span class="tag">Hukuki hüküm verilmedi</span></p>')
     triage = d.get('triage')
     label = TRIAGE_LABELS[triage['status'] if triage else 'open']
     parts.append(f'<div class="box note"><strong>Denetçi kararı:</strong> {_e(label)}'
@@ -232,6 +254,17 @@ def _signals_html(block):
                    f'<td class="n">{_e(money(s["amount"], s["currency"]))}</td>'
                    f'<td>{_e(" ".join([*s["invoices"], *s["orders"], *s["payments"]]))}</td>'
                    f'<td>{_e(engine.get("status"))}{"; " + _e(missing) if missing else ""}</td></tr>')
+        if engine.get('status') == 'control_standard':
+            ref_parts = []
+            for src in engine.get('sources') or []:
+                for ex in src.get('excerpts') or []:
+                    ref_parts.append(f'<blockquote>{_e(ex.get("text"))}</blockquote>')
+                if src.get('instrument'):
+                    ref_parts.append(f'<p class="muted">{_e(src["instrument"])}</p>')
+            if engine.get('note'):
+                ref_parts.append(f'<p class="muted">{_e(engine["note"])}</p>')
+            if ref_parts:
+                out.append(f'<tr><td colspan="7">{"".join(ref_parts)}</td></tr>')
     if len(rows) > MAX_ALERTS:
         out.append(f'<tr><td colspan="7" class="muted">İlk {MAX_ALERTS} işaret gösterildi; tamamı işaret CSV dosyasında.</td></tr>')
     return ''.join(out) + '</table></section>'
