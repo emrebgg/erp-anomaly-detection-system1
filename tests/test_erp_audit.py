@@ -528,8 +528,8 @@ def test_benchmark_api_lists_blind_runs_newest_first(tmp_path):
     from procurement_desktop.app import create_app
 
     body = TestClient(create_app(tmp_path, folder=tmp_path / 'data')).get('/api/erp-audit/benchmark').json()
-    assert [r['version'] for r in body['fresh_runs']] == ['v7 · eşleştirici v3', 'v6 · eşleştirici v2', 'v5', 'v4', 'v3']
-    assert body['fresh']['seeds'] == list(benchmark.FRESH_V7) and 'research_before_approval' in body['fresh']['per_type']
+    assert [r['version'] for r in body['fresh_runs']] == ['v8 · güncel sistem', 'v7 · eşleştirici v3', 'v6 · eşleştirici v2', 'v5', 'v4', 'v3']
+    assert body['fresh']['seeds'] == list(benchmark.FRESH_V8) and 'research_before_approval' in body['fresh']['per_type']
 
 
 def test_v6_blind_run_is_the_gated_matcher_and_reproduces():
