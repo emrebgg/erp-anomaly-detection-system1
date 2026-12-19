@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router'
 import { Search, Menu as MenuIcon, ChevronRight, Plus, Sun, Moon, Monitor, Archive, Settings2, ArrowUpDown } from 'lucide-react'
 import { useState } from 'react'
-import { normalizePath, pageTitle, routeMode } from '@/lib/nav'
+import { isAdminOnly, normalizePath, pageTitle, routeMode } from '@/lib/nav'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/primitives'
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSep, MenuTrigger, Sheet, Tip, MenuCheck } from '@/components/ui/overlay'
@@ -145,8 +145,40 @@ function QuickBar() {
   )
 }
 
+function ModeSwitch() {
+  const mode = usePrefs((s) => s.mode)
+  const set = usePrefs((s) => s.set)
+  const pathname = normalizePath(useLocation().pathname)
+  const nav = useNavigate()
+  const pick = (next: 'user' | 'admin') => {
+    if (next === mode) return
+    set({ mode: next })
+    if (next === 'user' && isAdminOnly(pathname)) nav('/basla')
+  }
+  const btn = (active: boolean) =>
+    cn(
+      'h-7 rounded px-2 text-xs transition-colors',
+      active ? 'bg-brass-soft font-semibold text-ink' : 'text-muted hover:text-ink',
+    )
+  return (
+    <div
+      role="group"
+      aria-label="Görünüm modu"
+      className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface p-0.5"
+    >
+      <button type="button" aria-pressed={mode === 'user'} onClick={() => pick('user')} className={btn(mode === 'user')}>
+        Kullanıcı
+      </button>
+      <button type="button" aria-pressed={mode === 'admin'} onClick={() => pick('admin')} className={btn(mode === 'admin')}>
+        Yönetici
+      </button>
+    </div>
+  )
+}
+
 export function Topbar() {
   const pathname = normalizePath(useLocation().pathname)
+  const mode = usePrefs((s) => s.mode)
   const nav = useNavigate()
   const setPalette = useActions((s) => s.setPalette)
   const [mobile, setMobile] = useState(false)
@@ -166,7 +198,7 @@ export function Topbar() {
               {routeMode(pathname) === 'research' ? (
                 <Link to="/arastirma" className="text-muted hover:text-ink">Araştırma</Link>
               ) : (
-                <Link to="/" className="text-muted hover:text-ink">Cerno</Link>
+                <Link to={mode === 'user' ? '/basla' : '/'} className="text-muted hover:text-ink">Cerno</Link>
               )}
               <ChevronRight className="size-3.5 text-line-strong" aria-hidden />
             </>
@@ -182,6 +214,7 @@ export function Topbar() {
         <span className="truncate font-semibold md:hidden">{title}</span>
 
         <div className="ml-auto flex items-center gap-1.5">
+          <ModeSwitch />
           <button
             type="button"
             onClick={() => setPalette(true)}

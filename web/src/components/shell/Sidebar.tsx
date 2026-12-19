@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { NavLink, Link, useLocation } from 'react-router'
 import { PanelLeftClose, PanelLeftOpen, Pin, Clock, ShieldCheck, ChevronDown } from 'lucide-react'
-import { NAV, routeMode, type NavItem } from '@/lib/nav'
+import { navFor, routeMode, type NavItem } from '@/lib/nav'
 import { cn } from '@/lib/cn'
 import { usePrefs } from '@/stores/prefs'
 import { useWorkspace, hasUnsaved } from '@/stores/workspace'
@@ -62,6 +62,7 @@ const groupLabel = 'px-3 text-xs font-semibold text-shell-muted'
 
 export function SidebarNav({ collapsed = false, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
   const { pathname } = useLocation()
+  const mode = usePrefs((s) => s.mode)
   const pinned = usePrefs((s) => s.pinned)
   const recent = usePrefs((s) => s.recent)
   const researchOpen = usePrefs((s) => s.researchOpen)
@@ -70,7 +71,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: { collapsed?: bool
   const uid = useId()
   return (
     <nav aria-label="Ana gezinme" className="flex flex-col gap-5" data-tour={collapsed || onNavigate ? undefined : 'nav'}>
-      {NAV.map((g) => {
+      {navFor(mode).map((g) => {
         const open = !g.collapsible || researchOpen || inResearch || collapsed
         const listId = `${uid}-nav-${g.id}`
         return (
@@ -124,6 +125,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: { collapsed?: bool
 }
 
 export function Sidebar() {
+  const mode = usePrefs((s) => s.mode)
   const collapsed = usePrefs((s) => s.sidebarCollapsed)
   const set = usePrefs((s) => s.set)
   const profile = useProfile()
@@ -135,7 +137,7 @@ export function Sidebar() {
         collapsed ? 'w-[4.5rem]' : 'w-64',
       )}
     >
-      <Link to="/" className={cn('flex items-center gap-3 px-5 pb-5 pt-5', collapsed && 'justify-center px-0')} aria-label={collapsed ? 'Cerno, ana sayfa' : undefined}>
+      <Link to={mode === 'user' ? '/basla' : '/'} className={cn('flex items-center gap-3 px-5 pb-5 pt-5', collapsed && 'justify-center px-0')} aria-label={collapsed ? 'Cerno, ana sayfa' : undefined}>
         <BrandMark className="size-8 shrink-0" />
         {!collapsed && (
           <span className="leading-tight">

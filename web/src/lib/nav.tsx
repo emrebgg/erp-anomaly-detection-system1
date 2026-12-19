@@ -1,4 +1,5 @@
 import {
+  Compass,
   House,
   Database,
   FolderOpen,
@@ -32,6 +33,7 @@ export interface NavItem {
   module?: ModuleKey
   hotkey?: string
   description?: string
+  adminOnly?: boolean
 }
 
 /**
@@ -46,6 +48,7 @@ export interface NavGroup {
   items: NavItem[]
   collapsible?: boolean
   hub?: string
+  adminOnly?: boolean
 }
 
 export const NAV: NavGroup[] = [
@@ -53,9 +56,10 @@ export const NAV: NavGroup[] = [
     id: 'home',
     group: '',
     items: [
-      { to: '/', label: 'Anomali analizi', icon: Radar, hotkey: 'g b', description: 'Gerçek kart ödemeleri · kanıt · denetlenmiş gerekçe' },
+      { to: '/basla', label: 'Başlangıç', icon: Compass, description: 'Ne yapmak istediğinizi seçin' },
+      { to: '/', label: 'Anomali analizi', icon: Radar, hotkey: 'g b', description: 'Gerçek kart ödemeleri · kanıt · denetlenmiş gerekçe', adminOnly: true },
       { to: '/erp-denetimi', label: 'ERP denetimi', icon: FileSearch, hotkey: 'g e', description: 'Satın alma defteri · motor teyidi · tarihli mevzuat gerekçesi' },
-      { to: '/baslangic', label: 'İnceleme masası', icon: House, description: 'Satın alma dosyaları ve son incelemeler' },
+      { to: '/baslangic', label: 'İnceleme masası', icon: House, description: 'Satın alma dosyaları ve son incelemeler', adminOnly: true },
       { to: '/dosyalar', label: 'Kayıtlı dosyalar', icon: FolderOpen, hotkey: 'g d', description: 'Ara, filtrele, durum ve not takibi' },
     ],
   },
@@ -75,6 +79,7 @@ export const NAV: NavGroup[] = [
     group: 'Araştırma',
     collapsible: true,
     hub: '/arastirma',
+    adminOnly: true,
     items: [
       { to: '/arastirma', label: 'Araştırma özeti', icon: FlaskConical, hotkey: 'g a', description: 'Tez kanıtlarının haritası ve önerilen sıra' },
       { to: '/model-basarimi', label: 'Model başarımı', icon: Gauge, description: 'Doğruluk · yakalama · yanlış alarm · kaçırılan kayıtlar' },
@@ -112,6 +117,27 @@ export function routeMode(rawPath: string): 'research' | 'inspection' {
   const research = NAV.find((g) => g.id === 'research')!
   const hit = research.items.some((n) => n.to === pathname) || RESEARCH_EXTRA.includes(pathname)
   return hit ? 'research' : 'inspection'
+}
+
+/** Navigation groups visible in the given app view mode. */
+export function navFor(mode: 'user' | 'admin'): NavGroup[] {
+  if (mode === 'admin') return NAV
+  return NAV.filter((g) => !g.adminOnly).map((g) => ({
+    ...g,
+    items: g.items.filter((it) => !it.adminOnly),
+  }))
+}
+
+/** True when a route is hidden behind admin mode. */
+export function isAdminOnly(rawPath: string): boolean {
+  const pathname = normalizePath(rawPath)
+  if (RESEARCH_EXTRA.includes(pathname)) return true
+  for (const g of NAV) {
+    for (const it of g.items) {
+      if (it.to === pathname) return !!(g.adminOnly || it.adminOnly)
+    }
+  }
+  return false
 }
 
 export const ALL_NAV = NAV.flatMap((g) => g.items)

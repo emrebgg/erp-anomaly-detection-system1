@@ -1,8 +1,11 @@
 import { lazy } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router'
 import { Layout } from '@/components/shell/Layout'
+import { AdminOnly } from '@/components/shell/AdminOnly'
+import { usePrefs } from '@/stores/prefs'
 import { RouteError } from './RouteError'
 
+const StartPage = lazy(() => import('@/features/start/StartPage'))
 const Focus = lazy(() => import('@/features/focus/FocusPage'))
 const ErpAudit = lazy(() => import('@/features/erpAudit/ErpAuditPage'))
 const Home = lazy(() => import('@/features/home/HomePage'))
@@ -25,24 +28,30 @@ const Help = lazy(() => import('@/features/help/HelpPage'))
 const Preferences = lazy(() => import('@/features/help/PreferencesPage'))
 const Showcase = import.meta.env.DEV ? lazy(() => import('@/features/dev/Showcase')) : null
 
+function ModeIndex() {
+  const mode = usePrefs((s) => s.mode)
+  return mode === 'user' ? <Navigate to="/basla" replace /> : <Focus />
+}
+
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <Focus /> },
+      { index: true, element: <ModeIndex /> },
+      { path: 'basla', element: <StartPage /> },
       { path: 'erp-denetimi', element: <ErpAudit /> },
-      { path: 'baslangic', element: <Home /> },
-      { path: 'arastirma', element: <ResearchHub /> },
-      { path: 'veri-analizi', element: <Dataset /> },
-      { path: 'tam-veri-analizi', element: <FullDataset /> },
-      { path: 'veri-kutuphanesi', element: <Library /> },
-      { path: 'model-basarimi', element: <Performance /> },
-      { path: 'arastirma-masasi', element: <Research /> },
-      { path: 'canli-fatura-analizi', element: <LiveInvoices /> },
-      { path: 'fatura-dosyalari', element: <InvoiceDossiers /> },
-      { path: 'arastirmaci-kontrolu', element: <Researcher /> },
+      { path: 'baslangic', element: <AdminOnly><Home /></AdminOnly> },
+      { path: 'arastirma', element: <AdminOnly><ResearchHub /></AdminOnly> },
+      { path: 'veri-analizi', element: <AdminOnly><Dataset /></AdminOnly> },
+      { path: 'tam-veri-analizi', element: <AdminOnly><FullDataset /></AdminOnly> },
+      { path: 'veri-kutuphanesi', element: <AdminOnly><Library /></AdminOnly> },
+      { path: 'model-basarimi', element: <AdminOnly><Performance /></AdminOnly> },
+      { path: 'arastirma-masasi', element: <AdminOnly><Research /></AdminOnly> },
+      { path: 'canli-fatura-analizi', element: <AdminOnly><LiveInvoices /></AdminOnly> },
+      { path: 'fatura-dosyalari', element: <AdminOnly><InvoiceDossiers /></AdminOnly> },
+      { path: 'arastirmaci-kontrolu', element: <AdminOnly><Researcher /></AdminOnly> },
       { path: 'satin-alma-inceleme', element: <Review key="procurement" module="procurement" /> },
       { path: 'ihale-inceleme', element: <Review key="tender" module="tender" /> },
       { path: 'sozlesme-inceleme', element: <Review key="contract" module="contract" /> },
@@ -50,8 +59,8 @@ export const router = createBrowserRouter([
       { path: 'yillik-alim-siniri', element: <Review key="budget" module="budget" /> },
       { path: 'dosyalar', element: <Cases /> },
       { path: 'dosyalar/:id', element: <CaseDetail /> },
-      { path: 'degerlendirme', element: <Evaluation /> },
-      { path: 'degerlendirme/karsilastir', element: <Comparison /> },
+      { path: 'degerlendirme', element: <AdminOnly><Evaluation /></AdminOnly> },
+      { path: 'degerlendirme/karsilastir', element: <AdminOnly><Comparison /></AdminOnly> },
       { path: 'mevzuat', element: <Legislation /> },
       { path: 'yardim', element: <Help /> },
       { path: 'tercihler', element: <Preferences /> },
