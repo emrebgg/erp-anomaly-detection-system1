@@ -40,6 +40,10 @@ const SEEDS = [901, 902, 903, 904, 905, 906]
 const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
 /** Used blind ledgers of the supplier-signal test (941–946), with injected labels (demo). */
 const SUPPLIER_SEEDS = [941, 942, 943, 944, 945, 946]
+/** Used ledgers of the internal-control signal test (1401–1406), with audit trail and injected labels (demo). */
+const CONTROL_SEEDS = [1401, 1402, 1403, 1404, 1405, 1406]
+/** Sample ledgers shown in user mode. */
+const USER_SEEDS = [...SEEDS, CONTROL_SEEDS[0]]
 const TYPES: AuditType[] = [
   'duplicate_invoice',
   'overpayment',
@@ -150,7 +154,7 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
   const [source, setSource] = useState<'sample' | 'upload'>('sample')
   const [seed, setSeed] = useState(SEEDS[0])
   const [file, setFile] = useState<File | null>(null)
-  const effectiveSeed = mode === 'user' && !SEEDS.includes(seed) ? SEEDS[0] : seed
+  const effectiveSeed = mode === 'user' && !USER_SEEDS.includes(seed) ? SEEDS[0] : seed
   const ready = source === 'sample' || !!file
   return (
     <Card>
@@ -181,11 +185,15 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
                 className="w-64"
                 options={
                   mode === 'user'
-                    ? SEEDS.map((s, i) => [String(s), `Örnek defter ${i + 1}`] as [string, string])
+                    ? [
+                        ...SEEDS.map((s, i) => [String(s), `Örnek defter ${i + 1}`] as [string, string]),
+                        [String(CONTROL_SEEDS[0]), `Örnek defter ${SEEDS.length + 1} · kullanıcı kayıtlı`] as [string, string],
+                      ]
                     : [
                         ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
                         ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
                         ...SUPPLIER_SEEDS.map((s, i) => [String(s), `Tedarikçi örüntüsü ${i + 1} · defter ${s}`] as [string, string]),
+                        ...CONTROL_SEEDS.map((s, i) => [String(s), `İşlem izli hastane ${i + 1} · defter ${s}`] as [string, string]),
                       ]
                 }
               />
@@ -1276,7 +1284,11 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
                         {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
                           ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
                           : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
-                        {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
+                        {s.sources.length > 0 && (
+                          <span className="block text-muted">
+                            {s.engine.status === 'control_standard' ? 'Sabitlenmiş uyum standardı' : 'Motorun bağladığı kaynak'}: {s.sources.join(', ')} (hüküm değil)
+                          </span>
+                        )}
                         {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
                           <span key={m} className="block text-muted">
                             Gerekli: {m}

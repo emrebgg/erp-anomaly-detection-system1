@@ -39,6 +39,8 @@ MAX_SIGNAL_LABELS = 2000
 SIGNAL_TYPES = {**review_signals.TYPES, **signals_supplier.TYPES, **signals_control.TYPES}
 # Already-used blind ledgers of the supplier-signal test, with injected labels (demo only).
 SUPPLIER_SEEDS = (941, 942, 943, 944, 945, 946)
+# Already-used ledgers of the internal-control signal test (erp_control_v1 Part A), with trail and labels (demo).
+CONTROL_SEEDS = (1401, 1402, 1403, 1404, 1405, 1406)
 KEEP = 4
 
 
@@ -311,6 +313,9 @@ class Manager:
 
 
 def sample(seed):
+    if seed in CONTROL_SEEDS:
+        from .synth_control import add_trail
+        return add_trail(generate(seed), seed)
     if seed in SUPPLIER_SEEDS:
         from .synth_supplier import generate_with_supplier_signals
         return generate_with_supplier_signals(seed)
