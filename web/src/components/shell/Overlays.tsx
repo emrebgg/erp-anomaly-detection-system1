@@ -129,16 +129,34 @@ const WHATS_NEW_VERSION = '2.0'
 
 export function WhatsNew() {
   const seen = usePrefs((s) => s.whatsNewSeen)
+  const mode = usePrefs((s) => s.mode)
   const set = usePrefs((s) => s.set)
   const open = seen !== WHATS_NEW_VERSION
   const close = () => set({ whatsNewSeen: WHATS_NEW_VERSION })
-  const items = [
-    ['Anomali analizi ve ERP denetimi', 'Kart ödemelerinde sahtecilik adaylarını ve bir yıllık satın alma defterindeki mükerrer fatura, fazla ödeme, bölünmüş alım gibi uyarıları kanıtlarıyla gösterir.'],
-    ['Önce inceleme', 'Kendi Excel veya JSON dosyanızı yükleyin ya da örnekle deneyin. Her bulgu hesaplanan olgular, ilgili kayıtlar ve işlem tarihinde geçerli mevzuatla gelir.'],
-    ['Araştırma ayrı bölümde', 'Model başarımı, veri kütüphanesi ve tam veri taraması menüdeki Araştırma grubunda toplanır; günlük işe karışmaz.'],
-    ['Rapor ve takip', 'Kayıtlı incelemelere durum ve not ekleyin; PDF, Word ve Excel çıktıları bu bilgisayarda üretilir.'],
-    ['Komut paleti', `${keyLabel('mod+k')} ile her ekrana, işleme ve kayıtlı incelemeye yazarak ulaşın.`],
+  const reportEntry: [string, string] = [
+    'Rapor ve takip',
+    'Kayıtlı incelemelere durum ve not ekleyin; PDF, Word ve Excel çıktıları bu bilgisayarda üretilir.',
   ]
+  const modeEntry: [string, string] = [
+    'İki görünüm',
+    'Sağ üstten Kullanıcı ve Yönetici görünümü arasında geçebilirsiniz; yönetici görünümü ölçüm ve araştırma ekranlarını da gösterir.',
+  ]
+  const items: [string, string][] =
+    mode === 'user'
+      ? [
+          ['Defter denetimi', 'Bir yıllık satın alma defterini yükleyin veya örnek defterle deneyin; mükerrer fatura, fazla ödeme, bölünmüş alım gibi riskleri kanıtlarıyla görürsünüz.'],
+          ['Tek dosya incelemesi', 'Bir alımın sipariş, fatura, kabul ve ödeme kayıtlarını adım adım kontrol edin.'],
+          reportEntry,
+          modeEntry,
+        ]
+      : [
+          ['Anomali analizi ve ERP denetimi', 'Kart ödemelerinde sahtecilik adaylarını ve bir yıllık satın alma defterindeki mükerrer fatura, fazla ödeme, bölünmüş alım gibi uyarıları kanıtlarıyla gösterir.'],
+          ['Önce inceleme', 'Kendi Excel veya JSON dosyanızı yükleyin ya da örnekle deneyin. Her bulgu hesaplanan olgular, ilgili kayıtlar ve işlem tarihinde geçerli mevzuatla gelir.'],
+          ['Araştırma ayrı bölümde', 'Model başarımı, veri kütüphanesi ve tam veri taraması menüdeki Araştırma grubunda toplanır; günlük işe karışmaz.'],
+          reportEntry,
+          ['Komut paleti', `${keyLabel('mod+k')} ile her ekrana, işleme ve kayıtlı incelemeye yazarak ulaşın.`],
+          modeEntry,
+        ]
   return (
     <Dialog
       open={open}

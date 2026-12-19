@@ -157,20 +157,22 @@ function ModeSwitch() {
   }
   const btn = (active: boolean) =>
     cn(
-      'h-7 rounded px-2 text-xs transition-colors',
+      'h-7 shrink-0 whitespace-nowrap rounded px-1.5 text-xs transition-colors sm:px-2',
       active ? 'bg-brass-soft font-semibold text-ink' : 'text-muted hover:text-ink',
     )
   return (
     <div
       role="group"
       aria-label="Görünüm modu"
-      className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface p-0.5"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-line bg-surface p-0.5"
     >
       <button type="button" aria-pressed={mode === 'user'} onClick={() => pick('user')} className={btn(mode === 'user')}>
-        Kullanıcı
+        <span className="sm:hidden" aria-hidden>Kul.</span>
+        <span className="sr-only sm:not-sr-only">Kullanıcı</span>
       </button>
       <button type="button" aria-pressed={mode === 'admin'} onClick={() => pick('admin')} className={btn(mode === 'admin')}>
-        Yönetici
+        <span className="sm:hidden" aria-hidden>Yön.</span>
+        <span className="sr-only sm:not-sr-only">Yönetici</span>
       </button>
     </div>
   )
@@ -192,41 +194,41 @@ export function Topbar() {
         <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menüyü aç" onClick={() => setMobile(true)}>
           <MenuIcon />
         </Button>
-        <nav aria-label="Konum" className="hidden min-w-0 items-center gap-1.5 whitespace-nowrap text-sm md:flex">
+        <nav aria-label="Konum" className="hidden min-w-0 flex-1 items-center gap-1.5 whitespace-nowrap text-sm md:flex">
           {pathname !== '/' && pathname !== '/arastirma' && (
             <>
               {routeMode(pathname) === 'research' ? (
-                <Link to="/arastirma" className="text-muted hover:text-ink">Araştırma</Link>
+                <Link to="/arastirma" className="hidden shrink-0 text-muted hover:text-ink 2xl:inline">Araştırma</Link>
               ) : (
-                <Link to={mode === 'user' ? '/basla' : '/'} className="text-muted hover:text-ink">Cerno</Link>
+                <Link to={mode === 'user' ? '/basla' : '/'} className="hidden shrink-0 text-muted hover:text-ink 2xl:inline">Cerno</Link>
               )}
-              <ChevronRight className="size-3.5 text-line-strong" aria-hidden />
+              <ChevronRight className="hidden size-3.5 shrink-0 text-line-strong 2xl:block" aria-hidden />
             </>
           )}
           {pathname.startsWith('/dosyalar/') && (
             <>
-              <Link to="/dosyalar" className="text-muted hover:text-ink">Kayıtlı dosyalar</Link>
-              <ChevronRight className="size-3.5 text-line-strong" aria-hidden />
+              <Link to="/dosyalar" className="hidden shrink-0 text-muted hover:text-ink 2xl:inline">Kayıtlı dosyalar</Link>
+              <ChevronRight className="hidden size-3.5 shrink-0 text-line-strong 2xl:block" aria-hidden />
             </>
           )}
-          <span className="truncate font-semibold text-ink" aria-current="page">{title}</span>
+          <span className="min-w-0 truncate font-semibold text-ink" aria-current="page">{title}</span>
         </nav>
-        <span className="truncate font-semibold md:hidden">{title}</span>
+        <span className="min-w-0 flex-1 truncate font-semibold md:hidden">{title}</span>
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <ModeSwitch />
           <button
             type="button"
             onClick={() => setPalette(true)}
             data-tour="search"
-            className="group hidden h-9 w-56 items-center xl:w-72 gap-2 rounded-md border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink-2 md:flex"
+            className="group hidden h-9 w-56 items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink-2 xl:flex 2xl:w-72"
           >
             <Search className="size-4" />
             <span className="flex-1 text-left">Ara veya komut çalıştır…</span>
             <Kbd>{MOD}</Kbd>
             <Kbd>K</Kbd>
           </button>
-          <Button variant="ghost" size="icon" className="md:hidden" aria-label="Ara" onClick={() => setPalette(true)}>
+          <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Ara" onClick={() => setPalette(true)}>
             <Search />
           </Button>
           <QuickBar />

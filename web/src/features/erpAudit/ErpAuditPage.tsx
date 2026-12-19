@@ -1083,7 +1083,14 @@ function signalDetail(s: ReviewSignal): string | null {
   return null
 }
 
+function plainSignalStatus(status: string): string {
+  if (status === 'insufficient_evidence') return 'Belge gerekli'
+  if (status === 'review_candidate') return 'İncelenmeli'
+  return 'Bilgi amaçlı'
+}
+
 function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency: string | null; rid: string }) {
+  const mode = usePrefs((s) => s.mode)
   const [type, setType] = useState<SignalType | null>(null)
   const [all, setAll] = useState(false)
   const items = block.items.filter((s) => !type || s.type === type)
@@ -1157,15 +1164,21 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
                     {s.type === 'shared_bank_reference' && <span className="block">banka işlem no {String(s.detail.bank_reference)}</span>}
                   </td>
                   <td className="py-1.5 text-xs text-ink-2">
-                    {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
-                      ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
-                      : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
-                    {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
-                    {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
-                      <span key={m} className="block text-muted">
-                        Gerekli: {m}
-                      </span>
-                    ))}
+                    {mode === 'user' ? (
+                      plainSignalStatus(s.engine.status)
+                    ) : (
+                      <>
+                        {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
+                          ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
+                          : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
+                        {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
+                        {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
+                          <span key={m} className="block text-muted">
+                            Gerekli: {m}
+                          </span>
+                        ))}
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}
