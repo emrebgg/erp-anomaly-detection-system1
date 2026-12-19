@@ -110,11 +110,14 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
   const notifyOnFinish = usePrefs((s) => s.notifyOnFinish)
   const collapsed = usePrefs((s) => s.sidebarCollapsed)
   const touchRecent = usePrefs((s) => s.touchRecent)
+  const isUser = usePrefs((s) => s.mode) === 'user'
   const setExportTarget = useActions((s) => s.setExportTarget)
   const setPageActions = useActions((s) => s.setPage)
 
   const [tab, setTab] = useState(cfg.tables[0].key)
   const [resultsTab, setResultsTab] = useState('findings')
+  const effectiveResultsTab =
+    isUser && resultsTab !== 'findings' && resultsTab !== 'checks' ? 'findings' : resultsTab
   const [running, setRunning] = useState<{ at: number; ctrl: AbortController } | null>(null)
   const [importBusy, setImportBusy] = useState(false)
   const [importIssues, setImportIssues] = useState<ApiIssue[]>([])
@@ -794,6 +797,11 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
             <span>
               <span className="eyebrow">Adım 1</span>
               <span id="prep" className="mt-0.5 block text-lg font-bold text-ink">Kayıtları hazırla</span>
+              {isUser && (
+                <span className="mt-1 block text-sm font-normal text-muted">
+                  {"Başlamak için üstten Örnekle dene'yi seçin ya da Şablon'u indirip kendi kayıtlarınızla doldurun."}
+                </span>
+              )}
             </span>
             <span className="flex items-center gap-3 text-sm text-muted">
               {totalRows > 0 && <span className="tnum">{totalRows} kayıt</span>}
@@ -952,16 +960,24 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
               </div>
             </div>
 
-            <Card className="grid grid-cols-2 gap-6 p-5 sm:grid-cols-3 lg:grid-cols-5">
+            {isUser && (
+              <Notice tone="info" title="Sonuçları nasıl okumalı?">
+                İnceleme adayı: kayıtlarda açıklanması gereken bir fark var. Eksik kanıt: karar için belge eksik. Her bulguyu açıp kanıt kayıtlarını ve mevzuat dayanağını kontrol edin; sonuç hukuki karar değildir.
+              </Notice>
+            )}
+
+            <Card className={cn('grid gap-6 p-5 sm:grid-cols-3', isUser ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-5')}>
               <Stat label="İnceleme adayı" value={sum.candidates} tone="serious" />
               <Stat label="Eksik kanıt" value={sum.insufficient} tone="warning" />
-              <Stat label={<Term id="kosullu">Koşullu şüphe</Term>} value={sum.conditional} tone="critical" />
+              {!isUser && <Stat label={<Term id="kosullu">Koşullu şüphe</Term>} value={sum.conditional} tone="critical" />}
               <Stat label="Çalışan kontrol" value={sum.checks} hint={`${sum.quiet} kontrolde işaret yok`} />
-              <Stat
-                label="Önceki çalıştırmaya göre"
-                value={diff ? `${[...diff.kinds.values()].filter((k) => k === 'new').length} yeni` : '—'}
-                hint={diff ? `${[...diff.kinds.values()].filter((k) => k === 'changed').length} değişen · ${diff.resolved.length} kaybolan` : 'İlk çalıştırma'}
-              />
+              {!isUser && (
+                <Stat
+                  label="Önceki çalıştırmaya göre"
+                  value={diff ? `${[...diff.kinds.values()].filter((k) => k === 'new').length} yeni` : '—'}
+                  hint={diff ? `${[...diff.kinds.values()].filter((k) => k === 'changed').length} değişen · ${diff.resolved.length} kaybolan` : 'İlk çalıştırma'}
+                />
+              )}
             </Card>
 
             {limitations.length > 0 && (
@@ -974,13 +990,13 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
             )}
 
             <Card className="overflow-hidden">
-              <Tabs value={resultsTab} onValueChange={setResultsTab}>
+              <Tabs value={effectiveResultsTab} onValueChange={setResultsTab}>
                 <div className="px-3">
                   <TabsList className="border-b-0">
                     <TabsTrigger value="findings" count={views.length}>Bulgular</TabsTrigger>
                     <TabsTrigger value="checks" count={checks.length}>Kontroller</TabsTrigger>
-                    {module === 'procurement' && <TabsTrigger value="process">Süreç ve ML</TabsTrigger>}
-                    <TabsTrigger value="steps">Çalışan adımlar</TabsTrigger>
+                    {!isUser && module === 'procurement' && <TabsTrigger value="process">Süreç ve ML</TabsTrigger>}
+                    {!isUser && <TabsTrigger value="steps">Çalışan adımlar</TabsTrigger>}
                   </TabsList>
                 </div>
                 <div className="border-t border-line">
@@ -990,14 +1006,16 @@ export default function ReviewPage({ module }: { module: ModuleKey }) {
                   <TabsContent value="checks">
                     <ChecksTable checks={checks} />
                   </TabsContent>
-                  {module === 'procurement' && (
+                  {!isUser && module === 'procurement' && (
                     <TabsContent value="process" className="p-4">
                       <ProcessPanel result={st.result} />
                     </TabsContent>
                   )}
-                  <TabsContent value="steps" className="p-5">
-                    <StepsRan result={st.result} module={module} views={views} />
-                  </TabsContent>
+                  {!isUser && (
+                    <TabsContent value="steps" className="p-5">
+                      <StepsRan result={st.result} module={module} views={views} />
+                    </TabsContent>
+                  )}
                 </div>
               </Tabs>
             </Card>
