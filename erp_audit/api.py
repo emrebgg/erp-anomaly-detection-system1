@@ -84,6 +84,7 @@ FRESH_V4_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v4.json'
 FRESH_V5_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v5.json'
 FRESH_V6_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v6.json'
 FRESH_V7_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v7.json'
+FRESH_V8_REPORT = ROOT / 'docs/benchmarks/erp_audit_v1/fresh_blind_test_v8.json'
 # Real BPI 2019 SAP log, known payments injected into the real background (research_tools.bpi_injection), newest first.
 REAL_RUNS = (('v3 · tekrar', 'bpi_injection_v1/result_v3_replication.json', 'erp_audit_v1/bpi2019_alert_review_v3_964.json'),
              ('v3', 'bpi_injection_v1/result_v3.json', 'erp_audit_v1/bpi2019_alert_review_v3.json'))
@@ -204,7 +205,7 @@ def register(app, model_lock, client_factory, storage=None):
             raise HTTPException(503, 'Kilitli test raporu okunamadı.') from None
         # Pre-registered single blind runs, newest first (python -m erp_audit.benchmark fresh / fresh-v4).
         body['fresh_runs'] = []
-        for label, path in (('v7 · eşleştirici v3', FRESH_V7_REPORT), ('v6 · eşleştirici v2', FRESH_V6_REPORT), ('v5', FRESH_V5_REPORT), ('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
+        for label, path in (('v8 · güncel sistem', FRESH_V8_REPORT), ('v7 · eşleştirici v3', FRESH_V7_REPORT), ('v6 · eşleştirici v2', FRESH_V6_REPORT), ('v5', FRESH_V5_REPORT), ('v4', FRESH_V4_REPORT), ('v3', FRESH_REPORT)):
             try:
                 fresh = json.loads(path.read_text(encoding='utf-8'))
                 row = {k: fresh[k] for k in ('seeds', 'per_type', 'overall', 'duplicate_exact_rule_only',

@@ -243,7 +243,8 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
         />
         <Stat
           label="Risk altındaki tutar"
-          value={money(risk, currency)}
+          className="min-w-0"
+          value={<span className="block whitespace-nowrap text-lg">{money(risk, currency)}</span>}
           hint={currency ? 'Uyarıların toplamı; kayıp değildir' : `Para birimleri farklı (${(run.currencies ?? []).join(', ')}); toplanmadı`}
         />
         {run.score ? (
@@ -1404,6 +1405,86 @@ function MatcherV2Card({ runs }: { runs: MatcherV2Run[] }) {
   )
 }
 
+function OverviewCard({ b }: { b: Benchmark }) {
+  const blind = b.fresh_runs?.[0] ?? b.fresh
+  const bpi = b.real_data_runs?.[0]
+  const v3 = b.matcher_v3_runs ?? []
+  const v2 = b.matcher_v2_runs ?? []
+  const recalls = [
+    ...v3.filter((r) => r.v2.recall !== null).map((r) => ({ name: SOURCE_NAME[r.source], recall: r.v2.recall as number })),
+    ...v2.filter((r) => !v3.some((x) => x.source === r.source && x.v2.recall !== null)).map((r) => ({ name: SOURCE_NAME[r.source], recall: r.gate_on.recall })),
+  ]
+  const shares = v3.map((r) => ({ name: SOURCE_NAME[r.source], share: r.v2.likely_duplicate_share, n: r.v2.sample_n }))
+  const real = (t: AuditType): { text: string; tone: Tone } => {
+    if (t === 'overpayment' || t === 'payment_before_acceptance') {
+      const r = bpi?.per_type[t]
+      return r
+        ? { text: `${int.format(r.tp)}/${int.format(r.injected)} yakalandı (${p(r.recall)}), ${int.format(r.new_false_alerts)} yanlış uyarı · BPI 2019 SAP logu`, tone: 'good' }
+        : { text: '—', tone: 'neutral' }
+    }
+    if (t === 'duplicate_invoice')
+      return {
+        text:
+          `Eklenen mükerrerleri yakalama ${recalls.map((r) => `${r.name} ${p(r.recall)}`).join(' · ')}. ` +
+          `Ama defterin kendi model uyarılarından okunan örnekte olası mükerrer payı yalnız ${shares.map((s) => `${s.name} ${p(s.share)}`).join(' · ')}: isabet düşük.`,
+        tone: 'warning',
+      }
+    return { text: 'Ölçülemedi: açık gerçek defterlerde alım yöntemi, 22/d belgesi ve onay tarihi alanı yok.', tone: 'neutral' }
+  }
+  return (
+    <Card>
+      <CardHeader
+        title="Özet: güncel sistem ne kadar doğru?"
+        description={`Her anomali türü için iki ölçüm: önceden kayıtlı sentetik kör test${blind ? ` (${blind.version}, defterler ${blind.seeds[0]}–${blind.seeds[blind.seeds.length - 1]})` : ''} ve bilinen anomalilerin eklendiği gerçek defterler.`}
+        actions={<Badge tone="info">Sunum özeti</Badge>}
+      />
+      <div className="overflow-x-auto px-5 py-4">
+        <table className="w-full min-w-[40rem] text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Anomali türü</th>
+              <th className="py-1 pr-3 font-semibold">Sentetik kör test · isabet / yakalama</th>
+              <th className="py-1 pr-3 font-semibold">Gerçek veri</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TYPES.map((t) => {
+              const r = blind?.per_type[t]
+              const g = real(t)
+              return (
+                <tr key={t} className="border-t border-line align-top">
+                  <td className="py-2 pr-3 font-semibold text-ink">{TYPE_META[t].label}</td>
+                  <td className="tnum py-2 pr-3">{r ? `${p(r.precision)} / ${p(r.recall)}` : '—'}</td>
+                  <td className="py-2 pr-3">
+                    <Badge tone={g.tone}>{g.tone === 'good' ? 'Doğrulandı' : g.tone === 'warning' ? 'Kısmen' : 'Ölçülmedi'}</Badge>
+                    <span className="ml-2 text-xs text-ink-2">{g.text}</span>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+        <ul className="mt-4 grid gap-1.5 text-xs text-ink-2">
+          <li>
+            <b className="text-ink">Yöntem.</b> Her ölçümün kuralı, tohumu ve başarı ölçütü koşudan önce git'e kaydedildi; sonuç görüldükten sonra
+            ayar yapılmadı. Tutmayan değişiklik varsayılan olmadı (eşleştirici v3).
+          </li>
+          <li>
+            <b className="text-ink">Gerçek veri nasıl ölçüldü.</b> Gerçek bir defterin üzerine bilinen anomaliler eklendi; sistem değiştirilmeden tarandı.
+            Eklenenler yakalama oranını, defterin kendi uyarılarından okunan rastgele örnek isabeti verir (okuyan Claude, insan denetçi değil).
+          </li>
+          <li>
+            <b className="text-ink">Ne iddia edilmez.</b> Uyarılar inceleme adayıdır, hukuki hüküm değildir. Kural türlerindeki %100 kuralın doğru
+            kodlandığını gösterir; mükerrer fatura için gerçek veride yüksek isabet henüz yok.
+          </li>
+        </ul>
+      </div>
+    </Card>
+  )
+}
+
+const SOURCE_NAME: Record<string, string> = { fulton: 'Fulton', montgomery: 'Montgomery', college_station: 'College Station' }
+
 function FreshBlindCard({ f, latest }: { f: NonNullable<Benchmark['fresh']>; latest: boolean }) {
   return (
     <Card>
@@ -1762,16 +1843,32 @@ export default function ErpAuditPage() {
           description="Sistemin gerçek SAP logunda, önceden kayıtlı kör testlerde ve geliştirme sürecindeki kilitli testte ölçülen başarımı. Kendi taramanızın sonucundan bağımsızdır."
         />
       )}
-      {(bench.data?.real_data_runs ?? []).map((r, i) => (
-        <RealDataCard key={r.version} r={r} latest={i === 0} />
-      ))}
-      {!!bench.data?.matcher_v3_runs?.length && <MatcherV3Card runs={bench.data.matcher_v3_runs} />}
+      {bench.data && <OverviewCard b={bench.data} />}
+      {bench.data?.real_data_runs?.[0] && <RealDataCard r={bench.data.real_data_runs[0]} latest />}
       {!!bench.data?.matcher_v2_runs?.length && <MatcherV2Card runs={bench.data.matcher_v2_runs} />}
-      {bench.data?.real_duplicate_run && <RealDuplicateCard r={bench.data.real_duplicate_run} />}
-      {(bench.data?.fresh_runs ?? (bench.data?.fresh ? [bench.data.fresh] : [])).map((f, i) => (
-        <FreshBlindCard key={f.version} f={f} latest={i === 0} />
-      ))}
-      {bench.data && <BenchmarkCard b={bench.data} />}
+      {bench.data?.fresh_runs?.[0] && <FreshBlindCard f={bench.data.fresh_runs[0]} latest />}
+      {bench.data && (
+        <details className="rounded-lg border border-line bg-surface p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-ink">
+            Geliştirme geçmişi: önceki koşular ve varsayılan olmayan denemeler
+          </summary>
+          <p className="mt-2 text-xs text-muted">
+            Sırayla: eşleştirici v3 denemesi (ölçüt tutmadı), v2'den önceki Fulton ölçümü, önceki kör testler, ilk BPI koşusu ve geliştirme
+            sürecindeki kilitli test. Hepsi yayımlandığı gibi duruyor.
+          </p>
+          <div className="mt-4 grid gap-4">
+            {!!bench.data.matcher_v3_runs?.length && <MatcherV3Card runs={bench.data.matcher_v3_runs} />}
+            {bench.data.real_duplicate_run && <RealDuplicateCard r={bench.data.real_duplicate_run} />}
+            {(bench.data.fresh_runs ?? []).slice(1).map((f) => (
+              <FreshBlindCard key={f.version} f={f} latest={false} />
+            ))}
+            {(bench.data.real_data_runs ?? []).slice(1).map((r) => (
+              <RealDataCard key={r.version} r={r} latest={false} />
+            ))}
+            <BenchmarkCard b={bench.data} />
+          </div>
+        </details>
+      )}
     </div>
   )
 }
