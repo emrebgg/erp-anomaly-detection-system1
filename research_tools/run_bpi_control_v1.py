@@ -31,13 +31,17 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', required=True)
+    # Protocol said 60,000-invoice chunks; with the trail a chunk exceeds the 64 MB upload limit, so chunks are
+    # smaller. Chunks never split a purchase document and all three rules look inside one case, so the chunk size
+    # cannot change which signals are found. Recorded in the output as a disclosed deviation.
+    parser.add_argument('--max-invoices', type=int, default=25000)
     args = parser.parse_args()
     started = time.time()
     cases, events = ingest_bpi.load()
     found = {t: [] for t in signals_control.TYPES}
     totals = Counter()
     persons, ledgers = set(), []
-    for ledger, _ in ingest_bpi.convert(cases, events, mapping=3, trail=True):
+    for ledger, _ in ingest_bpi.convert(cases, events, max_invoices=args.max_invoices, mapping=3, trail=True):
         parsed = parse_ledger(json.dumps(ledger).encode())
         persons |= {t['user'] for t in parsed['trail'] if t['actor'] == 'person'}
         for t in ('orders', 'invoices', 'receipts', 'payments', 'trail'):
@@ -64,7 +68,10 @@ def main():
         return hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out = {'version': signals_control.VERSION, 'protocol': 'docs/benchmarks/erp_control_v1/protocol.md',
-           'commit': commit, 'sample_seed': SAMPLE_SEED,
+           'commit': commit, 'sample_seed': SAMPLE_SEED, 'max_invoices_per_chunk': args.max_invoices,
+           'deviation': 'Chunks of %d invoices instead of 60,000: a 60,000-invoice chunk with its trail exceeds the '
+                        '64 MB upload limit. Chunks keep purchase documents whole and the rules are per case, so the '
+                        'chunk size does not change the signals.' % args.max_invoices,
            'code_sha256': {p: file_sha(p) for p in ('erp_audit/signals_control.py', 'erp_audit/trail.py',
                                                     'erp_audit/ingest_bpi.py', 'research_tools/check_bpi_control.py')},
            'records': dict(totals), 'person_users': len(persons), 'ledgers': ledgers,
