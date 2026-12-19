@@ -81,7 +81,7 @@ export const NAV: NavGroup[] = [
     hub: '/arastirma',
     adminOnly: true,
     items: [
-      { to: '/arastirma', label: 'Araştırma özeti', icon: FlaskConical, hotkey: 'g a', description: 'Tez kanıtlarının haritası ve önerilen sıra' },
+      { to: '/arastirma', label: 'Tez özeti', icon: FlaskConical, hotkey: 'g a', description: 'Araştırma sorusu, katkılar, sonuçlar ve sınırlar' },
       { to: '/model-basarimi', label: 'Model başarımı', icon: Gauge, description: 'Doğruluk · yakalama · yanlış alarm · kaçırılan kayıtlar' },
       { to: '/veri-kutuphanesi', label: 'Veri kütüphanesi', icon: Database, description: 'Çok kaynak · kapsam matrisi · ML ve kanıt' },
       { to: '/canli-fatura-analizi', label: 'Canlı fatura analizi', icon: ScanSearch, description: 'Donmuş model · yeni veri · geçmiş kanıtı' },

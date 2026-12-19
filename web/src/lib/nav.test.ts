@@ -20,7 +20,7 @@ describe('route mode and titles', () => {
     expect(pageTitle('/dosyalar')).toBe('Kayıtlı dosyalar')
     expect(pageTitle('/dosyalar/')).toBe('Kayıtlı dosyalar')
     expect(pageTitle('/dosyalar/abc')).toBe('Kayıt ayrıntısı')
-    expect(pageTitle('/arastirma')).toBe('Araştırma özeti')
+    expect(pageTitle('/arastirma')).toBe('Tez özeti')
   })
 
   it('normalises only trailing slashes', () => {

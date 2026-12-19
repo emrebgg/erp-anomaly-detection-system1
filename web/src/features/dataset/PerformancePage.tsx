@@ -435,6 +435,188 @@ export default function PerformancePage() {
     setSelected(id)
     requestAnimationFrame(() => detail.current?.scrollIntoView({ block: 'start' }))
   }
+  const noCompletedLiveAnalysis =
+    !!data && data.state !== 'running' && (data.state !== 'completed' || measured.length === 0)
+  const liveAnalysis =
+    data && !view.isError ? (
+      <>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            [
+              'Ölçülen kaynak',
+              `${measured.length} / ${data.datasets.length}`,
+              'Etiketli, puanlanmış ayrı değerlendirme',
+            ],
+            [
+              'Ortak %80 hedefi',
+              measured.length
+                ? `${measured.filter((d) => d.metrics?.target_precision_recall_80_met).length} / ${measured.length}`
+                : 'Ölçüm yok',
+              'Kesinlik ve yakalama birlikte; yeterli sınıf desteği',
+            ],
+            [
+              'Anlam ve hukuk doğruluğu',
+              'Ölçülmedi',
+              'RAG/LLM kaynak bağı kabulü bu ölçümün yerine geçmez',
+            ],
+          ].map(([label, number, text]) => (
+            <Card key={label} className="p-5">
+              <p className="eyebrow">{label}</p>
+              <p className="tnum mt-3 text-2xl font-bold text-ink">{number}</p>
+              <p className="mt-2 text-xs text-muted">{text}</p>
+            </Card>
+          ))}
+        </div>
+        {data.state !== 'completed' && (
+          <Notice
+            tone={data.state === 'failed' ? 'warning' : 'info'}
+            title={data.state === 'running' ? 'Analiz sürüyor' : 'Tamamlanmış çoklu analiz yok'}
+          >
+            {data.state === 'running'
+              ? `${fmt.num(data.processed)} / ${fmt.num(data.total)} girdi. Tamamlanmadan kısmi oran gösterilmez.`
+              : (data.error ?? 'Veri kütüphanesinde kaynakları analiz edin; sonuçlar burada görünür.')}
+          </Notice>
+        )}
+        <Card className="overflow-hidden">
+          <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line p-4 sm:p-5">
+            <div>
+              <h2 className="text-lg font-bold text-ink">Veri setlerine göre karşılaştırma</h2>
+              <p className="mt-2 text-xs text-muted">
+                Yalnız ML kararlarının etiketli değerlendirmesi. Kaynak türleri ve aynı yayının tabloları
+                tek bir başarı oranında toplanmaz.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  if (showAll && chosen?.measurement_state !== 'measured')
+                    setSelected(measured[0]?.source.id ?? '')
+                  setShowAll(!showAll)
+                }}
+              >
+                {showAll ? 'Yalnız ölçülenleri göster' : `Tüm ${data.datasets.length} kaynağı göster`}
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => saveJson(data, 'model-basarimi.json')}>
+                <Download /> JSON
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() =>
+                  saveText(performanceCsv(data), 'model-basarimi.csv', 'text/csv;charset=utf-8')
+                }
+              >
+                <Download /> CSV
+              </Button>
+            </div>
+          </header>
+          <div className="max-h-[32rem] overflow-auto" tabIndex={0}>
+            <table
+              className="w-full min-w-[900px] text-left text-xs"
+              aria-label="Veri seti bazında model başarımı"
+            >
+              <thead className="sticky top-0 z-10 bg-surface-2">
+                <tr className="border-b border-line bg-surface-2 text-muted">
+                  <th className="px-4 py-3">Kaynak ve model</th>
+                  <th>Doğruluk</th>
+                  <th>Kesinlik</th>
+                  <th>Yakalama</th>
+                  <th>F1</th>
+                  <th>Yanlış alarm</th>
+                  <th>Kaçırılan</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((d) => (
+                  <tr
+                    key={d.source.id}
+                    className={cn(
+                      'border-b border-line',
+                      chosen?.source.id === d.source.id && 'bg-brass-soft/30',
+                    )}
+                  >
+                    <th className="max-w-xs px-4 py-4 font-normal">
+                      <button
+                        type="button"
+                        className="text-left font-bold text-ink underline decoration-brass/40 underline-offset-4 hover:text-brass"
+                        onClick={() => choose(d.source.id)}
+                      >
+                        {d.source.name}
+                      </button>
+                      <span className="mt-1 block text-muted">
+                        {sourceKinds[d.source.kind] ?? d.source.kind} · {modelName(d.model.method)}
+                      </span>
+                    </th>
+                    {d.metrics && d.measurement_state === 'measured' ? (
+                      <>
+                        {[d.metrics.accuracy, d.metrics.precision, d.metrics.recall, d.metrics.f1].map(
+                          (n, i) => (
+                            <td key={i} className="tnum px-2 font-semibold">
+                              {percent(n)}
+                            </td>
+                          ),
+                        )}
+                        <td className="tnum px-2 text-serious">{fmt.num(d.metrics.fp)}</td>
+                        <td className="tnum px-2 text-serious">{fmt.num(d.metrics.fn)}</td>
+                      </>
+                    ) : (
+                      <td colSpan={6} className="px-2 text-muted">
+                        Ölçülmedi · {d.reason}
+                      </td>
+                    )}
+                  </tr>
+                ))}
+                {!rows.length && (
+                  <tr>
+                    <td colSpan={7} className="p-6 text-muted">
+                      Henüz etiketli model ölçümü yok. Tüm kaynakların durumunu açabilirsiniz.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <p className="px-4 py-3 text-xs text-muted">
+            Son çalışma: {fmt.dateTime(data.started_at)}. Bir kaynak adına basarak ayrıntıyı açın.
+          </p>
+        </Card>
+        {chosen && (
+          <section ref={detail} className="scroll-mt-24">
+            <SelectedResult key={`${data.run_id}:${chosen.source.id}`} value={chosen} runId={data.run_id} />
+          </section>
+        )}
+        <Card role="region" className="space-y-3 p-4 sm:p-6" aria-label="Tam BPI taramasının ölçüm durumu">
+          <h2 className="text-base font-bold text-ink">Tam BPI kaynağı · kural taraması</h2>
+          {bpi.isError || full.isError ? (
+            <Notice tone="warning" title="Tam kaynak durumu alınamadı">
+              Tam tarama ekranından kaynağı kontrol edin.
+            </Notice>
+          ) : full.data?.status === 'completed' && full.data.result ? (
+            <p className="text-sm text-ink-2">
+              {fmt.num(full.data.result.counts.cases)} kayıt · {fmt.num(full.data.result.counts.events)}{' '}
+              olay · {fmt.num(full.data.result.counts.candidates)} inceleme adayı.
+            </p>
+          ) : (
+            <p className="text-sm text-muted">
+              {full.data?.status === 'running'
+                ? 'Tam tarama sürüyor.'
+                : 'Bu açılışta doğrulanmış tamamlanmış tam tarama gösterilmedi.'}
+            </p>
+          )}
+          <p className="text-xs leading-relaxed text-muted">
+            Aday sayısı doğruluk oranı değildir. Tam kaynak için bağımsız hedef etiketli ML, kural veya
+            hukuk doğruluğu ölçülmedi.
+          </p>
+          <Button asChild size="sm" variant="ghost">
+            <Link to="/tam-veri-analizi">
+              Tam kaynak ve olay kanıtını aç <ArrowRight />
+            </Link>
+          </Button>
+        </Card>
+      </>
+    ) : null
   return (
     <Page wide>
       <PageHeader
@@ -475,182 +657,27 @@ export default function PerformancePage() {
       )}
       {data && !view.isError && (
         <div className="space-y-6">
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              [
-                'Ölçülen kaynak',
-                `${measured.length} / ${data.datasets.length}`,
-                'Etiketli, puanlanmış ayrı değerlendirme',
-              ],
-              [
-                'Ortak %80 hedefi',
-                measured.length
-                  ? `${measured.filter((d) => d.metrics?.target_precision_recall_80_met).length} / ${measured.length}`
-                  : 'Ölçüm yok',
-                'Kesinlik ve yakalama birlikte; yeterli sınıf desteği',
-              ],
-              [
-                'Anlam ve hukuk doğruluğu',
-                'Ölçülmedi',
-                'RAG/LLM kaynak bağı kabulü bu ölçümün yerine geçmez',
-              ],
-            ].map(([label, number, text]) => (
-              <Card key={label} className="p-5">
-                <p className="eyebrow">{label}</p>
-                <p className="tnum mt-3 text-2xl font-bold text-ink">{number}</p>
-                <p className="mt-2 text-xs text-muted">{text}</p>
-              </Card>
-            ))}
-          </div>
-          {data.state !== 'completed' && (
-            <Notice
-              tone={data.state === 'failed' ? 'warning' : 'info'}
-              title={data.state === 'running' ? 'Analiz sürüyor' : 'Tamamlanmış çoklu analiz yok'}
-            >
-              {data.state === 'running'
-                ? `${fmt.num(data.processed)} / ${fmt.num(data.total)} girdi. Tamamlanmadan kısmi oran gösterilmez.`
-                : (data.error ?? 'Veri kütüphanesinde kaynakları analiz edin; sonuçlar burada görünür.')}
-            </Notice>
-          )}
-          <Card className="overflow-hidden">
-            <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line p-4 sm:p-5">
-              <div>
-                <h2 className="text-lg font-bold text-ink">Veri setlerine göre karşılaştırma</h2>
-                <p className="mt-2 text-xs text-muted">
-                  Yalnız ML kararlarının etiketli değerlendirmesi. Kaynak türleri ve aynı yayının tabloları
-                  tek bir başarı oranında toplanmaz.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    if (showAll && chosen?.measurement_state !== 'measured')
-                      setSelected(measured[0]?.source.id ?? '')
-                    setShowAll(!showAll)
-                  }}
-                >
-                  {showAll ? 'Yalnız ölçülenleri göster' : `Tüm ${data.datasets.length} kaynağı göster`}
-                </Button>
-                <Button size="sm" variant="ghost" onClick={() => saveJson(data, 'model-basarimi.json')}>
-                  <Download /> JSON
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() =>
-                    saveText(performanceCsv(data), 'model-basarimi.csv', 'text/csv;charset=utf-8')
-                  }
-                >
-                  <Download /> CSV
-                </Button>
-              </div>
-            </header>
-            <div className="max-h-[32rem] overflow-auto" tabIndex={0}>
-              <table
-                className="w-full min-w-[900px] text-left text-xs"
-                aria-label="Veri seti bazında model başarımı"
-              >
-                <thead className="sticky top-0 z-10 bg-surface-2">
-                  <tr className="border-b border-line bg-surface-2 text-muted">
-                    <th className="px-4 py-3">Kaynak ve model</th>
-                    <th>Doğruluk</th>
-                    <th>Kesinlik</th>
-                    <th>Yakalama</th>
-                    <th>F1</th>
-                    <th>Yanlış alarm</th>
-                    <th>Kaçırılan</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((d) => (
-                    <tr
-                      key={d.source.id}
-                      className={cn(
-                        'border-b border-line',
-                        chosen?.source.id === d.source.id && 'bg-brass-soft/30',
-                      )}
-                    >
-                      <th className="max-w-xs px-4 py-4 font-normal">
-                        <button
-                          type="button"
-                          className="text-left font-bold text-ink underline decoration-brass/40 underline-offset-4 hover:text-brass"
-                          onClick={() => choose(d.source.id)}
-                        >
-                          {d.source.name}
-                        </button>
-                        <span className="mt-1 block text-muted">
-                          {sourceKinds[d.source.kind] ?? d.source.kind} · {modelName(d.model.method)}
-                        </span>
-                      </th>
-                      {d.metrics && d.measurement_state === 'measured' ? (
-                        <>
-                          {[d.metrics.accuracy, d.metrics.precision, d.metrics.recall, d.metrics.f1].map(
-                            (n, i) => (
-                              <td key={i} className="tnum px-2 font-semibold">
-                                {percent(n)}
-                              </td>
-                            ),
-                          )}
-                          <td className="tnum px-2 text-serious">{fmt.num(d.metrics.fp)}</td>
-                          <td className="tnum px-2 text-serious">{fmt.num(d.metrics.fn)}</td>
-                        </>
-                      ) : (
-                        <td colSpan={6} className="px-2 text-muted">
-                          Ölçülmedi · {d.reason}
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                  {!rows.length && (
-                    <tr>
-                      <td colSpan={7} className="p-6 text-muted">
-                        Henüz etiketli model ölçümü yok. Tüm kaynakların durumunu açabilirsiniz.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-            <p className="px-4 py-3 text-xs text-muted">
-              Son çalışma: {fmt.dateTime(data.started_at)}. Bir kaynak adına basarak ayrıntıyı açın.
-            </p>
-          </Card>
-          {chosen && (
-            <section ref={detail} className="scroll-mt-24">
-              <SelectedResult key={`${data.run_id}:${chosen.source.id}`} value={chosen} runId={data.run_id} />
-            </section>
-          )}
-          <Card role="region" className="space-y-3 p-4 sm:p-6" aria-label="Tam BPI taramasının ölçüm durumu">
-            <h2 className="text-base font-bold text-ink">Tam BPI kaynağı · kural taraması</h2>
-            {bpi.isError || full.isError ? (
-              <Notice tone="warning" title="Tam kaynak durumu alınamadı">
-                Tam tarama ekranından kaynağı kontrol edin.
+          {noCompletedLiveAnalysis ? (
+            <>
+              <Notice tone="info" title="Kayıtlı ölçüm sonuçları">
+                Bu kurulumda yeni bir çoklu analiz çalıştırılmadı. Aşağıda, sabitlenmiş eğitim/doğrulama
+                ayrımıyla elde edilen ve sürümle gelen dondurulmuş sonuçlar gösteriliyor. Yeni analiz için
+                Veri kütüphanesi&apos;ni kullanabilirsiniz.
               </Notice>
-            ) : full.data?.status === 'completed' && full.data.result ? (
-              <p className="text-sm text-ink-2">
-                {fmt.num(full.data.result.counts.cases)} kayıt · {fmt.num(full.data.result.counts.events)}{' '}
-                olay · {fmt.num(full.data.result.counts.candidates)} inceleme adayı.
-              </p>
-            ) : (
-              <p className="text-sm text-muted">
-                {full.data?.status === 'running'
-                  ? 'Tam tarama sürüyor.'
-                  : 'Bu açılışta doğrulanmış tamamlanmış tam tarama gösterilmedi.'}
-              </p>
-            )}
-            <p className="text-xs leading-relaxed text-muted">
-              Aday sayısı doğruluk oranı değildir. Tam kaynak için bağımsız hedef etiketli ML, kural veya
-              hukuk doğruluğu ölçülmedi.
-            </p>
-            <Button asChild size="sm" variant="ghost">
-              <Link to="/tam-veri-analizi">
-                Tam kaynak ve olay kanıtını aç <ArrowRight />
-              </Link>
-            </Button>
-          </Card>
-          <ModelTrialV5 />
+              <ModelTrialV5 />
+              <details className="rounded-lg border border-line bg-surface p-4">
+                <summary className="cursor-pointer text-sm font-bold text-ink">
+                  Canlı analiz durumu (bu kurulum)
+                </summary>
+                <div className="mt-4 space-y-6">{liveAnalysis}</div>
+              </details>
+            </>
+          ) : (
+            <>
+              {liveAnalysis}
+              <ModelTrialV5 />
+            </>
+          )}
           <ModelTrial />
           <details className="rounded-lg border border-line bg-surface p-4">
             <summary className="cursor-pointer text-sm font-bold text-ink">
