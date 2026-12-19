@@ -15,6 +15,7 @@ import {
   useTriageImport,
   type AlertDetail,
   type AuditAlert,
+  type AuditFinding,
   type AuditRun,
   type AuditType,
   type Benchmark,
@@ -39,6 +40,10 @@ const SEEDS = [901, 902, 903, 904, 905, 906]
 const SIGNAL_SEEDS = [921, 922, 923, 924, 925, 926]
 /** Used blind ledgers of the supplier-signal test (941–946), with injected labels (demo). */
 const SUPPLIER_SEEDS = [941, 942, 943, 944, 945, 946]
+/** Used ledgers of the internal-control signal test (1401–1406), with audit trail and injected labels (demo). */
+const CONTROL_SEEDS = [1401, 1402, 1403, 1404, 1405, 1406]
+/** Sample ledgers shown in user mode. */
+const USER_SEEDS = [...SEEDS, CONTROL_SEEDS[0]]
 const TYPES: AuditType[] = [
   'duplicate_invoice',
   'overpayment',
@@ -149,7 +154,7 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
   const [source, setSource] = useState<'sample' | 'upload'>('sample')
   const [seed, setSeed] = useState(SEEDS[0])
   const [file, setFile] = useState<File | null>(null)
-  const effectiveSeed = mode === 'user' && !SEEDS.includes(seed) ? SEEDS[0] : seed
+  const effectiveSeed = mode === 'user' && !USER_SEEDS.includes(seed) ? SEEDS[0] : seed
   const ready = source === 'sample' || !!file
   return (
     <Card>
@@ -180,11 +185,15 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
                 className="w-64"
                 options={
                   mode === 'user'
-                    ? SEEDS.map((s, i) => [String(s), `Örnek defter ${i + 1}`] as [string, string])
+                    ? [
+                        ...SEEDS.map((s, i) => [String(s), `Örnek defter ${i + 1}`] as [string, string]),
+                        [String(CONTROL_SEEDS[0]), `Örnek defter ${SEEDS.length + 1} · kullanıcı kayıtlı`] as [string, string],
+                      ]
                     : [
                         ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
                         ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
                         ...SUPPLIER_SEEDS.map((s, i) => [String(s), `Tedarikçi örüntüsü ${i + 1} · defter ${s}`] as [string, string]),
+                        ...CONTROL_SEEDS.map((s, i) => [String(s), `İşlem izli hastane ${i + 1} · defter ${s}`] as [string, string]),
                       ]
                 }
               />
@@ -988,6 +997,54 @@ function TriageBackupCard() {
   )
 }
 
+function AuditFindingCard({ finding }: { finding: AuditFinding }) {
+  const rationaleText = finding.rationale_status === 'accepted' ? 'yerel model gerekçesi aşağıda' : 'henüz yazılmadı'
+  return (
+    <section aria-label="Denetim bulgusu" className="grid gap-3 rounded-lg border border-line bg-surface-2/40 px-4 py-3">
+      <p className="eyebrow">Denetim bulgusu</p>
+      <dl className="grid gap-2 text-sm">
+        <div className="grid grid-cols-[5.5rem_1fr] gap-2">
+          <dt className="font-semibold text-muted">Tespit</dt>
+          <dd className="text-ink-2">{finding.condition}</dd>
+        </div>
+        <div className="grid grid-cols-[5.5rem_1fr] gap-2 border-t border-line pt-2">
+          <dt className="font-semibold text-muted">Kriter</dt>
+          <dd className="text-ink-2">
+            {finding.criteria.length > 0 ? (
+              <ul className="grid gap-1">
+                {finding.criteria.map((c) => (
+                  <li key={`${c.source_id}:${c.version_id}`}>
+                    {c.law} m.{c.article} · {c.title}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              (finding.criteria_note ?? '—')
+            )}
+          </dd>
+        </div>
+        <div className="grid grid-cols-[5.5rem_1fr] gap-2 border-t border-line pt-2">
+          <dt className="font-semibold text-muted">Etki</dt>
+          <dd className="tnum font-semibold text-ink">
+            {finding.effect.label}: {money(finding.effect.amount, finding.effect.currency)}
+          </dd>
+        </div>
+        <div className="grid grid-cols-[5.5rem_1fr] gap-2 border-t border-line pt-2">
+          <dt className="font-semibold text-muted">Neden</dt>
+          <dd className="text-ink-2">{finding.cause}</dd>
+        </div>
+        <div className="grid grid-cols-[5.5rem_1fr] gap-2 border-t border-line pt-2">
+          <dt className="font-semibold text-muted">Öneri</dt>
+          <dd className="text-ink-2">{finding.recommendation}</dd>
+        </div>
+      </dl>
+      <p className="border-t border-line pt-2 text-xs text-muted">
+        Bulgu taslağıdır; hukuki karar değildir. Gerekçe: {rationaleText}
+      </p>
+    </section>
+  )
+}
+
 function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolean }) {
   const mode = usePrefs((s) => s.mode)
   const q = useAlertDetail(rid, aid)
@@ -1020,6 +1077,7 @@ function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolea
         <h3 className="text-base font-bold text-ink">{d.finding.title}</h3>
         <p className="text-sm text-ink-2">{d.finding.observation}</p>
       </header>
+      {d.audit_finding && <AuditFindingCard finding={d.audit_finding} />}
       {triage && <TriagePanel key={`${rid}:${d.alert.id}:${d.triage?.updated ?? ''}`} rid={rid} detail={d} />}
       <section className="grid gap-2" aria-label="Hesaplanan olgular">
         <p className="eyebrow">Hesaplanan olgular</p>
@@ -1064,8 +1122,28 @@ const ENGINE_STATUS: Record<string, string> = {
   no_engine_control: 'Motorda kontrol yok',
   no_engine_finding: 'Motor bulgu üretmedi',
   review_candidate: 'Motor: inceleme adayı (hüküm değil)',
+  control_standard: 'İç kontrol standardı (Standart 9)',
+  sources_unavailable: 'Kaynak yüklenemedi',
   subcase_limit: 'Kayıt sınırı aşıldı',
   invalid_records: 'Kayıtlar doğrulanamadı',
+}
+
+const CONTROL_SIGNAL_LABELS: Partial<Record<SignalType, string>> = {
+  sod_order_receipt: 'Siparişi açan kişi teslim alımı da kaydetmiş',
+  sod_invoice_payment: 'Faturayı kaydeden kişi ödemeyi de yapmış',
+  price_change_after_receipt: 'Teslim veya faturadan sonra sipariş fiyatı değişmiş',
+}
+
+const isControlSignal = (t: SignalType): boolean => t in CONTROL_SIGNAL_LABELS
+
+const TEMPORAL_CONTROL_TEXT: Record<string, string> = {
+  in_force_no_repeal_found: 'İşlem tarihinde yürürlükte; kaldırıldığına dair düzenleme bulunamadı (doğrulama 19.12.2026)',
+  not_in_force_on_date: 'İşlem tarihinde yürürlükte değil',
+}
+
+function safeExternalUrl(url: string | undefined): string | null {
+  if (!url) return null
+  return url.startsWith('https://') || url.startsWith('http://') ? url : null
 }
 
 function recordList(ids: string[]) {
@@ -1080,12 +1158,30 @@ function signalDetail(s: ReviewSignal): string | null {
   }
   if (s.type === 'supplier_concentration') return `22/d harcamasının ${pct(d.share)}'i · ${d.orders} sipariş · ${d.suppliers} tedarikçi arasında`
   if (s.type === 'ghost_supplier') return `${d.payments} ödeme · ${d.invoices} fatura · hiç kabul kaydı yok · ilk ödeme ${day(String(d.first_payment))}`
+  if (isControlSignal(s.type)) {
+    const parts: string[] = []
+    const user = typeof d.user === 'string' ? d.user : typeof d.changed_by === 'string' ? d.changed_by : null
+    if (user) parts.push(`Kullanıcı: ${user}`)
+    if (s.type === 'sod_order_receipt') {
+      parts.push(`Sipariş: ${day(String(d.order_created ?? ''))} · Teslim: ${day(s.date)}`)
+    } else if (s.type === 'sod_invoice_payment') {
+      parts.push(`Fatura kaydı: ${day(String(d.invoice_recorded ?? ''))} · Ödeme: ${day(s.date)}`)
+    } else if (s.type === 'price_change_after_receipt') {
+      const firstReceipt = typeof d.first_receipt === 'string' ? day(d.first_receipt) : '—'
+      const firstInvoice = typeof d.first_invoice === 'string' ? day(d.first_invoice) : '—'
+      parts.push(`Fiyat değişikliği: ${day(String(d.change_date ?? s.date))} · İlk teslim: ${firstReceipt} · İlk fatura: ${firstInvoice}`)
+      if (d.same_user_as_receipt) parts.push('Teslimi kaydeden aynı kişi')
+    }
+    return parts.join(' · ')
+  }
   return null
 }
 
 function plainSignalStatus(status: string): string {
   if (status === 'insufficient_evidence') return 'Belge gerekli'
   if (status === 'review_candidate') return 'İncelenmeli'
+  if (status === 'control_standard') return 'İç kontrol standardı'
+  if (status === 'sources_unavailable') return 'Kaynak yüklenemedi'
   return 'Bilgi amaçlı'
 }
 
@@ -1096,6 +1192,9 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
   const items = block.items.filter((s) => !type || s.type === type)
   const shown = all ? items : items.slice(0, 10)
   const kinds = Object.keys(block.types) as SignalType[]
+  const baseKinds = kinds.filter((k) => !isControlSignal(k))
+  const controlKinds = kinds.filter((k) => isControlSignal(k))
+  const signalLabel = (k: SignalType) => block.types[k] ?? CONTROL_SIGNAL_LABELS[k] ?? k
   return (
     <Card>
       <CardHeader
@@ -1111,12 +1210,26 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
         }
         description="Uyarı listesinden ayrı tutulur ve yerel modele gönderilmez. Bu türlerin hiçbiri korpustaki bir kuralı tek başına çiğnemez: limitin hemen altında kalmak, büyük tedarikçi payı veya başka sistemde tutulan kabul meşru olabilir. Motorda kontrolü olan türlerde kural motoru kayıtları yeniden okur ve hangi belgenin eksik olduğunu yazar; hüküm vermez, mevzuat uydurulmaz."
       />
-      <div className="flex flex-wrap gap-2 px-5" role="group" aria-label="İnceleme işareti türüne göre süz">
-        {kinds.map((k) => (
-          <Button key={k} size="sm" variant={type === k ? 'primary' : 'secondary'} aria-pressed={type === k} onClick={() => setType(type === k ? null : k)}>
-            {block.types[k]} · {block.by_type[k]}
-          </Button>
-        ))}
+      <div className="grid gap-2 px-5" role="group" aria-label="İnceleme işareti türüne göre süz">
+        <div className="flex flex-wrap gap-2">
+          {baseKinds.map((k) => (
+            <Button key={k} size="sm" variant={type === k ? 'primary' : 'secondary'} aria-pressed={type === k} onClick={() => setType(type === k ? null : k)}>
+              {signalLabel(k)} · {block.by_type[k] ?? 0}
+            </Button>
+          ))}
+        </div>
+        {controlKinds.length > 0 && (
+          <div className="grid gap-1.5 pt-1">
+            <p className="eyebrow">İç kontrol (görevler ayrılığı ve fiyat değişikliği)</p>
+            <div className="flex flex-wrap gap-2">
+              {controlKinds.map((k) => (
+                <Button key={k} size="sm" variant={type === k ? 'primary' : 'secondary'} aria-pressed={type === k} onClick={() => setType(type === k ? null : k)}>
+                  {signalLabel(k)} · {block.by_type[k] ?? 0}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       {block.score && (
         <p className="tnum px-5 pt-2 text-xs text-muted">
@@ -1125,7 +1238,7 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
             .filter((k) => block.score![k])
             .map((k) => {
               const r = block.score![k]!
-              return `${block.types[k]} ${r.tp} doğru / ${r.fp} yanlış / ${r.fn} kaçırılan${r.overlap_existing_labels ? ` (${r.overlap_existing_labels} mevcut uyarıyla çakışan)` : ''}`
+              return `${signalLabel(k)} ${r.tp} doğru / ${r.fp} yanlış / ${r.fn} kaçırılan${r.overlap_existing_labels ? ` (${r.overlap_existing_labels} mevcut uyarıyla çakışan)` : ''}`
             })
             .join(' · ')}
           . Etiketler sentetiktir.
@@ -1171,13 +1284,62 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
                         {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
                           ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
                           : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
-                        {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
+                        {s.sources.length > 0 && (
+                          <span className="block text-muted">
+                            {s.engine.status === 'control_standard' ? 'Sabitlenmiş uyum standardı' : 'Motorun bağladığı kaynak'}: {s.sources.join(', ')} (hüküm değil)
+                          </span>
+                        )}
                         {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
                           <span key={m} className="block text-muted">
                             Gerekli: {m}
                           </span>
                         ))}
+                        {s.engine.status === 'no_engine_control' && s.engine.note && (
+                          <span className="block text-muted">{s.engine.note}</span>
+                        )}
                       </>
+                    )}
+                    {s.engine.status === 'control_standard' && (
+                      <details className="mt-1">
+                        <summary className="cursor-pointer font-semibold text-brass-strong hover:underline">
+                          Standart 9 metni
+                        </summary>
+                        <div className="mt-1.5 grid gap-1.5 rounded border border-line bg-surface-2/60 p-2">
+                          {(s.engine.sources ?? []).map((src) => (
+                            <div key={src.source_id} className="grid gap-1">
+                              {src.excerpts.map((ex) => {
+                                const url = safeExternalUrl(ex.document_url)
+                                return (
+                                  <blockquote key={ex.id} className="border-l-2 border-brass/60 pl-2 italic text-ink-2">
+                                    “{ex.text}”
+                                    {ex.page !== undefined && (
+                                      <span className="ml-1 not-italic text-muted">
+                                        {url ? (
+                                          <a className="underline underline-offset-2" href={url} target="_blank" rel="noreferrer">
+                                            (s. {ex.page})
+                                          </a>
+                                        ) : (
+                                          `(s. ${ex.page})`
+                                        )}
+                                      </span>
+                                    )}
+                                  </blockquote>
+                                )
+                              })}
+                              <p className="text-muted">{src.instrument}</p>
+                              <p className="text-muted">
+                                {TEMPORAL_CONTROL_TEXT[src.temporal_status] ?? src.temporal_basis ?? src.temporal_status}
+                              </p>
+                            </div>
+                          ))}
+                          {!(s.engine.sources?.length) && (
+                            <p className="text-muted">
+                              Kaynak alıntıları bu yanıtta bulunamadı{s.sources.length ? ` (${s.sources.join(', ')})` : ''}.
+                            </p>
+                          )}
+                          {s.engine.note && <p className="text-muted">{s.engine.note}</p>}
+                        </div>
+                      </details>
                     )}
                   </td>
                 </tr>

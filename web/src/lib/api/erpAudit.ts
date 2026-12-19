@@ -105,6 +105,26 @@ export type SignalType =
   | 'near_limit_cluster'
   | 'supplier_concentration'
   | 'ghost_supplier'
+  | 'sod_order_receipt'
+  | 'sod_invoice_payment'
+  | 'price_change_after_receipt'
+export interface ControlSourceExcerpt {
+  id: string
+  text: string
+  document_url?: string
+  document_sha256?: string
+  page?: number
+}
+export interface ControlSourceRef {
+  source_id: string
+  title: string
+  instrument: string
+  temporal_status: 'in_force_no_repeal_found' | 'not_in_force_on_date' | (string & {})
+  temporal_basis?: string
+  excerpts: ControlSourceExcerpt[]
+  eligibility?: string
+  sources_sha256?: string
+}
 export interface ReviewSignal {
   id: string
   type: SignalType
@@ -116,16 +136,23 @@ export interface ReviewSignal {
   invoices: string[]
   orders: string[]
   payments: string[]
-  detail: Record<string, string | number | boolean | null | number[]>
-  engine: { status: string; control: string | null; observation: string | null; missing_information: string[] | null; note: string | null }
+  detail: Record<string, string | number | boolean | null | number[] | string[]>
+  engine: {
+    status: string
+    control: string | null
+    observation: string | null
+    missing_information: string[] | null
+    note: string | null
+    sources?: ControlSourceRef[]
+  }
   sources: string[]
 }
 export interface ReviewSignals {
   version: string
-  by_type: Record<SignalType, number>
-  types: Record<SignalType, string>
+  by_type: Partial<Record<SignalType, number>>
+  types: Partial<Record<SignalType, string>>
   items: ReviewSignal[]
-  score: Partial<Record<SignalType, { tp: number; fp: number; fn: number; overlap_existing_labels: number }>> | null
+  score: Partial<Record<SignalType, { tp: number; fp: number; fn: number; overlap_existing_labels?: number }>> | null
 }
 
 export interface LegalSource {
@@ -181,6 +208,30 @@ export interface LintWarning {
   word?: string
 }
 
+export interface AuditFindingCriterion {
+  source_id: string
+  law: string
+  article: string
+  title: string
+  version_id: string
+  transaction_dates: string[]
+}
+
+export interface AuditFinding {
+  type: AuditType
+  title: string
+  condition: string
+  facts: string[]
+  records: string[]
+  criteria: AuditFindingCriterion[]
+  criteria_note: string | null
+  effect: { label: string; amount: number; currency: string }
+  cause: string
+  recommendation: string
+  rationale_status: string
+  legal_verdict: false
+}
+
 export interface AlertDetail {
   alert: Omit<AuditAlert, 'records' | 'legal_ready' | 'sources' | 'explanation' | 'confirmed_by'> & {
     invoices: string[]
@@ -211,6 +262,7 @@ export interface AlertDetail {
   }
   explanation: Explanation | null
   triage: TriageEntry | null
+  audit_finding?: AuditFinding
 }
 
 export interface RealDuplicateRun {
