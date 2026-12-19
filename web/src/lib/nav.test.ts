@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizePath, pageTitle, routeMode } from './nav'
+import { isAdminOnly, NAV, navFor, normalizePath, pageTitle, routeMode } from './nav'
 
 describe('route mode and titles', () => {
   it('puts research screens in research mode, with or without a trailing slash', () => {
@@ -27,5 +27,32 @@ describe('route mode and titles', () => {
     expect(normalizePath('/')).toBe('/')
     expect(normalizePath('//')).toBe('/')
     expect(normalizePath('/a/b/')).toBe('/a/b')
+  })
+
+  it('names the user start page', () => {
+    expect(pageTitle('/basla')).toBe('Başlangıç')
+  })
+
+  it('filters navigation by app mode', () => {
+    expect(navFor('admin')).toEqual(NAV)
+    const userNav = navFor('user')
+    const userRoutes = userNav.flatMap((g) => g.items.map((it) => it.to))
+    expect(userNav.some((g) => g.id === 'research')).toBe(false)
+    expect(userRoutes).not.toContain('/')
+    expect(userRoutes).not.toContain('/baslangic')
+    expect(userRoutes).toContain('/basla')
+    expect(userRoutes).toContain('/erp-denetimi')
+  })
+
+  it('identifies admin-only routes accurately', () => {
+    expect(isAdminOnly('/')).toBe(true)
+    expect(isAdminOnly('//')).toBe(true)
+    expect(isAdminOnly('/baslangic')).toBe(true)
+    expect(isAdminOnly('/arastirma')).toBe(true)
+    expect(isAdminOnly('/model-basarimi/')).toBe(true)
+    expect(isAdminOnly('/degerlendirme/karsilastir')).toBe(true)
+    expect(isAdminOnly('/basla')).toBe(false)
+    expect(isAdminOnly('/erp-denetimi')).toBe(false)
+    expect(isAdminOnly('/dosyalar/abc')).toBe(false)
   })
 })

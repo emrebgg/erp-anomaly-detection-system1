@@ -32,6 +32,7 @@ import type { Tone } from '@/lib/labels'
 import { cn } from '@/lib/cn'
 import { useHotkeys } from '@/lib/hotkeys'
 import { PageHeader } from '@/components/shell/PageSkeleton'
+import { usePrefs } from '@/stores/prefs'
 
 const SEEDS = [901, 902, 903, 904, 905, 906]
 /** Used blind ledgers of the review-signal test, with injected signal labels (demo). */
@@ -144,9 +145,11 @@ function methodText(a: Pick<AuditAlert, 'method' | 'probability'>) {
 /* ------------------------------------------------------------------ controls */
 
 function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: number; file?: File }) => void }) {
+  const mode = usePrefs((s) => s.mode)
   const [source, setSource] = useState<'sample' | 'upload'>('sample')
   const [seed, setSeed] = useState(SEEDS[0])
   const [file, setFile] = useState<File | null>(null)
+  const effectiveSeed = mode === 'user' && !SEEDS.includes(seed) ? SEEDS[0] : seed
   const ready = source === 'sample' || !!file
   return (
     <Card>
@@ -162,9 +165,9 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <span>
               <span className="font-semibold text-ink">Örnek hastane defteri</span>
               <span className="block text-muted">
-                Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır. "İşaretli" defterlere inceleme işareti türleri de
-                enjekte edilmiştir (921–926 kör testinin defterleri); "tedarikçi örüntüsü" örneklerinde limit altı yığılma, yoğunlaşma ve kabulsüz
-                ödeme alan tedarikçi vardır (941–946).
+                {mode === 'user'
+                  ? 'Hazır bir örnek kamu hastanesi defteriyle deneyin; içinde bilinen sorunlar vardır.'
+                  : 'Kilitli test defterlerinden biri; sonuç aşağıdaki test ölçümüyle aynıdır. "İşaretli" defterlere inceleme işareti türleri de enjekte edilmiştir (921–926 kör testinin defterleri); "tedarikçi örüntüsü" örneklerinde limit altı yığılma, yoğunlaşma ve kabulsüz ödeme alan tedarikçi vardır (941–946).'}
               </span>
             </span>
           </label>
@@ -172,19 +175,25 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <div className="ml-6 flex flex-wrap items-center gap-2">
               <NativeSelect
                 aria-label="Örnek defter"
-                value={String(seed)}
+                value={String(effectiveSeed)}
                 onChange={(v) => setSeed(Number(v))}
                 className="w-64"
-                options={[
-                  ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
-                  ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
-                  ...SUPPLIER_SEEDS.map((s, i) => [String(s), `Tedarikçi örüntüsü ${i + 1} · defter ${s}`] as [string, string]),
-                ]}
+                options={
+                  mode === 'user'
+                    ? SEEDS.map((s, i) => [String(s), `Örnek defter ${i + 1}`] as [string, string])
+                    : [
+                        ...SEEDS.map((s, i) => [String(s), `Hastane ${i + 1} · defter ${s}`] as [string, string]),
+                        ...SIGNAL_SEEDS.map((s, i) => [String(s), `İşaretli hastane ${i + 1} · defter ${s}`] as [string, string]),
+                        ...SUPPLIER_SEEDS.map((s, i) => [String(s), `Tedarikçi örüntüsü ${i + 1} · defter ${s}`] as [string, string]),
+                      ]
+                }
               />
-              <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${seed}`}>
-                <Download className="size-3.5" aria-hidden /> Defteri indir (JSON)
-              </a>
-              <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.xlsx?seed=${seed}`}>
+              {mode === 'admin' && (
+                <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.json?seed=${effectiveSeed}`}>
+                  <Download className="size-3.5" aria-hidden /> Defteri indir (JSON)
+                </a>
+              )}
+              <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.xlsx?seed=${effectiveSeed}`}>
                 <Download className="size-3.5" aria-hidden /> Excel
               </a>
             </div>
@@ -194,8 +203,9 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             <span>
               <span className="font-semibold text-ink">Kendi defterimi yükle</span>
               <span className="block text-muted">
-                Excel (.xlsx) veya JSON: Kullanim, Siparisler, Faturalar, Kabuller, Odemeler sayfaları (örnek defterle aynı
-                alanlar; en fazla 60.000 fatura, 64 MB).{' '}
+                {mode === 'user'
+                  ? 'Excel şablonunu indirip kendi kayıtlarınızla doldurun ve yükleyin (en fazla 60.000 fatura).'
+                  : 'Excel (.xlsx) veya JSON: Kullanim, Siparisler, Faturalar, Kabuller, Odemeler sayfaları (örnek defterle aynı alanlar; en fazla 60.000 fatura, 64 MB).'}{' '}
                 <a className="inline-flex items-center gap-1 text-sm font-semibold text-brass-strong underline-offset-2 hover:underline" href={`${ERP_BASE}/sample.xlsx?seed=${SEEDS[0]}&empty=true`}>
                   Boş Excel şablonu
                 </a>
@@ -212,7 +222,7 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
             />
           )}
         </fieldset>
-        <Button variant="primary" disabled={!ready || busy} onClick={() => onStart(source === 'sample' ? { seed } : { seed, file: file! })}>
+        <Button variant="primary" disabled={!ready || busy} onClick={() => onStart(source === 'sample' ? { seed: effectiveSeed } : { seed: effectiveSeed, file: file! })}>
           {source === 'sample' ? <Play className="size-4" aria-hidden /> : <Upload className="size-4" aria-hidden />}
           Defteri tara
         </Button>
@@ -224,6 +234,7 @@ function Controls({ busy, onStart }: { busy: boolean; onStart: (input: { seed: n
 /* ------------------------------------------------------------------ results */
 
 function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType | null; onFilter: (t: AuditType | null) => void }) {
+  const mode = usePrefs((s) => s.mode)
   const alerts = run.alerts ?? []
   const currency = run.currency ?? null
   const risk = currency ? alerts.reduce((s, a) => s + a.risk_amount, 0) : null
@@ -287,13 +298,13 @@ function Summary({ run, filter, onFilter }: { run: AuditRun; filter: AuditType |
           )
         })}
       </div>
-      {held > 0 && (
+      {mode === 'admin' && held > 0 && (
         <p className="text-xs text-muted">
           {int.format(held)} aday uyarıya yükseltilmedi
           {heldNotes.length ? `: ${heldNotes.join('; ')}.` : '.'} Bunlar uyarı listesinde yer almaz.
         </p>
       )}
-      {(run.held_items?.length ?? 0) > 0 && (
+      {mode === 'admin' && (run.held_items?.length ?? 0) > 0 && (
         <details className="rounded-lg border border-line bg-surface px-4 py-3 text-sm">
           <summary className="cursor-pointer font-semibold text-ink">Tutulan adaylar ({int.format(run.held_items?.length ?? 0)})</summary>
           <ul className="mt-3 grid gap-3">
@@ -978,10 +989,23 @@ function TriageBackupCard() {
 }
 
 function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolean }) {
+  const mode = usePrefs((s) => s.mode)
   const q = useAlertDetail(rid, aid)
   if (q.isLoading) return <Skeleton className="h-96" />
   if (q.isError || !q.data) return <Notice tone="critical">{errorMessage(q.error)}</Notice>
   const d = q.data
+  const originLabel =
+    mode === 'user'
+      ? d.finding.origin === 'engine'
+        ? 'Kural teyit etti'
+        : d.finding.origin === 'rule_candidate'
+          ? 'Kural adayı'
+          : 'Olasılık tahmini'
+      : d.finding.origin === 'engine'
+        ? 'Kural motoru teyit etti'
+        : d.finding.origin === 'rule_candidate'
+          ? 'ERP kuralı adayı · motor yıl bazlı bakar'
+          : 'Model adayı · motorda karşılığı yok'
   return (
     <div className="grid gap-5 px-5 py-4">
       <header className="grid gap-1">
@@ -989,14 +1013,8 @@ function Detail({ rid, aid, triage }: { rid: string; aid: string; triage: boolea
           <Badge tone={TYPE_META[d.alert.type].tone} dot>
             {TYPE_META[d.alert.type].label}
           </Badge>
-          <Badge tone="neutral">{methodText(d.alert)}</Badge>
-          <Badge tone={d.finding.origin === 'engine' ? 'good' : 'info'}>
-            {d.finding.origin === 'engine'
-              ? 'Kural motoru teyit etti'
-              : d.finding.origin === 'rule_candidate'
-                ? 'ERP kuralı adayı · motor yıl bazlı bakar'
-                : 'Model adayı · motorda karşılığı yok'}
-          </Badge>
+          {mode === 'admin' && <Badge tone="neutral">{methodText(d.alert)}</Badge>}
+          <Badge tone={d.finding.origin === 'engine' ? 'good' : 'info'}>{originLabel}</Badge>
           <Badge tone="info">Hukuki hüküm verilmedi</Badge>
         </div>
         <h3 className="text-base font-bold text-ink">{d.finding.title}</h3>
@@ -1065,7 +1083,14 @@ function signalDetail(s: ReviewSignal): string | null {
   return null
 }
 
+function plainSignalStatus(status: string): string {
+  if (status === 'insufficient_evidence') return 'Belge gerekli'
+  if (status === 'review_candidate') return 'İncelenmeli'
+  return 'Bilgi amaçlı'
+}
+
 function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency: string | null; rid: string }) {
+  const mode = usePrefs((s) => s.mode)
   const [type, setType] = useState<SignalType | null>(null)
   const [all, setAll] = useState(false)
   const items = block.items.filter((s) => !type || s.type === type)
@@ -1139,15 +1164,21 @@ function SignalsCard({ block, currency, rid }: { block: ReviewSignals; currency:
                     {s.type === 'shared_bank_reference' && <span className="block">banka işlem no {String(s.detail.bank_reference)}</span>}
                   </td>
                   <td className="py-1.5 text-xs text-ink-2">
-                    {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
-                      ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
-                      : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
-                    {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
-                    {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
-                      <span key={m} className="block text-muted">
-                        Gerekli: {m}
-                      </span>
-                    ))}
+                    {mode === 'user' ? (
+                      plainSignalStatus(s.engine.status)
+                    ) : (
+                      <>
+                        {s.type === 'near_limit_cluster' && s.engine.status === 'no_engine_finding'
+                          ? 'Motor: her sipariş limitin altında, limit bulgusu yok'
+                          : (ENGINE_STATUS[s.engine.status] ?? s.engine.status)}
+                        {s.sources.length > 0 && <span className="block text-muted">Motorun bağladığı kaynak: {s.sources.join(', ')} (hüküm değil)</span>}
+                        {(s.engine.missing_information ?? []).slice(0, 1).map((m) => (
+                          <span key={m} className="block text-muted">
+                            Gerekli: {m}
+                          </span>
+                        ))}
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -1639,9 +1670,47 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
   )
 }
 
+function TrustCard({ b }: { b: Benchmark }) {
+  const set = usePrefs((s) => s.set)
+  const fresh = b.fresh_runs?.[0]
+  const real = b.real_data_runs?.[0]
+  const realRows = [real?.per_type.overpayment, real?.per_type.payment_before_acceptance].filter(
+    (x): x is NonNullable<typeof x> => !!x,
+  )
+  const realTp = realRows.reduce((s, x) => s + x.tp, 0)
+  const realInjected = realRows.reduce((s, x) => s + x.injected, 0)
+  return (
+    <Card className="mt-4">
+      <CardHeader title="Sistem ne kadar güvenilir?" />
+      <div className="grid gap-4 px-5 py-4">
+        <ul className="grid list-disc gap-2 pl-5 text-sm text-ink-2">
+          {fresh && (
+            <li>
+              Daha önce hiç görülmemiş {int.format(fresh.seeds.length)} örnek defterde uyarıların {p(fresh.overall.precision)} kadarı doğru,
+              sorunların {p(fresh.overall.recall)} kadarı bulundu.
+            </li>
+          )}
+          {realRows.length > 0 && (
+            <li>
+              Gerçek bir şirketin SAP kayıtlarına eklenen {int.format(realTp)}/{int.format(realInjected)} fazla ödeme ve kabulden önce ödeme bulundu.
+            </li>
+          )}
+          <li>Mükerrer faturada gerçek veride isabet henüz düşük; bu uyarıları dikkatle inceleyin.</li>
+        </ul>
+        <div>
+          <Button variant="ghost" size="sm" onClick={() => set({ mode: 'admin' })}>
+            Ayrıntılı ölçümler (yönetici modu)
+          </Button>
+        </div>
+      </div>
+    </Card>
+  )
+}
+
 /* ------------------------------------------------------------------ page */
 
 export default function ErpAuditPage() {
+  const mode = usePrefs((s) => s.mode)
   const latest = useLatestAudit()
   const [rid, setRid] = useState<string | null>(null)
   const [filter, setFilter] = useState<AuditType | null>(null)
@@ -1732,7 +1801,11 @@ export default function ErpAuditPage() {
     <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 md:px-8 [&>header]:mb-0">
       <PageHeader
         title="ERP satın alma denetimi"
-        lead="Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir."
+        lead={
+          mode === 'user'
+            ? 'Bir yıllık satın alma defterini yükleyin; sistem yedi tür riski bulur ve her uyarıyı kayıtları ve mevzuat dayanağıyla gösterir. Sonuçlar inceleme adayıdır, hukuki karar değildir.'
+            : 'Defterdeki her kayıt taranır. Kural adaylarını kural motoru kendi kayıtları üzerinde teyit eder; benzer numaralı mükerrer faturalar model adayıdır. Her uyarı, aynı kurum ve tarih kapısından geçen mevzuat hükmüne bağlanır. Sonuç inceleme adayıdır, hukuki karar değildir.'
+        }
         eyebrow={
           <span className="inline-flex items-center gap-1">
             <FileSearch className="size-3.5" aria-hidden /> Mükerrer fatura · fazla ödeme · kabulsüz ödeme · bölünmüş alım · 22/d limiti · eksik 22/d belgesi · belge sırası
@@ -1836,38 +1909,39 @@ export default function ErpAuditPage() {
           Örnek defter, 2025 yılı için 2.200'ü aşkın fatura ve ödeme içeren sentetik bir kamu hastanesidir; içine bilinen anomaliler yerleştirilmiştir.
         </Notice>
       )}
-      {bench.data && (
-        <SectionTitle
-          className="mt-4 border-t border-line pt-8"
-          title="Ölçüm kayıtları"
-          description="Sistemin gerçek SAP logunda, önceden kayıtlı kör testlerde ve geliştirme sürecindeki kilitli testte ölçülen başarımı. Kendi taramanızın sonucundan bağımsızdır."
-        />
-      )}
-      {bench.data && <OverviewCard b={bench.data} />}
-      {bench.data?.real_data_runs?.[0] && <RealDataCard r={bench.data.real_data_runs[0]} latest />}
-      {!!bench.data?.matcher_v2_runs?.length && <MatcherV2Card runs={bench.data.matcher_v2_runs} />}
-      {bench.data?.fresh_runs?.[0] && <FreshBlindCard f={bench.data.fresh_runs[0]} latest />}
-      {bench.data && (
-        <details className="rounded-lg border border-line bg-surface p-4">
-          <summary className="cursor-pointer text-sm font-semibold text-ink">
-            Geliştirme geçmişi: önceki koşular ve varsayılan olmayan denemeler
-          </summary>
-          <p className="mt-2 text-xs text-muted">
-            Sırayla: eşleştirici v3 denemesi (ölçüt tutmadı), v2'den önceki Fulton ölçümü, önceki kör testler, ilk BPI koşusu ve geliştirme
-            sürecindeki kilitli test. Hepsi yayımlandığı gibi duruyor.
-          </p>
-          <div className="mt-4 grid gap-4">
-            {!!bench.data.matcher_v3_runs?.length && <MatcherV3Card runs={bench.data.matcher_v3_runs} />}
-            {bench.data.real_duplicate_run && <RealDuplicateCard r={bench.data.real_duplicate_run} />}
-            {(bench.data.fresh_runs ?? []).slice(1).map((f) => (
-              <FreshBlindCard key={f.version} f={f} latest={false} />
-            ))}
-            {(bench.data.real_data_runs ?? []).slice(1).map((r) => (
-              <RealDataCard key={r.version} r={r} latest={false} />
-            ))}
-            <BenchmarkCard b={bench.data} />
-          </div>
-        </details>
+      {bench.data && mode === 'user' && <TrustCard b={bench.data} />}
+      {bench.data && mode === 'admin' && (
+        <>
+          <SectionTitle
+            className="mt-4 border-t border-line pt-8"
+            title="Ölçüm kayıtları"
+            description="Sistemin gerçek SAP logunda, önceden kayıtlı kör testlerde ve geliştirme sürecindeki kilitli testte ölçülen başarımı. Kendi taramanızın sonucundan bağımsızdır."
+          />
+          <OverviewCard b={bench.data} />
+          {bench.data.real_data_runs?.[0] && <RealDataCard r={bench.data.real_data_runs[0]} latest />}
+          {!!bench.data.matcher_v2_runs?.length && <MatcherV2Card runs={bench.data.matcher_v2_runs} />}
+          {bench.data.fresh_runs?.[0] && <FreshBlindCard f={bench.data.fresh_runs[0]} latest />}
+          <details className="rounded-lg border border-line bg-surface p-4">
+            <summary className="cursor-pointer text-sm font-semibold text-ink">
+              Geliştirme geçmişi: önceki koşular ve varsayılan olmayan denemeler
+            </summary>
+            <p className="mt-2 text-xs text-muted">
+              Sırayla: eşleştirici v3 denemesi (ölçüt tutmadı), v2'den önceki Fulton ölçümü, önceki kör testler, ilk BPI koşusu ve geliştirme
+              sürecindeki kilitli test. Hepsi yayımlandığı gibi duruyor.
+            </p>
+            <div className="mt-4 grid gap-4">
+              {!!bench.data.matcher_v3_runs?.length && <MatcherV3Card runs={bench.data.matcher_v3_runs} />}
+              {bench.data.real_duplicate_run && <RealDuplicateCard r={bench.data.real_duplicate_run} />}
+              {(bench.data.fresh_runs ?? []).slice(1).map((f) => (
+                <FreshBlindCard key={f.version} f={f} latest={false} />
+              ))}
+              {(bench.data.real_data_runs ?? []).slice(1).map((r) => (
+                <RealDataCard key={r.version} r={r} latest={false} />
+              ))}
+              <BenchmarkCard b={bench.data} />
+            </div>
+          </details>
+        </>
       )}
     </div>
   )

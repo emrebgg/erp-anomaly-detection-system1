@@ -37,6 +37,8 @@ export interface SavedView {
 }
 
 interface Prefs {
+  /** App view mode: 'user' shows only simple auditor workflows; 'admin' shows all details and research screens. */
+  mode: 'user' | 'admin'
   theme: Theme
   density: 'comfortable' | 'compact'
   fontScale: number
@@ -77,6 +79,7 @@ export const DEFAULT_SNIPPETS = [
 export const usePrefs = create<Prefs>()(
   persist(
     (set, get) => ({
+      mode: 'user',
       theme: 'system',
       density: 'comfortable',
       fontScale: 1,

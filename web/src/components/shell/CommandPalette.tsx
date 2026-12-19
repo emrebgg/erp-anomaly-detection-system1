@@ -5,7 +5,7 @@ import * as D from '@radix-ui/react-dialog'
 import { FileText, Search, CornerDownLeft, Clock, Pin, BookOpen } from 'lucide-react'
 import { useActions } from '@/stores/actions'
 import { useGlobalActions } from '@/lib/globalActions'
-import { ALL_NAV } from '@/lib/nav'
+import { navFor } from '@/lib/nav'
 import { usePrefs } from '@/stores/prefs'
 import { useCases } from '@/lib/queries'
 import { caseStatus } from '@/lib/labels'
@@ -32,8 +32,10 @@ export function CommandPalette() {
   const page = useActions((s) => s.page)
   const actions = useGlobalActions()
   const nav = useNavigate()
+  const mode = usePrefs((s) => s.mode)
   const recent = usePrefs((s) => s.recent)
   const pinned = usePrefs((s) => s.pinned)
+  const navItems = useMemo(() => navFor(mode).flatMap((g) => g.items), [mode])
   const [q, setQ] = useState('')
   const dq = useDebounced(q.trim())
   const cases = useCases({ q: dq, limit: 8 })
@@ -121,7 +123,7 @@ export function CommandPalette() {
               )}
 
               <Command.Group heading="Git" className={group}>
-                {ALL_NAV.map((n) => (
+                {navItems.map((n) => (
                   <Command.Item key={n.to} value={`git ${n.label} ${n.description ?? ''}`} onSelect={() => run(() => nav(n.to))} className={item}>
                     <n.icon />
                     <span className="flex-1">{n.label}</span>
