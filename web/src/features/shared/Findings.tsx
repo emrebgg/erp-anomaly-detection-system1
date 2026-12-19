@@ -35,6 +35,7 @@ import { Badge, CopyId, EmptyState, Notice } from '@/components/ui/primitives'
 import { Button } from '@/components/ui/button'
 import { ContextContent, ContextItem, ContextMenu, ContextTrigger, Segmented, Sheet, Tip } from '@/components/ui/overlay'
 import { useHotkeys } from '@/lib/hotkeys'
+import { usePrefs } from '@/stores/prefs'
 import { copyText } from '@/lib/download'
 import { cn } from '@/lib/cn'
 import { fmt } from '@/lib/format'
@@ -241,6 +242,7 @@ export function FindingDetail({
   handlers: RationaleHandlers
   onEvidence: (id?: string) => void
 }) {
+  const isUser = usePrefs((s) => s.mode) === 'user'
   const rag = f.section === 'main' ? latestRag(result, f.id) : null
   const ragText = rag && rag.status === 'llm_draft' ? rationaleText(rag) : null
   const ragBusy = handlers.busyKey === `rag:${f.id}`
@@ -249,7 +251,7 @@ export function FindingDetail({
       <header>
         <div className="flex flex-wrap items-center gap-2">
           <CopyId value={f.id} />
-          <span className="text-xs text-muted">· {f.control}</span>
+          {!isUser && <span className="text-xs text-muted">· {f.control}</span>}
         </div>
         <h3 className="mt-2 text-xl font-bold leading-snug text-ink">{f.title}</h3>
         <div className="mt-3">
